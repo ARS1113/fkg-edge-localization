@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "FLOWER KNIGHT GIRL 文本汉化",
+  "version": "0.4.68",
+  "description": "简体中文游戏界面、道具、角色、花之记忆、技能与剧情。",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://dugrqaqinbtcq.cloudfront.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/index.html*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "localize.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/index.html*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "js": [
+        "load-catalog.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://play.games.dmm.co.jp/game/flower-x*"
+      ],
+      "js": [
+        "translate-on-device.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "catalog-reader.html",
+        "locales/zh-CN/story/*.bin"
+      ],
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
