@@ -34,7 +34,6 @@
     "LOGIN_BONUS_CONTINUE_TENRAI": "{0}，来啦！\n连续登录{1}天，奖励！厉害！",
     "MONTHLY_LOGIN_BONUS_SUM": "累计登录天数 {0}/{1}",
     "WORLD_MAINTENANCE_WARNING": "{0}后开始维护。\n维护开始后撤退或通关，数据将无法保存。\n确定继续吗？",
-    "DUNGEON_LIMIT_MAINTENANCE": "截至{0}维护前",
     "WORLD_DUNGEON_CHALLENGESTAGE_CHALLENGES_MASSEGE": "通关次数限制\n\n还可挑战{0}次。",
     "WORLD_DUNGEON_CHALLENGESTAGE_RESET_TIME_MASSEGE": "已达到通关次数上限。\n\n截至{0}，每天{1}重置通关次数。\n※{2}维护完成后若新增关卡，通关次数也将重置。",
     "WORLD_DUNGEON_CHALLENGESTAGE_RESET_WEEK_MASSEGE": "已达到通关次数上限。\n\n通关次数将于{0} {1}重置。",

@@ -160,10 +160,10 @@
   const timeUnits = { 日: 'timeDay', 時間: 'timeHour', 時: 'timeHour', 分: 'timeMinute', 秒: 'timeSecond' };
 
   function translateEventCountdown(source) {
-    const countdown = /^あと[ 　]*((?:[0-9０-９]+(?:日|時間|時|分|秒)[ 　]*)+)(?:([0-9０-９]{1,2}[/／][0-9０-９]{1,2})[ 　]*(メンテナンスまで|に勲章報酬リセット))?$/u.exec(source);
+    const countdown = /^あと[ 　]*((?:[0-9０-９]+[ 　]*(?:日|時間|時|分|秒)[ 　]*)+)(?:([0-9０-９]{1,2}[/／][0-9０-９]{1,2})[ 　]*(メンテナンスまで|に勲章報酬リセット))?$/u.exec(source);
     if (!countdown) return undefined;
     const [, duration, date, end] = countdown;
-    const remaining = duration.replace(/([0-9０-９]+)(日|時間|時|分|秒)[ 　]*/gu,
+    const remaining = duration.replace(/([0-9０-９]+)[ 　]*(日|時間|時|分|秒)[ 　]*/gu,
       (_, amount, unit) => amount + (ns.api.template(timeUnits[unit]) ?? unit));
     const notice = !date ? "" : end === "メンテナンスまで" ? ns.api.template("countdownMaintenance", date) : ns.api.template("countdownMedalReset", date);
     const prefix = ns.api.template('countdownPrefix');
