@@ -1,0 +1,199 @@
+{
+  "flowerMemory": {
+    "sort": {
+      "FM_SORT_TYPE_GET_ASC": "入手时间（最早）",
+      "FM_SORT_TYPE_GET_DESC": "入手时间（最新）",
+      "FM_SORT_TYPE_POSSESSION_ASC": "持有数量（升序）",
+      "FM_SORT_TYPE_POSSESSION_DESC": "持有数量（降序）",
+      "FM_SORT_TYPE_REARITY_ASC": "稀有度（升序）",
+      "FM_SORT_TYPE_REARITY_DESC": "稀有度（降序）",
+      "FM_SORT_TYPE_LEVEL_ASC": "等级（升序）",
+      "FM_SORT_TYPE_LEVEL_DESC": "等级（降序）",
+      "FM_SORT_TYPE_HP_ASC": "生命值（升序）",
+      "FM_SORT_TYPE_HP_DESC": "生命值（降序）",
+      "FM_SORT_TYPE_OVERLIMIT_STEP_ASC": "解放阶段（升序）",
+      "FM_SORT_TYPE_OVERLIMIT_STEP_DESC": "解放阶段（降序）",
+      "FM_SORT_TYPE_TOTAL_POWER_ASC": "综合战力（升序）",
+      "FM_SORT_TYPE_TOTAL_POWER_DESC": "综合战力（降序）",
+      "FM_SORT_TYPE_OFFENSE_ASC": "攻击力（升序）",
+      "FM_SORT_TYPE_OFFENSE_DESC": "攻击力（降序）",
+      "FM_SORT_TYPE_DEFENCE_ASC": "防御力（升序）",
+      "FM_SORT_TYPE_DEFENCE_DESC": "防御力（降序）"
+    },
+    "filterTitles": {
+      "レアリティ": "稀有度",
+      "装備": "装备状态",
+      "メモリー解放段階": "记忆解放阶段",
+      "ロック": "锁定状态"
+    },
+    "filterLabels": {},
+    "filterTextures": {
+      "all_off.png": "全部",
+      "star_6_off.png": "★★★★★★",
+      "star_5_off.png": "★★★★★",
+      "star_4_off.png": "★★★★",
+      "star_3_off.png": "★★★",
+      "equipment_off.png": "已装备",
+      "non_equipment_off.png": "未装备",
+      "memory_limit_step_00_off.png": "未解放",
+      "memory_limit_step_01_off.png": "解放 1 阶",
+      "memory_limit_step_02_off.png": "解放 2 阶",
+      "memory_limit_step_03_off.png": "解放 3 阶",
+      "memory_limit_step_04_off.png": "解放 4 阶",
+      "lock_There_off.png": "已锁定",
+      "lock_none_off.png": "未锁定"
+    }
+  },
+  "characterQuest": {
+    "sort": {
+      "GET_DESC": "入手时间（最新）",
+      "GET_ASC": "入手时间（最早）",
+      "RARE_ASC": "稀有度（升序）",
+      "RARE_DESC": "稀有度（降序）",
+      "CLEAR_ASC": "未全部通关优先",
+      "CLEAR_DESC": "全部通关优先",
+      "BOOKNO_ASC": "图鉴编号（升序）",
+      "BOOKNO_DESC": "图鉴编号（降序）",
+      "JAPANESE_SYLLABARY": "五十音顺"
+    },
+    "filterTitles": {
+      "レアリティ": "稀有度",
+      "属性": "属性",
+      "国家": "所属国家",
+      "進化開花覚醒": "养成阶段",
+      "クリア状況": "通关情况",
+      "所持": "持有状态"
+    },
+    "filterLabels": {
+      "斬属性": "斩击",
+      "打属性": "打击",
+      "突属性": "突刺",
+      "魔属性": "魔法",
+      "ブロッサムヒル": "茂盛之丘",
+      "リリィウッド": "百合树",
+      "バナナオーシャン": "香蕉海洋",
+      "ベルガモットバレー": "香柠檬谷",
+      "ウィンターローズ": "冬之蔷薇",
+      "ロータスレイク": "莲花湖",
+      "その他": "其他",
+      "覚醒状態\n※能力のみ以外": "已觉醒\n完整觉醒",
+      "覚醒状態\n※能力のみ": "已觉醒\n仅能力",
+      "覚醒あり\n※能力のみ以外": "实装觉醒\n完整觉醒",
+      "覚醒あり\n※能力のみ": "实装觉醒\n仅能力",
+      "所持している": "已持有",
+      "所持していない": "未持有"
+    },
+    "filterTextures": {
+      "all_off.png": "全部",
+      "before_evolution_off.png": "未进化",
+      "evolved_off.png": "已进化",
+      "flowering_already_nouryokunomi_igai_off.png": "已开花\n完整开花",
+      "flowering_nouryokunomi_igai_off.png": "实装开花\n完整开花",
+      "quest_completed_all_off.png": "全部通关",
+      "quest_incomplete_off.png": "尚无通关记录",
+      "quest_not_cleared_off.png": "持有角色\n任务未全通关",
+      "level_ten_not_cleared_off.png": "Lv.10 任务未通关",
+      "level_thirty_not_cleared_off.png": "Lv.30 任务未通关",
+      "evolution_already_not_cleared_off.png": "进化任务未通关",
+      "flowering_already_not_cleard_off.png": "开花任务未通关"
+    },
+    "filterOptions": {
+      "FLOWERING_PERFORMANCE_ONLY_ALREADY": "已开花\n仅能力",
+      "FLOWERING_PERFORMANCE_ONLY": "实装开花\n仅能力"
+    }
+  },
+  "storage": {
+    "sort": {
+      "KIND": "按素材种类",
+      "RARE_ASC": "稀有度（升序）",
+      "RARE_DESC": "稀有度（降序）"
+    },
+    "filterTitles": {
+      "種類": "素材种类"
+    },
+    "filterLabels": {
+      "強化霊": "强化灵",
+      "進化竜": "进化龙",
+      "アンプルゥ": "灵兽",
+      "開花素材": "开花素材",
+      "覚醒竜": "觉醒龙",
+      "オキタエール": "装备强化灵",
+      "指輪オキタエール": "戒指强化灵",
+      "腕輪オキタエール": "手镯强化灵",
+      "首飾りオキタエール": "项链强化灵",
+      "耳飾りオキタエール": "耳饰强化灵",
+      "コダイバナの記憶花": "古代花的记忆花",
+      "イロドール": "花之记忆强化灵"
+    },
+    "filterTextures": {
+      "all_off.png": "全部",
+      "okitaeru_dedicated_equipment_off.png": "专属装备强化灵"
+    }
+  },
+  "whaleCruiser": {
+    "sort": {
+      "DEVELOPED_OLD": "开发时间（最早）",
+      "DEVELOPED_NEW": "开发时间（最新）",
+      "COMPREHENSIVE_ASC": "综合战力（升序）",
+      "COMPREHENSIVE_DESC": "综合战力（降序）",
+      "JAPANESE_SYLLABARY": "五十音顺",
+      "OFFENSE_ASC": "攻击力（升序）",
+      "OFFENSE_DESC": "攻击力（降序）",
+      "DEFENSE_ASC": "防御力（升序）",
+      "DEFENSE_DESC": "防御力（降序）",
+      "HP_ASC": "生命值（升序）",
+      "HP_DESC": "生命值（降序）"
+    },
+    "filterTitles": {
+      "開発状況": "开发状态",
+      "属性": "属性",
+      "スキルタイプ": "技能类型"
+    },
+    "filterLabels": {
+      "開発済み": "已开发",
+      "開発可能": "可开发",
+      "開発不可": "不可开发",
+      "斬属性": "斩击",
+      "打属性": "打击",
+      "突属性": "突刺",
+      "魔属性": "魔法",
+      "無属性": "无属性",
+      "単体スキル": "单体技能",
+      "2体スキル": "双目标技能",
+      "複数回スキル": "多段技能",
+      "全体スキル": "全体技能"
+    },
+    "filterTextures": {
+      "all_off.png": "全部"
+    }
+  },
+  "formation": {
+    "automatic_organization": {
+      "sort/sort_totalpower_descending_off.png": "综合战力优先",
+      "sort/sort_totalpower_equality_off.png": "均衡各队战力",
+      "sort/sort_offense_order_off.png": "攻击力优先",
+      "sort/sort_defense_order_off.png": "防御力优先",
+      "sort/sort_HP_order_off.png": "生命值优先",
+      "sort/sort_speed_order_off.png": "移动力优先",
+      "sort/sort_blossom_hill_off.png": "茂盛之丘",
+      "sort/sort_lily_wood_off.png": "百合树",
+      "sort/sort_banana_ocean_off.png": "香蕉海洋",
+      "sort/sort_bergamot_valley_off.png": "香柠檬谷",
+      "sort/sort_winter_rose_off.png": "冬之蔷薇",
+      "sort/sort_lotus_lake_off.png": "莲花湖",
+      "sort/sort_slash_off.png": "斩属性编队",
+      "sort/sort_blow_off.png": "打属性编队",
+      "sort/sort_stab_off.png": "突属性编队",
+      "sort/sort_magic_off.png": "魔属性编队",
+      "sort/sort_none_off.png": "无属性编队"
+    },
+    "automatic_equipment": {
+      "sort/sort_rarity_off.png": "稀有度优先",
+      "sort/sort_level_off.png": "等级优先",
+      "sort/sort_totalpower_descending_off.png": "综合战力优先",
+      "sort/sort_HP_order_off.png": "生命值优先",
+      "sort/sort_offense_order_off.png": "攻击力优先",
+      "sort/sort_defense_order_off.png": "防御力优先"
+    }
+  }
+}

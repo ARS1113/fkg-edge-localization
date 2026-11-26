@@ -1,0 +1,369 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import vm from "node:vm";
+
+const root = new URL("../", import.meta.url);
+const read = name => readFileSync(new URL(name,root),"utf8").replace(/^\uFEFF/u,"");
+const parse = name => JSON.parse(read(name));
+const catalogRoot = "locales/zh-CN/";
+const folders = Object.fromEntries([["ui","ui and others"],["skills","skills"],["characters","characters"]].map(([key,dir]) => [
+  key,{json:Object.fromEntries(readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json")).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
+]));
+for (const dir of ["character story","main and event story"]) {
+  folders[dir] = readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".bin"));
+}
+const baseline = parse("tools/baseline-inventory.json");
+for (const file of baseline.files.filter(file=>file.path.endsWith(".bin"))) {
+  const bytes = readFileSync(new URL(file.path,root));
+  assert.equal(bytes.length,file.size,file.path);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),file.sha256,file.path);
+}
+assert.equal(baseline.files.filter(file=>file.path.endsWith(".json")).length,87);
+assert.equal(baseline.files.filter(file=>file.path.endsWith(".bin")).length,241);
+
+let rules = [];
+let failUpdate = false;
+let writes = 0;
+const dnr = {
+  getDynamicRules: async () => rules,
+  updateDynamicRules: async ({removeRuleIds,addRules}) => {
+    writes++;
+    if (failUpdate) throw new Error("simulated Edge update rejection");
+    rules = [...rules.filter(rule=>!removeRuleIds.includes(rule.id)), ...addRules];
+  },
+};
+const background = vm.createContext({console,chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
+vm.runInContext(read("background.js"),background,{filename:"background.js"});
+const catalog = background.buildCatalog(folders);
+assert.equal(catalog.characters.length,55);
+assert.equal(catalog.ui.entries["無効化"],"禁用");
+assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"伤害免疫");
+assert.equal(catalog.ui.normalizedBlocklist.length,24);
+await background.updateStoryRedirects(folders);
+assert.equal(rules.length,478);
+assert.equal(rules.filter(rule=>rule.condition.regexFilter).length,4);
+await background.updateStoryRedirects(folders);
+assert.equal(writes,1);
+const host = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
+const applies = (rule,url) => {
+  const {regexFilter,urlFilter} = rule.condition;
+  if (regexFilter) return new RegExp(regexFilter).test(url);
+  const exact = urlFilter.endsWith("|");
+  const text = urlFilter.slice(1,exact ? -1 : undefined);
+  return exact ? url === text : url.startsWith(text);
+};
+const named = "58f78ad40a234c0bfa88d955219f995e.bin";
+const storyPath = "assets/event/story/"+named;
+for (const suffix of ["","?v=sample"]) assert.equal(rules.filter(rule=>applies(rule,host+storyPath+suffix)).length,1);
+for (const url of [host+storyPath+".bak",host+"assets/event/story/other.bin?name="+named,host+"assets/event/story/prefix"+named,
+  host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
+  assert(!rules.some(rule=>applies(rule,url)),url);
+}
+const added = "1234567890abcdef1234567890abcdef.bin";
+const additional = {...folders,"character story":[...folders["character story"],added]};
+const previous = rules;
+failUpdate = true;
+await assert.rejects(background.updateStoryRedirects(additional),/注册失败/);
+assert.equal(rules,previous);
+failUpdate = false;
+await background.updateStoryRedirects(additional);
+for (const section of ["","chapter/new/"]) assert(rules.some(rule=>applies(rule,host+"assets/event/"+section+added+"?v=1")));
+await background.updateStoryRedirects(folders);
+assert(!rules.some(rule=>applies(rule,host+"assets/event/"+added)));
+const quotaFolders = {...folders,"character story":Array.from({length:1001},(_,i)=>i.toString(16).padStart(32,"0")+".bin")};
+const beforeQuota = rules;
+await assert.rejects(background.updateStoryRedirects(quotaFolders),/配额不足/);
+assert.equal(rules,beforeQuota);
+
+let periodic;
+let stopped = false;
+const handlers = new Map();
+const context = vm.createContext({
+  console,location:{origin:new URL(host).origin},document:{readyState:"complete"},
+  queueMicrotask,
+  setInterval(callback) { periodic=callback; return 1; },
+  clearInterval() { stopped=true; },
+  postMessage() {},
+  addEventListener(name,callback) {
+    if (!handlers.has(name)) handlers.set(name,[]);
+    handlers.get(name).push(callback);
+  },
+});
+vm.runInContext("window=globalThis",context);
+const manifest = parse("manifest.json");
+for (const file of manifest.content_scripts.filter(script=>script.world==="MAIN").flatMap(script=>script.js)) {
+  vm.runInContext(read(file),context,{filename:file});
+}
+const ns = context.__FKG_L10N__;
+const windowRef = vm.runInContext("window",context);
+const message = (type,data={}) => {
+  for (const handler of handlers.get("message")) handler({source:windowRef,origin:context.location.origin,data:{channel:"fkg-localization-v1",type,...data}});
+};
+const richSource = "<font color='red'>報酬</font>";
+const richTarget = "<font color='red'>奖励</font>";
+catalog.ui.htmlEntries[richSource] = richTarget;
+message("catalog",catalog);
+message("font-ready",{status:"loaded"});
+assert.equal(ns.api.transform("無効化"),"禁用");
+assert.equal(ns.api.transform("装備所持枠を増やしますか？"),"要扩充装备容量吗？");
+assert.equal(ns.api.transform("あと11日"),"剩11天");
+assert.equal(ns.api.translateWhaleText('未収録の説明'),'未収録の説明');
+assert.equal(ns.api.transform("無効化",false,false,false,"original"),"無効化");
+assert.equal(ns.state.catalog.ui.normalizedEntries.has("団長名:"),false);
+
+const data = {};
+class MasterData {
+  static get Instance() { return data; }
+  SetMasterData() {
+    data.MasterCharacterList = {DataList:[]};
+    data.MasterCharacterTextResourceList = {};
+    data.MasterBattleSkillDataList = {};
+    data.MasterItemList = {DataList:[]};
+  }
+  setLoginMasterData() {
+    data.MasterSkinCharacterList = {DataList:[]};
+    data.MasterPaymentList = {DataList:[]};
+    data.MasterPaymentItemPackList = {DataList:[]};
+    data.MasterPaymentBonusList = {DataList:[]};
+  }
+}
+class Layouter {
+  constructor() { this._layoutName = "header"; }
+  getText() { return this.field ??= {}; }
+  getAutoCenteringText(key) { return this.getText(key); }
+}
+class SceneDialogMessage {
+  onLayouterComplete() { return this.message; }
+}
+function textStyle(fontFamily = "migmix1M") {
+  return {fontFamily,fontWeight:"normal",fontSize:20,clone() { return {...this}; }};
+}
+class PixiText {
+  constructor(text="",style=textStyle()) { this._text=text; this._style=style; }
+  get text() { return this._text; }
+  set text(value) { this._text=value; this.dirty=true; }
+  updateText() { this.drawnStyle=this._style; return this._text; }
+}
+class MultiStyleText extends PixiText {
+  constructor(text,styles) { super(text); this.styles=styles; }
+  set styles(styles) { this.textStyles=styles; this._style=textStyle(styles.default.fontFamily); this.dirty=true; }
+  getFontString(style) { return style.fontFamily; }
+  updateText() {
+    this.drawnFont=this.getFontString(this.textStyles.default);
+    this.drawnTagFont=this.getFontString(this.textStyles.style_0);
+    return this._text;
+  }
+}
+
+const red = "<font color='#ff0000'>";
+const layoutPrefix = '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EMBEDFONTS="0"><P ALIGN="CENTER">';
+const plainFont = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">';
+const templateFixture = {
+  WHALE_SKILL_ELEMENT_DESCRIPTION: "{0}属性のキャラから1人の攻撃力を変換し、敵単体に\nダメージを与える\n{1}属性の人数を多く編成するほど、発動率が上昇",
+  EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + plainFont
+    + "{0}<br>「{1}」に {2} BETしますか？<br><br><br>{3}所持数 {4} -> {5}</P></TEXTFORMAT>",
+  SHOP_POSSESSIONS_DIALOG: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + '<FONT SIZE="20">'
+    + "{0}を{1}消費して{2}を {3} 増加しますか？<br><br>{4} {5} -> {6}<br>{7}所持数 {8} -> {9}</P></TEXTFORMAT>",
+  STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE: '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont
+    + "{0}を" + red + " {1} </font>個 合成に使用しますか？<br><br><br><br><br><br> {2} 所持数 　{3} -> " + red + "{4}</font></P></TEXTFORMAT>",
+  GARDEN_SHOP_CONFIRM_MESSAGE: "{0}を購入しますか？",
+  GARDEN_SHOP_REQUIRE_POINT: "必要{0}数:{1}",
+  GARDEN_SHOP_POSSESSION_POINT: "所持{0}数:{1}",
+  GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE: "{0}(有償)所持数 {1} -> {2}\n{3}(無償)所持数 {4} -> {5}",
+  BOX_GACHA_NOTICE_MESSAGE_75: name => "<FONT>※イベントガチャのラインナップは、通常BOXが10種、<br />　無限にリセット可能なEX BOXが1種となります。<br />"
+    + "※イベントガチャは次のラインナップに進むとプレイに<br />　必要な『" + name + "』が多くなります。<br /></FONT>",
+  GIGANTIC_PEST_LOG_JOIN_LINE_1: name => '<FONT SIZE="12">' + name + "が</FONT>",
+  GIGANTIC_PEST_LOG_NUM_LINE_1: name => '<FONT SIZE="12">' + name + "が</FONT>",
+  STAGE_LOG_ADD_GOLD: amount => "ゴールドを<font color='#FFFF00'>" + amount + "</font>獲得",
+};
+
+const StringUtil = {
+  convertHtml(text,style) {
+    const hasHtmlTag = text.includes("<font");
+    return {
+      text:text.replace(/<font[^>]*>(.*?)<\/font>/gu,"<style_0>$1</style_0>"),
+      hasHtmlTag,
+      styles:{default:style,style_0:{fill:"red",fontFamily:style?.fontFamily}},
+    };
+  },
+  makeHTMLTextColor(text) { return text; },
+  substitute(text,...args) { return text.replace(/\{(\d+)\}/gu,(_,index)=>args[index]); },
+};
+const PixiTextUtil = {
+  calcWordWrap(value) { return value; },
+  getMysetSortButtonText() { return {text:"迎撃",style:{fontSize:18}}; },
+  textCentering() {},
+};
+context.PIXI = {Text:PixiText};
+context.MultiStyleText = MultiStyleText;
+context.root = {
+  masterdata:{MasterData},
+  scenes:{SceneDialogMessage},
+  scenedata:{SceneWorkRoom:{ItemListElement:class {}},SceneExchange:{ExchangeListElement:class {}}},
+  ui:{layout:{Layouter,BasicListParameter:{}}},
+  util:{StringUtil,PixiTextUtil},
+  consts:{layouts:{header:"header",garden_insect_detail:"garden_insect_detail"},components:{header:{textPlayerName:"playerName"},garden_insect_detail:{type:"type"}}},
+  TEXT:Object.assign(templateFixture,{SUPPORT_BY_HELP_USER:"{0}の援護部隊",FRIEND_REQUEST_ERROR_REQUESTED: name=>"既に"+name+"さんへ戦友申請済みです！"}),
+};
+const originalWrap = PixiTextUtil.calcWordWrap;
+const originalPreset = PixiTextUtil.getMysetSortButtonText;
+periodic();
+assert(stopped);
+const source = "本作品はフィクションです。\n実在の人物、団体、事件などに一切関係ありません。";
+const plain = new PixiText();
+const converted = StringUtil.convertHtml(source,plain._style);
+plain.text = converted.text;
+assert.equal(plain.updateText(false),"本作为虚构作品。\n与现实中的人物、团体和事件无关。");
+assert.equal(plain.drawnStyle.fontFamily,ns.api.chineseFont);
+assert.equal(plain.drawnStyle.fontWeight,"700");
+assert.equal(plain._style.fontFamily,"migmix1M");
+const other = new PixiText(converted.text);
+other.updateText(false);
+assert.equal(other.drawnStyle.fontFamily,"migmix1M");
+plain.text = "未収録の説明";
+plain.updateText(false);
+assert.equal(plain.drawnStyle.fontFamily,"migmix1M");
+
+const decorated = StringUtil.convertHtml(richSource,textStyle());
+const ownStyles = {default:{fontFamily:"migmix1M"},style_0:{fontFamily:"migmix1M",fill:"gold"}};
+const rich = new MultiStyleText(decorated.text,ownStyles);
+await Promise.resolve();
+assert.equal(rich.updateText(false),"<style_0>奖励</style_0>");
+assert.equal(rich.drawnFont,ns.api.chineseFont);
+assert.equal(rich.drawnTagFont,ns.api.chineseFont);
+assert.equal(rich.textStyles.style_0.fill,"gold");
+const unrelatedRich = new MultiStyleText(decorated.text,ownStyles);
+unrelatedRich.updateText(false);
+assert.equal(unrelatedRich.drawnFont,"migmix1M");
+assert.notEqual(PixiTextUtil.calcWordWrap,originalWrap);
+assert.notEqual(PixiTextUtil.getMysetSortButtonText,originalPreset);
+const copy = PixiTextUtil.getMysetSortButtonText(0,"のコピー");
+assert.equal(copy.text,"复制 迎撃");
+assert.equal(ns.getMeta(copy).literal,true);
+const layouter = new Layouter();
+const protectedName = layouter.getText("playerName");
+assert.equal(ns.getMeta(protectedName).literal,true);
+const beforeInstall = SceneDialogMessage.prototype.onLayouterComplete;
+ns.api.installShopConfirmations(context.root);
+ns.api.installClaimText(context.root);
+assert.equal(SceneDialogMessage.prototype.onLayouterComplete,beforeInstall);
+const dialog = Object.assign(new SceneDialogMessage(),{
+  message:"おめでとうございます\n戦友数上限増加 × 1\nが当選いたしました\n当選アイテムとGOGOルーレットプレイ報酬は\nプレゼントボックスからお受取りください",
+  _layouter:{getContainer:()=>undefined,getText:()=>({})},
+});
+assert.equal(dialog.onLayouterComplete(),dialog.message);
+const exactUserValue = "無効化";
+assert.equal(StringUtil.substitute(context.root.TEXT.SUPPORT_BY_HELP_USER,exactUserValue),exactUserValue+"的支援部队");
+assert.equal(context.root.TEXT.FRIEND_REQUEST_ERROR_REQUESTED(exactUserValue),"已经向"+exactUserValue+"发送过战友申请！");
+
+const substitute = (id, ...args) => StringUtil.substitute(templateFixture[id], ...args);
+const flowerGem = "華霊石";
+assert.match(substitute("WHALE_SKILL_ELEMENT_DESCRIPTION", "斬", "斬"), /1 名 斩 属性角色/u);
+const stored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9);
+assert.match(stored, /要用「华灵石」/u);
+assert.equal((stored.match(/<br>/gu) ?? []).length, 6);
+ns.api.otherEntityText.add(flowerGem);
+assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /「華霊石」/u);
+ns.api.otherEntityText.delete(flowerGem);
+ns.api.untranslatedSkinText.add(ns.api.skinTextKey(flowerGem));
+assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /「華霊石」/u);
+ns.api.untranslatedSkinText.delete(ns.api.skinTextKey(flowerGem));
+const horse = "華霊石$&{2}";
+const wanted = red + "3</font>";
+const bet = substitute("EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE", "", horse, wanted, red + flowerGem + "</font>", 12, 9);
+assert.match(bet, /「華霊石\$&\{2\}」/u);
+assert(bet.includes(wanted));
+assert(bet.includes(red + "华灵石</font>"));
+assert.equal(ns.api.isTemplateOutput(bet), true);
+assert.equal(StringUtil.convertHtml(bet, textStyle()).styles.default.fontFamily, ns.api.chineseFont);
+const capacity = StringUtil.substitute(" " + templateFixture.SHOP_POSSESSIONS_DIALOG,
+  flowerGem, wanted, "装備所持枠", 5, "装備所持枠", 200, 205, flowerGem, 19, 16);
+assert.match(capacity, /^ <FONT.*要消耗华灵石 .*扩充装备容量 5 格/u);
+assert.match(capacity, /装备容量 200 → 205<br>华灵石 持有量 19 → 16/u);
+
+const gardener = "スゴウデ庭師への依頼状";
+assert.equal(substitute("GARDEN_SHOP_REQUIRE_POINT", gardener, 2), "所需巧匠园丁委托书：2");
+assert.equal(substitute("GARDEN_SHOP_POSSESSION_POINT", gardener, 5), "巧匠园丁委托书持有量：5");
+const confirmation = "<font color='#000000'>" + substitute("GARDEN_SHOP_CONFIRM_MESSAGE", gardener)
+  + "\n" + substitute("GARDEN_SHOP_REQUIRE_POINT", gardener, 2) + "\n" + gardener + "所持数 5 -> 3</font>\n"
+  + red + substitute("GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE", gardener, 1, 1, gardener, 4, 2) + "</font>";
+const localConfirmation = ns.api.translateGardenConfirmation(confirmation);
+assert.match(localConfirmation, /购买.*巧匠园丁委托书.*\n所需巧匠园丁委托书：2\n巧匠园丁委托书 持有量 5 → 3/u);
+assert.match(localConfirmation, /付费巧匠园丁委托书 持有量 1 → 1\n免费巧匠园丁委托书 持有量 4 → 2/u);
+assert.equal(ns.api.translateGardenConfirmation("<font color='#000000'>道具不足\n所需道具：2</font>"), undefined);
+
+const insect = new Layouter();
+insect._layoutName = "garden_insect_detail";
+const species = insect.getText("type");
+assert.equal(ns.getMeta(species).scope.translate("ガ"), "蛾");
+assert.equal(ns.getMeta(species).scope.translate("カ"), "蚊");
+assert.equal(ns.api.transform("ガ"), "ガ");
+assert.equal(ns.api.transform("カ"), "カ");
+
+for (const [original, expected] of [
+  ["<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>", "连 1 个可选素材都没有"],
+  [red + "※+8以上の装備が含まれています</font>", "强化至 +8 或更高的装备"],
+  ["スタミナ　13　->　" + red + "5</font>", "体力　13　→　"],
+  ["探索回数　1　->　" + red + "5</font>", "探索次数　1　→　"],
+  ["スキップチケット　3　->　" + red + "1</font>", "扫荡券　3　→　"],
+  ["賭けた華霊石の数：" + red + "2</font>個\n華霊石の払い戻し数：" + red + "5</font>個", "「华灵石」返还量："],
+  ["華霊石所持数4 -> " + red + "2</font>", "华灵石 持有量 4 → "],
+  ["華霊石必要供託数 " + red + "2</font>", "华灵石 所需押注量 "],
+  ["次戦に進むには、再度華霊石を" + red + "2</font>個賭ける必要があります。\n\n"
+    + "また、次戦の華霊石の賭け数に対する勝利時の払い戻し\n倍率は" + red + "2.5倍</font>になります。\n\n"
+    + "なお、次戦に敗北した場合はこれまでの\n勝ち分の華霊石をすべて失います。", "若下一局获胜，返还的「华灵石」为"],
+]) {
+  const translated = ns.api.translateRichSource(original);
+  assert(translated.includes(expected), translated);
+  assert(ns.api.sameTags(translated, original));
+  assert.equal(ns.api.numbers(translated), ns.api.numbers(original));
+}
+const box = templateFixture.BOX_GACHA_NOTICE_MESSAGE_75(gardener);
+assert.match(box, /10 种普通奖池.*1 种可无限重置/u);
+assert.match(box, /「巧匠园丁委托书」数量会增加/u);
+assert.match(templateFixture.BOX_GACHA_NOTICE_MESSAGE_75("未収録の品"), /「未収録の品」/u);
+assert.equal(templateFixture.GIGANTIC_PEST_LOG_JOIN_LINE_1("が"), '<FONT SIZE="12">が</FONT>');
+assert.equal(templateFixture.GIGANTIC_PEST_LOG_NUM_LINE_1(flowerGem), '<FONT SIZE="12">華霊石</FONT>');
+assert.equal(templateFixture.STAGE_LOG_ADD_GOLD(123), "获得金币 <font color='#FFFF00'>123</font>");
+// Exercise the original-gacha path without changing the active in-game selection.
+const gachaMode = ns.state.gachaTextMode;
+ns.state.gachaTextMode = () => "original";
+assert.match(substitute("GARDEN_SHOP_REQUIRE_POINT", gardener, 2), /^必要/u);
+assert.match(templateFixture.BOX_GACHA_NOTICE_MESSAGE_75(gardener), /イベントガチャ/u);
+assert.equal(ns.api.translateRichSource("スタミナ　13　->　" + red + "5</font>"), "スタミナ　13　->　" + red + "5</font>");
+ns.state.gachaTextMode = gachaMode;
+
+const goldSuffix = '</FONT></P></TEXTFORMAT>';
+const pestPrefix = '<FONT SIZE="12"></FONT><TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EMBEDFONTS="0">';
+const yellow = '<FONT SIZE="12" LETTERSPACING="0" KERNING="0" COLOR="#FFFF00">';
+assert.equal(ns.api.translateRichSource(pestPrefix + yellow + "3匹</FONT>討伐!</P></TEXTFORMAT>"),
+  pestPrefix + "击败了 " + yellow + "3</FONT> 只！</P></TEXTFORMAT>");
+const redCount = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0"  COLOR="#ff0000" >';
+const summon = '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont + "「華霊石」を「" + redCount + "4</FONT>」消費して<br>"
+  + "進化・開花を召喚しますか？<br><br><br><br>「華霊石」所持数 10 -> " + redCount + "6</FONT><br><br>" + goldSuffix;
+const localSummon = ns.api.translateRichSource(summon);
+assert(localSummon.includes("消耗 " + redCount + "4</FONT> 个「华灵石」，<br>召唤「"));
+assert(localSummon.includes("「华灵石」持有量 10 → " + redCount + "6</FONT>"));
+assert(ns.api.sameTags(summon, localSummon));
+const noMaterial = "選択できる素材がありません\n<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>";
+assert.match(ns.api.translateRichSource(noMaterial), /^没有可选素材。\n<font color='0xFF0000'>原因：连 1 个可选素材都没有。/u);
+const refineWarning = red + "※+8以上の装備が含まれています</font>";
+const refine = layoutPrefix + plainFont.replace('SIZE="20"', 'SIZE="16"')
+  + "華霊石を " + red + "4</font> 使用して、華霊石を " + red + "1</font> 精製しますか？<br>"
+  + "華霊石に精製した装備はうしなわれます<br>" + refineWarning
+  + '<br><font size="14">※1度に大量の精製を行うと、完了まで時間がかかる場合があります    </font>'
+  + "<br><br><br><br><br>華霊石所持数 12 -> " + red + "8</font></P></TEXTFORMAT>";
+const localizedRefine = ns.api.translateRichSource(refine);
+assert.match(localizedRefine, /<font color='#ff0000'>※所选素材中含有强化至 \+8 或更高的装备。<\/font>/u);
+assert(ns.api.sameTags(refine, localizedRefine));
+
+const master = new MasterData();
+assert.equal(ns.state.entityReady,false);
+master.SetMasterData();
+assert.equal(ns.state.entityReady,true);
+assert.equal(ns.state.skinReady,false);
+master.setLoginMasterData();
+assert.equal(ns.state.skinReady,true);
+assert.equal(ns.api.translateBattleSkillDescription("無効化"),"伤害免疫");
+console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

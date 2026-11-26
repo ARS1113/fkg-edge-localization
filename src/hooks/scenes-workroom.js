@@ -1,0 +1,256 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+
+  function installBookProfile(game) {
+    const prototype = game.scenes?.WorkRoomBookProfileListParameter?.prototype;
+    const listName = game.consts?.components?.workroom_book_profile_detail?.list;
+    if (typeof prototype?.createBase !== "function" || ns.hasPatch(prototype, "installBookProfile")) return;
+    const original = prototype.createBase;
+    prototype.createBase = function (layout, ...args) {
+      const row = original.call(this, layout, ...args);
+      const profile = this.masterCharacterTextProfileData;
+      const text = row?.children?.find((child) => child instanceof window.PIXI.Text && child.text === profile?.detail);
+      if (!text) return row;
+      if (profile.titleTypeId === 1) ns.ensureMeta(text).bookProfile = true;
+      const list = layout?.getListView?.(listName);
+      const width = list?.getIconW() - 24;
+      const height = list?.getIconH() - text.y - 8;
+      if (width > 0 && height > 0) ns.ensureMeta(text).bounds = [width, height];
+      text.dirty = true;
+      return row;
+    };
+    ns.markPatched(prototype, "installBookProfile");
+  }
+
+  function installMaterialStorage(game) {
+    ns.patchProto(game?.scenedata?.SceneKnight?.RightSpaceEquipMaterial, "setItemDescriptionText", "material-storage:setItemDescriptionText", (original) => function (source) {
+      const item = this.localData?.thisMasterItemData;
+      // The character-material branch leaves the description empty for some categories.
+      if (typeof source !== "string" || !source.trim()) {
+        const data = game.masterdata?.MasterData?.Instance;
+        const id = this.localData?.MasterItemID;
+        const memoryMaterial = id == null ? undefined : data?.master_flower_memory_materials?.getByitemId?.(id);
+        source = [item?.MasterEquipDescription, memoryMaterial?.description, item?.Description]
+          .find((value) => typeof value === "string" && value.trim()) ?? "";
+      }
+      const field = this.getText("Description");
+      const width = field?.style?.wordWrapWidth;
+      if (!ns.state.catalog || !(width > 0) || ns.api.transform(source) === source) return original.call(this, source);
+      // Fit the translated description without letting the game's Japanese wrapping
+      // split the original string before the dictionary lookup.
+      ns.ensureMeta(field).wrapWidth = width;
+      field.visible = true;
+      field.text = source;
+      field.dirty = true;
+    });
+  }
+
+  function installItemTextLayout(game) {
+    const util = game?.util?.PixiTextUtil;
+    const itemRow = game?.scenedata?.SceneWorkRoom?.ItemListElement;
+    const exchangeRow = game?.scenedata?.SceneExchange?.ExchangeListElement;
+    if (!itemRow || !exchangeRow ||
+        typeof util?.calcWordWrap !== "function" || ns.hasPatch(util, "installItemTextLayout")) return;
+
+
+    const setBounds = (field, bounds) => {
+      if (ns.getMeta(field).bounds === bounds) return;
+      if (bounds) ns.ensureMeta(field).bounds = bounds;
+      else ns.clearMeta(field, "bounds");
+      field.dirty = true;
+    };
+    ns.patchProto(exchangeRow, "insertLineFeedCode", "item-text-layout:insertLineFeedCode", (original) => function (source, ...args) {
+      if (!ns.state.catalog || typeof source !== "string" || !source.trim()) return original.call(this, source, ...args);
+      const item = this.exchangeData?.exchangeItemMasterData;
+      const category = item?.ItemCategoryID?.toInt?.();
+      const description = (category === 30 || category === 100) && item.strName &&
+          ns.api.getItemTranslation(item.strName) && item.Description?.trim() ?
+        source.replace(/と(?:キャラクター|装備品)を交換できます(?=[。]?$)/u, "と素材アイテムを交換できます") : source;
+      return ns.api.transform(description, false) !== description ? description : original.call(this, source, ...args);
+    });
+    const exchange = game.scenedata.SceneExchange;
+    for (const [detail, bounds] of [
+      [exchange.ExchangeCharaSideDetail, [295, 120]],
+      [exchange.ExchangeEquipSideDetail, [294, 160]],
+      [exchange.ExchangeFlowerMemoryEquipSideDetail, [294, 160]],
+    ]) {
+      ns.patchProto(detail, "show", "item-text-layout:show", (original) => function (...args) {
+        const name = this.exchangeData?.exchangeItemMasterData?.strName;
+        const field = this.getText?.("Description");
+        if (field) setBounds(field, ns.state.catalog && name && ns.api.getItemTranslation(name) ? bounds : undefined);
+        return original.apply(this, args);
+      });
+    }
+
+    let creatingItemRow = false;
+    ns.patchProto(itemRow, "createBase", "item-text-layout:createBase", (original) => function (...args) {
+      const previous = creatingItemRow;
+      creatingItemRow = true;
+      try {
+        const row = original.apply(this, args);
+        const name = row?.getChildByName?.(game.ui.layout.BasicListParameter.TEXT_MAIN);
+        const width = row?.texture?.orig?.width;
+        if (name && width > 32) setBounds(name, [width - 32, 30]);
+        return row;
+      } finally {
+        creatingItemRow = previous;
+      }
+    });
+    const wrap = util.calcWordWrap;
+    util.calcWordWrap = function (field, ...args) {
+      if (field && creatingItemRow) setBounds(field, [140, 72]);
+      const source = field?.text;
+      if (typeof source === "string" && !(ns.getMeta(field).literal !== undefined) &&
+          ns.api.translateBattleSkillField(source, ns.getMeta(field).skill) !== undefined) {
+        field.dirty = true;
+        return;
+      }
+      if (ns.state.catalog && field && (ns.getMeta(field).bounds !== undefined) && typeof source === "string" &&
+          source.trim() && ns.api.transform(source, false, false, (ns.getMeta(field).garden !== undefined)) !== source) {
+        // PIXI wraps the translation while the original string stays available for lookup.
+        field.dirty = true;
+        return;
+      }
+      return wrap.call(this, field, ...args);
+    };
+    ns.markPatched(util, "installItemTextLayout");
+  }
+
+  function setSkinShopText(field, translate) {
+    if (!field) return;
+    ns.ensureMeta(field).skin = { source: field.text, translate };
+    field.dirty = true;
+  }
+
+  function translateSkinShopPrice(source) {
+    if (ns.state.catalog) return ns.api.translatePattern(ns.api.normalize(source), ns.state.catalog.ui.compiledSkinPrices);
+  }
+
+  function installSkinShop(game) {
+    const fields = game?.consts?.components?.shop_skin_frame_big;
+    if (!fields) return;
+    ns.patchProto(game.scenedata?.SkinFrame, "onLoadCompleteLayout", "skin-shop:onLoadCompleteLayout", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const layout = this._layout;
+      if (!layout) return result;
+      const ownerField = layout.getText(fields.characterNameText);
+      const dressField = layout.getText(fields.skinNameText);
+      const owner = ownerField?.text;
+      const id = Number(this.masterSkinData?.ID);
+      const preserve = (_, source) => !ns.state.skinReady || ns.api.untranslatedSkinIds.has(id) ||
+        !ns.state.catalog.characters.some(({ baseName }) => baseName === owner) ? source : undefined;
+      setSkinShopText(ownerField, preserve);
+      setSkinShopText(dressField, preserve);
+      setSkinShopText(layout.getText(fields.itemNumText), (_, source) => translateSkinShopPrice(source));
+      const deadline = layout.getChildByName("limitedTimeText");
+      if (deadline) {
+        ns.ensureMeta(deadline).bounds = [272, 38, true];
+        deadline.dirty = true;
+      }
+      return result;
+    });
+  }
+
+  function installItemPackTitles(game) {
+    const convert = game?.util?.StringUtil;
+    if (!ns.state.catalog || typeof convert?.convertHtml !== "function") return;
+    const pack = game.scenedata?.SceneShopItemPack?.ItemPackBaseListParameter;
+    ns.patchProto(pack, "setText", "item-pack-titles:setText", (original) => function (...args) {
+      const schedule = this._masterPaymentItempackSchedule;
+      const source = schedule?.name;
+      const localizedPackTitle = ns.state.catalog.ui.skinShop?.packIds?.includes(Number(schedule?.packItemId));
+      if (!localizedPackTitle && ns.api.isSkinPackTitle(source) && [...this.getNormalIconDataList(), ...this.getBonusIconDataList()]
+        .some(({ itemId }) => ns.api.untranslatedSkinIds.has(Number(itemId)))) ns.api.keepSkinText(source);
+
+      const result = original.apply(this, args);
+      const title = this._nameText?.children.at(-1);
+      if (typeof source !== "string" || !title || !this._layout) return result;
+
+      const output = ns.state.skinReady || !ns.api.isSkinPackTitle(source) ? ns.api.transform(source, false) : source;
+      const curated = output !== source && localizedPackTitle;
+      const heading = curated ? output.replace(/<br\s*\/?>/giu, "\n")
+        .replace(/(联动纪念！)(?=\S)|(任命权礼包)(?=「)/u, "$1$2\n") : output;
+      const style = curated ? ns.api.useChineseFont(this._nameText.style.clone()) : this._nameText.style;
+      if (curated) style.lineHeight = Number(style.fontSize) + 2;
+      const label = convert.convertHtml(heading, style);
+      if (curated) ns.api.preserveRichTagMetrics(label);
+      title.text = label.text;
+      title.styles = label.styles;
+      if (ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) ns.ensureMeta(title).literal = true;
+      if (output !== source) ns.ensureMeta(title).localizedPopup = true;
+      title.dirty = true;
+      // The template's title box extends to y=97, but the first item icons start at y=87.
+      ns.api.placeConfirmationRows([title], 149, 38, 83, 258, this._layout, !curated);
+      return result;
+    });
+
+    ns.patchProto(game.scenes?.SceneDialogItempackDetails, "setCaption", "item-pack-titles:setCaption", (original) => function (schedule, layer, ...args) {
+      const result = original.call(this, schedule, layer, ...args);
+      const source = schedule?.name;
+      const caption = layer?.children.at(-1)?.children.at(-1);
+      if (typeof source !== "string" || !caption?.style) return result;
+      const output = ns.api.transform(source, false);
+      const title = ns.api.stripTags(output).replace(/\s*\n\s*/gu, "") + " 详情";
+      if (output !== source && ns.state.catalog.ui.skinShop?.packIds?.includes(Number(schedule.packItemId))) {
+        setSkinShopText(caption, () => title);
+      } else {
+        caption.text = title;
+        ns.ensureMeta(caption).literal = true;
+        ns.api.useChineseFont(caption.style);
+      }
+      caption.dirty = true;
+      ns.api.placeConfirmationRows([caption], 0, -10, 25, 600);
+      return result;
+    });
+  }
+
+  function installFlowerMemoryBook(game) {
+    ns.patchProto(game?.scenes?.SceneWorkRoomFlowerMemoryDetail, "updateTextScrollView", "flower-memory-book:updateTextScrollView", (original) => function (...args) {
+      const field = this._flavorText;
+      const width = this._flavorTextContainer?.width;
+      if (field && width > 24 && ns.getMeta(field).wrapWidth !== width - 20) {
+        ns.ensureMeta(field).wrapWidth = width - 20;
+        field.dirty = true;
+      }
+      return original.apply(this, args);
+    });
+  }
+
+  function installExchangeSourceText(game) {
+    const scene = game?.scenes?.SceneExchange;
+    const labelName = game?.consts?.components?.exchange_lineup_base?.Text2;
+    if (!labelName) return;
+    const nativeText = new WeakMap();
+    const bounds = [401, 29, true];
+    ns.patchProto(scene, "updateExchangeItemSource", "exchange-source-text:updateExchangeItemSource", (original) => function (...args) {
+      const layout = this._layouter;
+      const label = layout?.children.find((field) => field.name === labelName && !field.textStyles);
+      if (!ns.state.catalog || !label) return original.apply(this, args);
+
+      if (nativeText.has(label)) {
+        label.text = nativeText.get(label);
+        nativeText.delete(label);
+        ns.clearMeta(label, "bounds");
+      }
+      let source = this.changeTextExchangeItem();
+      if (typeof source === "string" && game.system?.Platform?.gamePlatform?.isFreeChargeMoneyPriorityUse) {
+        source = source.replace("有償", "無償");
+      }
+      const known = typeof source === "string" && ns.state.catalog.ui.entries[ns.api.normalize(source)];
+      const previous = new Set(layout.children);
+      const result = original.apply(this, args);
+      if (!known || /[<>\n]/u.test(known)) return result;
+      const rich = layout.children.find((field) => field.name === labelName && !previous.has(field));
+      if (!rich) return result; // The original scene may intentionally hide the hint.
+      layout.removeChild(rich);
+      rich.destroy();
+      nativeText.set(label, label.text);
+      ns.ensureMeta(label).bounds = bounds;
+      label.text = source;
+      label.dirty = true;
+      return result;
+    });
+  }
+  Object.assign(ns.api, { installBookProfile, installMaterialStorage, installItemTextLayout, setSkinShopText, translateSkinShopPrice, installSkinShop, installItemPackTitles, installFlowerMemoryBook, installExchangeSourceText });
+})();

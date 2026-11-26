@@ -1,0 +1,306 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+
+  function getMissionEntry(source) {
+    const key = ns.api.compact(source.normalize("NFKC"));
+    return ns.state.catalog.ui.missions.entries.get(key) ?? ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key);
+  }
+
+  function translateMissionText(source) {
+    const key = ns.api.compact(source.normalize("NFKC"));
+    const reset = /^(.+)\(月曜(\d+)時リセット\)$/u.exec(key);
+    const body = reset?.[1] ?? key;
+    const translated = getMissionEntry(reset ? body : ns.api.normalize(source)) ??
+      ns.api.translatePattern(body, ns.state.catalog.ui.compiledMissionPatterns);
+    const output = reset && translated ? ns.api.template("weeklyMissionReset", translated, reset[2]) : translated;
+    return output && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : source;
+  }
+
+  function translateMissionRewardName(source, requireItemEntry = false) {
+    const key = ns.api.compact(source.normalize('NFKC'));
+    if (requireItemEntry && !ns.state.entityReady) return source;
+    if (requireItemEntry && ns.api.otherEntityText.has(source) && !ns.api.isExplicitCharacterText(source) &&
+        !Object.hasOwn(ns.state.catalog.ui.materialEntries,source) && !Object.hasOwn(ns.state.catalog.ui.giftEntries,source)) return source;
+    const output = ns.state.catalog.ui.missions.rewards.get(key) ?? ns.api.getItemTranslation(source) ??
+      ns.state.catalog.character.nameLabels.get(key) ?? ns.state.catalog.character.normalizedEntries.get(key) ??
+      (requireItemEntry ? undefined : ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key));
+    return typeof output === "string" && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : source;
+  }
+
+  function rewardNeedsExplicitName(game, item, reward) {
+    const types = game.net?.constant?.Common;
+    const category = Number(item?.ItemCategoryID?.toInt?.() ?? item?.ItemCategoryID ?? reward?.itemCategoryId);
+    return !types || item?.isCharacter?.() || !Number.isFinite(category) ||
+      category === types.ITEM_CATEGORY_ID_CHARACTER || category === types.ITEM_CATEGORY_ID_EQUIPMENT;
+  }
+
+  function translateGameRewardName(game, value, itemId) {
+    const source = ns.api.normalize(value);
+    const master = game.masterdata?.MasterData?.Instance?.MasterItemList;
+    if (itemId !== undefined) {
+      return translateMissionRewardName(source, rewardNeedsExplicitName(game, master?.Get?.(itemId)));
+    }
+    const list = master?.DataList;
+    if (!Array.isArray(list) || !list.length) return translateMissionRewardName(source, true);
+    let index = ns.api.rewardItemNames.get(list);
+    if (index?.length !== list.length) {
+      const names = new Map();
+      for (const item of list) {
+        if (typeof item?.strName !== "string") continue;
+        const name = ns.api.normalize(item.strName);
+        names.set(name, names.get(name) === true || rewardNeedsExplicitName(game, item));
+      }
+      index = { length: list.length, names };
+      ns.api.rewardItemNames.set(list, index);
+    }
+    return translateMissionRewardName(source, index.names.get(source) !== false);
+  }
+
+  function translateRewardLine(source, nameOf) {
+    const line = ns.api.normalize(source);
+    if (line === "----以下はプレゼントボックスに含まれません----") return ns.api.template("rewardDirect");
+    const points = /^本日のデイリークエストポイント\s*[:：]\s*([\d,]+)$/u.exec(line);
+    if (points) return ns.api.template("dailyQuestPoints", points[1]);
+    const reward = /^(.+?)\s+([x×XｘＸ]|[:：])\s*([\d,]+)$/u.exec(line);
+    if (!reward) return source;
+    const [, name, separator, amount] = reward;
+    const label = name === "戦友数上限増加" ? ns.api.template("friendSlot") : nameOf(name);
+    return label + (/[:：]/u.test(separator) ? "：" : " × ") + amount;
+  }
+
+  function translateClaimMessage(game, value) {
+    if (typeof value !== "string") return undefined;
+    const source = ns.api.normalize(value);
+    const prize = /^おめでとうございます\n([^\n]+)\nが当選いたしました\n当選アイテムとGOGOルーレットプレイ報酬は\nプレゼントボックスからお受取りください$/u.exec(source);
+    if (prize) {
+      const reward = translateRewardLine(prize[1], (name) => translateGameRewardName(game, name));
+      return ns.api.template("rouletteWin", reward);
+    }
+    const quest = /^『([\s\S]+?)』の達成\nおめでとうございます\n([\s\S]+)$/u.exec(source);
+    if (quest) {
+      const title = translateMissionText(quest[1]);
+      if (quest[2] === "報酬はプレゼントボックスよりお受け取りください\n一部アイテムは直接追加されました") {
+        return ns.api.template("missionComplete", title);
+      }
+      if (quest[2] === "本日のデイリークエストポイントは\n直接追加されました") {
+        return ns.api.template("missionCompleteDaily", title);
+      }
+    }
+    const character = /^『([\s\S]+?)』\nのクリア報酬として\n([^\n]+?)を(<font[^<>]*>[\d,]+<\/font>)個獲得しました\nプレゼントボックスよりお受け取りください$/iu.exec(source);
+    if (character) {
+      const [, title, name, amount] = character;
+      const questTitle = ns.state.catalog.character.normalizedEntries.get(ns.api.compact(title.normalize("NFKC"))) ?? title;
+      return ns.api.template("characterQuestReward", questTitle, translateGameRewardName(game, name), amount);
+    }
+    if (/^<TEXTFORMAT\b/u.test(source) && source.includes("戦友数の上限が") &&
+        source.includes("その他の報酬はプレゼントボックスよりお受け取りください")) {
+      return source.replace(/『([^<>]+?)』の達成/gu, (_, title) => ns.api.template("missionCompleteTitle", translateMissionText(title)))
+        .replace("おめでとうございます", ns.api.template("congratulations"))
+        .replace(/戦友数の上限が(\d+)枠追加されました/gu, ns.api.template("friendSlotAdded"))
+        .replace("その他の報酬はプレゼントボックスよりお受け取りください", ns.api.template("remainingRewardsInBox"));
+    }
+    return undefined;
+  }
+
+  function translateHeaderBoost(source) {
+    const labels = { ゴールド: ns.api.template("headerGold"), 団長経験値: ns.api.template("headerExp"), ラブメーターEXP: ns.api.template("headerLove") };
+    const boost = /^獲得(ゴールド|団長経験値|ラブメーターEXP)\s*(\d+(?:\.\d+)?)\s*倍$/u.exec(ns.api.normalize(source).normalize("NFKC"));
+    if (boost) return `${labels[boost[1]]}${boost[2]}倍`;
+    if (source === "強化獲得EXPアップ") return ns.api.template("headerUpgradeExp");
+    if (source === "強化大成功確率アップ") return ns.api.template("headerUpgradeSuccess");
+    return source;
+  }
+
+  function installClaimText(game) {
+    ns.patchProto(game.scenes?.Header, "onLayouterComplete", "claim-text:onLayouterComplete", (original) => function (...args) {
+      const result = original.apply(this, args);
+      // The 178x28 slot is rendered at half scale and anchored to its right edge.
+      markScopedText(this.campaingText?.textCampaign, translateHeaderBoost, [356, 56, true]);
+      return result;
+    });
+
+    ns.patchProto(game.scenes?.SceneDialogMessage, "onLayouterComplete", "claim-text:onLayouterComplete", (original) => function (...args) {
+      const source = this.message;
+      const output = ns.state.catalog && translateClaimMessage(game, source);
+      if (!output || !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) {
+        return original.apply(this, args);
+      }
+      const layout = this._layouter;
+      const frame = layout?.getContainer("textFrame");
+      const bounds = frame?.width > 20 && frame?.height > 20 ? [frame.width - 12, frame.height - 8, true] : undefined;
+      if (!ns.api.tags(source).length) {
+        const field = layout?.getText(game.consts?.components?.dialog_common?.message);
+        markScopedText(field, (value) => ns.api.normalize(value) === ns.api.normalize(source) ? output : value, bounds);
+        return original.apply(this, args);
+      }
+      const previous = ns.state.activeRichReward;
+      ns.state.activeRichReward = { source, output, bounds };
+      try {
+        return original.apply(this, args);
+      } finally {
+        ns.state.activeRichReward = previous;
+      }
+    });
+
+    ns.patchProto(game.scenes?.SceneDialogRouletteGift, "initDialog", "claim-text:initDialog", (original) => function (...args) {
+      const result = original.apply(this, args);
+      this.giftSprites?.forEach((row, index) => {
+        const field = row?.children?.[1];
+        const itemId = this.masterRouletteItemsData?.[index]?.item_id;
+        // The original odds column stays at x=530 in each row.
+        markScopedText(field, (source) => translateRewardLine(source,
+          (name) => translateGameRewardName(game, name, itemId)), [386, 38, true]);
+      });
+      return result;
+    });
+
+    ns.patchProto(game.scenedata?.SceneRoulette?.RouletteRewardPlate, "displayItemPopup", "claim-text:displayItemPopup", (original) =>
+      function (event, name, ...args) {
+        const popup = this._itemPopup;
+        if (!popup) return original.call(this, event, name, ...args);
+        // The game compares the original reward name to close this tooltip.
+        ns.api.rewardPopupTranslations.set(popup, (source) => translateGameRewardName(game, source));
+        try {
+          return original.call(this, event, name, ...args);
+        } finally {
+          ns.api.rewardPopupTranslations.delete(popup);
+        }
+      });
+  }
+
+  function markScopedText(field, translate, bounds, fontSize) {
+    if (!field?.style) return;
+    ns.ensureMeta(field).scope = { translate, bounds, fontSize };
+    field.dirty = true;
+  }
+
+  function installMissionText(game) {
+    const items = () => game.masterdata?.MasterData?.Instance?.MasterItemList;
+    for (const type of [game.UIcomponent?.MissionListItem, game.UIcomponent?.StartDashQuestListItem]) {
+      const rows = type?.prototype;
+      if (typeof rows?.createTitle !== "function" || ns.hasPatch(rows, "installMissionText")) continue;
+      const { createTitle, createCondition, createDataText, onMouseOverIcon } = rows;
+      rows.createTitle = function (...args) {
+        const result = createTitle.apply(this, args);
+        // The title starts at (60, 10). Progress starts at x=560 and rewards start at y=64.
+        const field = this._container?.children.at(-1);
+        markScopedText(field, translateMissionText, [500, 50, false], 21);
+        return result;
+      };
+      if (typeof createCondition === "function") rows.createCondition = function (...args) {
+        const result = createCondition.apply(this, args);
+        // Read the condition before the game's Japanese wrapping inserts extra breaks.
+        const source = args[0]?.description;
+        const field = this._container?.children.at(-1);
+        if (source && field) markScopedText(field, (value) => {
+          const output = translateMissionText(source);
+          return output === source ? value : output;
+        }, [256, 108 - field.y, false]);
+        return result;
+      };
+      if (typeof createDataText === "function") rows.createDataText = function (...args) {
+        const result = createDataText.apply(this, args);
+        // Keep the right anchor of the countdown beside the six-icon reward row.
+        markScopedText(this._container?.getChildByName("DATE"), translateMissionText, [90, 27, true], 16);
+        return result;
+      };
+      if (typeof onMouseOverIcon === "function") rows.onMouseOverIcon = function (event, ...args) {
+        const popup = this._missionselectlayer?.popupRewardIcon;
+        const hasFriendSlot = this._masterMissionData?.addMaxFriendNum >= 1;
+        const index = event?.selectIndex - Number(hasFriendSlot);
+        const reward = this._rewardItemDataList?.[index];
+        if (!popup || !(reward || (hasFriendSlot && index === -1))) {
+          return onMouseOverIcon.call(this, event, ...args);
+        }
+        const item = reward && items()?.Get?.(reward.itemId);
+        ns.api.rewardPopupTranslations.set(popup, (source) => {
+          const label = /^報酬アイテム:([\s\S]+)\n報酬個数:([\d,]+)$/u.exec(source);
+          if (!label) return source;
+          const name = hasFriendSlot && index === -1 ? ns.api.template("friendSlot") :
+            translateMissionRewardName(label[1], rewardNeedsExplicitName(game, item, reward));
+          return ns.api.template("missionRewardTooltip", name, label[2]);
+        });
+        try {
+          return onMouseOverIcon.call(this, event, ...args);
+        } finally {
+          ns.api.rewardPopupTranslations.delete(popup);
+        }
+      };
+      ns.markPatched(rows, "installMissionText");
+    }
+
+    const rewardDialog = game.scenes?.SceneDialogMissionReward;
+    ns.patchProto(rewardDialog, "onLayouterComplete", "mission-text:onLayouterComplete", (original) => function (...args) {
+      const labels = game.consts?.components?.dialog_mission_reward;
+      const layout = this._layouter;
+      if (labels && layout) {
+        markScopedText(layout.getText(labels.TitleText), translateMissionText, [740, 36, false]);
+        markScopedText(layout.getText(labels.ConditionText), (source) => {
+          const prefix = ns.api.template("conditionPrefix");
+          return source.startsWith(prefix) ? prefix + translateMissionText(source.slice(prefix.length)) : source;
+        }, [808, 36, false]);
+      }
+      const result = original.apply(this, args);
+      const hasFriendSlot = this._masterMissionData?.addMaxFriendNum >= 1;
+      const icons = this._listView?.IconList ?? [];
+      icons.forEach(({ displayObject }, index) => {
+        const field = displayObject?.children?.[1];
+        const reward = this._rewardItemDataList?.[index - Number(hasFriendSlot)];
+        const item = reward && items()?.Get?.(reward.itemId);
+        const itemEntriesOnly = rewardNeedsExplicitName(game, item, reward);
+        const translate = hasFriendSlot && index === 0 ? () => ns.api.template("friendSlot") :
+          (source) => translateMissionRewardName(source, itemEntriesOnly);
+        markScopedText(field, translate, [290, 27, true]);
+      });
+      return result;
+    });
+
+    ns.patchProto(game.scenedata?.SceneMission?.MissionSelectLayer, "CreateBackgroundMessageBoardText",
+      "mission-text:CreateBackgroundMessageBoardText", (original) => function (...args) {
+        const result = original.apply(this, args);
+        markScopedText(this._backgroundMessageBoardText, translateMissionText, [480, 90, false]);
+        return result;
+      });
+  }
+
+  function installItemGetAll(game) {
+    const type = game?.scenes?.SceneDialogItemGetAll;
+    const rowType = game?.scenes?.OneLineMessageListParameter;
+    const messageType = game?.scenedata?.OneLineMessage;
+    if (!type || !rowType || !messageType || ns.hasPatch(type, 'claim-rows')) return;
+    ns.markPatched(type, 'claim-rows');
+    let active = false;
+    ns.patchProto(game?.scenes?.SceneDialogItemGetAll, "initialList", "claim-reward-rows", (original) =>
+      function (...args) {
+        const previous = active;
+        active = true;
+        try { return original.apply(this, args); }
+        finally { active = previous; }
+      });
+    ns.patchProto(type, 'messageLenDivisinList', 'claim-reward-lines', (original) => function (...args) {
+      const lines = original.apply(this, args);
+      if (!ns.state.catalog || !Array.isArray(lines)) return lines;
+      return lines.map(line => typeof line === 'string' ? translateRewardLine(line,
+        name => translateGameRewardName(game, name)) : line);
+    });
+    ns.patchProto(game?.scenes?.OneLineMessageListParameter, "create", "claim-reward-row", (original) =>
+      function (...args) {
+        const row = original.apply(this, args);
+        if (row && active) ns.ensureMeta(row).itemGetAll = true;
+        return row;
+      });
+    ns.patchProto(game?.scenedata?.OneLineMessage, "onLoadCompleteLayout", "claim-reward-rich", (original) =>
+      function (...args) {
+        const source = this.message;
+        if (!ns.state.catalog || !ns.getMeta(this).itemGetAll && !active || typeof source !== "string") return original.apply(this, args);
+        const output = source.split("\n").map(line => translateRewardLine(line,
+          name => translateGameRewardName(game, name))).join("\n");
+        const previous = ns.state.activeRichReward;
+        ns.state.activeRichReward = { source, output, bounds: [730, 26, true] };
+        try { return original.apply(this, args); }
+        finally { ns.state.activeRichReward = previous; }
+      });
+  }
+  Object.assign(ns.api, { getMissionEntry, translateGameRewardName, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
+})();

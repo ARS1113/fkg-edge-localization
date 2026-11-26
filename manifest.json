@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "FLOWER KNIGHT GIRL 文本汉化",
+  "version": "0.5.0",
+  "description": "简体中文游戏界面、道具、角色、花之记忆、技能与剧情。",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://dugrqaqinbtcq.cloudfront.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/index.html*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "src/core/namespace.js",
+        "src/core/patcher.js",
+        "src/core/state.js",
+        "src/core/catalog.js",
+        "src/core/bootstrap.js",
+        "src/engine/text-pipeline.js",
+        "src/engine/rich-html.js",
+        "src/engine/font-layout.js",
+        "src/engine/confirmation-layout.js",
+        "src/hooks/pixi-text.js",
+        "src/hooks/layouter.js",
+        "src/hooks/menus.js",
+        "src/hooks/popups.js",
+        "src/hooks/dialogs.js",
+        "src/hooks/scenes-knight.js",
+        "src/hooks/scenes-mission.js",
+        "src/hooks/scenes-whale.js",
+        "src/hooks/scenes-leader.js",
+        "src/hooks/scenes-workroom.js",
+        "src/hooks/player-protect.js",
+        "src/hooks/story.js",
+        "src/hooks/masterdata.js",
+        "src/main.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/index.html*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "js": [
+        "load-catalog.js"
+      ],
+      "css": [
+        "src/hooks/input-hint.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "catalog-reader.html",
+        "locales/zh-CN/character%20story/*.bin",
+        "locales/zh-CN/main%20and%20event%20story/*.bin",
+        "fonts/NotoSansSC.ttf"
+      ],
+      "matches": [
+        "https://dugrqaqinbtcq.cloudfront.net/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "minimum_chrome_version": "121"
+}

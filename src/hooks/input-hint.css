@@ -1,0 +1,3 @@
+input[data-fkg-hint]::placeholder, textarea[data-fkg-hint]::placeholder {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}

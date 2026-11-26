@@ -1,0 +1,244 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+
+  function installGraphicPreview(prototype) {
+    if (typeof prototype?.onLoadComplete !== "function" || ns.hasPatch(prototype, "installGraphicPreview")) return;
+    const original = prototype.onLoadComplete;
+    prototype.onLoadComplete = function (...args) {
+      const result = original.apply(this, args);
+      for (const name of ["chara_name", "text"]) {
+        const field = this._layout?.getText?.(name);
+        if (!field) continue;
+        ns.ensureMeta(field).graphicPreview = name;
+        if (field._textField) {
+          ns.ensureMeta(field._textField).graphicPreview = name;
+          field.Rendering();
+        } else {
+          field.dirty = true;
+        }
+      }
+      return result;
+    };
+    ns.markPatched(prototype, "installGraphicPreview");
+  }
+
+  function installTexturePadding(prototype) {
+    if (!prototype || ns.hasPatch(prototype, "paddingPatched")) return;
+    if (Object.hasOwn(prototype, "getDropShadowPadding")) {
+      const original = prototype.getDropShadowPadding;
+      prototype.getDropShadowPadding = function (...args) {
+        return original.apply(this, args) + (ns.getMeta(this).padding?.rich ?? 0);
+      };
+    }
+    if (Object.hasOwn(prototype, "internalUpdateFrame")) {
+      const original = prototype.internalUpdateFrame;
+      prototype.internalUpdateFrame = function (...args) {
+        const result = original.apply(this, args);
+        const padding = ns.getMeta(this).padding;
+        const texture = this._texture;
+        if (!padding || !texture?.trim) return result;
+
+        // FairyGUI recrops the padded texture to the logical control size.
+        const frame = texture.frame;
+        const { baseTexture, trim } = texture;
+        frame.width = trim.width = Math.min(baseTexture.width - frame.x, frame.width + 2 * padding.extra);
+        const glyphOverhang = Math.min(padding.overhang, Math.max(0, texture.orig.height - this._height));
+        frame.height = trim.height = Math.min(baseTexture.height - frame.y,
+          frame.height + 2 * padding.extra + glyphOverhang);
+        trim.x = trim.y = -padding.total;
+        texture.frame = frame;
+        return result;
+      };
+    }
+    ns.markPatched(prototype, "paddingPatched");
+  }
+
+  function installAutoFit(prototype) {
+    if (!prototype || ns.hasPatch(prototype, "installAutoFit") || typeof prototype.autoFitFontSize !== "function") return;
+    const original = prototype.autoFitFontSize;
+    prototype.autoFitFontSize = function (...args) {
+      const field = this._textField;
+      const source = this._text;
+      if (field) ns.ensureMeta(field).fitted = { owner: this, source, revision: ns.state.revision };
+      if ((ns.getMeta(this).literal !== undefined)) ns.api.protectText(this);
+      if (!ns.state.catalog || (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
+        return original.apply(this, args);
+      }
+      const output = ns.state.catalog?.ui.graphicPreview?.[ns.getMeta(this).graphicPreview] ??
+        ns.api.transform(source, false, false, false, ns.state.gachaTextMode(this) ?? null);
+      if (source === output) return original.apply(this, args);
+
+      // AutoCenteringText measures the child before assigning its anchor offsets.
+      const originalStyle = field._style;
+      const layoutStyle = ns.api.useChineseFont(originalStyle.clone());
+      ns.ensureMeta(field).fitting = true;
+      field.style = layoutStyle;
+      this._text = output;
+      try {
+        return ns.api.withOriginalFontMetrics(originalStyle, layoutStyle, () => original.apply(this, args));
+      } finally {
+        // Keep the calculated font size, line height and wrap width for drawing.
+        for (const key of ["fontSize", "lineHeight", "wordWrap", "wordWrapWidth", "breakWords"]) {
+          originalStyle[key] = layoutStyle[key];
+        }
+        field.style = originalStyle;
+        // The game may insert a line break to keep punctuation off a line start.
+        const fitted = field.text;
+        ns.ensureMeta(field).fitted = { owner: this, source, output: fitted, revision: ns.state.revision };
+        field.text = source;
+        this._text = source;
+        ns.clearMeta(field, "fitting");
+      }
+    };
+    ns.markPatched(prototype, "installAutoFit");
+  }
+
+  function installText(prototype, rich = false) {
+    if (!prototype || ns.hasPatch(prototype, "installText") || typeof prototype.updateText !== "function") return;
+    const original = prototype.updateText;
+
+    if (rich) {
+      ns.patchSetter(prototype, "styles", "converted-rich-font", (setStyles) => function (styles) {
+        const source = this._text;
+        const result = setStyles.call(this, styles);
+        if (ns.api.wasRichTextConverted(source) && this._style?.fontFamily !== ns.api.chineseFont) {
+          ns.ensureMeta(this).convertedRichText = source;
+        }
+        return result;
+      });
+    }
+
+    if (rich && typeof prototype.getFontString === "function") {
+      const getFontString = prototype.getFontString;
+      prototype.getFontString = function (style) {
+        if (!(ns.getMeta(this).localizedRich !== undefined)) return getFontString.call(this, style);
+        const bold = /migmix1M|TekitouPoem/i.test(this._style.fontFamily) ||
+          Number(this._style.fontWeight) >= 600;
+        return getFontString.call(this, ns.api.useChineseFont(style.clone?.() ?? { ...style }, bold));
+      };
+      ns.api.installAbilityWrapping(prototype);
+    }
+
+    prototype.updateText = function (...args) {
+      const meta = ns.ensureMeta(this);
+      const previous = meta.rendered;
+      const gachaMode = ns.state.gachaTextMode(this);
+      const whaleBounds = meta.whaleBounds;
+      const literal = (meta.literal !== undefined);
+      const scene = meta.story;
+      const source = this._text;
+      const skillField = meta.skill;
+      const skill = !literal && scene === undefined && typeof source === "string" ?
+        ns.api.translateBattleSkillField(source, skillField) : undefined;
+      if ((gachaMode === "original") ||
+          (meta.skill && !ns.state.entityReady)
+          || (meta.entity === 'character' && !ns.api.isExplicitCharacterText(source)) || (literal && !whaleBounds && !meta.localizedPopup)) {
+        if (previous?.local) this.dirty = true;
+        delete meta.rendered;
+        delete meta.padding;
+        return original.apply(this, args);
+      }
+      if ((!ns.state.catalog && scene === undefined) || (meta.fitting !== undefined) || typeof source !== "string") {
+        return original.apply(this, args);
+      }
+
+      const style = this._style;
+      if (rich && ns.state.detailWrapWidth > 0) meta.richWrapWidth = ns.state.detailWrapWidth;
+      if (!source.trim()) {
+        delete meta.padding;
+        return original.apply(this, args);
+      }
+      const styleId = style?.styleID;
+      if (args[0] && previous && previous.source === source && previous.revision === ns.state.revision &&
+          previous.gachaMode === gachaMode &&
+          previous.style === style && previous.styleId === styleId && !this.dirty) {
+        return;
+      }
+      let fitted = meta.fitted;
+      if (fitted?.source === source && fitted.revision !== ns.state.revision && fitted.owner._text === source) {
+        fitted.owner.Rendering();
+        fitted = meta.fitted;
+      }
+      const ability = rich && !literal && scene === undefined ? ns.api.translateRichText(source, this.textStyles) : source;
+      const skinText = meta.skin;
+      const skin = skinText?.source === source ? skinText.translate(ns.state.catalog?.ui.skinShop, source) : undefined;
+      const scope = meta.scope;
+      const bounds = scope?.bounds ?? (skill !== undefined ? skillField.bounds : whaleBounds) ?? meta.bounds;
+      const template = ns.api.isTemplateOutput(source);
+      let output = literal || scene !== undefined || template ? source : ability !== source ? ability :
+        scope ? scope.translate(source) : skill ?? skin ?? (whaleBounds ? ns.api.translateWhaleText(source) :
+        fitted?.source === source && fitted.output !== undefined ? fitted.output :
+          ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview] ??
+            ns.api.transform(source, false, (meta.bookProfile !== undefined), meta.garden === true, gachaMode ?? null));
+      if (typeof output !== 'string' || (bounds && !output.trim())) output = source;
+      const convertedFont = scene === undefined && !literal &&
+        (ns.api.usesConvertedFont(style, source) || meta.convertedRichText === source);
+      const local = ns.state.fontReady !== false && (convertedFont || template || output !== source || scene === true || (meta.statTitle !== undefined) || meta.localizedPopup === true ||
+        (!literal && source.trimStart().startsWith("防御力") && ns.api.statLine.test(ns.api.normalize(source))));
+      if (previous?.output !== output || previous?.local !== local || previous?.style !== style ||
+          previous?.styleId !== styleId) this.dirty = true;
+      meta.rendered = { source, output, local, revision: ns.state.revision, gachaMode, style, styleId };
+
+      if ((!local && !whaleBounds && skin !== source) || !style?.clone || ns.state.fontReady === false) {
+        delete meta.padding;
+        return original.apply(this, args);
+      }
+      const chineseStyle = local ? ns.api.useChineseFont(style.clone(), scene) : style.clone();
+      if (scope?.fontSize) {
+        chineseStyle.fontSize = scope.fontSize;
+        chineseStyle.lineHeight = scope.fontSize + 3;
+      }
+      if (scene === undefined && !rich && !fitted) ns.api.restoreMenuWrap(source, output, style, chineseStyle);
+      if (skill !== undefined && !skillField.description && bounds[2]) {
+        chineseStyle.textBaseline = "alphabetic";
+        chineseStyle.lineHeight = 0;
+      }
+      const descriptionWidth = meta.wrapWidth;
+      if (descriptionWidth !== undefined) {
+        chineseStyle.wordWrap = true;
+        chineseStyle.breakWords = true;
+        chineseStyle.wordWrapWidth = descriptionWidth;
+      }
+      if (bounds && !rich) {
+        ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, whaleBounds ? 8 : 12));
+      }
+      const fixedWidth = rich && (meta.richWrapWidth ??
+        ns.state.catalog?.richEntries.get(ns.api.abilityKey(source))?.[1]);
+      if (fixedWidth) {
+        chineseStyle.wordWrap = true;
+        chineseStyle.breakWords = true;
+        chineseStyle.wordWrapWidth = style.wordWrapWidth > 0 ? Math.min(style.wordWrapWidth, fixedWidth) : fixedWidth;
+        meta.wrapAbility = true;
+      }
+      const minimum = Math.max(6, Math.ceil(Number(style.fontSize) / 4) || 0);
+      if (rich && typeof this.getDropShadowPadding === "function") {
+        // Rich text sizes its canvas from shadow padding even without shadows.
+        meta.padding = { rich: minimum };
+      } else {
+        const originalPadding = style.trim ? 0 : Number(style.padding) || 0;
+        chineseStyle.trim = false;
+        chineseStyle.padding = Math.max(originalPadding, minimum);
+        meta.padding = {
+          total: chineseStyle.padding,
+          extra: chineseStyle.padding - originalPadding,
+          overhang: Math.ceil(Number(style.fontSize) / 2) || 6,
+        };
+      }
+      if (rich) meta.localizedRich = true;
+      this._text = output;
+      this._style = chineseStyle;
+      try {
+        return ns.api.withOriginalFontMetrics(style, chineseStyle, () => original.apply(this, args));
+      } finally {
+        this._text = source;
+        this._style = style;
+        this.localStyleID = styleId;
+        if (rich) delete meta.localizedRich;
+        delete meta.wrapAbility;
+      }
+    };
+    ns.markPatched(prototype, "installText");
+  }
+  Object.assign(ns.api, { installGraphicPreview, installTexturePadding, installAutoFit, installText });
+})();

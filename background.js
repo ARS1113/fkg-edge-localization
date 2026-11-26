@@ -1,0 +1,182 @@
+const product = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
+const storyFolders = ["character story", "main and event story"];
+const storyFilename = /^[a-f0-9]{32}\.bin$/u;
+const readerPage = "catalog-reader.html";
+const coreUiFiles = ["layout.json", "interface.json", "character-menu.json", "equipment-menu.json", "additional-menus.json", "general-menus.json"];
+let pendingRedirects = Promise.resolve();
+
+function entriesOf(value) {
+  return Object.entries(value ?? {}).filter(([, text]) => typeof text === "string" && text.trim());
+}
+
+function mergeEntries(target, value) {
+  for (const [source, text] of entriesOf(value)) target[source] = text;
+}
+
+function rowsOf(value, field) {
+  return (Array.isArray(value) ? value : []).filter((row) => {
+    if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") return false;
+    if (["patterns", "itemRichPatterns", "whalePatterns", "missionPatterns", "htmlPatterns"].includes(field)) {
+      try {
+        new RegExp(row[0], "u");
+        if (row[2] !== undefined && !Array.isArray(row[2])) return false;
+      } catch {
+        console.warn("[FKG 汉化] 略过无效的匹配规则", row[0]);
+        return false;
+      }
+    }
+    return true;
+  });
+}
+
+function valuesByName(files) {
+  return Object.keys(files).sort().map((name) => files[name]);
+}
+
+function buildCatalog(folders) {
+  const files = folders.ui.json;
+  const [layout, common, characterMenu, equipmentMenu, additionalMenus, generalMenus] = coreUiFiles.map((name) => files[name] ?? {});
+  const extraUi = Object.fromEntries(Object.entries(files).filter(([name]) => !coreUiFiles.includes(name)));
+  const ui = { ...common, entries: Object.create(null), patterns: [], richEntries: [], itemRichPatterns: [],
+    systemTemplates: Object.create(null), textTemplates: Object.create(null), placeholderEntries: Object.create(null),
+    htmlEntries: Object.create(null), htmlPatterns: [], scopedEntries: Object.create(null),
+    bookProfileEntries: Object.create(null), graphicPreview: Object.create(null),
+    materialEntries: Object.create(null), giftEntries: Object.create(null), gardenItemEntries: Object.create(null) };
+  const flowerMemory = { names: Object.create(null), text: Object.create(null) };
+  const storySpeakers = Object.create(null);
+  for (const file of [layout, common, ...valuesByName(folders.skills.json), generalMenus, ...valuesByName(extraUi)]) {
+    for (const field of ["entries", "systemTemplates", "textTemplates", "placeholderEntries", "htmlEntries", "bookProfileEntries", "graphicPreview", "materialEntries", "giftEntries", "gardenItemEntries"]) {
+      mergeEntries(ui[field], file[field]);
+    }
+    for (const field of ["patterns", "richEntries", "itemRichPatterns", "htmlPatterns"]) ui[field].push(...rowsOf(file[field], field));
+    for (const [scope, entries] of Object.entries(file.scopedEntries ?? {})) {
+      ui.scopedEntries[scope] ??= Object.create(null);
+      mergeEntries(ui.scopedEntries[scope], entries);
+    }
+    mergeEntries(flowerMemory.names, file.flowerMemoryNames);
+    for (const field of ["flowerMemoryEntries", "flowerMemoryAbilityFragments", "flowerMemoryAbilities"]) {
+      mergeEntries(flowerMemory.text, file[field]);
+    }
+    const names = entriesOf(file.storySpeakers?.names);
+    if (names.length && Array.isArray(file.storySpeakers.files)) {
+      for (const filename of file.storySpeakers.files) {
+        if (typeof filename === "string" && storyFilename.test(filename)) {
+          storySpeakers[filename] = Object.fromEntries(names);
+        }
+      }
+    }
+  }
+  const characters = valuesByName(folders.characters.json).filter((file) =>
+    typeof file.baseName === "string" && file.baseName.trim() &&
+    typeof file.variant === "string" && typeof file.displayName === "string" && file.displayName.trim());
+  ui.patterns.push(...characters.flatMap((file) => rowsOf(file.patterns, "patterns")));
+  ui.worldSearch = files["world-search.json"]?.worldSearch;
+  ui.enchant = files["equipment-enchant.json"]?.enchant;
+  ui.exchangeTerms = files["item-exchanges.json"]?.exchangeTerms;
+  const gacha = files["gacha-seed-and-ticket.json"]?.gacha;
+  ui.gacha = { entries: Object.fromEntries(entriesOf(gacha?.entries)), patterns: rowsOf(gacha?.patterns, "patterns") };
+  const battleSkills = folders.skills.json["battle-skill-templates.json"]?.battleSkills;
+  ui.battleSkills = { names: Object.fromEntries(entriesOf(battleSkills?.names)), patterns: rowsOf(battleSkills?.patterns, "patterns") };
+  ui.navigationHelp = Object.fromEntries(entriesOf(files["navigation-help.json"]?.navigationHelp));
+  ui.leaderCard = files["leader-card.json"]?.leaderCard;
+  ui.skinShop = files["skin-and-packs.json"]?.skinShop;
+  ui.whaleEntries = Object.fromEntries(entriesOf(files["whale-cruiser.json"]?.whaleEntries));
+  ui.whalePatterns = rowsOf(files["whale-cruiser.json"]?.whalePatterns, "whalePatterns");
+  ui.normalizedBlocklist = files['locale-policies.json']?.normalizedBlocklist ?? [];
+  const templates = files["text-templates.json"];
+  for (const field of ["dynamicTemplates", "dynamicArgumentSlots", "literalSlots", "templateArgEntries"]) ui[field] = templates?.[field];
+  const missions = files["missions.json"];
+  ui.missions = { entries: Object.fromEntries(entriesOf(missions?.missionEntries)),
+    rewards: Object.fromEntries(entriesOf(missions?.missionRewardEntries)),
+    patterns: rowsOf(missions?.missionPatterns, "missionPatterns") };
+  return { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory, storySpeakers };
+}
+
+const maxRedirectRules = 5000;
+const maxDynamicRules = 30000;
+const maxRegexRules = 1000;
+const storyRuleStart = 50000;
+const storyRuleEnd = storyRuleStart + maxRedirectRules;
+const safeActions = new Set(["block", "allow", "allowAllRequests", "upgradeScheme"]);
+const eventRoot = "assets/event/";
+const resourceTypes = ["xmlhttprequest", "other"];
+
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+}
+
+function buildStoryRules(folders) {
+  const destinations = new Map();
+  for (const directory of storyFolders) {
+    for (const file of folders[directory] ?? []) {
+      if (typeof file !== "string" || !storyFilename.test(file)) continue;
+      if (destinations.has(file)) throw new Error("重复的剧情文件名 " + file);
+      destinations.set(file, encodeURIComponent(directory));
+    }
+  }
+  const pathIndex = folders.ui.json["story-paths.json"]?.storyPaths ?? {};
+  const rules = [];
+  for (const [file, directory] of [...destinations].sort(([a], [b]) => a.localeCompare(b))) {
+    const paths = Array.isArray(pathIndex[file]) ? [...new Set(pathIndex[file])].filter(path =>
+      typeof path === "string" && path.startsWith(eventRoot) && path.split("/").at(-1) === file &&
+      /^(?:[a-zA-Z0-9_-]+\/)+[a-f0-9]{32}\.bin$/u.test(path)).sort() : [];
+    const filters = paths.length ? paths.flatMap(path => [
+      { urlFilter: "|" + product + path + "|" },
+      { urlFilter: "|" + product + path + "?" },
+    ]) : [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
+    for (const filter of filters) rules.push({
+      id: storyRuleStart + rules.length,
+      priority: 1,
+      action: { type: "redirect", redirect: { extensionPath: "/locales/zh-CN/" + directory + "/" + file } },
+      condition: { ...filter, isUrlFilterCaseSensitive: true, resourceTypes },
+    });
+  }
+  return rules;
+}
+
+function ruleKey(rule) {
+  return JSON.stringify([
+    rule.priority, rule.action.type, rule.action.redirect?.extensionPath,
+    rule.condition.urlFilter, rule.condition.regexFilter,
+    rule.condition.isUrlFilterCaseSensitive, [...(rule.condition.resourceTypes ?? [])].sort(),
+  ]);
+}
+
+async function updateStoryRedirects(folders) {
+  const dnr = chrome.declarativeNetRequest;
+  const rules = buildStoryRules(folders);
+  const existing = await dnr.getDynamicRules();
+  const isStoryRule = rule => rule.id >= storyRuleStart && rule.id < storyRuleEnd;
+  const current = new Map(existing.filter(isStoryRule).map(rule => [rule.id, rule]));
+  const others = existing.filter(rule => !isStoryRule(rule));
+  const expected = new Map(rules.map(rule => [rule.id, rule]));
+  const count = rules.length + others.length;
+  const unsafe = rules.length + others.filter(rule => !safeActions.has(rule.action.type)).length;
+  const regex = [...others, ...rules].filter(rule => rule.condition.regexFilter).length;
+  const limits = { count, unsafe, regex, maxDynamicRules, maxRedirectRules, maxRegexRules };
+  if (count > maxDynamicRules || unsafe > maxRedirectRules || regex > maxRegexRules) {
+    throw new Error("剧情重定向配额不足 " + JSON.stringify(limits));
+  }
+  const changed = (rule, byId) => !byId.has(rule.id) || ruleKey(rule) !== ruleKey(byId.get(rule.id));
+  const removeRuleIds = [...current.values()].filter(rule => changed(rule, expected)).map(rule => rule.id);
+  const addRules = rules.filter(rule => changed(rule, current));
+  if (removeRuleIds.length || addRules.length) {
+    try {
+      await dnr.updateDynamicRules({ removeRuleIds, addRules });
+    } catch (error) {
+      throw new Error("剧情重定向注册失败 " + JSON.stringify(limits), { cause: error });
+    }
+  }
+  return { count: rules.length, regex: rules.filter(rule => rule.condition.regexFilter).length };
+}
+
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (message?.type !== "localization-folders" || !sender.tab || sender.url !== chrome.runtime.getURL(readerPage)) return;
+  const { folders } = message;
+  const update = pendingRedirects.then(() => updateStoryRedirects(folders));
+  pendingRedirects = update.catch(error => console.warn("[FKG 汉化]", error));
+  update.then(redirects => ({ redirects }), error => ({ error: String(error) }))
+    .then(status => ({ ...buildCatalog(folders), storyRedirectStatus: status }))
+    .then(respond, error => respond({ error: String(error) }));
+  return true;
+});

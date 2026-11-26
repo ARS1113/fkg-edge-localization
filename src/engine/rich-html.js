@@ -1,0 +1,128 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+
+  const convertedTextByStyle = new WeakMap();
+  const pendingRichText = new Set();
+
+  function rememberConvertedFont(result, inputStyle) {
+    const text = result?.text;
+    if (typeof text !== "string" || !text.trim()) return;
+
+    // Some PIXI callers copy the text back into the control that supplied the style.
+    if (inputStyle && typeof inputStyle === "object") convertedTextByStyle.set(inputStyle, text);
+    if (!result.hasHtmlTag) return;
+
+    // A few rich-text callers supply a different style set within the same call stack.
+    if (!pendingRichText.size) queueMicrotask(() => pendingRichText.clear());
+    pendingRichText.add(text);
+  }
+
+  function usesConvertedFont(style, text) {
+    return convertedTextByStyle.get(style) === text;
+  }
+
+  function wasRichTextConverted(text) {
+    return pendingRichText.has(text);
+  }
+
+  function translateRichEntry(value, styles) {
+    const source = ns.api.abilityKey(value);
+    const output = ns.state.catalog.richEntries.get(source)?.[0];
+    if (!output || ns.api.numbers(source) !== ns.api.numbers(output)) return undefined;
+
+    // Keep the original generated keyword identifiers for the game's popups.
+    const highlights = new Map();
+    for (const [, tag, word] of value.matchAll(/<([A-Za-z][\w-]*)>([^<>]+)<\/\1>/gu)) {
+      if (tag === "other" || !Object.hasOwn(styles ?? {}, tag)) continue;
+      for (const translation of ns.state.catalog.character.keywords?.[ns.api.abilityKey(word)] ?? []) {
+        highlights.set(translation, tag);
+      }
+    }
+    return output.replace(/【([^】]+)】/gu, (_, word) => {
+      const tag = highlights.get(word) ?? (Object.hasOwn(styles ?? {}, "other") ? "other" : null);
+      return tag ? `<${tag}>${word}</${tag}>` : word;
+    });
+  }
+
+  function translateRichText(value, styles) {
+    const translated = translateRichEntry(value, styles);
+    if (translated !== undefined) return translated;
+    if (value.includes("\n")) {
+      const lines = value.split("\n");
+      const translatedLines = lines.map((line) => line.trim() ? translateRichEntry(line, styles) : line);
+      if (translatedLines.every((line) => line !== undefined)) return translatedLines.join("\n");
+    }
+    const tagged = /^(\s*)<([A-Za-z][\w-]*)>([^<>]+)<\/\2>(\s*)$/u.exec(value);
+    if (tagged && Object.hasOwn(styles ?? {}, tagged[2])) {
+      const text = ns.api.getFlowerMemoryText(ns.api.normalize(tagged[3]));
+      if (text && ns.api.numbers(tagged[3]) === ns.api.numbers(text)) {
+        return tagged[1] + "<" + tagged[2] + ">" + text + "</" + tagged[2] + ">" + tagged[4];
+      }
+    }
+    return value;
+  }
+
+  function preserveRichTagMetrics(label) {
+    for (const [key, tag] of Object.entries(label.styles)) {
+      // MultiStyleText reads public tag properties when drawing each span.
+      label.styles[key] = { ...tag, fill: tag.fill, fontFamily: tag.fontFamily, fontSize: tag.fontSize,
+        fontWeight: tag.fontWeight, lineHeight: tag.lineHeight };
+    }
+    return label;
+  }
+
+  function installRichItemMessages(util) {
+    ns.patchMethod(util, "makeHTMLTextColor", "rich-highlight", (original) => function (source, pattern, ...args) {
+      const active = ns.state.activeSkill;
+      if (!active || !ns.state.catalog || ns.state.gachaTextMode() === 'original' || typeof source !== 'string') return original.call(this, source, pattern, ...args);
+      const output = ns.api.translateBattleSkillDescription(source) ?? (active.whale ? ns.api.translateWhaleText(source) : source);
+      if (output === source) return original.call(this, source, pattern, ...args);
+      active.output = output;
+      return original.call(this, output, /[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?[％%]?|单体|全体|最大|每回合|[倍名个次]/gu, ...args);
+    });
+    ns.patchMethod(util, "convertHtml", "rich-html", (original) => function (source, style, ...args) {
+      const mode = ns.state.gachaTextMode();
+      const reward = ns.state.activeRichReward?.source === source ? ns.state.activeRichReward : undefined;
+      const active = ns.state.activeSkill;
+      const skill = active?.output;
+      if (skill) active.output = undefined;
+      const output = mode === "original" ? source :
+        reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
+        (skill ? source : translateRichSource(source));
+      const localized = output !== source || Boolean(skill) || ns.api.isTemplateOutput(source);
+      const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
+      if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
+      const rich = original.call(this, output, fitted, ...args);
+      if (mode !== 'original' && localized) rememberConvertedFont(rich, style);
+      if (mode !== 'original' && localized && rich?.styles && ns.state.fontReady !== false) {
+        for (const [key, tagStyle] of Object.entries(rich.styles)) {
+          if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
+        }
+        preserveRichTagMetrics(rich);
+        if (reward?.bounds) ns.api.fitRichRewardText(rich, reward.bounds);
+        if (skill) active.localized = true;
+      }
+      return rich;
+    });
+  }
+
+  function translateRichItemMessage(source) {
+    if (!ns.state.catalog || typeof source !== "string" || !source.includes("<")) return undefined;
+    return ns.api.translatePattern(ns.api.normalize(source), ns.state.catalog.ui.compiledItemRichPatterns) ?? ns.api.translateGardenConfirmation(source);
+  }
+
+  function translateRichSource(source) {
+    if (!ns.state.catalog || typeof source !== "string" || ns.state.gachaTextMode() === "original") return source;
+    const clean = ns.api.normalize(source);
+    if (ns.api.otherEntityText.has(clean) && !ns.api.characterText.has(clean) ||
+        ns.api.battleSkillDescriptions.has(clean) || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(clean))) return source;
+    const rich = ns.state.catalog.ui.htmlEntries?.[clean] ?? ns.api.translatePattern(clean, ns.state.catalog.ui.compiledHtmlPatterns) ??
+      translateRichItemMessage(source);
+    if (typeof rich === "string" && ns.api.numbers(source) === ns.api.numbers(rich) && ns.api.sameTags(source, rich)) return rich;
+    if (ns.api.tags(source).length || ns.api.isTemplateOutput(source)) return source;
+    return ns.api.transform(source, false);
+  }
+  Object.assign(ns.api, { translateRichText, preserveRichTagMetrics, installRichItemMessages, translateRichItemMessage, translateRichSource,
+    usesConvertedFont, wasRichTextConverted });
+})();
