@@ -112,7 +112,13 @@ assert.equal(ns.api.transform("あと 10日 12/7メンテナンスまで"),"剩1
 assert.equal(ns.api.transform("あと  2時間  5分  11/27メンテナンスまで"),"剩2小时5分（11/27维护前）");
 assert.equal(ns.api.transform("あと  1分 11/27メンテナンスまで"),"剩1分（11/27维护前）");
 assert.equal(ns.api.transform("あと  2時間  5分 "),"剩2小时5分 ");
-assert.equal(ns.api.transform("あと 2日 12/1に勲章報酬リセット"),"剩2天（12/1重置勋章奖励）");
+for (const date of ["12/1","12/16","2/1","13/2","１２／１"]) {
+  assert.equal(ns.api.transform("あと 2日 "+date+"に勲章報酬リセット"),"剩2天（"+date+"重置勋章奖励）");
+}
+for (const date of ["13/1","13/01","１３／１"]) {
+  assert.equal(ns.api.transform("あと 2日 "+date+"に勲章報酬リセット"),"剩2天（1/1重置勋章奖励）");
+}
+assert.equal(ns.api.transform("あと 2日 13/1メンテナンスまで"),"剩2天（13/1维护前）");
 assert.equal(ns.api.translateWhaleText('未収録の説明'),'未収録の説明');
 assert.equal(ns.api.transform("無効化",false,false,false,"original"),"無効化");
 assert.equal(ns.state.catalog.ui.normalizedEntries.has("団長名:"),false);

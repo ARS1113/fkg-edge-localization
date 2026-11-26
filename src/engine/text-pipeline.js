@@ -165,7 +165,8 @@
     const [, duration, date, end] = countdown;
     const remaining = duration.replace(/([0-9０-９]+)[ 　]*(日|時間|時|分|秒)[ 　]*/gu,
       (_, amount, unit) => amount + (ns.api.template(timeUnits[unit]) ?? unit));
-    const notice = !date ? "" : end === "メンテナンスまで" ? ns.api.template("countdownMaintenance", date) : ns.api.template("countdownMedalReset", date);
+    const resetDate = end === "に勲章報酬リセット" && /^13\/0?1$/u.test(date.normalize("NFKC")) ? "1/1" : date;
+    const notice = !date ? "" : end === "メンテナンスまで" ? ns.api.template("countdownMaintenance", date) : ns.api.template("countdownMedalReset", resetDate);
     const prefix = ns.api.template('countdownPrefix');
     return prefix ? prefix + remaining + notice : undefined;
   }
