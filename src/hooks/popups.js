@@ -54,24 +54,30 @@
       const meta = ns.ensureMeta(this);
       const active = ns.api.rewardPopupTranslations.get(this);
       const field = this.content;
-      let output = active ? active(source) : meta.popupTranslator?.(source);
+      const template = ns.api.isTemplateOutput(source);
+      let output = template ? source : active ? active(source) : meta.popupTranslator?.(source);
       if (output === undefined && worldLayouts.has(meta.ownerLayout)) {
         const match = /^([^\n]+?)\n探索力[:：]([\d,]+)(?: \(国家ボーナス \+([\d,]+)\))?[ \u3000]*$/u.exec(source);
         if (match) output = match[3] === undefined ?
           ns.api.template("worldSearchPower", match[1], match[2]) : ns.api.template("worldSearchPowerBonus", ...match.slice(1));
       }
       output ??= ns.api.translateRichSource(source);
-      const localized = output !== source && ns.api.numbers(output) === ns.api.numbers(source) && ns.api.sameTags(source, output);
+      const localized = ns.state.fontReady && ns.state.gachaTextMode(this) !== "original" &&
+        (template || output !== source && ns.api.numbers(output) === ns.api.numbers(source) && ns.api.sameTags(source, output));
       const label = ns.ensureMeta(field);
+      if (label.localizedPopup !== (localized || undefined)) field.dirty = true;
       if (localized) label.localizedPopup = true;
       else delete label.localizedPopup;
       label.literal = true;
-      const width = Math.floor(this._defaultWidth * (Number(args[0] ?? 14) + 1) / 14);
-      label.scope = { translate: value => value, bounds: localized && width > field.x + 20 ? [width - field.x - 6, 86] : undefined };
+
       const result = original.call(this, localized ? output : source, ...args);
       if (localized && this.window) {
+        const fontSize = Number(field.style.fontSize);
+        // The native popup can add line breaks in long phrases before assigning content.
+        const lineCount = field.text.split("\n").length;
+        const height = Math.max(86, this._defaultHeight + (lineCount - 2) * (fontSize + 1));
         this.window.width = Math.max(this.window.width, Math.ceil(field.x + field.width + 6));
-        this.window.height = Math.max(this.window.height, Math.ceil(field.y + field.height + 6));
+        this.window.height = Math.max(this.window.height, lineCount > 2 ? height : this._defaultHeight, Math.ceil(field.y + field.height + 6));
       }
       return result;
     });

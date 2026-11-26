@@ -828,4 +828,51 @@ originalCentered.autoFitFontSize();
 assert.equal(originalCentered.layoutFont,"migmix1M");
 
 
+
+class CommonMiniPopup {
+  constructor() {
+    this._isLayoutComplete=true;
+    this._defaultWidth=286;
+    this._defaultHeight=50;
+    this.window={width:286,height:50};
+    this.content=Object.assign(new PixiText(),{x:5,y:5});
+    Object.defineProperties(this.content,{
+      width:{get() { this.updateText(false);return Math.max(...this.text.split("\n").map(line=>line.length*this.drawnStyle.fontSize)); }},
+      height:{get() { this.updateText(false);return this.text.split("\n").length*this.drawnStyle.lineHeight; }},
+    });
+  }
+  setContent(source,size=14) {
+    Object.assign(this.content.style,{fontSize:size,lineHeight:size+2});
+    this.content.text=source;
+    this.window.width=this._defaultWidth;
+    this.window.height=this._defaultHeight;
+  }
+}
+ns.api.installPopups({scenedata:{CommonMiniPopup}});
+const mini=new CommonMiniPopup();
+ns.api.rewardPopupTranslations.set(mini,name=>name==="華霊石" ? "华灵石" : undefined);
+for (const [source,expected] of [
+  ["華霊石","华灵石"],
+  [alreadyLocal,alreadyLocal],
+]) {
+  mini.setContent(source);
+  assert.equal(mini.content.updateText(false),expected);
+  assert.equal(mini.content.drawnStyle.fontFamily,ns.api.chineseFont);
+  assert(mini.window.width>=mini.content.x+mini.content.width+6);
+}
+const tallCopy=Array.from({length:5},()=> "一段超过默认气泡宽度的帮助说明，字号需要保持十四像素。").join("\n");
+ns.api.rewardPopupTranslations.set(mini,()=>tallCopy);
+mini.setContent("長い説明");
+assert.equal(mini.content.updateText(false),tallCopy);
+assert.equal(mini.content.drawnStyle.fontFamily,ns.api.chineseFont);
+assert.equal(mini.content.drawnStyle.fontSize,14);
+assert(mini.window.width>=mini.content.x+mini.content.width+6);
+assert(mini.window.height>=95 && mini.window.height>=mini.content.y+mini.content.height+6);
+ns.api.rewardPopupTranslations.delete(mini);
+mini.setContent("未収録の説明");
+assert.equal(mini.content.updateText(false),"未収録の説明");
+assert.equal(mini.content.drawnStyle.fontFamily,"migmix1M");
+assert.deepEqual(mini.window,{width:286,height:50});
+
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
