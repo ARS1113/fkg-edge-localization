@@ -116,7 +116,7 @@
       const output = mode === "original" ? source :
         reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
         (skill ? source : translateRichSource(source));
-      const localized = output !== source || Boolean(skill) || ns.api.isTemplateOutput(source);
+      const localized = output !== source || Boolean(skill) || ns.api.isTemplateOutput(source) || reward?.localized === true;
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);

@@ -722,4 +722,74 @@ assert.equal(setLabel.textStyles.setEffect.fill,"#00FF00");
 assert(setPopup._layouter.getText("SuffixText1").x>=30+setLabel.width);
 
 
+
+class RewardListLayout {
+  constructor() { this.rows=[]; }
+  addBasicListParameter(parameter) { this.rows.push(parameter); }
+}
+class ClaimAllDialog {
+  constructor(lines) { this.lines=lines; this.list=new RewardListLayout(); }
+  messageLenDivisinList() { return this.lines; }
+  initialList() {
+    for (const line of this.messageLenDivisinList()) this.list.addBasicListParameter(new ClaimRowParameter(line));
+  }
+}
+class ClaimRow {
+  constructor(message) { this.message=message; this._layouter={getText:()=>this.label}; }
+  onLoadCompleteLayout() {
+    const converted=StringUtil.convertHtml(this.message,textStyle());
+    return this.label=new MultiStyleText(converted.text,converted.styles);
+  }
+}
+class ClaimRowParameter {
+  constructor(text) { this.text=text; }
+  create(sync) {
+    const row=new ClaimRow(this.text);
+    if (sync) row.onLoadCompleteLayout();
+    return row;
+  }
+}
+const rewardGame={
+  ...context.root,
+  scenes:{SceneDialogItemGetAll:ClaimAllDialog,OneLineMessageListParameter:ClaimRowParameter},
+  scenedata:{OneLineMessage:ClaimRow},
+  ui:{layout:{ListView:RewardListLayout}},
+  consts:{components:{dialog_text_frame:{message:"message"}}},
+};
+ns.api.installItemGetAll(rewardGame);
+context.PIXI.TextStyle=class { constructor(options) { Object.assign(this,options); } };
+context.PIXI.TextMetrics={measureText(text,style) {
+  const lines=text.split("\n");
+  return {maxLineWidth:Math.max(...lines.map(line=>line.length*style.fontSize)),height:lines.length*(style.lineHeight||style.fontSize)};
+}};
+const longReward="很长的奖励名称".repeat(11);
+const rawReward="極めて長い試験用報酬名";
+const missions=ns.state.catalog.ui.missions.rewards;
+missions.set(ns.api.compact(rawReward),longReward);
+data.MasterItemList.DataList.push({strName:rawReward,ItemCategoryID:7});
+rewardGame.net={constant:{Common:{ITEM_CATEGORY_ID_CHARACTER:1,ITEM_CATEGORY_ID_EQUIPMENT:2}}};
+const directReward="----以下はプレゼントボックスに含まれません----";
+const batchDialog=new ClaimAllDialog([directReward,rawReward+" × 1000","未収録の交換品 × 1"]);
+batchDialog.initialList();
+const [firstParameter,longParameter,unlistedParameter]=batchDialog.list.rows;
+assert.equal(firstParameter.text,"以下奖励直接发放");
+assert.equal(firstParameter.create(true).label.textStyles.default.fontFamily,ns.api.chineseFont);
+const longLabel=longParameter.create().onLoadCompleteLayout();
+assert.equal(longLabel.text,longReward+" × 1000");
+assert.equal(longLabel.textStyles.default.fontFamily,ns.api.chineseFont);
+assert(longLabel.scale.x<1 && longLabel.width<=730 && longLabel.height<=26);
+const secondDialog=new ClaimAllDialog(["未収録の交換品 × 1"]);
+secondDialog.initialList();
+assert.equal(secondDialog.list.rows[0].create(true).label.textStyles.default.fontFamily,"migmix1M");
+const multiRow=unlistedParameter.create();
+multiRow.message=firstParameter.text+"\n未収録の交換品 × 1";
+assert.equal(multiRow.onLoadCompleteLayout().textStyles.default.fontFamily,ns.api.chineseFont);
+assert.equal(multiRow.label.text,multiRow.message);
+const unrelatedRow=new ClaimRow(firstParameter.text);
+assert.equal(unrelatedRow.onLoadCompleteLayout().textStyles.default.fontFamily,"migmix1M");
+assert.equal(ns.state.activeRichReward,undefined);
+missions.delete(ns.api.compact(rawReward));
+data.MasterItemList.DataList.pop();
+
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

@@ -273,36 +273,76 @@
     const messageType = game?.scenedata?.OneLineMessage;
     if (!type || !rowType || !messageType || ns.hasPatch(type, 'claim-rows')) return;
     ns.markPatched(type, 'claim-rows');
-    let active = false;
-    ns.patchProto(game?.scenes?.SceneDialogItemGetAll, "initialList", "claim-reward-rows", (original) =>
+    let activeDialog;
+    let activeRow;
+    ns.patchProto(type, "initialList", "claim-reward-rows", (original) =>
       function (...args) {
-        const previous = active;
-        active = true;
+        const previous = activeDialog;
+        activeDialog = this;
         try { return original.apply(this, args); }
-        finally { active = previous; }
+        finally { activeDialog = previous; }
       });
     ns.patchProto(type, 'messageLenDivisinList', 'claim-reward-lines', (original) => function (...args) {
       const lines = original.apply(this, args);
       if (!ns.state.catalog || !Array.isArray(lines)) return lines;
-      return lines.map(line => typeof line === 'string' ? translateRewardLine(line,
-        name => translateGameRewardName(game, name)) : line);
-    });
-    ns.patchProto(game?.scenes?.OneLineMessageListParameter, "create", "claim-reward-row", (original) =>
-      function (...args) {
-        const row = original.apply(this, args);
-        if (row && active) ns.ensureMeta(row).itemGetAll = true;
-        return row;
+      const translatedLines = new Set();
+      ns.ensureMeta(this).rewardLines = translatedLines;
+      return lines.map(line => {
+        if (typeof line !== "string") return line;
+        const output = translateRewardLine(line, name => translateGameRewardName(game, name));
+        if (output !== line) {
+          for (const translated of output.split("\n")) translatedLines.add(ns.api.normalize(translated));
+        }
+        return output;
       });
-    ns.patchProto(game?.scenedata?.OneLineMessage, "onLoadCompleteLayout", "claim-reward-rich", (original) =>
+    });
+    // The list can create or recycle visible rows after initialList has returned.
+    ns.patchProto(game.ui?.layout?.ListView, "addBasicListParameter", "claim-reward-parameter", (original) =>
+      function (parameter, ...args) {
+        if (activeDialog && parameter instanceof rowType) {
+          ns.ensureMeta(parameter).rewardLines = ns.getMeta(activeDialog).rewardLines;
+        }
+        return original.call(this, parameter, ...args);
+      });
+    ns.patchProto(rowType, "create", "claim-reward-row", (original) =>
+      function (...args) {
+        const rewardLines = ns.getMeta(this).rewardLines ?? ns.getMeta(activeDialog).rewardLines;
+        if (!rewardLines) return original.apply(this, args);
+        const previous = activeRow;
+        activeRow = { source: this.text, rewardLines };
+        try {
+          const row = original.apply(this, args);
+          if (row) ns.ensureMeta(row).rewardLines = rewardLines;
+          return row;
+        } finally {
+          activeRow = previous;
+        }
+      });
+    ns.patchProto(messageType, "onLoadCompleteLayout", "claim-reward-rich", (original) =>
       function (...args) {
         const source = this.message;
-        if (!ns.state.catalog || !ns.getMeta(this).itemGetAll && !active || typeof source !== "string") return original.apply(this, args);
-        const output = source.split("\n").map(line => translateRewardLine(line,
+        const rewardLines = ns.getMeta(this).rewardLines ?? (activeRow?.source === source ? activeRow?.rewardLines : undefined);
+        if (!rewardLines || !ns.state.catalog || !ns.state.fontReady || typeof source !== "string" ||
+            ns.state.gachaTextMode(this) === "original") return original.apply(this, args);
+
+        const lines = source.split("\n");
+        const output = lines.map(line => translateRewardLine(line,
           name => translateGameRewardName(game, name))).join("\n");
+        const localized = output !== source || lines.some(line => rewardLines.has(ns.api.normalize(line)));
+        if (!localized) return original.apply(this, args);
+
+        const bounds = [730, 26, true];
         const previous = ns.state.activeRichReward;
-        ns.state.activeRichReward = { source, output, bounds: [730, 26, true] };
-        try { return original.apply(this, args); }
-        finally { ns.state.activeRichReward = previous; }
+        ns.state.activeRichReward = { source, output, bounds, localized };
+        try {
+          const result = original.apply(this, args);
+          const name = game.consts?.components?.dialog_text_frame?.message;
+          const label = name && this._layouter?.getText(name);
+          if (label?.textStyles) ns.api.fitRenderedRichText(label, bounds);
+          return result;
+        } finally {
+          ns.state.activeRichReward = previous;
+        }
       });
   }
   Object.assign(ns.api, { getMissionEntry, translateGameRewardName, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
