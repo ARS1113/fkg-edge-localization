@@ -190,7 +190,7 @@
 
   function installInputHints(game) {
     function applyHint(element, original) {
-      if (!element || typeof original !== "string" || !ns.state.catalog) return;
+      if (!element || typeof original !== "string" || !ns.state.fontReady || !ns.state.catalog) return;
       const translated = ns.state.catalog.ui.placeholderEntries?.[original];
       if (!translated) return;
       element.placeholder = translated;

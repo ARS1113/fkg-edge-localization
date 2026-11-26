@@ -11,7 +11,7 @@
 
   const channel = "fkg-localization-v1";
 
-  const chineseFont = '"Noto Sans SC", "Microsoft YaHei", sans-serif';
+  const chineseFont = '"Noto Sans SC"';
 
   const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 

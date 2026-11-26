@@ -79,7 +79,8 @@
     ns.api.installCatalog();
     window.addEventListener('message', (event) => {
       if (event.source === window && event.origin === location.origin &&
-          event.data?.channel === ns.api.channel && event.data.type === 'font-ready' && !ns.state.fontReady) {
+          event.data?.channel === ns.api.channel && event.data.type === 'font-ready' &&
+          event.data.status === 'loaded' && !ns.state.fontReady) {
         ns.state.fontReady = true;
         ns.state.fontStatus = event.data.status;
         ns.invalidateVisibleText();

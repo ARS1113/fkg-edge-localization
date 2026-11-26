@@ -104,7 +104,19 @@ const richSource = "<font color='red'>報酬</font>";
 const richTarget = "<font color='red'>奖励</font>";
 catalog.ui.htmlEntries[richSource] = richTarget;
 message("catalog",catalog);
+message("font-ready",{status:"fallback"});
+assert.equal(ns.state.fontReady,false);
 message("font-ready",{status:"loaded"});
+assert.equal(ns.state.fontReady,true);
+assert.equal(ns.api.chineseFont,'"Noto Sans SC"');
+for (const file of readdirSync(new URL("src/",root),{recursive:true}).filter(path=>/\.(?:js|css|html)$/iu.test(path))) {
+  const content = read("src/"+file.replaceAll("\\","/"));
+  assert.doesNotMatch(content,/Microsoft YaHei|微软雅黑/iu,file);
+  for (const line of content.split(/\r?\n/u).filter(line=>line.includes("Noto Sans SC"))) {
+    assert.match(line,/"Noto Sans SC"(?=['"]?;)/u,file);
+  }
+}
+assert.match(read("src/hooks/input-hint.css"),/font-family: "Noto Sans SC";/u);
 assert.equal(ns.api.transform("無効化"),"禁用");
 assert.equal(ns.api.transform("装備所持枠を増やしますか？"),"要扩充装备容量吗？");
 assert.equal(ns.api.transform("あと11日"),"剩11天");

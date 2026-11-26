@@ -37,7 +37,7 @@
   }
 
   const font = loadFont().then(() => "loaded", (error) => {
-    console.warn("[FKG 汉化] 无法加载随包字体，将使用系统字体", error);
+    console.warn("[FKG 汉化] 无法加载随包字体", error);
     return "fallback";
   });
   font.then(status => send({ type: "font-ready", status }));
