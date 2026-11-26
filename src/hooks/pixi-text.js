@@ -121,6 +121,7 @@
     }
 
     prototype.updateText = function (...args) {
+      if (rich && ns.state.activeSkill?.kind === "ability" && ns.state.activeSkill.original) ns.api.protectText(this);
       const meta = ns.ensureMeta(this);
       const previous = meta.rendered;
       const gachaMode = ns.state.gachaTextMode(this);
@@ -241,5 +242,14 @@
     };
     ns.markPatched(prototype, "installText");
   }
-  Object.assign(ns.api, { installGraphicPreview, installTexturePadding, installAutoFit, installText });
+  function fitRenderedRichText(label, bounds) {
+    label.dirty = true;
+    label.updateText(false);
+    const size = label.texture?.orig;
+    if (size?.width > 0 && size.height > 0) {
+      label.scale.set(Math.min(1, (bounds[0] - 1) / size.width, bounds[1] / size.height));
+    }
+  }
+
+  Object.assign(ns.api, { installGraphicPreview, installTexturePadding, installAutoFit, installText, fitRenderedRichText });
 })();

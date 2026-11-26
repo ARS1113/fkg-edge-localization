@@ -101,6 +101,12 @@
     util.calcWordWrap = function (field, ...args) {
       if (field && creatingItemRow) setBounds(field, [140, 72]);
       const source = field?.text;
+      const active = ns.state.activeSkill;
+      if (active?.kind === "ability" && field === active.field && source === active.source) {
+        if (!active.translation) return wrap.call(this, field, ...args);
+        field.dirty = true;
+        return;
+      }
       if (typeof source === "string" && !(ns.getMeta(field).literal !== undefined) &&
           ns.api.translateBattleSkillField(source, ns.getMeta(field).skill) !== undefined) {
         field.dirty = true;

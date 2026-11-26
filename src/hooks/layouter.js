@@ -21,6 +21,7 @@
     knight_detail_ref: { Name: [240, 25, true], DressName: [240, 25, true],
         SkillsRate: [140, 20, true] },
     knight_skill_mouse_over: { SkillsRate: [140, 20, true] },
+    knight_party_detail_ability_item: { AbilityDetailText: [590, 50] },
     knight_ability_mouse_over: { Ability0: [450, 60], Ability1: [450, 60], Ability2: [450, 60], Ability3: [450, 60],
         AbilityMini0: [450, 37], AbilityMini1: [450, 37], AbilityMini2: [450, 37], AbilityMini3: [450, 37] },
     dialog_skin_change: { DescriptionText: [602, 102] },

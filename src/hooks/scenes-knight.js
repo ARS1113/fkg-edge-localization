@@ -230,8 +230,97 @@
     });
   }
 
+  function fitLocalizedAbility(label, bounds, literal = false) {
+    if (!label?.textStyles) return;
+    const meta = ns.ensureMeta(label);
+    meta.localizedPopup = true;
+    if (literal) meta.literal = true;
+    if (!bounds[2]) meta.richWrapWidth = bounds[0] - 4;
+    ns.api.fitRenderedRichText(label, bounds);
+  }
+
+  function keepOriginalPartyCharacter(row) {
+    const master = row._userCharacterData?.Master;
+    if (typeof master?.Nickname !== "string") return false;
+    const name = ns.api.normalize(master.Nickname);
+    if (!ns.api.otherEntityText.has(name) || ns.api.characterText.has(name)) return false;
+    const label = master.getDressNameAndRealityText?.();
+    return typeof label !== "string" || !ns.api.characterNames.has(ns.api.normalize(label));
+  }
+
+  function installPartyAbilityRows(game) {
+    const knight = game?.scenedata?.SceneKnight;
+    const ability = knight?.KnightPartyDetailAbilityListItemBase;
+    const detailField = game?.consts?.components?.knight_party_detail_ability_item?.AbilityDetailText;
+    const bounds = [590, 50];
+    ns.patchProto(ability, "createAbilityIconList", "party-ability-original", (original) => function (...args) {
+      if (!keepOriginalPartyCharacter(this)) return original.apply(this, args);
+
+      // The character tab measures its CharacterDetailText rows during construction.
+      const previous = ns.state.activeSkill;
+      ns.state.activeSkill = { kind: "ability", original: true };
+      try { return original.apply(this, args); }
+      finally { ns.state.activeSkill = previous; }
+    });
+    for (const method of ["getMultiStyleText", "setText"]) {
+      ns.patchProto(ability, method, "party-ability", (original) => function (...args) {
+        const inPlace = method === "setText";
+        const sourceIndex = inPlace ? 1 : 0;
+        const source = args[sourceIndex];
+        const characterRow = knight.KnightPartyDetailAbilityListItem && this instanceof knight.KnightPartyDetailAbilityListItem;
+        const protectedCharacter = characterRow && keepOriginalPartyCharacter(this);
+        const translation = !protectedCharacter && ns.api.translatePartyAbilityText(source);
+        const field = (translation || protectedCharacter) && this._layouter?.getText(inPlace ? args[0] : detailField);
+        if (!field) return original.apply(this, args);
+
+        // setText repeatedly shrinks a source of three lines or more. The translated
+        // label can wrap inside its own bounds without entering that loop.
+        if (inPlace && translation) args[sourceIndex] = source.replace(/\r?\n/gu, " ");
+        const previous = ns.state.activeSkill;
+        const active = { kind: "ability", source: args[sourceIndex], translation, bounds, field };
+        ns.state.activeSkill = active;
+        try {
+          const result = original.apply(this, args);
+          const label = inPlace ? field.children?.find(child => child.textStyles) : result;
+          if (active.localized) fitLocalizedAbility(label, bounds, true);
+          else if (protectedCharacter) ns.api.protectText(label);
+          return result;
+        } finally {
+          ns.state.activeSkill = previous;
+        }
+      });
+    }
+
+    const setEffect = game?.scenedata?.EquipSetEffectPopup2v2;
+    ns.patchProto(setEffect, "spriteSheetComplete", "party-set-effect", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const row = this._frame?.children?.find(child => child.multiStyleText);
+      const translation = ns.api.translatePartyAbilityText(row?.originalText);
+      if (!translation) return result;
+
+      const label = row.multiStyleText;
+      label.styles = { ...label.textStyles, default: ns.api.useChineseFont({ ...label.textStyles.default }),
+        setEffect: { fill: "#00FF00" } };
+      label.text = row.originalText.match(/^[ \u3000]*/u)[0] +
+        translation.replace(/【([^】]+)】/gu, "<setEffect>$1</setEffect>");
+      const components = game.consts?.components?.equip_set_effect_popup_v2;
+      const count = this._layouter?.getText(components?.SuffixText1);
+      const suffix = this._layouter?.getText(components?.SuffixText2);
+      const x = (this._frame.x || 0) + (row.x || 0);
+      const available = (this.parent?.texture?.orig?.width ?? bounds[0]) - x -
+        (count?.width ?? 0) - (suffix?.width ?? 0) - 12;
+      fitLocalizedAbility(label, [Math.max(40, available), this.parent?.texture?.orig?.height ?? bounds[1]], true);
+      if (count && suffix) {
+        count.x = x + label.width + 6;
+        suffix.x = count.x + count.width;
+      }
+      return result;
+    });
+  }
+
   function installBattleSkillText(game) {
     installSkillNameLayout(game);
+    installPartyAbilityRows(game);
     const panel = game?.scenedata?.SceneBattle?.SkillNamePanel;
     ns.patchSetter(panel?.prototype, "skillName", "battle-skill-title", (original) => function (value) {
       const field = this._textNode;
@@ -245,7 +334,6 @@
     const whale = game?.UIcomponent?.WhaleCruiserOrganizeListItem;
     for (const [type, method, fieldName, bounds, isWhale] of [
       [knight?.KnightPartyDetailSkillEquipListItem, "onLoadCompleteLayout", "SkillDescription", [590, 20, true], false],
-      [knight?.KnightPartyDetailAbilityListItemBase, "onLoadCompleteLayout", "AbilityDetailText", [590, 50], false],
       [whale, "onLayoutLoadComplete", "skillDescription", [212, 24], true],
     ]) {
       ns.patchProto(type, method, "rich-battle-row", (original) => function (...args) {
@@ -257,15 +345,7 @@
           if (active.localized) {
             const field = (this._layouter ?? this).getText?.(fieldName);
             const child = field?.children?.find(text => text.textStyles);
-            if (child) {
-              const meta = ns.ensureMeta(child);
-              meta.localizedPopup = true;
-              if (!bounds[2]) meta.richWrapWidth = bounds[0] - 4;
-              child.dirty = true;
-              child.updateText(false);
-              const size = child.texture.orig;
-              if (size.width > 0 && size.height > 0) child.scale.set(Math.min(1, (bounds[0] - 1) / size.width, bounds[1] / size.height));
-            }
+            fitLocalizedAbility(child, bounds);
           }
           return result;
         } finally {

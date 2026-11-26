@@ -308,5 +308,5 @@
 
     return split;
   }
-  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern, translateBattleSkillDescription, translateBattleSkillField, statLine, transform });
+  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern, translateBattleSkillDescription, translateBattleSkillField, translateEnchantAbility, statLine, transform });
 })();

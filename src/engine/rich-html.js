@@ -26,10 +26,11 @@
     return pendingRichText.has(text);
   }
 
-  function translateRichEntry(value, styles) {
+  function translateRichEntry(value, styles, keepHighlights) {
     const source = ns.api.abilityKey(value);
     const output = ns.state.catalog.richEntries.get(source)?.[0];
     if (!output || ns.api.numbers(source) !== ns.api.numbers(output)) return undefined;
+    if (keepHighlights) return output;
 
     // Keep the original generated keyword identifiers for the game's popups.
     const highlights = new Map();
@@ -45,12 +46,12 @@
     });
   }
 
-  function translateRichText(value, styles) {
-    const translated = translateRichEntry(value, styles);
+  function translateRichText(value, styles, keepHighlights = false) {
+    const translated = translateRichEntry(value, styles, keepHighlights);
     if (translated !== undefined) return translated;
     if (value.includes("\n")) {
       const lines = value.split("\n");
-      const translatedLines = lines.map((line) => line.trim() ? translateRichEntry(line, styles) : line);
+      const translatedLines = lines.map((line) => line.trim() ? translateRichEntry(line, styles, keepHighlights) : line);
       if (translatedLines.every((line) => line !== undefined)) return translatedLines.join("\n");
     }
     const tagged = /^(\s*)<([A-Za-z][\w-]*)>([^<>]+)<\/\2>(\s*)$/u.exec(value);
@@ -61,6 +62,22 @@
       }
     }
     return value;
+  }
+
+  function translatePartyAbilityText(value) {
+    if (!ns.state.catalog || !ns.state.fontReady || typeof value !== "string" ||
+        ns.state.gachaTextMode() === "original") return undefined;
+    const source = ns.api.normalize(value);
+    if (!source || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source)) ||
+        (ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source))) return undefined;
+
+    const rich = translateRichText(source, undefined, true);
+    if (rich !== source) return rich;
+    const output = ns.api.getFlowerMemoryText(source) ?? ns.api.translateEnchantAbility(source);
+    if (!output || output === source || !ns.api.sameTags(source, output) ||
+        ns.api.numbers(source) !== ns.api.numbers(output)) return undefined;
+    // These dictionaries use plain text. Mark their numeric highlights for the ability renderer.
+    return output.replace(/[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?[%％]?/gu, "【$&】");
   }
 
   function preserveRichTagMetrics(label) {
@@ -76,6 +93,13 @@
     ns.patchMethod(util, "makeHTMLTextColor", "rich-highlight", (original) => function (source, pattern, ...args) {
       const active = ns.state.activeSkill;
       if (!active || !ns.state.catalog || ns.state.gachaTextMode() === 'original' || typeof source !== 'string') return original.call(this, source, pattern, ...args);
+      if (active.kind === "ability") {
+        if (!active.translation || source !== active.source) return original.call(this, source, pattern, ...args);
+        const marked = active.translation;
+        active.output = marked.replace(/[【】]/gu, "");
+        active.html = original.call(this, marked, /(?<=【)[^】]+(?=】)/gu, ...args).replace(/[【】]/gu, "");
+        return active.html;
+      }
       const output = ns.api.translateBattleSkillDescription(source) ?? (active.whale ? ns.api.translateWhaleText(source) : source);
       if (output === source) return original.call(this, source, pattern, ...args);
       active.output = output;
@@ -87,7 +111,7 @@
       const reward = ns.state.fontReady !== false && activeReward && typeof source === "string" &&
         ns.api.normalize(activeReward.source) === ns.api.normalize(source) ? activeReward : undefined;
       const active = ns.state.activeSkill;
-      const skill = active?.output;
+      const skill = active?.kind === "ability" && active.html !== source ? undefined : active?.output;
       if (skill) active.output = undefined;
       const output = mode === "original" ? source :
         reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
@@ -132,5 +156,5 @@
     return ns.api.transform(source, false);
   }
   Object.assign(ns.api, { translateRichText, preserveRichTagMetrics, installRichItemMessages, translateRichItemMessage, translateRichSource,
-    usesConvertedFont, wasRichTextConverted });
+    usesConvertedFont, wasRichTextConverted, translatePartyAbilityText });
 })();

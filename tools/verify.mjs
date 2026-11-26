@@ -181,17 +181,27 @@ function textStyle(fontFamily = "migmix1M") {
 class PixiText {
   constructor(text="",style=textStyle()) { this._text=text; this._style=style; }
   get style() { return this._style; }
+  set style(style) { this._style=style; this.dirty=true; }
   get text() { return this._text; }
   set text(value) { this._text=value; this.dirty=true; }
   updateText() { this.drawnStyle=this._style; return this._text; }
 }
 class MultiStyleText extends PixiText {
-  constructor(text,styles) { super(text); this.styles=styles; }
-  set styles(styles) { this.textStyles=styles; this._style=textStyle(styles.default.fontFamily); this.dirty=true; }
+  constructor(text,styles) {
+    super(text);
+    this.styles=styles;
+    this.texture={orig:{width:1,height:1}};
+    this.scale={x:1,y:1,set(value) { this.x=this.y=value; }};
+  }
+  set styles(styles) { this.textStyles=styles; this._style={...textStyle(styles.default.fontFamily),...styles.default}; this.dirty=true; }
+  get width() { return this.texture.orig.width*this.scale.x; }
+  get height() { return this.texture.orig.height*this.scale.y; }
   getFontString(style) { return style.fontFamily; }
   updateText() {
     this.drawnFont=this.getFontString(this.textStyles.default);
     this.drawnTagFont=this.getFontString(this.textStyles.style_0 ?? this.textStyles.default);
+    const size = context.PIXI.TextMetrics?.measureText(ns.api.stripTags(this._text),this._style);
+    if (size) this.texture.orig={width:size.maxLineWidth,height:size.height};
     return this._text;
   }
 }
@@ -220,15 +230,28 @@ const templateFixture = {
 
 const StringUtil = {
   convertHtml(text,style) {
-    const hasHtmlTag = /<font[^>]+color=/iu.test(text);
-    return {
-      text:text.replace(/<font[^>]+color=[^>]*>([\s\S]*?)<\/font>/giu,"<style_0>$1</style_0>")
-        .replace(/<br\s*\/?>/giu,"\n").replace(/<\/?(?!style_0\b)[A-Z][^>]*>/giu,""),
-      hasHtmlTag,
-      styles:hasHtmlTag ? {default:style,style_0:{...style,fill:"red"}} : {default:style},
-    };
+    const styles={default:style};
+    const tags=[];
+    let index=0;
+    const converted=text.replace(/<\/?[A-Z][^>]*>/giu,tag => {
+      if (/^<br\s*\/?>$/iu.test(tag)) return "\n";
+      if (/^<\/font/iu.test(tag)) {
+        const name=tags.pop();
+        return name ? "</"+name+">" : "";
+      }
+      if (!/^<font/iu.test(tag)) return "";
+      const color=/color\s*=\s*['"]([^'"]+)['"]/iu.exec(tag)?.[1];
+      const name=color && "style_"+index++;
+      tags.push(name);
+      if (!name) return "";
+      styles[name]={...style,fill:color};
+      return "<"+name+">";
+    });
+    return {text:converted,styles,hasHtmlTag:index>0};
   },
-  makeHTMLTextColor(text) { return text; },
+  makeHTMLTextColor(text,pattern) {
+    return "<FONT COLOR='#FFFFFF'>"+text.replace(pattern,match=>"<FONT COLOR='#00FF00'>"+match+"</FONT>")+"</FONT>";
+  },
   substitute(text,...args) { return text.replace(/\{(\d+)\}/gu,(_,index)=>args[index]); },
 };
 const PixiTextUtil = {
@@ -578,4 +601,125 @@ const valentineStyles = {default:textStyle(),id1:{fill:"green"},id2:{fill:"red"}
 const valentineLabel = new MultiStyleText(valentineAbility,valentineStyles);
 assert.match(valentineLabel.updateText(false),/<id2>HP越低<\/id2>，<id3>技能伤害<\/id3>/u);
 assert.equal(valentineLabel.textStyles.id2.fill,"red");
+
+let nativePartyWraps=0;
+const partyTextUtil={calcWordWrap(field) { nativePartyWraps++; field.text=field.text.replace(/\n/gu," "); }};
+const abilityFields={AbilityDetailText:"AbilityDetailText"};
+class AbilityLayout {
+  constructor() {
+    this._layoutName="knight_party_detail_ability_item";
+    this.fields=new Map();
+  }
+  getText(name) {
+    if (!this.fields.has(name)) this.fields.set(name,Object.assign(new PixiText(),{children:[]}));
+    return this.fields.get(name);
+  }
+}
+class PartyAbilityBase {
+  constructor() { this._layouter=new AbilityLayout(); }
+  build(name,source) {
+    const field=this._layouter.getText(name);
+    field.text=source;
+    partyTextUtil.calcWordWrap(field);
+    assert(field.text.split("\n").length<3,"native resize loop would repeat");
+    const html=StringUtil.makeHTMLTextColor(field.text,/[0-9]+%/gu,16);
+    const result=StringUtil.convertHtml(html,field.style);
+    return new MultiStyleText(result.text,result.styles);
+  }
+  getMultiStyleText(source) { return this.build("AbilityDetailText",source); }
+  setText(name,source) { this._layouter.getText(name).children=[this.build(name,source)]; }
+  onClickQuestionButton() { this.setText("AbilityDetailText",this.source); }
+  createAbilityIconList(source) {
+    const label=new MultiStyleText(source,{default:textStyle()});
+    label.updateText(false);
+    return label;
+  }
+}
+class PartyCharacterAbility extends PartyAbilityBase {}
+class PartyEquipmentAbility extends PartyAbilityBase {}
+class PartyFlowerMemoryAbility extends PartyAbilityBase {}
+class EquipSetEffectPopup2v2 {
+  constructor(source) {
+    this.source=source;
+    this._layouter=new AbilityLayout();
+    for (const name of ["SuffixText1","SuffixText2"]) this._layouter.getText(name).width=20;
+  }
+  spriteSheetComplete() {
+    this._frame={x:0,children:[{originalText:this.source,x:30,multiStyleText:new MultiStyleText(this.source,{default:textStyle()})}]};
+  }
+}
+const partyGame={
+  scenedata:{
+    SceneWorkRoom:{ItemListElement:class {}},
+    SceneExchange:{ExchangeListElement:class {}},
+    SceneKnight:{KnightPartyDetailAbilityListItemBase:PartyAbilityBase,KnightPartyDetailAbilityListItem:PartyCharacterAbility,
+      KnightPartyDetailEquipSetEffectListItem:PartyEquipmentAbility,KnightPartyDetailFMAbilityListItem:PartyFlowerMemoryAbility},
+    EquipSetEffectPopup2v2,
+  },
+  util:{PixiTextUtil:partyTextUtil},
+  ui:{layout:{Layouter:AbilityLayout}},
+  consts:{
+    layouts:{knight_party_detail_ability_item:"knight_party_detail_ability_item"},
+    components:{knight_party_detail_ability_item:abilityFields,equip_set_effect_popup_v2:{SuffixText1:"SuffixText1",SuffixText2:"SuffixText2"}},
+  },
+};
+ns.api.installItemTextLayout(partyGame);
+ns.api.installLayouter(partyGame);
+ns.api.installBattleSkillText(partyGame);
+const fmSource="※アビリティによって追加された属性は対象外";
+const equipmentSource="スキルダメージ上昇:35%";
+for (const [type,source,copy] of [
+  [PartyCharacterAbility,"[5人][【参戦】]自身の【HPが低いほど】【スキルダメージ】上昇:最大60%","[5人][参战] 自身HP越低，技能伤害提升越多，最多提升60%。"],
+  [PartyEquipmentAbility,equipmentSource,"技能伤害提升 35%"],
+  [PartyFlowerMemoryAbility,fmSource,"※能力附加的属性不计。"],
+  [PartyFlowerMemoryAbility,"※3体なら4%、2体なら8%、1体なら12%上昇","※3 个敌人时提升 4%，2 个时提升 8%，1 个时提升 12%。"],
+]) {
+  const row=new type();
+  row.source=source;
+  const first=row.getMultiStyleText(source);
+  row.setText("AbilityDetailText",source);
+  row.onClickQuestionButton();
+  const field=row._layouter.getText("AbilityDetailText");
+  assert.deepEqual(Array.from(ns.getMeta(field).bounds),[590,50]);
+  for (const label of [first,...field.children]) {
+    assert.equal(ns.api.stripTags(label.text),copy);
+    assert.equal(ns.api.stripTags(label.updateText(false)),copy);
+    assert.equal(label.textStyles.default.fontFamily,ns.api.chineseFont);
+    assert.equal(ns.getMeta(label).richWrapWidth,586);
+    assert(label.width<=590 && label.height<=50);
+    if (copy.includes("%")) assert(Object.values(label.textStyles).some(style=>style.fill==="#00FF00"));
+  }
+}
+assert.equal(nativePartyWraps,0);
+const protectedPartyRow=new PartyCharacterAbility();
+protectedPartyRow._userCharacterData={Master:{Nickname:"未収録テスト花騎士"}};
+ns.api.otherEntityText.add(protectedPartyRow._userCharacterData.Master.Nickname);
+const protectedAbility=protectedPartyRow.getMultiStyleText(equipmentSource);
+assert.equal(ns.api.stripTags(protectedAbility.text),equipmentSource);
+assert.equal(protectedAbility.textStyles.default.fontFamily,"migmix1M");
+const sharedAbility="[5人][【参戦】]自身の【HPが低いほど】【スキルダメージ】上昇:最大60%";
+const protectedSummary=protectedPartyRow.createAbilityIconList(sharedAbility);
+assert.equal(protectedSummary.updateText(false),sharedAbility);
+assert.equal(protectedSummary.drawnFont,"migmix1M");
+const knownLabel="★6 已收录测试花骑士";
+protectedPartyRow._userCharacterData.Master.getDressNameAndRealityText=()=>knownLabel;
+ns.api.characterNames.set(knownLabel,"已收录测试花骑士");
+assert.equal(protectedPartyRow.createAbilityIconList(sharedAbility).drawnFont,ns.api.chineseFont);
+ns.api.characterNames.delete(knownLabel);
+ns.api.otherEntityText.delete(protectedPartyRow._userCharacterData.Master.Nickname);
+const nativeMode=ns.state.gachaTextMode;
+ns.state.gachaTextMode=()=> "original";
+assert.equal(ns.api.stripTags(new PartyEquipmentAbility().getMultiStyleText(equipmentSource).text),equipmentSource);
+ns.state.gachaTextMode=nativeMode;
+assert.equal(nativePartyWraps,2);
+const setPopup=new EquipSetEffectPopup2v2(equipmentSource);
+setPopup.spriteSheetComplete();
+const setLabel=setPopup._frame.children[0].multiStyleText;
+assert.equal(ns.api.stripTags(setLabel.updateText(false)),"技能伤害提升 35%");
+assert.equal(setLabel.drawnFont,ns.api.chineseFont);
+assert.equal(setLabel.textStyles.default.fontFamily,ns.api.chineseFont);
+assert.equal(setLabel.textStyles.setEffect.fill,"#00FF00");
+assert(setPopup._layouter.getText("SuffixText1").x>=30+setLabel.width);
+
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
