@@ -541,4 +541,9 @@ for (const [source,expected,size] of [
   }
 }
 delete ns.state.catalog.character.entries["テスト用の長い技名"];
+const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
+const [thresholdSource,threshold] = originalJuzudama.abilities.find(([key]) => key.includes("30%未満"));
+assert.equal(threshold,"[【5人】] 队员因敌方攻击而使HP低于【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");
+assert.equal(ns.state.catalog.richEntries.get(ns.api.abilityKey(thresholdSource))[0],threshold);
+assert.equal(ns.api.numbers(thresholdSource),ns.api.numbers(threshold));
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
