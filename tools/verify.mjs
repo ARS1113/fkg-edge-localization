@@ -792,4 +792,40 @@ missions.delete(ns.api.compact(rawReward));
 data.MasterItemList.DataList.pop();
 
 
+
+class AutoCenteringText {
+  constructor(source) {
+    this._text=source;
+    this._textField=new PixiText(source,{
+      ...textStyle(),
+      toFontString() { return this.fontWeight+" "+this.fontSize+"px "+this.fontFamily; },
+    });
+  }
+  autoFitFontSize() {
+    const field=this._textField;
+    this.layoutFont=field.style.fontFamily;
+    this.measuredFont=context.PIXI.TextMetrics.measureFont(field.style.toFontString());
+    field.style.fontSize=18;
+    field.text=this._text.replace("：", "：\n");
+    return field;
+  }
+}
+context.PIXI.TextMetrics.measureFont=font=>font;
+ns.api.installFontMetrics(context.PIXI.TextMetrics);
+ns.api.installAutoFit(AutoCenteringText.prototype);
+const alreadyLocal=StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_REQUIRE_POINT,gardener,3);
+assert(ns.api.isTemplateOutput(alreadyLocal));
+const centered=new AutoCenteringText(alreadyLocal);
+centered.autoFitFontSize();
+assert.equal(centered.layoutFont,ns.api.chineseFont);
+assert.match(centered.measuredFont,/migmix1M$/u);
+assert.equal(centered._textField.style.fontSize,18);
+assert.equal(centered._textField.text,alreadyLocal);
+assert.notEqual(ns.getMeta(centered._textField).fitted.output,alreadyLocal);
+assert.equal(centered._textField.updateText(false),ns.getMeta(centered._textField).fitted.output);
+const originalCentered=new AutoCenteringText("未収録の説明");
+originalCentered.autoFitFontSize();
+assert.equal(originalCentered.layoutFont,"migmix1M");
+
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

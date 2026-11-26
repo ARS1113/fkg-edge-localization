@@ -62,12 +62,14 @@
       const source = this._text;
       if (field) ns.ensureMeta(field).fitted = { owner: this, source, revision: ns.state.revision };
       if ((ns.getMeta(this).literal !== undefined)) ns.api.protectText(this);
-      if (!ns.state.catalog || (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
+      const gachaMode = ns.state.gachaTextMode(this);
+      if (!ns.state.catalog || !ns.state.fontReady || gachaMode === "original" ||
+          (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
         return original.apply(this, args);
       }
       const output = ns.state.catalog?.ui.graphicPreview?.[ns.getMeta(this).graphicPreview] ??
-        ns.api.transform(source, false, false, false, ns.state.gachaTextMode(this) ?? null);
-      if (source === output) return original.apply(this, args);
+        ns.api.transform(source, false, false, false, gachaMode ?? null);
+      if (source === output && !ns.api.isTemplateOutput(source)) return original.apply(this, args);
 
       // AutoCenteringText measures the child before assigning its anchor offsets.
       const originalStyle = field._style;
@@ -167,9 +169,10 @@
       const scope = meta.scope;
       const bounds = scope?.bounds ?? (skill !== undefined ? skillField.bounds : whaleBounds) ?? meta.bounds;
       const template = ns.api.isTemplateOutput(source);
-      let output = literal || scene !== undefined || template ? source : ability !== source ? ability :
+      const fittedOutput = fitted?.source === source ? fitted.output : undefined;
+      let output = literal || scene !== undefined ? source : template ? fittedOutput ?? source : ability !== source ? ability :
         scope ? scope.translate(source) : skill ?? skin ?? (whaleBounds ? ns.api.translateWhaleText(source) :
-        fitted?.source === source && fitted.output !== undefined ? fitted.output :
+        fittedOutput ??
           ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview] ??
             ns.api.transform(source, false, (meta.bookProfile !== undefined), meta.garden === true, gachaMode ?? null));
       if (typeof output !== 'string' || (bounds && !output.trim())) output = source;
