@@ -172,7 +172,66 @@
     });
   }
 
+  function resizeSkillName(game, field, baseY) {
+    const style = field?.style;
+    const source = field?.text;
+    if (!style || typeof source !== "string" || !Number.isFinite(baseY)) return;
+
+    const meta = ns.ensureMeta(field);
+    const skill = meta.skill ??= { bounds: [150, 24, true], title: true };
+    const output = ns.state.fontReady && ns.state.gachaTextMode(field) !== "original" ?
+      ns.api.translateBattleSkillField(source, skill) : undefined;
+    const localized = output !== undefined && output !== source;
+    const length = Math.ceil(game.util.Util.GetCharLengthHalfCharacter(localized ? output : source) / 2);
+    const baseSize = 15;
+    const minSize = 11;
+    let size = baseSize - Math.max(0, length - 10);
+    if (meta.skillNameScale !== undefined) {
+      field.scale.x = meta.skillNameScale;
+      delete meta.skillNameScale;
+    }
+    if (localized) {
+      size = Math.max(minSize, size);
+      const fitStyle = ns.api.useChineseFont(style.clone());
+      fitStyle.fontSize = size;
+      const [width] = skill.bounds;
+      const maxLineWidth = ns.api.withOriginalFontMetrics(style, fitStyle, () => {
+        ns.api.fitTextInBounds(output, fitStyle, skill.bounds, minSize);
+        return window.PIXI?.TextMetrics?.measureText(output, fitStyle, false).maxLineWidth;
+      });
+      size = fitStyle.fontSize;
+      if (field.scale && maxLineWidth > width - 2) {
+        meta.skillNameScale = field.scale.x;
+        field.scale.x *= (width - 2) / maxLineWidth;
+      }
+    }
+    style.fontSize = size;
+    field.y = baseY + baseSize - size;
+  }
+
+  function installSkillNameLayout(game) {
+    if (typeof game?.util?.Util?.GetCharLengthHalfCharacter !== "function") return;
+    const knight = game.scenedata?.SceneKnight;
+    const components = game.consts?.components;
+    ns.patchProto(knight?.KnightDetail, "setResizeSkillName", "skill-name:detail", (original) => function (name, ...args) {
+      const result = original.call(this, name, ...args);
+      if (name === components?.knight_detail_ref?.SkillsName) {
+        resizeSkillName(game, this.getText(name), this._skillNamePositionY);
+      }
+      return result;
+    });
+    ns.patchProto(knight?.KnightSkillPopUp, "setText", "skill-name:popup", (original) => function (name, ...args) {
+      // The popup's original method sizes the old name, then assigns the new one.
+      const result = original.call(this, name, ...args);
+      if (name === components?.knight_skill_mouse_over?.SkillsName) {
+        resizeSkillName(game, this._layouter?.getText(name), this._skillNamePositionY);
+      }
+      return result;
+    });
+  }
+
   function installBattleSkillText(game) {
+    installSkillNameLayout(game);
     const panel = game?.scenedata?.SceneBattle?.SkillNamePanel;
     ns.patchSetter(panel?.prototype, "skillName", "battle-skill-title", (original) => function (value) {
       const field = this._textNode;

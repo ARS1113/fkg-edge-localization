@@ -190,7 +190,7 @@
         chineseStyle.lineHeight = scope.fontSize + 3;
       }
       if (scene === undefined && !rich && !fitted) ns.api.restoreMenuWrap(source, output, style, chineseStyle);
-      if (skill !== undefined && !skillField.description && bounds[2]) {
+      if (skill !== undefined && !skillField.description && !skillField.title && bounds[2]) {
         chineseStyle.textBaseline = "alphabetic";
         chineseStyle.lineHeight = 0;
       }
@@ -201,7 +201,8 @@
         chineseStyle.wordWrapWidth = descriptionWidth;
       }
       if (bounds && !rich) {
-        ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, whaleBounds ? 8 : 12));
+        const minimumSize = skillField?.title ? 11 : whaleBounds ? 8 : 12;
+        ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, minimumSize));
       }
       const fixedWidth = rich && (meta.richWrapWidth ??
         ns.state.catalog?.richEntries.get(ns.api.abilityKey(source))?.[1]);

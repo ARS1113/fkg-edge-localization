@@ -19,8 +19,8 @@
     workroom_book_profile: { characterNameText: [196, 32, true], dressNameText: [233, 30, true],
         kindNameText: [194, 29, true], flowersText: [428, 36, true] },
     knight_detail_ref: { Name: [240, 25, true], DressName: [240, 25, true],
-        SkillsName: [150, 20, true], SkillsRate: [140, 20, true], SkillsDescription: [526, 57] },
-    knight_skill_mouse_over: { SkillsName: [150, 25, true], SkillsRate: [140, 40, true], SkillsDescription: [525, 60] },
+        SkillsRate: [140, 20, true] },
+    knight_skill_mouse_over: { SkillsRate: [140, 20, true] },
     knight_ability_mouse_over: { Ability0: [450, 60], Ability1: [450, 60], Ability2: [450, 60], Ability3: [450, 60],
         AbilityMini0: [450, 37], AbilityMini1: [450, 37], AbilityMini2: [450, 37], AbilityMini3: [450, 37] },
     dialog_skin_change: { DescriptionText: [602, 102] },
@@ -142,7 +142,8 @@
       for (const [field, bounds] of Object.entries(fields)) {
         register(layout, field, {
           bounds,
-          skill: { bounds, description: /description$/iu.test(field) },
+          skill: { bounds, description: /description$/iu.test(field),
+            title: field === "SkillsName" && (layout === "knight_detail_ref" || layout === "knight_skill_mouse_over") },
           ...(layout.startsWith("whale_") && { whaleBounds: bounds }),
         });
       }

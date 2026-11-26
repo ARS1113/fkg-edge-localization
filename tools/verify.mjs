@@ -449,4 +449,96 @@ assert.equal(ns.state.skinReady,false);
 master.setLoginMasterData();
 assert.equal(ns.state.skinReady,true);
 assert.equal(ns.api.translateBattleSkillDescription("無効化"),"伤害免疫");
+
+function nativeHalfWidthLength(text) {
+  return [...text].reduce((length, char) => {
+    const code = char.charCodeAt(0);
+    return length + (code < 0x7f || (code > 0xff61 && code < 0xff9f) ? 1 : char.length * 2);
+  }, 0);
+}
+function nativeResize(field, baseY) {
+  const length = Math.ceil(nativeHalfWidthLength(field.text) / 2);
+  if (length <= 10 || field.style.fontSize === 15) {
+    field.style.fontSize = length <= 10 ? 15 : 25 - length;
+    field.y = baseY + 15 - field.style.fontSize;
+  }
+}
+class SkillLayout extends Layouter {
+  constructor(name) {
+    super();
+    this._layoutName = name;
+    this.title = Object.assign(new PixiText("",{...textStyle(),fontSize:15,lineHeight:19,textBaseline:"middle"}),
+      {y:6,scale:{x:1,y:1}});
+    this.rate = Object.assign(new PixiText("Lv.5/5 発動率30%",{...textStyle(),fontSize:15,lineHeight:19,textBaseline:"middle"}),
+      {x:535,y:6,anchor:{x:1}});
+  }
+  getText(name) { return name === "SkillsName" ? this.title : this.rate; }
+}
+class KnightDetail {
+  constructor() { this.layouter = new SkillLayout("knight_detail_ref"); this._skillNamePositionY = 6; }
+  getText(name) { return this.layouter.getText(name); }
+  setResizeSkillName(name) { nativeResize(this.getText(name),this._skillNamePositionY); }
+}
+class KnightSkillPopUp {
+  constructor() { this._layouter = new SkillLayout("knight_skill_mouse_over"); this._skillNamePositionY = 6; }
+  setText(name,text) {
+    const field = this._layouter.getText(name);
+    if (name === "SkillsName") nativeResize(field,this._skillNamePositionY);
+    field.text = text;
+  }
+}
+const metric = {
+  measureText(text,style) {
+    return {maxLineWidth:nativeHalfWidthLength(text) * style.fontSize / 2,height:style.lineHeight || style.fontSize};
+  },
+};
+context.PIXI.TextMetrics = metric;
+const components = {SkillsName:"SkillsName",SkillsRate:"SkillsRate"};
+const skillGame = {
+  util:{Util:{GetCharLengthHalfCharacter:nativeHalfWidthLength}},
+  scenedata:{SceneKnight:{KnightDetail,KnightSkillPopUp}},
+  ui:{layout:{Layouter:SkillLayout}},
+  consts:{
+    layouts:{knight_detail_ref:"knight_detail_ref",knight_skill_mouse_over:"knight_skill_mouse_over"},
+    components:{knight_detail_ref:components,knight_skill_mouse_over:components},
+  },
+};
+ns.api.installLayouter(skillGame);
+ns.api.installBattleSkillText(skillGame);
+const detail = new KnightDetail();
+const popup = new KnightSkillPopUp();
+const extraLongLocal = "星光照耀的超长技能名称守护全体队员";
+ns.state.catalog.character.entries["テスト用の長い技名"] = extraLongLocal;
+for (const [source,expected,size] of [
+  ["氷術・ネレイスドルフィン","冰术·海仙女之海豚",15],
+  ["テスト用の長い技名",extraLongLocal,11],
+  ["オータムナイトアート","秋夜艺术",15],
+  ["未翻訳のとても長いテスト用技名","未翻訳のとても長いテスト用技名",10],
+  ["テスト用の長い技名",extraLongLocal,11],
+  ["氷術・ネレイスドルフィン","冰术·海仙女之海豚",15],
+]) {
+  detail.getText("SkillsName").text = source;
+  detail.setResizeSkillName("SkillsName");
+  popup.setText("SkillsName",source);
+  for (const layout of [detail.layouter,popup._layouter]) {
+    const title = layout.getText("SkillsName");
+    const rate = layout.getText("SkillsRate");
+    assert.equal(title.updateText(false),expected);
+    assert.equal(title.text,source);
+    assert.equal(title.style.fontSize,size);
+    assert.equal(title.drawnStyle.fontSize,size);
+    assert.equal(title.y,6+15-size);
+    assert.equal(title.drawnStyle.textBaseline,rate.drawnStyle?.textBaseline ?? rate.style.textBaseline);
+    assert.deepEqual(Array.from(ns.getMeta(title).skill.bounds),[150,24,true]);
+    const measured = metric.measureText(expected,title.drawnStyle);
+    assert(measured.maxLineWidth * title.scale.x <= 150 && measured.height <= 24);
+    if (expected === extraLongLocal) assert(title.scale.x < 1);
+    else assert.equal(title.scale.x,1);
+    rate.updateText(false);
+    assert.equal(rate.drawnStyle.textBaseline,"middle");
+    assert.deepEqual(Array.from(ns.getMeta(rate).bounds),[140,20,true]);
+    assert.deepEqual([rate.x,rate.y,rate.anchor.x],[535,6,1]);
+  }
+}
+delete ns.state.catalog.character.entries["テスト用の長い技名"];
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
