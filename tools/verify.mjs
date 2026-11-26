@@ -546,4 +546,24 @@ const [thresholdSource,threshold] = originalJuzudama.abilities.find(([key]) => k
 assert.equal(threshold,"[【5人】] 队员因敌方攻击而使HP低于【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");
 assert.equal(ns.state.catalog.richEntries.get(ns.api.abilityKey(thresholdSource))[0],threshold);
 assert.equal(ns.api.numbers(thresholdSource),ns.api.numbers(threshold));
+const hpTitle = "HPが低いほど";
+assert.equal(new PixiText(hpTitle).updateText(false),"HP越低");
+for (const [source,localized] of [
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」に応じて上限が変動する","当前HP越低，效果越强。\n※该能力的上限会随额外治疗上限变化。"],
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」の影響を受けない","当前HP越低，效果越强。\n※该能力不受额外治疗上限影响。"],
+]) {
+  assert.equal(ns.api.transform(source),localized);
+  for (const text of [source,source.replace("\n","<br>")]) {
+    const style = textStyle();
+    const field = new MultiStyleText(text,{default:style});
+    assert.equal(field.updateText(false),localized);
+    assert.equal(field.drawnFont,ns.api.chineseFont);
+    assert.equal(ns.state.catalog.richEntries.get(ns.api.abilityKey(text))[1],474);
+  }
+}
+const valentineAbility = "[5人][<id1>参戦</id1>]自身の<id2>HPが低いほど</id2><id3>スキルダメージ</id3>上昇:最大60%";
+const valentineStyles = {default:textStyle(),id1:{fill:"green"},id2:{fill:"red"},id3:{fill:"blue"}};
+const valentineLabel = new MultiStyleText(valentineAbility,valentineStyles);
+assert.match(valentineLabel.updateText(false),/<id2>HP越低<\/id2>，<id3>技能伤害<\/id3>/u);
+assert.equal(valentineLabel.textStyles.id2.fill,"red");
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
