@@ -134,13 +134,30 @@ class Layouter {
   getAutoCenteringText(key) { return this.getText(key); }
 }
 class SceneDialogMessage {
-  onLayouterComplete() { return this.message; }
+  onLayouterComplete() {
+    if (this.isListView) return;
+    const original = this._layouter.getText("message");
+    const converted = StringUtil.convertHtml(this.message, original.style);
+    let field = original;
+    if (converted.hasHtmlTag) {
+      field = new MultiStyleText(converted.text, converted.styles);
+      field.name = original.name;
+      field.x = original.x;
+      field.y = original.y;
+      this._layouter.addChildAt(field, this._layouter.getChildIndex(original));
+      original.destroy();
+    } else {
+      field.text = converted.text;
+    }
+    return field;
+  }
 }
 function textStyle(fontFamily = "migmix1M") {
   return {fontFamily,fontWeight:"normal",fontSize:20,clone() { return {...this}; }};
 }
 class PixiText {
   constructor(text="",style=textStyle()) { this._text=text; this._style=style; }
+  get style() { return this._style; }
   get text() { return this._text; }
   set text(value) { this._text=value; this.dirty=true; }
   updateText() { this.drawnStyle=this._style; return this._text; }
@@ -151,7 +168,7 @@ class MultiStyleText extends PixiText {
   getFontString(style) { return style.fontFamily; }
   updateText() {
     this.drawnFont=this.getFontString(this.textStyles.default);
-    this.drawnTagFont=this.getFontString(this.textStyles.style_0);
+    this.drawnTagFont=this.getFontString(this.textStyles.style_0 ?? this.textStyles.default);
     return this._text;
   }
 }
@@ -180,11 +197,12 @@ const templateFixture = {
 
 const StringUtil = {
   convertHtml(text,style) {
-    const hasHtmlTag = text.includes("<font");
+    const hasHtmlTag = /<font[^>]+color=/iu.test(text);
     return {
-      text:text.replace(/<font[^>]*>(.*?)<\/font>/gu,"<style_0>$1</style_0>"),
+      text:text.replace(/<font[^>]+color=[^>]*>([\s\S]*?)<\/font>/giu,"<style_0>$1</style_0>")
+        .replace(/<br\s*\/?>/giu,"\n").replace(/<\/?(?!style_0\b)[A-Z][^>]*>/giu,""),
       hasHtmlTag,
-      styles:{default:style,style_0:{fill:"red",fontFamily:style?.fontFamily}},
+      styles:hasHtmlTag ? {default:style,style_0:{...style,fill:"red"}} : {default:style},
     };
   },
   makeHTMLTextColor(text) { return text; },
@@ -248,11 +266,65 @@ const beforeInstall = SceneDialogMessage.prototype.onLayouterComplete;
 ns.api.installShopConfirmations(context.root);
 ns.api.installClaimText(context.root);
 assert.equal(SceneDialogMessage.prototype.onLayouterComplete,beforeInstall);
-const dialog = Object.assign(new SceneDialogMessage(),{
-  message:"おめでとうございます\n戦友数上限増加 × 1\nが当選いたしました\n当選アイテムとGOGOルーレットプレイ報酬は\nプレゼントボックスからお受取りください",
-  _layouter:{getContainer:()=>undefined,getText:()=>({})},
-});
-assert.equal(dialog.onLayouterComplete(),dialog.message);
+function rewardDialog(message) {
+  const field = Object.assign(new PixiText(), {name:"message",x:40,y:80});
+  const button = {name:"okButton"};
+  const prizeIcon = {name:"prizeIcon"};
+  const children = [button,field,prizeIcon];
+  field.destroy = () => children.splice(children.indexOf(field),1);
+  const dialog = Object.assign(new SceneDialogMessage(), {
+    message,
+    _layouter:{
+      getContainer:() => ({width:300,height:145}),
+      getText:() => field,
+      getChildIndex:(child) => children.indexOf(child),
+      addChildAt:(child,index) => children.splice(index,0,child),
+    },
+  });
+  return {dialog,field,children,button,prizeIcon};
+}
+function rouletteMessage(reward) {
+  return ["おめでとうございます",reward,"が当選いたしました","当選アイテムとGOGOルーレットプレイ報酬は",
+    "プレゼントボックスからお受取りください"].join("\n");
+}
+data.MasterItemList = {DataList:[{strName:"華霊石",ItemCategoryID:3},{strName:"オモイデ種",ItemCategoryID:3},
+  {strName:"コダイバナの技花（虹）",ItemCategoryID:3}]};
+context.root.net = {constant:{Common:{ITEM_CATEGORY_ID_CHARACTER:1,ITEM_CATEGORY_ID_EQUIPMENT:2}}};
+const rouletteCopy = reward => ["恭喜抽中！",reward,"中奖道具已发至礼物箱。","GOGO 轮盘参与奖励","也请到礼物箱领取。"].join("\n");
+for (const [reward,localized] of [
+  ["オモイデ種 × 1000","回忆种子 × 1000"],
+  ["華霊石 × 1","华灵石 × 1"],
+  ["コダイバナの技花（虹） × 1","古代花的技花（虹） × 1"],
+  ["未収録の装備 × 1","未収録の装備 × 1"],
+]) {
+  const original = rouletteMessage(reward);
+  const {dialog,children,button,prizeIcon} = rewardDialog(original);
+  const label = dialog.onLayouterComplete();
+  assert(label instanceof MultiStyleText);
+  assert.deepEqual(children,[button,label,prizeIcon]);
+  assert.equal(label.updateText(false),rouletteCopy(localized));
+  assert.equal(label.textStyles.default.fontFamily,ns.api.chineseFont);
+  assert.equal(dialog.message,original);
+  assert.equal(ns.state.activeRichReward,undefined);
+}
+const taggedReward = "『試験任務』\nのクリア報酬として\n華霊石を<font color='#ff0000'>1000</font>個獲得しました\nプレゼントボックスよりお受け取りください";
+const taggedLabel = rewardDialog(taggedReward).dialog.onLayouterComplete();
+assert(taggedLabel instanceof MultiStyleText);
+assert.equal(taggedLabel.textStyles.default.fontFamily,ns.api.chineseFont);
+assert.equal(taggedLabel.textStyles.style_0.fontFamily,ns.api.chineseFont);
+assert.match(ns.api.stripTags(taggedLabel.text),/华灵石 × 1000/u);
+const unchanged = rewardDialog("未翻訳の本文");
+assert.equal(unchanged.dialog.onLayouterComplete(),unchanged.field);
+assert.equal(unchanged.field.text,"未翻訳の本文");
+const failingDialog = rewardDialog(rouletteMessage("華霊石 × 1")).dialog;
+failingDialog._layouter.addChildAt = () => { throw new Error("renderer failed"); };
+const previousReward = {source:"outer",output:"outer"};
+ns.state.activeRichReward = previousReward;
+assert.throws(() => failingDialog.onLayouterComplete(),/renderer failed/u);
+assert.equal(ns.state.activeRichReward,previousReward);
+ns.state.activeRichReward = undefined;
+delete data.MasterItemList;
+delete context.root.net;
 const exactUserValue = "無効化";
 assert.equal(StringUtil.substitute(context.root.TEXT.SUPPORT_BY_HELP_USER,exactUserValue),exactUserValue+"的支援部队");
 assert.equal(context.root.TEXT.FRIEND_REQUEST_ERROR_REQUESTED(exactUserValue),"已经向"+exactUserValue+"发送过战友申请！");

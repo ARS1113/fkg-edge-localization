@@ -83,7 +83,9 @@
     });
     ns.patchMethod(util, "convertHtml", "rich-html", (original) => function (source, style, ...args) {
       const mode = ns.state.gachaTextMode();
-      const reward = ns.state.activeRichReward?.source === source ? ns.state.activeRichReward : undefined;
+      const activeReward = ns.state.activeRichReward;
+      const reward = ns.state.fontReady !== false && activeReward && typeof source === "string" &&
+        ns.api.normalize(activeReward.source) === ns.api.normalize(source) ? activeReward : undefined;
       const active = ns.state.activeSkill;
       const skill = active?.output;
       if (skill) active.output = undefined;
@@ -100,6 +102,12 @@
           if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
         }
         preserveRichTagMetrics(rich);
+        // The roulette builds a plain message, but the dialog can fit and center its rich replacement
+        // using the same path it uses for messages with span styles.
+        if (reward?.forceRich) {
+          rich.hasHtmlTag = true;
+          if (style?.align) rich.styles.default.align = style.align;
+        }
         if (reward?.bounds) ns.api.fitRichRewardText(rich, reward.bounds);
         if (skill) active.localized = true;
       }

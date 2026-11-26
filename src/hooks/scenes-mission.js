@@ -69,14 +69,14 @@
     return label + (/[:：]/u.test(separator) ? "：" : " × ") + amount;
   }
 
-  function translateClaimMessage(game, value) {
-    if (typeof value !== "string") return undefined;
-    const source = ns.api.normalize(value);
+  function translateRouletteWin(game, source) {
     const prize = /^おめでとうございます\n([^\n]+)\nが当選いたしました\n当選アイテムとGOGOルーレットプレイ報酬は\nプレゼントボックスからお受取りください$/u.exec(source);
-    if (prize) {
-      const reward = translateRewardLine(prize[1], (name) => translateGameRewardName(game, name));
-      return ns.api.template("rouletteWin", reward);
-    }
+    if (!prize) return undefined;
+    const reward = translateRewardLine(prize[1], (name) => translateGameRewardName(game, name));
+    return ns.api.template("rouletteWin", reward);
+  }
+
+  function translateClaimMessage(game, source) {
     const quest = /^『([\s\S]+?)』の達成\nおめでとうございます\n([\s\S]+)$/u.exec(source);
     if (quest) {
       const title = translateMissionText(quest[1]);
@@ -122,20 +122,23 @@
 
     ns.patchProto(game.scenes?.SceneDialogMessage, "onLayouterComplete", "claim-text:onLayouterComplete", (original) => function (...args) {
       const source = this.message;
-      const output = ns.state.catalog && translateClaimMessage(game, source);
+      if (!ns.state.catalog || this.isListView || typeof source !== "string") return original.apply(this, args);
+      const normalized = ns.api.normalize(source);
+      const roulette = translateRouletteWin(game, normalized);
+      const output = roulette ?? translateClaimMessage(game, normalized);
       if (!output || !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) {
         return original.apply(this, args);
       }
+
       const layout = this._layouter;
-      const frame = layout?.getContainer("textFrame");
+      const frame = layout?.getContainer?.("textFrame");
       const bounds = frame?.width > 20 && frame?.height > 20 ? [frame.width - 12, frame.height - 8, true] : undefined;
       if (!ns.api.tags(source).length) {
-        const field = layout?.getText(game.consts?.components?.dialog_common?.message);
-        markScopedText(field, (value) => ns.api.normalize(value) === ns.api.normalize(source) ? output : value, bounds);
-        return original.apply(this, args);
+        const field = layout?.getText?.(game.consts?.components?.dialog_common?.message);
+        markScopedText(field, (value) => [normalized, output].includes(ns.api.normalize(value)) ? output : value, bounds);
       }
       const previous = ns.state.activeRichReward;
-      ns.state.activeRichReward = { source, output, bounds };
+      ns.state.activeRichReward = { source, output, bounds, forceRich: Boolean(roulette) };
       try {
         return original.apply(this, args);
       } finally {
