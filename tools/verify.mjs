@@ -1468,4 +1468,80 @@ for (const [width, y, dateY, source, date, dateOutput] of [
   field.updateText();
   assert.equal(ns.getMeta(field).rendered.output, dateOutput);
 }
+
+const archiveReportFixture = Object.entries(catalog.ui.scopedEntries.archiveBody)
+  .find(([source]) => source.startsWith("【フォスの花嫁】"));
+const archiveColorFixture = "<font color=#FF8E00>試験</font>";
+const archiveColorTarget = "<font color=#FF8E00>测试</font>";
+const colorCode = (source) => source.replace(/color=(#[0-9A-F]{6})/gu, "color='$1'");
+const archiveUtil = { ...StringUtil, replaceColorCode: colorCode };
+class ArchiveGlossary {
+  setDescriptionText() {
+    return archiveUtil.convertHtml(archiveUtil.replaceColorCode(this._selectBannerData.text), textStyle());
+  }
+}
+class ArchiveReport {
+  createText() {
+    return archiveUtil.convertHtml(this.masterAlbumReportData.text, textStyle());
+  }
+}
+class ArchiveCardParameter {
+  setValentineParameter(card) {
+    this._message = card.message.replaceAll("<br>", "\n").replace("%user%", archiveUser.UserName);
+    const signature = this._message.lastIndexOf("\n");
+    this._rightText = this._message.slice(signature);
+    this._message = this._message.slice(0, signature);
+  }
+}
+class ArchiveCardScene {
+  setText(field) { field.style.lineHeight = 26; }
+}
+const archiveUser = { UserName: "$&・ウェスレイ" };
+const archiveGame = {
+  scenes: { SceneWorkRoomGlossary: ArchiveGlossary, SceneWorkRoomDReportInternal: ArchiveReport,
+    CharacterMessageCardParameter: ArchiveCardParameter, SceneCharacterMessageCard: ArchiveCardScene,
+    MessageType: { TEXT: 1 } },
+  util: { StringUtil: archiveUtil },
+  userdata: { UserData: { Instance: archiveUser } },
+};
+ns.api.installRichItemMessages(archiveUtil);
+ns.api.installArchive(archiveGame);
+ns.api.installArchive(archiveGame);
+const archiveBody = ns.state.catalog.ui.scopedEntries.archiveBody;
+archiveBody[archiveColorFixture] = archiveColorTarget;
+const archiveExample = Object.freeze({ text: archiveColorFixture });
+const glossaryOutput = Object.assign(new ArchiveGlossary(), { _selectBannerData: archiveExample }).setDescriptionText();
+assert.equal(glossaryOutput.text, "<style_0>测试</style_0>");
+assert.equal(glossaryOutput.styles.style_0.fill, "#FF8E00");
+assert.equal(glossaryOutput.styles.style_0.fontFamily, ns.api.chineseFont);
+assert.equal(archiveUtil.replaceColorCode(archiveExample.text), colorCode(archiveColorFixture));
+assert.equal(archiveUtil.convertHtml(colorCode(archiveColorFixture), textStyle()).text, "<style_0>試験</style_0>");
+delete archiveBody[archiveColorFixture];
+const originalReport = Object.freeze({ text: archiveReportFixture[0] });
+const archiveOutput = Object.assign(new ArchiveReport(), { masterAlbumReportData: originalReport }).createText();
+assert.match(archiveOutput.text, /^【芙丝的新娘】/u);
+assert.equal(archiveOutput.styles.style_0.fill, "#FF8E00");
+assert.equal(originalReport.text, archiveReportFixture[0]);
+
+const [archiveCardSource, archiveCardTarget] = Object.entries(catalog.ui.scopedEntries.archiveCard)
+  .find(([source]) => source.startsWith("%user%") && source.includes("チョコです"));
+const archiveCard = Object.freeze({messageType:1, message:archiveCardSource});
+const archiveParameter = new ArchiveCardParameter();
+archiveParameter.setValentineParameter(archiveCard);
+const renderedCard = archiveCardTarget.replace("%user%", () => archiveUser.UserName).split("<br>");
+assert.equal(archiveParameter._message, renderedCard.slice(0, -1).join("\n"));
+assert.equal(archiveParameter._rightText, "\n" + renderedCard.at(-1));
+const archiveScene = Object.assign(new ArchiveCardScene(), {_characterMessageCardParameter:archiveParameter});
+const archiveText = new PixiText(archiveParameter._message);
+archiveScene.setText(archiveText);
+archiveText.updateText();
+assert.equal(ns.getMeta(archiveText).rendered.output, archiveParameter._message);
+assert.equal(archiveText.drawnStyle.fontFamily, ns.api.chineseFont);
+archiveParameter.setValentineParameter({messageType:1, message:"未収録のカード<br>署名"});
+archiveText.text = archiveParameter._message;
+archiveScene.setText(archiveText);
+archiveText.updateText();
+assert.equal(ns.getMeta(archiveText).scope, undefined);
+assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

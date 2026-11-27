@@ -61,10 +61,9 @@
   function installArchiveCards(game) {
     const scenes = game?.scenes;
     const parameter = scenes?.CharacterMessageCardParameter;
-    let renderVertical = false;
     const playerToken = "%user%";
     const marker = "\uE020\uE021\uE022";
-    for (const method of ["setChristmasParameter", "setValentineParameter", "setTanabataParameter"]) {
+    for (const method of ["setChristmasParameter", "setValentineParameter"]) {
       ns.patchProto(parameter, method, "archive:card-parameter", (original) => function (card, ...args) {
         ns.clearMeta(this, "localizedArchiveCard");
         const source = card?.message;
@@ -78,11 +77,8 @@
         const result = original.call(this, copy, ...args);
         if (output.includes(playerToken)) {
           const insertName = (value) => value.replace(marker, () => playerName);
-          if (method === "setTanabataParameter") this._verticalMessage = this._verticalMessage.map(insertName);
-          else {
-            this._message = insertName(this._message);
-            this._rightText = insertName(this._rightText);
-          }
+          this._message = insertName(this._message);
+          this._rightText = insertName(this._rightText);
         }
         ns.ensureMeta(this).localizedArchiveCard = true;
         return result;
@@ -99,36 +95,11 @@
         ns.api.markScopedText(field, (value) => value);
         meta.archiveCard = true;
         meta.localizedPopup = true;
-        meta.wrapWidth = field.style.wordWrapWidth || 385;
       } else if (meta.archiveCard) {
-        for (const key of ["archiveCard", "scope", "localizedPopup", "wrapWidth"]) delete meta[key];
+        for (const key of ["archiveCard", "scope", "localizedPopup"]) delete meta[key];
         field.dirty = true;
       }
       return result;
-    });
-    ns.patchProto(scene, "setMessageForVerticalText", "archive:vertical-card", (original) => function (...args) {
-      const previous = renderVertical;
-      renderVertical = ns.getMeta(this._characterMessageCardParameter).localizedArchiveCard === true;
-      try {
-        return original.apply(this, args);
-      } finally {
-        renderVertical = previous;
-      }
-    });
-    const vertical = game?.display?.PixiCustomize?.VerticalText;
-    ns.patchProto(vertical, "redraw", "archive:vertical-font", (original) => function (...args) {
-      if (renderVertical) ns.ensureMeta(this).localizedArchiveCard = true;
-      const style = this._style;
-      if (!ns.state.fontReady || !ns.getMeta(this).localizedArchiveCard || typeof style?.font !== "string") {
-        return original.apply(this, args);
-      }
-      const font = style.font.replace(/(\d+px\s+)(.+)$/u, `$1${ns.api.chineseFont}, $2`);
-      this._style = { ...style, font };
-      try {
-        return original.apply(this, args);
-      } finally {
-        this._style = style;
-      }
     });
   }
 
