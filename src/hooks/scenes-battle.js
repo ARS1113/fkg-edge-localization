@@ -79,8 +79,43 @@
     finally { ns.state.battleRich = previous; }
   }
 
+  function translateBattleStat(source) {
+    const entry = battleEntry("battleStat", source);
+    if (entry) return entry;
+    if (typeof source !== "string") return source;
+    const threshold = /^HP([0-9]+(?:\.[0-9]+)?)%(以上|以下)の敵へのダメージ$/u.exec(source);
+    if (threshold) return "对 HP " + threshold[1] + "% " + (threshold[2] === "以上" ? "及以上" : "及以下") + "的敌人造成的伤害";
+    return source
+      .replace(/^% \(上限変更: ([0-9]+(?:\.[0-9]+)?)%\)$/u, "%（上限变更：$1%）")
+      .replace(/^回 \(防御時超反撃\+([0-9]+)回\)$/u, "次（防御时超反击 +$1 次）");
+  }
+
   function installBattleText(game) {
     const battle = game?.scenedata?.SceneBattle;
+    ns.patchProto(battle?.StatusBattleDialogItem, "addAbilityText", "battle-status:ability-value", (original) => function (...args) {
+      if (!ns.state.catalog || ns.state.gachaTextMode() === "original") return original.apply(this, args);
+      let translated = false;
+      // These arguments hold labels and affixes. The game formats the numeric value.
+      for (const index of [4, 5, 6, 8]) {
+        const input = args[index];
+        const output = translateBattleStat(input);
+        if (typeof output !== "string" || output === input || !ns.api.sameTags(input, output) ||
+            ns.api.numbers(input) !== ns.api.numbers(output)) continue;
+        args[index] = output;
+        translated = true;
+      }
+      return translated ? withBattleRich(source => source, () => original.apply(this, args)) : original.apply(this, args);
+    });
+    ns.patchProto(game?.scenes?.SceneDialogAbilityList, "onLayouterComplete", "battle-status:stage-ability", (original) => function (...args) {
+      const result = original.apply(this, args);
+      for (const field of this._texts ?? []) {
+        const width = field.style?.wordWrapWidth;
+        if (width > 0) ns.api.markScopedText(field, source =>
+          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74]);
+      }
+      return result;
+    });
+
     for (const type of [battle?.StatusEffectDialogItem, game?.scenedata?.SceneKnight?.KnightStatusEffectPopUpItem]) {
       ns.patchProto(type, "createHtmlText", "battle-status:row", (original) => function (...args) {
         return withBattleRich(translateBattleStatusLine, () => original.apply(this, args));

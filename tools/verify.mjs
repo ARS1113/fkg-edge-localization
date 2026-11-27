@@ -1301,4 +1301,28 @@ assert(!row.createHtmlText(statusSource).text.includes("中毒"));
 ns.state.gachaTextMode=gachaMode;
 }
 
+
+{
+  class BattleStatRow {
+    addAbilityText(_target, _id, _isBuff, _icon, label, prefix, suffix, _calc, attribute) {
+      return StringUtil.convertHtml("<font color='#00B0F0'>"+attribute+"</font>"+label+
+        "<font color='#00B0F0'>"+prefix+"12.5"+suffix+"</font>", {fontFamily:"migmix1M"});
+    }
+  }
+  class StageAbilityList {
+    onLayouterComplete() { this._texts=[{style:{wordWrapWidth:248}}]; }
+  }
+  ns.api.installBattleText({scenedata:{SceneBattle:{StatusBattleDialogItem:BattleStatRow}}, scenes:{SceneDialogAbilityList:StageAbilityList}});
+  const record=new BattleStatRow().addAbilityText({},1,true,2,"HP50%以上の敵へのダメージ","+","% (付与属性を含まない)",null,"斬属性");
+  assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5%（不含附加属性）/u);
+  assert.equal(record.styles.default.fontFamily,ns.api.chineseFont);
+  const unmatched=new BattleStatRow().addAbilityText({},1,true,2,"未知のボス特性", "", "",null,"");
+  assert.match(unmatched.text,/未知のボス特性/u);
+  const scene=new StageAbilityList();
+  scene.onLayouterComplete();
+  const abilityScope=ns.getMeta(scene._texts[0]).scope;
+  assert.deepEqual(Array.from(abilityScope.bounds),[248,74]);
+  assert.equal(abilityScope.translate("※弱点以外ダメージダウン"),"※非弱点属性伤害降低");
+}
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
