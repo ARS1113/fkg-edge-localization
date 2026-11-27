@@ -61,6 +61,7 @@
     "leaderNotEarned": "尚未获得",
     "leaderPrevious": "$1（较上次 $2）",
     "weeklyMissionReset": "{0}（周一 {1} 点重置）",
+    "domFormConfirm": "确定",
     "rewardDirect": "以下奖励直接发放",
     "dailyQuestPoints": "今日每日任务积分：{0}",
     "friendSlot": "战友名额扩充",

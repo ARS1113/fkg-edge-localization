@@ -188,10 +188,11 @@
     }
   }
 
-  function installInputHints(game) {
+  function installInputHints(game, fairyInput) {
+    const translateHint = value => typeof value === "string" && ns.state.catalog?.ui.placeholderEntries?.[value];
     function applyHint(element, original) {
-      if (!element || typeof original !== "string" || !ns.state.fontReady || !ns.state.catalog) return;
-      const translated = ns.state.catalog.ui.placeholderEntries?.[original];
+      if (!element || !ns.state.fontReady) return;
+      const translated = translateHint(original);
       if (!translated) return;
       element.placeholder = translated;
       element.dataset.fkgHint = "true";
@@ -199,6 +200,20 @@
     function clearHint(element) {
       if (element) delete element.dataset.fkgHint;
     }
+    ns.patchSetter(fairyInput?.prototype, "promptText", "fairy-input-hint", (original) => function (value) {
+      const translated = translateHint(value);
+      const result = original.call(this, translated || value);
+      const util = this.$util;
+      const useFont = Boolean(translated && ns.state.fontReady);
+      util?.$setProperty?.("data-fkg-hint", String(useFont));
+      const element = util?.$input?.inputElement;
+      if (element) {
+        element.placeholder = translated || value || "";
+        if (useFont) element.dataset.fkgHint = "true";
+        else clearHint(element);
+      }
+      return result;
+    });
     const input = game?.ui?.layout?.InputTextBox?.prototype;
     ns.patchSetter(input, "placeholder", "input-hint", (original) => function (value) {
       const result = original.call(this, value);

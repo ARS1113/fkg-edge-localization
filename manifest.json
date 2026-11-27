@@ -38,6 +38,7 @@
         "src/hooks/scenes-leader.js",
         "src/hooks/scenes-workroom.js",
         "src/hooks/player-protect.js",
+        "src/hooks/dom-dialogs.js",
         "src/hooks/story.js",
         "src/hooks/masterdata.js",
         "src/main.js"

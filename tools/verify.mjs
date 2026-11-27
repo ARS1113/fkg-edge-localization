@@ -875,4 +875,76 @@ assert.equal(mini.content.drawnStyle.fontFamily,"migmix1M");
 assert.deepEqual(mini.window,{width:286,height:50});
 
 
+const fakeElement=() => ({style:{},dataset:{}});
+const domDialog={
+  _overlayElement:null,
+  open(message,callback) {
+    if (this._overlayElement) return;
+    const font=Object.assign(fakeElement(),{textContent:message});
+    this._overlayElement={querySelector:()=>font};
+    this.callback=callback;
+  },
+};
+class ModalWindow {
+  createInfotmationElement(url,title,callback) {
+    this.args=[url,title,callback];
+    const heading=Object.assign(fakeElement(),{textContent:title});
+    return {querySelector:()=>heading};
+  }
+}
+class HTMLForm {
+  open(value) {
+    this._textInputForm={value};
+    this._okButton=Object.assign(fakeElement(),{type:"button",value:"OK"});
+  }
+}
+class DomTextInput {
+  setInputText(...args) {
+    this.inputText={value:args[5]};
+    this.spanElement=Object.assign(fakeElement(),{firstChild:{nodeType:3,nodeValue:args[6]},lastChild:this.inputText});
+  }
+}
+class FairyTextInput {
+  constructor() {
+    const attrs={};
+    this.$util={$setProperty:(name,value)=>attrs[name]=value,$input:{inputElement:fakeElement()}};
+    this.attrs=attrs;
+    this.text="テキストを入力";
+  }
+  set promptText(value) { this.$util.$setProperty("placeholder",value); }
+}
+const domeGame={UIcomponent:{dialog:{HtmlDialog:domDialog}},scenes:{SceneModalWindow:ModalWindow},
+  scenedata:{SceneTextInputForm:{HTMLForm}},ui:{parts:{DomTextInput}}};
+ns.api.installDomDialogs(domeGame);
+ns.api.installInputHints(domeGame,FairyTextInput);
+const callback=()=>{};
+domDialog.open("イベントは終了しました",callback);
+assert.equal(domDialog._overlayElement.querySelector().textContent,ns.api.transform("イベントは終了しました"));
+assert.notEqual(domDialog._overlayElement.querySelector().textContent,"イベントは終了しました");
+assert.equal(domDialog._overlayElement.querySelector().style.fontFamily,ns.api.chineseFont);
+assert.equal(domDialog.callback,callback);
+const modal=new ModalWindow();
+assert.equal(modal.createInfotmationElement("url","無効化",callback).querySelector().textContent,"禁用");
+assert.deepEqual(modal.args,["url","禁用",callback]);
+const form=new HTMLForm(), captionInput=new DomTextInput(), fairy=new FairyTextInput();
+form.open("無効化");
+captionInput.setInputText(0,0,80,20,callback,"無効化","テキストを入力");
+fairy.promptText="テキストを入力";
+assert.equal(form._okButton.value,"确定");
+assert.equal(form._textInputForm.value,"無効化");
+assert.equal(captionInput.spanElement.firstChild.nodeValue,"输入文本");
+assert.equal(captionInput.spanElement.lastChild.value,"無効化");
+assert.equal(fairy.text,"テキストを入力");
+assert.equal(fairy.attrs.placeholder,"输入文本");
+assert.equal(fairy.attrs["data-fkg-hint"],"true");
+fairy.promptText="未登録の表示";
+assert.equal(fairy.$util.$input.inputElement.placeholder,"未登録の表示");
+assert.equal(fairy.$util.$input.inputElement.dataset.fkgHint,undefined);
+ns.state.fontReady=false;
+domDialog._overlayElement=null;
+domDialog.open("イベントは終了しました",callback);
+assert.equal(domDialog._overlayElement.querySelector().textContent,ns.api.transform("イベントは終了しました"));
+assert.equal(domDialog._overlayElement.querySelector().style.fontFamily,undefined);
+ns.state.fontReady=true;
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
