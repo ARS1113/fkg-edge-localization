@@ -159,11 +159,15 @@
     const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
     const fixedNumbers = value => numbers(value.replace(/\{\d+\}/gu, ""));
     const bySource = new Map();
-    for (const [id, target] of Object.entries(ui.textTemplates ?? {})) {
-      const source = text[id];
+    const templates = Object.entries(ui.textTemplates ?? {}).map(([id, target]) =>
+      [text[id], target, ui.literalSlots?.[id] ?? []]);
+    for (const [source, target] of Object.entries(ui.sourceTemplates ?? {})) {
+      // Inline scene templates can carry labels or user-provided text.
+      templates.push([source, target, [...new Set((source.match(/\{\d+\}/gu) ?? []).map(slot => Number(slot.slice(1, -1))))]]);
+    }
+    for (const [source, target, literalSlots] of templates) {
       if (typeof source !== "string" || placeholders(source) !== placeholders(target) ||
           fixedNumbers(source) !== fixedNumbers(target) || !sameTags(source, target)) continue;
-      const literalSlots = ui.literalSlots?.[id] ?? [];
       if (!bySource.has(source)) bySource.set(source, { target, literalSlots });
       else {
         const entry = bySource.get(source);

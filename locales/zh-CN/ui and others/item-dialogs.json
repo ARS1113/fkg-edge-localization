@@ -241,6 +241,12 @@
     ]
   ],
   "itemRichPatterns": [
+    ["^ブースト残り時間：<font color='#ff0000'>([^<>\\n]+)</font>\\nこのブーストを取り消し、残り時間を0にしますか[?？][ 　]*\\n\\n<font color='#ff0000'>[ 　]*※使用した([^<>\\n]+?)は返却されません</font>$","剩余加速时间：<font color='#ff0000'>$1</font>\n要取消本次加速并将剩余时间设为 0 吗？\n\n<font color='#ff0000'>※已使用的$2不会退还。</font>",[1]],
+    ["^([^<>\\n]+?)<font color='#ff0000'>([0-9０-９,，]+)</font>を消費して、すぐにアイテムを獲得しますか？$","要消耗$1 <font color='#ff0000'>$2</font> 个，立即获得道具吗？"],
+    ["^([^<>\\n]+?)所持数[ 　]+([0-9０-９,，]+)[ 　]*->[ 　]*<font color='#ff0000'>[ 　]*([0-9０-９,，]+)</font>$","$1 持有量 $2 → <font color='#ff0000'>$3</font>"],
+    ["^<font color='#ff0000'>[ 　]*※農精プラウ\\(ラッキー\\)配置時のみ、無限アイテムからレアアイテムが獲得できます</font>\\n<font color='#ff0000'>[ 　]*※([^<>\\n]+?)を使用した際、収穫可能時間がリセットされます</font>$","<font color='#ff0000'>※只有配置农精普劳（幸运）时，才能从无限道具中获得稀有道具。</font>\n<font color='#ff0000'>※使用$1后，收获倒计时将重置。</font>"],
+    ["^ナーエにゴールドを<font color='0xFF0000'>([0-9０-９,，]+)</font>与えますか？\\n\\nゴールド[ 　]+所持数[ 　]+([0-9０-９,，]+)[ 　]*->[ 　]*<font color='0xFF0000'>([0-9０-９,，]+)</font>$","要给娜艾<font color='0xFF0000'>$1</font>金币吗？\n\n金币持有量 $2 → <font color='0xFF0000'>$3</font>"],
+    ["^ナーエにゴールドを<font color='0xFF0000'>([0-9０-９,，]+)</font>与えますか？$","要给娜艾<font color='0xFF0000'>$1</font>金币吗？"],
     [
       "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を<font[ \\u3000]*color='#ff0000'>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*</font>個[ \\u3000]*売却しますか？<br><br><br><br><br><br>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*<font[ \\u3000]*color='#ff0000'>([\\s\\S]{1,160}?)</font><br>売却ゴールド[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
       "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售「$1」<font color='#ff0000'> $2 </font> 个吗？<br><br><br><br><br><br> $3持有数量 $4 → <font color='#ff0000'>$5</font><br>出售所得金币 $6</P></TEXTFORMAT>"

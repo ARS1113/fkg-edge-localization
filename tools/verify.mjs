@@ -1027,4 +1027,35 @@ ns.state.gachaTextMode=()=> "original";
 assert.match(new GachaSide().setCharacterAbilityDescriptionText("無効化").text,/\n原版分行$/u);
 ns.state.gachaTextMode=prevGachaMode;
 
+const hardcoded = [["進行状況 {0}/{1}","进度 {0}/{1}"],["この宝箱で獲得できる目玉報酬をすべて獲得しました。\n次の宝箱に移動してガチャを引きますか？\nラインナップ {0} → {1}","已获得本宝箱的全部重点奖励。\n要前往下一个宝箱继续抽取吗？\n奖池 {0} → {1}"],["この宝箱で獲得できる報酬をすべて獲得しました。\n次の宝箱に移動してガチャを引きますか？\nラインナップ {0} → {1}","已获得本宝箱的全部奖励。\n要前往下一个宝箱继续抽取吗？\n奖池 {0} → {1}"],["やり直し：{0} {1}","重做：{0} {1}"],["取り消し：{0} {1}","撤销：{0} {1}"],["操作：{0} {1}","操作：{0} {1}"]];
+for (const [original,translated] of hardcoded) {
+  const args=["固有名 {2}$&","無効化"];
+  const expected=translated.replace(/\{(\d+)\}/gu,(_,i)=>args[i]);
+  const output=StringUtil.substitute(original,...args);
+  assert.equal(output,expected);
+  assert(ns.api.isTemplateOutput(output));
+}
+const farmRed="<font color='#ff0000'>", farmClose="</font>", naeRed="<font color='0xFF0000'>";
+const farmConfirm = [
+  ["ブースト残り時間："+farmRed+"2時間 30分"+farmClose+"\nこのブーストを取り消し、残り時間を0にしますか?　\n\n"+
+    farmRed+" ※使用した未収録加速券は返却されません"+farmClose,"剩余加速时间："],
+  ["未収録収穫券"+farmRed+"12"+farmClose+"を消費して、すぐにアイテムを獲得しますか？","立即获得道具"],
+  ["未収録収穫券所持数　25 ->"+farmRed+" 13"+farmClose,"持有量 25"],
+  [farmRed+" ※農精プラウ(ラッキー)配置時のみ、無限アイテムからレアアイテムが獲得できます"+farmClose+"\n"+
+    farmRed+" ※未収録収穫券を使用した際、収穫可能時間がリセットされます"+farmClose,"农精普劳（幸运）"],
+  ["ナーエにゴールドを"+naeRed+"100"+farmClose+"与えますか？\n\nゴールド 所持数 700 -> "+naeRed+"600"+farmClose,"金币持有量"],
+];
+for (const [source,phrase] of farmConfirm) {
+  const output=ns.api.translateRichSource(source);
+  assert(output.includes(phrase),output);
+  assert(ns.api.sameTags(source,output));
+  assert.equal(ns.api.numbers(source),ns.api.numbers(output));
+}
+assert(ns.api.translateRichSource(farmConfirm[1][0]).includes("未収録収穫券"));
+const phase3GachaMode=ns.state.gachaTextMode;
+ns.state.gachaTextMode=()=>"original";
+assert.equal(ns.api.translateRichSource(farmConfirm[1][0]),farmConfirm[1][0]);
+assert.equal(StringUtil.substitute(hardcoded[0][0],2,3),"進行状況 2/3");
+ns.state.gachaTextMode=phase3GachaMode;
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
