@@ -110,6 +110,9 @@
       const activeReward = ns.state.activeRichReward;
       const reward = ns.state.fontReady !== false && activeReward && typeof source === "string" &&
         ns.api.normalize(activeReward.source) === ns.api.normalize(source) ? activeReward : undefined;
+      const activeArchive = ns.state.archiveBody;
+      const archive = activeArchive && !activeArchive.used && activeArchive.source === source ? activeArchive.output : undefined;
+      if (archive !== undefined) activeArchive.used = true;
       const active = ns.state.activeSkill;
       const skill = active?.kind === "ability" && active.html !== source ? undefined : active?.output;
       if (skill) active.output = undefined;
@@ -117,7 +120,7 @@
       const battle = typeof localizedBattle === "string" && ns.api.sameTags(source, localizedBattle) &&
         ns.api.numbers(source) === ns.api.numbers(localizedBattle) ? localizedBattle : undefined;
       const output = mode === "original" ? source :
-        battle ?? reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
+        archive ?? battle ?? reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
         (skill ? source : translateRichSource(source));
       const localized = battle !== undefined || output !== source || Boolean(skill) || ns.api.isTemplateOutput(source) || reward?.localized === true;
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
