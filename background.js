@@ -96,7 +96,7 @@ const maxRedirectRules = 5000;
 const maxDynamicRules = 30000;
 const maxRegexRules = 1000;
 const storyRuleStart = 50000;
-const storyRuleEnd = storyRuleStart + maxRedirectRules;
+const storySuffixGuardId = storyRuleStart + maxRedirectRules;
 const safeActions = new Set(["block", "allow", "allowAllRequests", "upgradeScheme"]);
 const eventRoot = "assets/event/";
 const resourceTypes = ["xmlhttprequest", "other"];
@@ -120,15 +120,28 @@ function buildStoryRules(folders) {
     const paths = Array.isArray(pathIndex[file]) ? [...new Set(pathIndex[file])].filter(path =>
       typeof path === "string" && path.startsWith(eventRoot) && path.split("/").at(-1) === file &&
       /^(?:[a-zA-Z0-9_-]+\/)+[a-f0-9]{32}\.bin$/u.test(path)).sort() : [];
-    const filters = paths.length ? paths.flatMap(path => [
-      { urlFilter: "|" + product + path + "|" },
-      { urlFilter: "|" + product + path + "?" },
-    ]) : [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
+    const filters = paths.length ? paths.map(path => ({ urlFilter: "|" + product + path + "^" })) : [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
     for (const filter of filters) rules.push({
       id: storyRuleStart + rules.length,
       priority: 1,
       action: { type: "redirect", redirect: { extensionPath: "/locales/zh-CN/" + directory + "/" + file } },
       condition: { ...filter, isUrlFilterCaseSensitive: true, resourceTypes },
+    });
+  }
+  if (rules.some(rule => rule.condition.urlFilter)) {
+    // DNR's separator also accepts path punctuation. Keep redirects limited to exact
+    // asset URLs and their query strings with one shared, higher priority rule.
+    // The redirect itself checks the full hash. Avoid repeating a character class
+    // 32 times here, which would exceed Chromium's compiled regex memory limit.
+    rules.push({
+      id: storySuffixGuardId,
+      priority: 2,
+      action: { type: "allow" },
+      condition: {
+        regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[a-zA-Z0-9_-]+/)*[a-f0-9]+\\.bin[^a-zA-Z0-9_.%?-]",
+        isUrlFilterCaseSensitive: true,
+        resourceTypes,
+      },
     });
   }
   return rules;
@@ -146,16 +159,20 @@ async function updateStoryRedirects(folders) {
   const dnr = chrome.declarativeNetRequest;
   const rules = buildStoryRules(folders);
   const existing = await dnr.getDynamicRules();
-  const isStoryRule = rule => rule.id >= storyRuleStart && rule.id < storyRuleEnd;
+  const isStoryRule = rule => rule.id >= storyRuleStart && rule.id <= storySuffixGuardId;
   const current = new Map(existing.filter(isStoryRule).map(rule => [rule.id, rule]));
   const others = existing.filter(rule => !isStoryRule(rule));
   const expected = new Map(rules.map(rule => [rule.id, rule]));
-  const count = rules.length + others.length;
-  const unsafe = rules.length + others.filter(rule => !safeActions.has(rule.action.type)).length;
-  const regex = [...others, ...rules].filter(rule => rule.condition.regexFilter).length;
+  const dynamic = [...others, ...rules];
+  const count = dynamic.length;
+  const unsafe = dynamic.filter(rule => !safeActions.has(rule.action.type)).length;
+  const regex = dynamic.filter(rule => rule.condition.regexFilter).length;
   const limits = { count, unsafe, regex, maxDynamicRules, maxRedirectRules, maxRegexRules };
   if (count > maxDynamicRules || unsafe > maxRedirectRules || regex > maxRegexRules) {
     throw new Error("剧情重定向配额不足 " + JSON.stringify(limits));
+  }
+  if (unsafe >= maxRedirectRules * 0.8) {
+    console.warn("[FKG 汉化] 动态重定向规则已达到配额的 80%", limits);
   }
   const changed = (rule, byId) => !byId.has(rule.id) || ruleKey(rule) !== ruleKey(byId.get(rule.id));
   const removeRuleIds = [...current.values()].filter(rule => changed(rule, expected)).map(rule => rule.id);
@@ -164,10 +181,11 @@ async function updateStoryRedirects(folders) {
     try {
       await dnr.updateDynamicRules({ removeRuleIds, addRules });
     } catch (error) {
-      throw new Error("剧情重定向注册失败 " + JSON.stringify(limits), { cause: error });
+      throw new Error("剧情重定向注册失败 " + JSON.stringify(limits) + "\n" + String(error), { cause: error });
     }
   }
-  return { count: rules.length, regex: rules.filter(rule => rule.condition.regexFilter).length };
+  const redirects = rules.filter(rule => rule.action.type === "redirect");
+  return { count: redirects.length, regex: redirects.filter(rule => rule.condition.regexFilter).length };
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {

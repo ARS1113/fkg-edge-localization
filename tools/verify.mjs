@@ -33,32 +33,59 @@ const dnr = {
     rules = [...rules.filter(rule=>!removeRuleIds.includes(rule.id)), ...addRules];
   },
 };
-const background = vm.createContext({console,chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
+const warnings = [];
+const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
 const catalog = background.buildCatalog(folders);
 assert.equal(catalog.characters.length,55);
 assert.equal(catalog.ui.entries["無効化"],"禁用");
 assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"伤害免疫");
 assert.equal(catalog.ui.normalizedBlocklist.length,24);
-await background.updateStoryRedirects(folders);
-assert.equal(rules.length,478);
-assert.equal(rules.filter(rule=>rule.condition.regexFilter).length,4);
+const legacy = background.buildStoryRules(folders).find(rule=>rule.action.type==="redirect");
+const baseUrlFilter = legacy.condition.urlFilter.slice(0,-1);
+rules = [
+  {...legacy,condition:{...legacy.condition,urlFilter:baseUrlFilter+"|"}},
+  {...legacy,id:legacy.id+1,condition:{...legacy.condition,urlFilter:baseUrlFilter+"?"}},
+];
+const redirectRules = () => rules.filter(rule=>rule.action.type==="redirect");
+assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:241,regex:0});
+assert.equal(redirectRules().length,241);
+assert.equal(rules.length,242);
+assert.equal(rules.filter(rule=>rule.action.type==="allow"&&rule.condition.regexFilter).length,1);
+assert(!redirectRules().some(rule=>rule.condition.regexFilter || !rule.condition.urlFilter.endsWith("^")));
 await background.updateStoryRedirects(folders);
 assert.equal(writes,1);
 const host = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
 const applies = (rule,url) => {
   const {regexFilter,urlFilter} = rule.condition;
   if (regexFilter) return new RegExp(regexFilter).test(url);
-  const exact = urlFilter.endsWith("|");
-  const text = urlFilter.slice(1,exact ? -1 : undefined);
-  return exact ? url === text : url.startsWith(text);
+  const text = urlFilter.slice(1,-1);
+  if (!url.startsWith(text)) return false;
+  const next = url.charAt(text.length);
+  return next === "" || !/[a-zA-Z0-9_.%\-]/u.test(next);
+};
+const redirected = url => {
+  const matched = rules.filter(rule=>applies(rule,url)).sort((a,b)=>b.priority-a.priority);
+  return matched[0]?.action.type==="redirect" ? matched[0] : undefined;
 };
 const named = "58f78ad40a234c0bfa88d955219f995e.bin";
 const storyPath = "assets/event/story/"+named;
-for (const suffix of ["","?v=sample"]) assert.equal(rules.filter(rule=>applies(rule,host+storyPath+suffix)).length,1);
-for (const url of [host+storyPath+".bak",host+"assets/event/story/other.bin?name="+named,host+"assets/event/story/prefix"+named,
+for (const suffix of ["","?v=sample"]) assert(redirected(host+storyPath+suffix));
+for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/extra",host+storyPath+";v=sample",
+  host+storyPath+"%2Fextra",host+"assets/event/story/other.bin?name="+named,host+"assets/event/story/prefix"+named,
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
-  assert(!rules.some(rule=>applies(rule,url)),url);
+  assert(!redirected(url),url);
+}
+assert.equal(folders["main and event story"].length,4);
+for (const file of folders["main and event story"]) {
+  const path = "assets/event/story/"+file;
+  const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
+  assert.equal(localRules.length,1,file);
+  assert.equal(localRules[0].condition.urlFilter,"|"+host+path+"^");
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/main%20and%20event%20story/"+file);
+  }
 }
 const added = "1234567890abcdef1234567890abcdef.bin";
 const additional = {...folders,"character story":[...folders["character story"],added]};
@@ -75,6 +102,21 @@ const quotaFolders = {...folders,"character story":Array.from({length:1001},(_,i
 const beforeQuota = rules;
 await assert.rejects(background.updateStoryRedirects(quotaFolders),/配额不足/);
 assert.equal(rules,beforeQuota);
+
+const thresholdRules = rules;
+const outsideRedirects = Array.from({length:3759},(_,id)=>({
+  id:id+1,priority:1,action:{type:"redirect",redirect:{extensionPath:"/example"}},
+  condition:{urlFilter:"|https://example.test/"+id+"|"},
+}));
+rules = [...thresholdRules,...outsideRedirects.slice(1)];
+await background.updateStoryRedirects(folders);
+assert.equal(warnings.length,0);
+rules = [...thresholdRules,...outsideRedirects];
+await background.updateStoryRedirects(folders);
+assert.equal(warnings.length,1);
+assert.equal(warnings[0][1].unsafe,4000);
+assert.equal(warnings[0][1].count,4001);
+rules = thresholdRules;
 
 let periodic;
 let stopped = false;
