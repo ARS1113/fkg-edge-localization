@@ -28,6 +28,7 @@
     ns.api.installInputHints(game, window.fgui?.GTextInput);
     ns.api.installDomDialogs(game);
     ns.api.installLayouter(game);
+    ns.api.installWrapBounds(game);
     ns.api.installTextTemplates(game);
     ns.api.installItemGetAll(game);
     ns.api.installMasterData(game);

@@ -107,14 +107,24 @@
         field.dirty = true;
         return;
       }
+      const meta = ns.getMeta(field);
+      const mode = ns.state.gachaTextMode(field);
+      if (!ns.state.catalog || !ns.state.fontReady || meta.literal !== undefined || mode === "original" ||
+          typeof source !== "string" || !source.trim()) return wrap.call(this, field, ...args);
+      const scopedBounds = ns.state.wrapBounds?.(field);
+      const bounds = meta.nativeWrap ?? scopedBounds ?? meta.bounds;
+      if (bounds?.[0] > 0 && bounds[1] > 0) {
+        const output = field.textStyles ? ns.api.translateRichText(source, field.textStyles) :
+          ns.api.transform(source, false, meta.bookProfile !== undefined, meta.garden === true, mode ?? null);
+        if (output !== source || ns.api.isTemplateOutput(source)) {
+          if (field.textStyles) ns.ensureMeta(field).richWrapWidth = bounds[0] - 4;
+          else ns.ensureMeta(field).bounds = bounds;
+          field.dirty = true;
+          return;
+        }
+      }
       if (typeof source === "string" && !(ns.getMeta(field).literal !== undefined) &&
           ns.api.translateBattleSkillField(source, ns.getMeta(field).skill) !== undefined) {
-        field.dirty = true;
-        return;
-      }
-      if (ns.state.catalog && field && (ns.getMeta(field).bounds !== undefined) && typeof source === "string" &&
-          source.trim() && ns.api.transform(source, false, false, (ns.getMeta(field).garden !== undefined)) !== source) {
-        // PIXI wraps the translation while the original string stays available for lookup.
         field.dirty = true;
         return;
       }

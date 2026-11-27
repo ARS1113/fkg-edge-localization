@@ -22,6 +22,14 @@
         SkillsRate: [140, 20, true] },
     knight_skill_mouse_over: { SkillsRate: [140, 20, true] },
     knight_party_detail_ability_item: { AbilityDetailText: [590, 50] },
+    knight_detail_ref_window: { DetailWindowText: [500, 240] },
+    knight_right_equipsynthesis: { Description: [295, 80] },
+    equip_evolution_item: { EquipText: [708, 71] },
+    garden_insect_popup: { NameText: [100, 20, true], DummyText: [100, 20, true] },
+    dialog_full_skip_synopsis: { MESSAGE: [620, 115] },
+    dialog_swan_boat_eventpage_tipster_mini: {
+      TEXT_PERSONAL_1: [391, 51], TEXT_PERSONAL_2: [391, 51], TEXT_PERSONAL_3: [384, 51],
+    },
     knight_ability_mouse_over: { Ability0: [450, 60], Ability1: [450, 60], Ability2: [450, 60], Ability3: [450, 60],
         AbilityMini0: [450, 37], AbilityMini1: [450, 37], AbilityMini2: [450, 37], AbilityMini3: [450, 37] },
     dialog_skin_change: { DescriptionText: [602, 102] },
@@ -182,6 +190,13 @@
           }
         }
         const spec = byLayout.get(layout)?.get(key);
+        if (layout === layouts.knight_detail_ref_window && spec && this.description?.multiStyleText) {
+          ns.ensureMeta(this.description.multiStyleText).nativeWrap = spec.bounds;
+          ns.patchSetter(Object.getPrototypeOf(this), "detailText", "detail-window:wrap", (setDescription) => function (value) {
+            if (value?.multiStyleText) ns.ensureMeta(value.multiStyleText).nativeWrap = spec.bounds;
+            return setDescription.call(this, value);
+          });
+        }
         if (spec && ns.getMeta(field).layoutSpec !== spec) {
           if (spec.literal) ns.api.protectText(field);
           Object.assign(ns.ensureMeta(field), spec, { layoutSpec: spec });
@@ -192,5 +207,44 @@
     }
     ns.markPatched(type, "layout-index");
   }
-  Object.assign(ns.api, { installLayouter });
+  function installWrapBounds(game) {
+    const ui = game?.ui?.layout;
+    const knight = game?.scenedata?.SceneKnight;
+    const list = ui?.BasicListParameter;
+    const lineHeight = field => Number(field.style?.lineHeight) || Number(field.style?.fontSize) + 4;
+    for (const [type, method, boundsFor] of [
+      [ui?.NewsListParameter, "createBase", (field, row) =>
+        field.name === "title" && field.text === row.textSubB ? [440, 2 * lineHeight(field) + 4] : undefined],
+      [ui?.PresentListParameter, "create", (field, row) =>
+        field.name === list?.TEXT_SUB_A && field.text === row.textSubA ?
+          [field.style.wordWrapWidth, 2 * lineHeight(field) + 4] : undefined],
+      [game?.scenedata?.SceneEventPage?.SwanBoatRaceLayer, "createTipsterIconMouseOverPopupExplanationText", (field, row) =>
+        field === row._tipsterIconMouseOverPopupExplanationText ?
+          [350, Math.max(40, (row._tipsterIconMouseOverPopup?.texture?.orig?.height || 110) - field.y - 4)] : undefined],
+      [knight?.RightSpaceGachaCharaInfo, "setCharacterAbilityDescriptionText", (field, row) =>
+        ns.state.gachaTextMode(row.layouter ?? field) === "local" && field === row.getText("AbilityDescription") ?
+          [295, 200] : undefined],
+    ]) {
+      ns.patchProto(type, method, "layout:wrap-bounds", (original) => function (...args) {
+        const previous = ns.state.wrapBounds;
+        ns.state.wrapBounds = field => boundsFor(field, this);
+        try { return original.apply(this, args); }
+        finally { ns.state.wrapBounds = previous; }
+      });
+    }
+    const masterCharacter = game?.masterdata?.MasterCharacterData;
+    ns.patchProto(masterCharacter, "getInformationDispList", "layout:gacha-information", (original) => function (width, ...args) {
+      const rows = original.call(this, width, ...args);
+      if (ns.state.gachaTextMode() !== "local" || !(width > 0)) return rows;
+      for (const row of rows ?? []) {
+        if (typeof row.text !== "string" || ns.api.transform(row.text, false, false, false, "local") === row.text) continue;
+        ns.ensureMeta(row).bounds = [width, 35, true];
+        row.dirty = true;
+        row.x = (width - row.width) / 2;
+      }
+      return rows;
+    });
+  }
+
+  Object.assign(ns.api, { installLayouter, installWrapBounds });
 })();

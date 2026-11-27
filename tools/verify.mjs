@@ -947,4 +947,84 @@ assert.equal(domDialog._overlayElement.querySelector().textContent,ns.api.transf
 assert.equal(domDialog._overlayElement.querySelector().style.fontFamily,undefined);
 ns.state.fontReady=true;
 
+const guardedSlots = {
+  knight_detail_ref_window:["DetailWindowText",[500,240]],
+  knight_right_equipsynthesis:["Description",[295,80]],
+  equip_evolution_item:["EquipText",[708,71]],
+  garden_insect_popup:["DummyText",[100,20,true]],
+  dialog_full_skip_synopsis:["MESSAGE",[620,115]],
+  dialog_swan_boat_eventpage_tipster_mini:["TEXT_PERSONAL_3",[384,51]],
+};
+const guardedWrap={calls:0,calcWordWrap(field) { this.calls++; field.text+="\n原版分行"; }};
+class GuardedLayout {
+  constructor(layout) { this._layoutName=layout; this.field=new PixiText(); }
+  getText() { return this.field; }
+}
+class GuardedDetail extends GuardedLayout {
+  set detailText(description) { guardedWrap.calcWordWrap(description.multiStyleText); }
+}
+class NewsParam {
+  createBase() { const row=Object.assign(new PixiText(this.textSubB),{name:"title"});guardedWrap.calcWordWrap(row);return row; }
+}
+class PresentParam {
+  create() {
+    const row=Object.assign(new PixiText(this.textSubA,{...textStyle(),wordWrapWidth:385}),{name:"subA"});
+    guardedWrap.calcWordWrap(row);
+    return row;
+  }
+}
+class RaceLayer {
+  createTipsterIconMouseOverPopupExplanationText(text) {
+    const field=Object.assign(new PixiText(text),{y:21});
+    this._tipsterIconMouseOverPopupExplanationText=field;
+    guardedWrap.calcWordWrap(field);
+    return field;
+  }
+}
+class GachaSide {
+  constructor() { this.field=new PixiText(); }
+  getText() { return this.field; }
+  setCharacterAbilityDescriptionText(text) { this.field.text=text;guardedWrap.calcWordWrap(this.field);return this.field; }
+}
+const wrapGame={util:{PixiTextUtil:guardedWrap},scenedata:{SceneWorkRoom:{ItemListElement:class{}},
+  SceneExchange:{ExchangeListElement:class{}},SceneKnight:{RightSpaceGachaCharaInfo:GachaSide},
+  SceneEventPage:{SwanBoatRaceLayer:RaceLayer}},
+  ui:{layout:{Layouter:GuardedLayout,BasicListParameter:{TEXT_SUB_A:"subA"},NewsListParameter:NewsParam,PresentListParameter:PresentParam}},
+  consts:{components:{},layouts:Object.fromEntries(Object.keys(guardedSlots).map(name=>[name,name]))}};
+ns.api.installItemTextLayout(wrapGame);
+ns.api.installLayouter(wrapGame);
+ns.api.installWrapBounds(wrapGame);
+for(const [layout,[name,bounds]] of Object.entries(guardedSlots)) {
+  const field=new GuardedLayout(layout).getText(name);
+  assert.deepEqual(Array.from(ns.getMeta(field).bounds),bounds);
+  field.text="無効化";
+  guardedWrap.calcWordWrap(field);
+  assert.equal(field.text,"無効化");
+  field.text="未収録の日本語";
+  guardedWrap.calcWordWrap(field);
+  assert.match(field.text,/\n原版分行$/u);
+}
+const detailWindow=new GuardedDetail("knight_detail_ref_window");
+detailWindow.description={multiStyleText:new MultiStyleText(sharedAbility,{default:textStyle()})};
+detailWindow.getText("DetailWindowText");
+guardedWrap.calcWordWrap(detailWindow.description.multiStyleText);
+assert.equal(ns.getMeta(detailWindow.description.multiStyleText).richWrapWidth,496);
+const assignedRich=new MultiStyleText(sharedAbility,{default:textStyle()});
+detailWindow.detailText={multiStyleText:assignedRich};
+assert.equal(ns.getMeta(assignedRich).richWrapWidth,496);
+for (const get of [
+  text=>Object.assign(new NewsParam(),{textSubB:text}).createBase(),
+  text=>Object.assign(new PresentParam(),{textSubA:text}).create(),
+  text=>new RaceLayer().createTipsterIconMouseOverPopupExplanationText(text),
+]) {
+  assert.equal(get("無効化").text,"無効化");
+  assert.match(get("未収録の日本語").text,/\n原版分行$/u);
+}
+const prevGachaMode=ns.state.gachaTextMode;
+ns.state.gachaTextMode=()=> "local";
+assert.equal(new GachaSide().setCharacterAbilityDescriptionText("無効化").text,"無効化");
+ns.state.gachaTextMode=()=> "original";
+assert.match(new GachaSide().setCharacterAbilityDescriptionText("無効化").text,/\n原版分行$/u);
+ns.state.gachaTextMode=prevGachaMode;
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
