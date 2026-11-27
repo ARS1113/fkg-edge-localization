@@ -79,10 +79,13 @@
     finally { ns.state.battleRich = previous; }
   }
 
-  function translateBattleStat(source) {
-    const entry = battleEntry("battleStat", source);
-    if (entry) return entry;
+  function translateBattleStat(source, index) {
     if (typeof source !== "string") return source;
+    const scoped = battleEntry("battleStat", source);
+    // The attribute prefix can also contain a name. Only use explicit labels there.
+    const entries = ns.state.catalog.ui.entries;
+    const entry = scoped ?? (index !== 8 && Object.hasOwn(entries, source) ? entries[source] : undefined);
+    if (entry) return entry;
     const threshold = /^HP([0-9]+(?:\.[0-9]+)?)%(以上|以下)の敵へのダメージ$/u.exec(source);
     if (threshold) return "对 HP " + threshold[1] + "% " + (threshold[2] === "以上" ? "及以上" : "及以下") + "的敌人造成的伤害";
     return source
@@ -92,13 +95,29 @@
 
   function installBattleText(game) {
     const battle = game?.scenedata?.SceneBattle;
+
+    const bossSuffix = / \[ボス\](?= HP:[0-9]+(?:\.[0-9]+)?%$|$)/u;
+    for (const [type, method] of [
+      [battle?.StatusBattleDialog, "clickStatusButton"],
+      [battle?.StatusEffectBattleDialog, "clickStatusEffectButton"],
+    ]) {
+      ns.patchProto(type, method, "battle-status:boss-heading", (original) => function (...args) {
+        const result = original.apply(this, args);
+        for (const field of this._dialogItem?.children ?? []) {
+          if (typeof field.text === "string" && bossSuffix.test(field.text)) {
+            ns.api.markScopedText(field, source => source.replace(bossSuffix, " [首领]"));
+          }
+        }
+        return result;
+      });
+    }
     ns.patchProto(battle?.StatusBattleDialogItem, "addAbilityText", "battle-status:ability-value", (original) => function (...args) {
       if (!ns.state.catalog || ns.state.gachaTextMode() === "original") return original.apply(this, args);
       let translated = false;
       // These arguments hold labels and affixes. The game formats the numeric value.
       for (const index of [4, 5, 6, 8]) {
         const input = args[index];
-        const output = translateBattleStat(input);
+        const output = translateBattleStat(input, index);
         if (typeof output !== "string" || output === input || !ns.api.sameTags(input, output) ||
             ns.api.numbers(input) !== ns.api.numbers(output)) continue;
         args[index] = output;
@@ -134,9 +153,10 @@
       });
     }
     ns.patchProto(battle?.StatusEffectDetailDialog, "onLayouterComplete", "battle-status:detail", (original) => function (...args) {
-      const result = withBattleRich(translateBattleStatusDetail, () => original.apply(this, args));
       const source = this.message;
-      if (!translateBattleStatusDetail(source)) return result;
+      const output = translateBattleStatusDetail(source);
+      if (!output) return original.apply(this, args);
+      const result = withBattleRich(input => input === source ? output : undefined, () => original.apply(this, args));
 
       const layout = this._layouter;
       const name = game.consts?.components?.battle_dialog_status_effect_detail?.descriptionMessage;

@@ -1353,4 +1353,18 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   assert.deepEqual([fields.UserStaminaNum.text,fields.UsedStaminaNum.text],["123","117"]);
 }
 
+
+{
+  class BossStatus {
+    clickStatusButton() {
+      this._dialogItem={children:[{text:"  未収録ボス 12 [ボス] HP:37.50%",style:{}}]};
+    }
+  }
+  ns.api.installBattleText({scenedata:{SceneBattle:{StatusBattleDialog:BossStatus}}});
+  const pane=new BossStatus();
+  pane.clickStatusButton();
+  const heading=pane._dialogItem.children[0];
+  assert.equal(ns.getMeta(heading).scope.translate(heading.text),"  未収録ボス 12 [首领] HP:37.50%");
+}
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
