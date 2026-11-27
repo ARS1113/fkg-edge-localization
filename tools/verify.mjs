@@ -1203,4 +1203,11 @@ for (const [verb, limit, expected] of [
 const harvestWithKnownItem = "無限アイテム" + farmRed + "12" + farmClose + "を消費して、すぐにアイテムを獲得しますか？";
 assert.match(ns.api.translateRichSource(harvestWithKnownItem), /^要消耗无限道具 /u);
 
+const enchantSource = "{0} -> <font color='#ff0000'>{1}</font>";
+const enchantBeforeAfter = StringUtil.substitute(enchantSource, "12,345", "12,300");
+assert.equal(enchantBeforeAfter, "12,345 → <font color='#ff0000'>12,300</font>");
+assert(ns.api.sameTags(enchantBeforeAfter, enchantSource));
+assert(ns.api.isTemplateOutput(enchantBeforeAfter));
+assert.equal(StringUtil.substitute("{0}", "12,345"), "12,345");
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
