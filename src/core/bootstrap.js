@@ -16,6 +16,7 @@
     ns.api.installPartyPreparationNotices(game);
     if (game) ns.api.installWhaleTextLayout(game);
     ns.api.installBattleSkillText(game);
+    ns.api.installBattleText(game);
     ns.api.installRichItemMessages(game?.util?.StringUtil, game?.TEXT);
     ns.api.installExchangeConfirmations(game, window.PIXI);
     ns.api.installSkinShop(game);

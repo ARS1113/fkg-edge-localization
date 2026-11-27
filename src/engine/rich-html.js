@@ -113,10 +113,13 @@
       const active = ns.state.activeSkill;
       const skill = active?.kind === "ability" && active.html !== source ? undefined : active?.output;
       if (skill) active.output = undefined;
+      const localizedBattle = mode === "original" || !ns.state.catalog ? undefined : ns.state.battleRich?.(source);
+      const battle = typeof localizedBattle === "string" && ns.api.sameTags(source, localizedBattle) &&
+        ns.api.numbers(source) === ns.api.numbers(localizedBattle) ? localizedBattle : undefined;
       const output = mode === "original" ? source :
-        reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
+        battle ?? reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
         (skill ? source : translateRichSource(source));
-      const localized = output !== source || Boolean(skill) || ns.api.isTemplateOutput(source) || reward?.localized === true;
+      const localized = battle !== undefined || output !== source || Boolean(skill) || ns.api.isTemplateOutput(source) || reward?.localized === true;
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);

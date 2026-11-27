@@ -1252,4 +1252,53 @@ assert(ns.api.sameTags(enchantBeforeAfter, enchantSource));
 assert(ns.api.isTemplateOutput(enchantBeforeAfter));
 assert.equal(StringUtil.substitute("{0}", "12,345"), "12,345");
 
+
+{
+class StatusEffectRow {
+  createHtmlText(source) { return StringUtil.convertHtml(source, {fontFamily:"migmix1M"}); }
+}
+class StatusEffectDetails {
+  onLayouterComplete() {
+    this.rendered=StringUtil.convertHtml(this.message, {fontFamily:"migmix1M"});
+  }
+}
+ns.api.installBattleText({scenedata:{SceneBattle:{StatusEffectDialogItem:StatusEffectRow,StatusEffectDetailDialog:StatusEffectDetails}}});
+const row=new StatusEffectRow(), detail=new StatusEffectDetails();
+assert.match(row.createHtmlText("<font color='#FF5050'>害虫毒</font>").text, /害虫毒/u);
+assert.match(row.createHtmlText("<font color='#FF5050'>毒</font>").text, /中毒/u);
+assert.equal(row.createHtmlText("残りターン 12").text,"剩余回合 12");
+const triggerSource="<font color='#e3e4e3'><font color='#00B0F0'>枷の綻び</font>：デーツがスキルを発動した際、デーツは【枷の綻び】を獲得する</font>";
+const trigger=row.createHtmlText(triggerSource);
+assert.match(trigger.text,/枷锁裂痕.*デーツ发动技能/u);
+assert.equal(trigger.styles.default.fontFamily,ns.api.chineseFont);
+const statusSource="<font color='#FF5050'>毒</font>";
+assert(!StringUtil.convertHtml(statusSource,{}).text.includes("中毒"));
+const statusDetailCatalog=ns.state.catalog.ui.scopedEntries.battleStatusDetail;
+for (const [template,expected] of Object.entries(statusDetailCatalog)) {
+  const owner="<font color='#FFC000'>未収録カナ 7</font>";
+  const render = (text,caster,stack) => text.replaceAll("|","<br>").replaceAll("{maxStack}","11")
+    .replaceAll("{nowStack}",stack).replaceAll("{cName}",caster);
+  for (const [actualStack, outputStack, actualCaster, outputCaster] of [
+    ["3","3","付与者："+owner,"施加者："+owner],
+    ["スタック数","层数","",""],
+  ]) {
+    detail.message=render(template,actualCaster,actualStack);
+    detail.onLayouterComplete();
+    assert.deepEqual(detail.rendered,
+      (() => {
+        const style={fontFamily:"migmix1M"};
+        const prior=ns.state.battleRich;
+        ns.state.battleRich=() => render(expected,outputCaster,outputStack);
+        try { return StringUtil.convertHtml(detail.message,style); }
+        finally { ns.state.battleRich=prior; }
+      })());
+    assert.equal(detail.rendered.styles.default.fontFamily,ns.api.chineseFont);
+    assert.equal(ns.state.battleRich,undefined);
+  }
+}
+ns.state.gachaTextMode=()=>"original";
+assert(!row.createHtmlText(statusSource).text.includes("中毒"));
+ns.state.gachaTextMode=gachaMode;
+}
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
