@@ -176,6 +176,13 @@
     }
     register("garden_insect_detail", "type", { scope: { translate: (source) =>
       ns.state.catalog?.ui.scopedEntries?.insectBook?.[source] ?? ns.api.transform(source) } });
+    const glossaryTitle = { translate: (source) => {
+      const key = ns.api.normalize(source);
+      const output = ns.state.catalog?.ui.entries[key];
+      return output ? source.replace(key, () => output) : ns.api.transform(source);
+    } };
+    register("workroom_glossary_list", "titleText", { scope: glossaryTitle });
+    register("workroom_glossary", "nameText", { scope: glossaryTitle });
     const sideLayouts = new Set(["gacha_right_char_preview", "garden_char_select_side_detail_normal",
       "knight_right_charapartyedit", "knight_right_charapartyedit_v2", "knight_right_charinfo",
       "knight_right_charinfo_simple", "knight_right_charsale", "knight_right_charsynthesis",

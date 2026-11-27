@@ -1469,6 +1469,35 @@ for (const [width, y, dateY, source, date, dateOutput] of [
   assert.equal(ns.getMeta(field).rendered.output, dateOutput);
 }
 
+const glossaryGame = {
+  ui: { layout: { Layouter: class { getText() { return new PixiText(); } } } },
+  consts: {
+    layouts: { workroom_glossary: "glossary", workroom_glossary_list: "glossary-row" },
+    components: { workroom_glossary: { nameText: "name", readingText: "reading" },
+      workroom_glossary_list: { titleText: "title" } },
+  },
+};
+ns.api.installLayouter(glossaryGame);
+const treeName = "生命樹ナーエ";
+const protectedTreeName = ns.api.otherEntityText.has(treeName);
+ns.api.otherEntityText.add(treeName);
+try {
+  for (const [layout, fieldName] of [["glossary", "name"], ["glossary-row", "title"]]) {
+    const layouter = Object.assign(new glossaryGame.ui.layout.Layouter(), { _layoutName: layout });
+    const field = layouter.getText(fieldName);
+    field.text = treeName;
+    field.updateText();
+    assert.equal(field.text, treeName);
+    assert.equal(ns.getMeta(field).rendered.output, "生命树娜艾");
+    assert.equal(field.drawnStyle.fontFamily, ns.api.chineseFont);
+  }
+  const reading = Object.assign(new glossaryGame.ui.layout.Layouter(), { _layoutName: "glossary" }).getText("reading");
+  assert.equal(ns.getMeta(reading).scope, undefined);
+  assert.equal(ns.api.transform(treeName), treeName);
+} finally {
+  if (!protectedTreeName) ns.api.otherEntityText.delete(treeName);
+}
+
 const archiveReportFixture = Object.entries(catalog.ui.scopedEntries.archiveBody)
   .find(([source]) => source.startsWith("【フォスの花嫁】"));
 const archiveColorFixture = "<font color=#FF8E00>試験</font>";
