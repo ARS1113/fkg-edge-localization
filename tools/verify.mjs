@@ -1325,4 +1325,32 @@ ns.state.gachaTextMode=gachaMode;
   assert.equal(abilityScope.translate("※弱点以外ダメージダウン"),"※非弱点属性伤害降低");
 }
 
+
+assert.equal(ns.api.transform("討伐をあきらめてダンジョン選択画面に戻りますか？\nスタミナは消費しませんが\n報酬を獲得することもできません\n\n※オート出撃は中断されます"),"要放弃讨伐并返回副本选择界面吗？\n本次不消耗体力，也无法获得奖励。\n\n※自动出击将中断。");
+assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダンジョン選択画面にもどります。\nスタミナは消費しませんが、報酬を獲得することもできません。\n\n単体退却で、現在戦闘中の部隊のみ退却し、次の部隊で討伐を継続します。"),"全队撤退会结束讨伐并返回副本选择页。\n此次不消耗体力，也无法获得奖励。\n\n单队撤退只撤回当前队伍，下一队将继续讨伐。");
+{
+  const fields={
+    BonusStageMessage:{text:"",style:{wordWrapWidth:324}},
+    RaidBossMessage:{text:"",style:{wordWrapWidth:267}},
+    UserStaminaNum:{text:"",style:{wordWrapWidth:73}},
+    UsedStaminaNum:{text:"",style:{wordWrapWidth:79}},
+  };
+  class AutoResult {
+    _layouter={getText:name=>fields[name]};
+    setMessage() {
+      fields.BonusStageMessage.text="ボーナスステージ出現中！";
+      fields.RaidBossMessage.text="レイドボス";
+      fields.UserStaminaNum.text="123";
+      fields.UsedStaminaNum.text="117";
+    }
+  }
+  const names=Object.fromEntries(Object.keys(fields).map(key=>[key,key]));
+  ns.api.installBattleText({scenes:{SceneDialogAutoStartResult:AutoResult}, consts:{components:{dialog_auto_start_result:names}}});
+  new AutoResult().setMessage();
+  assert.equal(ns.getMeta(fields.BonusStageMessage).scope.translate(fields.BonusStageMessage.text),"奖励关卡出现中！");
+  assert.equal(ns.getMeta(fields.RaidBossMessage).scope.translate(fields.RaidBossMessage.text),"突袭首领");
+  assert.equal(ns.getMeta(fields.UserStaminaNum).scope,undefined);
+  assert.deepEqual([fields.UserStaminaNum.text,fields.UsedStaminaNum.text],["123","117"]);
+}
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

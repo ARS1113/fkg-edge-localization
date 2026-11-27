@@ -106,6 +106,18 @@
       }
       return translated ? withBattleRich(source => source, () => original.apply(this, args)) : original.apply(this, args);
     });
+    ns.patchProto(game?.scenes?.SceneDialogAutoStartResult, "setMessage", "battle-status:auto-result", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const layout = this._layouter;
+      const names = game.consts?.components?.dialog_auto_start_result;
+      for (const key of ["CountDownMessage", "StaminaCautionMessage", "UserStaminaMessage", "BonusStageMessage", "RaidBossMessage"]) {
+        const field = names?.[key] && layout?.getText(names[key]);
+        const width = field?.style?.wordWrapWidth;
+        if (width > 0) ns.api.markScopedText(field, source =>
+          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true]);
+      }
+      return result;
+    });
     ns.patchProto(game?.scenes?.SceneDialogAbilityList, "onLayouterComplete", "battle-status:stage-ability", (original) => function (...args) {
       const result = original.apply(this, args);
       for (const field of this._texts ?? []) {
