@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FLOWER KNIGHT GIRL 文本汉化",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "简体中文游戏界面、道具、角色、花之记忆、技能与剧情。",
   "permissions": [
     "declarativeNetRequest"

@@ -38,7 +38,7 @@
     ns.patchMethod(util, "replaceColorCode", "archive:color-code", (original) => function (source, ...args) {
       const converted = original.call(this, source, ...args);
       const active = ns.state.archiveBody;
-      if (active?.source === source) {
+      if (active && active.source === source) {
         active.source = converted;
         active.output = original.call(this, active.output, ...args);
       }
