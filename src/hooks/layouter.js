@@ -222,7 +222,7 @@
         if (ns.api.translatePresentSource(field.text) === field.text) return [width, maxHeight];
         const height = row.TEXT_POS_Y - field.y - 2;
         const bounds = [width, height > 0 ? Math.min(height, maxHeight) : maxHeight];
-        ns.api.markScopedText(field, ns.api.translatePresentSource, bounds);
+        ns.api.markScopedText(field, ns.api.translatePresentSource, bounds, undefined, 8);
         return bounds;
       }],
       [game?.scenedata?.SceneEventPage?.SwanBoatRaceLayer, "createTipsterIconMouseOverPopupExplanationText", (field, row) =>

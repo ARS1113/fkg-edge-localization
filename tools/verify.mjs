@@ -1410,6 +1410,7 @@ for (const [width, y, dateY, source, date, dateOutput] of [
     WORDWRAPWIDTH_PC: 385, WORDWRAPWIDTH_SP: 450 }).create();
   assert.equal(row.text, source);
   assert.deepEqual(Array.from(ns.getMeta(row).bounds), [width, dateY - y - 2]);
+  assert.equal(ns.getMeta(row).scope.minFontSize, 8);
   row.updateText();
   assert.equal(ns.getMeta(row).rendered.output, source === giftSource ? giftOutput : presentSamples[8][1]);
   const field = row.getChildByName("subB");

@@ -172,9 +172,9 @@
       });
   }
 
-  function markScopedText(field, translate, bounds, fontSize) {
+  function markScopedText(field, translate, bounds, fontSize, minFontSize) {
     if (!field?.style) return;
-    ns.ensureMeta(field).scope = { translate, bounds, fontSize };
+    ns.ensureMeta(field).scope = { translate, bounds, fontSize, minFontSize };
     field.dirty = true;
   }
 

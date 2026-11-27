@@ -255,7 +255,7 @@
         chineseStyle.wordWrapWidth = descriptionWidth;
       }
       if (bounds && !rich) {
-        const minimumSize = skillField?.title ? 11 : whaleBounds ? 8 : 12;
+        const minimumSize = scope?.minFontSize ?? (skillField?.title ? 11 : whaleBounds ? 8 : 12);
         ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, minimumSize));
       }
       const fixedWidth = rich && (meta.richWrapWidth ??
