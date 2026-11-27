@@ -1405,13 +1405,18 @@ for (const [width, y, dateY, source, date, dateOutput] of [
   [385, 36, 70, giftSource, received, "分发日期：2026/11/01 09:15:02 领取期限：2027/01/02 23:59:59"],
   [450, 48, 88, presentSamples[8][0], accepted, "领取日期：2026/11/01 09:15:02 领取期限：无期限"],
 ]) {
-  const row = Object.assign(new PresentParam(), { width, y, TEXT_POS_Y: dateY, textSubA: source, textSubB: date }).create();
+  wrapGame.system = { Platform: { isPCHTML5: width === 385 } };
+  const row = Object.assign(new PresentParam(), { width, y, TEXT_POS_Y: dateY, textSubA: source, textSubB: date,
+    WORDWRAPWIDTH_PC: 385, WORDWRAPWIDTH_SP: 450 }).create();
   assert.equal(row.text, source);
   assert.deepEqual(Array.from(ns.getMeta(row).bounds), [width, dateY - y - 2]);
   row.updateText();
   assert.equal(ns.getMeta(row).rendered.output, source === giftSource ? giftOutput : presentSamples[8][1]);
   const field = row.getChildByName("subB");
   assert.equal(field.text, date);
+  const [dateWidth, , singleLine] = ns.getMeta(field).scope.bounds;
+  assert.equal(dateWidth, width);
+  assert.equal(singleLine, true);
   field.updateText();
   assert.equal(ns.getMeta(field).rendered.output, dateOutput);
 }

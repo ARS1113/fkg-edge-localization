@@ -243,7 +243,9 @@
       const row = original.apply(this, args);
       const field = row?.getChildByName?.(list?.TEXT_SUB_B);
       if (field && ns.api.translatePresentDate(field.text) !== field.text) {
-        ns.api.markScopedText(field, ns.api.translatePresentDate);
+        const width = game.system?.Platform?.isPCHTML5 ? this.WORDWRAPWIDTH_PC : this.WORDWRAPWIDTH_SP;
+        const bounds = width > 0 ? [width, lineHeight(field) + 4, true] : undefined;
+        ns.api.markScopedText(field, ns.api.translatePresentDate, bounds);
       }
       return row;
     });
