@@ -75,6 +75,13 @@ function buildCatalog(folders) {
   ui.exchangeTerms = files["item-exchanges.json"]?.exchangeTerms;
   const gacha = files["gacha-seed-and-ticket.json"]?.gacha;
   ui.gacha = { entries: Object.fromEntries(entriesOf(gacha?.entries)), patterns: rowsOf(gacha?.patterns, "patterns") };
+  const present = files["present-sources.json"]?.presentSources;
+  ui.presentSources = {
+    entries: Object.fromEntries(entriesOf(present?.entries)),
+    names: Object.fromEntries(entriesOf(present?.names)),
+    patterns: rowsOf(present?.patterns, "patterns"),
+    datePatterns: rowsOf(present?.datePatterns, "patterns"),
+  };
   const battleSkills = folders.skills.json["battle-skill-templates.json"]?.battleSkills;
   ui.battleSkills = { names: Object.fromEntries(entriesOf(battleSkills?.names)), patterns: rowsOf(battleSkills?.patterns, "patterns") };
   ui.navigationHelp = Object.fromEntries(entriesOf(files["navigation-help.json"]?.navigationHelp));

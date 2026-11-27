@@ -215,9 +215,16 @@
     for (const [type, method, boundsFor] of [
       [ui?.NewsListParameter, "createBase", (field, row) =>
         field.name === "title" && field.text === row.textSubB ? [440, 2 * lineHeight(field) + 4] : undefined],
-      [ui?.PresentListParameter, "create", (field, row) =>
-        field.name === list?.TEXT_SUB_A && field.text === row.textSubA ?
-          [field.style.wordWrapWidth, 2 * lineHeight(field) + 4] : undefined],
+      [ui?.PresentListParameter, "create", (field, row) => {
+        if (field.name !== list?.TEXT_SUB_A || field.text !== row.textSubA) return;
+        const width = field.style.wordWrapWidth;
+        const maxHeight = 2 * lineHeight(field) + 4;
+        if (ns.api.translatePresentSource(field.text) === field.text) return [width, maxHeight];
+        const height = row.TEXT_POS_Y - field.y - 2;
+        const bounds = [width, height > 0 ? Math.min(height, maxHeight) : maxHeight];
+        ns.api.markScopedText(field, ns.api.translatePresentSource, bounds);
+        return bounds;
+      }],
       [game?.scenedata?.SceneEventPage?.SwanBoatRaceLayer, "createTipsterIconMouseOverPopupExplanationText", (field, row) =>
         field === row._tipsterIconMouseOverPopupExplanationText ?
           [350, Math.max(40, (row._tipsterIconMouseOverPopup?.texture?.orig?.height || 110) - field.y - 4)] : undefined],
@@ -232,6 +239,14 @@
         finally { ns.state.wrapBounds = previous; }
       });
     }
+    ns.patchProto(ui?.PresentListParameter, "create", "present-dates", (original) => function (...args) {
+      const row = original.apply(this, args);
+      const field = row?.getChildByName?.(list?.TEXT_SUB_B);
+      if (field && ns.api.translatePresentDate(field.text) !== field.text) {
+        ns.api.markScopedText(field, ns.api.translatePresentDate);
+      }
+      return row;
+    });
     const masterCharacter = game?.masterdata?.MasterCharacterData;
     ns.patchProto(masterCharacter, "getInformationDispList", "layout:gacha-information", (original) => function (width, ...args) {
       const rows = original.call(this, width, ...args);

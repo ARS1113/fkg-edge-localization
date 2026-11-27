@@ -118,7 +118,13 @@ for (const directory of ["ui and others","skills","characters"]) {
     for (const field of ["patterns","htmlPatterns","itemRichPatterns","missionPatterns","whalePatterns"]) {
       for (const row of data[field] ?? []) pattern(row,scope + field,relative);
     }
-    for (const rows of [data.gacha?.patterns,data.battleSkills?.patterns,data.skinShop?.pricePatterns]) {
+    for (const field of ["entries","names"]) {
+      for (const [source,target] of Object.entries(data.presentSources?.[field] ?? {})) {
+        register("scope.presentSources." + field,source,target,relative);
+      }
+    }
+    for (const rows of [data.gacha?.patterns,data.battleSkills?.patterns,data.skinShop?.pricePatterns,
+      data.presentSources?.patterns,data.presentSources?.datePatterns]) {
       for (const row of rows ?? []) pattern(row,"scoped pattern",relative);
     }
     for (const [name,template] of Object.entries(data.systemTemplates ?? {})) {

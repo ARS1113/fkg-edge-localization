@@ -40,6 +40,8 @@
         ui.missions.rewards = new Map(Object.entries(ui.missions.rewards ?? {})
           .map(([key, value]) => [ns.api.compact(key.normalize("NFKC")), value]));
         ui.compiledGachaPatterns = compile(ui.gacha?.patterns);
+        ui.compiledPresentSourcePatterns = compile(ui.presentSources?.patterns);
+        ui.compiledPresentDatePatterns = compile(ui.presentSources?.datePatterns);
         ui.compiledBattleSkillPatterns = compile(ui.battleSkills?.patterns);
         ui.compiledSkinPrices = compile(ui.skinShop?.pricePatterns);
         ui.normalizedGachaEntries = new Map(Object.entries(ui.gacha?.entries ?? {})

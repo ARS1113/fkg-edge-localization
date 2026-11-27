@@ -114,8 +114,10 @@
       const scopedBounds = ns.state.wrapBounds?.(field);
       const bounds = meta.nativeWrap ?? scopedBounds ?? meta.bounds;
       if (bounds?.[0] > 0 && bounds[1] > 0) {
+        const scope = ns.getMeta(field).scope;
         const output = field.textStyles ? ns.api.translateRichText(source, field.textStyles) :
-          ns.api.transform(source, false, meta.bookProfile !== undefined, meta.garden === true, mode ?? null);
+          scope ? scope.translate(source) :
+            ns.api.transform(source, false, meta.bookProfile !== undefined, meta.garden === true, mode ?? null);
         if (output !== source || ns.api.isTemplateOutput(source)) {
           if (field.textStyles) ns.ensureMeta(field).richWrapWidth = bounds[0] - 4;
           else ns.ensureMeta(field).bounds = bounds;

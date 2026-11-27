@@ -1010,8 +1010,10 @@ class NewsParam {
 }
 class PresentParam {
   create() {
-    const row=Object.assign(new PixiText(this.textSubA,{...textStyle(),wordWrapWidth:385}),{name:"subA"});
+    const row=Object.assign(new PixiText(this.textSubA,{...textStyle(),wordWrapWidth:this.width ?? 385}),{name:"subA",y:this.y ?? 36});
     guardedWrap.calcWordWrap(row);
+    const date = new PixiText(this.textSubB ?? "");
+    row.getChildByName = name => name === "subB" ? date : undefined;
     return row;
   }
 }
@@ -1031,7 +1033,7 @@ class GachaSide {
 const wrapGame={util:{PixiTextUtil:guardedWrap},scenedata:{SceneWorkRoom:{ItemListElement:class{}},
   SceneExchange:{ExchangeListElement:class{}},SceneKnight:{RightSpaceGachaCharaInfo:GachaSide},
   SceneEventPage:{SwanBoatRaceLayer:RaceLayer}},
-  ui:{layout:{Layouter:GuardedLayout,BasicListParameter:{TEXT_SUB_A:"subA"},NewsListParameter:NewsParam,PresentListParameter:PresentParam}},
+  ui:{layout:{Layouter:GuardedLayout,BasicListParameter:{TEXT_SUB_A:"subA",TEXT_SUB_B:"subB"},NewsListParameter:NewsParam,PresentListParameter:PresentParam}},
   consts:{components:{},layouts:Object.fromEntries(Object.keys(guardedSlots).map(name=>[name,name]))}};
 ns.api.installItemTextLayout(wrapGame);
 ns.api.installLayouter(wrapGame);
@@ -1367,4 +1369,50 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   assert.equal(ns.getMeta(heading).scope.translate(heading.text),"  未収録ボス 12 [首领] HP:37.50%");
 }
 
+const presentSamples = [
+  ["世界探索で発見！", "在世界探索中发现！"],
+  ["「シハツクリサリス」討伐戦　参加報酬", "「始发之蛹」讨伐战参与奖励"],
+  ["「未収録のボス Ａ１」発見者報酬", "「未収録のボス Ａ１」发现者奖励"],
+  ["毛玉１００個もらえる！100日間毎日無料ガチャ", "可获得 １００ 个毛球！连续 100 天每日免费抽卡"],
+  ["イベントレイドボスを2回召喚しよう 達成報酬", "召唤活动突袭首领 2 次的达成奖励"],
+  ["ミストレコラボ記念！探索へ行こう 2/6 達成報酬", "迷雾列车少女联动纪念！出发去探索 2/6 达成奖励"],
+  ["デイリー探訪　達成報酬", "每日任务巡礼 达成奖励"],
+  ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
+  ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜节！虹之升华石关卡」勋章 3 获得奖励"],
+  ["ログインボーナス694日目", "登录奖励 第694天"],
+  ["ミストレコラボ記念！ログインボーナス 3日目", "迷雾列车少女联动纪念！登录奖励 第3天"],
+  ["新春 2027 ログインボーナス 18日目", "新春 2027登录奖励 第18天"],
+  ["花の祭り2027イベント報酬", "花の祭り2027 活动奖励"],
+  ["メンテナンス延長のお詫び", "维护延长补偿"],
+  ["2026/11/27 緊急メンテナンスのお詫び", "2026/11/27 紧急维护补偿"],
+  ["11月27日 臨時メンテナンスのお詫び", "11月27日临时维护补偿"],
+  ["デイリーミッション達成報酬", "每日任务奖励"],
+  ["ウィークリーミッション 報酬", "每周任务奖励"],
+  ["  <font color='#ffaabb'>ログインボーナス694日目</font>", "  <font color='#ffaabb'>ログインボーナス694日目</font>"],
+  ["このログインボーナスのお知らせ", "このログインボーナスのお知らせ"],
+];
+for (const [source, expected] of presentSamples) {
+  assert.equal(ns.api.translatePresentSource(source), expected, source);
+  assert.equal(ns.api.numbers(source), ns.api.numbers(expected), source);
+  assert.equal(ns.api.sameTags(source, expected), true, source);
+}
+const [giftSource, giftOutput] = presentSamples[0];
+assert.equal(ns.api.transform(giftSource), giftSource);
+assert.match(Object.assign(new NewsParam(), { textSubB: giftSource }).createBase().text, /\n原版分行$/u);
+const received = "配布日：2026/11/01 09:15:02 受取期限：2027/01/02 23:59:59";
+const accepted = "受取日：2026/11/01 09:15:02 受取期限：無期限";
+for (const [width, y, dateY, source, date, dateOutput] of [
+  [385, 36, 70, giftSource, received, "分发日期：2026/11/01 09:15:02 领取期限：2027/01/02 23:59:59"],
+  [450, 48, 88, presentSamples[8][0], accepted, "领取日期：2026/11/01 09:15:02 领取期限：无期限"],
+]) {
+  const row = Object.assign(new PresentParam(), { width, y, TEXT_POS_Y: dateY, textSubA: source, textSubB: date }).create();
+  assert.equal(row.text, source);
+  assert.deepEqual(Array.from(ns.getMeta(row).bounds), [width, dateY - y - 2]);
+  row.updateText();
+  assert.equal(ns.getMeta(row).rendered.output, source === giftSource ? giftOutput : presentSamples[8][1]);
+  const field = row.getChildByName("subB");
+  assert.equal(field.text, date);
+  field.updateText();
+  assert.equal(ns.getMeta(field).rendered.output, dateOutput);
+}
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

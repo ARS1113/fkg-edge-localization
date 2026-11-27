@@ -54,7 +54,28 @@
       translatePattern(source, ns.state.catalog.ui.compiledGachaPatterns);
   }
 
-  function translatePattern(source, rules, format = (value) => value) {
+  function translatePresentSource(value) {
+    const ui = ns.state.catalog?.ui;
+    if (!ui?.presentSources || typeof value !== "string") return value;
+    const source = ns.api.normalize(value);
+    const { entries, names } = ui.presentSources;
+    const translateName = key => {
+      if (Object.hasOwn(names, key)) return names[key];
+      const compact = ns.api.compact(key.normalize("NFKC"));
+      return ui.missions.entries.get(compact) ?? translatePattern(compact, ui.compiledMissionPatterns);
+    };
+    const output = Object.hasOwn(entries, source) ? entries[source] :
+      translatePattern(source, ui.compiledPresentSourcePatterns, undefined, translateName);
+    return output && ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ?
+      value.replace(source, () => output) : value;
+  }
+
+  function translatePresentDate(value) {
+    return typeof value === "string" ?
+      translatePattern(value, ns.state.catalog?.ui.compiledPresentDatePatterns) ?? value : value;
+  }
+
+  function translatePattern(source, rules, format = (value) => value, translateCapture) {
     for (const [pattern, replacement, literalCaptures] of rules ?? []) {
       const match = source.match(pattern);
       if (!match) continue;
@@ -69,6 +90,11 @@
           const translated = ns.api.getMissionEntry(key);
           if (!translated) missingMissionTerm = true;
           return translated ?? capture;
+        }
+        if (translateCapture) {
+          const translated = translateCapture(key);
+          return translated && ns.api.sameTags(capture, translated) && ns.api.numbers(capture) === ns.api.numbers(translated) ?
+            translated : capture;
         }
         const knownCapture = (rules === ns.state.catalog.ui.compiledGachaPatterns ? getGachaEntry(key) : undefined) ??
           getItemTranslation(key) ??
@@ -308,5 +334,7 @@
 
     return split;
   }
-  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern, translateBattleSkillDescription, translateBattleSkillField, translateEnchantAbility, statLine, transform });
+  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
+    translatePresentSource, translatePresentDate, translateBattleSkillDescription, translateBattleSkillField,
+    translateEnchantAbility, statLine, transform });
 })();
