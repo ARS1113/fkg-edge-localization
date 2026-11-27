@@ -54,6 +54,17 @@
       translatePattern(source, ns.state.catalog.ui.compiledGachaPatterns);
   }
 
+  function translateStageEnemy(source) {
+    const names = ns.state.catalog?.ui.scopedEntries?.stageEnemy;
+    if (!names) return source;
+    const match = /^(Lv\.?[ 　]*(?:[0-9０-９]+|\?\?|？？)[ 　]*)([^<>\r\n]+)$/iu.exec(source);
+    if (!match) return source;
+    const name = match[2].trimEnd();
+    const output = Object.hasOwn(names, name) ? names[name] : undefined;
+    return output && ns.api.numbers(name) === ns.api.numbers(output) && ns.api.sameTags(name, output) ?
+      match[1] + match[2].replace(name, () => output) : source;
+  }
+
   function translatePresentSource(value) {
     const ui = ns.state.catalog?.ui;
     if (!ui?.presentSources || typeof value !== "string") return value;
@@ -211,6 +222,8 @@
     }
     const countdown = translateEventCountdown(source);
     if (countdown !== undefined) return replaceBody(countdown);
+    const stageEnemy = translateStageEnemy(source);
+    if (stageEnemy !== source) return replaceBody(stageEnemy);
     const entries = ns.state.catalog.ui.entries;
     if (/^(?:クジラ艇(?:攻撃力|防御力))|を開発しますか？\n|の開発が完了しました$|を変更しました\n総合力/u.test(source)) {
       const whale = translatePattern(source, ns.state.catalog.ui.compiledWhalePatterns);
@@ -335,6 +348,6 @@
     return split;
   }
   Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
-    translatePresentSource, translatePresentDate, translateBattleSkillDescription, translateBattleSkillField,
+    translatePresentSource, translatePresentDate, translateStageEnemy, translateBattleSkillDescription, translateBattleSkillField,
     translateEnchantAbility, statLine, transform });
 })();

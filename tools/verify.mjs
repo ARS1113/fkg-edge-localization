@@ -1396,6 +1396,20 @@ for (const [source, expected] of presentSamples) {
   assert.equal(ns.api.numbers(source), ns.api.numbers(expected), source);
   assert.equal(ns.api.sameTags(source, expected), true, source);
 }
+const stageCases = [
+  ["第一部 任務1　フォス丘陵地", "第一部 任务1　芙丝丘陵"],
+  ["1-1　橋の下奇襲戦", "1-1　桥下奇袭战"],
+  ["第四部　討伐任務9-5", "第四部　讨伐任务9-5"],
+  ["第２５０階層 ターン制限:９９", "第２５０层　回合限制：９９"],
+  ["コア級(高難易度★6)", "核心级（高难度★6）"],
+  ["被ダメージを80000以下でクリア", "受到的伤害不超过80000并通关"],
+  ["黄金の世界花『ザフラ・アルアマル』", "黄金世界花「扎夫拉·阿马尔」"],
+  ["Lv.250  オヨゲナイモムシ", "Lv.250  不会游泳的毛虫"],
+  ["LV??　カラクリメガロマックス", "LV??　机关巨无霸"],
+  ["Lv.250  未収録の害虫", "Lv.250  未収録の害虫"],
+];
+for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source),expected,source);
+assert.equal(ns.api.translateStageEnemy("終焉の門番"),"終焉の門番");
 const hintLayout = "dialog_stage_clear_hint";
 const hintGame = { ui: { layout: { Layouter: class { getText() { return new PixiText(); } } } },
   consts: { layouts: { [hintLayout]: hintLayout, event_karakuri_confirmation: "event_karakuri_confirmation" }, components: {} } };

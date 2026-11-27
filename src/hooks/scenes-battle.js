@@ -105,7 +105,12 @@
         const result = original.apply(this, args);
         for (const field of this._dialogItem?.children ?? []) {
           if (typeof field.text === "string" && bossSuffix.test(field.text)) {
-            ns.api.markScopedText(field, source => source.replace(bossSuffix, " [首领]"));
+            ns.api.markScopedText(field, source => {
+              const suffix = bossSuffix.exec(source);
+              if (!suffix) return source;
+              const heading = ns.api.translateStageEnemy(source.slice(0, suffix.index));
+              return heading + " [首领]" + source.slice(suffix.index + suffix[0].length);
+            });
           }
         }
         return result;
