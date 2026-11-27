@@ -1414,6 +1414,21 @@ const stageCases = [
 ];
 for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source),expected,source);
 assert.equal(ns.api.translateStageEnemy("終焉の門番"),"終焉の門番");
+const mapSource = "断崖の水都ロータスルート";
+class MapLayer {
+  addCenterAlignedText(source) { return new PixiText(source); }
+}
+ns.api.installWrapBounds({scenedata:{SceneTrueWorldMap:{AbstractTrueWorldMapLayer:MapLayer}}});
+const place = new MapLayer().addCenterAlignedText(mapSource);
+place.updateText();
+assert.equal(place.text,mapSource);
+assert.equal(ns.getMeta(place).rendered.output,"断崖水都莲藕城");
+const unknownPlace = new MapLayer().addCenterAlignedText("未知の緯度");
+assert.equal(ns.getMeta(unknownPlace).scope,undefined);
+const spoiler = Object.keys(folders.ui.json["stage-confirmations.json"].htmlEntries)[0];
+const translatedSpoiler = ns.api.translateRichSource(spoiler);
+assert.match(translatedSpoiler,/千年前的威胁篇/u);
+assert.equal(ns.api.sameTags(spoiler,translatedSpoiler),true);
 const hintLayout = "dialog_stage_clear_hint";
 const hintGame = { ui: { layout: { Layouter: class { getText() { return new PixiText(); } } } },
   consts: { layouts: { [hintLayout]: hintLayout, event_karakuri_confirmation: "event_karakuri_confirmation" }, components: {} } };
@@ -1424,6 +1439,7 @@ for (const layout of [hintLayout, "event_karakuri_confirmation"]) {
   field.text = "3回回避するごとに、害虫弱体化";
   field.updateText();
   assert.equal(ns.getMeta(field).rendered.output, "每闪避3次，害虫弱化");
+  assert.equal(ns.getMeta(field).bounds[0], layout === hintLayout ? 550 : 240);
   assert.equal(field.text, "3回回避するごとに、害虫弱体化");
   assert.equal(ns.getMeta(dialog.getText("other")).scope, undefined);
 }

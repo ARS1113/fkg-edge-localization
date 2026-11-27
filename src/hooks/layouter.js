@@ -44,6 +44,8 @@
     garden_makeover_menu: { ItemNameLabel: [246, 31, true], ItemDescriptionLabel: [256, 103] },
     garden_purchase_item_list: { ItemNameText: [240, 40] },
     garden_purchase_list: { ItemNameText: [237, 27, true], ItemExperience: [299, 89] },
+    party_select: { DungeonText: [480, 35, true], StageText: [340, 35, true] },
+    event_karakuri_confirmation: { StageDetailText: [238, 28, true] },
 };
 
   const whaleLayoutBounds = {
@@ -169,8 +171,8 @@
       const output = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
       return output ? source.replace(key, () => output) : ns.api.transform(source);
     } };
-    for (const layout of ["dialog_stage_clear_hint", "event_karakuri_confirmation"]) {
-      for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { scope: stageHint });
+    for (const [layout, bounds] of [["dialog_stage_clear_hint", [550, 40, true]], ["event_karakuri_confirmation", [240, 40]]]) {
+      for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { bounds, scope: stageHint });
     }
     register("garden_insect_detail", "type", { scope: { translate: (source) =>
       ns.state.catalog?.ui.scopedEntries?.insectBook?.[source] ?? ns.api.transform(source) } });
@@ -256,6 +258,17 @@
         ns.api.markScopedText(field, ns.api.translatePresentDate, bounds);
       }
       return row;
+    });
+    const mapLayer = game?.scenedata?.SceneTrueWorldMap?.AbstractTrueWorldMapLayer;
+    ns.patchProto(mapLayer, "addCenterAlignedText", "world-map-label", (original) => function (source, style, area) {
+      const label = original.call(this, source, style, area);
+      const entries = ns.state.catalog?.ui.entries;
+      if (!entries || !Object.hasOwn(entries, source)) return label;
+      const output = entries[source];
+      if (output === source || !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) return label;
+      ns.api.markScopedText(label, value => value.replace(source, () => output));
+      if (area?.width > 0 && ns.state.fontReady) ns.api.fitRenderedRichText(label, [area.width, Infinity]);
+      return label;
     });
     const masterCharacter = game?.masterdata?.MasterCharacterData;
     ns.patchProto(masterCharacter, "getInformationDispList", "layout:gacha-information", (original) => function (width, ...args) {
