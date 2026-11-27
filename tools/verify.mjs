@@ -1115,4 +1115,36 @@ new DirectHarvestFixture().settingText(farmConfirm[3][0],textStyle(),harvestSlot
 assert(harvestText.width<=130 && harvestText.height<=40);
 assert.equal(Math.round(harvestText.x+harvestText.width/2),65);
 
+class FairyLabel {
+  constructor(font) {
+    this.font=font;
+    this.fontSize=18;
+    this.$widthAutoSize=true;
+    this.$textField={style:{lineHeight:0,textBaseline:"alphabetic",strokeThickness:2}};
+  }
+  applyStyle() { this.$textField.style.fontFamily=this.font; }
+  renderNow() {
+    this.applyStyle();
+    const style=this.$textField.style;
+    if (this.font==="migmix1M") {
+      style.lineHeight=this.fontSize+4+style.strokeThickness;
+      style.textBaseline="middle";
+    }
+    this.minHeight=style.lineHeight;
+    this.$textWidth=this.$widthAutoSize?100:90;
+  }
+}
+ns.api.installFairyTextMetrics(FairyLabel);
+for (const sourceFont of ["Noto Sans SC",ns.api.chineseFont,"migmix1M"]) {
+  const label=new FairyLabel(sourceFont);
+  label.renderNow();
+  assert.equal(label.minHeight,24);
+  assert.equal(label.$textField.style.textBaseline,"middle");
+  assert.equal(label.$textWidth,100);
+}
+const plainFairy=new FairyLabel("GameFont");
+plainFairy.renderNow();
+assert.equal(plainFairy.minHeight,0);
+assert.equal(plainFairy.$textField.style.textBaseline,"alphabetic");
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

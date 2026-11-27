@@ -23,6 +23,20 @@
     ns.markPatched(prototype, "installGraphicPreview");
   }
 
+  function installFairyTextMetrics(type) {
+    ns.patchProto(type, "applyStyle", "fairy-text:baseline", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const style = this.$textField?.style;
+      if (style && ns.state.fontReady &&
+          (this.font === ns.api.chineseFont || this.font === ns.api.chineseFont.slice(1, -1))) {
+        // renderNow updates minHeight and auto-size after applyStyle has finished.
+        style.lineHeight = this.fontSize + 4 + style.strokeThickness;
+        style.textBaseline = "middle";
+      }
+      return result;
+    });
+  }
+
   function installTexturePadding(prototype) {
     if (!prototype || ns.hasPatch(prototype, "paddingPatched")) return;
     if (Object.hasOwn(prototype, "getDropShadowPadding")) {
@@ -280,5 +294,5 @@
     }
   }
 
-  Object.assign(ns.api, { installGraphicPreview, installTexturePadding, installAutoFit, installText, fitRenderedRichText });
+  Object.assign(ns.api, { installGraphicPreview, installTexturePadding, installAutoFit, installText, fitRenderedRichText, installFairyTextMetrics });
 })();

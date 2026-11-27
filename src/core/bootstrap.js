@@ -38,6 +38,7 @@
       ns.api.installClaimText(game);
     }
     ns.api.installNavigationHelp(game);
+    ns.api.installFairyTextMetrics(window.fgui?.GTextField);
     ns.api.installTexturePadding(window.fgui?.UITextField?.prototype);
     for (const constructor of [window.MultiStyleText, game?.util?.MultiStyleText]) {
       if (Object.hasOwn(constructor?.prototype ?? {}, "updateText")) {
