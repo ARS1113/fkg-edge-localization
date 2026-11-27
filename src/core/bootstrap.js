@@ -20,6 +20,7 @@
     ns.api.installExchangeConfirmations(game, window.PIXI);
     ns.api.installSkinShop(game);
     ns.api.installShopConfirmations(game);
+    ns.api.installConfirmationTextBounds(game);
     ns.api.installUtilityScreens(game, window.PIXI);
     ns.api.installItemPackTitles(game);
     ns.api.installFlowerMemoryBook(game);
@@ -46,7 +47,7 @@
     }
     ns.api.installCapacityLayout(game);
     ns.api.installRewardListLayout(game, window.PIXI);
-    ns.api.installAutoFit(game?.ui?.parts?.AutoCenteringText?.prototype);
+    ns.api.installAutoFit(game?.ui?.parts?.AutoCenteringText?.prototype, game?.ui?.parts?.ANCHOR);
     if (game) ns.api.installBookProfile(game);
     ns.api.installGraphicPreview(game?.scenedata?.SceneOption?.GraphicOption?.prototype);
     ns.api.installAbilityLayout(game?.scenedata?.SceneKnight?.KnightDetail?.prototype);

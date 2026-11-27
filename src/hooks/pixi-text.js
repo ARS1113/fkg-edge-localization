@@ -54,7 +54,7 @@
     ns.markPatched(prototype, "paddingPatched");
   }
 
-  function installAutoFit(prototype) {
+  function installAutoFit(prototype, anchors) {
     if (!prototype || ns.hasPatch(prototype, "installAutoFit") || typeof prototype.autoFitFontSize !== "function") return;
     const original = prototype.autoFitFontSize;
     prototype.autoFitFontSize = function (...args) {
@@ -93,6 +93,32 @@
         ns.clearMeta(field, "fitting");
       }
     };
+    ns.patchMethod(prototype, "Rendering", "auto-center:painted-bounds", (original) => function (...args) {
+      const field = this._textField;
+      const meta = field && ns.getMeta(field);
+      if (meta?.autoCenterScale) {
+        field.scale.set(...meta.autoCenterScale);
+        delete meta.autoCenterScale;
+      }
+      const result = original.apply(this, args);
+      if (!anchors || meta?.fitted?.output === undefined || !field.scale || !(this.width > 0) || !(this.height > 0)) return result;
+
+      field.updateText(false);
+      const size = field.texture?.orig;
+      if (!size?.width || !size.height) return result;
+      const factor = Math.min(1, this.width / field.width, this.height / field.height);
+      if (factor >= 1) return result;
+      meta.autoCenterScale = [field.scale.x, field.scale.y];
+      field.scale.set(field.scale.x * factor, field.scale.y * factor);
+      const anchor = this.textBoxAnchor;
+      const x = this.width - field.width;
+      const y = this.height - field.height;
+      field.x = anchor === anchors.TOP_RIGHT || anchor === anchors.BOTTOM_RIGHT ? x :
+        anchor === anchors.TOP_LEFT || anchor === anchors.BOTTOM_LEFT || anchor === anchors.CENTER_LEFT ? 0 : x / 2;
+      field.y = anchor === anchors.TOP_LEFT || anchor === anchors.TOP_RIGHT ? 0 :
+        anchor === anchors.BOTTOM_LEFT || anchor === anchors.BOTTOM_RIGHT ? y : y / 2;
+      return result;
+    });
     ns.markPatched(prototype, "installAutoFit");
   }
 

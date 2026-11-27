@@ -1058,4 +1058,61 @@ assert.equal(ns.api.translateRichSource(farmConfirm[1][0]),farmConfirm[1][0]);
 assert.equal(StringUtil.substitute(hardcoded[0][0],2,3),"進行状況 2/3");
 ns.state.gachaTextMode=phase3GachaMode;
 
+function confirmationLabel(source) {
+  const converted=StringUtil.convertHtml(source,textStyle());
+  const label=new MultiStyleText(converted.text,converted.styles);
+  label.anchor={x:0,y:0};
+  return label;
+}
+const longConfirmation="<font color='red'>"+"测试确认区域的长中文文本".repeat(20)+"</font>";
+assert(ns.api.fitConfirmationText(confirmationLabel(farmConfirm[1][0]),[842,30],farmConfirm[1][0]));
+const bigConfirmation=confirmationLabel(longConfirmation);
+bigConfirmation.textStyles.default.fontFamily=ns.api.chineseFont;
+assert(ns.api.fitConfirmationText(bigConfirmation,[200,45],longConfirmation));
+assert(bigConfirmation.width<=200 && bigConfirmation.height<=45);
+assert(bigConfirmation.scale.x<1);
+bigConfirmation.text="短文";
+ns.api.fitConfirmationText(bigConfirmation,[200,45],longConfirmation);
+assert.equal(bigConfirmation.scale.x,1);
+
+class CommonDialogFixture {
+  constructor() {
+    this._message="預覽";
+    this._layouter={getContainer:()=>({x:10,y:20,width:250,height:114})};
+    this._messageText=Object.assign(new PixiText("預覽"),{parent:{},anchor:{x:0,y:0}});
+  }
+  setMessageText(source) {
+    this._message=source;
+    if (this._messageText.textStyles) {
+      const converted=StringUtil.convertHtml(source,this._messageText.style);
+      this._messageText.text=converted.text;
+      this._messageText.styles=converted.styles;
+    } else {
+      this._messageText.text=source;
+    }
+  }
+}
+class DirectHarvestFixture {
+  settingText(source,style,host,label) {
+    const converted=StringUtil.convertHtml(source,style);
+    label.text=converted.text;
+    label.styles=converted.styles;
+    host.children=[label];
+  }
+}
+const fixtureTextField={AutoReplaceMultiStyleText:(field,source)=>confirmationLabel(source)};
+ns.api.installConfirmationTextBounds({scenes:{SceneDialogCommon:CommonDialogFixture,
+  SceneDialogEventAbandonedDirectHarvest:DirectHarvestFixture},ui:{parts:{TextField:fixtureTextField}},
+  util:{StringUtil},consts:{components:{dialog_event_abandoned_direct_harvest:{Text3:"Text3",Text4:"Text4"}}}});
+const commonConfirm=new CommonDialogFixture();
+commonConfirm.setMessageText(farmConfirm[0][0]);
+assert(commonConfirm._messageText instanceof MultiStyleText);
+assert(commonConfirm._messageText.width<=250 && commonConfirm._messageText.height<=114);
+assert.equal(Math.round(commonConfirm._messageText.x+commonConfirm._messageText.width/2),135);
+const harvestSlot={style:{wordWrapWidth:130},name:"Text4"};
+const harvestText=confirmationLabel(farmConfirm[3][0]);
+new DirectHarvestFixture().settingText(farmConfirm[3][0],textStyle(),harvestSlot,harvestText);
+assert(harvestText.width<=130 && harvestText.height<=40);
+assert.equal(Math.round(harvestText.x+harvestText.width/2),65);
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

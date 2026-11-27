@@ -651,5 +651,82 @@
     }
     ns.markPatched(prototype, "installCapacityLayout");
   }
-  Object.assign(ns.api, { translateGardenConfirmation, installExchangeConfirmations, installUtilityScreens, installShopConfirmations, installRewardListLayout, installCapacityLayout });
+  function installConfirmationTextBounds(game) {
+    const scenes = game?.scenes;
+    const fieldType = game?.ui?.parts?.TextField;
+    const util = game?.util?.StringUtil;
+
+    function fitCommon(dialog) {
+      const frame = dialog._layouter?.getContainer?.("textFrame");
+      const label = dialog._messageText;
+      if (frame && ns.api.fitConfirmationText(label, [frame.width - 12, frame.height - 8], dialog._message)) {
+        label.x = frame.x + (frame.width - label.width) / 2 + label.anchor.x * label.width;
+        label.y = frame.y + (frame.height - label.height) / 2 + label.anchor.y * label.height;
+      }
+    }
+    ns.patchProto(scenes?.SceneDialogCommon, "onLayouterComplete", "confirmation-text:common", (original) => function (...args) {
+      const result = original.apply(this, args);
+      fitCommon(this);
+      return result;
+    });
+    ns.patchProto(scenes?.SceneDialogCommon, "setMessageText", "confirmation-text:common-update", (original) =>
+      function (source, ...args) {
+        const field = this._messageText;
+        if (ns.state.fontReady && fieldType?.AutoReplaceMultiStyleText && field?.parent && !field.textStyles && typeof source === "string" &&
+            ns.api.tags(source).length && ns.api.translateRichSource(source) !== source) {
+          this._messageText = fieldType.AutoReplaceMultiStyleText(field, source);
+        }
+        const result = original.call(this, source, ...args);
+        fitCommon(this);
+        return result;
+      });
+
+    ns.patchProto(scenes?.SceneNumberChangeDialog, "addMessageDown", "confirmation-text:number-change", (original) =>
+      function (source, ...args) {
+        const before = this._messageUnderText;
+        const result = original.call(this, source, ...args);
+        let label = this._messageUnderText;
+        if (!label || typeof source !== "string") return result;
+        if (before && ns.state.fontReady && ns.api.tags(source).length && ns.api.translateRichSource(source) !== source) {
+          if (!label.textStyles && label.parent && fieldType?.AutoReplaceMultiStyleText) label = this._messageUnderText = fieldType.AutoReplaceMultiStyleText(label, source);
+          else if (label.textStyles) {
+            const converted = util.convertHtml(source, label.style);
+            label.text = converted.text;
+            label.styles = converted.styles;
+          }
+        }
+        const box = this._nowSize?.location;
+        if (box && ns.api.fitConfirmationText(label, [box.width - 24, 42], source)) {
+          label.anchor.x = 0.5;
+          label.x = box.x + box.width / 2;
+        }
+        return result;
+      });
+
+    ns.patchProto(scenes?.SceneDialogEventAbandonedBoost, "updateText", "confirmation-text:boost", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const name = game.consts?.components?.dialog_event_abandoned_boost?.MainText;
+      const host = name && this._layouter?.getText(name);
+      const label = host?.children?.find(child => child.textStyles);
+      const width = host?.style?.wordWrapWidth;
+      if (label && ns.api.fitConfirmationText(label, [Math.min(868, width), 70], label.text)) {
+        label.x = (width - label.width) / 2;
+      }
+      return result;
+    });
+    ns.patchProto(scenes?.SceneDialogEventAbandonedDirectHarvest, "settingText", "confirmation-text:harvest", (original) =>
+      function (source, style, host, label, ...args) {
+        const result = original.call(this, source, style, host, label, ...args);
+        const fields = game.consts?.components?.dialog_event_abandoned_direct_harvest;
+        const bounds = host?.name === fields?.Text3 ? [780, 37] :
+          host?.name === fields?.Text4 ? [842, 40] : [842, 30];
+        const width = Math.min(host?.style?.wordWrapWidth || bounds[0], bounds[0]);
+        if (ns.api.fitConfirmationText(label, [width, bounds[1]], source)) {
+          label.x = (width - label.width) / 2;
+        }
+        return result;
+      });
+  }
+
+  Object.assign(ns.api, { installConfirmationTextBounds, translateGardenConfirmation, installExchangeConfirmations, installUtilityScreens, installShopConfirmations, installRewardListLayout, installCapacityLayout });
 })();

@@ -197,6 +197,32 @@
     fitShopConfirmation(field, width, height);
   }
 
+  function fitConfirmationText(label, bounds, source) {
+    if (!label || !label.scale || !(bounds?.[0] > 4) || !(bounds[1] > 4)) return false;
+    const meta = ns.ensureMeta(label);
+    if (meta.confirmationScale) {
+      label.scale.set(...meta.confirmationScale);
+      delete meta.confirmationScale;
+    }
+    if (!ns.state.fontReady || ns.state.gachaTextMode(label) === "original" ||
+        typeof source !== "string" || !source.trim()) return false;
+
+    label.updateText(false);
+    if (!ns.getMeta(label).rendered?.local && label.textStyles?.default?.fontFamily !== ns.api.chineseFont &&
+        !ns.api.isTemplateOutput(source) && ns.api.translateRichSource(source) === source) return false;
+
+    const size = label.texture?.orig;
+    const [width, height] = bounds;
+    if (!size?.width || !size.height) return false;
+    const [x, y] = [label.scale.x, label.scale.y];
+    const factor = Math.min(1, (width - 4) / (size.width * Math.abs(x)), (height - 4) / (size.height * Math.abs(y)));
+    if (factor < 1) {
+      meta.confirmationScale = [x, y];
+      label.scale.set(x * factor, y * factor);
+    }
+    return true;
+  }
+
   function fitRichRewardText(rich, bounds) {
     const pixi = window.PIXI;
     if (!pixi?.TextStyle) return;
@@ -212,5 +238,5 @@
       if (Number(style.lineHeight) > measure.lineHeight) style.lineHeight = measure.lineHeight;
     }
   }
-  Object.assign(ns.api, { splitRichMessageRows, confirmationGap, confirmationPaper, miniConfirmationPaper, exchangePaperBounds, confirmationBounds, confirmationButtonBounds, confirmationFooterTop, placeConfirmationRows, confirmationDigitCount, reserveConfirmationText, planConfirmationRows, fitShopConfirmation, placeUtilityText, fitRichRewardText });
+  Object.assign(ns.api, { splitRichMessageRows, confirmationGap, confirmationPaper, miniConfirmationPaper, exchangePaperBounds, confirmationBounds, confirmationButtonBounds, confirmationFooterTop, placeConfirmationRows, confirmationDigitCount, reserveConfirmationText, planConfirmationRows, fitShopConfirmation, placeUtilityText, fitRichRewardText, fitConfirmationText });
 })();
