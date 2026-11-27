@@ -1180,4 +1180,19 @@ assert.equal(playLog.logTextWindow.text, "討伐開始！\nキャノンパネル
 assert.equal(ns.getMeta(playLog.logTextWindow).scope.translate(playLog.logTextWindow.text),
   "讨伐开始！\n炮击格击中了2名敌人！\n未収録ログ\n");
 
+for (const [verb, limit, expected] of [
+  ["ブースト", "最大", "加速"],
+  ["ブーストの延長", "合計最大", "延长加速"],
+]) {
+  const source = "ブーストアイテム" + farmRed + "3" + farmClose + "を消費して、" + verb + "を2時間行いますか？\n" +
+    "ブーストアイテム所持数 20 -> " + farmRed + "17" + farmClose + "\n" + limit + "24時間まで";
+  const output = ns.api.translateRichSource(source);
+  assert(output.includes("要消耗加速道具 "), output);
+  assert(output.includes(expected + " 2 小时吗？"), output);
+  assert(ns.api.sameTags(source, output));
+  assert.equal(ns.api.numbers(source), ns.api.numbers(output));
+}
+const harvestWithKnownItem = "無限アイテム" + farmRed + "12" + farmClose + "を消費して、すぐにアイテムを獲得しますか？";
+assert.match(ns.api.translateRichSource(harvestWithKnownItem), /^要消耗无限道具 /u);
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

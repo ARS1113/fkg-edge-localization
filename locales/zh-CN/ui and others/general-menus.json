@@ -6,6 +6,8 @@
     "blocked": "<FONT COLOR=\"#ffffff\">编队中有</FONT><FONT COLOR=\"#ffff00\">不可出击的角色</FONT><FONT COLOR=\"#ffffff\">。</FONT>"
   },
   "entries": {
+    "無限アイテム": "无限道具",
+    "ブーストアイテム": "加速道具",
     "<font color='0xFF0000'>原因：対象のステータス上昇が限界に達しています</font>": "<font color='0xFF0000'>原因：该目标的属性提升已达上限。</font>",
     "<font color='0xFF0000'>原因：これ以上レベルが上がりません</font>": "<font color='0xFF0000'>原因：等级已达上限。</font>",
     "フラワーガチャ": "花骑士扭蛋",
