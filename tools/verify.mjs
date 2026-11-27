@@ -1147,4 +1147,37 @@ plainFairy.renderNow();
 assert.equal(plainFairy.minHeight,0);
 assert.equal(plainFairy.$textField.style.textBaseline,"alphabetic");
 
+
+const swanFixture = {
+  EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE: "おめでとうございます！\nBETしたスワンボートが当たりました\n『{0}』を獲得しました！\n獲得した『{1}』を\nアイテムに交換しましょう！",
+  EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD: "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>合計<font color='#12e5e8'> {0} </font>BETで<br><font color='#fbd817'> {1} </font><font color='#ffffff'>をGET</font><br></P></TEXTFORMAT>",
+  EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_TOTALBET_REWARD_MESSAGE: "おめでとうございます！\n本日のレースに対する合計BETが\n参加賞に到達しましたので\n下記のアイテムをお送りいたしました。\nプレゼントボックスをご確認ください",
+  EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NO_BET: "締め切り時間が終了しています\nBETすることができませんでした",
+};
+const swanUtil = { substitute: StringUtil.substitute };
+ns.api.installTextTemplates({ TEXT: swanFixture, util: { StringUtil: swanUtil } });
+const swanName = "未收录的纪念奖牌";
+const swanWin = swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE, swanName + "×12", swanName);
+assert.equal(swanWin, "恭喜！\n你投注的天鹅船赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！".replace("{0}", swanName + "×12").replace("{1}", swanName));
+const swanTotal = swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD, "120", swanName);
+const swanSource = "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>合計<font color='#12e5e8'> {0} </font>BETで<br><font color='#fbd817'> {1} </font><font color='#ffffff'>をGET</font><br></P></TEXTFORMAT>".replace("{0}", "120").replace("{1}", swanName);
+assert.match(swanTotal, /累计投注.*120.*可获得.*未收录的纪念奖牌/u);
+assert(ns.api.sameTags(swanTotal, swanSource));
+assert.equal(ns.api.numbers(swanTotal), ns.api.numbers(swanSource));
+assert.equal(swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_TOTALBET_REWARD_MESSAGE), "恭喜！\n今天的累计投注已达到参与奖门槛。\n下列道具已发放，\n请到礼物箱查收。");
+assert.equal(swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NO_BET), "投注时间已截止，\n本次未能投注。");
+
+class PlayLogFixture {
+  logTextWindow = { style: {}, text: "" };
+  AddPlayLog(line) { this.logTextWindow.text += line + "\n"; }
+}
+ns.api.installPlayLog({ scenedata: { SceneStage: { PlayLogWindow: PlayLogFixture } } });
+const playLog = new PlayLogFixture();
+playLog.AddPlayLog("討伐開始！");
+playLog.AddPlayLog("キャノンパネルで敵2体を砲撃！");
+playLog.AddPlayLog("未収録ログ");
+assert.equal(playLog.logTextWindow.text, "討伐開始！\nキャノンパネルで敵2体を砲撃！\n未収録ログ\n");
+assert.equal(ns.getMeta(playLog.logTextWindow).scope.translate(playLog.logTextWindow.text),
+  "讨伐开始！\n炮击格击中了2名敌人！\n未収録ログ\n");
+
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

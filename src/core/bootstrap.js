@@ -32,6 +32,7 @@
     ns.api.installWrapBounds(game);
     ns.api.installTextTemplates(game);
     ns.api.installItemGetAll(game);
+    ns.api.installPlayLog(game);
     ns.api.installMasterData(game);
     if (game) {
       ns.api.installMissionText(game);

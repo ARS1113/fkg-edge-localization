@@ -345,5 +345,18 @@
         }
       });
   }
-  Object.assign(ns.api, { getMissionEntry, translateGameRewardName, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
+  function translatePlayLog(source) {
+    return source.split("\n").map(ns.api.translateRichSource).join("\n");
+  }
+
+  function installPlayLog(game) {
+    const type = game?.scenedata?.SceneStage?.PlayLogWindow;
+    ns.patchProto(type, "AddPlayLog", "stage:play-log", (original) => function (...args) {
+      const field = this.logTextWindow;
+      if (field && !ns.getMeta(field).scope) markScopedText(field, translatePlayLog);
+      return original.apply(this, args);
+    });
+  }
+
+  Object.assign(ns.api, { getMissionEntry, installPlayLog, translateGameRewardName, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
 })();
