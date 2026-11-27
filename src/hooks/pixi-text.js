@@ -24,16 +24,26 @@
   }
 
   function installFairyTextMetrics(type) {
+    const usesChineseFont = field => ns.state.fontReady &&
+      (field.font === ns.api.chineseFont || field.font === ns.api.chineseFont.slice(1, -1));
+
     ns.patchProto(type, "applyStyle", "fairy-text:baseline", (original) => function (...args) {
       const result = original.apply(this, args);
       const style = this.$textField?.style;
-      if (style && ns.state.fontReady &&
-          (this.font === ns.api.chineseFont || this.font === ns.api.chineseFont.slice(1, -1))) {
+      if (style && usesChineseFont(this)) {
         // renderNow updates minHeight and auto-size after applyStyle has finished.
         style.lineHeight = this.fontSize + 4 + style.strokeThickness;
         style.textBaseline = "middle";
       }
       return result;
+    });
+
+    ns.patchProto(type, "renderNow", "fairy-text:font-metrics", (original) => function (...args) {
+      const style = this.$style;
+      if (!usesChineseFont(this) || this.$bitmapFont || !style?.clone) return original.apply(this, args);
+      const originalStyle = style.clone();
+      originalStyle.fontFamily = "migmix1M";
+      return ns.api.withOriginalFontMetrics(originalStyle, style, () => original.apply(this, args));
     });
   }
 

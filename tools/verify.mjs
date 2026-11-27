@@ -1120,6 +1120,11 @@ class FairyLabel {
     this.font=font;
     this.fontSize=18;
     this.$widthAutoSize=true;
+    this.$style={
+      fontFamily:font,
+      toFontString() { return '18px "'+this.fontFamily.replaceAll('"',"")+'"'; },
+      clone() { return {...this}; },
+    };
     this.$textField={style:{lineHeight:0,textBaseline:"alphabetic",strokeThickness:2}};
   }
   applyStyle() { this.$textField.style.fontFamily=this.font; }
@@ -1131,6 +1136,7 @@ class FairyLabel {
       style.textBaseline="middle";
     }
     this.minHeight=style.lineHeight;
+    this.measuredFont=context.PIXI.TextMetrics.measureFont(this.$style.toFontString());
     this.$textWidth=this.$widthAutoSize?100:90;
   }
 }
@@ -1141,7 +1147,9 @@ for (const sourceFont of ["Noto Sans SC",ns.api.chineseFont,"migmix1M"]) {
   assert.equal(label.minHeight,24);
   assert.equal(label.$textField.style.textBaseline,"middle");
   assert.equal(label.$textWidth,100);
+  assert.equal(label.measuredFont,'18px "migmix1M"');
 }
+assert.equal(context.PIXI.TextMetrics.measureFont('18px "Noto Sans SC"'),'18px "Noto Sans SC"');
 const plainFairy=new FairyLabel("GameFont");
 plainFairy.renderNow();
 assert.equal(plainFairy.minHeight,0);
