@@ -164,6 +164,14 @@
     })) {
       for (const field of fields) register(layout, field, { entity: 'character' });
     }
+    const stageHint = { translate: (source) => {
+      const key = ns.api.normalize(source);
+      const output = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
+      return output ? source.replace(key, () => output) : ns.api.transform(source);
+    } };
+    for (const layout of ["dialog_stage_clear_hint", "event_karakuri_confirmation"]) {
+      for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { scope: stageHint });
+    }
     register("garden_insect_detail", "type", { scope: { translate: (source) =>
       ns.state.catalog?.ui.scopedEntries?.insectBook?.[source] ?? ns.api.transform(source) } });
     const sideLayouts = new Set(["gacha_right_char_preview", "garden_char_select_side_detail_normal",

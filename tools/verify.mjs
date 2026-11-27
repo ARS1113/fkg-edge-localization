@@ -1396,6 +1396,19 @@ for (const [source, expected] of presentSamples) {
   assert.equal(ns.api.numbers(source), ns.api.numbers(expected), source);
   assert.equal(ns.api.sameTags(source, expected), true, source);
 }
+const hintLayout = "dialog_stage_clear_hint";
+const hintGame = { ui: { layout: { Layouter: class { getText() { return new PixiText(); } } } },
+  consts: { layouts: { [hintLayout]: hintLayout, event_karakuri_confirmation: "event_karakuri_confirmation" }, components: {} } };
+ns.api.installLayouter(hintGame);
+for (const layout of [hintLayout, "event_karakuri_confirmation"]) {
+  const dialog = Object.assign(new hintGame.ui.layout.Layouter(), { _layoutName: layout });
+  const field = dialog.getText("abilityName2");
+  field.text = "3回回避するごとに、害虫弱体化";
+  field.updateText();
+  assert.equal(ns.getMeta(field).rendered.output, "每闪避3次，害虫弱化");
+  assert.equal(field.text, "3回回避するごとに、害虫弱体化");
+  assert.equal(ns.getMeta(dialog.getText("other")).scope, undefined);
+}
 const [giftSource, giftOutput] = presentSamples[0];
 assert.equal(ns.api.transform(giftSource), giftSource);
 assert.match(Object.assign(new NewsParam(), { textSubB: giftSource }).createBase().text, /\n原版分行$/u);
