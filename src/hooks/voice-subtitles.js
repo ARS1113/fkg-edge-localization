@@ -2,7 +2,7 @@
   "use strict";
   const ns = window.__FKG_L10N__;
   const positions = {
-    book: { x: 222, y: 478, width: 346, height: 105 },
+    book: { x: 373, y: 478, width: 346, height: 105 },
     home: { right: 765, center: 568, y: 493, width: 340, height: 104 },
   };
 

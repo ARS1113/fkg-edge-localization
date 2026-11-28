@@ -112,6 +112,7 @@ let sound = voice.playHowl(magical);
 assert.equal(panel(), undefined);
 assert.equal(typeof sound.queuedStart, "function");
 sound.queuedStart(1);
+assert.equal(panel().x + panel().frame[0], 200);
 assert.equal(text(), "magical sample");
 assert.deepEqual(panel().fill, [0xffffff, 0.5]);
 assert.equal(panel().interactive, false);
