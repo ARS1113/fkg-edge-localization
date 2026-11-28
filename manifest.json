@@ -38,6 +38,7 @@
         "src/hooks/scenes-whale.js",
         "src/hooks/scenes-leader.js",
         "src/hooks/scenes-workroom.js",
+        "src/hooks/voice-subtitles.js",
         "src/hooks/scenes-archive.js",
         "src/hooks/player-protect.js",
         "src/hooks/dom-dialogs.js",

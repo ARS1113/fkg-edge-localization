@@ -167,6 +167,10 @@
 
 0.4.41 已完成 `interface.json`、`layout.json` 中剩余 3,767 条静态译文的人工核对，修正 2,015 处文件条目并移除 197 条内部日志及资源文件名的无用译文。已校对的角色、TIPS、菜单和弹窗条目沿用此前结果。审校差异及原文件备份位于插件目录外的 `E:/Codex/artifacts/fkg-ui-audit/`。
 
+### 角色语音字幕
+
+将台词 JSON 放在 `locales/zh-CN/voice-subtitles/`。图鉴「语音」页与首页共用词库。每个文件的 `characterVersion` 记录角色版本，`voices` 以音频目录、角色资源 ID 和原始文件名为键，例如 `c/120069/fkg_mypagetalk001`。每条保存 `ja`、`zhCN` 和 `source`。图鉴「自我介绍」继续通过现有的角色词典显示。
+
 ## 维护和验证
 
 界面模板集中在 `system-templates.json` 和 `text-templates.json`。前者供各场景填入结构化参数，后者按 `root.TEXT` 键记录模板和动态固定文案。添加译文时请保留原文的参数、HTML 标签和数值。

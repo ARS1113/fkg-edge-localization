@@ -7,6 +7,7 @@ const standaloneMenus = new Set(["character-menu.json", "equipment-menu.json", "
 const errors = [];
 const warnings = [];
 const exact = new Map();
+const voiceResources = new Set();
 const aliases = new Map();
 const normalized = value => value.normalize("NFKC").replace(/\s/gu, "");
 const markup = value => (value.match(/<\/?[A-Za-z][^<>]*>/gu) ?? []).join("\n");
@@ -92,7 +93,7 @@ for (const directory of ["character story", "main and event story"]) {
   }
 }
 
-for (const directory of ["ui and others","skills","characters"]) {
+for (const directory of ["ui and others","skills","characters","voice-subtitles"]) {
   for (const file of readdirSync(join(root,directory)).filter(name => name.endsWith(".json")).sort()) {
     const relative = directory + "/" + file;
     const bytes = readFileSync(join(root,relative),"utf8").replace(/^\uFEFF/u,"");
@@ -106,6 +107,21 @@ for (const directory of ["ui and others","skills","characters"]) {
       continue;
     }
     files++;
+    if (directory === "voice-subtitles") {
+      const nonempty = value => typeof value === "string" && value.trim().length > 0;
+      if (!nonempty(data.characterVersion) || !data.voices || Array.isArray(data.voices) ||
+          typeof data.voices !== "object") {
+        errors.push(relative + " 字幕词库格式无效");
+        continue;
+      }
+      for (const [key, line] of Object.entries(data.voices)) {
+        if (!/^[cf]\/[1-9]\d*\/[a-z0-9_]+$/u.test(key) || !line ||
+            ![line.ja, line.zhCN, line.source].every(nonempty)) errors.push(relative + " 字幕条目无效 " + key);
+        if (voiceResources.has(key)) errors.push(relative + " 语音资源重复 " + key);
+        voiceResources.add(key);
+      }
+      continue;
+    }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
     const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
     for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries"]) {

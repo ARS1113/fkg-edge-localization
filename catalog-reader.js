@@ -1,6 +1,6 @@
 const localeRoot = "locales/zh-CN";
 const storyFolders = new Set(["character story", "main and event story"]);
-const folders = ["ui", "skills", "characters", ...storyFolders];
+const folders = ["ui", "skills", "characters", "voice-subtitles", ...storyFolders];
 
 async function readFolder(root, name) {
   const directoryName = name === "ui" ? "ui and others" : name;

@@ -96,7 +96,16 @@ function buildCatalog(folders) {
   ui.missions = { entries: Object.fromEntries(entriesOf(missions?.missionEntries)),
     rewards: Object.fromEntries(entriesOf(missions?.missionRewardEntries)),
     patterns: rowsOf(missions?.missionPatterns, "missionPatterns") };
-  return { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory, storySpeakers };
+  const voiceSubtitles = Object.create(null);
+  for (const file of valuesByName(folders["voice-subtitles"]?.json ?? {})) {
+    for (const [resource, line] of Object.entries(file.voices ?? {})) {
+      if (!/^[cf]\/[1-9]\d*\/[a-z0-9_]+$/u.test(resource) || typeof line?.zhCN !== "string" || !line.zhCN.trim()) continue;
+      voiceSubtitles[resource] = Object.hasOwn(voiceSubtitles, resource) && voiceSubtitles[resource] !== line.zhCN
+        ? undefined : line.zhCN;
+    }
+  }
+  return { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory, storySpeakers,
+    voiceSubtitles };
 }
 
 const maxRedirectRules = 5000;

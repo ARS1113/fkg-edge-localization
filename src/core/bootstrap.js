@@ -27,6 +27,7 @@
     ns.api.installFlowerMemoryBook(game);
     ns.api.installExchangeSourceText(game);
     ns.api.installArchive(game);
+    ns.api.installVoiceSubtitles(game, window.PIXI, window.Howl);
     ns.api.installPopups(game);
     ns.api.installInputHints(game, window.fgui?.GTextInput);
     ns.api.installDomDialogs(game);

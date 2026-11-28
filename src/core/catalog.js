@@ -7,7 +7,7 @@
       const message = event.data;
       if (event.source !== window || event.origin !== location.origin || message?.channel !== ns.api.channel) return;
       if (message.type === "catalog" && !ns.state.catalog) {
-        const { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus } = message;
+        const { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, voiceSubtitles } = message;
         if (!ui?.entries || !Array.isArray(characters)) return;
         ui.bookProfileEntries ??= {};
         ui.gardenItemEntries ??= {};
@@ -107,6 +107,7 @@
         const richEntries = new Map((ui.richEntries ?? []).map(([key, value, width]) => [ns.api.abilityKey(key), [value, width]]));
         for (const [key, row] of abilities) if (row) richEntries.set(key, row);
         ns.state.catalog = { ui, characters, character, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
+          voiceSubtitles,
           storySpeakers: message.storySpeakers,
           richEntries };
         ns.state.storyRedirectStatus = message.storyRedirectStatus;

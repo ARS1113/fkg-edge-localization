@@ -7,7 +7,7 @@ const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name,root),"utf8").replace(/^\uFEFF/u,"");
 const parse = name => JSON.parse(read(name));
 const catalogRoot = "locales/zh-CN/";
-const folders = Object.fromEntries([["ui","ui and others"],["skills","skills"],["characters","characters"]].map(([key,dir]) => [
+const folders = Object.fromEntries([["ui","ui and others"],["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"]].map(([key,dir]) => [
   key,{json:Object.fromEntries(readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json")).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
 ]));
 for (const dir of ["character story","main and event story"]) {
@@ -37,6 +37,9 @@ const warnings = [];
 const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
 const catalog = background.buildCatalog(folders);
+for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
+  for (const [key, line] of Object.entries(voices)) assert.equal(catalog.voiceSubtitles[key], line.zhCN);
+}
 assert.equal(catalog.characters.length,55);
 assert.equal(catalog.ui.entries["無効化"],"禁用");
 assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"伤害免疫");
@@ -1606,3 +1609,5 @@ assert.equal(ns.getMeta(archiveText).scope, undefined);
 assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
 
 console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
+
+await import("./verify-voice-subtitles.mjs");
