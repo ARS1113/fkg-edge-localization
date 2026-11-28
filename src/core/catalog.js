@@ -197,6 +197,9 @@
       const pattern = new RegExp(keys.map(escape).join("|"), "gu");
       const localizedSlots = ui.dynamicArgumentSlots?.[id] ?? [];
       const isolatedSlots = new Set([...(ui.literalSlots?.[id] ?? []), ...localizedSlots]);
+      const translateArg = id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT" ?
+        value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line) :
+        translateTemplateArg;
       ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
         if (ns.state.gachaTextMode() === "original") return original.apply(this, args);
         const markers = new Map();
@@ -204,7 +207,7 @@
           if (typeof arg !== "string" || !arg || !isolatedSlots.has(index)) return arg;
           // Mask these interpolated names before replacing fixed sentence fragments.
           const token = "\uE000" + index + "\uE001";
-          markers.set(token, [arg, localizedSlots.includes(index) ? translateTemplateArg(arg) : arg]);
+          markers.set(token, [arg, localizedSlots.includes(index) ? translateArg(arg) : arg]);
           return token;
         });
         const masked = original.apply(this, renderArgs);

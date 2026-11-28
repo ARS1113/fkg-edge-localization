@@ -309,9 +309,11 @@ context.root = {
   scenedata:{SceneWorkRoom:{ItemListElement:class {}},SceneExchange:{ExchangeListElement:class {}}},
   ui:{layout:{Layouter,BasicListParameter:{}}},
   util:{StringUtil,PixiTextUtil},
-  consts:{layouts:{header:"header",garden_insect_detail:"garden_insect_detail"},components:{header:{textPlayerName:"playerName"},garden_insect_detail:{type:"type"}}},
+  consts:{layouts:{header:"header",garden_insect_detail:"garden_insect_detail",garden_insect_popup:"garden_insect_popup",mini_game_kedama_game_select_character:"mini_game_kedama_game_select_character"},components:{header:{textPlayerName:"playerName"},garden_insect_detail:{type:"type"}}},
   TEXT:Object.assign(templateFixture,{SUPPORT_BY_HELP_USER:"{0}の援護部隊",FRIEND_REQUEST_ERROR_REQUESTED: name=>"既に"+name+"さんへ戦友申請済みです！"}),
 };
+context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT = (first, second) =>
+  "<font>" + first + "</font><font>" + second + "</font><br>プレゼントボックスをご確認ください";
 const originalWrap = PixiTextUtil.calcWordWrap;
 const originalPreset = PixiTextUtil.getMysetSortButtonText;
 periodic();
@@ -460,6 +462,36 @@ assert.equal(ns.getMeta(species).scope.translate("ガ"), "蛾");
 assert.equal(ns.getMeta(species).scope.translate("カ"), "蚊");
 assert.equal(ns.api.transform("ガ"), "ガ");
 assert.equal(ns.api.transform("カ"), "カ");
+for (const [field, source, expected] of [
+  ["name", "ヨワ虫", catalog.ui.scopedEntries.insectBookName["ヨワ虫"]],
+  ["area", "ブロッサムヒル", "茂盛之丘"],
+  ["informationText", "スプリングガーデンでもっとも弱い害虫。\nよく新米花騎士の訓練相手にされている。",
+    catalog.ui.scopedEntries.insectBookDescription["スプリングガーデンでもっとも弱い害虫。\nよく新米花騎士の訓練相手にされている。"]],
+]) {
+  assert.ok(expected && expected !== source);
+  assert.equal(ns.getMeta(insect.getText(field)).scope.translate(source), expected);
+}
+assert.equal(ns.getMeta(Object.assign(new Layouter(), { _layoutName: "garden_insect_detail" }).getText("ruby")).scope, undefined);
+const insectPopup = Object.assign(new Layouter(), { _layoutName: "garden_insect_popup" });
+for (const key of ["NameText", "DummyText"]) {
+  assert.equal(ns.getMeta(insectPopup.getText(key)).scope.translate("ヨワ虫"), catalog.ui.scopedEntries.insectBookName["ヨワ虫"]);
+  assert.equal(ns.getMeta(insectPopup.getText(key)).scope.minFontSize, 8);
+}
+const kedama = Object.assign(new Layouter(), { _layoutName: "mini_game_kedama_game_select_character" });
+assert.equal(ns.getMeta(kedama.getText("characterNameText")).scope.translate("ブロス"), "布洛丝");
+assert.equal(ns.api.transform("ブロス"), "ブロス");
+assert.equal(ns.api.transform("(あと10ターン)"), "（剩余 10 回合）");
+assert.equal(ns.api.transform("4 マス進めます"), "可前进 4 格");
+assert.equal(ns.api.transform("エリア 11"), "区域 11");
+assert.equal(ns.api.transform("お正月大入りシート2"), "新春豪华奖励卡 2");
+assert.equal(ns.api.transform("獲得した累計「未収録投票券7」:"), "累计获得「未収録投票券7」：");
+assert.equal(ns.api.transform("※獲得したトークン3は所持数に追加されます\n※トークン3の払い戻し数には、\n供託されたトークン3の未使用分も含まれます"),
+  "※获得的「トークン3」将计入持有量。\n※返还的「トークン3」包含预存的「トークン3」中尚未使用的部分。");
+assert.equal(ns.api.transform("WINボーナス！"), "获胜奖励！");
+assert.equal(context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT(
+  "華霊石を 15 獲得しました<br/>未知の道具を 1,200 獲得しました<br/>", "未知の形式<br/>"),
+  "<font>获得「华灵石」 × 15<br/>获得「未知の道具」 × 1,200<br/></font><font>未知の形式<br/></font><br>请前往礼物箱查看。");
+
 
 for (const [original, expected] of [
   ["<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>", "连 1 个可选素材都没有"],

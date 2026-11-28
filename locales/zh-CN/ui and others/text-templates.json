@@ -403,6 +403,7 @@
     "国家別花びら": "各国花瓣"
   },
   "dynamicArgumentSlots": {
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [0, 1],
     "BOX_GACHA_NOTICE_MESSAGE_75": [
       0
     ]

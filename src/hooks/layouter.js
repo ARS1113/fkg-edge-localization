@@ -25,7 +25,11 @@
     knight_detail_ref_window: { DetailWindowText: [500, 240] },
     knight_right_equipsynthesis: { Description: [295, 80] },
     equip_evolution_item: { EquipText: [708, 71] },
+    garden_insect_detail: { name: [196, 32, true], type: [132, 37, true], area: [194, 29, true], informationText: [549, 150] },
     garden_insect_popup: { NameText: [100, 20, true], DummyText: [100, 20, true] },
+    mini_game_kedama_game_select_character: { skillNameText: [370, 37, true], skillDescriptionText: [428, 90], skillCostText: [206, 36, true] },
+    dialog_event_election_reward: { MessageText: [988, 102], EventItemName: [386, 40, true] },
+    dialog_high_and_low_result: { message2: [864, 143] },
     dialog_full_skip_synopsis: { MESSAGE: [620, 115] },
     dialog_swan_boat_eventpage_tipster_mini: {
       TEXT_PERSONAL_1: [391, 51], TEXT_PERSONAL_2: [391, 51], TEXT_PERSONAL_3: [384, 51],
@@ -174,8 +178,19 @@
     for (const [layout, bounds] of [["dialog_stage_clear_hint", [550, 40, true]], ["event_karakuri_confirmation", [240, 40]]]) {
       for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { bounds, scope: stageHint });
     }
-    register("garden_insect_detail", "type", { scope: { translate: (source) =>
-      ns.state.catalog?.ui.scopedEntries?.insectBook?.[source] ?? ns.api.transform(source) } });
+    for (const [layout, fields] of Object.entries({
+      garden_insect_detail: { name: "insectBookName", type: "insectBook", area: "insectBookArea",
+        informationText: "insectBookDescription" },
+      garden_insect_popup: { NameText: "insectBookName", DummyText: "insectBookName" },
+      mini_game_kedama_game_select_character: { characterNameText: "kedamaCast" },
+    })) {
+      for (const [field, key] of Object.entries(fields)) {
+        register(layout, field, { scope: {
+          minFontSize: layout === "garden_insect_popup" ? 8 : undefined,
+          translate: (source) => ns.state.catalog?.ui.scopedEntries?.[key]?.[source] ?? ns.api.transform(source),
+        } });
+      }
+    }
     const glossaryTitle = { translate: (source) => {
       const key = ns.api.normalize(source);
       const output = ns.state.catalog?.ui.entries[key];
