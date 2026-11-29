@@ -51,9 +51,20 @@ async function readCatalog() {
 
 const gameOrigin = "https://dugrqaqinbtcq.cloudfront.net";
 if (window.parent !== window) {
-  readCatalog().then((folders) => chrome.runtime.sendMessage({
-    type: "localization-folders", folders,
-  })).then((data) => {
+  const diagnostic = window.name === "fkg-catalog-diagnostics";
+  const readStarted = diagnostic ? performance.now() : 0;
+  let readMs;
+  let workerStarted;
+  readCatalog().then((folders) => {
+    if (diagnostic) {
+      workerStarted = performance.now();
+      readMs = workerStarted - readStarted;
+    }
+    return chrome.runtime.sendMessage({ type: "localization-folders", folders, diagnostic });
+  }).then((data) => {
+    if (diagnostic && data?.ui) Object.assign(data.catalogTiming ??= {}, {
+      readMs, workerRoundTripMs: performance.now() - workerStarted,
+    });
     window.parent.postMessage({ type: "localization-folders", data }, gameOrigin);
   }, (error) => {
     window.parent.postMessage({ type: "localization-folders", data: { error: String(error) } }, gameOrigin);

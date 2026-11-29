@@ -206,11 +206,23 @@ async function updateStoryRedirects(folders) {
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message?.type !== "localization-folders" || !sender.tab || sender.url !== chrome.runtime.getURL(readerPage)) return;
-  const { folders } = message;
-  const update = pendingRedirects.then(() => updateStoryRedirects(folders));
+  const { folders, diagnostic } = message;
+  const received = diagnostic ? performance.now() : 0;
+  let rulesStarted;
+  const update = pendingRedirects.then(() => {
+    if (diagnostic) rulesStarted = performance.now();
+    return updateStoryRedirects(folders);
+  });
   pendingRedirects = update.catch(error => console.warn("[FKG 汉化]", error));
   update.then(redirects => ({ redirects }), error => ({ error: String(error) }))
-    .then(status => ({ ...buildCatalog(folders), storyRedirectStatus: status }))
+    .then(status => {
+      const started = diagnostic ? performance.now() : 0;
+      const catalog = { ...buildCatalog(folders), storyRedirectStatus: status };
+      if (diagnostic) catalog.catalogTiming = {
+        rulesQueueMs: rulesStarted - received, rulesMs: started - rulesStarted, buildMs: performance.now() - started,
+      };
+      return catalog;
+    })
     .then(respond, error => respond({ error: String(error) }));
   return true;
 });
