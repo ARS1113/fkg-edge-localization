@@ -13,6 +13,8 @@ const context = vm.createContext({
   },
   clearTimeout(id) { timers.delete(id); },
   addEventListener() {},
+  localStorage: { getItem: key => key === "fkg-voice-diagnostics" ? "1" : null },
+  performance: { now: () => now },
 });
 function advance(ms) {
   now += ms;
@@ -43,14 +45,28 @@ class Graphics {
 class Text {
   anchor = { set() {} };
   scale = { set: (value) => { this.textScale = value; } };
-  constructor(text, style) { this.text = text; this.style = style; }
+  constructor(text, style) {
+    this.text = text;
+    this.style = { ...style, toFontString() { return this.fontWeight + " " + this.fontSize + "px " + this.fontFamily; } };
+  }
   get width() { return this.style.wordWrapWidth; }
   get height() { return Math.ceil(this.text.length / 16) * this.style.fontSize; }
 }
 class Howl {
   constructor(options) { this.init(options); }
-  init(options) { this.events = options; this.queuedStart = options.onplay; }
-  emit(event, ...args) { this.events["on" + event]?.call(this, ...args); }
+  init(options) {
+    this.events = options;
+    this.queuedStart = id => this.enqueue("play", id);
+    this.playingIds = new Set();
+  }
+  playing(id) { return this.playingIds.has(id); }
+  enqueue(event, id) {
+    if (event === "play") this.playingIds.add(id);
+    else if (id == null) this.playingIds.clear();
+    else this.playingIds.delete(id);
+    context.setTimeout(() => this.events["on" + event]?.call(this, id), 0);
+  }
+  emit(event, id) { this.enqueue(event, id); advance(0); }
 }
 class VoiceManager {
   soundList = [];
@@ -64,11 +80,14 @@ class VoiceManager {
 class Bustup {
   skinCharacterId = 120069;
   setCharacterId(id) { this.skinCharacterId = id; }
+  destroy() {}
 }
+class Nazuna { destroy() {} }
 class Scene {
   NowLayer = new Graphics();
   destroy() {}
   onDeActivate() {}
+  onActivate() {}
 }
 class Home extends Scene {
   myPageCharacterUseBustup = new Bustup();
@@ -92,7 +111,7 @@ const game = {
     },
   },
   scenes: { SceneMyPage: Home, SceneWorkRoomBookVoice: Book, SceneIndex: { Instance: sceneIndex } },
-  scenedata: { SceneMyPage: { MyPageCharacterUseBustup: Bustup } },
+  scenedata: { SceneMyPage: { MyPageCharacterUseBustup: Bustup, MyPageNazuna: Nazuna } },
 };
 const voice = new VoiceManager();
 const book = sceneIndex.CurrentScene;
@@ -102,17 +121,52 @@ const source = (id, voiceId) => game.resourcemanager.ResourceURL.hash("assets/vo
 const normal = source(120053, "fkg_mypagetalk001");
 const magical = source(120069, "fkg_mypagetalk001");
 const long = "long subtitle ".repeat(16);
-ns.state.catalog = { voiceSubtitles: {
+const dictionary = {
   "c/120053/fkg_mypagetalk001": long,
   "c/120069/fkg_mypagetalk001": "magical sample",
-} };
-ns.api.installVoiceSubtitles(game, { Graphics, Text }, Howl);
-ns.api.installVoiceSubtitles(game, { Graphics, Text }, Howl);
+  "f/120069/fkg_mypagetalk001": "blessing sample",
+};
+const clearedMetrics = [];
+const pixi = { Graphics, Text, TextMetrics: { clearMetrics: font => clearedMetrics.push(font) } };
+const resourceManager = game.resourcemanager;
+delete resourceManager.VocieManagerForHowlerJs;
+assert.equal(ns.api.installVoiceSubtitles(game, pixi), "waiting");
+resourceManager.VocieManagerForHowlerJs = VoiceManager;
+assert.equal(ns.api.installVoiceSubtitles(game, pixi), "manager-hooked");
+assert.equal(ns.state.voiceDiagnostics.counts["howl-hooked"], undefined);
+context.Howl = Howl;
+const unpublished = voice.playHowl(magical);
+unpublished.emit("play", 99);
+assert.equal(panel(), undefined);
+ns.state.voiceSubtitles = dictionary;
+ns.api.onVoiceSubtitlesReady();
+assert.equal(text(), "magical sample");
+ns.api.onVoiceSubtitlesReady();
+unpublished.emit("end", 99);
+advance(999);
+assert.equal(text(), "magical sample");
+advance(1);
+assert.equal(panel(), undefined);
+assert.equal(ns.state.voiceDiagnostics.counts["manager-hooked"], 1);
+assert.equal(ns.state.voiceDiagnostics.counts["howl-hooked"], 1);
+ns.api.installVoiceSubtitles(game, pixi, Howl);
+
+ns.state.voiceSubtitles = undefined;
+const endedBeforeDictionary = voice.playHowl(magical);
+endedBeforeDictionary.emit("play", 100);
+endedBeforeDictionary.emit("end", 100);
+ns.state.voiceSubtitles = dictionary;
+ns.api.onVoiceSubtitlesReady();
+assert.equal(panel(), undefined);
+assert.equal(ns.state.voiceDiagnostics.plays.find(row => row.number === 2).translated, true);
+assert.equal(ns.state.voiceDiagnostics.plays.find(row => row.number === 2).shown, false);
 
 let sound = voice.playHowl(magical);
 assert.equal(panel(), undefined);
 assert.equal(typeof sound.queuedStart, "function");
 sound.queuedStart(1);
+assert.equal(panel(), undefined);
+advance(0);
 assert.equal(panel().x + panel().frame[0], 188);
 assert.equal(text(), "magical sample");
 assert.deepEqual(panel().fill, [0xffffff, 0.5]);
@@ -125,7 +179,9 @@ assert.equal(label.style.fontWeight, "700");
 assert.equal(ns.getMeta(label).literal, true);
 label.dirty = false;
 label.style.fontSize = 14;
+ns.state.fontReady = true;
 ns.api.refreshVoiceSubtitleFont();
+assert(clearedMetrics.includes(label.style.toFontString()));
 assert.equal(label.dirty, true);
 assert.equal(label.style.fontSize, 20);
 sound.emit("end", 1);
@@ -133,12 +189,13 @@ advance(999);
 assert.equal(text(), "magical sample");
 advance(1);
 assert.equal(panel(), undefined);
-assert.equal(voice.completed, 1);
+assert.equal(voice.completed, 3);
 
 sound = voice.playHowl(magical);
 sound.emit("play", 2);
 sound.emit("end", 2);
 advance(900);
+ns.state.fontReady = false;
 const next = voice.playHowl(normal);
 next.emit("play", 3);
 sound.emit("stop", 2);
@@ -150,6 +207,12 @@ advance(1000);
 assert.equal(text(), long);
 voice.playHowl(source(120069, "unknown")).emit("play", 4);
 assert.equal(panel(), undefined);
+clearedMetrics.length = 0;
+ns.state.fontReady = true;
+ns.api.refreshVoiceSubtitleFont();
+assert.deepEqual(clearedMetrics.map(font => Number(font.match(/ (\d+)px/)[1])), [20, 19, 18, 17, 16, 15, 14]);
+ns.api.refreshVoiceSubtitleFont();
+assert.equal(clearedMetrics.length, 7);
 
 sound = voice.playHowl(magical);
 sound.emit("loaderror", null);
@@ -166,6 +229,7 @@ assert.equal(panel(), undefined);
 const home = new Home();
 sceneIndex.CurrentScene = home;
 sound = voice.playHowl(magical);
+home.myPageCharacterUseBustup.skinCharacterId = 420069;
 sound.emit("play", 7);
 const right = panel().x;
 const dimensions = panel().frame.slice();
@@ -176,8 +240,22 @@ home.buttonUiLeftAlignment();
 assert.equal(panel().x, right);
 home.myPageCharacterUseBustup.setCharacterId(120053);
 assert.equal(panel(), undefined);
-voice.playHowl(normal).emit("play", 8);
+sound = voice.playHowl(normal);
+sound.emit("play", 8);
+sound.emit("end", 8);
+home.myPageCharacterUseBustup.destroy();
+assert.equal(panel(), undefined);
+home.myPageCharacterUseBustup = new Nazuna();
+home.isDeputyLeaderNazuna = true;
+sound = voice.playHowl("assets/voice/f/120069/fkg_mypagetalk001.mp3");
+sound.emit("play", 81);
+assert.equal(text(), "blessing sample");
+sound.emit("end", 81);
+home.myPageCharacterUseBustup.destroy();
+assert.equal(panel(), undefined);
+sound = voice.playHowl(normal);
 home.onDeActivate();
+sound.emit("play", 82);
 assert.equal(panel(), undefined);
 sceneIndex.CurrentScene = new Scene();
 voice.playHowl(normal).emit("play", 9);

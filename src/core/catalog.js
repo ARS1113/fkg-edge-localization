@@ -9,6 +9,7 @@
       if (message.type === "catalog" && !ns.state.catalog) {
         const { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, voiceSubtitles } = message;
         if (!ui?.entries || !Array.isArray(characters)) return;
+        const indexStarted = ns.state.voiceDiagnostics && performance.now();
         ui.bookProfileEntries ??= {};
         ui.gardenItemEntries ??= {};
         ui.htmlEntries ??= {};
@@ -106,11 +107,23 @@
         for (const [key, value] of exact) if (value !== undefined) character.entries[key] = value;
         const richEntries = new Map((ui.richEntries ?? []).map(([key, value, width]) => [ns.api.abilityKey(key), [value, width]]));
         for (const [key, row] of abilities) if (row) richEntries.set(key, row);
+        const voiceWasPending = ns.state.voiceSubtitles === undefined;
+        if (voiceWasPending) ns.state.voiceSubtitles = voiceSubtitles ?? {};
         ns.state.catalog = { ui, characters, character, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
-          voiceSubtitles,
+          voiceSubtitles: ns.state.voiceSubtitles,
           storySpeakers: message.storySpeakers,
           richEntries };
         ns.state.storyRedirectStatus = message.storyRedirectStatus;
+        if (ns.state.voiceDiagnostics) ns.api.traceVoice("catalog-ready", undefined, undefined, {
+          ...message.catalogTiming, indexMs: performance.now() - indexStarted,
+        });
+        if (voiceWasPending) {
+          ns.api.traceVoice("voice-dictionary-ready");
+          try { ns.api.onVoiceSubtitlesReady?.(); }
+          catch (error) {
+            ns.api.traceVoice("listener-error", undefined, undefined, { step: "voice-dictionary-ready", error: String(error) });
+          }
+        }
         ns.invalidateVisibleText();
         console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, story: ns.state.storyRedirectStatus });
       }

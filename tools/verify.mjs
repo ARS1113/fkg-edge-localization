@@ -148,7 +148,13 @@ const message = (type,data={}) => {
 const richSource = "<font color='red'>報酬</font>";
 const richTarget = "<font color='red'>奖励</font>";
 catalog.ui.htmlEntries[richSource] = richTarget;
+ns.state.voiceSubtitles = catalog.voiceSubtitles;
 message("catalog",catalog);
+const firstCatalog = ns.state.catalog;
+assert.equal(firstCatalog.voiceSubtitles, ns.state.voiceSubtitles);
+message("catalog",{ ...catalog, voiceSubtitles: {} });
+assert.equal(ns.state.catalog, firstCatalog);
+assert.equal(ns.state.voiceSubtitles, catalog.voiceSubtitles);
 message("font-ready",{status:"fallback"});
 assert.equal(ns.state.fontReady,false);
 message("font-ready",{status:"loaded"});
@@ -307,6 +313,7 @@ const PixiTextUtil = {
 context.PIXI = {Text:PixiText};
 context.MultiStyleText = MultiStyleText;
 context.root = {
+  system:{NativeSound:{instance:{}}},
   masterdata:{MasterData},
   scenes:{SceneDialogMessage},
   scenedata:{SceneWorkRoom:{ItemListElement:class {}},SceneExchange:{ExchangeListElement:class {}}},
@@ -319,6 +326,26 @@ context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT = (first, second) =>
   "<font>" + first + "</font><font>" + second + "</font><br>プレゼントボックスをご確認ください";
 const originalWrap = PixiTextUtil.calcWordWrap;
 const originalPreset = PixiTextUtil.getMysetSortButtonText;
+const { root: startup } = context;
+startup.system.NativeSound.instance = null;
+startup.resourcemanager = { ResourceURL: { hash: url => url } };
+Object.defineProperty(startup.resourcemanager, "VoiceManager", { get() { throw Error("lazy initializer read"); } });
+periodic();
+assert.equal(ns.state.gameReady, true);
+assert.equal(stopped, false);
+class StartupVoiceManager { playHowl() {} }
+startup.resourcemanager.VocieManagerForHowlerJs = StartupVoiceManager;
+Object.assign(startup.scenes, { SceneMyPage: class {}, SceneWorkRoomBookVoice: class {} });
+startup.scenedata.SceneMyPage = { MyPageCharacterUseBustup: class {}, MyPageNazuna: class {} };
+context.PIXI.Graphics = class {};
+const originalVoicePlay = StartupVoiceManager.prototype.playHowl;
+const installGachaScope = ns.api.installGachaScope;
+ns.api.installGachaScope = () => { throw Error("simulated earlier general hook failure"); };
+periodic();
+assert.notEqual(StartupVoiceManager.prototype.playHowl, originalVoicePlay);
+assert.equal(ns.state.voiceInstallStatus, "manager-hooked");
+assert.equal(stopped, false);
+ns.api.installGachaScope = installGachaScope;
 periodic();
 assert(stopped);
 const source = "本作品はフィクションです。\n実在の人物、団体、事件などに一切関係ありません。";
