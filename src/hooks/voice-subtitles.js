@@ -63,7 +63,8 @@
       if (play.type === "other") return "outside-scene";
       if (versionOf(play.scene) !== play.version || inactiveScenes.has(play.scene) || currentScene() !== play.scene) return "scene-changed";
       if (!characterMatches(play)) return "character-changed";
-      if (!play.scene.NowLayer || !pixi?.Graphics || !pixi?.Text) return "layer-unavailable";
+      if (!play.scene.NowLayer || !pixi?.Graphics || !pixi?.Text ||
+          typeof pixi?.TextMetrics?.measureText !== "function") return "layer-unavailable";
       if (!play.manager.soundList.includes(play.playback)) return "playback-removed";
     }
 
@@ -110,13 +111,18 @@
 
     function fitCaption(label, width, height) {
       const started = diagnostics && performance.now();
-      label.scale.set(1);
+      const style = label.style.clone();
+      // Match the texture dimensions used by the game's Text.updateText.
+      const resolution = pixi.settings?.CUSTOM_TEXT_RESOLUTION_OVERRIDE ?? label.resolution;
+      const dimension = value => Math.ceil((Math.max(1, value) + 2 * style.padding) * resolution) / resolution;
       for (let size = 20; size >= 14; size--) {
-        label.style.fontSize = size;
-        if (!ns.state.fontReady && label.style.toFontString) fallbackFontMetrics.add(label.style.toFontString());
-        const measuredHeight = label.height;
+        style.fontSize = size;
+        if (!ns.state.fontReady) fallbackFontMetrics.add(style.toFontString());
+        const measured = pixi.TextMetrics.measureText(label.text, style, style.wordWrap);
+        const measuredHeight = dimension(measured.height);
         if (measuredHeight <= height - 12 || size === 14) {
-          label.scale.set(Math.min(1, (height - 12) / measuredHeight, (width - 24) / label.width));
+          label.style.fontSize = size;
+          label.scale.set(Math.min(1, (height - 12) / measuredHeight, (width - 24) / dimension(measured.width)));
           if (diagnostics) traceVoice("caption-fit", undefined, undefined, { attempts: 21 - size, size, fitMs: performance.now() - started });
           break;
         }
@@ -349,8 +355,8 @@
         }
       }
       lastError = failure;
-      return managerHooked && sceneHooksReady && Home && Book && Bustup && Nazuna && pixi?.Graphics && pixi?.Text
-        ? "manager-hooked" : "waiting";
+      return managerHooked && sceneHooksReady && Home && Book && Bustup && Nazuna && pixi?.Graphics && pixi?.Text &&
+        typeof pixi?.TextMetrics?.measureText === "function" ? "manager-hooked" : "waiting";
     };
   }
 

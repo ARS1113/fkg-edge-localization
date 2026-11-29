@@ -47,10 +47,13 @@ class Text {
   scale = { set: (value) => { this.textScale = value; } };
   constructor(text, style) {
     this.text = text;
-    this.style = { ...style, toFontString() { return this.fontWeight + " " + this.fontSize + "px " + this.fontFamily; } };
+    this.style = { padding: 0, ...style,
+      clone() { return { ...this }; },
+      toFontString() { return this.fontWeight + " " + this.fontSize + "px " + this.fontFamily; },
+    };
+    this.resolution = 1;
   }
-  get width() { return this.style.wordWrapWidth; }
-  get height() { return Math.ceil(this.text.length / 16) * this.style.fontSize; }
+
 }
 class Howl {
   constructor(options) { this.init(options); }
@@ -127,7 +130,12 @@ const dictionary = {
   "f/120069/fkg_mypagetalk001": "blessing sample",
 };
 const clearedMetrics = [];
-const pixi = { Graphics, Text, TextMetrics: { clearMetrics: font => clearedMetrics.push(font) } };
+const pixi = { Graphics, Text, settings: { CUSTOM_TEXT_RESOLUTION_OVERRIDE: 2 }, TextMetrics: {
+  clearMetrics: font => clearedMetrics.push(font),
+  measureText(text, style) {
+    return { width: style.wordWrapWidth, height: Math.ceil(text.length / 16) * style.fontSize - 0.2 };
+  },
+} };
 const resourceManager = game.resourcemanager;
 delete resourceManager.VocieManagerForHowlerJs;
 assert.equal(ns.api.installVoiceSubtitles(game, pixi), "waiting");
@@ -199,6 +207,8 @@ ns.state.fontReady = false;
 const next = voice.playHowl(normal);
 next.emit("play", 3);
 sound.emit("stop", 2);
+sound.emit("end", 2);
+sound.emit("playerror", 2);
 advance(200);
 assert.equal(text(), long);
 assert(panel().children[0].textScale < 1);
