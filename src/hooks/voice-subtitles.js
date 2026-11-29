@@ -2,7 +2,7 @@
   "use strict";
   const ns = window.__FKG_L10N__;
   const positions = {
-    book: { x: 373, y: 478, width: 346, height: 105 },
+    book: { x: 361, y: 478, width: 346, height: 105 },
     home: { right: 765, center: 568, y: 493, width: 340, height: 104 },
   };
 
@@ -70,25 +70,31 @@
         book ? positions.book.y : positions.home.y);
     }
 
+    function fitCaption(label, width, height) {
+      label.scale.set(1);
+      label.style.fontSize = 20;
+      while (label.height > height - 12 && label.style.fontSize > 14) label.style.fontSize--;
+      label.scale.set(Math.min(1, (height - 12) / label.height, (width - 24) / label.width));
+    }
+
     function createPanel(scene, caption) {
       const { width, height } = scene instanceof Book ? positions.book : positions.home;
       const panel = new pixi.Graphics();
       panel.interactive = false;
       panel.interactiveChildren = false;
       panel.beginFill(0xffffff, 0.5).drawRect(-width / 2, -height / 2, width, height).endFill();
-      const label = new pixi.Text(caption, {
-        fontFamily: ns.api.chineseFont,
+      const label = new pixi.Text(caption, ns.api.useChineseFont({
         fontSize: 20,
+        fontWeight: "700",
         fill: 0x000000,
         align: "center",
         breakWords: true,
         wordWrap: true,
         wordWrapWidth: width - 24,
-      });
+      }));
+      ns.api.protectText(label);
       label.anchor.set(0.5);
-      while (label.height > height - 12 && label.style.fontSize > 14) label.style.fontSize--;
-      const fit = Math.min(1, (height - 12) / label.height, (width - 24) / label.width);
-      label.scale.set(fit);
+      fitCaption(label, width, height);
       panel.addChild(label);
       position(panel, scene);
       scene.NowLayer.addChild(panel);
@@ -141,6 +147,15 @@
       }
     });
     ns.markPatched(manager.prototype, "voice-subtitles");
+
+    ns.api.refreshVoiceSubtitleFont = () => {
+      if (!active) return;
+      const { width, height } = active.scene instanceof Book ? positions.book : positions.home;
+      const label = active.panel.children[0];
+      pixi.TextMetrics?.clearMetrics?.();
+      label.dirty = true;
+      fitCaption(label, width, height);
+    };
 
     function clearBefore(type, method) {
       ns.patchProto(type, method, "voice-subtitles:" + method, (original) => function (...args) {

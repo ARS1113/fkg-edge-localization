@@ -92,6 +92,7 @@
         ns.state.fontReady = true;
         ns.state.fontStatus = event.data.status;
         ns.invalidateVisibleText();
+        ns.api.refreshVoiceSubtitleFont?.();
         console.info('[FKG 汉化] 字体', ns.state.fontStatus);
       }
     });

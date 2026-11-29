@@ -24,7 +24,8 @@ function advance(ms) {
   }
 }
 vm.runInContext("window = globalThis", context);
-for (const file of ["core/namespace.js", "core/patcher.js", "hooks/voice-subtitles.js"]) {
+for (const file of ["core/namespace.js", "core/patcher.js", "core/state.js", "engine/font-layout.js",
+  "hooks/player-protect.js", "hooks/voice-subtitles.js"]) {
   vm.runInContext(readFileSync(new URL("../src/" + file, import.meta.url), "utf8"), context);
 }
 const ns = context.__FKG_L10N__;
@@ -112,12 +113,21 @@ let sound = voice.playHowl(magical);
 assert.equal(panel(), undefined);
 assert.equal(typeof sound.queuedStart, "function");
 sound.queuedStart(1);
-assert.equal(panel().x + panel().frame[0], 200);
+assert.equal(panel().x + panel().frame[0], 188);
 assert.equal(text(), "magical sample");
 assert.deepEqual(panel().fill, [0xffffff, 0.5]);
 assert.equal(panel().interactive, false);
 assert.equal(panel().interactiveChildren, false);
-assert.equal(panel().children[0].style.fill, 0);
+const label = panel().children[0];
+assert.equal(label.style.fill, 0);
+assert.equal(label.style.fontFamily, ns.api.chineseFont);
+assert.equal(label.style.fontWeight, "700");
+assert.equal(ns.getMeta(label).literal, true);
+label.dirty = false;
+label.style.fontSize = 14;
+ns.api.refreshVoiceSubtitleFont();
+assert.equal(label.dirty, true);
+assert.equal(label.style.fontSize, 20);
 sound.emit("end", 1);
 advance(999);
 assert.equal(text(), "magical sample");
