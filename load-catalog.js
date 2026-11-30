@@ -5,15 +5,6 @@
   let catalog;
   let reportedError = false;
   let retryAt = 0;
-  let diagnostics = false;
-  try {
-    diagnostics = window.localStorage?.getItem("fkg-voice-diagnostics") === "1" ||
-      window.sessionStorage?.getItem("fkg-voice-diagnostics") === "1";
-  } catch {}
-  const mark = phase => {
-    if (diagnostics) performance.mark("fkg.catalog." + phase);
-  };
-  mark("listener-start");
 
   function readCatalog() {
     return new Promise((resolve, reject) => {
@@ -21,7 +12,6 @@
       const url = chrome.runtime.getURL("catalog-reader.html");
       const origin = chrome.runtime.getURL("").replace(/\/$/u, "");
       frame.hidden = true;
-      if (diagnostics) frame.name = "fkg-catalog-diagnostics";
       frame.src = url;
       const finish = (data) => {
         clearTimeout(timer);
@@ -36,7 +26,6 @@
       };
       const timer = setTimeout(() => finish({ error: "读取汉化目录超时" }), 15000);
       window.addEventListener("message", onMessage);
-      mark("mount");
       document.documentElement.append(frame);
     });
   }
@@ -58,10 +47,8 @@
     if (event.source !== window || event.origin !== location.origin || message?.channel !== channel ||
         message.type !== "catalog-request" || !document.documentElement || pending || Date.now() < retryAt) return;
     pending = true;
-    mark("request-received");
     try {
       catalog ??= await readCatalog();
-      mark("reply");
       send({ ...catalog, type: "catalog" });
       send({ type: "font-ready", status: await font });
     } catch (error) {

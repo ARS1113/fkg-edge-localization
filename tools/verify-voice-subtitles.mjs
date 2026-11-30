@@ -13,8 +13,6 @@ const context = vm.createContext({
   },
   clearTimeout(id) { timers.delete(id); },
   addEventListener() {},
-  localStorage: { getItem: key => key === "fkg-voice-diagnostics" ? "1" : null },
-  performance: { now: () => now },
 });
 function advance(ms) {
   now += ms;
@@ -137,11 +135,12 @@ const pixi = { Graphics, Text, settings: { CUSTOM_TEXT_RESOLUTION_OVERRIDE: 2 },
   },
 } };
 const resourceManager = game.resourcemanager;
+const originalHowlInit = Howl.prototype.init;
 delete resourceManager.VocieManagerForHowlerJs;
 assert.equal(ns.api.installVoiceSubtitles(game, pixi), "waiting");
 resourceManager.VocieManagerForHowlerJs = VoiceManager;
 assert.equal(ns.api.installVoiceSubtitles(game, pixi), "manager-hooked");
-assert.equal(ns.state.voiceDiagnostics.counts["howl-hooked"], undefined);
+assert.equal(Howl.prototype.init, originalHowlInit);
 context.Howl = Howl;
 const unpublished = voice.playHowl(magical);
 unpublished.emit("play", 99);
@@ -155,9 +154,12 @@ advance(999);
 assert.equal(text(), "magical sample");
 advance(1);
 assert.equal(panel(), undefined);
-assert.equal(ns.state.voiceDiagnostics.counts["manager-hooked"], 1);
-assert.equal(ns.state.voiceDiagnostics.counts["howl-hooked"], 1);
+const installedHowlInit = Howl.prototype.init;
+const installedManagerPlay = VoiceManager.prototype.playHowl;
+assert.notEqual(installedHowlInit, originalHowlInit);
 ns.api.installVoiceSubtitles(game, pixi, Howl);
+assert.equal(Howl.prototype.init, installedHowlInit);
+assert.equal(VoiceManager.prototype.playHowl, installedManagerPlay);
 
 ns.state.voiceSubtitles = undefined;
 const endedBeforeDictionary = voice.playHowl(magical);
@@ -166,8 +168,6 @@ endedBeforeDictionary.emit("end", 100);
 ns.state.voiceSubtitles = dictionary;
 ns.api.onVoiceSubtitlesReady();
 assert.equal(panel(), undefined);
-assert.equal(ns.state.voiceDiagnostics.plays.find(row => row.number === 2).translated, true);
-assert.equal(ns.state.voiceDiagnostics.plays.find(row => row.number === 2).shown, false);
 
 let sound = voice.playHowl(magical);
 assert.equal(panel(), undefined);

@@ -9,7 +9,6 @@
       if (message.type === "catalog" && !ns.state.catalog) {
         const { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, voiceSubtitles } = message;
         if (!ui?.entries || !Array.isArray(characters)) return;
-        const indexStarted = ns.state.voiceDiagnostics && performance.now();
         ui.bookProfileEntries ??= {};
         ui.gardenItemEntries ??= {};
         ui.htmlEntries ??= {};
@@ -114,15 +113,9 @@
           storySpeakers: message.storySpeakers,
           richEntries };
         ns.state.storyRedirectStatus = message.storyRedirectStatus;
-        if (ns.state.voiceDiagnostics) ns.api.traceVoice("catalog-ready", undefined, undefined, {
-          ...message.catalogTiming, indexMs: performance.now() - indexStarted,
-        });
         if (voiceWasPending) {
-          ns.api.traceVoice("voice-dictionary-ready");
           try { ns.api.onVoiceSubtitlesReady?.(); }
-          catch (error) {
-            ns.api.traceVoice("listener-error", undefined, undefined, { step: "voice-dictionary-ready", error: String(error) });
-          }
+          catch { /* Continue applying the catalog if the optional subtitle callback fails. */ }
         }
         ns.invalidateVisibleText();
         console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, story: ns.state.storyRedirectStatus });

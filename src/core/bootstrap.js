@@ -90,7 +90,6 @@
           event.data.status === 'loaded' && !ns.state.fontReady) {
         ns.state.fontReady = true;
         ns.state.fontStatus = event.data.status;
-        ns.api.traceVoice("font-ready");
         ns.invalidateVisibleText();
         ns.api.refreshVoiceSubtitleFont?.();
         console.info('[FKG 汉化] 字体', ns.state.fontStatus);
@@ -101,22 +100,15 @@
     let gameReady = false;
     let lastInstallError;
     let voiceStatus;
-    let observingCatalogFrame = false;
     function tick() {
       attempts++;
       const app = typeof root === "undefined" ? window.root : root;
       try {
-        const status = ns.api.installVoiceSubtitles(app, window.PIXI, window.Howl);
-        if (voiceStatus !== status) ns.api.traceVoice("voice-install-state", undefined, undefined, { status });
-        voiceStatus = status;
-      } catch (error) {
-        ns.api.traceVoice("install-error", undefined, undefined, { step: "bootstrap-voice", error: String(error) });
+        voiceStatus = ns.api.installVoiceSubtitles(app, window.PIXI, window.Howl);
+      } catch {
         voiceStatus = "waiting";
       }
-      if (!ns.state.catalog) {
-        ns.api.traceVoice("catalog-request");
-        ns.api.send({ type: "catalog-request" });
-      }
+      if (!ns.state.catalog) ns.api.send({ type: "catalog-request" });
       let installed = false;
       try {
         installAvailable();
@@ -124,27 +116,17 @@
       } catch (error) {
         if (lastInstallError !== String(error)) {
           lastInstallError = String(error);
-          ns.api.traceVoice("install-error", undefined, undefined, { step: "general-modules", error: String(error) });
           console.warn('[FKG 汉化] 游戏接口安装失败', error);
         }
       }
       gameReady = Boolean(installed && app?.masterdata?.MasterData?.prototype?.SetMasterData &&
         app?.ui?.layout?.Layouter?.prototype?.getText && app?.util?.StringUtil?.convertHtml &&
         app?.scenes?.SceneDialogMessage && window.PIXI?.Text && (window.MultiStyleText || app?.util?.MultiStyleText));
-      if (gameReady && !ns.state.gameReady) ns.api.traceVoice("game-ready");
       ns.state.gameReady = gameReady;
       ns.state.voiceInstallStatus = voiceStatus;
-      if (ns.state.voiceDiagnostics && ns.state.catalog && !observingCatalogFrame) {
-        const renderer = window.game?.GameMain?.getSharedInstance?.()?.getRenderer?.();
-        if (renderer?.once) {
-          observingCatalogFrame = true;
-          renderer.once("postrender", () => ns.api.traceVoice("first-render-with-catalog"));
-        }
-      }
       const ready = gameReady && (voiceStatus === "manager-hooked" || voiceStatus === "native") &&
         ns.state.catalog && document.readyState === "complete";
       if (ready || attempts >= 180) {
-        if (!ready) ns.api.traceVoice("polling-limit", undefined, undefined, { voiceStatus, gameReady, catalog: Boolean(ns.state.catalog) });
         if (timer !== undefined) clearInterval(timer);
         timer = undefined;
         ns.state.polling = false;
