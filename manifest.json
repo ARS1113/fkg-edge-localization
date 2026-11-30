@@ -19,6 +19,7 @@
       "world": "MAIN",
       "js": [
         "src/core/namespace.js",
+        "config.js",
         "src/core/patcher.js",
         "src/core/state.js",
         "src/core/catalog.js",

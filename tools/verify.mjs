@@ -350,6 +350,23 @@ assert.equal(stopped, false);
 ns.api.installGachaScope = installGachaScope;
 periodic();
 assert(stopped);
+
+const defaultConfig = read("config.js");
+assert.equal(ns.config.voiceSubtitles, true);
+vm.runInContext(defaultConfig.replace("voiceSubtitles: true", "voiceSubtitles: false"), context, { filename: "config.js" });
+assert.equal(ns.config.voiceSubtitles, false);
+class DisabledVoiceManager { playHowl() {} }
+startup.resourcemanager.VocieManagerForHowlerJs = DisabledVoiceManager;
+const disabledVoicePlay = DisabledVoiceManager.prototype.playHowl;
+stopped = false;
+ns.api.start();
+assert.equal(DisabledVoiceManager.prototype.playHowl, disabledVoicePlay);
+assert.equal(ns.state.voiceInstallStatus, "disabled");
+assert.equal(ns.state.gameReady, true);
+assert(stopped);
+vm.runInContext(defaultConfig, context, { filename: "config.js" });
+startup.resourcemanager.VocieManagerForHowlerJs = StartupVoiceManager;
+message("font-ready",{status:"loaded"});
 context.PIXI.TextMetrics = previousStartupMetrics;
 const source = "本作品はフィクションです。\n実在の人物、団体、事件などに一切関係ありません。";
 const plain = new PixiText();

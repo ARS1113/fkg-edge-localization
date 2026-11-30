@@ -99,14 +99,17 @@
     let attempts = 0;
     let gameReady = false;
     let lastInstallError;
-    let voiceStatus;
+    const voiceEnabled = ns.config?.voiceSubtitles !== false;
+    let voiceStatus = voiceEnabled ? "waiting" : "disabled";
     function tick() {
       attempts++;
       const app = typeof root === "undefined" ? window.root : root;
-      try {
-        voiceStatus = ns.api.installVoiceSubtitles(app, window.PIXI, window.Howl);
-      } catch {
-        voiceStatus = "waiting";
+      if (voiceEnabled) {
+        try {
+          voiceStatus = ns.api.installVoiceSubtitles(app, window.PIXI, window.Howl);
+        } catch {
+          voiceStatus = "waiting";
+        }
       }
       if (!ns.state.catalog) ns.api.send({ type: "catalog-request" });
       let installed = false;
@@ -124,7 +127,7 @@
         app?.scenes?.SceneDialogMessage && window.PIXI?.Text && (window.MultiStyleText || app?.util?.MultiStyleText));
       ns.state.gameReady = gameReady;
       ns.state.voiceInstallStatus = voiceStatus;
-      const ready = gameReady && (voiceStatus === "manager-hooked" || voiceStatus === "native") &&
+      const ready = gameReady && (!voiceEnabled || voiceStatus === "manager-hooked" || voiceStatus === "native") &&
         ns.state.catalog && document.readyState === "complete";
       if (ready || attempts >= 180) {
         if (timer !== undefined) clearInterval(timer);
