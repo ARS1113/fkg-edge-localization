@@ -1,5 +1,6 @@
 const localeRoot = "locales/zh-CN";
-const folders = ["ui", "skills", "characters", "story"];
+const storyFolders = new Set(["character story", "main and event story"]);
+const folders = ["ui", "skills", "characters", "voice-subtitles", ...storyFolders];
 
 async function readFolder(root, name) {
   const directoryName = name === "ui" ? "ui and others" : name;
@@ -12,7 +13,7 @@ async function readFolder(root, name) {
     if (!batch.length) break;
     files.push(...batch.filter((entry) => entry.isFile));
   }
-  if (name === "story") {
+  if (storyFolders.has(name)) {
     return files.map(({ name }) => name).filter((name) => /^[a-f0-9]{32}\.bin$/u.test(name));
   }
   const json = Object.create(null);
@@ -43,7 +44,7 @@ async function readCatalog() {
       return [name, await readFolder(root, name)];
     } catch (error) {
       if (error.name !== "NotFoundError") throw error;
-      return [name, name === "story" ? [] : { json: {} }];
+      return [name, storyFolders.has(name) ? [] : { json: {} }];
     }
   })));
 }

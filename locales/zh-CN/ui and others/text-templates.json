@@ -1,0 +1,465 @@
+{
+  "textTemplates": {
+    "CHARA_DETAIL_EXPLANATION_CHARA": "作为强化素材可获得{0}EXP\n以同属性角色进行强化合成时，可获得更多EXP",
+    "EQUIPMENT_DETAIL_CHARA_PRIVATE_EQUIP": "仅可装备{0}的专用装备",
+    "LOGIN_RETURN_STAMINA": "上次关卡未正常结束，已返还{0}体力",
+    "LOGIN_RETURN_ITEM": "上次关卡未正常结束，已返还{1}个{0}",
+    "LOGIN_RETURN_HIGH_LOW": "上次关卡未正常结束，High＆Low挑战已中断。\n此前获得的{0}个货币已发放至持有道具。",
+    "PAYMENT_EXPIRATION": "有{0}个华灵石即将到期\n",
+    "PAYMENT_GARDEN_EXPIRATION": "有{0}张巧匠园丁委托书即将到期\n",
+    "PAYMENT_MEMORY_SEED_EXPIRATION": "有{0}个回忆种子即将到期\n",
+    "USER_RETRY_PAYMENT_ITEM": "购买{0}{1}个的处理未正常结束，\n已补发您购买的{2}{3}个。",
+    "USER_RETRY_GARDEN_PAYMENT_ITEM": "购买{0}{1}张的处理未正常结束，\n已补发您购买的{2}{3}张。",
+    "USER_RETRY_ITEMPACK_PAYMENT_ITEM": "购买{0}的处理未正常结束，\n已补发您购买的{0}。",
+    "FRIEND_REQUEST_ERROR_TARGET_MAX": "{0}的战友人数已达上限，\n无法通过申请。",
+    "FRIEND_REQUEST_ERROR_FRIEND": "{0}已是您的战友。",
+    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": "已更改{0}\n综合战力 {1}⇒{2}",
+    "KNIGHT_CHARA_SELL_DIALOG_MESSAGE_PICKUP": "确定出售★{0}及以下的角色吗？",
+    "DIALOG_BULK_SELL_EQUIPMENT_MESSAGE_PICKUP": "确定出售★{0}及以下的装备吗？",
+    "DIALOG_BULK_SELL_FM_MESSAGE_PICKUP": "确定出售★{0}及以下的花之记忆吗？",
+    "SHOP_EXPAND_CHARACTER_RESULT_MESSAGE": "已扩充角色容量\n\n容量 {0} → {1}",
+    "SHOP_EXPAND_EQUIPMENT_RESULT_MESSAGE": "已扩充装备容量\n\n容量 {0} → {1}",
+    "DIALOG_GAHCA_CHARA_OVER_MESSAGE": "角色持有数量超过{0}\n无法继续获得角色，请通过合成或出售减少数量。",
+    "DIALOG_GAHCA_FLOWERMEMORY_OVER_MESSAGE": "花之记忆持有数量超过{0}\n无法继续获得花之记忆，请通过出售减少数量。",
+    "DAILY_LOGIN_BONUS_CONFIRM": "已获得登录{0}奖励！\n请前往礼物箱查看。",
+    "LOMITATION_LOGIN_BONUS": "{0}正在举行！请收下这{1}个奖励♪",
+    "LOMITATION_LOGIN_BONUS_NEXT": "\n明天也能领取{0}个哟♪",
+    "LIMITATION_LOGIN_EVENT_CHARACTER_BONUS_TOP": "活动期间登录可获得{0}个，以及",
+    "LIMITATION_LOGIN_EVENT_CHARACTER_BONUS_NEXT": "\n明天登录也能获得{0}个活动奖励！",
+    "LOGIN_BONUS_CONTINUE": "{0}团长！\n这是连续登录{1}天的奖励♪",
+    "NEXT_LOGIN_BONUS_CONTINUE": "{0}团长！\n下次奖励在这里，期待您的到来♪",
+    "NEXT_LOGIN_BONUS_TELOP": "连续登录{0}天奖励，还差{1}天",
+    "LOGIN_BONUS_CONTINUE_SCOOP": "{0}团长！\n您已经登录{1}天了吗？谢谢您！\n请收下连续登录奖励♪",
+    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": "{0}团长！\n这是下次的奖励，明天也请来哦♪",
+    "LOGIN_BONUS_CONTINUE_TENRAI": "{0}，来啦！\n连续登录{1}天，奖励！厉害！",
+    "MONTHLY_LOGIN_BONUS_SUM": "累计登录天数 {0}/{1}",
+    "WORLD_MAINTENANCE_WARNING": "{0}后开始维护。\n维护开始后撤退或通关，数据将无法保存。\n确定继续吗？",
+    "WORLD_DUNGEON_CHALLENGESTAGE_CHALLENGES_MASSEGE": "通关次数限制\n\n还可挑战{0}次。",
+    "WORLD_DUNGEON_CHALLENGESTAGE_RESET_TIME_MASSEGE": "已达到通关次数上限。\n\n截至{0}，每天{1}重置通关次数。\n※{2}维护完成后若新增关卡，通关次数也将重置。",
+    "WORLD_DUNGEON_CHALLENGESTAGE_RESET_WEEK_MASSEGE": "已达到通关次数上限。\n\n通关次数将于{0} {1}重置。",
+    "RELEASE_STAGE_YES_NO_MESSAGE": "要挑战难度高于{0}的关卡吗？",
+    "RELEASE_STAGE_SUCCESS_MESSAGE": "高难度标签页已新增{0}。\n\n※EX破级关卡的奖励与EX级关卡相同。",
+    "WORLD_SUMMON_DUNGEON_COMPLETE": "已召唤{0}。\n现在前往吗？",
+    "ITEM_USE_WARNING_DEFAULT": "※持有的{0}不足。",
+    "GIFT_ITEM_DESCRIPTION_NORMAL": "好感度提升{0}%",
+    "GIFT_ITEM_DESCRIPTION_SAKU": "好感度·咲提升{0}%",
+    "GIFT_ITEM_DESCRIPTION_TIKAI": "好感度·誓提升{0}%",
+    "GIFT_NEXT_REWARD": "好感度达到{0}%时获得奖励！",
+    "GIFT_NEXT_REWARD_SAKU": "好感度·咲达到{0}%时获得奖励！",
+    "GIFT_LIMIT_OVER_CONFIRMATION_DIALOG": "要使用{0}解锁好感度·咲吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG": "要使用{0}解锁好感度·誓吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": "要使用{0}缔结永恒之誓吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": "要使用{0}缔结永恒之誓（祝福）吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_LIMIT_OVER_DIALOG_MESSAGE": "已解锁{0}",
+    "GIFT_MAX_BONUS_GET_MESSAGE": "获得{0}个华灵石作为奖励！\n每1名角色最多可获得1次。",
+    "GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION": "需要{0}\n{1}个",
+    "GIFT_REFINE_ITEM_DESCRIPTION": "{0}提升{1}%",
+    "GIFT_REFINE_ITEM_DESCRIPTION_LIMIT_OVER": "解锁{0}",
+    "GACHAPOINT_REFINE_ITEM_DESCRIPTION": "可抽取{0}",
+    "EXCHANGE_FORMAT_COUNT": "还可兑换{0}次",
+    "EXCHANGE_MESSAGE_CONFIRM": "要消耗{0} {1}个\n兑换{2}吗？\n\n{3}持有量 {4} → {5}",
+    "EXCHANGE_MESSAGE_LACK_OF_MATERIAL": "{0}不足",
+    "ELECTION_VOTE_SELECT_COUNT": "请选择投给{0}的票数",
+    "ELECTION_HELP_POPUP_MESSAGE_2026": "【「{0}」特典】\n・推出其他版本的角色：{1}\n・推出可解锁全部能力槽的专用装备：第1名\n・推出团长助理：第1名、第2名",
+    "ELECTION_POSSIBLE_LIMIT_DATE": "※投票截止于{0}维护前。",
+    "RESTRICTIONS_COUNTRY_ERROR": "队伍中含有不属于「{0}」的角色，\n请重新编队。",
+    "CONCEPT_STAGE_PARTY_NUM_OVER_TEXT": "只有前{0}支队伍会出击。\n确定继续吗？",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": "「{0}」的比赛即将开始。\n要前往查看比赛结果吗？",
+    "EVENT_PAGE_GOTO_OPEN_STAGE_MESSAGE": "已新增{0}。\n要前往关卡吗？",
+    "GARDEN_SHOP_LAYER_INFORMATION": "请选择要购买的{0}",
+    "GARDEN_SHOP_CONFIRM_MESSAGE": "要购买{0}吗？",
+    "GARDEN_SHOP_COMPLETE_MESSAGE": "已购买{0}",
+    "GARDEN_SHOP_SEED_SHORTAGE_ERROR": "{0}不足",
+    "GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR": "{0}不足。\n要前往商店购买吗？",
+    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": "已更改{0}\n综合战力 {1}⇒{2}\n※包含装备",
+    "WHALE_CRUISER_DEVELOP_DIALOG": "要开发{0}吗？\n{1}持有量　{2} → {3}",
+    "WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG": "{0}开发完成",
+    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": "已更改{0}\n综合战力 {1}⇒{2}",
+    "SUPPORT_BY_HELP_USER": "{0}的支援部队",
+    "SUPPORT_BY_OTHER_PARTY": "第{0}队的支援部队",
+    "KARAKURI_WARNING_BATTLESTART": "队伍中有HP为0的花骑士，\n无法开始{0}。",
+    "MIZWOLUM_RESULT_DIALOG_NEXT_BOSS": "下一关有强敌的气息。\n要向首领关卡进军吗？\n也可以返回专用页面，从第 1 关重新挑战。\n通关首领关卡后将解锁新区域。\n区域解锁后，下次可直接从该区域开始。\n<font COLOR=\"#FF0000\">※继续挑战时，沿用当前的世界花加护状态。</font>",
+    "MIZWOLUM_RESULT_DIALOG_FIRST_HALF_LAST": "后续战斗将在后半战开始后开放。\n你可以返回专用页面，选择已解锁的区域重新挑战。\n连续挑战关卡，收集通关积分来领取奖励吧！\n<font COLOR=\"#FF0000\">※重新挑战时，世界花加护的状态与</font>\n<font COLOR=\"#FF0000\">关卡通关积分倍率都会保留。</font>",
+    "MIZWOLUM_RESULT_DIALOG_LAST": "已抵达最底层。\n可以返回专用页面，从第 1 关重新挑战。\n重新挑战将从第 1 关开始。\n<font COLOR=\"#FF0000\">※重新挑战时，世界花加护将延续当前状态。</font>\n<font COLOR=\"#FF0000\">※当前累积的倍率也会保留。</font>",
+    "MIZWOLUM_RESULT_DIALOG_NEW_AREA": "已开放{0}\n\n",
+    "SUGOROKU_GOAL_PANEL_NUM_TEXT": "距离终点还有{0}格",
+    "STAMP_GET_TEXT": "获得了{0}个花祭印章",
+    "ACCOUNT_DELETE_RECONFIRM": "<font color='#ff0000'>・将删除此设备上的账号和游戏数据。\n・将解除 DMM 数据关联。\n・删除的数据无法恢复。</font>\n・确认已了解以上内容后，请勾选左侧复选框。",
+    "MIZWOLUM_PARTY_CONFIRM_COMMON_HP_DOWN": "按当前编队出击时，世界花的加护会随队伍人数降低，\n挑战将从降低后的状态开始。\n确定挑战吗？\n持有的世界花加护　　　　　当前世界花加护\n　　　　　{0}％　　　　　　　⇒　　　　　{1}％　　　",
+    "MIZWOLUM_MISSION_CHALLENGE_AGAIN_OR_FAILED": "世界花的加护降至0，队伍全灭了。\n要再次挑战此关卡吗？\n再次挑战将从本次出发时的世界花加护状态重新开始。\n<font COLOR=\"#FF0000\">※选择全灭时，\n当前的通关积分倍率将重置。</font>",
+    "EVENT_MIZWOLUM_ESCAPE_CONFIRM_MESSAGE": "要放弃进攻并撤退吗？\n\n<FONT  COLOR=\"#FF0000\">※撤退后，世界花的加护槽和掉落奖励倍率将重置。</FONT>",
+    "EVENT_MIZWOLUM_ESCAPE_COMPLETE_MESSAGE": "已放弃进攻并撤退。\n\n<FONT  COLOR=\"#FF0000\">※世界花的加护槽和掉落奖励倍率已重置。</FONT>",
+    "EVENT_MIZWOLUM_AGAIN_AREA_MESSAGE": "可以从同一区域的第1关重新开始。\n\n<font color='#FF0000'>※可以再次挑战首领关卡。\n※选择重新挑战时，连续进攻成功次数和通关积分倍率都会保留。</font>",
+    "ORGANIZATION_RESTRICTION_STAGE_TEXT": "<FONT SIZE=\"18\" COLOR=\"#ffffff\">此</FONT><FONT COLOR=\"#ffff00\">关卡可派出的角色</FONT><FONT COLOR=\"#ffffff\">有</FONT><FONT COLOR=\"#ff0000\">限制</FONT><FONT COLOR=\"#ffffff\">。</FONT>",
+    "ORGANIZATION_RESTRICTION_STAGE_NG_TEXT": "<FONT SIZE=\"18\" COLOR=\"#ffff00\">无法出击</FONT><FONT COLOR=\"#ffffff\">的角色在队伍中。</FONT>",
+    "CHARACTER_QUEST_CONFIRM_ALL_CLEAR": "将批量视为已完成尚未通关的角色任务。\n\n<font color='#0000ff'>※一次最多批量完成{0}项。</font>",
+    "COMPENSATION_GACHAPURCHASE_MESSAGE": "<textformat leftMargin='5' rightMargin='5' leading='-2' embedFonts='0'><p align='center'><font size='28'>每1日1次抽卡<br>参与活动进行中<br>活动期间<br>截至{0}<br>每1日1次抽卡　已使用<font color='#ff7e00'>{1}次</font></font></p></textformat>",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NZNAVI_AGGREGATE": "<P ALIGN=\"LEFT\"><FONT SIZE=\"14\"><font color='#301C00'>正在统计天鹅船赛事的<br>关注度，请稍候♪<br></font></P>",
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_CAUTION_MESSAGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">※1次最多可批量消耗100倍。<br>※通关奖励数量将按消耗的强化精灵召唤钥匙数量<br>等比例增加。</font></P></TEXTFORMAT>",
+    "BREED_COSTUME_LIST_DIALOG_TEXT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"0\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"15\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">娜艾的成长等级达到 9 时可查看预览。<br>成长等级达到 14 时，活动结束后可从各种娜艾中<br>选择 1 名领取。<br><FONT SIZE=\"15\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\"  COLOR=\"#ff0000\" >※[娜艾的谢礼]按活动结束时的属性发放。</FONT></P></TEXTFORMAT>",
+    "NOTIFICATION_TOTAL_COLLECTED_EVENT_ITEMS": "{0}的累计获得量已达到{1}。\n恭喜！\n请到礼物箱领取奖励。",
+    "AUTO_SELECT_ERROR_EXP_MAX": "<font color='0xFF0000'>原因：等级已达上限</font>",
+    "AUTO_SELECT_ERROR_STATUS_MAX": "<font color='0xFF0000'>原因：该属性的提升量已达上限</font>",
+    "WORLD_WARNING_MATERIAL_MISMATCH": "推荐以{0}属性出击。\n当前鲸鱼艇的编队属性与之不同，确定出击吗？",
+    "RAID_WITHDRAWAL_MESSAGE": "要从当前出现的\nLv{0} {1}\n撤退吗？",
+    "RAID_WITHDRAWAL_SUCCESS_MESSAGE": "已从Lv{0} {1}\n撤退",
+    "ELECTION_REMAIN_COUNT_FOR_NEXT_REWARD": "还需获得{0}张，\n即可领取下一档奖励。",
+    "NEXT_SHEET_CARD_NUM_TEXT": "再抽{0}张即可",
+    "DISCOUNT_TURN_ITEM_NUM_TEXT": "最多{0}次",
+    "GIGANTIC_PEST_FIRST_HALF_HP_POWER_UP": "{0}提升！",
+    "STAGE_RESULT_POINTRATE": "提升{0}％！",
+    "GIGANTIC_PEST_MIZWOLUM_DISTRIBUTION_TIME_MESSAGE": "※全体奖励将在{0}维护结束后发放。",
+    "SUGOROKU_ARRAIVAL_REWARD_PANEL_NUM_TEXT": "距离大奖还有{0}格",
+    "BREED_NEXT_LEVEL": "成长等级可以提升。\n要提升成长等级吗？\n成长等级 {0} → {1}",
+    "GIVE_FOOD_TEXT": "要喂{0} {1}次吗？\n\n持有量 {2} → {3}",
+    "BREED_NEXT_LEVEL_REWARD_COUNT": "还需{0}次",
+    "BREED_REMAINDER_REWARD_COUNT": "剩余{0}次",
+    "KARAKURI_USE_HP_RECOVER_ITEM": "消耗无限城HP恢复蜜{0}个，\n为以下花骑士恢复100%HP。",
+    "LOVEMETER_ITEM_MOUSEOVER_TEXT": "爱之计量条EXP提升\n{0}",
+    "CHARGE_MONEY_AMOUNT": "华灵石持有量　华灵石（付费）{0} → {1}　华灵石（免费）{2} → {3}",
+    "EXCHANGE_MESSAGE_EXCHANGE_BATCH_COMPLETE": "已兑换{0} {1}个",
+    "USER_RESTORE_PAYMENT_ITEM_BUY_AND_FREE": "购买付费华灵石{0}个和免费华灵石{1}个的处理未正常结束，\n已补发您购买的付费华灵石{2}个和免费华灵石{3}个。",
+    "MIZWOLUM_PARTY_CONFIRM_NOTES": "・水蠕虫战斗使用世界花的加护发起挑战。\n・世界花的加护相当于水蠕虫战斗中的HP槽。\n・世界花的加护分配给每一位花骑士。\n　花骑士受到伤害时，槽值会减少。\n・通关时受到的伤害会继承至下一次挑战的关卡。\n・世界花的加护槽降至0时，队伍全灭。\n・挑战关卡时若遇到网络错误、设备电量耗尽或切换应用等中断，\n　将从中断时正在挑战的关卡重新开始。",
+    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要用「{0}」<font color='#ff0000'> {1} </font>个进行强化合成吗？<br><br><br><br><br><br>{2} 持有量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要用「{0}」<font color='#ff0000'> {1} </font>个进行强化合成吗？<br><br><br><br><br>{2} 持有量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "KNIGHT_EVOLUTION_ANNOUNCE_SOZAI_SELECT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"LEFT\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>可在常设任务的「进化·开花副本」中获得！",
+    "KNIGHT_FLOWERING_ANNOUNCE_SOZAI_SELECT2": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"LEFT\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>各国花瓣可用生命结晶兑换！",
+    "WHALE_DEFENCE_SKILL_ELEMENT_DESCRIPTION": "发动防御时，按 Lv(1～3) 选出 {0} 属性角色(1～3 名)，\n以入选角色的防御力提高本次防御的伤害减免率。\n编入的 {1} 属性角色越多，Lv(2～3) 的发动概率越高。",
+    "WHALE_SKILL_ELEMENT_DESCRIPTION": "根据 1 名 {0} 属性角色的攻击力，\n对单个敌人造成伤害。\n编入的 {1} 属性角色越多，发动概率越高。",
+    "MIZWOLUM_PAGE2_DIFFICULTY_CHANGE": "<FONT SIZE=\"20\">已将难度更改为【{0}】<br><br></FONT><FONT SIZE=\"20\" COLOR=\"#FF0000\">※切换「普通」「困难」难度时，<br>关卡的「突破奖励」由两种难度共享。</FONT>",
+    "MIZWOLUM_FINAL_BATTLE_ENABLE_MESSAGE": "「[区域]根源世界花」已出现！\n首领「渴求不灭之芽」十分强大。\n请做好准备再挑战。\n可从活动首页发起挑战。\n\n<font COLOR=\"#FF0000\">※「根源世界花」不计入以下统计</font>\n<font COLOR=\"#FF0000\">「连续进攻成功次数」「最高连续进攻成功次数」</font>\n<font COLOR=\"#FF0000\">及「掉落奖励倍率」。</font>",
+    "MIZUWOLUM_RETIRE_TEXT_NO_USE_STAMINA": "要中止进攻并返回首页吗？\n本次不消耗体力，也无法获得奖励。\n<font COLOR=\"#FF0000\">※撤退后，世界花的加护槽会保留。\n下次挑战将从撤退时所在的关卡继续。\n</font>",
+    "KNIGHT_PARTY_BELONG_NO_WINTER_ROSE": "队伍中没有冬之蔷薇所属角色",
+    "KNIGHT_PARTY_BELONG_NO_BANANA_OCEAN": "队伍中没有香蕉海洋所属角色",
+    "KNIGHT_PARTY_BELONG_NO_BLOSSOM_HILL": "队伍中没有茂盛之丘所属角色",
+    "KNIGHT_PARTY_BELONG_NO_BERGAMOT_VALLEY": "队伍中没有香柠檬谷所属角色",
+    "KNIGHT_PARTY_BELONG_NO_LILIY_WOOD": "队伍中没有百合树所属角色",
+    "KNIGHT_PARTY_BELONG_NO_LOTUS_LAKE": "队伍中没有莲花湖所属角色",
+    "KNIGHT_PARTY_HAS_NO_CUT_ATTRIBUTE": "队伍中没有斩属性的角色",
+    "KNIGHT_PARTY_HAS_NO_BLOW_ATTRIBUTE": "队伍中没有打属性的角色",
+    "KNIGHT_PARTY_HAS_NO_THRUST_ATTRIBUTE": "队伍中没有突属性的角色",
+    "KNIGHT_PARTY_HAS_NO_MAGIC_ATTRIBUTE": "队伍中没有魔属性的角色",
+    "KNIGHT_PARTY_HAS_NO_NONE_ATTRIBUTE": "队伍中没有无属性的角色",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>要为「{1}」投注 {2} 吗？<br><br><br>{3} 持有量 {4} → {5}</P></TEXTFORMAT>",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已为「{0}」投注 {1}<br>开赛时间：{2}<br>请等待比赛开始。</P></TEXTFORMAT>",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE": "恭喜！\n你投注的天鹅船赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>累计投注<font color='#12e5e8'> {0} </font>可获得<br><font color='#fbd817'> {1} </font><font color='#ffffff'></font><br></P></TEXTFORMAT>",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_TOTALBET_REWARD_MESSAGE": "恭喜！\n今天的累计投注已达到参与奖门槛。\n下列道具已发放，\n请到礼物箱查收。",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NO_BET": "投注时间已截止，\n本次未能投注。",
+    "DESIGNATED_NUM_TURNING_CARD_TEXT": "要消耗 {1} 个「{0}」，\n翻开 {2} 张卡片吗？\n{3} 持有量 {4} → {5}",
+    "EVENT_FRAM_NOTICE_DIALOG_TEXT": "还没设置农田吗？\n如果尚未扩建农田等设施，\n<font COLOR=\"#FF0000\">可能无法领取活动奖励</font>。\n快用普劳农场硬币扩建农田吧！",
+    "BREED_UPPER_TEXT": "活动期间收集「{0}」和\n「{1}」，培育娜艾吧！\n※每个成长等级都有达成奖励。\n※每喂食 1 次，消耗{2}。",
+    "GIVE_REMEDIATION_FOOD_TEXT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"0\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要消耗「{0}」{1}，\n促进{2}成长吗？\n\n\n\n\n\n{3} 持有量 {4} → {5}</P></TEXTFORMAT>",
+    "BONUS_SHEET_OPEN_TEXT": "已追加额外奖励页{0}。\n要前往额外奖励页{1}吗？",
+    "BONUS2_SHEET_OPEN_TEXT": "已追加新春豪华奖励页{0}。\n要前往新春豪华奖励页{1}吗？",
+    "KNIGHT_VICE_HEAD_LIMIT_MESSAGE": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\"><br>副团长设置人数已达{0}名上限<br><font color='#ff0000'>※如需更换副团长，请先解除当前<br>已设置的副团长</font></P></TEXTFORMAT>",
+    "DAY": "{0}天",
+    "ALL_DOWNLOAD_START": "要进行批量下载吗？\n下载可能需要较长时间。\n【下载大小※最大{0}MB】\n※数据量较大，请确保设备有足够可用空间。\n※建议在 Wi-Fi 环境下进行下载。",
+    "ACCOUNT_DELETE_CONFIRM_DIALOG_MESSAGE": "・删除账号会清除本设备保存的数据和\n<font color='#ff0000'>账号数据，所有游戏进度都将丢失</font>。\n\n・如已绑定 DMM 账号，绑定将解除，本设备将暂时无法读取该账号的数据。\n\n・<font color='#ff0000'>删除的数据无法恢复</font>。即使因误操作等原因\n意外删除，<font color='#ff0000'>也无法恢复数据。</font>\n\n※此操作不会删除 DMM 账号上的数据。\n如需在本设备重新读取 DMM 账号数据，请重新绑定账号。",
+    "NAME_ENTRY_LENGTH_ANNOUNCE": "（全角{0}字以内）",
+    "KNIGHT_COMMON_SELECT_COUNT": "已选 {0}/{1}",
+    "TAP_CLOSE": "点击关闭",
+    "SHOP_POSSESSIONS_CONFIRMATION_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0}<font color='#ff0000'> {1} </font>个，<br>要扩充{2}吗？<br><br>容量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "SHOP_POSSESSIONS_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\">要消耗{0} {1} 个，扩充{2} {3} 格吗？<br><br>{4} {5} → {6}<br>{7} 持有量 {8} → {9}</P></TEXTFORMAT>",
+    "GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE": "付费{0} 持有量 {1} → {2}\n免费{3} 持有量 {4} → {5}",
+    "GARDEN_SHOP_REQUIRE_POINT": "所需{0}：{1}",
+    "GARDEN_SHOP_POSSESSION_POINT": "{0}持有量：{1}"
+  },
+  "sourceTemplates": {
+    "{0} -> <font color='#ff0000'>{1}</font>": "{0} → <font color='#ff0000'>{1}</font>",
+    "進行状況 {0}/{1}": "进度 {0}/{1}",
+    "この宝箱で獲得できる目玉報酬をすべて獲得しました。\n次の宝箱に移動してガチャを引きますか？\nラインナップ {0} → {1}": "已获得本宝箱的全部重点奖励。\n要前往下一个宝箱继续抽取吗？\n奖池 {0} → {1}",
+    "この宝箱で獲得できる報酬をすべて獲得しました。\n次の宝箱に移動してガチャを引きますか？\nラインナップ {0} → {1}": "已获得本宝箱的全部奖励。\n要前往下一个宝箱继续抽取吗？\n奖池 {0} → {1}",
+    "やり直し：{0} {1}": "重做：{0} {1}",
+    "取り消し：{0} {1}": "撤销：{0} {1}",
+    "操作：{0} {1}": "操作：{0} {1}"
+  },
+  "placeholderEntries": {
+    "テキストを入力": "输入文本",
+    "ここに入力してください": "请在此输入",
+    "団長名を入力してください": "请输入团长名",
+    "アカウント名を入力してください": "请输入账号名",
+    "名前を入力してください": "请输入名称"
+  },
+  "dynamicTemplates": {
+    "FRIEND_REQUEST_ERROR_REQUESTED": {
+      "既に": "已经向",
+      "さんへ戦友申請済みです！": "发送过战友申请！"
+    },
+    "RESULT_LVUP": {
+      "レベルが": "等级提升至",
+      "に上昇しました": "级",
+      "スタミナとレイドポイントと探索ポイントが全回復しました": "体力、突袭点数和探索点数已全部恢复"
+    },
+    "ENCOUNT_RAID_BOSS": {
+      "レイドボス逃亡まで あと ": "距离突袭首领逃走还剩 ",
+      "レイドボスの討伐にいますぐ向かいますか？": "现在前往讨伐突袭首领吗？"
+    },
+    "RAID_POINT_RECOVERY_MESSAGE": {
+      "華霊石を1個消費して": "消耗1个华灵石，",
+      "レイドポイントを全回復しますか？": "要恢复全部突袭点数吗？",
+      "華霊石所持数 ": "华灵石持有量 "
+    },
+    "CRYSTAL_MAGNIFICATION": {
+      "所属国家キャラ編成 ": "编入所属国家角色 "
+    },
+    "STAGE_LOG_START_BATTLE": {
+      "パーティ": "队伍",
+      "が戦闘に突入！": "进入战斗！"
+    },
+    "STAGE_LOG_EASY_BATTLE": {
+      "パーティ": "队伍",
+      "が敵を撃退した！": "击退了敌人！"
+    },
+    "STAGE_LOG_ADD_ULTRA": {
+      "光GAUGEが": "光能槽增加了",
+      "増加！": "！"
+    },
+    "STAGE_LOG_ADD_GPOINT": {
+      "ガチャ種が": "抽卡种子增加了",
+      "増加！": "！"
+    },
+    "STAGE_LOG_ADD_GOLD": {
+      "ゴールド": "获得金币",
+      "を": " ",
+      "獲得": ""
+    },
+    "STAGE_LOG_PANELEVENT_ARRIVAL": {
+      "パーティ": "队伍",
+      "が": "抵达",
+      "に到達": ""
+    },
+    "STAGE_LOG_PANELEVENT_BRUNCH": {
+      "パーティ": "队伍",
+      "が方向転換！": "改变了前进方向！"
+    },
+    "EVENT_NAME": {
+      "緊急任務「": "紧急任务「"
+    },
+    "GIGANTIC_PEST_NEXT_REWARD_TEXT_LINE_1": {
+      "次の全体報酬まで": "距离下一档全体奖励",
+      "残り": "还差",
+      "体": "只"
+    },
+    "GIGANTIC_PEST_MIZWORM_NEXT_REWARD_TEXT_LINE_1": {
+      "次の全体クリアポイント報酬まで": "距离下一档全体通关积分奖励",
+      "残り": "还差",
+      "ポイント": "点"
+    },
+    "GIGANTIC_PEST_LOG_JOIN_LINE_2": {
+      "参戦しました!": "加入了战斗！"
+    },
+    "SERVER_ERROR_NOCODE": {
+      "エラーが発生しました": "发生了错误"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_MANU_DIALOG": {
+      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※アイテムは直接付与されます": "※道具将直接发放"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_OKITA_DIALOG": {
+      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※アイテムは直接付与されます": "※道具将直接发放"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_GOLD_DIALOG": {
+      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※アイテムは直接付与されます": "※道具将直接发放"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_EXP_DIALOG": {
+      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※アイテムは直接付与されます": "※道具将直接发放"
+    },
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": {
+      "おめでとうございます！": "恭喜！",
+      "プレゼントボックスをご確認ください": "请前往礼物箱查看。"
+    },
+    "GACHA_BOX_REDUCE_AMOUNT": {
+      "個使用": "个消耗"
+    },
+    "GACHA_CONFIRM_TICKET_EXCHANGE_MESSAGE": {
+      "を獲得しました": "已获得",
+      "交換所で好きなキャラクターと交換しましょう！": "前往兑换所兑换喜欢的角色吧！"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": {
+      "では強化霊マニュ100才、強化霊マニュ20才×2を獲得できます": "可获得强化灵玛纽100岁、强化灵玛纽20岁×2"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": {
+      "ではオキタエール(金)、オキタエール(銅)×2を獲得できます": "可获得装备强化灵（金）及装备强化灵（铜）×2"
+    },
+    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": {
+      "このレイドボスはかなりの強敵です!!": "这个突袭首领非常强大！",
+      "消費して": "消耗后，",
+      "を召喚しますか？": "，要召唤吗？",
+      "所持数": "持有量"
+    },
+    "EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE": {
+      "消費して": "消耗后，",
+      "を召喚しますか？": "，要召唤吗？",
+      "所持数": "持有量"
+    },
+    "SUMMON_BOSS_PUNITIVE_REWARDEVENT_ITEM": {
+      "討伐報酬のアイテムを獲得しました": "已获得讨伐奖励道具",
+      "プレゼントボックスを確認しましょう！": "请前往礼物箱查看！",
+      "レベルアップボスのレベルが高いほど討伐報酬はよくなる傾向があります": "首领等级越高，讨伐奖励通常越好。"
+    },
+    "WIN_SUMMON_BOSS_GIVING_ITEM": {
+      "を討伐しました": "已讨伐",
+      "討伐報酬をプレゼントボックスよりお受け取りください": "请到礼物箱领取讨伐奖励。"
+    },
+    "NUMBER_CHANGE_RAID_POINT_SELECT_DIALOG": {
+      "レイドポイントを「": "突袭点数「",
+      "消費して": "消耗后",
+      "「宵闇の眷属」に挑戦しますか？": "要挑战「暮暗眷属」吗？"
+    },
+    "BOX_GACHA_NOTICE_MESSAGE_75": {
+      "※イベントガチャのラインナップは、通常BOXが10種、": "※活动扭蛋包含 10 种普通奖池，",
+      "　無限にリセット可能なEX BOXが1種となります。": "　以及 1 种可无限重置的 EX 奖池。",
+      "※イベントガチャのEX BOXは後半からの追加となります。": "※活动后半程将开放 EX 奖池。",
+      "※イベントガチャは次のラインナップに進むとプレイに": "※切换至下一轮奖池后，每次抽取所需的",
+      "　必要な『": "　「",
+      "』が多くなります。": "」数量会增加。",
+      "※イベントガチャの各ラインナップにはそれぞれ目玉報酬が設定されており、": "※每轮奖池都设有重点奖励，",
+      "　目玉報酬は、他の報酬よりも高い確率でイベントガチャから排出されます。": "　其抽取概率高于其他奖励。",
+      "※目玉報酬は、各ラインナップ毎に設定されています。": "※各轮奖池的重点奖励分别设定。"
+    },
+    "GIGANTIC_PEST_LOG_JOIN_LINE_1": {
+      "が": ""
+    },
+    "GIGANTIC_PEST_LOG_NUM_LINE_1": {
+      "が": ""
+    }
+  },
+  "literalSlots": {
+    "FRIEND_REQUEST_ERROR_TARGET_MAX": [
+      0
+    ],
+    "FRIEND_REQUEST_ERROR_FRIEND": [
+      0
+    ],
+    "FRIEND_REQUEST_ERROR_REQUESTED": [
+      0
+    ],
+    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": [
+      0
+    ],
+    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": [
+      0
+    ],
+    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": [
+      0
+    ],
+    "LOGIN_BONUS_CONTINUE": [
+      0
+    ],
+    "NEXT_LOGIN_BONUS_CONTINUE": [
+      0
+    ],
+    "LOGIN_BONUS_CONTINUE_SCOOP": [
+      0
+    ],
+    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": [
+      0
+    ],
+    "LOGIN_BONUS_CONTINUE_TENRAI": [
+      0
+    ],
+    "SUPPORT_BY_HELP_USER": [
+      0
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": [
+      0
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": [
+      1
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": [
+      0
+    ],
+    "GIGANTIC_PEST_LOG_JOIN_LINE_1": [
+      0
+    ],
+    "GIGANTIC_PEST_LOG_NUM_LINE_1": [
+      0
+    ]
+  },
+  "templateArgEntries": {
+    "斬": "斩",
+    "打": "打",
+    "突": "突",
+    "魔": "魔",
+    "無": "无",
+    "無属性": "无属性",
+    "ノーマル": "普通",
+    "ハード": "困难",
+    "キャラクター所持枠": "角色容量",
+    "装備所持枠": "装备容量",
+    "所持枠": "容量",
+    "華霊石": "华灵石",
+    "花びら": "花瓣",
+    "国家別花びら": "各国花瓣"
+  },
+  "dynamicArgumentSlots": {
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [0, 1],
+    "BOX_GACHA_NOTICE_MESSAGE_75": [
+      0
+    ]
+  },
+  "scopedEntries": {
+    "insectBook": {
+      "ガ": "蛾",
+      "カ": "蚊"
+    }
+  },
+  "htmlPatterns": [
+    [
+      "^スタミナ[ \\u3000]+(-?[\\d,]+)[ \\u3000]+->[ \\u3000]+<font color='#ff0000'>(-?[\\d,]+)</font>$",
+      "体力　$1　→　<font color='#ff0000'>$2</font>"
+    ],
+    [
+      "^探索回数[ \\u3000]+(-?[\\d,]+)[ \\u3000]+->[ \\u3000]+<font color='#ff0000'>(-?[\\d,]+)</font>$",
+      "探索次数　$1　→　<font color='#ff0000'>$2</font>"
+    ],
+    [
+      "^スキップチケット[ \\u3000]+(-?[\\d,]+)[ \\u3000]+->[ \\u3000]+<font color='#ff0000'>(-?[\\d,]+)</font>$",
+      "扫荡券　$1　→　<font color='#ff0000'>$2</font>"
+    ],
+    [
+      "^次戦に進むには、再度([^<>\\n]+?)を<font color='#ff0000'>(-?[\\d,]+)</font>個賭ける必要があります。\\n\\nまた、次戦の\\1の賭け数に対する勝利時の払い戻し\\n倍率は<font color='#ff0000'>([\\d.]+)倍</font>になります。\\n\\nなお、次戦に敗北した場合はこれまでの\\n勝ち分の\\1をすべて失います。$",
+      "进入下一局须再押注 <font color='#ff0000'>$2</font> 个「$1」。\n\n若下一局获胜，返还的「$1」为\n押注数量的 <font color='#ff0000'>$3倍</font>。\n\n若下一局落败，此前赢得的\n「$1」将全部失去。"
+    ],
+    [
+      "^賭けた([^<>\\n]+?)の数：<font color='#ff0000'>(-?[\\d,]+)</font>個\\n\\1の払い戻し数：<font color='#ff0000'>(-?[\\d,]+)</font>個$",
+      "「$1」押注量：<font color='#ff0000'>$2</font> 个\n「$1」返还量：<font color='#ff0000'>$3</font> 个"
+    ],
+    [
+      "^([^<>\\n]+?)所持数(-?[\\d,]+) -> <font color='#ff0000'>(-?[\\d,]+)</font>$",
+      "$1 持有量 $2 → <font color='#ff0000'>$3</font>"
+    ],
+    [
+      "^([^<>\\n]+?)必要供託数 <font color='#ff0000'>(-?[\\d,]+)</font>$",
+      "$1 所需押注量 <font color='#ff0000'>$2</font>"
+    ],
+    [
+      "^(<FONT SIZE=\"12\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\">)(<FONT SIZE=\"12\" LETTERSPACING=\"0\" KERNING=\"0\" COLOR=\"#FFFF00\">)(-?[\\d,]+)匹(</FONT>)討伐!((?:</P>)?</TEXTFORMAT>)$",
+      "$1击败了 $2$3$4 只！$5",
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    [
+      "^(<FONT SIZE=\"20\">(?:<br>)*</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">)「([^<>\\n]+?)」を「(<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >(-?[\\d,]+)</FONT>)」消費して<br>([^<>\\n]+?)を召喚しますか？((?:<br>)+(?:</TEXTFORMAT><TEXTFORMAT[^<>]+>　<br></TEXTFORMAT><TEXTFORMAT[^<>]+>)?)「\\2」所持数 (-?[\\d,]+) -> (<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >(-?[\\d,]+)</FONT>)([\\s\\S]*)$",
+      "$1消耗 $3 个「$2」，<br>召唤「$5」吗？$6「$2」持有量 $7 → $8$10",
+      [
+        1,
+        3,
+        6,
+        7,
+        8,
+        10
+      ]
+    ]
+  ]
+}

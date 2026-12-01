@@ -1,0 +1,235 @@
+{
+  "characterVersion": "蚕豆",
+  "voices": {
+    "c/130083/fkg_gachaget": {
+      "ja": "は、はじめまして。クラン・ファバの分家で、銃製造部門所属のソラマメです。ご、ご迷惑、かけないよう、が、がんばります。",
+      "zhCN": "初、初次见面。我是法巴氏族分家枪械制造部门的蚕豆。我、我会努力，尽量不给您添麻烦的。",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_gachaget.mp3"
+    },
+    "c/130083/fkg_battlestart001": {
+      "ja": "行きます。",
+      "zhCN": "我上了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_battlestart001.mp3"
+    },
+    "c/130083/fkg_generalvoice001": {
+      "ja": "嬉しいです。",
+      "zhCN": "我很高兴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_generalvoice001.mp3"
+    },
+    "c/130083/fkg_normalattack001": {
+      "ja": "てゃっ！",
+      "zhCN": "喝！",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_normalattack001.mp3"
+    },
+    "c/130083/fkg_generalvoice003": {
+      "ja": "やっぱり、僕なんて……",
+      "zhCN": "果然，像我这样的人……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_generalvoice003.mp3"
+    },
+    "c/130083/fkg_skillattack001": {
+      "ja": "ぶっ放すけぇ！覚悟せぇや、ごらぁ！",
+      "zhCN": "老子要开火了，给我做好觉悟！",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_skillattack001.mp3"
+    },
+    "c/130083/fkg_generalvoice002": {
+      "ja": "おうおうおう、われぇ、今なんつったぁ！？",
+      "zhCN": "喂喂喂，你小子刚才说啥？！",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_generalvoice002.mp3"
+    },
+    "c/130083/fkg_damage001": {
+      "ja": "あいたっ！",
+      "zhCN": "哎哟，好痛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_damage001.mp3"
+    },
+    "c/130083/fkg_damagetrap001": {
+      "ja": "えっ、危なっ。",
+      "zhCN": "呃，好险！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_damagetrap001.mp3"
+    },
+    "c/130083/fkg_dead001": {
+      "ja": "まだ、やるよ……",
+      "zhCN": "我还能打……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_dead001.mp3"
+    },
+    "c/130083/fkg_generalvoice004": {
+      "ja": "なんか、楽しいかも。",
+      "zhCN": "好像还挺开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_generalvoice004.mp3"
+    },
+    "c/130083/fkg_victory001": {
+      "ja": "や、やったかも……",
+      "zhCN": "好像……赢了。",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_victory001.mp3"
+    },
+    "c/130083/fkg_bootmypagetalk001": {
+      "ja": "団長さん、おかえりなさい。僕、待ってました。",
+      "zhCN": "团长先生，欢迎回来。我一直在等您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_bootmypagetalk001.mp3"
+    },
+    "c/130083/fkg_existence001": {
+      "ja": "運のいいやつじゃ。",
+      "zhCN": "真是个走运的家伙。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_existence001.mp3"
+    },
+    "c/130083/fkg_bootmypagetalk002": {
+      "ja": "ひ、ヒヨコマメさんは、い、今、鍛錬中みたいです。頑張ってるなぁ……",
+      "zhCN": "鹰、鹰嘴豆小姐现在好像在训练。她可真努力啊……",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_bootmypagetalk002.mp3"
+    },
+    "c/130083/fkg_defeat001": {
+      "ja": "うーわ、わしらに歯向かうからじゃ！",
+      "zhCN": "哼，谁让你跟老子们作对的！",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_defeat001.mp3"
+    },
+    "c/130083/fkg_bootmypagetalk003": {
+      "ja": "こ、こんにちは。あ、あの……銃のメンテ、しときました。だ、団長さん用、です。",
+      "zhCN": "你、你好。那个……枪已经保养好了。团长先生用的那把。",
+      "source": "Google AI Studio Gemini 4 Neon · 130083-fkg_bootmypagetalk003.mp3"
+    },
+    "c/130083/fkg_finddoor001": {
+      "ja": "こ、こ、ここって、やばいとこじゃないですよね？　なんか出てきたら、ぶっ放しますよ。",
+      "zhCN": "这、这地方不会有危险吧？要是有什么东西冒出来，我可就开枪了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_finddoor001.mp3"
+    },
+    "c/130083/fkg_findout001": {
+      "ja": "う、あの、なんかありました。",
+      "zhCN": "呃，那个……好像找到了什么。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_findout001.mp3"
+    },
+    "c/130083/fkg_enjoyment001": {
+      "ja": "銃、銃製造部門の分家ってだけでクラン・ファバでは特殊なのに、僕はその中でも異端児扱いされてて、お、おかしいってよく言われます。",
+      "zhCN": "在法巴氏族里，光是出身枪、枪械制造部门的分家，就挺特殊的。可我在分家里也被当成异类，老有人说我很奇怪。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_enjoyment001.mp3"
+    },
+    "c/130083/fkg_ptselect001": {
+      "ja": "僕でいいんですか？",
+      "zhCN": "让我来真的可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_ptselect001.mp3"
+    },
+    "c/130083/fkg_equipchange001": {
+      "ja": "これは、かっこいいです。",
+      "zhCN": "这个好帅啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_equipchange001.mp3"
+    },
+    "c/130083/fkg_enjoyment002": {
+      "ja": "団長さんは笑わないんですね。僕が変なこと言っても。それだけですごく救われます。",
+      "zhCN": "就算我说了什么怪话，团长先生也不会笑我。光是这样，我就觉得心里好受多了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_enjoyment002.mp3"
+    },
+    "c/130083/fkg_charalevelup001": {
+      "ja": "強くなれてるんでしょうか？",
+      "zhCN": "我有变强一点吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_charalevelup001.mp3"
+    },
+    "c/130083/fkg_evolut001": {
+      "ja": "こ、これでもっと、ヒヨコマメさんの役に……",
+      "zhCN": "这、这样就能多帮上鹰嘴豆小姐一点了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_evolut001.mp3"
+    },
+    "c/130083/fkg_mypagetalk001": {
+      "ja": "修理とか改造とかなら、僕、得意なんです。しゃべるのは苦手ですけど、害虫相手なら黙らせるのも得意かも。",
+      "zhCN": "修理、改装什么的，我很擅长。我不太会说话，但要对付害虫，我倒是挺擅长让它们闭嘴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_mypagetalk001.mp3"
+    },
+    "c/130083/fkg_enjoyment003": {
+      "ja": "だ、団長さんといると、なんか胸がふわってなります。これって何でしょうね。お、教えてくれたりしますか？　しませんか？　団長さん……あ、いえ、兄貴。",
+      "zhCN": "和团、团长先生在一起，我心里就轻飘飘的。这到底是怎么回事呢？您能告、告诉我吗？不告诉我吗？团长先生……啊，不，大哥。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_enjoyment003.mp3"
+    },
+    "c/130083/fkg_mypagetalk002": {
+      "ja": "この銃はオタフク姉貴って呼んでて……え、名前つけるの変ですか？",
+      "zhCN": "这把枪，我管它叫阿多福大姐。欸，给枪起名字很奇怪吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_mypagetalk002.mp3"
+    },
+    "c/130083/fkg_mypagetalk003": {
+      "ja": "そ、空って自由ですよね。僕もいつか、あんなふうになれたらって……ちびだけど。",
+      "zhCN": "天、天空真自由啊。我也想有一天能像那样自由……可我个子这么小。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_mypagetalk003.mp3"
+    },
+    "c/130083/fkg_mypageignore": {
+      "ja": "こんなに静かだと、なんか寂しいかも。銃、ぶっ放そうかな。",
+      "zhCN": "这么安静，好像有点寂寞。要不放一枪？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_mypageignore.mp3"
+    },
+    "c/130083/fkg_present001": {
+      "ja": "えっ、これ、僕に？　ありがとうございます。",
+      "zhCN": "欸，这是给我的？谢谢您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_present001.mp3"
+    },
+    "c/130083/fkg_present002": {
+      "ja": "何これ？　す、すごいです。こんなんもろうてええんですか、兄貴？",
+      "zhCN": "这是什么？好、好厉害！大哥，我真能收下这么好的东西吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_present002.mp3"
+    },
+    "c/130083/fkg_stagestart001": {
+      "ja": "こっちでぶっ放していいんですか？",
+      "zhCN": "我可以在这边开枪吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_stagestart001.mp3"
+    },
+    "c/130083/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_title001.mp3"
+    },
+    "c/130083/fkg_loginbonus": {
+      "ja": "あ、支給品届いてました。これ、団長さんにどうぞ。",
+      "zhCN": "补给品送到了。这个给团长先生。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_loginbonus.mp3"
+    },
+    "c/130083/fkg_newyear001": {
+      "ja": "明けましておめでとうございます、団長さん。僕、今年こそでっかくなりたいです。エンドウの姉御やサイトウの姉さんみたいに、大きい人ってかっこいいから。",
+      "zhCN": "新年快乐，团长先生。今年我一定要长高，像豌豆大姐和斋藤姐姐那样。个子高的人真帅啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_newyear001.mp3"
+    },
+    "c/130083/fkg_valentine001": {
+      "ja": "チョコ、作ってみました。変な味、しないと思います。",
+      "zhCN": "我试着做了巧克力。应该不会有什么怪味。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_valentine001.mp3"
+    },
+    "c/130083/fkg_whiteday001": {
+      "ja": "お返し、ありがとうございます。団長さん……好きです。",
+      "zhCN": "谢谢您的回礼。团长先生，我喜欢您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_whiteday001.mp3"
+    },
+    "c/130083/fkg_spring001": {
+      "ja": "春風って気持ちいいですよね。空もぽかぽかしてて、あの空を自由に飛べたら、もっと気持ちいいだろうな。",
+      "zhCN": "春风吹着真舒服啊。天空也是暖洋洋的，要是能在那片天里自由地飞，一定更舒服吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_spring001.mp3"
+    },
+    "c/130083/fkg_tanabata001": {
+      "ja": "大きくなりたいって、今年も書いちゃいました。星に届くといいな。団長さん、なんで急に高い高いを……？",
+      "zhCN": "今年我又写了想长高。希望星星能收到我的心愿。团长先生，怎么突然把我举高高……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM（末句按语境整理） · 130083-fkg_tanabata001.mp3"
+    },
+    "c/130083/fkg_summer001": {
+      "ja": "海に行きたいです。水は苦手で……見てるだけでもいいので。",
+      "zhCN": "我想去海边。我不太会玩水，站在旁边看看也行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_summer001.mp3"
+    },
+    "c/130083/fkg_tsukimi001": {
+      "ja": "月さん、綺麗ですね。空ってやっぱり素敵です。",
+      "zhCN": "月亮真漂亮啊。天空果然很棒。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_tsukimi001.mp3"
+    },
+    "c/130083/fkg_autumn001": {
+      "ja": "秋は空が高くて好きなんです。お好み焼きもサンドイッチも美味しい季節で……ん、大体のものは大抵美味しくなる。そうですね。",
+      "zhCN": "我喜欢秋天那高高的天空。御好烧和三明治也特别好吃……嗯……其实大多数东西都会变好吃。也是呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_autumn001.mp3"
+    },
+    "c/130083/fkg_halloween001": {
+      "ja": "ト、トリック・オア・トリート！　あの、これお菓子です。ヒヨコマメさんとも交換したりして、今日すごく楽しいです。",
+      "zhCN": "不、不给糖就捣蛋！那个，这是糖。我也和鹰嘴豆小姐交换了糖果，今天特别开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_halloween001.mp3"
+    },
+    "c/130083/fkg_winter001": {
+      "ja": "僕、お布団の中で丸くなっててもいいですか？　団長さんも入ってきていいので……。",
+      "zhCN": "我能在被窝里缩成一团吗？团长先生也可以进来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + NotebookLM · 130083-fkg_winter001.mp3"
+    },
+    "c/130083/fkg_holychristmas001": {
+      "ja": "クリスマスパーティーって、緊張しますよね。でもヒヨコマメさんが笑ってくれるなら、僕も頑張ります。団長さん、ご協力お願いします。",
+      "zhCN": "圣诞派对让人好紧张啊。不过只要能让鹰嘴豆小姐笑出来，我也会努力的。团长先生，请帮帮我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 130083-fkg_holychristmas001.mp3"
+    }
+  }
+}

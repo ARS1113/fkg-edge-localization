@@ -1,0 +1,188 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+
+  function collectCharacterText(game) {
+    const data = game.masterdata?.MasterData?.Instance;
+    const characters = data?.MasterCharacterList?.DataList;
+    if (!Array.isArray(characters)) return;
+    const related = new Map();
+    for (const profile of ns.state.catalog.characters) {
+      const ids = Array.isArray(profile.masterCharacterIds) ? profile.masterCharacterIds.map(Number) : [];
+      const targets = characters.filter((character) => ids.length ?
+        ids.includes(Number(character.MasterCharacterID?.value)) :
+        profile.names?.includes(ns.api.normalize(character.Nickname ?? "")) ||
+          (character.Nickname === profile.baseName && (character.dressName ?? "") === profile.variant));
+      const books = new Set(targets.filter((character) => character.MasterCharacterBookID > 0)
+        .map((character) => character.MasterCharacterBookID));
+      for (const character of targets) related.set(character, profile);
+      for (const character of characters) {
+        if (!related.has(character) && books.has(character.MasterCharacterBookID) &&
+            (character.dressName ?? "") === profile.variant) related.set(character, profile);
+      }
+    }
+    const add = (value) => {
+      if (typeof value !== "string" || !value.trim()) return;
+      ns.api.characterText.add(ns.api.normalize(value));
+      for (const line of value.split(/\r?\n/u)) {
+        if (line.trim()) ns.api.characterText.add(ns.api.normalize(line));
+      }
+    };
+    const get = (table, id) => id > 0 ? table?.Get?.(id) : undefined;
+    collectUntranslatedSkins(data, related);
+    ns.api.otherEntityText.clear();
+    ns.api.battleSkillDescriptions.clear();
+    ns.api.characterText.clear();
+    ns.api.characterNames.clear();
+    const skillIds = (character) => [character.BattleSkillID, character.BattleSkillID2, character.BattleSkillID3];
+    const relatedSkillIds = new Set([...related.keys()].flatMap((character) =>
+      skillIds(character).map(Number)).filter((id) => id > 0));
+    for (const character of characters) {
+      if (!related.has(character) && typeof character.Nickname === "string") {
+        ns.api.otherEntityText.add(ns.api.normalize(character.Nickname));
+      }
+    }
+    const unrelatedSkillIds = new Set(characters.filter((character) => !related.has(character)).flatMap((character) =>
+      skillIds(character).map(Number)).filter((id) => id > 0 && !relatedSkillIds.has(id)));
+    for (const id of unrelatedSkillIds) {
+      const skill = get(data.MasterBattleSkillDataList, id);
+      if (skill?.strName) ns.api.otherEntityText.add(ns.api.normalize(skill.strName));
+      for (const value of [skill?.description?.(false), skill?.description?.(true)]) {
+        if (typeof value === "string" && value.trim()) ns.api.battleSkillDescriptions.add(ns.api.normalize(value));
+      }
+    }
+    for (const [character, profile] of related) {
+      const label = character.getDressNameAndRealityText?.();
+      if (label) ns.api.characterNames.set(ns.api.normalize(label), `★${character.Rarity}${profile.displayName}`);
+      const item = get(data.MasterItemList, character.ItemID);
+      add(item?.Description);
+      const voice = game.resourcemanager?.VoiceType;
+      const characterId = character.MasterCharacterID?.value;
+      if (voice && characterId > 0) {
+        for (const type of [voice.INTRODUCE, voice.FOREVER]) {
+          add(data.MasterCharacterTextResourceList?.Get?.(characterId, type)?.text);
+        }
+      }
+      for (const id of skillIds(character)) {
+        const skill = get(data.MasterBattleSkillDataList, id);
+        add(skill?.strName);
+        add(skill?.description?.(false));
+        add(skill?.description?.(true));
+      }
+      const leader = character.getLeaderSkillDescriptionData?.();
+      for (const [key, value] of Object.entries(leader ?? {})) {
+        if (/^description\d*$/i.test(key)) add(value);
+      }
+      for (const ability of character.GetAbilityList?.() ?? []) {
+        for (const [key, value] of Object.entries(ability ?? {})) {
+          if (/description/i.test(key)) add(value);
+        }
+      }
+    }
+    const bookIds = new Set([...related.keys()].map((character) => Number(character.MasterCharacterBookID)).filter((id) => id > 0));
+    for (const item of data.MasterItemList?.DataList ?? []) {
+      const exclusive = item.MasterEquipExclusiveValue?.some((id) => bookIds.has(Number(id)));
+      if (!exclusive && !ns.state.catalog.character.names.some((name) => item.Description?.includes(name) || item.strName?.includes(name))) {
+        for (const value of [item.strName, item.Description, item.MasterEquipDescription]) {
+          if (typeof value === "string" && value.trim()) ns.api.otherEntityText.add(ns.api.normalize(value));
+        }
+        continue;
+      }
+      add(item.strName);
+      add(item.Description);
+      add(item.MasterEquipDescription);
+    }
+    ns.state.gameData = characters;
+    ns.state.revision++;
+  }
+
+  function skinTextKey(value) {
+    return ns.api.compact(value.normalize("NFKC").replace(/<br\s*\/?>/giu, ""));
+  }
+
+  function keepSkinText(value) {
+    if (typeof value === "string" && value.trim()) ns.api.untranslatedSkinText.add(skinTextKey(value));
+  }
+
+  function collectUntranslatedSkins(data, related) {
+    ns.api.untranslatedSkinText.clear();
+    ns.api.untranslatedSkinIds.clear();
+    const known = new Set(ns.state.catalog.characters.map(({ baseName }) => skinTextKey(baseName)));
+    if (known.has("団長補佐ナズナ")) known.add("ナズナ");
+    const items = data.MasterItemList;
+    for (const skin of data.MasterSkinCharacterList?.DataList ?? []) {
+      const owner = data.MasterCharacterList.Get?.(skin.CharacterID);
+      if (owner && (related.has(owner) || known.has(skinTextKey(owner.Nickname ?? "")))) continue;
+      ns.api.untranslatedSkinIds.add(Number(skin.ID));
+      const item = items?.Get?.(skin.ID);
+      keepSkinText(item?.strName);
+      keepSkinText(item?.Description);
+    }
+    const packIds = new Set((data.MasterPaymentItemPackList?.DataList ?? [])
+      .filter(({ itemId }) => ns.api.untranslatedSkinIds.has(Number(itemId))).map(({ packItemId }) => packItemId));
+    const bonusGroups = new Set((data.MasterPaymentBonusList?.DataList ?? [])
+      .filter(({ itemId }) => ns.api.untranslatedSkinIds.has(Number(itemId))).map(({ groupId }) => groupId));
+    for (const payment of data.MasterPaymentList?.DataList ?? []) {
+      if (bonusGroups.size && bonusGroups.has(payment.getPlatformBonusGroup?.())) packIds.add(payment.MasterItemID);
+    }
+    for (const packId of packIds) {
+      const name = items?.Get?.(packId)?.strName;
+      if (!ns.state.catalog.ui.skinShop?.packIds?.includes(Number(packId)) && isSkinPackTitle(name)) keepSkinText(name);
+    }
+  }
+
+  function isSkinPackTitle(value) {
+    return typeof value === "string" && /スキン|衣装|[４4]コマ劇場/u.test(value);
+  }
+
+  function installMasterData(game) {
+    const type = game?.masterdata?.MasterData;
+    for (const method of ["SetMasterData", "setLoginMasterData"]) {
+      ns.patchProto(type, method, "refresh-entity-index", (original) => function (...args) {
+        if (method === "SetMasterData") {
+          ns.state.gameData = undefined;
+          ns.state.masterSnapshot = undefined;
+          ns.state.entityReady = false;
+          ns.state.skinReady = false;
+          for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterNames, ns.api.battleSkillDescriptions,
+            ns.api.untranslatedSkinIds, ns.api.untranslatedSkinText]) value.clear();
+          ns.state.revision++;
+        }
+        try { return original.apply(this, args); }
+        finally { refreshMasterData(game); }
+      });
+    }
+  }
+
+  function refreshMasterData(game) {
+    if (!ns.state.catalog) return;
+    const data = game?.masterdata?.MasterData?.Instance;
+    if (!data) return;
+    const tables = ["MasterCharacterList", "MasterCharacterTextResourceList", "MasterBattleSkillDataList", "MasterItemList"];
+    if (!tables.every(name => data[name]) || !Array.isArray(data.MasterCharacterList.DataList)) return;
+    const snapshot = [data, ...tables.map(name => data[name]), data.MasterSkinCharacterList,
+      data.MasterPaymentList, data.MasterPaymentItemPackList, data.MasterPaymentBonusList];
+    const old = ns.state.masterSnapshot;
+    if (old && snapshot.every((value, index) => old[index] === value)) return;
+    try {
+      collectCharacterText(game);
+      ns.state.masterSnapshot = snapshot;
+      ns.state.entityReady = true;
+      ns.state.skinReady = Boolean(data.MasterSkinCharacterList && data.MasterPaymentList && data.MasterPaymentItemPackList && data.MasterPaymentBonusList);
+      ns.invalidateVisibleText();
+    } catch (error) {
+      console.warn("[FKG 汉化] 无法读取实体索引", error);
+    }
+  }
+  function isExplicitCharacterText(source) {
+    if (!ns.state.entityReady || typeof source !== 'string') return false;
+    const text = ns.api.normalize(source);
+    const character = ns.state.catalog.character;
+    const key = ns.api.compact(text.normalize('NFKC'));
+    return ns.api.characterNames.has(text) || ns.api.characterText.has(text) ||
+      Object.hasOwn(character.entries,text) || character.normalizedEntries.get(key) !== undefined ||
+      character.nameLabels.get(key) !== undefined;
+  }
+
+  Object.assign(ns.api, { isExplicitCharacterText, skinTextKey, keepSkinText, isSkinPackTitle, installMasterData, refreshMasterData });
+})();

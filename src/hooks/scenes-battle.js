@@ -1,0 +1,184 @@
+(() => {
+  "use strict";
+  const ns = window.__FKG_L10N__;
+  const effectSlots = Object.freeze({
+    maxStack: String.raw`[0-9]+`,
+    nowStack: String.raw`[0-9]+|スタック数`,
+    cName: String.raw`(?:付与者：<font color='#(?:FFC000|ffffff)'>[^<>\r\n]*</font>)?`,
+  });
+  let detailEntries;
+  let detailRules;
+
+  function battleEntry(scope, source) {
+    const entries = ns.state.catalog?.ui.scopedEntries?.[scope];
+    return entries && Object.hasOwn(entries, source) ? entries[source] : undefined;
+  }
+
+  function translateBattleStatusLine(source) {
+    if (typeof source !== "string") return;
+    const buff = /^(<font color='#(?:00B0F0|FF5050)'>)([^<>]+)(<\/font>)$/u.exec(source);
+    if (buff) {
+      const name = battleEntry("battleStatus", buff[2]);
+      if (name) return buff[1] + name + buff[3];
+    }
+    const remaining = /^残りターン ([0-9]+)$/u.exec(source);
+    if (remaining) return "剩余回合 " + remaining[1];
+
+    // The character panel colors the first bracketed heading before calling convertHtml.
+    const trigger = /^(<font color='#e3e4e3'>)(<font color='#(?:00B0F0|FF5050)'>)([^<>]+)(<\/font>)([^<>]*)(<\/font>)$/u.exec(source);
+    if (!trigger) return;
+    const translated = battleEntry("battleStatusTrigger", "【" + trigger[3] + "】" + ns.api.normalize(trigger[5]));
+    if (translated) {
+      return translated.replace(/^【([^】]+)】/u, (_, name) => trigger[1] + trigger[2] + name + trigger[4]) + trigger[6];
+    }
+  }
+
+  function translateBattleStatusDetail(source) {
+    const entries = ns.state.catalog?.ui.scopedEntries?.battleStatusDetail;
+    if (typeof source !== "string" || !entries) return;
+    if (entries !== detailEntries) {
+      detailEntries = entries;
+      const escape = value => value.replace(/[.*+?^$(){}[\]\\|]/gu, "\\$&");
+      const tokens = /\{(maxStack|nowStack|cName)\}|\|/gu;
+      detailRules = Object.entries(entries).flatMap(([input, output]) => {
+        const slots = value => (value.match(tokens) ?? []).sort().join(",");
+        if (slots(input) !== slots(output) || !ns.api.sameTags(input, output) ||
+            ns.api.numbers(input) !== ns.api.numbers(output)) return [];
+        const seen = new Set();
+        let cursor = 0;
+        let pattern = "^";
+        for (const token of input.matchAll(tokens)) {
+          const [, slot] = token;
+          pattern += escape(input.slice(cursor, token.index));
+          if (!slot) pattern += "<br>";
+          else if (seen.has(slot)) pattern += "\\k<" + slot + ">";
+          else {
+            pattern += "(?<" + slot + ">" + effectSlots[slot] + ")";
+            seen.add(slot);
+          }
+          cursor = token.index + token[0].length;
+        }
+        return [[new RegExp(pattern + escape(input.slice(cursor)) + "$", "u"), output]];
+      });
+    }
+    for (const [pattern, target] of detailRules) {
+      const slots = pattern.exec(source)?.groups;
+      if (!slots) continue;
+      return target.replace(/\{(maxStack|nowStack|cName)\}|\|/gu, (_, slot) => {
+        if (slot === "nowStack" && slots.nowStack === "スタック数") return "层数";
+        if (slot === "cName") return slots.cName.replace(/^付与者：/u, "施加者：");
+        return slot ? slots[slot] : "<br>";
+      });
+    }
+  }
+
+  function withBattleRich(translate, draw, preserveLeadingSpace = false) {
+    const previous = ns.state.battleRich;
+    ns.state.battleRich = { translate, preserveLeadingSpace };
+    try { return draw(); }
+    finally { ns.state.battleRich = previous; }
+  }
+
+  function translateBattleStat(source, index) {
+    if (typeof source !== "string") return source;
+    const scoped = battleEntry("battleStat", source);
+    // The attribute prefix can also contain a name. Only use explicit labels there.
+    const entries = ns.state.catalog.ui.entries;
+    const entry = scoped ?? (index !== 8 && Object.hasOwn(entries, source) ? entries[source] : undefined);
+    if (entry) return entry;
+    const threshold = /^HP([0-9]+(?:\.[0-9]+)?)%(以上|以下)の敵へのダメージ$/u.exec(source);
+    if (threshold) return "对 HP " + threshold[1] + "% " + (threshold[2] === "以上" ? "及以上" : "及以下") + "的敌人造成的伤害";
+    return source
+      .replace(/^% \(上限変更: ([0-9]+(?:\.[0-9]+)?)%\)$/u, "%（上限变更：$1%）")
+      .replace(/^回 \(防御時超反撃\+([0-9]+)回\)$/u, "次（防御时超反击 +$1 次）");
+  }
+
+  function installBattleText(game) {
+    const battle = game?.scenedata?.SceneBattle;
+
+    const bossSuffix = / \[ボス\](?= HP:[0-9]+(?:\.[0-9]+)?%$|$)/u;
+    for (const [type, method] of [
+      [battle?.StatusBattleDialog, "clickStatusButton"],
+      [battle?.StatusEffectBattleDialog, "clickStatusEffectButton"],
+    ]) {
+      ns.patchProto(type, method, "battle-status:boss-heading", (original) => function (...args) {
+        const result = original.apply(this, args);
+        for (const field of this._dialogItem?.children ?? []) {
+          if (typeof field.text !== "string") continue;
+          if (/^ {2}[^ <\r\n]/u.test(field.text) && field.style && field.pivot) {
+            ns.ensureMeta(field).preserveLeadingSpace = true;
+            field.dirty = true;
+          }
+          if (bossSuffix.test(field.text)) {
+            ns.api.markScopedText(field, source => {
+              const suffix = bossSuffix.exec(source);
+              if (!suffix) return source;
+              const heading = ns.api.translateStageEnemy(source.slice(0, suffix.index));
+              return heading + " [首领]" + source.slice(suffix.index + suffix[0].length);
+            });
+          }
+        }
+        return result;
+      });
+    }
+    ns.patchProto(battle?.StatusBattleDialogItem, "addAbilityText", "battle-status:ability-value", (original) => function (...args) {
+      if (!ns.state.catalog || ns.state.gachaTextMode() === "original") return original.apply(this, args);
+      let translated = false;
+      // These arguments hold labels and affixes. The game formats the numeric value.
+      for (const index of [4, 5, 6, 8]) {
+        const input = args[index];
+        const output = translateBattleStat(input, index);
+        if (typeof output !== "string" || output === input || !ns.api.sameTags(input, output) ||
+            ns.api.numbers(input) !== ns.api.numbers(output)) continue;
+        args[index] = output;
+        translated = true;
+      }
+      return translated ? withBattleRich(source => source, () => original.apply(this, args), true) : original.apply(this, args);
+    });
+    ns.patchProto(game?.scenes?.SceneDialogAutoStartResult, "setMessage", "battle-status:auto-result", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const layout = this._layouter;
+      const names = game.consts?.components?.dialog_auto_start_result;
+      for (const key of ["CountDownMessage", "StaminaCautionMessage", "UserStaminaMessage", "BonusStageMessage", "RaidBossMessage"]) {
+        const field = names?.[key] && layout?.getText(names[key]);
+        const width = field?.style?.wordWrapWidth;
+        if (width > 0) ns.api.markScopedText(field, source =>
+          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true]);
+      }
+      return result;
+    });
+    ns.patchProto(game?.scenes?.SceneDialogAbilityList, "onLayouterComplete", "battle-status:stage-ability", (original) => function (...args) {
+      const result = original.apply(this, args);
+      for (const field of this._texts ?? []) {
+        const width = field.style?.wordWrapWidth;
+        if (width > 0) ns.api.markScopedText(field, source =>
+          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74]);
+      }
+      return result;
+    });
+
+    for (const type of [battle?.StatusEffectDialogItem, game?.scenedata?.SceneKnight?.KnightStatusEffectPopUpItem]) {
+      ns.patchProto(type, "createHtmlText", "battle-status:row", (original) => function (...args) {
+        return withBattleRich(translateBattleStatusLine, () => original.apply(this, args));
+      });
+    }
+    ns.patchProto(battle?.StatusEffectDetailDialog, "onLayouterComplete", "battle-status:detail", (original) => function (...args) {
+      const source = this.message;
+      const output = translateBattleStatusDetail(source);
+      if (!output) return original.apply(this, args);
+      const result = withBattleRich(input => input === source ? output : undefined, () => original.apply(this, args));
+
+      const layout = this._layouter;
+      const name = game.consts?.components?.battle_dialog_status_effect_detail?.descriptionMessage;
+      const label = name && (layout?.children?.find(child => child.name === name) ?? layout?.getText(name));
+      const frame = layout?.getContainer("textFrame");
+      if (frame && ns.api.fitConfirmationText(label, [frame.width - 8, frame.height - 8], source)) {
+        label.x = frame.x + (frame.width - label.width) / 2 + label.anchor.x * label.width;
+        label.y = frame.y + (frame.height - label.height) / 2 + label.anchor.y * label.height;
+      }
+      return result;
+    });
+  }
+
+  Object.assign(ns.api, { installBattleText });
+})();

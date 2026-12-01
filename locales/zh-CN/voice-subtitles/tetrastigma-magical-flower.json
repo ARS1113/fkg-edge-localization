@@ -1,0 +1,235 @@
+{
+  "characterVersion": "崖爬藤［魔法花骑士］",
+  "voices": {
+    "c/120069/fkg_gachaget": {
+      "ja": "マジカルフラワー、デッドランスティグマ。スプリングガーデンの平和のために戦います。決まりました?ポーズ間違えてないですか?団長様、何か言ってください。団長様。",
+      "zhCN": "魔法花骑士，崖爬藤！为了春庭的和平而战！帅气吗？姿势没摆错吧？团长大人，快说点什么呀，团长大人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_gachaget.mp3"
+    },
+    "c/120069/fkg_battlestart001": {
+      "ja": "変身。デッドランスティグマ。",
+      "zhCN": "变身！崖爬藤！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_battlestart001.mp3"
+    },
+    "c/120069/fkg_generalvoice001": {
+      "ja": "すっごく嬉しいです。",
+      "zhCN": "我超级开心！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_generalvoice001.mp3"
+    },
+    "c/120069/fkg_normalattack001": {
+      "ja": "痛い。",
+      "zhCN": "好痛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_normalattack001.mp3"
+    },
+    "c/120069/fkg_generalvoice003": {
+      "ja": "あ、どうしよう。",
+      "zhCN": "啊，怎么办呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_generalvoice003.mp3"
+    },
+    "c/120069/fkg_skillattack001": {
+      "ja": "発しないで。",
+      "zhCN": "别发射啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_skillattack001.mp3"
+    },
+    "c/120069/fkg_generalvoice002": {
+      "ja": "もう許しませんからね。",
+      "zhCN": "我可不再原谅你了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_generalvoice002.mp3"
+    },
+    "c/120069/fkg_damage001": {
+      "ja": "あぁっ！",
+      "zhCN": "呀啊！",
+      "source": "Google AI Studio Gemini 4 Neon · 120069-fkg_damage001.mp3"
+    },
+    "c/120069/fkg_damagetrap001": {
+      "ja": "なんで私の時に限って。",
+      "zhCN": "为什么偏偏就我这时候……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_damagetrap001.mp3"
+    },
+    "c/120069/fkg_dead001": {
+      "ja": "魔法が解けた。",
+      "zhCN": "魔法解除了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_dead001.mp3"
+    },
+    "c/120069/fkg_generalvoice004": {
+      "ja": "えひひー",
+      "zhCN": "诶嘿嘿～",
+      "source": "Google AI Studio Gemini 4 Neon · 120069-fkg_generalvoice004.mp3"
+    },
+    "c/120069/fkg_victory001": {
+      "ja": "や、流行りましたか?",
+      "zhCN": "成、成功了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_victory001.mp3"
+    },
+    "c/120069/fkg_bootmypagetalk001": {
+      "ja": "団長様、もしパトロールに行くのなら私も連れて行ってください。世のため人のために活躍する。それがマジカルフラワーですから。",
+      "zhCN": "团长大人，如果您要去巡逻的话，请务必带上我！为世人排忧解难，这才是魔法花骑士嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_bootmypagetalk001.mp3"
+    },
+    "c/120069/fkg_existence001": {
+      "ja": "やっぱりダメですよね。",
+      "zhCN": "果然还是不行吧……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_existence001.mp3"
+    },
+    "c/120069/fkg_bootmypagetalk002": {
+      "ja": "お帰りなさい、団長様。何かお困りのことがあったら私に言ってくださいね。なんでもとはいきませんが、できるだけお力になります。",
+      "zhCN": "欢迎回来，团长大人。如果有什么烦恼，请一定要告诉我哦。虽然不敢说样样都行，但我会尽力帮您的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_bootmypagetalk002.mp3"
+    },
+    "c/120069/fkg_defeat001": {
+      "ja": "魔法成功したんですか?",
+      "zhCN": "魔法成功了吗！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_defeat001.mp3"
+    },
+    "c/120069/fkg_bootmypagetalk003": {
+      "ja": "お疲れ様です、団長様。実はさっきまでマジカルフラワーの活動をしていたところなんです。1人だとまだまだ緊張しちゃいますが、皆さんのお役に立つためにも頑張ります。",
+      "zhCN": "辛苦了，团长大人。其实我刚才一直在进行魔法花骑士的活动呢。虽然一个人的时候还是会紧张，但为了能帮上大家的忙，我会加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_bootmypagetalk003.mp3"
+    },
+    "c/120069/fkg_finddoor001": {
+      "ja": "私ここに入って生きて帰れますか?最終回になっちゃったりしませんか?",
+      "zhCN": "我进去这里还能活着回来吗？该不会直接迎来大结局了吧……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_finddoor001.mp3"
+    },
+    "c/120069/fkg_findout001": {
+      "ja": "すみません。誰かの落とし物です。",
+      "zhCN": "不好意思，好像是谁掉的东西！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_findout001.mp3"
+    },
+    "c/120069/fkg_enjoyment001": {
+      "ja": "ひょなことからマジカルフラワーになっちゃいました。まるで物語みたいな出来事です。ああ、まずマジカルフラワーって何なんだって話ですよね。えっと一言で言うと魔法で戦うフラワーナイト?あれ?普通?",
+      "zhCN": "阴差阳错之下，我居然成了魔法花骑士，简直像故事里的情节一样。啊，首先得说明一下什么是魔法花骑士对吧。那个，一句话概括就是用魔法战斗的花骑士？咦，听起来很普通？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_enjoyment001.mp3"
+    },
+    "c/120069/fkg_ptselect001": {
+      "ja": "は、はい。私でいいんですか?",
+      "zhCN": "是、是的！选我真的可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_ptselect001.mp3"
+    },
+    "c/120069/fkg_equipchange001": {
+      "ja": "これ似合ってます?変じゃないですよね。",
+      "zhCN": "这个适合我吗？不会很奇怪吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_equipchange001.mp3"
+    },
+    "c/120069/fkg_enjoyment002": {
+      "ja": "姫歌ちゃんっていう子にスカートされて魔法の力を借りたんです。私が使うとやっぱりへっぽこで時々いいえ、かなりの確率で暴発しちゃって",
+      "zhCN": "我被一个叫小姬歌的孩子招募，借用了魔法的力量。不过我用起来果然还是很菜，时不时……不对，是相当高的概率会失控暴走……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_enjoyment002.mp3"
+    },
+    "c/120069/fkg_charalevelup001": {
+      "ja": "少しだけ成長できた気がします。",
+      "zhCN": "感觉自己稍微成长了一点呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_charalevelup001.mp3"
+    },
+    "c/120069/fkg_evolut001": {
+      "ja": "ま、マジカルフラワーパワーアップ。新しい変身ポーズと決めゼリフも考えないと。",
+      "zhCN": "魔、魔法花骑士，力量升级！我也得想想新的变身姿势和招牌台词才行！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_evolut001.mp3"
+    },
+    "c/120069/fkg_mypagetalk001": {
+      "ja": "この力があればこれといった特技のなかった私でも誰かの役に立てるかも。でもこれでもし失敗しちゃったらいつもより大変なことになっちゃうんじゃ。ああ、どうしよう。",
+      "zhCN": "有了这股力量，说不定连没什么特长的我也能帮上别人的忙……可要是这样还搞砸了，岂不是会比平时闯出更大的祸！？啊，怎么办呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_mypagetalk001.mp3"
+    },
+    "c/120069/fkg_enjoyment003": {
+      "ja": "個性が欲しいとは言いましたけどやっぱり与えられたものに甘えてるだけなのは違うかなって思うんです。だからとりあえず全力でやってみます。マジカルフラワー。でもラフレシア先生なんていうかな。",
+      "zhCN": "虽然我是说过想要个性，但果然不能只安于别人给予的东西呢。所以总之我会全力以赴的，作为魔法花骑士！……不过大王花老师会怎么说呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_enjoyment003.mp3"
+    },
+    "c/120069/fkg_mypagetalk002": {
+      "ja": "マジカルフラワーっていう肩書きが増えたことでますます名前負けしているような。でも響きがかっこよくて気に入ってるんですよね。マジカルフラワーテトラスティグマ山頂です。なんちゃって。",
+      "zhCN": "多了‘魔法花骑士’这个头衔后，总觉得更名不副实了……不过念起来挺帅气的，我还蛮喜欢的呢。魔法花骑士·崖爬藤，参上！……开玩笑的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_mypagetalk002.mp3"
+    },
+    "c/120069/fkg_mypagetalk003": {
+      "ja": "マジカルフラワーの活動の一環として花壇に水やりをしたりゴミを拾ったりあとは人助けもしています。おばあさんの荷物を持ってあげたりとかと、えっとですか?我ながらかなり正義の味方っぽいと思うのですが",
+      "zhCN": "作为魔法花骑士活动的一环，我会给花坛浇水、捡捡垃圾，还有助人为乐！比如帮老奶奶拎行李之类的。怎、怎么样？连我自己都觉得挺像正义的伙伴呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_mypagetalk003.mp3"
+    },
+    "c/120069/fkg_mypageignore": {
+      "ja": "変身。変身。変身。どんなポーズがいいかな。て、あ、団長様いつから見てたんですか?",
+      "zhCN": "变身，变身，变身……摆什么姿势比较好呢？唔、啊，团长大人您从什么时候开始看的呀！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_mypageignore.mp3"
+    },
+    "c/120069/fkg_present001": {
+      "ja": "あは、ありがとうございます。団長様のおかげでなれない魔法の修行ももっともっと頑張れちゃいそうです。",
+      "zhCN": "啊哈，谢谢您！多亏了团长大人，连还不习惯的魔法修行，我感觉也能更加努力了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_present001.mp3"
+    },
+    "c/120069/fkg_present002": {
+      "ja": "素敵なプレゼントありがとうございます。これすごく欲しかったものなんです。団長様にはなんでも見通しでなんだか照れちゃいますね。でもそれ以上にとっても嬉しいです。",
+      "zhCN": "谢谢您这么棒的礼物！这正是我超级想要的东西！感觉什么都瞒不过团长大人的眼睛，有点害羞呢……不过更多的还是超级开心！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_present002.mp3"
+    },
+    "c/120069/fkg_stagestart001": {
+      "ja": "勇気を出して踏み出します。",
+      "zhCN": "鼓起勇气，迈出第一步！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_stagestart001.mp3"
+    },
+    "c/120069/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_title001.mp3"
+    },
+    "c/120069/fkg_loginbonus": {
+      "ja": "お疲れ様です、団長様。早速ですが、支給品が届いていますよ。いいものが生えているといいですね。むしろそうであることを祈ります。",
+      "zhCN": "辛苦了，团长大人！事不宜迟，补给品已经送到啦。希望里面装了好东西呢……不如说我真心地祈祷如此！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_loginbonus.mp3"
+    },
+    "c/120069/fkg_newyear001": {
+      "ja": "団長様、明けましておめでとうございます。ああ、あのこれはですね。皆さんを盛り上げようと隠し芸に魔法を使ったら失敗してそこら中お花だらけにしてしまいました。あ、ご、ごめんなさい。",
+      "zhCN": "团长大人，新年快乐！啊、那个，这个呢……本来想用魔法表演个才艺帮大家助兴，结果失败了，弄得满地都是花……啊，对、对不起！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_newyear001.mp3"
+    },
+    "c/120069/fkg_valentine001": {
+      "ja": "こちら心を込めて作ったバレンタインチョコです。うわあ、もちろんお料理に魔法は使っていませんよ。団長様に食べてもらうものは自分の手で作りたかったので。て、もしかして私重い女ですか?",
+      "zhCN": "这是我用心做的情人节巧克力！呜哇，做菜当然没有用魔法哦！因为给团长大人吃的东西，我想亲手来做嘛。唔、难道我听起来像很沉重的女人吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_valentine001.mp3"
+    },
+    "c/120069/fkg_whiteday001": {
+      "ja": "団長様バレンタインのお返しを配るのが大変であれば私にお任せください。私もお手伝いして差し上げます。なんせ今の私はマジカルフラワーですから。困った時にはお任せあれ。な、なんて。",
+      "zhCN": "团长大人，要是分发情人节回礼太辛苦的话，请交给我吧！我也可以来帮忙！毕竟现在的我可是魔法花骑士嘛。有困难就交给我……什、什么的可别笑话我哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_whiteday001.mp3"
+    },
+    "c/120069/fkg_spring001": {
+      "ja": "ああ。匂い。ご、ご、ご、ごめんなさい。昨夜は魔法の練習でちょっと寝るのが遅くなっちゃって。寝不足に春の温かさは大敵ですね。",
+      "zhCN": "啊……好困……对、对、对、对不起！昨晚练习魔法睡得有点晚了……睡眠不足的时候，春天的暖意真是大敌啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_spring001.mp3"
+    },
+    "c/120069/fkg_tanabata001": {
+      "ja": "私の魔法はまだまだ未熟ですから誰かの願いを叶えたりはできないんですよね。だからせめてそのお手伝いができる程度には魔法が上達しますように。",
+      "zhCN": "我的魔法还很不成熟，没办法替别人实现愿望。所以至少希望魔法能进步到足以帮上忙的程度吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_tanabata001.mp3"
+    },
+    "c/120069/fkg_summer001": {
+      "ja": "外は日差しが強いですが団長様はご体調など大丈夫ですか?そうだ。魔法を使って私が涼しくと思いましたがやっぱりやめておきますね。もしも失敗して団長様を雪だるまにしちゃったら大変なので。",
+      "zhCN": "外面阳光好刺眼，团长大人身体还好吗？对了！本来想用魔法凉快一下的，还是算了吧。万一失败把团长大人变成雪人就糟了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_summer001.mp3"
+    },
+    "c/120069/fkg_tsukimi001": {
+      "ja": "うわあ。団長様見てください。お月様がとっても綺麗ですね。こんなロマンチックな夜に団長様と2人きり。あ。もしかしたらこの雰囲気で団長様とあんなこと。えと、えと、どうしよう。",
+      "zhCN": "呜哇！团长大人快看，月亮好美啊！这么浪漫的夜晚，只有我和团长大人两个人……啊，该不会在这种气氛下和团长大人做那种事……那、那个，怎么办呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_tsukimi001.mp3"
+    },
+    "c/120069/fkg_autumn001": {
+      "ja": "緑だった葉がこんなに鮮やかに色が変わるなんて。秋の紅葉ってなんだか魔法みたいです。私もいつか魔法の力でみんながあっと驚くような美しい景色が作れるようになりたいなあ。",
+      "zhCN": "原本绿油油的树叶竟然变得这么鲜艳，秋天的红叶简直就像魔法一样呢。我也好希望有一天能用魔法的力量，变出让大家惊叹的美景啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_autumn001.mp3"
+    },
+    "c/120069/fkg_halloween001": {
+      "ja": "今年のハロウィンでは魔法で飾り付けをしたりお菓子配りをしたいなって思ってるんですよね。そしたらきっと子供たちにも喜んでもらえると思うので。ああ、でももし失敗したら悪夢のハロウィンにどうしよう。",
+      "zhCN": "今年的万圣节，我想试着用魔法来做装饰和发糖果呢。那样的话孩子们肯定也会很开心的吧。啊，不过万一失败了，万圣节就要变成噩梦了，怎么办呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_halloween001.mp3"
+    },
+    "c/120069/fkg_winter001": {
+      "ja": "団長様が風邪を引かないように体が温まるおまじないをかけて差し上げますね。ほら寒くない、寒くない。どうですか?温まりましたか?実はこれ魔法じゃないですよ。本当におまじないなんです。",
+      "zhCN": "为了不让团长大人感冒，我给您施一个暖身小咒语吧。来，不冷不冷～怎么样，暖和起来了吗？其实这不是魔法，真的是小咒语哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_winter001.mp3"
+    },
+    "c/120069/fkg_holychristmas001": {
+      "ja": "団長様へのクリスマスプレゼントにマフラーを編んでみました。必死に練習したのでそれなりに上手にできてる自信があります。魔法なしでも上達できるって嬉しいですね。",
+      "zhCN": "我试着织了条围巾当做给团长大人的圣诞礼物！因为拼命练习过，所以对成品还挺有自信的呢。不用魔法也能有所进步，真开心呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_holychristmas001.mp3"
+    }
+  }
+}

@@ -1,0 +1,1676 @@
+{
+  "legacyHead": "5089538",
+  "legacyVersion": "0.4.80",
+  "gameSource": {
+    "size": 24896138,
+    "sha256": "b2dfb2c77ac51c07c429bd95a0e9be9eb4d3b06057f1f0e43104e3b2eca59eba"
+  },
+  "scripts": [
+    {
+      "name": "localize.js",
+      "sha256": "6fdad00da549817beadae6d0145a7e0c91635d1aab7a23e28c8f6eaeb3cf60dd"
+    },
+    {
+      "name": "background.js",
+      "sha256": "82c877feca93e8707c1978a3af93c0cf5d6f935259581ac2d28bd95968f50080"
+    },
+    {
+      "name": "catalog-reader.js",
+      "sha256": "6a49c108a225ffa5e15cdf1094da7761998c9c0ab084f4e98d07f775eb602f2b"
+    },
+    {
+      "name": "load-catalog.js",
+      "sha256": "058e0c369d6023ebaa5cb11a42aa77a7d565c2ee57acdd812a5859141b096ed9"
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "262febfb058cb50561209072ebaa1e7557bd9439fc5ec3319e08e1a72de59647"
+    },
+    {
+      "name": "translate-on-device.js",
+      "sha256": "5f4e54eacd85e907c3a1b6bee1d83b9bb13c2ebc507aff56ca9a916e49323327"
+    }
+  ],
+  "files": [
+    {
+      "path": "locales/zh-CN/character story/02618cefe7ac76374f6d0fcbcb5bcf4c.bin",
+      "size": 3017,
+      "sha256": "6be7575fccc1ca79f49be798baabd7c6194f500874cde553bc47692e12232101"
+    },
+    {
+      "path": "locales/zh-CN/character story/04c9132089005ef9c3b472be5acc608b.bin",
+      "size": 3921,
+      "sha256": "d2ef333b277a6455569b5376f18c5a3af4b52545f5524157a23e75489dd751c1"
+    },
+    {
+      "path": "locales/zh-CN/character story/05753d8ff1bc6fe27cffb7efc15a7157.bin",
+      "size": 4001,
+      "sha256": "4436666c7b3cc2672be4a01396a58b4070d0ee4634a064e552b43ac3fa44e120"
+    },
+    {
+      "path": "locales/zh-CN/character story/05e80843ff051a544752c4a7a9ca3b87.bin",
+      "size": 3697,
+      "sha256": "d0e62a97b4eeb5b89d165cded7e9d079e836f65e4dc34e8765ab22e0e53e1f89"
+    },
+    {
+      "path": "locales/zh-CN/character story/0789466255377a368b66171bc5114316.bin",
+      "size": 4278,
+      "sha256": "88e63c40131192aff799779de502f7c1cf2e3399a9e525e274965acaf1274723"
+    },
+    {
+      "path": "locales/zh-CN/character story/0977d08a5b2aa6e82d7e80e0a0008b9e.bin",
+      "size": 3769,
+      "sha256": "4ff4bab0acfcb0553972d8515aaa4d35b0692ac01d61a5d4fd9c914ff61fbcc9"
+    },
+    {
+      "path": "locales/zh-CN/character story/0a0812fe860feea2b375b67c8de6fefe.bin",
+      "size": 3784,
+      "sha256": "bdac771e498389bbffa7face247d4c6bcdd28c9489ce6f5a99ed2d3aa4d389a1"
+    },
+    {
+      "path": "locales/zh-CN/character story/0d979a70344c54302fe0e19f61cfee24.bin",
+      "size": 2765,
+      "sha256": "0ea4b196be8f233fa09a1681e233cc73e6f3749610e13aa9fe89b187e40ee564"
+    },
+    {
+      "path": "locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin",
+      "size": 4232,
+      "sha256": "99f3d00c5bcf344e1a487c72bde938222a72bef1372392d11caab6c598a5a65e"
+    },
+    {
+      "path": "locales/zh-CN/character story/0e633d46c891dc75e130c42476efc093.bin",
+      "size": 2302,
+      "sha256": "792d436071116c21bfbe8e403141281252dd567b60cff080b04485a418220c15"
+    },
+    {
+      "path": "locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin",
+      "size": 2738,
+      "sha256": "9c498bdf734a8dba13cc94f5a622fe2272ebc17c9f5f795b36dca56d4f34313c"
+    },
+    {
+      "path": "locales/zh-CN/character story/1255a2c45d19949b040e2b685b13a5a5.bin",
+      "size": 2240,
+      "sha256": "a9c6b5bdd5dcdef4d3a95a802d7c68fbe2656118794a354944a72c881d801719"
+    },
+    {
+      "path": "locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin",
+      "size": 4191,
+      "sha256": "6ec8127c72487af2e82d3ccdfa6fbade244a65c4dfd0bda4e4b3535b24a56519"
+    },
+    {
+      "path": "locales/zh-CN/character story/13f29ffd91bbde9a2f825db7e10ab49a.bin",
+      "size": 3258,
+      "sha256": "b8632361ac78d3dcf47ac3cc367587178d0e81afceca9897175acfcea5d89ef0"
+    },
+    {
+      "path": "locales/zh-CN/character story/148dc779a65f269349b3f1212955a79e.bin",
+      "size": 3975,
+      "sha256": "186ea6d6e5f66957622d179289f97834e9230456d576fb1e9df933c0a55cc633"
+    },
+    {
+      "path": "locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin",
+      "size": 526,
+      "sha256": "502dd5d076764e57bfa67910da02d4ff2a51aa08e72de8d518e76c871168217e"
+    },
+    {
+      "path": "locales/zh-CN/character story/17e13bb3f750a1ddaa1e73543977a455.bin",
+      "size": 2715,
+      "sha256": "52c618b965f0329397788fe832dfcf48df80aac34a11c856c24cc6b879643df8"
+    },
+    {
+      "path": "locales/zh-CN/character story/17f14356be1a8a8c74a5dbf496289529.bin",
+      "size": 2671,
+      "sha256": "292d985915ef2ca8b4386b44f157eda72f4725a5eead2423c6ae37d2ddca77a4"
+    },
+    {
+      "path": "locales/zh-CN/character story/1802b19dbd5dfe77ce8143b7f15821ff.bin",
+      "size": 1392,
+      "sha256": "a40de00ceb23c6d04f3bc9a930bb6eed6f5642a9bc718450c3ac003a78904b76"
+    },
+    {
+      "path": "locales/zh-CN/character story/18be03b1d9835dab15966f608060869d.bin",
+      "size": 2552,
+      "sha256": "ffdced930b74dcbe807c982b540b6858996fef8336efccd212d5ac86ddd2fcd8"
+    },
+    {
+      "path": "locales/zh-CN/character story/19125556e246869c626f563f98750533.bin",
+      "size": 2856,
+      "sha256": "e2654b4dfc1ab309a7d0494917db78296321ece409f98524334486f6fa979ad1"
+    },
+    {
+      "path": "locales/zh-CN/character story/1b24be4d76dd2574f73e90c637c31d47.bin",
+      "size": 2897,
+      "sha256": "ef958a0f662375ead3bd1336debb1dc3fde284e3863a509f7b24bcbb60c3d01b"
+    },
+    {
+      "path": "locales/zh-CN/character story/1be5bf50b294fe1a19d7c8834b618967.bin",
+      "size": 3176,
+      "sha256": "974eb831a58c5883ba965972c68953a7bc4ffbcf9875b2a16f5a8d1bcf7e82c8"
+    },
+    {
+      "path": "locales/zh-CN/character story/1c6e69533b4304e88897716472d0b8a8.bin",
+      "size": 2492,
+      "sha256": "e39c87ca5c09213db346d1c04e832a103d517ba4edd53391c508da73eaecd6b6"
+    },
+    {
+      "path": "locales/zh-CN/character story/1f9ce15e1b01b44a1c1545be2308f91f.bin",
+      "size": 3735,
+      "sha256": "ed7d7a1ae2d4d40168d01c62c1ab19c0486724777d3e75ef70f9e2b02bedf4f4"
+    },
+    {
+      "path": "locales/zh-CN/character story/202e60e169450dd426c18d777280fb33.bin",
+      "size": 3311,
+      "sha256": "2b7e7c34483122237c1670a6d1d67f1f288198a5568710c96f8274ba2b5c41dc"
+    },
+    {
+      "path": "locales/zh-CN/character story/212894f7b0b4f8b4c636322ccb8e91f5.bin",
+      "size": 2197,
+      "sha256": "d6f226d417e36abc311e763025f4cb4bb9903a92c33a73f2fa9d8087f6de8201"
+    },
+    {
+      "path": "locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin",
+      "size": 3634,
+      "sha256": "e190ee6dddba8efe20b43d6eccb01186bd4eab2617d60101fbfe7fd483c73945"
+    },
+    {
+      "path": "locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin",
+      "size": 2612,
+      "sha256": "2e5e05a8b6fe640339158b77a8563522b629c18e62dc9f7b67915b373a6f1fc4"
+    },
+    {
+      "path": "locales/zh-CN/character story/228cfd917dd9a44e6481743181404f9d.bin",
+      "size": 3304,
+      "sha256": "dcc56dba472d6ff6797e65d5d466f894ea6a8087a9ec9a584aed0e4cab674a59"
+    },
+    {
+      "path": "locales/zh-CN/character story/22961b6e5fc2e974d1451b9f33e4412c.bin",
+      "size": 3898,
+      "sha256": "c47880faa3a0d975744d1da157f6c148b63ede202ed9b847b07b9d4214dad247"
+    },
+    {
+      "path": "locales/zh-CN/character story/229da2bc1b3898354962f2b7abbd8fb7.bin",
+      "size": 4328,
+      "sha256": "6472310a5a750d18fddb46e9a8b58c355a4d0565ce15e4d1acb53cfb43cd54db"
+    },
+    {
+      "path": "locales/zh-CN/character story/23cf4cbc74e6b52275a7b0a9f84ac786.bin",
+      "size": 3390,
+      "sha256": "8761d6aa0f8393a24c145bbe79471e149fa6730cffa56df4674ccb0be47e760f"
+    },
+    {
+      "path": "locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin",
+      "size": 4507,
+      "sha256": "5aae0f7d51707e5fd653383ea8623c618a95b682bd3c1cd678c8f766390167d6"
+    },
+    {
+      "path": "locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin",
+      "size": 5028,
+      "sha256": "aa883d26fc2d7e02eef9a5699fae5505d76a92aeeb3b2f99db4bf7b11db27aa5"
+    },
+    {
+      "path": "locales/zh-CN/character story/28bf71d61c655d9d3c7a28e753d0dc0c.bin",
+      "size": 2486,
+      "sha256": "d0d8da629f82642a9ebe6c1402528a9b4eb8febbf284e67efb6b70775751bf7a"
+    },
+    {
+      "path": "locales/zh-CN/character story/29872b2f583e278cf2f3f4015fd0fc78.bin",
+      "size": 3028,
+      "sha256": "c1423564facbd8202b1f65dc7a743c92ba50b1efd460194f23823ef56e28b129"
+    },
+    {
+      "path": "locales/zh-CN/character story/2a60e01b1d9344a5c7cb9b0748c20b68.bin",
+      "size": 1032,
+      "sha256": "2b991ec4a9f1e2f4843fbee71d40143dba92f3e7c568f9ec9ce4a1951843b010"
+    },
+    {
+      "path": "locales/zh-CN/character story/2b4717c65d831ad2db7b3beb2367ace1.bin",
+      "size": 3940,
+      "sha256": "9e608ce29d268eb42097fa1de6eac6e1bedef7b349b5ab79562a8419b1e9d739"
+    },
+    {
+      "path": "locales/zh-CN/character story/2bebd1c15c3513e21199be275d6cb2a4.bin",
+      "size": 1032,
+      "sha256": "d49d62d0af5591d1eb2bba1c40ca2c5c35a6cf7af579914d84b04b10d6557005"
+    },
+    {
+      "path": "locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin",
+      "size": 4278,
+      "sha256": "9f2af7735038bb04e09ac6b8d0d71d82f11ca151d4218ed5f1ca3a5aa609cd82"
+    },
+    {
+      "path": "locales/zh-CN/character story/2c1386d40ec60105b2586cab63ca696a.bin",
+      "size": 526,
+      "sha256": "618e07cd24ed32c4db44ccfa9c54b90ff3eda9be401bee5e0a887f19dcc07c23"
+    },
+    {
+      "path": "locales/zh-CN/character story/2cbf8265c57197ef0a0c1dbc8ee36dc5.bin",
+      "size": 2836,
+      "sha256": "29e3f8da4a4c314905b0d56cba51178d476c307c4deeae64951412e6561b1915"
+    },
+    {
+      "path": "locales/zh-CN/character story/2d32923aa2b9affbb6448e257e567068.bin",
+      "size": 4248,
+      "sha256": "5722d721cc51437e734d40ab6c328880ed3fb0e4d9e43270e1a93a36b8cf22ca"
+    },
+    {
+      "path": "locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin",
+      "size": 3332,
+      "sha256": "00a84bb82e2c89b0bf5fe6a577a91669c7efcc0c4ca49933fba3e945ae2b476a"
+    },
+    {
+      "path": "locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin",
+      "size": 4166,
+      "sha256": "6003c1dd737128d4d9986e1003d1d0bcc7f0610131170116a8a37757d6ed2059"
+    },
+    {
+      "path": "locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin",
+      "size": 2695,
+      "sha256": "b687aa92c7beb58c517f4cb6ea274416906c6d9a7208bd49a92fca27b493ab85"
+    },
+    {
+      "path": "locales/zh-CN/character story/3371db79a28ecbde06190cc728a0c514.bin",
+      "size": 2954,
+      "sha256": "52e0fc30e088d8d5c8979fd5f6b5bdd3d0c0e648a917fb7afb69424d090e7c2d"
+    },
+    {
+      "path": "locales/zh-CN/character story/34b15ddf12207edc866de598cbdabacd.bin",
+      "size": 3438,
+      "sha256": "dac34383bf566c6cdfb111852c14dff8304654fb6003708f2b3f46eec88dae70"
+    },
+    {
+      "path": "locales/zh-CN/character story/34d30cd7245cc2a80d2998014c22c975.bin",
+      "size": 3882,
+      "sha256": "2059e5185288978c9908b430303bec8e6c7070b98f70ed15feb7941fdcafc966"
+    },
+    {
+      "path": "locales/zh-CN/character story/35b057a1e42f9cb22342ad9c15b802cb.bin",
+      "size": 3644,
+      "sha256": "aa9b36348bcbe98cbed1b53a1891a77e1be4464bbdce898db49572d1d6213b44"
+    },
+    {
+      "path": "locales/zh-CN/character story/386f9acd4a149ab933de5e7e5fe0a849.bin",
+      "size": 3432,
+      "sha256": "c665419d503023b55f9b5130c5e1fd7e3642366ccbf47de3691fcde4077b0a55"
+    },
+    {
+      "path": "locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin",
+      "size": 2456,
+      "sha256": "1549e96fb65137c848de7fa754599f400fe0145cb42205a0d352d6b322af0760"
+    },
+    {
+      "path": "locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin",
+      "size": 2417,
+      "sha256": "b83c05ee3c19c33baa169c64f35afe71e68834dd3e9cd93c9a68e01753db3387"
+    },
+    {
+      "path": "locales/zh-CN/character story/3900a60495bc112ff89f0797337eda3f.bin",
+      "size": 3311,
+      "sha256": "b197601242a6c7e9cf3f430c65c39fae86709e762ec02df988607f30d89fa113"
+    },
+    {
+      "path": "locales/zh-CN/character story/39a8d8972ce188614311d9ee85e5d37d.bin",
+      "size": 4389,
+      "sha256": "e99168748ae289eecea67dd5cec235f7898f75ec30159da67deedaf6b858c826"
+    },
+    {
+      "path": "locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin",
+      "size": 4166,
+      "sha256": "6003c1dd737128d4d9986e1003d1d0bcc7f0610131170116a8a37757d6ed2059"
+    },
+    {
+      "path": "locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin",
+      "size": 4749,
+      "sha256": "9b2974d109c32617b995dfac608cda7e3846bf551424f94a1208d6c41875aeed"
+    },
+    {
+      "path": "locales/zh-CN/character story/3a9d1c2f93aa9d2e68b3c3b74a374b9b.bin",
+      "size": 3190,
+      "sha256": "c73dde370728ae7e00641fb0faf1d1bb9e571fe186e5e885d27b7d78657759e8"
+    },
+    {
+      "path": "locales/zh-CN/character story/3a9fd78d4fde77e7affab208eb5b8103.bin",
+      "size": 4178,
+      "sha256": "d86540ae3541f8abce6bed6781236819cd19567efd477f41ccf54f23213357bd"
+    },
+    {
+      "path": "locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin",
+      "size": 2234,
+      "sha256": "5ee27f7a10b8035ca31ca07bfbb7ca82fd74e3ba5306a9cd06f7aa3d29474d9c"
+    },
+    {
+      "path": "locales/zh-CN/character story/3e1208ac8026e11e7f5dcf414259c7b8.bin",
+      "size": 3790,
+      "sha256": "a619d0c31dd4f43e5d3c15ed612d14fb97b84e38914528bce489faf6835d24bb"
+    },
+    {
+      "path": "locales/zh-CN/character story/3fb81a0b2d6ae7ccb6f5fda3ee29d9f3.bin",
+      "size": 2367,
+      "sha256": "634f43c266ed708b871123f29c8701108bc51d2062abae15267dd4dffba3555e"
+    },
+    {
+      "path": "locales/zh-CN/character story/40ec4be3ee7385be029420e0dcc8f900.bin",
+      "size": 4148,
+      "sha256": "9714173b810e05ba6462365e40314f69f1975f0fe122b53eed7019a3288a1f76"
+    },
+    {
+      "path": "locales/zh-CN/character story/41de130e0f78dca680de4fd1c1d7e646.bin",
+      "size": 4207,
+      "sha256": "fb70a8958f58dadcc13278ffab59a06a7b5e6fd2b62be4d2b42fa8217de66a86"
+    },
+    {
+      "path": "locales/zh-CN/character story/430b158819b981e4378f1f14795ea072.bin",
+      "size": 3914,
+      "sha256": "b0ee5ae205bc3ef8b161b988d2a9af151cde4f0f786149c0fe8eee177f70d560"
+    },
+    {
+      "path": "locales/zh-CN/character story/4337ca7032c3b33e5cd56302e6f25200.bin",
+      "size": 2983,
+      "sha256": "48d7095b0a19583066907318eed669962befdf18fffdbc68cb7bae7b12719eb8"
+    },
+    {
+      "path": "locales/zh-CN/character story/434fd5e5627979971271bb892c834912.bin",
+      "size": 1034,
+      "sha256": "abd518b0b65527a567aa34066579981173c78d0b1f116ecddf349ca9f7f73f01"
+    },
+    {
+      "path": "locales/zh-CN/character story/4544e448b7ddd12b0fcddf458819257e.bin",
+      "size": 3713,
+      "sha256": "7bd556681f46332dc8773d6263aa8151a9c5698ed764f81c096d52d5dc2ba5fd"
+    },
+    {
+      "path": "locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin",
+      "size": 2743,
+      "sha256": "e093bc30d72bc1963ae7c34de6ccdcde6dabccdbddcd6a0b019668a5d82c7f69"
+    },
+    {
+      "path": "locales/zh-CN/character story/4cba85f3fca500250371fe72bf597d0d.bin",
+      "size": 2810,
+      "sha256": "7bea8143251c3477c0e34c5674d80226f38febab7c404af500c4d7cb11b23968"
+    },
+    {
+      "path": "locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin",
+      "size": 4521,
+      "sha256": "51510d6a29e39ee52bc811cbbcf32be9e6cc027c53ad7b124d1d4612b2328402"
+    },
+    {
+      "path": "locales/zh-CN/character story/4fa9936f571741b47a54d3a89ee913c3.bin",
+      "size": 4741,
+      "sha256": "9cf5d874bd16ffb4a7a39ce2110e105a4b07ea4f0245ce64a5071483ad14c229"
+    },
+    {
+      "path": "locales/zh-CN/character story/520512fa55c42a2b66129082dac1ce07.bin",
+      "size": 2030,
+      "sha256": "d7bf895725787359c855610fbf10eb17dfa6901429a37942aeacdfa812fc842e"
+    },
+    {
+      "path": "locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin",
+      "size": 4415,
+      "sha256": "31675b8a2514c15c5542b30ce2171a5196e032162b6a1c3e4084f7885365002f"
+    },
+    {
+      "path": "locales/zh-CN/character story/53d7d59cbf35156fa897d1c211e4f4e2.bin",
+      "size": 3175,
+      "sha256": "582c8c737c914c74857cc4e2dbd84ef184c1c8d9469012f75576d92c4cdd4057"
+    },
+    {
+      "path": "locales/zh-CN/character story/5439dfef58b7eb4e3f9d23b3909cb9bf.bin",
+      "size": 2576,
+      "sha256": "579cc06935cdc16be2214364b619871ca2878967f1002c5512f53420577f8300"
+    },
+    {
+      "path": "locales/zh-CN/character story/553f55bf192e64024b98fe14f0280a32.bin",
+      "size": 2330,
+      "sha256": "1c88746106295c49d6aaaf6821b1d2339c8b978507dc13d260f57dd495f519b7"
+    },
+    {
+      "path": "locales/zh-CN/character story/56c9a6f89d0b5df99d58dd2425020aab.bin",
+      "size": 2500,
+      "sha256": "8fd2abb3b0efbafd50eb4506fdc090285c3b76c8900031e92769981e693ff48e"
+    },
+    {
+      "path": "locales/zh-CN/character story/571cd16565d790f2c61c7b57499d8e2b.bin",
+      "size": 2498,
+      "sha256": "4c3754f59ef54c12fba6dc5220ac3b580e172850d565798f8dd006269ea504ac"
+    },
+    {
+      "path": "locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin",
+      "size": 2577,
+      "sha256": "04ffe7b68af41c95b6e5b5010596e2dcff2079d288d03e0378fd4b8a24507191"
+    },
+    {
+      "path": "locales/zh-CN/character story/596befbd055559ec7c9facaf07765501.bin",
+      "size": 1821,
+      "sha256": "120372b6dab592a521c699b21093ae13811100d987f47dd8f6f69def6004c4fa"
+    },
+    {
+      "path": "locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin",
+      "size": 2681,
+      "sha256": "2c0a8e1bcc835a894ee10c8564fdab72afba492e79f5b4a60f3959110368a2a8"
+    },
+    {
+      "path": "locales/zh-CN/character story/5aaca14739575844d23f8191a72bfc5d.bin",
+      "size": 4060,
+      "sha256": "dc7d4b10b019f5d042f49f63497d791076160c60f4cc4e680385c0b7304ecf3b"
+    },
+    {
+      "path": "locales/zh-CN/character story/5b87cabf9ba25f9e8e327c289acad153.bin",
+      "size": 2663,
+      "sha256": "71a7ad84068266c072230e96e2b7231b1cb82502b5dc5549065452b6de6681e3"
+    },
+    {
+      "path": "locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin",
+      "size": 4987,
+      "sha256": "06dfda7d4038777047ad20852f357f39500d7682e2d8d386d0fdfe6e3b6f48cc"
+    },
+    {
+      "path": "locales/zh-CN/character story/5e47fa0214e8b604f5b8f3fbac361cae.bin",
+      "size": 3598,
+      "sha256": "78370988f02df1c7bc0d64a71a3fc0c6a06a2c7122aedc5bec2047ca989455df"
+    },
+    {
+      "path": "locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin",
+      "size": 3576,
+      "sha256": "3508a3ac32c63c1d9fa7cdddc1bd218002c93ce6c35418a48c1df941bc4315cf"
+    },
+    {
+      "path": "locales/zh-CN/character story/5fac1a8ab061ad1a4d99598ec5234f36.bin",
+      "size": 2936,
+      "sha256": "4d250e855982b08e716289b02a014bd03882b3c4a4afe1e81caa8da9a60e32a2"
+    },
+    {
+      "path": "locales/zh-CN/character story/62308e7a2ee2256f348943e981ec812b.bin",
+      "size": 3850,
+      "sha256": "9d5e6f0ec96ca52c45e6a5505c0e9a5cbf75f2875d0ea9f36743496ac40a2e59"
+    },
+    {
+      "path": "locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin",
+      "size": 3858,
+      "sha256": "fd957cb0e2f9d13e7899c08251a852c26a3f6a7558dddb13a08aba2ed825efc5"
+    },
+    {
+      "path": "locales/zh-CN/character story/63f3ff112156474a4eab53858a9cd1ab.bin",
+      "size": 3824,
+      "sha256": "7842b99e4915e0b9a910cac6602479c04c065b3e7a5c8d06601928ce6599a592"
+    },
+    {
+      "path": "locales/zh-CN/character story/64a7d84fd3f8f40e5861547a7ba1456c.bin",
+      "size": 2566,
+      "sha256": "3a2f65fb484664cc3bc5b9f2e8455636ac12112daa89c42effca69222de96570"
+    },
+    {
+      "path": "locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin",
+      "size": 2572,
+      "sha256": "73560ddd36cc38536401efc492cbb96151d9b48d2c12061775371559d6c9ab76"
+    },
+    {
+      "path": "locales/zh-CN/character story/687adb4f238fbb1b17b9cef7ffb04ca9.bin",
+      "size": 4005,
+      "sha256": "bf8f0119f2405d091a5b08d25c02486b4d478453a39000dba380920ffcaad3d2"
+    },
+    {
+      "path": "locales/zh-CN/character story/69d736c8e8231065aa6f0edc3cc23e3f.bin",
+      "size": 2817,
+      "sha256": "6e46d9d452a30b494ea2bf1325c9cce47229b72021343a756713455a96e38726"
+    },
+    {
+      "path": "locales/zh-CN/character story/6a859bf8c445a5599627f12e12cb5f43.bin",
+      "size": 2564,
+      "sha256": "b560e6c8de0995f0f46060ee547148a25942f8e480739fd454de098229f4d555"
+    },
+    {
+      "path": "locales/zh-CN/character story/6a9a706d63bae042d3d82db9adc29059.bin",
+      "size": 3185,
+      "sha256": "73bce9c11afb77e2db499b2346edc4fa4038c43dc1d795293412773bf82c707c"
+    },
+    {
+      "path": "locales/zh-CN/character story/6b2e7b148f75475b3488b9e6b7a05e22.bin",
+      "size": 4080,
+      "sha256": "40ba8a895f4ca740ed6ef72df6d7d565dc0e317ee7a4b9a847397300902b27ef"
+    },
+    {
+      "path": "locales/zh-CN/character story/6b4cdec69cd07649619a294b53d85805.bin",
+      "size": 1397,
+      "sha256": "fcfd656d53e26b1a20c3662e8926703968a416de3bb5bc5db5ce3f500cf1ff3d"
+    },
+    {
+      "path": "locales/zh-CN/character story/6d4d900a6aba6cef8ba6d7fc02cf85df.bin",
+      "size": 4204,
+      "sha256": "0848afb5db3c6cc7d8159a34db783af43b2bd2b6aafb3c1fe8e491c3251a51bc"
+    },
+    {
+      "path": "locales/zh-CN/character story/6df451010836ab2d589943b80cca1e95.bin",
+      "size": 3483,
+      "sha256": "0aab7db2b09a0878be4fa5d8624387a4774f883c46fe7fe3200fa71332ec3624"
+    },
+    {
+      "path": "locales/zh-CN/character story/6e69555b327cabf755b34470ca9ddb98.bin",
+      "size": 3995,
+      "sha256": "fd8fd5364caafddec0cfb0908b0ee906787b52f61ab24de301213c5c59797865"
+    },
+    {
+      "path": "locales/zh-CN/character story/6ed67ada01e072babd7e9f6e168d0a2e.bin",
+      "size": 1832,
+      "sha256": "cf8546544f790b2e48090ec5b0243ea37c07f3a244c53038b43aac2e35c5313b"
+    },
+    {
+      "path": "locales/zh-CN/character story/6f02d9720c28f2e25fe3c54d0f5654b8.bin",
+      "size": 503,
+      "sha256": "9a4a20a9db272a23c4b1208211d6811f30997c8d4de38935091f5f263407a6d7"
+    },
+    {
+      "path": "locales/zh-CN/character story/6fb9fee86b9f86358cf153010cc666cd.bin",
+      "size": 4047,
+      "sha256": "5f970923f3773d50999b99a55da19213d4f5232447498d8467949ea27155ac4d"
+    },
+    {
+      "path": "locales/zh-CN/character story/70edb07d8c4248dc64046be9c2b93325.bin",
+      "size": 3301,
+      "sha256": "8106cc7fa2b1f77e89935704f855fb31b9bb1fa0a4249f897a1d34c143e44590"
+    },
+    {
+      "path": "locales/zh-CN/character story/71fc8b4a14f926cc5fad5a7c7ff6aeaf.bin",
+      "size": 3478,
+      "sha256": "d3ec345c59a0b1ee7b0eee5c11538778b9edad8b7dbc6a4715b3cc3336ff623a"
+    },
+    {
+      "path": "locales/zh-CN/character story/76160e105b16c8d029192dfeb75764ca.bin",
+      "size": 3041,
+      "sha256": "294b15f57f4c90b5e7934b4f75efd801911a0f4c0051d4c3f2df3d0404896b95"
+    },
+    {
+      "path": "locales/zh-CN/character story/763a21492a8132ce3e5658a6d467bacf.bin",
+      "size": 3676,
+      "sha256": "3d2d84eca7fd9c0e956efbd620d3ca5a20a1e28e06f503929c40b8a5ee3adbc1"
+    },
+    {
+      "path": "locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin",
+      "size": 2704,
+      "sha256": "e0208f386e2b8625dd9ffc4f6959ae6945a70198814e2fdfd06181f84a9afa91"
+    },
+    {
+      "path": "locales/zh-CN/character story/77b642c9b9a1b1d179dc02fdb9ae2279.bin",
+      "size": 4560,
+      "sha256": "91c382431e69dc79fb1270debb0b240e30573022eecd9a70552e21dccc77ed46"
+    },
+    {
+      "path": "locales/zh-CN/character story/7a8ccbad613fd67c1964be908dc1d6b2.bin",
+      "size": 4554,
+      "sha256": "e195a0640be8e8f8e8cde53027b038929ca6a0ce3597d4e700145fb57cd0d3f2"
+    },
+    {
+      "path": "locales/zh-CN/character story/7aea2841e5f522b64c773448088eb759.bin",
+      "size": 2417,
+      "sha256": "5f237c481ec593b431c8f82377ffdc776ffe6d40c8ac9611821c5ce70f28c033"
+    },
+    {
+      "path": "locales/zh-CN/character story/7b4d2b5e90e3ead334bb62bdd4ac2719.bin",
+      "size": 4159,
+      "sha256": "fa6e341ce08818f41b08aa5f7346ef117de5fb33066c32af276d7683a1d41685"
+    },
+    {
+      "path": "locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin",
+      "size": 4196,
+      "sha256": "d9f04a2a833f0225429c35a4ede1712f58167b82b5f83e9a055990e59548f448"
+    },
+    {
+      "path": "locales/zh-CN/character story/7d7219a3420b0a5e5e2dfbcdd2763f2e.bin",
+      "size": 4269,
+      "sha256": "b8c2a98a5339c865462358c4c7235e85b087c7231255c63db5007349d1380631"
+    },
+    {
+      "path": "locales/zh-CN/character story/7e1a2c3d87a201cf20179fccefa3a981.bin",
+      "size": 2851,
+      "sha256": "69915d063f5fe7c0c2dcfe26ef85c7539f2bddd773e67a7b2a87551db4e4202a"
+    },
+    {
+      "path": "locales/zh-CN/character story/7f1765b934c7d9907e4d4a7f6e34d33a.bin",
+      "size": 4889,
+      "sha256": "0323c9ecf881ccb26c26a8bcaef15804eca494c61b315cb2e8541ff01ea940fe"
+    },
+    {
+      "path": "locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin",
+      "size": 4358,
+      "sha256": "50e0ca144ed23fe5bd5917c5e0d7d1c89a31332364fe93d2e50160a7d95bd53a"
+    },
+    {
+      "path": "locales/zh-CN/character story/80ab4bd6c00a2d45ea5090195a1aacf2.bin",
+      "size": 5928,
+      "sha256": "f4069bdc2117fafccb69fd59704d71acf7712273c16f05cfed0d6b08d3396984"
+    },
+    {
+      "path": "locales/zh-CN/character story/816024d9542c4a17c5096f0c0fd5ebf8.bin",
+      "size": 2528,
+      "sha256": "a02d88f469b9c7273506f6354c8625ca8e4de669295652d9f4280dc3aea299eb"
+    },
+    {
+      "path": "locales/zh-CN/character story/81fe043bbc89af1c2a4a823bc3ba7c7b.bin",
+      "size": 4004,
+      "sha256": "dddf8b98fc0b73079c1b71ee0d49596fe53c64acbcbe3e92f55fdf7dee45ed86"
+    },
+    {
+      "path": "locales/zh-CN/character story/8281908975623032bf8465933e562836.bin",
+      "size": 2612,
+      "sha256": "8e4d13518de7ebd6a93f912d9f40a0758b8adfd8dc902ba23f7cf62349fde5da"
+    },
+    {
+      "path": "locales/zh-CN/character story/828216e3ac829b79d6655cd222687ccf.bin",
+      "size": 520,
+      "sha256": "631590d843e16b831c514063e5fad806e35d64512f7c3e8656bd32f2278f2abe"
+    },
+    {
+      "path": "locales/zh-CN/character story/8419dc87023622d02d5e0987999adba7.bin",
+      "size": 1843,
+      "sha256": "c4e18120afc1650a2cb289228e4b7e27d68772f80864b2c9d900aa57a693e4d9"
+    },
+    {
+      "path": "locales/zh-CN/character story/867e42cdf9f5c12f34b42fac03e3d99c.bin",
+      "size": 2830,
+      "sha256": "3b4d8ff05b09520e1c8781d376a3259091db70d84ff1a77eeba8d6f3bbac7ca4"
+    },
+    {
+      "path": "locales/zh-CN/character story/87357a59b095f20e045a56c382d2b687.bin",
+      "size": 5170,
+      "sha256": "1a6ab81d3f2c53bbe2a184418a4bd66f46653167d83488ac57db586243da2d5b"
+    },
+    {
+      "path": "locales/zh-CN/character story/87a4e2e1101ca914f15b767a52464f80.bin",
+      "size": 3512,
+      "sha256": "2d2e564baf326c4caa83c33205749676f16be68c69ee6c7219f4afeb3b6cd777"
+    },
+    {
+      "path": "locales/zh-CN/character story/87d573a21a97e9cb81ff8c897647195d.bin",
+      "size": 3514,
+      "sha256": "b6e350a0141bbe9fb8e34cad43d6c6d0ff4a6a7bdf93fa4faf93cb2cbfefc631"
+    },
+    {
+      "path": "locales/zh-CN/character story/8b6795ac607f720e371a325db9acb0c9.bin",
+      "size": 2378,
+      "sha256": "34ef8142ef320d5f672c99107fa8c5fc6fa9517d542f3a756646b40be5d0050b"
+    },
+    {
+      "path": "locales/zh-CN/character story/8d43e216d64ca046dd1fa9bd7a33ce91.bin",
+      "size": 1612,
+      "sha256": "1b6035dbdfb04e97d6fad457414fcb7abb00cc2bd6d9f77f5b4ad216e8419b3d"
+    },
+    {
+      "path": "locales/zh-CN/character story/8e163f6452d6b2d11b610a20780f09b3.bin",
+      "size": 2650,
+      "sha256": "14261542d3d0a91af2d3d41241796649d8f4f37ff1d9d46a3c3980b5283ce0e8"
+    },
+    {
+      "path": "locales/zh-CN/character story/8eee36dab4e692e7131c9a1acf7feb43.bin",
+      "size": 2845,
+      "sha256": "0b4e9ef2c9ee81f5531cc2c49f75272d62c07ad57fe4fe914b8338bb6a0be8d8"
+    },
+    {
+      "path": "locales/zh-CN/character story/9057d0a541690730481cc7fa855d63c5.bin",
+      "size": 1396,
+      "sha256": "5cfb14826e9849cef5bd8a9e04eb7466a7de3f20116c77d82d946c0d7009ff1e"
+    },
+    {
+      "path": "locales/zh-CN/character story/9079b46480d07ef98a4e01392801772c.bin",
+      "size": 2522,
+      "sha256": "8493bfd21d0e8cc97abcc712c0c571b92b0d2b9b58c5b2fde19813fbbf726c91"
+    },
+    {
+      "path": "locales/zh-CN/character story/91a6a6fc6da069138109974bc800931c.bin",
+      "size": 1396,
+      "sha256": "5cfb14826e9849cef5bd8a9e04eb7466a7de3f20116c77d82d946c0d7009ff1e"
+    },
+    {
+      "path": "locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin",
+      "size": 3724,
+      "sha256": "87679e4e0be1974892d2ea9022ef8b9394e863c9bf74ae9239c80f18a210bd80"
+    },
+    {
+      "path": "locales/zh-CN/character story/93a81323d32db9931baa266ac4adfdc5.bin",
+      "size": 2967,
+      "sha256": "c3a220d6afdcb052a8db9eeaa61cdabe0fd57a7e2413cbcb66629472400f4f57"
+    },
+    {
+      "path": "locales/zh-CN/character story/94c316e7e147c9b51dcb115f6f0aa602.bin",
+      "size": 2853,
+      "sha256": "e860fc3642231d44421c595bd13d9785fea5e37bd0c22c72c840b5b1e9693d28"
+    },
+    {
+      "path": "locales/zh-CN/character story/95452a58ec8e7af04e42a36a267de2a9.bin",
+      "size": 1525,
+      "sha256": "fad20404c193f8ce6bbc27de9091a5b41820fecd44c68b74f3ab9f803dd148e1"
+    },
+    {
+      "path": "locales/zh-CN/character story/95f2adb2e557c92939663ca863fac780.bin",
+      "size": 2305,
+      "sha256": "c08667067a170aaadc6f646c0275c32c2b0db6395b660580c5a6d9a0d65ae58b"
+    },
+    {
+      "path": "locales/zh-CN/character story/97c64a02ed07a04553d24392a639cab9.bin",
+      "size": 3838,
+      "sha256": "5cba72ece9529e6f385aa20692cf6a7a810673b1c6e196f763b89ff118bc48b2"
+    },
+    {
+      "path": "locales/zh-CN/character story/98dbea870200c34143c727e0f011541d.bin",
+      "size": 3445,
+      "sha256": "ea7fa492c5d7ae4b9e19509e08b61c9d959434b0127e097e3e003c5d13a5b4ff"
+    },
+    {
+      "path": "locales/zh-CN/character story/9a4048a7babde5552f30ea4a1b4a873e.bin",
+      "size": 4046,
+      "sha256": "5a82102b2ef575ffcf0690b68f63261b08277d7633360a805e9929bcd5b9a8b0"
+    },
+    {
+      "path": "locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin",
+      "size": 4528,
+      "sha256": "0db1a4d9d95628f50a04efb440e39d1cead34fea29582a97dfe3227f3fad8ac9"
+    },
+    {
+      "path": "locales/zh-CN/character story/9afe69a11ce83a6dce592762bef7d5c8.bin",
+      "size": 1793,
+      "sha256": "0db67f2b1839bda4234abea9ba194640d09b4b830d862027db00ece9f272e711"
+    },
+    {
+      "path": "locales/zh-CN/character story/9b352dd4368751e9599c7346ad50bf2d.bin",
+      "size": 1394,
+      "sha256": "f6bf366606f671a9715c78b6d65e01fd67fc5675e43cf29348f02cfcd04d1cef"
+    },
+    {
+      "path": "locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin",
+      "size": 2682,
+      "sha256": "c62634710d7fa09fdb877913b4a8fd70324d8ee385e22f9dcf2c27cb4889c597"
+    },
+    {
+      "path": "locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin",
+      "size": 3874,
+      "sha256": "6772947bbe73c49c20c6e1d056b7c4e98c0acab6f2802511d15351cd49144f46"
+    },
+    {
+      "path": "locales/zh-CN/character story/9c0e65e54e3d403c8469847c3e85838f.bin",
+      "size": 1396,
+      "sha256": "116616af5cb8b2a3423fce353873eab08158c7578801aaf70ef6ae9f989d98e8"
+    },
+    {
+      "path": "locales/zh-CN/character story/9d6b05881f7b02093aaa40c6798450f0.bin",
+      "size": 3532,
+      "sha256": "62495a226c75cff2c5b3ab232c4c4bf8063023fd376aaae6cf9041d63f1a4e46"
+    },
+    {
+      "path": "locales/zh-CN/character story/9e494404e05492b7267f591f9065eee3.bin",
+      "size": 2835,
+      "sha256": "01352bec855f3ef7bc89a1d588fceec710e8fbc135d51032c0e2834127accffd"
+    },
+    {
+      "path": "locales/zh-CN/character story/9fa3e1c3ef5ace89dc05315b1338ac11.bin",
+      "size": 2550,
+      "sha256": "dc39c00aed3d8b28b00e87775a20480f4f2066e4ad08883feff4f028dc7a4e46"
+    },
+    {
+      "path": "locales/zh-CN/character story/a00f85d278f4fb6481ec6757e09f5935.bin",
+      "size": 2636,
+      "sha256": "5b7b1d80011a190dcbea8113ea59f0dc2a32cc1cf40ac9e8de3ff90941a81076"
+    },
+    {
+      "path": "locales/zh-CN/character story/a056439dcf8d746a2b00fa69e2ac9f28.bin",
+      "size": 2829,
+      "sha256": "5d917700195d02bd8f850944892cf2d7b526b971387702fc130e5737ab0796c8"
+    },
+    {
+      "path": "locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin",
+      "size": 2190,
+      "sha256": "cf440d2358d1925b5cfde049dd145ae01e4a5ac3cf397c8a0376e9837a1d6df8"
+    },
+    {
+      "path": "locales/zh-CN/character story/a0dda265b78176164743c0730f11ad53.bin",
+      "size": 5365,
+      "sha256": "34126da2eb0e3ea6c0c831a5a4e77d0fdc4d2d6da55205351a065a80508d8ed9"
+    },
+    {
+      "path": "locales/zh-CN/character story/a30277c9383935a26a80ac920233e562.bin",
+      "size": 2265,
+      "sha256": "1140466658821fb2655cbd14359f318d042cfe3cbd7d87bdbe0f7f416c6be7e2"
+    },
+    {
+      "path": "locales/zh-CN/character story/a54cc1f34833f3ca20ecca8d05788b9a.bin",
+      "size": 2032,
+      "sha256": "03319da3b25983968c5701505d0a835343f27ef78ed526d070bd8bc0c2a233dd"
+    },
+    {
+      "path": "locales/zh-CN/character story/a67e11434a54e86feaba6ff5cbd56a17.bin",
+      "size": 3834,
+      "sha256": "4070d7c2e5a2c8bbc5995f2d350bbd899068da6681be93b811250dbb02eb4534"
+    },
+    {
+      "path": "locales/zh-CN/character story/a84ea94097723811948a9ee730108c5b.bin",
+      "size": 549,
+      "sha256": "c81378ee5f6ff13fbcf04da70684dba6e4471a52be7fc1c2e84b9f35711568fe"
+    },
+    {
+      "path": "locales/zh-CN/character story/a9e4da2995b0b3937ec295aa8cf15b9e.bin",
+      "size": 3082,
+      "sha256": "b94ec88063e67e6132a2c81b778261e5e6a7a399c28f615d9c0426e9503dea1f"
+    },
+    {
+      "path": "locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin",
+      "size": 2254,
+      "sha256": "5f1a15119f97da7b48b1e22da354abda2fdf605b6d6d423d79bdb75783350cca"
+    },
+    {
+      "path": "locales/zh-CN/character story/ab89005d6558660889de226c67420c87.bin",
+      "size": 3904,
+      "sha256": "1a5f358676188bc58251171b0c86897fc92d244df09037840bc9ea72661a7f0f"
+    },
+    {
+      "path": "locales/zh-CN/character story/ac0a8950615dbb629766ce26e19bf176.bin",
+      "size": 4475,
+      "sha256": "8ac157051779069daaeef5592d0b2f559aaedb3d1457a0b7a9cc858d8066ae14"
+    },
+    {
+      "path": "locales/zh-CN/character story/aca79063a01f323afce695a27c8bf434.bin",
+      "size": 3046,
+      "sha256": "0d80a7c58849c4160c8980887241945cd9a473d404f9d203e59d7cba7627baaf"
+    },
+    {
+      "path": "locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin",
+      "size": 4003,
+      "sha256": "8fb65af19463e138e2157c9ba3599556ea26133b19701467581e0fa25780b961"
+    },
+    {
+      "path": "locales/zh-CN/character story/ad0f097e575b10cb6610ebfc4add9d9f.bin",
+      "size": 4017,
+      "sha256": "68a7cf31f281b8d7385413390af73e6a780c90fcb1bbcacbc8d105c98e89a83d"
+    },
+    {
+      "path": "locales/zh-CN/character story/b18ae1fe0a629f049498118539f7f537.bin",
+      "size": 3827,
+      "sha256": "25ac38e34485b22f90a6d35e64a947c86deda66ecdb7424c8986eafe668ec44e"
+    },
+    {
+      "path": "locales/zh-CN/character story/b2e18f249f5cba1bc3e55a20b1731a03.bin",
+      "size": 3175,
+      "sha256": "6d0d5d24eaced443be7d96d22df53876f443487bb8804beee49c35b7168945cd"
+    },
+    {
+      "path": "locales/zh-CN/character story/b41daa32a0090148f9de80d8197cd0c0.bin",
+      "size": 2721,
+      "sha256": "101e858337924345b1bce8eee8fdf40ffef815b16fe6bc57bb5e04338e3a9028"
+    },
+    {
+      "path": "locales/zh-CN/character story/b47a69e4db574082d745d6e5f52c91a9.bin",
+      "size": 2683,
+      "sha256": "5d920c7319325c053049c17f11f9078aaa605446b6b7feccd6f1e7f3fb68bab9"
+    },
+    {
+      "path": "locales/zh-CN/character story/b564166ff51d29797dc792dcb5a852d9.bin",
+      "size": 3415,
+      "sha256": "44d7cd8d4eca3744e39535b81c6f643d47c66ee125ccf8c5ebd05133778205f9"
+    },
+    {
+      "path": "locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin",
+      "size": 2314,
+      "sha256": "7345bc3713651591f253069a37f3b553a21f5a4131eb7b78889d676da6bbfa50"
+    },
+    {
+      "path": "locales/zh-CN/character story/b61783764cc25620ae9defda81269e8e.bin",
+      "size": 4153,
+      "sha256": "fe05e49215702d6026215955c9803a08108d7b9730356cf86e3241ce1392523a"
+    },
+    {
+      "path": "locales/zh-CN/character story/b70ebec93a53b811d40362fe2f24f095.bin",
+      "size": 5663,
+      "sha256": "bbee0b230990d2f368a7aa638767bd096564af79cca3723be6dc5132325c1049"
+    },
+    {
+      "path": "locales/zh-CN/character story/b7fb43d3b6aeb345625f66fc66f3a4f0.bin",
+      "size": 2506,
+      "sha256": "85aa805ee2c76e1e363b4308df2bc3bec466e50871b773441a7de542431815e1"
+    },
+    {
+      "path": "locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin",
+      "size": 4307,
+      "sha256": "c1f7daebbbfb6b8067807f79fe3b14198fd2ecdf63ed7332a91d49a68ddff2b6"
+    },
+    {
+      "path": "locales/zh-CN/character story/b9c5aad2ee105a15278c52c7cfca9841.bin",
+      "size": 2972,
+      "sha256": "cae820c78ca0c70abf1ce7f052e83d8c160ccb4a6734460a505d2596f8462f89"
+    },
+    {
+      "path": "locales/zh-CN/character story/bc47f338dc85900ed484280645ca7b35.bin",
+      "size": 4713,
+      "sha256": "a9d470b53ae53a7325407c647ca40f49e1edd05055efc087c0ad170d8981b719"
+    },
+    {
+      "path": "locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin",
+      "size": 4084,
+      "sha256": "969bff6c8b4a50dd44028c3e3e5edd848337694ad7826c7eddd0e7a78701add6"
+    },
+    {
+      "path": "locales/zh-CN/character story/bfcf4bd16f83bf14f7ca2d94cf7bf589.bin",
+      "size": 1394,
+      "sha256": "5bbe2cee7c78c84a543e96b5f36940ebdb91d874ea05080ab026a0f77b8631ca"
+    },
+    {
+      "path": "locales/zh-CN/character story/bff1f66130afb14d7eac662f879b2584.bin",
+      "size": 3870,
+      "sha256": "926fb33c869158bbc18caf246f516474ef545771a52a9b96baa1d207e15ab26a"
+    },
+    {
+      "path": "locales/zh-CN/character story/c2e5340d7ab19ed626ade3ffc354c8fe.bin",
+      "size": 2744,
+      "sha256": "4e9fa729cf921123b667e90f4cef0c18993eec179a29ff26ef02c0d745226b25"
+    },
+    {
+      "path": "locales/zh-CN/character story/c3f2bb2f8a2320391f70722acc2aa747.bin",
+      "size": 2453,
+      "sha256": "5276dcc8d80ab115ffd0038b40d909609b549d0dedd28fb5bc9d9b4b7a1ae454"
+    },
+    {
+      "path": "locales/zh-CN/character story/c5667936c1226d5cad2cf03b4f8bc270.bin",
+      "size": 3515,
+      "sha256": "734bcdee96df4fde2b41bb86bea270a7dfd639a53d07e551aba6cbe98e65c85e"
+    },
+    {
+      "path": "locales/zh-CN/character story/c63911cdef64072652b0ad43d9f3366b.bin",
+      "size": 2816,
+      "sha256": "07163738ffd5cd217d509c7fac556e23804ceefaec84dc1aa1b06ca91cfb7ebc"
+    },
+    {
+      "path": "locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin",
+      "size": 4012,
+      "sha256": "d9cb7b1097746199273ceefcb0e703d9e0714d55631d83e20814a19c6f2ee822"
+    },
+    {
+      "path": "locales/zh-CN/character story/c7c42b70c23b9ac2739f65ca4e65fbb8.bin",
+      "size": 4021,
+      "sha256": "70d941c517b3ad5734822039a02ced0817bbf9a962f8bb83f06d1b6a349389b8"
+    },
+    {
+      "path": "locales/zh-CN/character story/c83a220b1cad79c6ea3fce824421e723.bin",
+      "size": 3574,
+      "sha256": "774da0ec1e5463cc4581a65d74e60388f1bdf3595538096d5ef9f73f6ea77aee"
+    },
+    {
+      "path": "locales/zh-CN/character story/c99cea5ac2087dda1a2e1a5211c304c8.bin",
+      "size": 2137,
+      "sha256": "65410e1e006d499686abc4d36a296813d93eb653e7028dd4e9eec33bc6af4871"
+    },
+    {
+      "path": "locales/zh-CN/character story/c9c7a20ce1cf9a6afeeefff8b09422b4.bin",
+      "size": 2494,
+      "sha256": "43af0846615ac5452c8f7ac746f39d0bcb187ea6aafcd8cfdd2f50c35113bb3d"
+    },
+    {
+      "path": "locales/zh-CN/character story/cd8ef30784ea63e7dd13cc8f3562af54.bin",
+      "size": 3159,
+      "sha256": "9fcbe82b03bad324b9a7b0dd08494d59799ffa17982b243ddf361470cfa3e6ba"
+    },
+    {
+      "path": "locales/zh-CN/character story/cf0b0a08a0be0226d2ed56816d8053a0.bin",
+      "size": 2879,
+      "sha256": "f872f0cbf3bbdc416e8df1bc709be8f9e9b65ef69aff3ced1d9c215f71f89e3e"
+    },
+    {
+      "path": "locales/zh-CN/character story/cf7de4d469a93421b57d5bc8fe9238f4.bin",
+      "size": 4063,
+      "sha256": "d67ea6a7bed40cf2bf7f3ea440930adb91166a775ed46a8273448bde10f3ac17"
+    },
+    {
+      "path": "locales/zh-CN/character story/d13e7c42647f25a4d9a693a7a4375368.bin",
+      "size": 3329,
+      "sha256": "b48d4269b9d6830fdb3137102393b8f663d8fe9e43e9720d30d48d1e682db873"
+    },
+    {
+      "path": "locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin",
+      "size": 3920,
+      "sha256": "1c22802b61fe770424535c9d6474c55350601be2e9cb4c336de071bc1a614456"
+    },
+    {
+      "path": "locales/zh-CN/character story/d2307e8b0d9f6e82af1ab7e84518bbd1.bin",
+      "size": 3329,
+      "sha256": "6a1b745bd3c23d89e05d2f3ce15e0198180decc2e1387b3b2bd4a3d15da6f8d4"
+    },
+    {
+      "path": "locales/zh-CN/character story/d3ad1ffcbeb68129970222d4114f1a94.bin",
+      "size": 1083,
+      "sha256": "bdf70c2a07e5115b726466632748628fa0e1adac03b46b6b23838be9442ad0af"
+    },
+    {
+      "path": "locales/zh-CN/character story/d3d7b83cc8a7104867e495b2fbf4bbd7.bin",
+      "size": 5166,
+      "sha256": "3bc1f1f6e9eada47ea1b8826b47f25b49a91b396062ec48434e7af61a993e5a7"
+    },
+    {
+      "path": "locales/zh-CN/character story/d533ed26f02dbad1a411f9d58046950a.bin",
+      "size": 3014,
+      "sha256": "44ac8ef0cd9188687a9e1be80ae2353ba7349bccf51043f05f68dd465057637d"
+    },
+    {
+      "path": "locales/zh-CN/character story/d7394e40f007aab40288f4a1c6f432c4.bin",
+      "size": 1087,
+      "sha256": "b859e64233cf928762524abf27d760bcb078fe3d43001c9964b7ad657a8e213d"
+    },
+    {
+      "path": "locales/zh-CN/character story/d94da78c62511cc39d2360fe855b024e.bin",
+      "size": 3464,
+      "sha256": "bbad542faa32bb650527eeb26c477cf5528212d5c932f09a75ec392db09f8528"
+    },
+    {
+      "path": "locales/zh-CN/character story/d984951af56d0c5e071b00171e003b5e.bin",
+      "size": 2564,
+      "sha256": "9731172a65907b3c25b21525c236988f27d23e95aa167d2f5032f92062d4c5a7"
+    },
+    {
+      "path": "locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin",
+      "size": 2937,
+      "sha256": "118cdef29ab8fcba2e4c215efbe4ee4075e044be16406987aa3b81bc7d1aae22"
+    },
+    {
+      "path": "locales/zh-CN/character story/db807e41e4da4cbb579e41305ea707eb.bin",
+      "size": 1083,
+      "sha256": "57881f9e8b44929855252134d403300cea44cdc826e294468df62efa93dc7801"
+    },
+    {
+      "path": "locales/zh-CN/character story/dbf8137c5ef77978d6c6f12d5d43264f.bin",
+      "size": 3255,
+      "sha256": "2e0d309f4e7062b7709acc6dc94ae0076c177ce7bca006508688a43dc4bf5886"
+    },
+    {
+      "path": "locales/zh-CN/character story/dcc4e95ef9cd39ee255a8a1ca5597191.bin",
+      "size": 3607,
+      "sha256": "587e08ab5f628d4f0d6959855360e1e2c56565bcfb44b28a0ea11c9fc40e035b"
+    },
+    {
+      "path": "locales/zh-CN/character story/de46f69d2edacf50e31ed9e12cd36116.bin",
+      "size": 1336,
+      "sha256": "e8b8d4a021216f3de3bbe3c309799370ebed797601b56bd99f4c73219cdb5565"
+    },
+    {
+      "path": "locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin",
+      "size": 2189,
+      "sha256": "419b88d39aedbfe5b0d5d7dfd72a78cd242eb61f62837ef71382768deeff6c6c"
+    },
+    {
+      "path": "locales/zh-CN/character story/ded9bf661a685048cc852721c93187aa.bin",
+      "size": 498,
+      "sha256": "bcb36ee8dcc313a73465722a392b5b9589095d925b7d8fd9907e476858d9eb8d"
+    },
+    {
+      "path": "locales/zh-CN/character story/df4bd836ddd39ab67454572cf1011067.bin",
+      "size": 4871,
+      "sha256": "41efc611ebaaff847d45d3d3ec5373570ce7bb1f7acc472ceeecdf9e7d0def49"
+    },
+    {
+      "path": "locales/zh-CN/character story/e1e09d66cd03bc798471f8572676e7e5.bin",
+      "size": 3949,
+      "sha256": "aa0832cc799aa8d6f7a68d7b1f33e685b9fbcada00724a4cb8d0a6e6004dda79"
+    },
+    {
+      "path": "locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin",
+      "size": 2691,
+      "sha256": "53f9d774d67d408464ed79a46e4f64ecefa7dd1faf54a9f251f85fe44528e7b7"
+    },
+    {
+      "path": "locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin",
+      "size": 2460,
+      "sha256": "7e9f1156f5e8e4785551f9cd22c81ac0633ace65dd0d8d2cfd4ea73fa208c1aa"
+    },
+    {
+      "path": "locales/zh-CN/character story/e3027bcfc0439618c38ccf17842122b5.bin",
+      "size": 1719,
+      "sha256": "a38b81189255354109ac1aec85d6085fc81e0847b046ee8610eec3c6044f4c10"
+    },
+    {
+      "path": "locales/zh-CN/character story/e626bf5bd06458eec63b14c151724932.bin",
+      "size": 2208,
+      "sha256": "f4e38c633cec108c7e1052c70ae1d18356840c0ffaa162972f7e18b9f9a669c7"
+    },
+    {
+      "path": "locales/zh-CN/character story/e655728c116475f48347aceaa8f230d2.bin",
+      "size": 2642,
+      "sha256": "07ffbff149449ef0a752b13738f0872eee77a07e449181247ca101e551ae7f0d"
+    },
+    {
+      "path": "locales/zh-CN/character story/e7d5884f361c6c3f7506d67283ee7d2f.bin",
+      "size": 4117,
+      "sha256": "9683503b0600749061f21c36d663fe4003bd3feb5af79cb0d4719c144a9f4ca1"
+    },
+    {
+      "path": "locales/zh-CN/character story/e8540cd2f1edbbc57b260b1d5124407b.bin",
+      "size": 2764,
+      "sha256": "3d65bc65fc71afc49db8f4c1ed59402e879ff6eef8ab61c57ea277578cc49b3e"
+    },
+    {
+      "path": "locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin",
+      "size": 4690,
+      "sha256": "049ad3aef85fba220fc75cb2dc821b5fdc0395d189b965677adf45e95f309bf5"
+    },
+    {
+      "path": "locales/zh-CN/character story/eab3536d24bd18bf1beb450bab50f004.bin",
+      "size": 2405,
+      "sha256": "663648ff11f356aa6cbf4a8ea3fec0187ad5c879b0de67411fad24de7792d0c6"
+    },
+    {
+      "path": "locales/zh-CN/character story/ebe10023384ee90e28be2e2ae93a637c.bin",
+      "size": 4158,
+      "sha256": "cb44aef8d1996b1e5a859d6a12ac25827f556cf4987cb9caeb4dcb3bde34638d"
+    },
+    {
+      "path": "locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin",
+      "size": 3880,
+      "sha256": "90311e01db200341a138df7e7311ef653718b77fd04ab45250db37cc672548e2"
+    },
+    {
+      "path": "locales/zh-CN/character story/ed2a88d018a3ddf4e21a592579659f95.bin",
+      "size": 4784,
+      "sha256": "4a22e4d341b2cfc7b7fc4c944444b2843f1f78eff3c099ec3522506595415cb5"
+    },
+    {
+      "path": "locales/zh-CN/character story/eec4e0bc4a99541618bc33b4d3c19085.bin",
+      "size": 3025,
+      "sha256": "1ea08f28049bee62dd2000ed4d57301bc9678ce2a80b0c0d42c46eff6edac0e5"
+    },
+    {
+      "path": "locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin",
+      "size": 4166,
+      "sha256": "6003c1dd737128d4d9986e1003d1d0bcc7f0610131170116a8a37757d6ed2059"
+    },
+    {
+      "path": "locales/zh-CN/character story/f71239af0848a0cb96fd50113b06955c.bin",
+      "size": 3840,
+      "sha256": "66706df0d98c358e6e687c3c7b2708c66d37ddb56c3a2d8a87ea835891236fdb"
+    },
+    {
+      "path": "locales/zh-CN/character story/f8475c6cbd61aa7e99003c744cd060af.bin",
+      "size": 2033,
+      "sha256": "5c5a7837d870f7dfdc04c0d9fc2e06c81870e6ec66d6df92cdd5ff62cb3999cb"
+    },
+    {
+      "path": "locales/zh-CN/character story/f873074dd20d3c24a82c1f181f1def67.bin",
+      "size": 4212,
+      "sha256": "13cc33028906a91eb911aca5cc73e065cb10622b19739ad4d15b1372a60e6ffd"
+    },
+    {
+      "path": "locales/zh-CN/character story/f9557ce539f42cefa9e0dc8bfca41c2e.bin",
+      "size": 3183,
+      "sha256": "66555169ccb689d582424f19fa04a5486a951ff3926e862a89030f57c30e96fb"
+    },
+    {
+      "path": "locales/zh-CN/character story/fa2bf7d857837dc94c2e65c1852c2c8f.bin",
+      "size": 2040,
+      "sha256": "3f444cb39413e6479925ee690a359b7afb52a7cbb97f2d9fb659bec6c87bd634"
+    },
+    {
+      "path": "locales/zh-CN/character story/fac87bbd9f7830d24a2e51f9bc89a580.bin",
+      "size": 2619,
+      "sha256": "453ec022f498f7c0b00bfdf87835918cb2946789d024df03e36e823134d5cf46"
+    },
+    {
+      "path": "locales/zh-CN/character story/fcb6b73f8e23d1763b8a41845dcfd3fe.bin",
+      "size": 3694,
+      "sha256": "1d371df743ede314b2236bb86aa4654ad456adaed3861d46e0473ed455a6034a"
+    },
+    {
+      "path": "locales/zh-CN/character story/fd3beb8d2f2e2aa2eac2ddc88940ceff.bin",
+      "size": 2086,
+      "sha256": "cbdd8a1a5dd2d2b9fc519f50e174e18b1ee63e6f9667263cfc64cc32a9c3e50a"
+    },
+    {
+      "path": "locales/zh-CN/character story/fd55374fa9ce8e8e5acc9bda476633e2.bin",
+      "size": 3946,
+      "sha256": "91d61e4ef6a659df38d3fc199c9dc450ddb7f24420d4353ccf1167db9768dea5"
+    },
+    {
+      "path": "locales/zh-CN/characters/gojiaoi-four-panel.json",
+      "size": 988,
+      "sha256": "5b277c1a8bff710bd55f1cce81660901e193749a9dc2756a2a576e69c8044145"
+    },
+    {
+      "path": "locales/zh-CN/characters/gojiaoi-summer.json",
+      "size": 8195,
+      "sha256": "da4be4e43baffd80bb4689a66b91fe20f0ecb0bb966cc5b4931db019df337e8b"
+    },
+    {
+      "path": "locales/zh-CN/characters/gojiaoi.json",
+      "size": 19309,
+      "sha256": "a39bc05b545a42926d565e6530b959b1a3b5ce347c06e328cd9eea07916700c0"
+    },
+    {
+      "path": "locales/zh-CN/characters/gold-medal.json",
+      "size": 20876,
+      "sha256": "6e92d825071a34bb2269fadcdd749594ae84031119bb7f8cb89e0a16578ef88e"
+    },
+    {
+      "path": "locales/zh-CN/characters/heliotrope-halloween.json",
+      "size": 9033,
+      "sha256": "d561aecbe2d41999116fdb8070a9ea521bfbae4cd72b68234b9a57e39e76cc09"
+    },
+    {
+      "path": "locales/zh-CN/characters/heliotrope-parallel-academy.json",
+      "size": 11169,
+      "sha256": "c5409cb8516063cb84557dd6015f44ad2e44ce81e8d34cb64c4687dd1288a2f8"
+    },
+    {
+      "path": "locales/zh-CN/characters/heliotrope-yukata.json",
+      "size": 8689,
+      "sha256": "7cf04516d66d0c6b4979d062984d71a4003c0db8ed5365e93e2e48338208ae16"
+    },
+    {
+      "path": "locales/zh-CN/characters/heliotrope.json",
+      "size": 7692,
+      "sha256": "d3f8dd1691cadb1e6b6dbd3b213db2398b7464692e31cd5b541b1bf4d8ec03d7"
+    },
+    {
+      "path": "locales/zh-CN/characters/himekaiu.json",
+      "size": 17778,
+      "sha256": "89c9034c7b54f8e757f0181e037aab52816de280edf1dae088ca4f559984b9b7"
+    },
+    {
+      "path": "locales/zh-CN/characters/juzudama-new-year.json",
+      "size": 10387,
+      "sha256": "2271fddb38efd8aae968217114bac96401e5bc2c0f29a68174e20f8754a64f03"
+    },
+    {
+      "path": "locales/zh-CN/characters/juzudama-parallel-messiah.json",
+      "size": 10769,
+      "sha256": "61b26d6bfb247091e07208ddeb2c804addebb9fb2f5f8f4c6d814c9cb0971c0c"
+    },
+    {
+      "path": "locales/zh-CN/characters/juzudama-valentine.json",
+      "size": 8401,
+      "sha256": "7a25551f6e8e4e107683588c6feda52e91f0480fa240a8fb1cc738641f1917aa"
+    },
+    {
+      "path": "locales/zh-CN/characters/juzudama.json",
+      "size": 8671,
+      "sha256": "ef808c64a112f620407d1425361cba5e066d1c0b72d8a7eb1aa8fe7648197893"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-blue-gold.json",
+      "size": 1758,
+      "sha256": "f4c77436cbdb75c72ff843cb8e398d078e92768a505377d6dc6b6154a6e11223"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-blue.json",
+      "size": 1734,
+      "sha256": "5b7b0d6c822b6d112c9d573a4b36f4b197905ef583cb38b6e32f44dafa36c65f"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-dress-up-purple.json",
+      "size": 1686,
+      "sha256": "0cb9cca440424b55deab3219d7af802515cde2840ff4ee8d8f908366a1364f2a"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-meeting-blue.json",
+      "size": 1666,
+      "sha256": "b6483a35262af6563926e4fad136fb69f7d18b96ebb0f79235c2c0d4cfdff95b"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-outing-red.json",
+      "size": 1700,
+      "sha256": "4cb76e9782af7a3ed1dc7df51ea5a5f71141d4ea9e08d593764831a3ddc49100"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-purple-gold.json",
+      "size": 1758,
+      "sha256": "87a3175481e4ba00f975f39fb509c3ed508e45001c7abf50da0b2acdc30a40e9"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-purple.json",
+      "size": 1725,
+      "sha256": "d25c301af11790a7aa8cc364f597b084675daf141d2aa48911499a2402426578"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-red-gold.json",
+      "size": 1758,
+      "sha256": "7d58e62c1745358bf6a04fee45c9a749c352f68ff1a70459e8d0befb4b56eddf"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-red.json",
+      "size": 1722,
+      "sha256": "cf3f3253ce32dae612ecb4554bea2ebe37a9bd57c4ca6611bc43649451846fe3"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-welcome-yellow.json",
+      "size": 1656,
+      "sha256": "7a2681ecf3a86eab115cbb728a756eceb4090116f607f86dc375c15c6a58fc0f"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-yellow-gold.json",
+      "size": 1758,
+      "sha256": "873a46310287888e0dce9bf7b9144b88208c973538abf97478a71b7f5a8e5812"
+    },
+    {
+      "path": "locales/zh-CN/characters/nae-yellow.json",
+      "size": 1725,
+      "sha256": "7cf7963ae9c15d016eb9760e3c015dd8bbb08cd15fca64c431db0999a22fd81f"
+    },
+    {
+      "path": "locales/zh-CN/characters/nazuna-assistant.json",
+      "size": 2082,
+      "sha256": "a7df5539dcc1c58bebb1ddabdd968cd93dad7df63c9d661ce73d253242d6edfe"
+    },
+    {
+      "path": "locales/zh-CN/characters/nerine-christmas.json",
+      "size": 9284,
+      "sha256": "1124b48a0f41b8c814cc5620b278f73601675f9bba625a64d8c1d9de03aaeebc"
+    },
+    {
+      "path": "locales/zh-CN/characters/nerine-four-panel.json",
+      "size": 3534,
+      "sha256": "28bf74cce9c784b63142c6197df1267eb96d99ca2ddc440fc08a3fb439940514"
+    },
+    {
+      "path": "locales/zh-CN/characters/nerine-june-bride.json",
+      "size": 9716,
+      "sha256": "52ac059b75b3f38ad5f6f8db1c8c91ed8f39cc404178820a33d1a64c5f9a3637"
+    },
+    {
+      "path": "locales/zh-CN/characters/nerine.json",
+      "size": 8225,
+      "sha256": "b8712d597b19174836d91838b4204ecdbb9663a99dd42338e4e12f32fe4906b6"
+    },
+    {
+      "path": "locales/zh-CN/characters/nishikigi-hot-spring-yukata.json",
+      "size": 8628,
+      "sha256": "841489d335a0d12e5ebd8e6aaec194633c6329955747dc1cef101372a6a0932c"
+    },
+    {
+      "path": "locales/zh-CN/characters/nishikigi.json",
+      "size": 7073,
+      "sha256": "e22260b2910c45e532689df7351c8256cd4ed962bbae05c44921de15f07374a5"
+    },
+    {
+      "path": "locales/zh-CN/characters/paddington.json",
+      "size": 1797,
+      "sha256": "ce7e510f011730c801eaf18085536ae6b65ae746b8e82df4805dfb97cc791984"
+    },
+    {
+      "path": "locales/zh-CN/characters/ringo-june-bride.json",
+      "size": 9883,
+      "sha256": "70dd025b5333cbac05a519f81c6afcaf00a3d01001cfcca5121c08aaf20e04cf"
+    },
+    {
+      "path": "locales/zh-CN/characters/ringo-tanabata.json",
+      "size": 9611,
+      "sha256": "eda6c3efda009f513d4ddaa422e1ff3a806c1a821342c38ded390056b5105432"
+    },
+    {
+      "path": "locales/zh-CN/characters/ringo.json",
+      "size": 8689,
+      "sha256": "ac6e73a092ea8cccf308030ef9234f2c2672d903215a3f32628dc9b602fe9d12"
+    },
+    {
+      "path": "locales/zh-CN/characters/soramame.json",
+      "size": 23477,
+      "sha256": "f92f97150f4accaf4ef08215e8814c141f0ae857509b7c5d5f456646a5637615"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-dreaming-new-star.json",
+      "size": 11515,
+      "sha256": "11ffd248fd8f68c33709265abe8cbfec82d17334e03cc6f40d2ac50073dc3bde"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-four-panel.json",
+      "size": 4576,
+      "sha256": "b1698a008f92e0bdc66409a5dca0007f5421cf95e4c79df771a09b2d69c4d23c"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-june-bride.json",
+      "size": 11079,
+      "sha256": "d673537363bde01d05302916094ea73b1c3ba79dc06016c430b2c4021dd4c9dd"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-parallel-academy.json",
+      "size": 11404,
+      "sha256": "dc4ee6a9d1eaa056d6edae9c1b33ec60622a7a5e9922c773da7f7473a4022b4a"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-tree-of-life.json",
+      "size": 11826,
+      "sha256": "1514c1cf2753c7ae61bf69724e5b052eb548ddc7675329d6757fd93cf1bb37f0"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-watchful-swimsuit.json",
+      "size": 11283,
+      "sha256": "a05308e5ac9119b176004329487c55edf8a3c3c31d9f2a14541a588eb3edac01"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella-watchful-waitress.json",
+      "size": 12092,
+      "sha256": "5d4efcb9277fe929ccc147832bde703954cad0a39df2e95f7a62191546b2b7c1"
+    },
+    {
+      "path": "locales/zh-CN/characters/stella.json",
+      "size": 8727,
+      "sha256": "808d8f38f230d949ece6226f297c8f43c49dabe8cdf6c766cf8568379cd95b5c"
+    },
+    {
+      "path": "locales/zh-CN/characters/tetrastigma-magical-flower.json",
+      "size": 21233,
+      "sha256": "99994286abec96292719daca2d1fb394aeb9680a20f3a836a6f7b93bfa39f7f1"
+    },
+    {
+      "path": "locales/zh-CN/characters/tetrastigma.json",
+      "size": 19859,
+      "sha256": "f3495c75f72fc5d372ca15475e12496a7d30cc98cdbcc4182000105a6de5b7ab"
+    },
+    {
+      "path": "locales/zh-CN/characters/torikabuto-captivate-captain.json",
+      "size": 3063,
+      "sha256": "4a4e8f914d103508524dd5f3055de2290771056e1f5ede96478abe5d878c8199"
+    },
+    {
+      "path": "locales/zh-CN/characters/torikabuto-heavenly-lady.json",
+      "size": 15224,
+      "sha256": "fb10de2a7962cd8f4d41f0dda6bd61aaeac4c2404835babf1b9f36acfaa739b5"
+    },
+    {
+      "path": "locales/zh-CN/characters/torikabuto-june-bride.json",
+      "size": 22248,
+      "sha256": "7cfb0c1b92221e8680e0871150b513d479e364f8a91f81c1241d9dff781fc37f"
+    },
+    {
+      "path": "locales/zh-CN/characters/torikabuto-nurse.json",
+      "size": 1034,
+      "sha256": "3c6b1e405431a7feac98fc2c137f5b5639590fece900125a527c40ad05c05b7a"
+    },
+    {
+      "path": "locales/zh-CN/characters/torikabuto.json",
+      "size": 16717,
+      "sha256": "e01b9690036b8468c09f9c8b60d5f50d48f9c90b911eece27f2d42d0a8fb581f"
+    },
+    {
+      "path": "locales/zh-CN/characters/usagigoke-swimsuit-alternate.json",
+      "size": 3484,
+      "sha256": "febcad939ed601f90abb43b28ee1be8818d8e82763f0433800ce015449e20e05"
+    },
+    {
+      "path": "locales/zh-CN/characters/usagigoke-swimsuit.json",
+      "size": 11412,
+      "sha256": "f63e171093e1620a1d3f5b6ab58b2c7f2d345e01fe2b6cf2de8dd120886b6cb6"
+    },
+    {
+      "path": "locales/zh-CN/characters/usagigoke.json",
+      "size": 11162,
+      "sha256": "34389107153665d9376b0d081a01ddb7f83323ee91b0dcf65b59dab9503f9c3a"
+    },
+    {
+      "path": "locales/zh-CN/main and event story/0ba8a17bfede3689e760cd538d32ecfd.bin",
+      "size": 3680,
+      "sha256": "3ba221f18733ae236c13ffe92459199a342c977ed2f952de0b6c98995b12208b"
+    },
+    {
+      "path": "locales/zh-CN/main and event story/297ae15225e3869c4fedee1db7f4fa45.bin",
+      "size": 3784,
+      "sha256": "c2897a4255048121a2bf387d5ecb99d87ba61a674d8dd9b01ec559f43ebc26af"
+    },
+    {
+      "path": "locales/zh-CN/main and event story/5530935a8196c125c747568b48bb0675.bin",
+      "size": 3451,
+      "sha256": "6c886f8b665e965e3a5202e7ea7c6f5f102865bf4225848cb60e2948e93accaf"
+    },
+    {
+      "path": "locales/zh-CN/main and event story/fd7fd11176557571b71331030ebd4955.bin",
+      "size": 3493,
+      "sha256": "6993781ff8477fa0b0036bae9430b4879da1a59d5196f71bdfe812b71255f79b"
+    },
+    {
+      "path": "locales/zh-CN/skills/battle-skill-templates.json",
+      "size": 11412,
+      "sha256": "4394b49720c0792a070a3adac7acaf922eee3c95850e9a0d6d1462515fe98e58"
+    },
+    {
+      "path": "locales/zh-CN/skills/character-ability-keywords.json",
+      "size": 11257,
+      "sha256": "e8f8fb657171774f93731da0e6fc7bf4cbd6667107494d39a61f4d6e7cdb29f7"
+    },
+    {
+      "path": "locales/zh-CN/skills/flower-memory-abilities.json",
+      "size": 140041,
+      "sha256": "e23e230cec6c348038f1080e51e842e67ccd3182bb12720f88670da8d98db6b7"
+    },
+    {
+      "path": "locales/zh-CN/skills/stella-keyword-help.json",
+      "size": 12772,
+      "sha256": "e9d2150d559c3ace3ae00f3088bb564a7284b4e443e42f54d35709babc2a36d0"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/additional-menus.json",
+      "size": 7983,
+      "sha256": "aead09d648ab069707178a095559f8cac98ceb14eac244571ed61b1cfe945471"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/assistant-characters.json",
+      "size": 7541,
+      "sha256": "a4028e8e37f792babefc8823209754fef059378298a19f0e964bf26ab55b97ca"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/character-gifts.json",
+      "size": 6561,
+      "sha256": "a4dadf79a625edc64af6bf6f7917a0788d87cc2a6e13e81c3ea61209fe725351"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/character-menu.json",
+      "size": 4624,
+      "sha256": "b24b7efba4144ffcc902febf63fbd81df2190a723d53df8b5fee62ee95e0989a"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/character-voice-ui.json",
+      "size": 4721,
+      "sha256": "52de0f8d3591360ecc7443f78260e615b7c29523cbfa08619a86885a40a3248b"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/collab-event-2026.json",
+      "size": 1696,
+      "sha256": "0aaefd52b72ce2832793d9e6816dda9b94c73e2fa42b35bad9ef2aa3d56ac80f"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/equipment-enchant.json",
+      "size": 4836,
+      "sha256": "06450ac0e94195417361b91aee4e27de1aaf010ff76bd90d8241dc653d4175bf"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/equipment-menu.json",
+      "size": 1820,
+      "sha256": "2b3ded0ec7485c138490957d860de07524a7df67cfa825bcbbe7a6e93bf145f6"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/exchange-item-sources.json",
+      "size": 9868,
+      "sha256": "c33221a5eb7cb48f594369ffd696884d0dedb102310da4c11f699bfb769e2290"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/flower-memory-cards.json",
+      "size": 179082,
+      "sha256": "0f915686add4ea1f8f7c4dfbb37405aa5a0f74b556482d768b334a5e4584693d"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/flower-memory-ui.json",
+      "size": 12772,
+      "sha256": "a13fe5e0ef5b2ecc3b5f92a276b7c1bfa0d9659a8d8f3bedee5f7b2168c3ed0c"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/gacha-seed-and-ticket.json",
+      "size": 47293,
+      "sha256": "47a9d03dad1b5b6022161f3911e83383b1923eaf280e37e7fc9f296906014398"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/general-menus.json",
+      "size": 57885,
+      "sha256": "17ebe70d52d9fc609a42aa53a6d896f6618553c2986f6c0315b77d9a516d387e"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/interface.json",
+      "size": 240187,
+      "sha256": "89380697d844f3666e4f924cbb5ac316ecfe3f6b81a36a592aaef3d485cc86c1"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/item-catalog.json",
+      "size": 829098,
+      "sha256": "d93853d7e700857c6fe92d14d430db114efb0d2579105b34833841e4bd4d0de8"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/item-dialogs.json",
+      "size": 46543,
+      "sha256": "aa48e54abcf744683cf5206fd285453cdef6b5c7939e75cea0574d7e61a7ee2c"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/item-exchanges.json",
+      "size": 28086,
+      "sha256": "a82ddcec06e375db6498051cc23ccc187b3549c69f88b417a9e6ffee8c66ded7"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/layout.json",
+      "size": 62165,
+      "sha256": "e6c0185dc64c27d30eb7db15a2a0d971801b12804d2fdcf24083a4107f2b37e5"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/leader-card.json",
+      "size": 78472,
+      "sha256": "116ff399ce66f44d1ab4c7fd7d86b986047d4a3a5e611ee6ed30edc2ab5f4e22"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/loading-tips.json",
+      "size": 19126,
+      "sha256": "6efa2c88692b09dad2585b34f147f2898a32a74f1eff548d672b21b0ce1faaef"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/material-details.json",
+      "size": 4607,
+      "sha256": "3b1fc4106780104bc3618492de3c36e27cc307b8fc9a0d294895e639a1169508"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/material-storage.json",
+      "size": 14783,
+      "sha256": "e05a6516e2cf5b601ac54df0a67fb7d37b2a9b65469d693f1bbed7b9afb522b9"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/missions.json",
+      "size": 32309,
+      "sha256": "a3a71b8e258e74767d493d6e99e7b932310d105892c94ed22375afd4043af032"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/navigation-help.json",
+      "size": 122677,
+      "sha256": "5f3eb81b4095ed96234ec9210d2274d0140f67ba751f4436919654ae2abc8fce"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/skin-and-packs.json",
+      "size": 3786,
+      "sha256": "c23b81b707b99fd60372a73248084e79eb62a0b39f83b5ed2929ccc03be9246a"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/whale-cruiser.json",
+      "size": 11208,
+      "sha256": "fa22a74bc7462c2f7d24b1c06d29f0614846a14ada474b609f0f70c23a210fe7"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/workroom-items.json",
+      "size": 21272,
+      "sha256": "d2164b904322a497e74c05c67437bf8b684521838070efeb1a65549a6930d1a7"
+    },
+    {
+      "path": "locales/zh-CN/ui and others/world-search.json",
+      "size": 7743,
+      "sha256": "2fae6b1a28d75d937dc1716e3556c7e929f414e97661634d11e6f92ae62d4fce"
+    }
+  ]
+}
