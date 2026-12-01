@@ -1,0 +1,235 @@
+{
+  "characterVersion": "薏苡［平行弥赛亚］",
+  "voices": {
+    "c/103515/fkg_winter001": {
+      "ja": "寒さはもうあまり感じませんね。でも、お鍋の温かさにほっとすることは変わりません。そのお大根、まだ味が染みていないのでは？ 私のと取り替えてあげますから。さあさあ。",
+      "zhCN": "我已经不怎么觉得冷了。不过，吃到一锅热乎乎的炖菜，心里还是会暖起来。你那块白萝卜还没入味吧？我把我的换给你。来，拿着吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_winter001.mp3"
+    },
+    "c/103515/fkg_gachaget": {
+      "ja": "新たな時代、異なる世界。求められるままに受け入れましょう。私は無心の神。皆さんも存分に願ってください。私が全て叶えて差し上げます。",
+      "zhCN": "新的时代，异样的世界。既有此求，我便接受。我是心无私念的神明。诸位尽管许愿，我会一一为你们实现。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_gachaget.mp3"
+    },
+    "c/103515/fkg_battlestart001": {
+      "ja": "静まりたまえ。",
+      "zhCN": "静下来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_battlestart001.mp3"
+    },
+    "c/103515/fkg_generalvoice001": {
+      "ja": "良い行いですね。",
+      "zhCN": "真是善举。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_generalvoice001.mp3"
+    },
+    "c/103515/fkg_normalattack001": {
+      "ja": "神罰を。",
+      "zhCN": "降下神罚。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_normalattack001.mp3"
+    },
+    "c/103515/fkg_generalvoice003": {
+      "ja": "辛いことがあったのですね。よしよし。",
+      "zhCN": "你遇上伤心事了啊。乖，乖。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_generalvoice003.mp3"
+    },
+    "c/103515/fkg_skillattack001": {
+      "ja": "汝、悔い改めよ。拘束解放。",
+      "zhCN": "忏悔吧。解除束缚。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_skillattack001.mp3"
+    },
+    "c/103515/fkg_generalvoice002": {
+      "ja": "お仕置きしないといけませんね。",
+      "zhCN": "看来得惩罚你一下呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_generalvoice002.mp3"
+    },
+    "c/103515/fkg_damage001": {
+      "ja": "痛みなど、すでに……",
+      "zhCN": "区区疼痛，早已……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_damage001.mp3"
+    },
+    "c/103515/fkg_damagetrap001": {
+      "ja": "すぐに治癒します。",
+      "zhCN": "马上就能治好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_damagetrap001.mp3"
+    },
+    "c/103515/fkg_dead001": {
+      "ja": "私は死にません。何度でも蘇ります。",
+      "zhCN": "我不会死。无论多少次，我都会复生。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_dead001.mp3"
+    },
+    "c/103515/fkg_generalvoice004": {
+      "ja": "よしよし。いい子いい子。",
+      "zhCN": "乖，乖。真是好孩子。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_generalvoice004.mp3"
+    },
+    "c/103515/fkg_victory001": {
+      "ja": "無事ですか？",
+      "zhCN": "你们都平安吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_victory001.mp3"
+    },
+    "c/103515/fkg_bootmypagetalk001": {
+      "ja": "どこへ行こうと逃れられないものはあります。あなたがここへ帰ってきたのも、そういうことでしょう。",
+      "zhCN": "无论走到哪里，总有些事逃不开。你会回到这里，想必也是如此吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_bootmypagetalk001.mp3"
+    },
+    "c/103515/fkg_existence001": {
+      "ja": "運命に抗いますか？",
+      "zhCN": "你要抗拒命运吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_existence001.mp3"
+    },
+    "c/103515/fkg_bootmypagetalk002": {
+      "ja": "お帰りなさい。ちょうどお祈りが終わったところです。正確には「お祈られ」でしょうか。ここの人たちも私を頼りにしてくれて、嬉しい限りです。",
+      "zhCN": "欢迎回来。祈祷刚刚结束。准确说，是他们刚向我祈祷完吧。这里的人也愿意依靠我，我很欣慰。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_bootmypagetalk002.mp3"
+    },
+    "c/103515/fkg_defeat001": {
+      "ja": "急がなければよかったものを。",
+      "zhCN": "又何必这么着急呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_defeat001.mp3"
+    },
+    "c/103515/fkg_bootmypagetalk003": {
+      "ja": "少し疲れが残っているように見受けます。今日は急がず、のんびりと過ごされてはどうでしょう。あなたのお世話は、全て私がしてあげますから。",
+      "zhCN": "看起来你还没歇过来。今天就别着急，慢慢来如何？有我来照料你，一切都可以放心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_bootmypagetalk003.mp3"
+    },
+    "c/103515/fkg_finddoor001": {
+      "ja": "不穏な気配を感じます。人々の安寧のためにも、清めに行くべきでしょう。",
+      "zhCN": "我感到一股不祥的气息。为了众人的安宁，还是去净化它吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_finddoor001.mp3"
+    },
+    "c/103515/fkg_findout001": {
+      "ja": "信徒からの捧げ物でしょうか？",
+      "zhCN": "这是信徒的供奉吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_findout001.mp3"
+    },
+    "c/103515/fkg_enjoyment001": {
+      "ja": "かつて神にすがった私は、人々からすがられる神になりました。誰もが不安や恐怖から逃れたくて、心の拠り所を求めている。その求めに応えることだけが、私の使命だったんです。",
+      "zhCN": "曾经向神求救的我，如今成了众人求助的神。谁都想逃离不安和恐惧，寻一个心里的依靠。我的使命，就是回应这份祈求。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_enjoyment001.mp3"
+    },
+    "c/103515/fkg_ptselect001": {
+      "ja": "私が行くからには誰も死なせません。",
+      "zhCN": "既然有我同行，就不会让任何人死去。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_ptselect001.mp3"
+    },
+    "c/103515/fkg_equipchange001": {
+      "ja": "ありがとうございます。素敵な装備ですね。",
+      "zhCN": "谢谢你。真是件好装备。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_equipchange001.mp3"
+    },
+    "c/103515/fkg_enjoyment002": {
+      "ja": "今さら私に人に戻れと？ 難しい願いですね。あなたが神になれないのと同じように、私のこの身、この魂は、すでに精霊のそれへと変質しています。いえ、あるべき状態に回帰している、と言いましょうか。",
+      "zhCN": "事到如今，要我变回人？这个愿望可不好实现。就像你无法成神一样，我的身躯、我的灵魂，早已变成了精灵。或许该说，它们正在回归本来的样子。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_enjoyment002.mp3"
+    },
+    "c/103515/fkg_charalevelup001": {
+      "ja": "またひとつ、時が進んでゆく。",
+      "zhCN": "时光又向前走了一步。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_charalevelup001.mp3"
+    },
+    "c/103515/fkg_evolut001": {
+      "ja": "進めば進むほど、過去からは遠ざかる。私はどこに向かっているのでしょう。",
+      "zhCN": "走得越远，就越远离过去。我究竟在走向哪里呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_evolut001.mp3"
+    },
+    "c/103515/fkg_mypagetalk001": {
+      "ja": "子供たちを守る……そうですね。その初心を忘れてはいけません。この世界の私には感謝しています。",
+      "zhCN": "保护孩子们……是啊，不能忘了这份初心。我很感谢这个世界的自己。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_mypagetalk001.mp3"
+    },
+    "c/103515/fkg_enjoyment003": {
+      "ja": "可能性があるとすれば、この世界のもう一人の私。ですが、彼女に叶えられるのでしょうか、私の願いを。などと、ほんの少しでも期待してしまっている時点で、すでに目はあるのかもしれませんね。",
+      "zhCN": "倘若真有希望，就在这个世界的另一个我身上。可是，她能实现我的愿望吗？我既然还抱着这么一点期待，或许事情就真有转机呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_enjoyment003.mp3"
+    },
+    "c/103515/fkg_mypagetalk002": {
+      "ja": "七百年生きてもフラスベルグ様にお会いすることはできませんでした。しかし、この世界ではお会いできるとか。昔ほどの熱望はありませんが、どのような神なのか、とても興味がありますね。",
+      "zhCN": "活了七百年，我也未曾得见弗拉斯贝格大人。听说在这个世界倒能见到祂。虽然已不如从前那样迫切，我还是很好奇，祂究竟是怎样一位神。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_mypagetalk002.mp3"
+    },
+    "c/103515/fkg_mypagetalk003": {
+      "ja": "私の心臓を撃ち抜いたあの少女は、どこに行ったのでしょう。彼女なら、あるいは、この命を終わらせることも……",
+      "zhCN": "那个曾击穿我心脏的少女，去了哪里呢？若是她，或许也能结束我的性命……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_mypagetalk003.mp3"
+    },
+    "c/103515/fkg_mypageignore": {
+      "ja": "七百年の歳月に比べれば、ほんの一瞬の静寂。それでも、寂しさはごまかせませんね。あの人が早くここへ帰ってきますように。",
+      "zhCN": "与七百年的岁月相比，这不过是一瞬的寂静。可这份寂寞还是瞒不过自己啊。愿那个人早些归来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_mypageignore.mp3"
+    },
+    "c/103515/fkg_present001": {
+      "ja": "ありがとうございます。七百年間、多くの人々から御供物をいただいてきましたが、まだまだ受け付けていますので、ご安心ください。",
+      "zhCN": "谢谢。七百年来，我收过许多人的供奉。如今我也照样收，尽管放心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_present001.mp3"
+    },
+    "c/103515/fkg_present002": {
+      "ja": "懐かしいですね。昔を思い出す贈り物です。感謝します、団長さん。ほんの束の間、人だった頃に戻れた気分です。",
+      "zhCN": "真叫人怀念，这份礼物让我想起了从前。谢谢你，团长。短短这一刻，我仿佛又回到了还是人的时候。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_present002.mp3"
+    },
+    "c/103515/fkg_stagestart001": {
+      "ja": "救いを求めている人はどこですか？",
+      "zhCN": "寻求救赎的人在哪里？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_stagestart001.mp3"
+    },
+    "c/103515/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_title001.mp3"
+    },
+    "c/103515/fkg_loginbonus": {
+      "ja": "人々からの捧げ物です。ありがたく受け取り、糧としましょう。",
+      "zhCN": "这是人们的供奉。心怀感激地收下，拿来滋养自己吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_loginbonus.mp3"
+    },
+    "c/103515/fkg_newyear001": {
+      "ja": "明けましておめでとうございます。私はずっとお参りされる側だったので、こうして出かけるのは久しぶりです。同志に会いに行くようで、少しどきどきしますね。",
+      "zhCN": "新年快乐。我一直是受人参拜的一方，很久没这样出门了。仿佛要去见另一位神明，心里还有些紧张呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_newyear001.mp3"
+    },
+    "c/103515/fkg_valentine001": {
+      "ja": "せっかくこの世界では自由に動けるようになりましたので、あなたにチョコレートを用意してみました。ですが、人々にはどうか知られないように。特に私の信徒に知られたら、あなたがどうなるか分かりませんから。",
+      "zhCN": "难得我在这个世界能自由行动，就试着为你准备了巧克力。不过，请务必别让人知道。万一让我的信徒知道了，我也说不准你会怎么样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_valentine001.mp3"
+    },
+    "c/103515/fkg_whiteday001": {
+      "ja": "お返しは秘密の場所で……約束を守ってくれてありがとうございます。ですが、これはこれでいけないことをしている気分になりますね。",
+      "zhCN": "回礼要在秘密的地方给……谢谢你遵守约定。可这么一来，又觉得像是在做什么不该做的事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_whiteday001.mp3"
+    },
+    "c/103515/fkg_spring001": {
+      "ja": "お花見ですか？ 場所取りなら任せてください。何せ私は七百年もじっとしていましたから。ん？ 徹夜の場所取りはマナー違反？ そ、そうですか。マナーは守らないといけませんよね。",
+      "zhCN": "去赏花吗？占座就交给我吧。毕竟我都能一动不动地待上七百年。嗯？通宵占座不合礼数？这、这样啊。礼数还是得守的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_spring001.mp3"
+    },
+    "c/103515/fkg_tanabata001": {
+      "ja": "人々の願いが笹の葉に吊るされていますね。神として叶えてあげたいものもありますが、天の川の仕事を横取りするのもよくないでしょう。",
+      "zhCN": "人们把心愿挂在了细竹枝上呢。有些愿望，我身为神明也想替他们实现，可抢了银河的差事也不太好吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_tanabata001.mp3"
+    },
+    "c/103515/fkg_summer001": {
+      "ja": "海……ですか？ いいえ、見たことはありません。七百年間、リリィウッドに鎮座していましたから……これは、私の水着？ 次の休日にでも？ あなたの大胆さと行動力には、心が動かされてしまいますね。",
+      "zhCN": "大海？不，我没见过。毕竟七百年来，我一直坐镇百合树……这是给我的泳衣？下个休息日去？你的胆量和行动力，真让人忍不住动心呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_summer001.mp3"
+    },
+    "c/103515/fkg_tsukimi001": {
+      "ja": "月は欠けてもいずれ満ちてゆきます。私の体も、いくら損なわれても回復しますから、そういうところに親近感を覚えてしまいます。遥か昔から死ねず、生まれ変わりもしないというところも含めて。",
+      "zhCN": "月亮即使亏缺，也终会再圆。我的身体无论受到怎样的损伤，也会复原。单凭这点，我便觉得与它亲近。连自遥远的过去起就无法死去、也无法重生这一点，都一样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_tsukimi001.mp3"
+    },
+    "c/103515/fkg_autumn001": {
+      "ja": "いい時代になりました。海ぶどうがこんなに簡単に食べられるなんて。美味しいお醤油も増えて、良いことです。食に関しては俗っぽい？ そうかもしれませんね。",
+      "zhCN": "真是个好时代啊。海葡萄竟然这么容易就能吃到，好吃的酱油也多了起来，多好。说我一谈吃的就显得很世俗？或许吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_autumn001.mp3"
+    },
+    "c/103515/fkg_halloween001": {
+      "ja": "ハロウィンはもどかしい行事でしたね。私が子供たちを甘やかしたいのに、逆にお菓子をお供えされてきましたから。この世界では、私からお菓子をあげられるように頑張ります。",
+      "zhCN": "万圣节曾是个让我着急的节日。明明是我想宠一宠孩子们，反倒总是他们把糖果供给我。在这个世界，我会努力亲手把糖果发给他们。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_halloween001.mp3"
+    },
+    "c/103515/fkg_holychristmas001": {
+      "ja": "私は直接的に物を与える神ではなかったので、人々の求めるところにおいて、サンタとは競合しませんでしたね。ただ、この時期は少し人々を奪われたような気分にもなり、寂しい時間を過ごしていたような気もします。",
+      "zhCN": "我不是直接赐人礼物的神，所以和圣诞老人各自回应不同的愿望。不过到了这个时候，总觉得人们像是被他带走了，我似乎也曾为此感到寂寞。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 103515-fkg_holychristmas001.mp3"
+    }
+  }
+}
