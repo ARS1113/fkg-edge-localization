@@ -38,6 +38,44 @@
     });
   }
 
+
+  function safePopupTranslation(source, output) {
+    return typeof output === "string" && ns.api.numbers(output) === ns.api.numbers(source) &&
+      ns.api.sameTags(source, output) ? output : source;
+  }
+
+  function translateWorldRewardText(source) {
+    const key = ns.api.normalize(source);
+    if (!key) return source;
+    const { character } = ns.state.catalog;
+    const output = ns.api.getItemTranslation(key) ?? character.entries[key] ?? ns.api.getFlowerMemoryText(key);
+    return source.replace(key, () => safePopupTranslation(key, output));
+  }
+
+  function translateWorldSearchPopup(source, isResult) {
+    if (ns.api.tags(source).length) return undefined;
+    const power = /^([^\r\n]+)\r?\n探索力[:：]([\d,]+)(?: \(国家ボーナス \+([\d,]+)\))?[ \u3000]*$/u.exec(source);
+    if (power && !isResult) {
+      const [, name, total, bonus] = power;
+      const { character } = ns.state.catalog;
+      const label = character.nameLabels.get(ns.api.compact(name.normalize("NFKC")));
+      const title = safePopupTranslation(name, label);
+      return bonus === undefined ? ns.api.template("worldSearchPower", title, total) :
+        ns.api.template("worldSearchPowerBonus", title, total, bonus);
+    }
+
+    const reward = isResult ? /^([^\r\n]+)\r?\n([\s\S]*)$/u.exec(source) :
+      /^([^\r\n]+?)[ \u3000]+所持数[:：][ \u3000]*([\d,]+)[ \u3000]*\r?\n([\s\S]*)$/u.exec(source);
+    if (!reward) return undefined;
+    const name = reward[1];
+    const title = translateWorldRewardText(name);
+    const description = reward[isResult ? 2 : 3];
+    // A shared description is not enough to identify an otherwise untranslated item.
+    const body = title === name ? description : translateWorldRewardText(description);
+    if (isResult) return title === name && body === description ? source : title + "\n" + body;
+    return ns.api.template("worldSearchOwnedReward", title, reward[2], body);
+  }
+
   function installPopups(game) {
     const type = game?.scenedata?.CommonMiniPopup;
     ns.patchMethod(type, "create", "popup-owner", (original) => function (parent, ...args) {
@@ -57,9 +95,7 @@
       const template = ns.api.isTemplateOutput(source);
       let output = template ? source : active ? active(source) : meta.popupTranslator?.(source);
       if (output === undefined && worldLayouts.has(meta.ownerLayout)) {
-        const match = /^([^\n]+?)\n探索力[:：]([\d,]+)(?: \(国家ボーナス \+([\d,]+)\))?[ \u3000]*$/u.exec(source);
-        if (match) output = match[3] === undefined ?
-          ns.api.template("worldSearchPower", match[1], match[2]) : ns.api.template("worldSearchPowerBonus", ...match.slice(1));
+        output = translateWorldSearchPopup(source, meta.ownerLayout === game.consts.layouts.dialog_world_search_result);
       }
       output ??= ns.api.translateRichSource(source);
       const localized = ns.state.fontReady && ns.state.gachaTextMode(this) !== "original" &&

@@ -260,7 +260,11 @@ class MultiStyleText extends PixiText {
 const red = "<font color='#ff0000'>";
 const layoutPrefix = '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EMBEDFONTS="0"><P ALIGN="CENTER">';
 const plainFont = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">';
+const raidRed = "<font color='#FF0000'>";
 const templateFixture = {
+  EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE: (item, cost, owned, boss) =>
+    '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont + item + "を " + raidRed + cost + "</font> 消費して\n"
+    + boss + "を召喚しますか？\n" + item + "　所持数 " + owned + " -> " + raidRed + (owned - cost) + "</font></FONT></P></TEXTFORMAT>",
   WHALE_SKILL_ELEMENT_DESCRIPTION: "{0}属性のキャラから1人の攻撃力を変換し、敵単体に\nダメージを与える\n{1}属性の人数を多く編成するほど、発動率が上昇",
   EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + plainFont
     + "{0}<br>「{1}」に {2} BETしますか？<br><br><br>{3}所持数 {4} -> {5}</P></TEXTFORMAT>",
@@ -298,7 +302,9 @@ const StringUtil = {
       styles[name]={...style,fill:color};
       return "<"+name+">";
     });
-    return {text:converted,styles,hasHtmlTag:index>0};
+    // The real converter wraps the text preceding the first color tag in <default>.
+    const indent = /^ {3}(?=<font\b)/u.exec(text)?.[0];
+    return {text:indent ? "<default>"+indent+"</default>"+converted.slice(indent.length) : converted,styles,hasHtmlTag:index>0};
   },
   makeHTMLTextColor(text,pattern) {
     return "<FONT COLOR='#FFFFFF'>"+text.replace(pattern,match=>"<FONT COLOR='#00FF00'>"+match+"</FONT>")+"</FONT>";
@@ -561,6 +567,20 @@ for (const [original, expected] of [
   assert(ns.api.sameTags(translated, original));
   assert.equal(ns.api.numbers(translated), ns.api.numbers(original));
 }
+const raidTicket = "大物害虫の手配書";
+const summonRaid = (item, cost, owned) => templateFixture.EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE(item, cost, owned, "レイドボス");
+ns.api.otherEntityText.add(raidTicket);
+const raidSource = summonRaid(raidTicket, 35, 117);
+const raidMessage = StringUtil.convertHtml(raidSource, textStyle());
+assert.equal(ns.api.stripTags(raidMessage.text), "消耗大型害虫通缉令 × 35，\n要召唤突袭首领吗？\n大型害虫通缉令 持有量 117 → 82");
+assert.equal(raidMessage.styles.default.fontFamily, ns.api.chineseFont);
+assert.equal(raidMessage.styles.style_0.fill, "#FF0000");
+assert.equal(raidMessage.styles.style_1.fill, "#FF0000");
+ns.api.otherEntityText.delete(raidTicket);
+const unknownRaidItem = "未収録の素材";
+assert.equal(ns.api.stripTags(ns.api.translateRichSource(summonRaid(unknownRaidItem, 40, 12))),
+  "消耗未収録の素材 × 40，\n要召唤突袭首领吗？\n未収録の素材 持有量 12 → -28");
+
 const box = templateFixture.BOX_GACHA_NOTICE_MESSAGE_75(gardener);
 assert.match(box, /10 种普通奖池.*1 种可无限重置/u);
 assert.match(box, /「巧匠园丁委托书」数量会增加/u);
@@ -573,6 +593,7 @@ const gachaMode = ns.state.gachaTextMode;
 ns.state.gachaTextMode = () => "original";
 assert.match(substitute("GARDEN_SHOP_REQUIRE_POINT", gardener, 2), /^必要/u);
 assert.match(templateFixture.BOX_GACHA_NOTICE_MESSAGE_75(gardener), /イベントガチャ/u);
+assert.equal(ns.api.translateRichSource(raidSource), raidSource);
 assert.equal(ns.api.translateRichSource("スタミナ　13　->　" + red + "5</font>"), "スタミナ　13　->　" + red + "5</font>");
 ns.state.gachaTextMode = gachaMode;
 
@@ -954,6 +975,7 @@ assert.equal(originalCentered.layoutFont,"migmix1M");
 
 
 class CommonMiniPopup {
+  static create() { return new this(); }
   constructor() {
     this._isLayoutComplete=true;
     this._defaultWidth=286;
@@ -972,7 +994,9 @@ class CommonMiniPopup {
     this.window.height=this._defaultHeight;
   }
 }
-ns.api.installPopups({scenedata:{CommonMiniPopup}});
+ns.api.installPopups({scenedata:{CommonMiniPopup},consts:{layouts:{
+  world_search_dialog:"world_search_dialog",dialog_world_search_result:"dialog_world_search_result",
+}}});
 const mini=new CommonMiniPopup();
 ns.api.rewardPopupTranslations.set(mini,name=>name==="華霊石" ? "华灵石" : undefined);
 for (const [source,expected] of [
@@ -997,6 +1021,27 @@ mini.setContent("未収録の説明");
 assert.equal(mini.content.updateText(false),"未収録の説明");
 assert.equal(mini.content.drawnStyle.fontFamily,"migmix1M");
 assert.deepEqual(mini.window,{width:286,height:50});
+const worldPreview=CommonMiniPopup.create({_layoutName:"world_search_dialog"});
+const worldResult=CommonMiniPopup.create({_layoutName:"dialog_world_search_result"});
+const worldDiamond="最高級ダイアモンド";
+const worldGiftDescription="キャラクターに贈ることで「好感度」を上昇することができます";
+const worldUnknownEquip="未収録の探索装備";
+for (const [popup, source, expected] of [
+  [worldPreview, worldDiamond+"  所持数:1913\n"+worldGiftDescription, "顶级钻石　持有量：1913\n赠送给角色可提升好感度。"],
+  [worldPreview, worldUnknownEquip+"  所持数:1,913\n"+worldGiftDescription, worldUnknownEquip+"　持有量：1,913\n"+worldGiftDescription],
+  [worldResult, worldDiamond+"\n"+worldGiftDescription, "顶级钻石\n赠送给角色可提升好感度。"],
+  [worldResult, worldUnknownEquip+"\n"+worldGiftDescription, worldUnknownEquip+"\n"+worldGiftDescription],
+  [worldPreview, "未収録の花騎士\n探索力：12,345 (国家ボーナス +6,789) ", "未収録の花騎士\n探索力：12,345（国家加成 +6,789）"],
+  [worldResult, "献身的な愛の耳飾り\n※ヘリオトロープのみ装備可", "奉献之爱的耳饰\n※仅天芥菜可装备"],
+  [mini, worldDiamond+"  所持数:1913\n"+worldGiftDescription, worldDiamond+"  所持数:1913\n赠送给角色可提升好感度。"],
+]) {
+  popup.setContent(source);
+  assert.equal(popup.content.updateText(false),expected);
+}
+const [worldCharacterName, worldCharacterTranslation] = ns.state.catalog.character.nameLabels.entries().next().value;
+worldPreview.setContent(worldCharacterName+"\n探索力：12,345");
+assert.equal(worldPreview.content.updateText(false),worldCharacterTranslation+"\n探索力：12,345");
+
 
 
 const fakeElement=() => ({style:{},dataset:{}});
@@ -1372,7 +1417,7 @@ for (const [template,expected] of Object.entries(statusDetailCatalog)) {
       (() => {
         const style={fontFamily:"migmix1M"};
         const prior=ns.state.battleRich;
-        ns.state.battleRich=() => render(expected,outputCaster,outputStack);
+        ns.state.battleRich={translate:() => render(expected,outputCaster,outputStack)};
         try { return StringUtil.convertHtml(detail.message,style); }
         finally { ns.state.battleRich=prior; }
       })());
@@ -1389,7 +1434,7 @@ ns.state.gachaTextMode=gachaMode;
 {
   class BattleStatRow {
     addAbilityText(_target, _id, _isBuff, _icon, label, prefix, suffix, _calc, attribute) {
-      return StringUtil.convertHtml("<font color='#00B0F0'>"+attribute+"</font>"+label+
+      return StringUtil.convertHtml("   <font color='#00B0F0'>"+attribute+"</font>"+label+
         "<font color='#00B0F0'>"+prefix+"12.5"+suffix+"</font>", {fontFamily:"migmix1M"});
     }
   }
@@ -1400,6 +1445,9 @@ ns.state.gachaTextMode=gachaMode;
   const record=new BattleStatRow().addAbilityText({},1,true,2,"HP50%以上の敵へのダメージ","+","% (付与属性を含まない)",null,"斬属性");
   assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5%（不含附加属性）/u);
   assert.equal(record.styles.default.fontFamily,ns.api.chineseFont);
+  assert(record.text.startsWith("<battleIndent>   </battleIndent>"));
+  assert.equal(record.styles.battleIndent.fontFamily,"migmix1M");
+  assert.equal(record.styles.style_0.fill,"#00B0F0");
   const unmatched=new BattleStatRow().addAbilityText({},1,true,2,"未知のボス特性", "", "",null,"");
   assert.match(unmatched.text,/未知のボス特性/u);
   const scene=new StageAbilityList();
@@ -1441,7 +1489,9 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
 {
   class BossStatus {
     clickStatusButton() {
-      this._dialogItem={children:[{text:"  未収録ボス 12 [ボス] HP:37.50%",style:{}}]};
+      const heading = new PixiText("  未収録ボス 12 [ボス] HP:37.50%");
+      heading.pivot = {x:3,y:0};
+      this._dialogItem={children:[heading]};
     }
   }
   ns.api.installBattleText({scenedata:{SceneBattle:{StatusBattleDialog:BossStatus}}});
@@ -1449,6 +1499,21 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   pane.clickStatusButton();
   const heading=pane._dialogItem.children[0];
   assert.equal(ns.getMeta(heading).scope.translate(heading.text),"  未収録ボス 12 [首领] HP:37.50%");
+  const originalMetrics = context.PIXI.TextMetrics;
+  context.PIXI.TextMetrics = {measureText: (text, style) =>
+    ({maxLineWidth:text.length * (style.fontFamily === ns.api.chineseFont ? 4 : 8)})};
+  try {
+    heading.updateText();
+    assert.equal(heading.pivot.x,-5);
+    heading.updateText();
+    assert.equal(heading.pivot.x,-5);
+    ns.state.gachaTextMode=()=>"original";
+    heading.updateText();
+    assert.equal(heading.pivot.x,3);
+  } finally {
+    context.PIXI.TextMetrics = originalMetrics;
+    ns.state.gachaTextMode = gachaMode;
+  }
 }
 
 const presentSamples = [

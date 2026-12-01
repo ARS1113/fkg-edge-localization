@@ -116,7 +116,8 @@
       const active = ns.state.activeSkill;
       const skill = active?.kind === "ability" && active.html !== source ? undefined : active?.output;
       if (skill) active.output = undefined;
-      const localizedBattle = mode === "original" || !ns.state.catalog ? undefined : ns.state.battleRich?.(source);
+      const battleScope = ns.state.battleRich;
+      const localizedBattle = mode === "original" || !ns.state.catalog ? undefined : battleScope?.translate(source);
       const battle = typeof localizedBattle === "string" && ns.api.sameTags(source, localizedBattle) &&
         ns.api.numbers(source) === ns.api.numbers(localizedBattle) ? localizedBattle : undefined;
       const output = mode === "original" ? source :
@@ -126,10 +127,18 @@
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);
-      if (mode !== 'original' && localized) rememberConvertedFont(rich, style);
       if (mode !== 'original' && localized && rich?.styles && ns.state.fontReady !== false) {
+        const originalStyle = rich.styles.default;
         for (const [key, tagStyle] of Object.entries(rich.styles)) {
           if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
+        }
+        if (battle !== undefined && battleScope.preserveLeadingSpace && originalStyle) {
+          // The native battle cell places its icon over the initial default-style spaces.
+          const indent = /^<default>( +)<\/default>/u.exec(rich.text);
+          if (indent) {
+            rich.styles.battleIndent = originalStyle;
+            rich.text = "<battleIndent>" + indent[1] + "</battleIndent>" + rich.text.slice(indent[0].length);
+          }
         }
         preserveRichTagMetrics(rich);
         // The roulette builds a plain message, but the dialog can fit and center its rich replacement
@@ -141,6 +150,7 @@
         if (reward?.bounds) ns.api.fitRichRewardText(rich, reward.bounds);
         if (skill) active.localized = true;
       }
+      if (mode !== 'original' && localized) rememberConvertedFont(rich, style);
       return rich;
     });
   }

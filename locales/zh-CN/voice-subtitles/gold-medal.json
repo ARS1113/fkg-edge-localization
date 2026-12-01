@@ -1,0 +1,235 @@
+{
+  "characterVersion": "金牌万寿菊",
+  "voices": {
+    "c/110831/fkg_gachaget": {
+      "ja": "やあやあやあ、騎士団長殿。吾輩はゴールドメダル。教育界の行く末を憂い、フォス連盟の一席を担う者である。金銀財宝よりも輝かしいフラワーナイトたちの未来を、共に目指していこうではないか。",
+      "zhCN": "哟，骑士团长阁下！吾辈是金牌万寿菊，心系教育界的未来，在芙丝联盟也有一席之地。就让我们一同为花骑士开创比金银财宝更耀眼的未来吧！",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_gachaget.mp3"
+    },
+    "c/110831/fkg_battlestart001": {
+      "ja": "実戦か。楽しみだね。",
+      "zhCN": "实战吗？真叫人期待。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_battlestart001.mp3"
+    },
+    "c/110831/fkg_generalvoice001": {
+      "ja": "素晴らしいね！",
+      "zhCN": "精彩！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_generalvoice001.mp3"
+    },
+    "c/110831/fkg_normalattack001": {
+      "ja": "ちゃあっ！",
+      "zhCN": "喝！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_normalattack001.mp3"
+    },
+    "c/110831/fkg_generalvoice003": {
+      "ja": "なんと悲劇的なんだ。",
+      "zhCN": "何等悲惨！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_generalvoice003.mp3"
+    },
+    "c/110831/fkg_skillattack001": {
+      "ja": "輝け、我が黄金の力よ！",
+      "zhCN": "闪耀吧，吾之黄金之力！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_skillattack001.mp3"
+    },
+    "c/110831/fkg_generalvoice002": {
+      "ja": "誠に遺憾である。",
+      "zhCN": "实在令人遗憾。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_generalvoice002.mp3"
+    },
+    "c/110831/fkg_damage001": {
+      "ja": "我が黄金に傷はつかん！",
+      "zhCN": "休想伤吾之黄金分毫！",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_damage001.mp3"
+    },
+    "c/110831/fkg_damagetrap001": {
+      "ja": "勉強代と思えば安いものだ。",
+      "zhCN": "当是交学费，这点代价可不贵。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_damagetrap001.mp3"
+    },
+    "c/110831/fkg_dead001": {
+      "ja": "吾輩のメダルが……！",
+      "zhCN": "吾辈的奖牌……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_dead001.mp3"
+    },
+    "c/110831/fkg_generalvoice004": {
+      "ja": "愉快、痛快！　君といると毎日が楽しいね。",
+      "zhCN": "痛快，真痛快！跟你在一起，每天都很愉快啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_generalvoice004.mp3"
+    },
+    "c/110831/fkg_victory001": {
+      "ja": "時は金なり。さあ諸君、次に進もう。",
+      "zhCN": "时间就是金钱！诸位，继续前进吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_victory001.mp3"
+    },
+    "c/110831/fkg_bootmypagetalk001": {
+      "ja": "今日も公務ご苦労である、騎士団長殿。さて、何から始めようか。どこへなりともついていくぞ。",
+      "zhCN": "今天也辛苦了，骑士团长阁下。那么，先从哪件事做起？无论去哪儿，吾辈都奉陪。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_bootmypagetalk001.mp3"
+    },
+    "c/110831/fkg_existence001": {
+      "ja": "手厳しいな。それでこそ我らが宿敵。",
+      "zhCN": "真不留情啊。不愧是我们的宿敌！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_existence001.mp3"
+    },
+    "c/110831/fkg_bootmypagetalk002": {
+      "ja": "君がいない間、ちょいと金の流れを見せてもらったのだが、なかなかやりくり上手なんだね、ここの騎士団は。さぞかし優秀な人材が揃っているのだろう。感心、感心。",
+      "zhCN": "趁你不在，吾辈看了眼账目。你们骑士团可真会精打细算，想必人才济济。佩服，佩服！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_bootmypagetalk002.mp3"
+    },
+    "c/110831/fkg_defeat001": {
+      "ja": "口ほどでもないな。喋る口はなかったか。",
+      "zhCN": "就这点本事？哦，原来你连开口的嘴都没有。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_defeat001.mp3"
+    },
+    "c/110831/fkg_bootmypagetalk003": {
+      "ja": "成果はどうかね、騎士団長殿。別の仕事か、羽根休みか。まあ、吾輩には何でも良いのだが、君が有意義で充実した日々を過ごしていることを願うばかりだよ。",
+      "zhCN": "成果如何，骑士团长阁下？你去忙别的了，还是去歇息了？哪样都好，吾辈只盼你每天过得充实、有意义。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_bootmypagetalk003.mp3"
+    },
+    "c/110831/fkg_finddoor001": {
+      "ja": "未知の鉱床を発掘したか。少しでも金になるものを見つけられれば、今後の発展に大きく寄与するであろう。ぜひ調査しに行くべきだ。",
+      "zhCN": "发现未知的矿床了？哪怕只找到一点能卖钱的东西，也能大大助益今后的发展。务必去调查一番。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_finddoor001.mp3"
+    },
+    "c/110831/fkg_findout001": {
+      "ja": "露頭でも原石は見つかるものだね。",
+      "zhCN": "裸露的岩层上也能捡到原石啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_findout001.mp3"
+    },
+    "c/110831/fkg_enjoyment001": {
+      "ja": "教育界の未来のために、吾輩にできることは何でもする。幸いにして我が家は古くからかなりの資産家だ。騎士団長殿とも協力していけると信じているぞ。",
+      "zhCN": "为了教育界的未来，吾辈凡是能做的，都会去做。所幸吾辈家里世代殷实，也相信能和骑士团长阁下携手合作。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_enjoyment001.mp3"
+    },
+    "c/110831/fkg_ptselect001": {
+      "ja": "出張か。君も勤勉だね。",
+      "zhCN": "出差吗？你真勤勉啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_ptselect001.mp3"
+    },
+    "c/110831/fkg_equipchange001": {
+      "ja": "皆気をつけたまえ。",
+      "zhCN": "诸位都小心些。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_equipchange001.mp3"
+    },
+    "c/110831/fkg_enjoyment002": {
+      "ja": "君とは常々、膝を突き合わせて話してみたかったのだ。フラワーナイトとはどうあるべきか。害虫との戦いはこのままでいいのか。今日は朝まで語り明かそう。そして、君という逸材の価値を、吾輩に知らしめてくれたまえ！",
+      "zhCN": "吾辈早就想跟你坐下来好好聊聊了。花骑士应该是什么样？与害虫的战斗要继续照旧吗？今天就聊到天亮吧。让吾辈见识一下你这位人才的价值！",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_enjoyment002.mp3"
+    },
+    "c/110831/fkg_charalevelup001": {
+      "ja": "成長こそ我が喜び。",
+      "zhCN": "有所长进，吾辈就高兴！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_charalevelup001.mp3"
+    },
+    "c/110831/fkg_evolut001": {
+      "ja": "我が輝きはとこしえに消えぬ。まずは騎士団長殿にそれを証明しよう。さあ、我が手を掴むといい。そして共に黄金の道を行こう。",
+      "zhCN": "吾辈的光辉永不会熄灭。就先证明给骑士团长阁下看吧。来，握住吾辈的手，同走这条黄金之路！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_evolut001.mp3"
+    },
+    "c/110831/fkg_mypagetalk001": {
+      "ja": "フラワーナイトが戦場で血を流すのなら、吾輩は金を流そう。健全な金の巡りは潤沢な教育資産を作り、それは強いフラワーナイトを育て、やがて未来を明るくする。それが吾輩なりの戦い方の一つだ。",
+      "zhCN": "花骑士在战场上流血，吾辈就在后方花钱。让钱好好流通，教育才有充足的资源。有了资源，才能培养强大的花骑士，照亮未来。这也是吾辈的战斗方式。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_mypagetalk001.mp3"
+    },
+    "c/110831/fkg_enjoyment003": {
+      "ja": "君の信念は黄金のように眩いな。けだし、全てはこの世界に対する愛に根ざしていると見た。何物にも代えがたい価値だと吾輩も思うぞ。あまりにも気に入った。吾輩は君に全てを賭けるとしよう。",
+      "zhCN": "你的信念如黄金般耀眼。在吾辈看来，它根植于你对这个世界的爱，这份价值无可替代。吾辈实在太欣赏你了，就把一切都押在你身上吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_enjoyment003.mp3"
+    },
+    "c/110831/fkg_mypagetalk002": {
+      "ja": "フォス連盟の席も金で買ったのかと、巷間では言われているようだ。まあ、間違いではないね。そういうものも必要なのだ。ムーングロウ先生はいたく理解し、推薦してくれたほどだぞ。逆に、ムラサキシキブ先生は吾輩のことが大嫌いらしい。",
+      "zhCN": "外面都说，吾辈在芙丝联盟的席位也是花钱买来的。嗯，也没说错。钱有必要花在这种地方。月光多肉老师很理解吾辈，还推荐了吾辈。倒是紫珠老师，好像非常讨厌吾辈啊。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_mypagetalk002.mp3"
+    },
+    "c/110831/fkg_mypagetalk003": {
+      "ja": "このメダルは吾輩の自慢、自信、そして人生の証。もちろん教え子たちの前でも常に見せびらかしているぞ。道を指し示す者として、皆から憧れられるようにしているわけだ。だが一番の理由は、かっこいいからだ。キラン、キラン！",
+      "zhCN": "这些奖牌是吾辈的骄傲、自信，也是人生的见证。吾辈当然天天在学生面前显摆，让他们有个榜样、有个方向。不过最大的理由嘛，是它们够帅！闪闪发亮！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_mypagetalk003.mp3"
+    },
+    "c/110831/fkg_mypageignore": {
+      "ja": "よしよし、いい輝きだ。このメダル一つ一つが吾輩に自信を与えてくれる。こまめに磨いてやらねばな。",
+      "zhCN": "不错不错，真亮啊！每一枚奖牌都让吾辈更有底气。得勤擦才行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_mypageignore.mp3"
+    },
+    "c/110831/fkg_present001": {
+      "ja": "ありがとう、騎士団長殿。君からの贈り物はすべて、栄誉勲章のように感じるよ。吾輩は果報者だね。",
+      "zhCN": "多谢，骑士团长阁下。你送的每一样东西，吾辈都觉得像一枚荣誉勋章。吾辈真是有福啊！",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_present001.mp3"
+    },
+    "c/110831/fkg_present002": {
+      "ja": "君の贈り物にとても感謝、否、感激している。金銀財宝にも劣らぬ価値を感じるよ。嬉しい。宝箱に永久保存したいくらいだ！",
+      "zhCN": "对你的礼物，吾辈很感激。不，是万分感动！这份心意足可媲美金银财宝。太高兴了，真想永远把它珍藏在宝箱里！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_present002.mp3"
+    },
+    "c/110831/fkg_stagestart001": {
+      "ja": "出陣だ！　黄金の道を行け！",
+      "zhCN": "出征了！踏上黄金之路！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_stagestart001.mp3"
+    },
+    "c/110831/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_title001.mp3"
+    },
+    "c/110831/fkg_loginbonus": {
+      "ja": "ほう、これが現場の支給品か。ふむふむ、現状の予算だとこうなるわけだね。情報共有に感謝する。やはり現場は勉強になる。",
+      "zhCN": "哦，这就是一线的补给品？嗯，这笔预算原来是这么用的。多谢你让吾辈了解实情。果然还是要到现场才能学到东西。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_loginbonus.mp3"
+    },
+    "c/110831/fkg_newyear001": {
+      "ja": "ハッピーニューイヤー！　年の初めは輝きに満ちている。幸先のいいスタートが切れるよ。今日は大盤振る舞いといこう。欲しいもの、やりたいこと、何でも吾輩に言うといい。",
+      "zhCN": "新年快乐！新年伊始，处处闪闪发亮，定能开个好头。今天就大方庆祝一番！想要什么、想做什么，尽管对吾辈说。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_newyear001.mp3"
+    },
+    "c/110831/fkg_valentine001": {
+      "ja": "ラブリーバレンタイン！　愛を伝え合う日だね。吾輩から君への愛、どうかどうか受け取ってほしい。ん？　このチョコにかかった金額？　気にするな、それは愛を表現する手段にすぎん。目的は果たされたのだ。",
+      "zhCN": "甜蜜的情人节快乐！今天是彼此传达爱意的日子。吾辈的这份心意，你务必要收下。嗯？巧克力花了多少？别在意，钱是表达爱意的手段，心意传到就好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_valentine001.mp3"
+    },
+    "c/110831/fkg_whiteday001": {
+      "ja": "おおっ、返礼にいたく感謝する。いや……白状すると、にやけが止まらないよ。こんなに感情が動かされるものなのだね、君からの贈り物は。幾百幾千の勲章に値する。ありがとう、騎士団長殿。",
+      "zhCN": "哦，太感谢你的回礼了！实话说，吾辈都笑得合不拢嘴了。没想到你送的礼物能让吾辈这么动容。它抵得上成百上千枚勋章。谢谢你，骑士团长阁下。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_whiteday001.mp3"
+    },
+    "c/110831/fkg_spring001": {
+      "ja": "新入生諸君！　おっと、失礼。挨拶の練習をしていたのだ。吾輩はどうも見栄えで侮られがちだからね。相手が誰であれ、最初の挨拶に気合を入れているわけだ。君と初めて会った時も、吾輩はかっこよく見えたかな？",
+      "zhCN": "各位新同学！哦，失礼了，吾辈正在练习致辞。别人常因吾辈的外表而小瞧我，所以不论见谁，头一声招呼都得打起精神。初次见面时，你也觉得吾辈够帅吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_spring001.mp3"
+    },
+    "c/110831/fkg_tanabata001": {
+      "ja": "祈るという行為は、人に特有のものだ。とても興味深い。果ては、それを人知の及ばぬ空の星々に託すという。我々は、この大地から離れては生きてゆけぬ存在だが、精神の活動は、その軛さえ解き放ってしまうのだね。",
+      "zhCN": "祈愿是人类独有的行为，真有意思。人甚至愿意把心愿交给遥不可及的星辰。我们离开大地便无法生存，心念却连这种束缚都能挣脱啊。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_tanabata001.mp3"
+    },
+    "c/110831/fkg_summer001": {
+      "ja": "ラフレシア先生は元気だな。聞いたか騎士団長殿。彼女、バナナオーシャンの諸島九つを泳いで渡りきったそうだ。死んでないのがいっそ不気味なほどだよ。怪談話にもなって、夏の風物詩にぴったりだね。",
+      "zhCN": "大王花老师真有精神。你听说了吗，骑士团长阁下？她一口气游过了香蕉海洋的九座岛！她居然没死，简直有点吓人。这都能当夏夜怪谈讲了，正应景。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_summer001.mp3"
+    },
+    "c/110831/fkg_tsukimi001": {
+      "ja": "月と言えばムーングロー先生だが、ムラサキシキブ先生も見事な歌を詠むのだ。その方面では不勉強な吾輩でも心揺さぶられるような、それはそれは見事な歌でね。わけも分からず涙が流れたよ。",
+      "zhCN": "说到月亮就会想到月光多肉老师，不过紫珠老师也能吟出极美的和歌。吾辈虽不懂诗，也被那首歌打动了。还没弄明白怎么回事，眼泪就流下来了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_tsukimi001.mp3"
+    },
+    "c/110831/fkg_autumn001": {
+      "ja": "秋はまたガラリと市場が変わる節目だ。注意せよ。夏とはまるきり異なる需要が生じるし、すぐに冬がやってくる。そして、秋には秋にしかない楽しみも目白押しだ。兄弟姉妹の手伝いに駆り出されるかもしれないが、うまくやるさ。",
+      "zhCN": "一到秋天，市场就会大变样，务必留心。需求跟夏天截然不同，冬天又转眼就到。秋天独有的乐趣也多得很。兄弟姐妹说不定会拉吾辈去帮忙，不过应付得来。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_autumn001.mp3"
+    },
+    "c/110831/fkg_halloween001": {
+      "ja": "ハッピーハロウィン！さあ、菓子をばら撒きに行こう。吾輩、何事も先手先手で動きたい性分でね。子供に聞かれるより先に、菓子を配りたいのだよ。祭りが変になる？結構！愉快痛快に狂わせてしまおうではないか！",
+      "zhCN": "万圣节快乐！走，咱们去到处撒糖！吾辈做事就爱抢先一步，想趁孩子们还没开口就把糖发了。怕把节日闹乱？妙啊！咱们就痛痛快快地闹一场！",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_halloween001.mp3"
+    },
+    "c/110831/fkg_winter001": {
+      "ja": "年末は特に大忙しでね。フォス連盟の仕事も大詰めなんだ。それでつい、ケヤキ先生などに大変世話になるのだが……彼女に頼りすぎるのも、いやはやなかなか危険だね。優秀な人材ゆえに、無理をさせすぎないよう気をつけねば。",
+      "zhCN": "年尾忙得很，芙丝联盟的工作也到了最后关头。吾辈没少受榉树老师帮忙，可太依赖她也不好。她太能干了，吾辈可得留心，别累着了她。",
+      "source": "Google AI Studio Gemini 4 Neon · 110831-fkg_winter001.mp3"
+    },
+    "c/110831/fkg_holychristmas001": {
+      "ja": "メリークリスマス！　今日は大いに賑わいたまえ。君も君の騎士団も、家族も友人も、誰もかももてなそう。このゴールドメダル、聖夜に惜しむ財はないのでね。キラキラと、とこしえに輝く思い出を作っていってほしい。",
+      "zhCN": "圣诞快乐！今天尽管热闹起来吧！你、你的骑士团、亲朋好友，吾辈都招待。金牌万寿菊在这圣夜哪会吝啬钱财？愿你们都能留下永远闪闪发亮的回忆！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110831-fkg_holychristmas001.mp3"
+    }
+  }
+}

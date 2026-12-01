@@ -146,6 +146,13 @@
     ns.markPatched(prototype, "installAutoFit");
   }
 
+  function setLeadingSpaceOffset(field, meta, offset = 0) {
+    const previous = meta.leadingSpaceOffset ?? 0;
+    if (offset === previous) return;
+    field.pivot.x += previous - offset;
+    meta.leadingSpaceOffset = offset;
+  }
+
   function installText(prototype, rich = false) {
     if (!prototype || ns.hasPatch(prototype, "installText") || typeof prototype.updateText !== "function") return;
     const original = prototype.updateText;
@@ -190,9 +197,11 @@
         if (previous?.local) this.dirty = true;
         delete meta.rendered;
         delete meta.padding;
+        setLeadingSpaceOffset(this, meta);
         return original.apply(this, args);
       }
       if ((!ns.state.catalog && scene === undefined) || (meta.fitting !== undefined) || typeof source !== "string") {
+        setLeadingSpaceOffset(this, meta);
         return original.apply(this, args);
       }
 
@@ -200,6 +209,7 @@
       if (rich && ns.state.detailWrapWidth > 0) meta.richWrapWidth = ns.state.detailWrapWidth;
       if (!source.trim()) {
         delete meta.padding;
+        setLeadingSpaceOffset(this, meta);
         return original.apply(this, args);
       }
       const styleId = style?.styleID;
@@ -236,6 +246,12 @@
 
       if ((!local && !whaleBounds && skin !== source) || !style?.clone || ns.state.fontReady === false) {
         delete meta.padding;
+        setLeadingSpaceOffset(this, meta);
+        const indentStyle = rich && this.textStyles?.battleIndent;
+        if (indentStyle && window.PIXI?.TextStyle) {
+          // The battle converter already localized the spans. Keep the native baseline when drawing them.
+          return ns.api.withOriginalFontMetrics(new window.PIXI.TextStyle(indentStyle), style, () => original.apply(this, args));
+        }
         return original.apply(this, args);
       }
       const chineseStyle = local ? ns.api.useChineseFont(style.clone(), scene) : style.clone();
@@ -279,6 +295,15 @@
           extra: chineseStyle.padding - originalPadding,
           overhang: Math.ceil(Number(style.fontSize) / 2) || 6,
         };
+      }
+      if (meta.preserveLeadingSpace) {
+        const metrics = window.PIXI?.TextMetrics;
+        const indent = /^ +/u.exec(source)?.[0];
+        const translatedIndent = /^ +/u.exec(output)?.[0] ?? "";
+        const originalWidth = indent && metrics?.measureText(indent, style, false)?.maxLineWidth;
+        const translatedWidth = translatedIndent ? metrics?.measureText(translatedIndent, chineseStyle, false)?.maxLineWidth : 0;
+        // The icon has its own position. Restore the text's original inset in local coordinates.
+        setLeadingSpaceOffset(this, meta, Number.isFinite(originalWidth - translatedWidth) ? originalWidth - translatedWidth : 0);
       }
       if (rich) meta.localizedRich = true;
       this._text = output;

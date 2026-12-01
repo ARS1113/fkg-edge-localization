@@ -72,9 +72,9 @@
     }
   }
 
-  function withBattleRich(translate, draw) {
+  function withBattleRich(translate, draw, preserveLeadingSpace = false) {
     const previous = ns.state.battleRich;
-    ns.state.battleRich = translate;
+    ns.state.battleRich = { translate, preserveLeadingSpace };
     try { return draw(); }
     finally { ns.state.battleRich = previous; }
   }
@@ -104,7 +104,12 @@
       ns.patchProto(type, method, "battle-status:boss-heading", (original) => function (...args) {
         const result = original.apply(this, args);
         for (const field of this._dialogItem?.children ?? []) {
-          if (typeof field.text === "string" && bossSuffix.test(field.text)) {
+          if (typeof field.text !== "string") continue;
+          if (/^ {2}[^ <\r\n]/u.test(field.text) && field.style && field.pivot) {
+            ns.ensureMeta(field).preserveLeadingSpace = true;
+            field.dirty = true;
+          }
+          if (bossSuffix.test(field.text)) {
             ns.api.markScopedText(field, source => {
               const suffix = bossSuffix.exec(source);
               if (!suffix) return source;
@@ -128,7 +133,7 @@
         args[index] = output;
         translated = true;
       }
-      return translated ? withBattleRich(source => source, () => original.apply(this, args)) : original.apply(this, args);
+      return translated ? withBattleRich(source => source, () => original.apply(this, args), true) : original.apply(this, args);
     });
     ns.patchProto(game?.scenes?.SceneDialogAutoStartResult, "setMessage", "battle-status:auto-result", (original) => function (...args) {
       const result = original.apply(this, args);

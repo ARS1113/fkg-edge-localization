@@ -241,6 +241,11 @@
     ]
   ],
   "itemRichPatterns": [
+    [
+      "^(<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">)([^<>\\n]+?)を (<font color='#FF0000'>\\d+</font>) 消費して\\n(レイドボス)を召喚しますか？\\n\\2　所持数 (\\d+) -> (<font color='#FF0000'>-?\\d+</font>)(</FONT></P></TEXTFORMAT>)$",
+      "$1消耗$2 × $3，\n要召唤$4吗？\n$2 持有量 $5 → $6$7",
+      [1, 3, 5, 6, 7]
+    ],
     ["^([^<>\\n]+?)<font color='#ff0000'>([0-9０-９,，]+)</font>を消費して、ブーストを([0-9０-９,，]+)時間行いますか？\\n\\1所持数 ([0-9０-９,，]+) -> <font color='#ff0000'>([0-9０-９,，]+)</font>\\n最大([0-9０-９,，]+)時間まで$","要消耗$1 <font color='#ff0000'>$2</font> 个，加速 $3 小时吗？\n$1 持有量 $4 → <font color='#ff0000'>$5</font>\n最多 $6 小时"],
     ["^([^<>\\n]+?)<font color='#ff0000'>([0-9０-９,，]+)</font>を消費して、ブーストの延長を([0-9０-９,，]+)時間行いますか？\\n\\1所持数 ([0-9０-９,，]+) -> <font color='#ff0000'>([0-9０-９,，]+)</font>\\n合計最大([0-9０-９,，]+)時間まで$","要消耗$1 <font color='#ff0000'>$2</font> 个，延长加速 $3 小时吗？\n$1 持有量 $4 → <font color='#ff0000'>$5</font>\n累计最多 $6 小时"],
     ["^ブースト残り時間：<font color='#ff0000'>([^<>\\n]+)</font>\\nこのブーストを取り消し、残り時間を0にしますか[?？][ 　]*\\n\\n<font color='#ff0000'>[ 　]*※使用した([^<>\\n]+?)は返却されません</font>$","剩余加速时间：<font color='#ff0000'>$1</font>\n要取消本次加速并将剩余时间设为 0 吗？\n\n<font color='#ff0000'>※已使用的$2不会退还。</font>",[1]],

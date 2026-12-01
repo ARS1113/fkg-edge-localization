@@ -44,6 +44,9 @@
       "オキタエール、イロドール": "装备强化灵、花之记忆强化灵"
     }
   },
+  "systemTemplates": {
+    "worldSearchOwnedReward": "{0}　持有量：{1}\n{2}"
+  },
   "entries": {
     "COMPLETE!!": "已达标",
     "世界探索回復蜜が不足しています": "世界探索回复蜜不足",

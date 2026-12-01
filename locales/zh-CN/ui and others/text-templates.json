@@ -285,11 +285,6 @@
     "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": {
       "ではオキタエール(金)、オキタエール(銅)×2を獲得できます": "可获得装备强化灵（金）及装备强化灵（铜）×2"
     },
-    "EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE": {
-      "消費して": "消耗后，",
-      "を召喚しますか？": "，要召唤吗？",
-      "所持数": "持有量"
-    },
     "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": {
       "このレイドボスはかなりの強敵です!!": "这个突袭首领非常强大！",
       "消費して": "消耗后，",
