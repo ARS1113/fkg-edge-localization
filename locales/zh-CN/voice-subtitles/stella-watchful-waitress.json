@@ -1,0 +1,235 @@
+{
+  "characterVersion": "百可花［守望之心的女服务员］",
+  "voices": {
+    "c/144423/fkg_winter001": {
+      "ja": "団長さん、なんだか寒そうですね。あ、そうだ。ちょっとだけ待っていてください。今から僕が温まる飲み物をピカッと用意してきます。すぐに運んでくるので風邪を引いちゃう前に飲んでくださいね。",
+      "zhCN": "团长，您看起来好像有点冷呢。啊，对了！请稍微等一下，我这就去闪亮地准备能暖身子的饮品！马上就端过来，请在着凉前喝掉哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_winter001.mp3"
+    },
+    "c/144423/fkg_gachaget": {
+      "ja": "い、いらっしゃいませ。普段は部屋に引きこもってる僕が接客をするなんて緊張しちゃいます。うまくできるか自信がないので団長さんも一緒に来て見守っててくれませんか。",
+      "zhCN": "欢、欢迎光临……！呼……平时总是宅在房间里的我居然要接待客人，真是好紧张啊……我没什么自信能做好，团长能和我一起来、在一旁看着我吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_gachaget.mp3"
+    },
+    "c/144423/fkg_battlestart001": {
+      "ja": "全力でおもてなしします。",
+      "zhCN": "我会全力招待您的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_battlestart001.mp3"
+    },
+    "c/144423/fkg_generalvoice001": {
+      "ja": "わあ、キラキラですね！",
+      "zhCN": "哇，闪闪发亮呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_generalvoice001.mp3"
+    },
+    "c/144423/fkg_normalattack001": {
+      "ja": "ていっ！",
+      "zhCN": "嘿呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_normalattack001.mp3"
+    },
+    "c/144423/fkg_generalvoice003": {
+      "ja": "はぁ……引きこもりたい……",
+      "zhCN": "唉……好想宅回房间里……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_generalvoice003.mp3"
+    },
+    "c/144423/fkg_skillattack001": {
+      "ja": "お注文は僕ですか。",
+      "zhCN": "您点的是……我吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_skillattack001.mp3"
+    },
+    "c/144423/fkg_generalvoice002": {
+      "ja": "僕だって怒りますよ。",
+      "zhCN": "我也是会生气的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_generalvoice002.mp3"
+    },
+    "c/144423/fkg_damage001": {
+      "ja": "ま、まだまだ。",
+      "zhCN": "还、还早着呢……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_damage001.mp3"
+    },
+    "c/144423/fkg_damagetrap001": {
+      "ja": "エプロンが破れちゃいます。",
+      "zhCN": "围裙要破掉啦……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_damagetrap001.mp3"
+    },
+    "c/144423/fkg_dead001": {
+      "ja": "ちょっとだけ休憩です。",
+      "zhCN": "稍微……休息一下……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_dead001.mp3"
+    },
+    "c/144423/fkg_generalvoice004": {
+      "ja": "えへへっ、ピッカピカです！",
+      "zhCN": "嘿嘿，亮晶晶的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_generalvoice004.mp3"
+    },
+    "c/144423/fkg_victory001": {
+      "ja": "瞬く間に今日は閉店です。お疲れ様でした。",
+      "zhCN": "转眼间今天就打烊了！辛苦啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_victory001.mp3"
+    },
+    "c/144423/fkg_bootmypagetalk001": {
+      "ja": "いらっしゃいませ。何名様でしょうか。……って、団長さん！？す、すみません！お客さんかと思ってつい。えへへ。",
+      "zhCN": "欢迎光临，请问几位……咦，是团长？！对、对不起！我以为是客人，下意识就……嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_bootmypagetalk001.mp3"
+    },
+    "c/144423/fkg_existence001": {
+      "ja": "ふう、クレーム対応は苦手です。",
+      "zhCN": "呼……我实在不擅长应付客诉啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_existence001.mp3"
+    },
+    "c/144423/fkg_bootmypagetalk002": {
+      "ja": "お待ちしておりました、団長さん。ウェイトレスさんの格好をしていても任務へ行く準備はばっちりです。ピカッと瞬く間に任務達成しちゃいますよ。",
+      "zhCN": "恭候多时了，团长！就算一身女服务员的打扮，出任务的准备我也早就做好了！眨眼间就能闪亮完成任务哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_bootmypagetalk002.mp3"
+    },
+    "c/144423/fkg_defeat001": {
+      "ja": "ご満足いただけたなら何よりです。",
+      "zhCN": "能令您满意就再好不过了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_defeat001.mp3"
+    },
+    "c/144423/fkg_bootmypagetalk003": {
+      "ja": "あ、団長さん、いいところに来てくれました。実は試しに作ったパフェがとんでもない大きさになっちゃいまして一緒に食べてもらえると助かります。",
+      "zhCN": "啊，团长，您来得正好！其实我试着做的芭菲不小心变得超级大份……要是能陪我一起吃就帮大忙了……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_bootmypagetalk003.mp3"
+    },
+    "c/144423/fkg_finddoor001": {
+      "ja": "あの暗がりを通れば目立たずに先へ進めそうです。何かあったら僕が団長さんを絶対にお守りしてみせますので任せてください。",
+      "zhCN": "从那片暗处穿过去，应该就能不引人注意地继续前进了。要是出了什么事，我一定会保护好团长的，请交给我吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_finddoor001.mp3"
+    },
+    "c/144423/fkg_findout001": {
+      "ja": "僕の直感がピカッときました。中にはきっと役に立つものが入っているはずですよ。",
+      "zhCN": "我的直觉灵光一闪！里面一定装着能派上用场的东西哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_findout001.mp3"
+    },
+    "c/144423/fkg_enjoyment001": {
+      "ja": "あ、あの……団長さん！初めてラテアートに挑戦してみたのでよかったらどうぞ。えっとすごく分かりにくいかもしれないんですが一応猫です。ふぅぅ……もっとうまく描けるように頑張ります……！",
+      "zhCN": "那、那个……团长！我第一次尝试了咖啡拉花，不嫌弃的话请用吧！嗯……可能有点难看出来……姑且算是……猫咪。呜……我会努力画得更好的……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_enjoyment001.mp3"
+    },
+    "c/144423/fkg_ptselect001": {
+      "ja": "かしこまりました。きらめく笑顔で頑張ります。",
+      "zhCN": "好的，我明白了！我会用闪耀的笑容加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_ptselect001.mp3"
+    },
+    "c/144423/fkg_equipchange001": {
+      "ja": "これ可愛いですね。ありがとうございます、団長さん。",
+      "zhCN": "哇，这个好可爱呀！谢谢您，团长！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_equipchange001.mp3"
+    },
+    "c/144423/fkg_enjoyment002": {
+      "ja": "せっかくウェイトレスさんの格好をしているので団長さんのお食事の準備を手伝いにきました。日頃お世話になってるお礼ですから遠慮せず僕にもてなされちゃってください。",
+      "zhCN": "难得打扮成了女服务员，我就来帮团长准备餐点了。这是报答平日里的照顾，所以不用客气，尽管让我好好招待您吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_enjoyment002.mp3"
+    },
+    "c/144423/fkg_charalevelup001": {
+      "ja": "これからも僕のキラキラスマイルでみんなを元気づけて見せます。",
+      "zhCN": "今后我也会用我的闪亮笑容，让大家打起精神来的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_charalevelup001.mp3"
+    },
+    "c/144423/fkg_evolut001": {
+      "ja": "僕がウェイトレスとしておもてなししたりフラワーナイトとして任務を達成したりすることでみんなの心がキラキラになるお手伝いができたら嬉しいです。これからもピカッとみんなを照らし続けますよ。",
+      "zhCN": "如果我作为女服务员招待大家，或是作为花骑士完成任务，能让每个人的心里都闪闪发亮起来，我就会很开心！今后我也会继续闪亮亮地照耀大家哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_evolut001.mp3"
+    },
+    "c/144423/fkg_mypagetalk001": {
+      "ja": "僕にこんなキラキラのお洋服似合うでしょうか。ふう。目立つのは得意じゃないのでドキドキしちゃいます。緊張しすぎてトレイを落としてしまわないように気をつけます。",
+      "zhCN": "这么闪亮的衣服，我穿着合适吗……？呼……我不太擅长受人瞩目，心里一直扑通扑通跳……我会小心，别因为太紧张把托盘给摔了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_mypagetalk001.mp3"
+    },
+    "c/144423/fkg_enjoyment003": {
+      "ja": "僕がずっとラテアートで作りたかったのは団長さんなんです。ちょっと時間かかっちゃいましたけどようやく納得のいく出来になったので、飲んでみてください！大切な団長さんへの僕の精一杯の気持ちです。",
+      "zhCN": "我一直想用拉花画出来的……其实是团长您。虽然花了不少时间，但总算做出令自己满意的成品了，请您尝尝看吧！这是我献给最重要的团长、倾尽全力的心意！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_enjoyment003.mp3"
+    },
+    "c/144423/fkg_mypagetalk002": {
+      "ja": "お、お待たせいたしました。こちらはチュロスとラテの特別セットです。チュロスの甘みとラテの苦味がいい感じにマッチしていて美味しいので僕のおすすめメニューです。つまみ食いはしてませんよ。",
+      "zhCN": "久、久等了。这是吉事果和拿铁的特别套餐。吉事果的甜味和拿铁的微苦恰到好处地搭在一起，非常美味，是我推荐的餐点！……我才没有偷吃哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_mypagetalk002.mp3"
+    },
+    "c/144423/fkg_mypagetalk003": {
+      "ja": "えっと団長さんさえよければですが運んできたお料理を僕があーんして食べさせてあげたいな。……なんて。む、無理にとは言いません……！あ、あと……！もちろんこれは団長さんだけの特別です。",
+      "zhCN": "那个……只要团长不介意的话……真想「啊——」地喂团长吃端过来的料理……什么的。当、当然不勉强您……！还、还有……！这当然是只属于团长的特别待遇！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_mypagetalk003.mp3"
+    },
+    "c/144423/fkg_mypageignore": {
+      "ja": "うん。誰もいないですね。よし。こういう時こそ忙しい時にはできない仕事を進めておこう。テーブルを拭いたりカップを磨いたりうん。まだまだやることは山ほどありますね。",
+      "zhCN": "嗯……没人……在呢。好，趁这种时候，先把忙起来顾不上的活儿干完吧！擦擦桌子啦，擦亮杯子啦……嗯，要做的事还有一大堆呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_mypageignore.mp3"
+    },
+    "c/144423/fkg_present001": {
+      "ja": "ありがとうございます、団長さん。お返しといってはなんですがホイップてんこ盛りラテを用意しましたのでよければ召し上がってください。",
+      "zhCN": "谢谢您，团长！虽然算不上什么像样的回礼，我准备了堆满鲜奶油的拿铁，不嫌弃的话请品尝吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_present001.mp3"
+    },
+    "c/144423/fkg_present002": {
+      "ja": "こんな素敵なものを、僕に……？団長さんのおかげでキラキラな宝物がまた1つ増えました。嬉しくて顔がにやけたまま元に戻らなくなっちゃいそうです。ずっ、ずっと大事にしますね！",
+      "zhCN": "这么棒的东西，要送给我吗……？托团长的福，闪闪发光的宝物又多了一件呢！嘿嘿……开心得脸上的笑容都要收不回来了……！我、我会一直一直好好珍惜的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_present002.mp3"
+    },
+    "c/144423/fkg_stagestart001": {
+      "ja": "えっとお席へご案内しますね。",
+      "zhCN": "那个……我带您入座吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_stagestart001.mp3"
+    },
+    "c/144423/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_title001.mp3"
+    },
+    "c/144423/fkg_loginbonus": {
+      "ja": "お待たせいたしました。本日のおすすめメニューです。こちらに置いておきますのでお好きな時にご覧ください。",
+      "zhCN": "让您久等了！这是今日推荐菜单。我就放在这里，您随时都可以翻看哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_loginbonus.mp3"
+    },
+    "c/144423/fkg_newyear001": {
+      "ja": "お正月は朝から晩までずっとゴロゴロし放題で最高のお休みですよね。というわけで団長さんも僕と一緒にのんびり過ごしましょう。ね。それがいいですよ。",
+      "zhCN": "新年从早到晚都能一直躺着打滚，真是再棒不过的假期了呢！所以说，团长也和我一起悠闲地度过吧！好不好？这样最棒了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_newyear001.mp3"
+    },
+    "c/144423/fkg_valentine001": {
+      "ja": "えっと今年のバレンタインはチョコレート味のチュロスとホットチョコのドリンクを用意してみました。僕のキラキラの思いをたっぷり込めたので美味しく召し上がっていただけると嬉しいです。",
+      "zhCN": "那个……今年的情人节，我试着准备了巧克力味的吉事果和热巧克力饮品！里面饱含了我满满的闪亮心意，如果能合您的胃口就太好了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_valentine001.mp3"
+    },
+    "c/144423/fkg_whiteday001": {
+      "ja": "団長さんからバレンタインのお返しにもらった星型のライトすっごく可愛いです。僕好みのキラッとした見た目で一目で気に入っちゃいました。今夜はこのライトをつけて夜更かししちゃおうかな。",
+      "zhCN": "哇……！团长送我的情人节回礼——这盏星星造型的灯，超级可爱呀！是正合我心意的闪亮外观，我一眼就喜欢上了！今晚要不要点着这盏灯熬个夜呢……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_whiteday001.mp3"
+    },
+    "c/144423/fkg_spring001": {
+      "ja": "この時期は部屋の中にいてもお花の香りがしたりポカポカな陽気に包まれるのでなんとなく幸せな気分になれるんですよね。ふふっ……じゃあ、団長さん、おやすみなさ〜い……すぅ……",
+      "zhCN": "这个季节呀，就算待在房间里也能闻到花香，还能被暖洋洋的春意包裹着，总觉得心情会变得很幸福呢……呵呵……那么，团长，晚安啦……呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_spring001.mp3"
+    },
+    "c/144423/fkg_tanabata001": {
+      "ja": "見てください、団長さん。この夜空にきらめく星々を僕はお外に出るのはあまり好きじゃないですがこんな満天の星が見られるならお外に出るのもやぶさかではないです。お、お庭に出るくらいなら……",
+      "zhCN": "快看呀，团长！这片夜空中闪烁的繁星……！虽然我不太喜欢出门，但要是能看到这样的满天星斗，走出去倒也未尝不可！只、只是到院子里的话……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_tanabata001.mp3"
+    },
+    "c/144423/fkg_summer001": {
+      "ja": "毎日暑いですね。暑すぎて僕とけちゃいそうです。これは部屋に引きこもるしかないですね。本当に仕方なくです。仕方なくこのギラギラの日差しから身を守るためなんです。",
+      "zhCN": "呼……每天都好热啊……热得我都要融化了……这下只能宅在房间里了呢。真是没办法的事！迫不得已！都是为了保护自己免受这刺眼烈日的伤害才这样的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_summer001.mp3"
+    },
+    "c/144423/fkg_tsukimi001": {
+      "ja": "今まで何度もお月様を眺めてきましたけど団長さんと見る時が一番綺麗な気がします。どうしてなんでしょう。1人で眺めている時よりもきらめいて見えるんです。",
+      "zhCN": "以前我也赏过好多次月亮了，可总觉得和团长一起看的时候最美。这是为什么呢……？总觉得比一个人看的时候，还要更闪亮一些呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_tsukimi001.mp3"
+    },
+    "c/144423/fkg_autumn001": {
+      "ja": "秋は過ごしやすい季節ですが断固として僕は部屋を出る気はないです。この時期はお家の中で楽しむ趣味もはかどるんですよ。読書とかお料理とかさあ団長さんもご一緒にお部屋時間を楽しみましょう。",
+      "zhCN": "秋天虽然是个很舒适的季节，但我坚决不打算踏出房间一步！这个时节，待在家里享受兴趣爱好也很顺心哦。比如看书呀，做料理呀！来吧，团长也和我一起，好好享受宅家时光吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_autumn001.mp3"
+    },
+    "c/144423/fkg_halloween001": {
+      "ja": "お菓子配りもウェイトレスの僕にお任せあれ。なんて言ってみましたがやっぱり恥ずかしいです。みんな仮装してるから大丈夫。と言われてもいろんな人に話しかけられるのも緊張するので多分無理です。",
+      "zhCN": "发糖果的事，也交给女服务员的我来包办吧！……虽然试着这么说了，果然还是很害羞啊……就算别人说「大家都在变装所以没关系的」，可被那么多人搭话我还是会紧张，大概还是不行……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_halloween001.mp3"
+    },
+    "c/144423/fkg_holychristmas001": {
+      "ja": "メ、メリークリスマスです、団長さん！今夜は街中がキラキラに包まれる素敵な日ですよ。僕もクリスマスの夜はお散歩したい気分になります。うっ……ということで……その……僕とクリスマスデートしませんか。",
+      "zhCN": "圣、圣诞快乐，团长！今晚可是大街小巷都闪闪发光的美好日子哦。连我一到圣诞夜，也变得想出去散步了呢。唔……所以……那个……能和我来一场圣诞约会吗……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_holychristmas001.mp3"
+    }
+  }
+}

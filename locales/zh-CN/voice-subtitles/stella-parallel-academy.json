@@ -1,0 +1,235 @@
+{
+  "characterVersion": "百可花［平行学园］",
+  "voices": {
+    "c/144421/fkg_winter001": {
+      "ja": "寒いと登校するのも辛いです。でも学校で先生に会えるって思うだけで僕の心はいつでもピカピカしちゃうんです。",
+      "zhCN": "天气一冷，连来上学都觉得好难受。不过只要一想到在学校能见到老师，我的心里随时都会亮闪闪的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_winter001.mp3"
+    },
+    "c/144421/fkg_gachaget": {
+      "ja": "今日も早く帰ってゲーム、ゲーム。やりたいゲームは山積みですからのんびりしてる暇は……はっ！今日は気になってたゲーミングヘッドホンの発売日でした。寄り道はピカッとダッシュで乗り切ります！",
+      "zhCN": "今天也要早点回家打游戏、打游戏！想玩的游戏都堆成山了，可没空闲逛……啊！今天是我一直很在意的游戏耳机发售日！顺路买东西就靠闪亮冲刺速战速决吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_gachaget.mp3"
+    },
+    "c/144421/fkg_battlestart001": {
+      "ja": "キラッと頑張っちゃいます。",
+      "zhCN": "我要闪亮地加油啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_battlestart001.mp3"
+    },
+    "c/144421/fkg_generalvoice001": {
+      "ja": "キラッ！",
+      "zhCN": "闪亮！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_generalvoice001.mp3"
+    },
+    "c/144421/fkg_normalattack001": {
+      "ja": "はぁーっ！",
+      "zhCN": "哈啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_normalattack001.mp3"
+    },
+    "c/144421/fkg_generalvoice003": {
+      "ja": "そんな……",
+      "zhCN": "怎么会……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_generalvoice003.mp3"
+    },
+    "c/144421/fkg_skillattack001": {
+      "ja": "そーれっ、キラッ！",
+      "zhCN": "看招，闪亮！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_skillattack001.mp3"
+    },
+    "c/144421/fkg_generalvoice002": {
+      "ja": "僕だって怒りますよ。",
+      "zhCN": "我也是会生气的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_generalvoice002.mp3"
+    },
+    "c/144421/fkg_damage001": {
+      "ja": "いたっ！",
+      "zhCN": "好痛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_damage001.mp3"
+    },
+    "c/144421/fkg_damagetrap001": {
+      "ja": "きゃっ！",
+      "zhCN": "呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_damagetrap001.mp3"
+    },
+    "c/144421/fkg_dead001": {
+      "ja": "ちょっと休ませてください。",
+      "zhCN": "请让我稍微休息一下……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_dead001.mp3"
+    },
+    "c/144421/fkg_generalvoice004": {
+      "ja": "キラキラー♪",
+      "zhCN": "亮晶晶～",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_generalvoice004.mp3"
+    },
+    "c/144421/fkg_victory001": {
+      "ja": "ゲームで鍛えた瞬発力のおかげです。",
+      "zhCN": "这都多亏了打游戏练出来的瞬发力！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_victory001.mp3"
+    },
+    "c/144421/fkg_bootmypagetalk001": {
+      "ja": "お疲れ様です、先生。コンペイトウおひとつどうぞ。甘いものを食べるとキラリと元気が出るんですよ。",
+      "zhCN": "辛苦了，老师。请吃一颗金平糖吧。吃点甜的东西，就能闪亮地打起精神哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_bootmypagetalk001.mp3"
+    },
+    "c/144421/fkg_existence001": {
+      "ja": "まだ輝けます。",
+      "zhCN": "我还能继续闪耀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_existence001.mp3"
+    },
+    "c/144421/fkg_bootmypagetalk002": {
+      "ja": "部活をする気はないですけどゲーム部ならワンチャンありですね。ゲーミングPCを持ち込んでお菓子を食べながら放課後をダラダラと過ごす。あれ？家でやってることと変わらないような。",
+      "zhCN": "虽然我没打算参加社团，不过游戏部倒也不是没可能呢。把游戏电脑带过去，放学后一边吃零食一边懒洋洋地度过……嗯？咦？这好像和在家里做的事没区别吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_bootmypagetalk002.mp3"
+    },
+    "c/144421/fkg_defeat001": {
+      "ja": "キラッといきました！",
+      "zhCN": "闪亮搞定！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_defeat001.mp3"
+    },
+    "c/144421/fkg_bootmypagetalk003": {
+      "ja": "先生は部活の顧問もしてるんですよね。帰宅部では顧問を絶賛募集中なので引き受けてくれませんか。活動内容は一緒に下校するだけ。それって放課後デートみたいで、素敵です！",
+      "zhCN": "老师您也在当社团顾问吧？我们归家部正在火热招募顾问，您愿意接下吗？活动内容就是一起放学回家而已。那样简直像放学后的约会一样，真棒呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_bootmypagetalk003.mp3"
+    },
+    "c/144421/fkg_finddoor001": {
+      "ja": "今キラッと感じました。どうやらこの先に何かあるみたいです。行ってみましょうか。",
+      "zhCN": "我刚刚闪亮地感应到了！前面似乎有什么东西，我们过去看看吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_finddoor001.mp3"
+    },
+    "c/144421/fkg_findout001": {
+      "ja": "何か道端で光りましたか？",
+      "zhCN": "路边是不是有什么东西在发光呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_findout001.mp3"
+    },
+    "c/144421/fkg_enjoyment001": {
+      "ja": "あ、どうしましょう。うっかりしてバッテリーを忘れてきてしまいました。これから携帯ゲームのアプデが……！えっ、えっ！？バッテリー、貸してくれるんですか！？ありがとうございます、先生。助かりました。",
+      "zhCN": "啊、怎么办才好！一不小心把充电宝忘在家里了，待会儿掌机游戏还要更新呢……！诶、诶？！您愿意把充电宝借给我吗？！呼……太谢谢老师了！真是帮大忙了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_enjoyment001.mp3"
+    },
+    "c/144421/fkg_ptselect001": {
+      "ja": "ゲームはセーブしましたしいつでも行けますよ。",
+      "zhCN": "游戏我已经存好档了，随时都可以出发哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_ptselect001.mp3"
+    },
+    "c/144421/fkg_equipchange001": {
+      "ja": "先生のおかげで身も心もキラキラです。",
+      "zhCN": "多亏了老师，我现在身心都亮晶晶的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_equipchange001.mp3"
+    },
+    "c/144421/fkg_enjoyment002": {
+      "ja": "ん、僕だってゲームばっかりしてるわけじゃないんですよ。キラキラした星のグッズを集めたりインドアな趣味全般は好きですしあとはこんな風に先生と一緒にいる時間も大好きです。",
+      "zhCN": "唔，我才不是整天光顾着打游戏呢。像是收集闪闪发光的星星周边，各种室内爱好我都很喜欢……还有就是，像这样和老师待在一起的时间……我也最喜欢了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_enjoyment002.mp3"
+    },
+    "c/144421/fkg_charalevelup001": {
+      "ja": "キラリと成長しました。",
+      "zhCN": "我闪亮地成长啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_charalevelup001.mp3"
+    },
+    "c/144421/fkg_evolut001": {
+      "ja": "僕が輝けるのも先生のおかげです。これからも輝き続けますからそばで見ててください。",
+      "zhCN": "我能像这样闪耀，全都要归功于老师。今后我也会继续闪耀下去的，请您就在我身边看着我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_evolut001.mp3"
+    },
+    "c/144421/fkg_mypagetalk001": {
+      "ja": "スイカズラさんって、帰宅部エースの僕よりも下校が早いんです。しかも僕が帰る時にはもう公園でスケボーしててもしかして不良なんでしょうか。",
+      "zhCN": "金银花同学放学走得比我这个归家部王牌还要早呢。而且等我回家的时候，她就已经在公园里玩滑板了……难道说，她是不良少女吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_mypagetalk001.mp3"
+    },
+    "c/144421/fkg_enjoyment003": {
+      "ja": "将来はプロゲーマーもいいですけど素敵な人と家庭を築く……ってのが僕の夢です。先生はどうですか。ゲーム好きの奥さんとか、ありです？",
+      "zhCN": "将来当职业玩家虽然也不错，不过和很棒的人组建家庭……才是我的梦想。老师您觉得呢？喜欢打游戏的妻子什么的，您觉得可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_enjoyment003.mp3"
+    },
+    "c/144421/fkg_mypagetalk002": {
+      "ja": "こう見えても僕はゲーマー界隈では結構有名なんですよ。うーん、まあ実況とか配信はしてませんけどやってみたらって言われることも多いんですけど多分緊張しすぎて僕には無理ですね。",
+      "zhCN": "别看我这样，我在游戏圈子里还挺有名的哦。嗯……虽然没做过实况或直播就是了。也经常有人劝我试试看……但我大概会紧张过头，实在做不来呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_mypagetalk002.mp3"
+    },
+    "c/144421/fkg_mypagetalk003": {
+      "ja": "ふぁぁ……んぅ。積みゲーを徹夜でプレイしてたら、ついあくびが……。好きなだけゲームができる土日って最高です！毎日がお休みだったらもっと最高なんですけどそういうわけにはいきませんよね。",
+      "zhCN": "哈啊……唔。通宵清囤积的游戏，一不小心打起哈欠了……能尽情打游戏的周末真是太棒了！要是每天都放假就更完美了，不过总不能那样吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_mypagetalk003.mp3"
+    },
+    "c/144421/fkg_mypageignore": {
+      "ja": "先生は……ん、いないか。でも時間潰しなら得意なんだよね。さてこんなこともあろうかと思って持ち込んだ携帯ゲーム機を……ん？あれ！？バッテリー切れてる！？",
+      "zhCN": "老师……嗯，不在吗？不过打发时间我可拿手着呢。好了，把早有预料才带来的掌机……嗯？咦？！没电了？！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_mypageignore.mp3"
+    },
+    "c/144421/fkg_present001": {
+      "ja": "ありがとうございます。先生が僕のために選んでくれたんだって思うと顔はニコニコ心はキラキラしちゃいます。",
+      "zhCN": "谢谢老师！一想到这是老师为我挑选的，我脸上就笑眯眯的，心里也亮闪闪的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_present001.mp3"
+    },
+    "c/144421/fkg_present002": {
+      "ja": "こんなに素敵なものを僕にありがとうございます、先生。すごくすごく嬉しいです。僕の心の中がどれだけ光り輝いてるか先生にも見せてあげたいくらいです。",
+      "zhCN": "把这么棒的礼物送给我……太谢谢您了，老师！我真的、真的好开心！我心里现在有多么闪闪发亮，真想也让老师看看呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_present002.mp3"
+    },
+    "c/144421/fkg_stagestart001": {
+      "ja": "こっちのキラッとした方に進みましょう。",
+      "zhCN": "我们往这边闪亮的方向前进吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_stagestart001.mp3"
+    },
+    "c/144421/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_title001.mp3"
+    },
+    "c/144421/fkg_loginbonus": {
+      "ja": "はい、先生。今日のログボです。継続は力なり。ちょっとずつでも毎日の積み重ねは大事ですよね。",
+      "zhCN": "给，老师，这是今天的登录奖励。坚持就是力量。哪怕每次只有一点点，每天的积累也很重要呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_loginbonus.mp3"
+    },
+    "c/144421/fkg_newyear001": {
+      "ja": "あけましておめでとうございます、先生。年越しは当然夜通しゲームしてたので僕はこのままお布団に直行しますね。おかげで積みゲーもだいぶ消化できました。",
+      "zhCN": "新年快乐，老师。跨年的时候我理所当然地通宵打游戏了，所以接下来我就直接钻被窝去咯。多亏这样，囤积的游戏也清理了不少呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_newyear001.mp3"
+    },
+    "c/144421/fkg_valentine001": {
+      "ja": "バレンタインのチョコ作ってきました。ゲームのコントローラーの形にしようとしたらちょっと崩れちゃいましたけど想いはたっぷり込めてます。えへへ、もらってくれますか？",
+      "zhCN": "我做了情人节巧克力带来哦。本来想做成游戏手柄的形状，结果稍微有点变形了……不过里面倾注了满满的心意。嘿嘿，您愿意收下吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_valentine001.mp3"
+    },
+    "c/144421/fkg_whiteday001": {
+      "ja": "それ全部お返しですか。先生たくさんチョコをもらってましたもんね。えっ、この一番大きいのは僕に？本当にいいんですか！？",
+      "zhCN": "那些全都是回礼吗？老师收到了好多巧克力呢。诶，这个最大的是给我的？真的可以吗？！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_whiteday001.mp3"
+    },
+    "c/144421/fkg_spring001": {
+      "ja": "去年の冬に発売予定だったゲームがなんと今月発売です。まあ延期するのは想定済みでした。プレイするのが今から楽しみです。",
+      "zhCN": "原本预定去年冬天发售的游戏，居然就在这个月推出了！不过会延期也在我意料之中就是了。我现在就已经好期待玩到它啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_spring001.mp3"
+    },
+    "c/144421/fkg_tanabata001": {
+      "ja": "短冊には「人見知りが治りますように」って書きました。ゲーム友達のオフ会でもいつも隅っこにいてばかりの僕ですが仲良くしたいって気持ちはあるんですよ。",
+      "zhCN": "我在许愿签上写了「希望能治好怕生」。就算去游戏同好的线下聚会，我也总是待在角落里……不过我心里其实是很想和大家好好相处的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_tanabata001.mp3"
+    },
+    "c/144421/fkg_summer001": {
+      "ja": "水泳の授業の後は体が重くてぐでっとなってしまいますね。プールよりエアコンの効いた涼しい部屋でまったりする方が僕には向いてます。",
+      "zhCN": "上完游泳课后总是浑身沉甸甸的，整个人都要瘫成一团了呢。比起泳池，果然还是待在开着空调的凉爽房间里悠闲放松更适合我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_summer001.mp3"
+    },
+    "c/144421/fkg_tsukimi001": {
+      "ja": "お月見に合わせてお月様と星型のライトを用意してみました。つけるとキラピカッと明るくなって部屋の中にいてもお月見気分が楽しめるんですよ。",
+      "zhCN": "配合赏月，我特意准备了月亮和星星造型的灯哦。一打开就会闪闪发光，就算待在房间里也能享受赏月的氛围呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_tsukimi001.mp3"
+    },
+    "c/144421/fkg_autumn001": {
+      "ja": "秋といえば断然読書の秋です。気になってる作品は一通り揃えましたしお菓子も用意したので先生も一緒にまったりしませんか。",
+      "zhCN": "说到秋天，绝对是「读书之秋」！我把在意的作品都收齐了一遍，零食也准备好了，老师要不要也一起来悠闲放松一下呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_autumn001.mp3"
+    },
+    "c/144421/fkg_halloween001": {
+      "ja": "ト、トリック・オア・トリート……！うぅ……慣れないことをしたから顔が熱いです……。先生も付き合ってくれたら頑張れると思うんですけど",
+      "zhCN": "不、不给糖就捣蛋……！呜……做了不习惯的事，感觉脸好烫啊……要是老师也能陪着我一起的话，我想我应该能加油的……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_halloween001.mp3"
+    },
+    "c/144421/fkg_holychristmas001": {
+      "ja": "先生これどうぞ。サンタさんの帽子です。僕はトナカイの角のカチューシャをつけて……っと！クリスマスパーティーだからこれぐらいしてもいいですよね。",
+      "zhCN": "老师，这个给您，是圣诞老人的帽子。我来戴上驯鹿角的发箍……好啦！毕竟是圣诞派对嘛，稍微打扮成这样也没关系吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_holychristmas001.mp3"
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "characterVersion": "百可花［生命树的祝福］",
+  "voices": {
+    "c/144417/fkg_winter001": {
+      "ja": "冬は寒いので部屋の中でゆっくり過ごしたいです。多分僕冬眠できますよ。春になったらピカッと起きますから安心してください。",
+      "zhCN": "冬天太冷了，真想在房间里舒舒服服地待着。说不定我还能冬眠哦？等春天到了，我就会闪亮亮地醒过来的，请放心吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_winter001.mp3"
+    },
+    "c/144417/fkg_gachaget": {
+      "ja": "だからどうして僕が表舞台に立つんですか?あれだけ裏方がいいって言ってたのに。僕が輝いてるから?いやそれ比喩じゃないですよね。うう。",
+      "zhCN": "都说了，为什么偏要让我站到台前啊！？我明明强调过那么多次待在幕后更好的……因为我很耀眼？不，这可不是在打比方吧！？呜呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_gachaget.mp3"
+    },
+    "c/144417/fkg_battlestart001": {
+      "ja": "もう僕がキラッと解決して見せます。",
+      "zhCN": "真是的，看我闪亮亮地解决掉吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_battlestart001.mp3"
+    },
+    "c/144417/fkg_generalvoice001": {
+      "ja": "キラッとしました。",
+      "zhCN": "一下子闪亮起来啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_generalvoice001.mp3"
+    },
+    "c/144417/fkg_normalattack001": {
+      "ja": "ピカッと。",
+      "zhCN": "闪亮一下！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_normalattack001.mp3"
+    },
+    "c/144417/fkg_generalvoice003": {
+      "ja": "な、なんで?",
+      "zhCN": "为、为什么……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_generalvoice003.mp3"
+    },
+    "c/144417/fkg_skillattack001": {
+      "ja": "やけくそのキラッ！",
+      "zhCN": "豁出去的闪耀一击！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_skillattack001.mp3"
+    },
+    "c/144417/fkg_generalvoice002": {
+      "ja": "許せませんよ。",
+      "zhCN": "这我可不能原谅哦……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_generalvoice002.mp3"
+    },
+    "c/144417/fkg_damage001": {
+      "ja": "なんのっ……！",
+      "zhCN": "这点程度算什么……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_damage001.mp3"
+    },
+    "c/144417/fkg_damagetrap001": {
+      "ja": "こんなの……っ",
+      "zhCN": "怎么会这样……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_damagetrap001.mp3"
+    },
+    "c/144417/fkg_dead001": {
+      "ja": "こ、このあたりで引いておきます。",
+      "zhCN": "我、我就先退到这里了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_dead001.mp3"
+    },
+    "c/144417/fkg_generalvoice004": {
+      "ja": "うう、光っちゃいます。",
+      "zhCN": "呜呜，要发光了啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_generalvoice004.mp3"
+    },
+    "c/144417/fkg_victory001": {
+      "ja": "いつもよりは頑張れた気がします。",
+      "zhCN": "感觉比平时更努力了一些呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_victory001.mp3"
+    },
+    "c/144417/fkg_bootmypagetalk001": {
+      "ja": "団長さんもしかして僕に会いに来てくれたんですか?それはなんというか心がピカッとしますね。",
+      "zhCN": "团长，难道说您是特地来见我的吗？这让人怎么说呢……心里都变得亮闪闪的了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_bootmypagetalk001.mp3"
+    },
+    "c/144417/fkg_existence001": {
+      "ja": "力の制御が難しいです。",
+      "zhCN": "力量好难控制啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_existence001.mp3"
+    },
+    "c/144417/fkg_bootmypagetalk002": {
+      "ja": "お疲れ様です。あれ?僕遅刻しちゃってますか?う、実は部屋でダラダラしてたら少し遅れてしまって。うう。すみません。",
+      "zhCN": "您辛苦了！咦……我是不是迟到了？唔，其实是在房间里犯懒待着，结果稍微晚了一点……呜呜，真是抱歉……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_bootmypagetalk002.mp3"
+    },
+    "c/144417/fkg_defeat001": {
+      "ja": "もう勇者のそれですよ、これは。",
+      "zhCN": "这简直就是勇者的架势了嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_defeat001.mp3"
+    },
+    "c/144417/fkg_bootmypagetalk003": {
+      "ja": "あ、団長さん。やっぱり未だにこの服装が慣れなくてですね。部屋の中でこのままダラダラしてみたりもしたんですけど。",
+      "zhCN": "啊，团长！果然到现在我还是不太习惯这身衣服呢……我还试着穿成这样在房间里窝着犯懒来着……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_bootmypagetalk003.mp3"
+    },
+    "c/144417/fkg_finddoor001": {
+      "ja": "たまたまなんですけど明るくしたら新しいルートを見つけられました。団長さん次第ですけどどうしますか?",
+      "zhCN": "虽然只是碰巧，但我照亮周围后发现了一条新路线。全凭团长决定，您看怎么办？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_finddoor001.mp3"
+    },
+    "c/144417/fkg_findout001": {
+      "ja": "光ってる方についてきてください。",
+      "zhCN": "请跟着发光的那边过来吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_findout001.mp3"
+    },
+    "c/144417/fkg_enjoyment001": {
+      "ja": "知ってますか、団長さん。この生命樹の祝福は10人のフラワーナイトしか選ばれないらしいですよ。その枠に僕が入るなんてし、信じられませんよ。",
+      "zhCN": "您知道吗，团长？听说这个「生命树的祝福」，只会选出十名花骑士哦。我居然也能占上一个名额，真、真是让人不敢相信呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_enjoyment001.mp3"
+    },
+    "c/144417/fkg_ptselect001": {
+      "ja": "僕でいいならう、その是非ほ、本当に思ってますよ。",
+      "zhCN": "只要您不嫌弃我的话……唔、那个，我很乐意！我、我是真心这么想的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_ptselect001.mp3"
+    },
+    "c/144417/fkg_equipchange001": {
+      "ja": "ピカッと一新ですっ！",
+      "zhCN": "闪亮亮地焕然一新啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_equipchange001.mp3"
+    },
+    "c/144417/fkg_enjoyment002": {
+      "ja": "僕の姿を見てみんなの心に光が灯ったのならそれ以上に嬉しいことはないです。でもその僕の心に光を灯すのは団長さんなんですけどね。え、えへへへへ……え、なんちゃって……",
+      "zhCN": "如果大家看到我的身影后，心里能因此亮起光芒，那就没有比这更令我高兴的事了。不过呢，那个……能点亮我心里这束光的，可是团长您哦。嘿、嘿嘿嘿嘿……开、开玩笑的啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_enjoyment002.mp3"
+    },
+    "c/144417/fkg_charalevelup001": {
+      "ja": "未来への希望がまぶしくて見えない。",
+      "zhCN": "通往未来的希望……耀眼得都看不清了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_charalevelup001.mp3"
+    },
+    "c/144417/fkg_evolut001": {
+      "ja": "みんなの応援のおかげで僕はさらに輝きを増しました。これでもっともっと団長さんのお役に立ちますよ。そーれっ、きらめけ祝福パワー！",
+      "zhCN": "多亏了大家的支持，我身上的光芒又强了几分。这下就能更加更加帮上团长的忙了哦。来吧——闪耀吧，祝福之力！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_evolut001.mp3"
+    },
+    "c/144417/fkg_mypagetalk001": {
+      "ja": "なんだか今の僕ってなんいうかすっごく祝福されてる感じしませんか。これ夢なのでは。と",
+      "zhCN": "总觉得现在的我，该怎么说呢……是不是很有那种备受祝福的感觉？这该不会是在做梦吧……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_mypagetalk001.mp3"
+    },
+    "c/144417/fkg_enjoyment003": {
+      "ja": "最近団長さんと一緒にいるとその心がピカピカします。えポカポカおやや違います。ピカピカです。これってそのもしかして恋なのでは。",
+      "zhCN": "最近一和团长待在一起……那个……心里就会亮闪闪的呢。诶？暖洋洋？不对不对，不是啦，是亮闪闪！这难道……莫非就是恋爱吗……！嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_enjoyment003.mp3"
+    },
+    "c/144417/fkg_mypagetalk002": {
+      "ja": "こんな衣装普段は絶対に着ないのでなんだか身も心も洗われるようです。",
+      "zhCN": "平时绝对不会穿这样的服装，总觉得连身心都仿佛被洗涤了一样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_mypagetalk002.mp3"
+    },
+    "c/144417/fkg_mypagetalk003": {
+      "ja": "引きこもってばかりの僕を見つけてくれる人もいるんですね。なんだか恥ずかしいですけどやっぱり嬉しいものです。うん。頑張ろう。",
+      "zhCN": "原来就算是我这样老是关在房间里的人，也有人会找到我呢。虽然有点不好意思……但果然还是很开心啊。嗯，加油！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_mypagetalk003.mp3"
+    },
+    "c/144417/fkg_mypageignore": {
+      "ja": "この服のせいなのはわかってますけど結構周りから視線を向けられてしまいます。ひ光ってないですよね。",
+      "zhCN": "我知道是因为这身衣服的关系，可周围总是有不少人看过来……我、我没在发光对吧……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_mypageignore.mp3"
+    },
+    "c/144417/fkg_present001": {
+      "ja": "本当に僕がもらってもひ人違いじゃないですよね。",
+      "zhCN": "真的可以由我收下吗……？您、您没认错人吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_present001.mp3"
+    },
+    "c/144417/fkg_present002": {
+      "ja": "こ、この光り輝くプレゼントは一体……！？団長さんありがとうございます。是非受け取らせていただきます。",
+      "zhCN": "这、这份闪闪发光的礼物究竟是……！？谢谢团长！那我就心怀感激地收下了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_present002.mp3"
+    },
+    "c/144417/fkg_stagestart001": {
+      "ja": "キラッとした方へ向かいますよ。",
+      "zhCN": "往闪亮亮的那边前进哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_stagestart001.mp3"
+    },
+    "c/144417/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_title001.mp3"
+    },
+    "c/144417/fkg_loginbonus": {
+      "ja": "今日も1日お疲れ様です。どうぞこれをピカッと受け取っちゃってください。",
+      "zhCN": "今天一天也辛苦您了。来，请闪亮亮地收下这个吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_loginbonus.mp3"
+    },
+    "c/144417/fkg_newyear001": {
+      "ja": "うぅ……ふぅ……おせちを食べ過ぎました……あんなの、たくさん食べちゃいますよ！だって3段もあるんですよ！？ついつい箸が伸びてううもう僕動けないです。",
+      "zhCN": "呜……呼……正月料理吃撑了……那样丰盛的菜肴，当然会吃很多的嘛！因为有足足三层啊！？不知不觉就一直动筷子……呜……我已经动弹不得了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_newyear001.mp3"
+    },
+    "c/144417/fkg_valentine001": {
+      "ja": "今年はみんなにもチョコレートを配ってるんです。え団長さんのだけキラッときらめいてる。きききき気のせいじゃないですかね。",
+      "zhCN": "今年我也给大家都分了巧克力哦。诶？只有给团长的那份在闪闪发亮？那、那、那、那是您的错觉吧……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_valentine001.mp3"
+    },
+    "c/144417/fkg_whiteday001": {
+      "ja": "すすみません。僕今日は1日こんな感じで光ってると思います。だってしょうがないじゃないですか。団長さんからチョコのお返しをもらったんですよ。心がピカピカですよもう。",
+      "zhCN": "抱、抱歉！我今天一整天大概都会像这样发着光呢……可这也是没办法的事嘛！我可是收到了团长给的巧克力回礼啊！？心里都变得亮闪闪的啦，真是的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_whiteday001.mp3"
+    },
+    "c/144417/fkg_spring001": {
+      "ja": "騎士学校に入ったばっかりの子たちとたまたま遭遇しちゃって大変でした。この格好のせいですよね。尊敬の眼差しを向けられたりひ光らないようにするの大変でしたよ。",
+      "zhCN": "我碰巧遇上了刚进骑士学校的孩子们，可真是手忙脚乱。肯定是因为我这身打扮吧。又是被投来敬佩的目光什么的……为、为了忍住不发光，我可费了好大一番劲呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_spring001.mp3"
+    },
+    "c/144417/fkg_tanabata001": {
+      "ja": "短冊には、生命樹の祝福に選ばれたフラワーナイトとしてもう少し胸を張れるように頑張ると書きました。あはい飾る時にちょっと高ぶり過ぎて光っちゃってますね。恥ずかしいです。",
+      "zhCN": "我在许愿签上写了「作为被生命树的祝福选中的花骑士，要努力让自己更有底气一些」。啊、是的……挂上去的时候情绪有点太激动，结果发光了呢……真让人害羞……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_tanabata001.mp3"
+    },
+    "c/144417/fkg_summer001": {
+      "ja": "太陽がキラッと輝いて僕の体はカラッと乾いちゃいました。ふう団長さん冷たい飲み物をください。あとできればチュロスも",
+      "zhCN": "太阳亮晃晃地闪耀着，把我的身子都晒得干巴巴的了……呼……团长，请给我来点冷饮吧……要是可以的话，再来一份吉事果……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_summer001.mp3"
+    },
+    "c/144417/fkg_tsukimi001": {
+      "ja": "あんなにピカッと輝くお月様があるのにいいんですか。団長さんさっきから僕のことばっかり見てますよ。うう嬉しくて僕もっと光っちゃいます。",
+      "zhCN": "天上明明有那样闪闪发光的月亮，这样好吗？团长从刚才起就光看着我呢。呜呜……太高兴了，我又要变得更亮了啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_tsukimi001.mp3"
+    },
+    "c/144417/fkg_autumn001": {
+      "ja": "僕は部屋でできることがいいと思ったんですけどね。なんで山できのこ狩り……？え？迷子になりにくい？団長さん、もしもの時は僕を光らせて救難信号を出そうとしてます？",
+      "zhCN": "我本来觉得在房间里能做的事就挺好的呢。为什么偏要上山采蘑菇啊……？诶？不容易迷路？团长，您该不会打算万一出事时让我发光来发求救信号吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144417-fkg_autumn001.mp3"
+    },
+    "c/144417/fkg_halloween001": {
+      "ja": "え光るハロウィンのおもちゃがたくさん飾ってあるううそれきっと僕が触ったおもちゃです。ちょちょっと久しぶりに外に出てうかれちゃったみたいですね。えへへ",
+      "zhCN": "诶？外面摆了好多会发光的万圣节玩具？呜呜……那些多半是我碰过的玩具啦……久、久违地出了一趟门，好像稍微有点雀跃过头了呢……嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_halloween001.mp3"
+    },
+    "c/144417/fkg_holychristmas001": {
+      "ja": "僕をクリスマスツリーのてっぺんに置く案があるらしいです。いくら光るからってそんなの絶対にダメですよ。団長さん僕の代わりに反対してきてください。",
+      "zhCN": "听说有人提议把我放到圣诞树顶端去。就算我会发光，那种事也绝对不行啊！团长，请替我去反对一下吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 144417-fkg_holychristmas001.mp3"
+    }
+  }
+}
