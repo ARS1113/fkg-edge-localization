@@ -1,0 +1,245 @@
+{
+  "characterVersion": "百可花［永远的誓（祝福）］",
+  "voices": {
+    "f/388/fkg_000388_autumn001_forever": {
+      "ja": "一生のお願いです。星の形をしたフルーツがあるらしいので、お外に行ったときに買ってきてください。秋といえばフルーツですし、買ってきてくれたらどんなお礼でもしますから。どうかお願いします。",
+      "zhCN": "这可是我一生的请求！听说有一种星星形状的水果，您出门的时候请帮我买回来吧。秋天就是吃水果的季节嘛，要是能帮我买回来，要我怎么报答都可以的，拜托您啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_autumn001_forever.mp3"
+    },
+    "f/388/fkg_000388_autumn002_forever": {
+      "ja": "ベルガモットバレーの生まれですし、紅葉なんて見慣れてると思ってましたけど最近はなんか違います。団長さんとお庭の紅葉を眺めてるとすっごく綺麗に見えるんです。やっぱり家族だからでしょうか。キラキラな発見をしちゃいました。",
+      "zhCN": "我本来就是在香柠檬谷出生的，原本以为早就看惯红叶了，但最近不知怎么感觉不一样了呢。和团长一起欣赏庭院里的红叶时，就觉得美得不得了。果然是因为我们成了家人吗？嘿嘿，有了一个闪闪发光的新发现呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_autumn002_forever.mp3"
+    },
+    "f/388/fkg_000388_battlestart001_forever": {
+      "ja": "今は前に出ます。",
+      "zhCN": "现在，由我站到前头！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_battlestart001_forever.mp3"
+    },
+    "f/388/fkg_000388_battlestart002_forever": {
+      "ja": "キラッと解決です。",
+      "zhCN": "闪亮地解决掉吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_battlestart002_forever.mp3"
+    },
+    "f/388/fkg_000388_bootmypagetalk001_forever": {
+      "ja": "お帰りなさい。ご飯にしますか、お風呂にしますか。それとも……ボ、ク？うぅ……実は憧れてたのでやってみましたけど「ボク」だと語呂が良くないですね。やっぱり「わたし」の方がそれっぽい感じがします。",
+      "zhCN": "欢迎回来！要先吃饭，还是先洗澡？还是说……要、要我……？唔……其实是我一直很憧憬这句台词才试着说说的，可自称「我」总觉得不太顺口呢。果然还是用「人家」更有那种感觉吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_bootmypagetalk001_forever.mp3"
+    },
+    "f/388/fkg_000388_bootmypagetalk002_forever": {
+      "ja": "あっ、団長さん、いいところに！物件情報を見てたんですけど団長さん的にはどうですか。僕的にはここに載ってる庭付きの白いお家なんていいと思います。",
+      "zhCN": "啊，团长，您来得正好！我刚刚在看房产信息呢，团长觉得怎么样呀？要我说的话，上面登着的这栋带庭院的白色小屋就很不错呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_bootmypagetalk002_forever.mp3"
+    },
+    "f/388/fkg_000388_bootmypagetalk003_forever": {
+      "ja": "はぁ……ん……もう起きたんですか？うぅ、まだ寝てましょうよ。お布団にいてください。もっともっと団長さんにくっついてたいですよ。うう。",
+      "zhCN": "哈啊……嗯……已经醒了吗？唔，再睡一会儿嘛，请继续待在被窝里吧……我还想再多、再多粘着团长一会儿呀……呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_bootmypagetalk003_forever.mp3"
+    },
+    "f/388/fkg_000388_equipchange001_forever": {
+      "ja": "はい。キラキラしたものは大好きです。",
+      "zhCN": "嗯！闪闪发亮的东西，我最喜欢了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_equipchange001_forever.mp3"
+    },
+    "f/388/fkg_000388_freegachaplay_forever": {
+      "ja": "ぐだぐだ好きの新人さんだと嬉しいです。",
+      "zhCN": "要是能来一位喜欢懒洋洋犯懒的新人就好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_freegachaplay_forever.mp3"
+    },
+    "f/388/fkg_000388_generalvoice001_forever": {
+      "ja": "キラじゃないです。幸せすぎてピカピカって感じです。",
+      "zhCN": "才不只是「闪」一下呢！是幸福得太过头，感觉整个人都在「亮闪闪」啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_generalvoice001_forever.mp3"
+    },
+    "f/388/fkg_000388_generalvoice002_forever": {
+      "ja": "団長さんも光らしちゃいますよ。",
+      "zhCN": "我连团长也要一起弄发光哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_generalvoice002_forever.mp3"
+    },
+    "f/388/fkg_000388_generalvoice003_forever": {
+      "ja": "うう、どんよりです。曇ってしまいます。",
+      "zhCN": "呜呜……好阴沉……整个人都要黯淡下来了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_generalvoice003_forever.mp3"
+    },
+    "f/388/fkg_000388_generalvoice004_forever": {
+      "ja": "ピカッときらめきます。",
+      "zhCN": "亮闪闪地绽放光芒！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_generalvoice004_forever.mp3"
+    },
+    "f/388/fkg_000388_halloween001_forever": {
+      "ja": "実家にいた頃はママが仮装衣装を作ってくれました。だから僕も僕たちの子供ができたら頑張って衣装を作ってあげるつもりです。こう見えても編み物とかできますから多分大丈夫だと思います。",
+      "zhCN": "还在老家的时候，妈妈都会帮我做变装用的衣服呢。所以等我和团长有了孩子，我也打算努力亲手给孩子做服装哦。别看我这样，其实我还会做编织之类的，大概没问题的吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_halloween001_forever.mp3"
+    },
+    "f/388/fkg_000388_halloween002_forever": {
+      "ja": "へへへ、団長さんにキラキラのいたずらです。どこを光らせてほしいですか？ふんふん……おえぇっ！？そんなところ、いいんですか！？うう、すごく恥ずかしいと思うんですけどううん、でもわかりました。やってみます。せーの、キラーッ！",
+      "zhCN": "嘿嘿嘿，要对团长来场闪闪发光的恶作剧哦！您想让我把哪里弄得发光呢？嗯嗯……咦哎哎！？那种地方也行吗！？呜……我觉得那样会非常害羞的……唔，不过我明白了。那我试试看……一、二，闪亮——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_halloween002_forever.mp3"
+    },
+    "f/388/fkg_000388_holychristmas001_forever": {
+      "ja": "うう。この時期は大変です。イルミネーションがどうとか聞こえてくるたびに自分が光ってないか心配になってしまって全然気が休まりません。なんとかならないでしょうか。",
+      "zhCN": "呜……每到这个时候就特别让人提心吊胆。一听见别人说什么节日灯饰之类的，我就会担心自己是不是又在发光了，根本没法安心休息嘛！这可怎么办才好呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_holychristmas001_forever.mp3"
+    },
+    "f/388/fkg_000388_holychristmas002_forever": {
+      "ja": "結婚したわけですしいつまでもサンタさんからプレゼントをもらってるわけにはいきません。子供ができたらお手紙を出してあげる立場になるんです。団長さん今年からはいりませんってサンタさんに伝えておいてください。",
+      "zhCN": "既然都结婚了，总不能一直还收圣诞老人的礼物嘛。以后有了孩子，我就变成帮孩子给圣诞老人寄信的那一方了呀。团长，请您帮我转告圣诞老人，说从今年起就不用送啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_holychristmas002_forever.mp3"
+    },
+    "f/388/fkg_000388_introduction001_forever": {
+      "ja": "だ、団長さんがいつもよりキラキラしてます……。ボクみたいに本当に光ってるわけじゃないですけど、それでもそう見えるというか……。これが結婚なんですね……。なんか、すごいです。",
+      "zhCN": "团、团长看起来比平常更闪闪发亮了……虽然不像我一样真的会发光，但在我眼里就是那样……这就是结婚啊……感觉真不可思议。",
+      "source": "角色词典原文 + 原音复核 · f388-fkg_000388_introduction001_forever.mp3"
+    },
+    "f/388/fkg_000388_loginbonus_forever": {
+      "ja": "愛しの旦那さんにご褒美をキラッとお届けです。嬉しくて少しだけ光っちゃってますけど気にしないで使ってください。すぐに収まりますから。",
+      "zhCN": "给心爱的老公闪亮亮地送上奖励啦！因为太开心，稍微有点发着光，请别在意尽管用吧，很快就会暗下来的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_loginbonus_forever.mp3"
+    },
+    "f/388/fkg_000388_mypageignore_forever": {
+      "ja": "じーっ……じーっ……はぁ……キラキラしてますぅ。団長さんが輝いて見えて目が引きつけられちゃいますよ。前よりすごい。結婚とは大変なものなんですね。",
+      "zhCN": "盯——……盯——……哈啊……在闪闪发光呢。看着团长闪耀发光的样子，视线都被吸引过去挪不开了……比以前还要厉害。结婚可真是一件不得了的事呢……嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_mypageignore_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk001_forever": {
+      "ja": "結婚式は身内だけでひっそりとやりたいですね。あまりたくさんだと緊張しちゃいますし緊張しすぎて光っちゃったら大変です。うん、まあそういう演出かなとか思われそうですけど",
+      "zhCN": "婚礼我想只请亲近的家人悄悄办一场呢。人太多的话我会紧张起来，万一紧张过头浑身发光那可就糟了……唔，虽说大概会被当成某种现场特效吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_mypagetalk001_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk002_forever": {
+      "ja": "視察とか会議とかいろいろあると思いますけどできるだけ一緒にお部屋で過ごしてほしいです。旦那さんに放置されたりしたら僕絶対に曇っちゃいます。",
+      "zhCN": "虽然巡视啦、开会啦各种工作肯定很多，但还是希望您能尽量和我一起待在房间里。要是被老公晾在一边不管的话，我绝对会变得阴沉沉的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_mypagetalk002_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk003_forever": {
+      "ja": "結婚したわけですし男の子と女の子どっちがいいですか。気が早いなんてもう言わせません。だって僕と団長さんは夫婦なんですからね。",
+      "zhCN": "既然都结婚了，团长想要男孩子还是女孩子呀？这回可不许再说我想得太早了哦！因为我和团长已经是夫妻了嘛。嘿嘿！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_mypagetalk003_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk004_forever": {
+      "ja": "今度こそ人見知りを克服しないとダメですよね。夫婦揃ってパーティーとか社交界的には常識みたいですしううん、でもはあ。時間かかりそう。気長に待っててくれると嬉しいです。",
+      "zhCN": "这回真的得改掉怕生的毛病才行了吧……听说夫妻一起出席派对什么的，在社交界里似乎是常识呢。唔，不过……哈啊，感觉会花不少时间……要是能耐心地等我就好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_mypagetalk004_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk005_forever": {
+      "ja": "お掃除は奥さんの仕事なんて時代遅れです。僕のお部屋今まで通り団長さんのお部屋も今まで通り。散らかっているように見えても実は整理整頓は完璧って感じを維持したいと思います。",
+      "zhCN": "“打扫卫生是妻子的工作”——那种观念早就过时啦！我的房间维持原样，团长的房间也维持原样。别看表面上好像乱糟糟的，其实里面整理得井井有条——我想继续保持这种状态！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_mypagetalk005_forever.mp3"
+    },
+    "f/388/fkg_000388_mypagetalk006_forever": {
+      "ja": "団長さんとごろごろ幸せです。もっとくっついてごろごろぐだぐだ楽しみましょう。夫婦ですし問題ないですよね。",
+      "zhCN": "嘿嘿嘿……和团长一起滚来滚去，好幸福呀。再贴近一点，尽情享受懒洋洋滚成一团的时光吧！反正都是夫妻了，没问题的对吧？抱紧——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_mypagetalk006_forever.mp3"
+    },
+    "f/388/fkg_000388_newyear001_forever": {
+      "ja": "新年ってことは帰省したりするんですよね。うう、緊張してきました。ダメなお嫁さんって思われたらどうしよう。あ、あ、ね、寝癖とかついてないですか。確認してください、団長さん。",
+      "zhCN": "新年也就是说要回乡探亲了对吧……呜呜，好紧张呀！要是被当成不称职的新娘该怎么办……啊、啊，头、头发有没有睡翘起来？快帮我确认一下呀，团长！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_newyear001_forever.mp3"
+    },
+    "f/388/fkg_000388_newyear002_forever": {
+      "ja": "夫婦一緒でおこたにこもって寝正月。はぁ……幸せですぅ。団長さんにくっついてぐだぐだするの最高。ずっとこうしてましょうね。",
+      "zhCN": "夫妻俩一起缩在被炉里懒洋洋过新年……哈啊，好幸福呀！贴着团长懒散犯懒的感觉最棒了！我们就这样一直待在一起吧，嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_newyear002_forever.mp3"
+    },
+    "f/388/fkg_000388_ptselect001_forever": {
+      "ja": "旦那さんとお布団にいたいけどでも頑張りますよ。",
+      "zhCN": "虽然好想和老公一起待在被窝里……但我还是会加油的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_ptselect001_forever.mp3"
+    },
+    "f/388/fkg_000388_ptselect002_forever": {
+      "ja": "ピカッと了解です。",
+      "zhCN": "闪亮收到！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_ptselect002_forever.mp3"
+    },
+    "f/388/fkg_000388_spring001_forever": {
+      "ja": "ポカポカ陽気でお外に誘われちゃダメですよ。意外とまだ寒かったりしますし用心のために僕とお部屋でダラダラしましょう。奥さんとの大事な約束です。もちろん僕がお外に出たくないからじゃないですからね。",
+      "zhCN": "可不能被暖洋洋的好天气诱惑到外面去哦。其实外面没准还冷着呢，为了谨慎起见，还是和我一起在房间里懒洋洋地待着吧！这可是和妻子之间的重要约定哦。当然，这可不是因为我不想出门才这么说的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_spring001_forever.mp3"
+    },
+    "f/388/fkg_000388_spring002_forever": {
+      "ja": "団長さんのポカポカとお布団のポカポカが最高ですぅ……。すっごく気持ちいい！団長さんももっと僕をぎゅってしていいですからね。",
+      "zhCN": "团长身上暖烘烘的，被窝里也暖烘烘的，简直太棒啦……舒服极了！团长也可以再多抱紧我一点哦。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_spring002_forever.mp3"
+    },
+    "f/388/fkg_000388_staminamax_forever": {
+      "ja": "出撃できるみたいです。お布団が名残惜しいですけど旦那さんのためになんとか頑張ります。",
+      "zhCN": "好像可以出击了呢。虽然还是好舍不得被窝，不过为了老公，我会努力振作起来的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_staminamax_forever.mp3"
+    },
+    "f/388/fkg_000388_summer001_forever": {
+      "ja": "この時期はいつも以上に光らないよう注意しないとです。ピカピカの太陽の下で光ったりなんてしたら見てる方も光ってる僕もなんかもう無駄に暑苦しい気分になるに決まってますから",
+      "zhCN": "这个季节必须比平时更加注意不能乱发光呢。要是在烈日当空下还浑身亮闪闪的，不管是看着的人还是发着光的我自己，肯定都会徒增一股燥热感嘛……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_summer001_forever.mp3"
+    },
+    "f/388/fkg_000388_summer002_forever": {
+      "ja": "はっ……星型のアウトドアグッズを買ってしまいました。お部屋で使えないこともないですけどそれはそれで可哀想ですしああ、どうすればいいんでしょうか。助けてください。",
+      "zhCN": "唔……我不小心买了一堆星星形状的户外用品……！虽说也不是不能在房间里用，可那样对它们未免太可怜了……啊啊，这下该怎么办才好呀……请救救我！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_summer002_forever.mp3"
+    },
+    "f/388/fkg_000388_tanabata001_forever": {
+      "ja": "はなればなれになった時は団長さんに見つけてもらえるように全力できらめきます。周りのものも全部光らせちゃいます。だから絶対に見つけてくださいね。",
+      "zhCN": "要是不小心和团长走散了，为了让团长能找到我，我会竭尽全力闪烁光芒的。周围的东西也全都让它们亮起来。所以，一定要找到我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_tanabata001_forever.mp3"
+    },
+    "f/388/fkg_000388_tanabata002_forever": {
+      "ja": "膝枕してあげるのも夢でしたけどこうやって旦那さんに膝枕してもらうのも夢だったんですよね。夢が叶っちゃいました。団長さんのお顔と星空がいっぺんに見れてとっても幸せです。",
+      "zhCN": "帮团长膝枕固然是我的梦想，不过像这样枕在老公腿上，也一直是我的梦想呢。嘿嘿，梦想成真啦！能同时看到团长的脸庞和整片星空，真是太幸福了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_tanabata002_forever.mp3"
+    },
+    "f/388/fkg_000388_teien001_forever": {
+      "ja": "お部屋の方がいいですよ。お部屋に戻りましょうよ。",
+      "zhCN": "还是房间里比较好嘛……我们回房间里去吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_teien001_forever.mp3"
+    },
+    "f/388/fkg_000388_teien002_forever": {
+      "ja": "害虫が入ってきたら僕が引きつけておきます。",
+      "zhCN": "要是有害虫闯进来的话，就由我来牵制住它们！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_teien002_forever.mp3"
+    },
+    "f/388/fkg_000388_teien003_forever": {
+      "ja": "ふぅ……太陽が眩しい……溶けちゃいます。溶けちゃいますよ。",
+      "zhCN": "呼……太阳好刺眼……要融化了……真的要融化了啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_teien003_forever.mp3"
+    },
+    "f/388/fkg_000388_tsukimi001_forever": {
+      "ja": "ひっく……っ！へへ、お酒って楽しいものなんですね。テンション上がってきました。団長さん好き、大好きです。団長さんと結婚できて僕は幸せですよ。",
+      "zhCN": "嗝……！嘿嘿，原来喝酒是这么开心的事呀！情绪都高涨起来了！团长，我喜欢你，最喜欢你啦！能和团长结婚，我真的好幸福哦！嘿嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_tsukimi001_forever.mp3"
+    },
+    "f/388/fkg_000388_tsukimi002_forever": {
+      "ja": "お外でずっとお餅つきなんて想像しただけで恐ろしいです。うさぎさんっておとなしい印象があるのに意外とアクティブなんですね。今更ですけどイメージが変わっちゃいました。",
+      "zhCN": "一直待在外面捣年糕什么的，光想一想就觉得好可怕……小兔子原本给人挺文静的印象，没想到意外地好动呢。虽说现在才感叹有点晚了，但我对它们的印象都改观了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_tsukimi002_forever.mp3"
+    },
+    "f/388/fkg_000388_valentine001_forever": {
+      "ja": "ハッピーバレンタイン。チョコのチュロスにしてみました！僕だと思って美味しく食べてくださいね。て意外と恥ずかしいですね、これ。ううほっぺが熱くなってきました。",
+      "zhCN": "情人节快乐！这次我做了巧克力吉事果哦！请把它当成我，好好品尝吧……唔，这句话说出来意外地让人害羞呢……呜……脸颊都开始发烫了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_valentine001_forever.mp3"
+    },
+    "f/388/fkg_000388_valentine002_forever": {
+      "ja": "バレンタインのデートはおうちデート。もといお布団デートがいいです。どこにも行かずに2人でお布団にくるまって夫婦っぽくいちゃいちゃべたべたな感じで過ごせばピカッとキラキラで楽しいと思います。",
+      "zhCN": "情人节的约会就选居家约会……不对，还是被窝约会最好啦！哪里都不去，两个人一起裹在被窝里，像夫妻那样甜甜蜜蜜、腻腻歪歪地待在一起……肯定会闪闪发光又开心的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_valentine002_forever.mp3"
+    },
+    "f/388/fkg_000388_whiteday001_forever": {
+      "ja": "こうやってお返しをもらうのも嬉しいですけどどうせならもっともっと甘やかしてもらいたいです。お膝に失礼しますね。こんな体勢で僕を可愛がってお返しをいっぱい食べさせてください……あーん♪",
+      "zhCN": "像这样收到回礼固然很开心，不过既然都这样了，我还想让您再多宠宠我呢。嘿嘿，那我就坐到您腿上来咯……请就这样宠爱着我，把回礼一口口喂给我吃吧……啊～",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_whiteday001_forever.mp3"
+    },
+    "f/388/fkg_000388_whiteday002_forever": {
+      "ja": "パパとママもこの時期はとっても楽しそうでした。きっと僕が生まれる前からそうだったんだと思います。だから僕も団長さんとそういう夫婦になって子供が生まれても仲良しな家族になりたいです。",
+      "zhCN": "爸爸和妈妈每到这个时候也总是显得特别开心呢。一定早在我出生之前就是这样了吧。所以我也想和团长成为那样的夫妻，就算将来有了孩子，也一直做和睦恩爱的一家人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f388-fkg_000388_whiteday002_forever.mp3"
+    },
+    "f/388/fkg_000388_winter001_forever": {
+      "ja": "今の季節ならお部屋で過ごしても変に思われませんね。ま僕は周りの声なんて気にしませんけど団長さんは違うと思いますしそういうこと考えるのも大切です。だって、僕、奥さんですし！旦那さんを心配するのは権利みたいなものです。",
+      "zhCN": "趁着现在这个季节，一直待在房间里也不会让人觉得奇怪呢。嘛，我是不怎么在意别人的闲言碎语啦，但团长您肯定不一样，多替您想想这种事也很重要。毕竟我是您的妻子嘛！担心老公，就像是我的权利一样呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_winter001_forever.mp3"
+    },
+    "f/388/fkg_000388_winter002_forever": {
+      "ja": "団長さんお布団はあったかいですよ。僕が入ってたからぬくぬくのむれむれですよぉ〜。お仕事お休みにして一緒にお布団でお休みしませんか。あったかいですよ、団長さん。",
+      "zhCN": "团长，被窝里好暖和的哦。因为刚才一直有我在里面，现在暖呼呼、热烘烘的呢。不如把工作先放一边休息一天，和我一起在被窝里歇息吧？真的很暖和哦，团长……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f388-fkg_000388_winter002_forever.mp3"
+    }
+  }
+}

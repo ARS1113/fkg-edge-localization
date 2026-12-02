@@ -51,9 +51,10 @@ rules = [
   {...legacy,id:legacy.id+1,condition:{...legacy.condition,urlFilter:baseUrlFilter+"?"}},
 ];
 const redirectRules = () => rules.filter(rule=>rule.action.type==="redirect");
-assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:241,regex:0});
-assert.equal(redirectRules().length,241);
-assert.equal(rules.length,242);
+const storyFileCount = folders["character story"].length + folders["main and event story"].length;
+assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:storyFileCount,regex:0});
+assert.equal(redirectRules().length,storyFileCount);
+assert.equal(rules.length,storyFileCount+1);
 assert.equal(rules.filter(rule=>rule.action.type==="allow"&&rule.condition.regexFilter).length,1);
 assert(!redirectRules().some(rule=>rule.condition.regexFilter || !rule.condition.urlFilter.endsWith("^")));
 await background.updateStoryRedirects(folders);
@@ -90,6 +91,17 @@ for (const file of folders["main and event story"]) {
       "/locales/zh-CN/main%20and%20event%20story/"+file);
   }
 }
+const firstGetPaths = Object.entries(folders.ui.json["story-paths.json"].storyPaths)
+  .flatMap(([file, paths]) => paths.filter(path => path.startsWith("assets/event/new/")).map(path => [file, path]));
+assert(firstGetPaths.length > 0);
+for (const [file, path] of firstGetPaths) {
+  assert(folders["character story"].includes(file),file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file);
+  }
+  assert(!redirected(host+path+"/extra"),path);
+}
 const added = "1234567890abcdef1234567890abcdef.bin";
 const additional = {...folders,"character story":[...folders["character story"],added]};
 const previous = rules;
@@ -107,7 +119,7 @@ await assert.rejects(background.updateStoryRedirects(quotaFolders),/配额不足
 assert.equal(rules,beforeQuota);
 
 const thresholdRules = rules;
-const outsideRedirects = Array.from({length:3759},(_,id)=>({
+const outsideRedirects = Array.from({length:4000-storyFileCount},(_,id)=>({
   id:id+1,priority:1,action:{type:"redirect",redirect:{extensionPath:"/example"}},
   condition:{urlFilter:"|https://example.test/"+id+"|"},
 }));
@@ -1720,6 +1732,6 @@ archiveText.updateText();
 assert.equal(ns.getMeta(archiveText).scope, undefined);
 assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
 
-console.log("OK: 241 BIN 哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
+console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
 
 await import("./verify-voice-subtitles.mjs");

@@ -1,0 +1,550 @@
+{
+  "characterVersion": "天芥菜［浴衣］",
+  "voices": {
+    "c/145103/fkg_winter003": {
+      "ja": "温泉というものに入ってみたいですです。大きなお風呂に雪景色。それにダンナさまとも一緒に入れるみたいですです。その時はヘリオがちゃんとお背中をお流ししますです。",
+      "zhCN": "好想泡泡叫作温泉的东西呀！大大的浴池配雪景，而且好像还能和主人一起泡呢！到时候，小天芥一定会好好给主人搓背的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_winter003.mp3"
+    },
+    "c/145103/fkg_winter001": {
+      "ja": "温かいお料理を食べて体をポカポカにしましょうです。辛いのをたくさん入れて風邪の予防もばっちりですです。ヘリオの手作りですから安心してくださいです、ダンナさま。",
+      "zhCN": "吃点热乎乎的料理，让身子暖和起来吧！我放了好多辣味驱寒，预防感冒万无一失哦！这是小天芥亲手做的，主人尽管放心吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_winter001.mp3"
+    },
+    "c/145103/fkg_winter002": {
+      "ja": "雪だるまでヘリオを作ってみましたです。たくさん体をこすりつけたら甘い匂いもうつるでしょうか。です。",
+      "zhCN": "小天芥试着堆了个自己的雪人哦！使劲蹭一蹭它的话，甜甜的香味会不会也沾上去呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_winter002.mp3"
+    },
+    "c/145103/fkg_gachaget": {
+      "ja": "ヘリオの新しいメイド服ダンナさまから見て似合いますかです。もし気に入ってもらえたならヘリオはこの姿のままたくさんダンナさまのお世話しちゃいますです。",
+      "zhCN": "小天芥的新女仆装，主人看着觉得合身吗？要是主人喜欢的话，小天芥就一直保持这身打扮，多多侍奉主人哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_gachaget.mp3"
+    },
+    "c/145103/fkg_battlestart001": {
+      "ja": "ヘリオ頑張りますです。",
+      "zhCN": "小天芥会加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_battlestart001.mp3"
+    },
+    "c/145103/fkg_generalvoice001": {
+      "ja": "褒められましたです。",
+      "zhCN": "被夸奖啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_generalvoice001.mp3"
+    },
+    "c/145103/fkg_battlestart002": {
+      "ja": "害虫はやっつけますですぅ！",
+      "zhCN": "害虫就由我来消灭掉！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_battlestart002.mp3"
+    },
+    "c/145103/fkg_normalattack001": {
+      "ja": "やあ。",
+      "zhCN": "喝呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_normalattack001.mp3"
+    },
+    "c/145103/fkg_normalattack002": {
+      "ja": "ヘリオの攻撃、ですです！",
+      "zhCN": "看小天芥的攻击！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_normalattack002.mp3"
+    },
+    "c/145103/fkg_generalvoice003": {
+      "ja": "ひどいと思いますです。",
+      "zhCN": "这样太过分了啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_generalvoice003.mp3"
+    },
+    "c/145103/fkg_skillattack001": {
+      "ja": "まとめてお掃除しますです。",
+      "zhCN": "一口气打扫干净吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_skillattack001.mp3"
+    },
+    "c/145103/fkg_skillattack002": {
+      "ja": "ヘリオ負けませんです。",
+      "zhCN": "小天芥才不会输呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_skillattack002.mp3"
+    },
+    "c/145103/fkg_skillattack003": {
+      "ja": "もう迷ったりしないですです。",
+      "zhCN": "我已经不会再迷茫啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_skillattack003.mp3"
+    },
+    "c/145103/fkg_skillattack004": {
+      "ja": "お掃除しますです。",
+      "zhCN": "要开始打扫咯！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_skillattack004.mp3"
+    },
+    "c/145103/fkg_generalvoice002": {
+      "ja": "意地悪はダメなんですです。",
+      "zhCN": "欺负人可不行哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_generalvoice002.mp3"
+    },
+    "c/145103/fkg_damage001": {
+      "ja": "痛いです。",
+      "zhCN": "好痛呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_damage001.mp3"
+    },
+    "c/145103/fkg_damagetrap001": {
+      "ja": "進む方向間違えましたです。",
+      "zhCN": "前进的方向搞错啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_damagetrap001.mp3"
+    },
+    "c/145103/fkg_criticaldamage001": {
+      "ja": "服が破れちゃうです。",
+      "zhCN": "衣服要被扯破啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_criticaldamage001.mp3"
+    },
+    "c/145103/fkg_dead001": {
+      "ja": "頑張れなくてごめんなさいです。",
+      "zhCN": "没能再坚持下去，对不起……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_dead001.mp3"
+    },
+    "c/145103/fkg_generalvoice004": {
+      "ja": "ダンナさまと一緒は楽しくて仕方ないですです。",
+      "zhCN": "和主人在一起真是开心得不得了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_generalvoice004.mp3"
+    },
+    "c/145103/fkg_victory001": {
+      "ja": "ダンナさまのおかげですです。",
+      "zhCN": "这都是多亏了主人哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_victory001.mp3"
+    },
+    "c/145103/fkg_narrowvictory001": {
+      "ja": "たくさん失敗しちゃいましたです。",
+      "zhCN": "呜……失误了好多次呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_narrowvictory001.mp3"
+    },
+    "c/145103/fkg_bootmypagetalk001": {
+      "ja": "ヘリオはダンナさまのお顔が見れて嬉しいですです。さあ何かお世話できることはありますかです。",
+      "zhCN": "能见到主人，小天芥好开心呀！来，有什么需要小天芥伺候的吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_bootmypagetalk001.mp3"
+    },
+    "c/145103/fkg_easyvictory001": {
+      "ja": "ダンナさまのお世話に戻りますです。",
+      "zhCN": "回去继续照顾主人啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_easyvictory001.mp3"
+    },
+    "c/145103/fkg_existence001": {
+      "ja": "あれれ、まだ元気なんですかです。",
+      "zhCN": "哎呀呀，竟然还这么精神吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_existence001.mp3"
+    },
+    "c/145103/fkg_existence002": {
+      "ja": "もう1回頑張りますです。",
+      "zhCN": "那我再努力一次！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_existence002.mp3"
+    },
+    "c/145103/fkg_bootmypagetalk002": {
+      "ja": "お帰りなさいです。ダンナさまに会えるのを心待ちにしてましたです。今日も1日ヘリオをよろしくお願いしますです。",
+      "zhCN": "欢迎回来！小天芥一直盼着能见到主人呢。今天一整天也请多多指教哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_bootmypagetalk002.mp3"
+    },
+    "c/145103/fkg_defeat001": {
+      "ja": "えへん。ですです。",
+      "zhCN": "哼哼，厉害吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_defeat001.mp3"
+    },
+    "c/145103/fkg_defeat002": {
+      "ja": "ちゃんと倒せましたです。",
+      "zhCN": "好好打倒了呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_defeat002.mp3"
+    },
+    "c/145103/fkg_bootmypagetalk003": {
+      "ja": "お待ちしてましたです。ダンナさま。ちゃんとヘリオはいい子で待機していましたです。",
+      "zhCN": "主人，小天芥等您很久啦！我有好好当个乖孩子在这儿待命哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_bootmypagetalk003.mp3"
+    },
+    "c/145103/fkg_finddoor001": {
+      "ja": "怪しい場所をヘリオ見つけちゃいましたです。うう、ちょっと怖い。けどダンナさまが一緒なら平気です。です。",
+      "zhCN": "小天芥发现了一个可疑的地方！呜呜，有点吓人……不过只要有主人在身边就不要紧啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_finddoor001.mp3"
+    },
+    "c/145103/fkg_findout001": {
+      "ja": "ダンナさま、フラワーナイトを見つけましたです。",
+      "zhCN": "主人，我发现花骑士了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_findout001.mp3"
+    },
+    "c/145103/fkg_enjoyment001": {
+      "ja": "街が賑やかでとっても楽しそうですです。お屋敷の中にいるだけじゃ体験できないたくさんのことダンナさまに教えてもらいたいですです。",
+      "zhCN": "街上好热闹，感觉真有趣呀！只待在宅邸里体验不到的许多新鲜事，我都想请主人教教我！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_enjoyment001.mp3"
+    },
+    "c/145103/fkg_ptselect001": {
+      "ja": "ご命令をお願いしますです。ダンナさま。",
+      "zhCN": "请下达命令吧，主人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_ptselect001.mp3"
+    },
+    "c/145103/fkg_ptselect002": {
+      "ja": "ヘリオは精一杯ダンナさまに尽くしますです。",
+      "zhCN": "小天芥会竭尽全力侍奉主人的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_ptselect002.mp3"
+    },
+    "c/145103/fkg_equipchange001": {
+      "ja": "見てくださいです。ダンナさま。ヘリオに似合ってますです。",
+      "zhCN": "主人您快看！小天芥戴着合适吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_equipchange001.mp3"
+    },
+    "c/145103/fkg_enjoyment002": {
+      "ja": "ダンナさまと一緒にいると胸がドキドキしてしまいますです。え、こういう時はどうしたらいいのかご主人様にも教わってないことですからヘリオ分かりませんです。",
+      "zhCN": "只要和主人待在一起，心里就会扑通扑通跳个不停……唔，以前的主人也没有教过我这种时候该怎么办，小天芥实在搞不懂呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_enjoyment002.mp3"
+    },
+    "c/145103/fkg_charalevelup001": {
+      "ja": "ヘリオの成長これからもダンナさまに見守っていてほしいですです。",
+      "zhCN": "小天芥今后的成长，也希望主人能一直守护着我哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_charalevelup001.mp3"
+    },
+    "c/145103/fkg_evolut001": {
+      "ja": "ヘリオの浴衣可愛いと思ってくれますですか。この姿でダンナさまとお出かけしてみたいですです。",
+      "zhCN": "主人觉得小天芥的浴衣可爱吗？好想穿着这身打扮和主人一起出门逛逛呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_evolut001.mp3"
+    },
+    "c/145103/fkg_flowering001": {
+      "ja": "見てくださいです。ダンナさま。ヘリオの用意したお祭りセット。これで思いっきりダンナさまとお祭りを楽しめますです。",
+      "zhCN": "主人您快看！这是小天芥准备好的祭典套装！这样就能和主人一起尽情享受祭典啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_flowering001.mp3"
+    },
+    "c/145103/fkg_freegachaplay": {
+      "ja": "新しいフラワーナイトさんと会えるのすごく楽しみですです。ダンナさま、早くお迎えに行きましょうです。",
+      "zhCN": "能和新的花骑士见面，真是太期待啦！主人，我们快去迎接她吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_freegachaplay.mp3"
+    },
+    "c/145103/fkg_mypagetalk001": {
+      "ja": "夜店を探してましたです。なのにいつの間にかここに立ってましたです。ヘリオわけが分かりませんです。",
+      "zhCN": "我明明在找夜市摊位呢，结果不知怎么就站到这儿来了……呜，小天芥完全搞不清楚状况了啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_mypagetalk001.mp3"
+    },
+    "c/145103/fkg_enjoyment003": {
+      "ja": "ヘリオ男の人と遊びにお出かけしたこと今までなかったですです。ヘリオの初めての相手がダンナさまになりましたです。また一緒にお出かけしましょうです。ダンナさま。",
+      "zhCN": "小天芥以前从来没和男性一起出门玩过呢。主人还是小天芥的第一个对象哦！下次我们再一起出门吧，主人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_enjoyment003.mp3"
+    },
+    "c/145103/fkg_mypagetalk002": {
+      "ja": "夜店にある白いふわふわの飴というのが気になってますです。とっても甘くて美味しいって聞いたのですが私より甘い匂いがするかダンナさまに確かめてもらいたいと思いますです。",
+      "zhCN": "我对夜市摊位上那种白白软绵绵的糖好在意呀！听说吃起来又甜又美味，真想让主人确认一下，是它比较甜香，还是我比较甜香呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_mypagetalk002.mp3"
+    },
+    "c/145103/fkg_staminamax": {
+      "ja": "ダンナさまは元気いっぱいになりましたです。ヘリオのお支度もちょうど終わりましたですから、出撃する時は声をかけてほしいですです！",
+      "zhCN": "主人已经恢复得元气满满了吗？小天芥也正好准备妥当了，要出击的时候请务必叫我一声哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_staminamax.mp3"
+    },
+    "c/145103/fkg_mypagetalk003": {
+      "ja": "いつものメイド服じゃないとなんだか落ち着きませんです。新鮮ですごく似合ってるですか。ダンナさまにそう言われたら嬉しくて顔が熱くなってしまいますです。",
+      "zhCN": "不是平时的女仆装，总觉得有些静不下心来呢……咦？很新鲜、非常合身吗？被主人这么一夸，我开心得脸都要发烫啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_mypagetalk003.mp3"
+    },
+    "c/145103/fkg_mypageignore": {
+      "ja": "ダンナさま、早く会いに来てくださいです。ご命令を受けたくてヘリオの体むずむずしてきちゃいましたです。",
+      "zhCN": "主人～快来找小天芥嘛！想快点接到您的命令，小天芥浑身都痒痒的坐不住啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_mypageignore.mp3"
+    },
+    "c/145103/fkg_present001": {
+      "ja": "ダンナさまからの贈り物は全部嬉しいに決まってますです。ずっと大切にしますです。",
+      "zhCN": "只要是主人送的礼物，小天芥当然全都喜欢得不得了！我会一直好好珍惜的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_present001.mp3"
+    },
+    "c/145103/fkg_present002": {
+      "ja": "ダンナさまからプレゼントされちゃいましたです。それがヘリオの好きなものなんてもう嬉しくてダンナさまに飛び跳ねちゃいますです。",
+      "zhCN": "居然收到了主人的礼物！而且还是小天芥最喜欢的东西，开心得都要对着主人蹦起来啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_present002.mp3"
+    },
+    "c/145103/fkg_stagestart001": {
+      "ja": "きっとこっちの方が近道になりますです。",
+      "zhCN": "走这边一定更近哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_stagestart001.mp3"
+    },
+    "c/145103/fkg_stagestart002": {
+      "ja": "あれ、思ってた道と違いますです。",
+      "zhCN": "咦，和想走的路线好像不一样呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_stagestart002.mp3"
+    },
+    "c/145103/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_title001.mp3"
+    },
+    "c/145103/fkg_loginbonus": {
+      "ja": "いつも頑張っているダンナさまに受け取ってほしいですです。ダンナさまが喜んでくれたらヘリオも嬉しくなってしまいますです。",
+      "zhCN": "这是送给一直努力的主人的，请您收下！只要主人开心，小天芥也会跟着开心的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_loginbonus.mp3"
+    },
+    "c/145103/fkg_mypagetalk004": {
+      "ja": "ダンナさま、遅くなってごめんなさいです。気がついたら水風船とジュースとあと、あと、いろいろとたくさんもらってしまいましたです。お祭りってすごいですです。",
+      "zhCN": "主人，让您久等了，对不起！回过神来手里就被塞了水气球、果汁，还有、还有好多各种各样的东西呢！祭典真厉害呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_mypagetalk004.mp3"
+    },
+    "c/145103/fkg_mypagetalk005": {
+      "ja": "ふわふわの飴買ってきましたです。なんで袋にはいったままかですかです。甘い匂いが逃げてしまうと困りますです。それにダンナさまと一緒に食べたかったからです。です。",
+      "zhCN": "我把软绵绵的糖买回来啦！问我为什么还装在袋子里吗？要是甜香味跑掉了就麻烦啦。而且……我是想和主人一起吃的嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_mypagetalk005.mp3"
+    },
+    "c/145103/fkg_mypagetalk006": {
+      "ja": "メイド服の時と違ってこの衣装だと少しだけ積極的になれる気がしますです。お祭りはヘリオをちょっとだけ大人になれていたら嬉しいですです。",
+      "zhCN": "和平时穿女仆装不一样，换上这身衣服感觉能稍微主动一点了呢！参加祭典，如果能让小天芥变得稍微成熟那么一点点……就太好了……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_mypagetalk006.mp3"
+    },
+    "c/145103/fkg_enjoyment004": {
+      "ja": "お祭りは人がたくさんいて迷ってしまいそうです。でもダンナさまのいる場所だけはなんとなくわかるです。ヘリオも不思議なんですけどでもわかるんです。",
+      "zhCN": "祭典上人好多，感觉好容易迷路呀。不过只有主人在的地方，我总能隐约分辨出来！连小天芥自己都觉得很神奇，可就是能找到哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_enjoyment004.mp3"
+    },
+    "c/145103/fkg_enjoyment005": {
+      "ja": "ダンナさまと一緒にいる時に感じるドキドキはきっと悪いものじゃないです。誰にも教わってないですけどなんとなくそう思うんです。だって今もドキドキしてますけどなんだか幸せです。",
+      "zhCN": "和主人待在一起时感受到的心跳，一定不是什么坏事。虽然没人教过我，但不知为何我就是这么觉得的。因为现在也还在扑通扑通跳个不停……可心里莫名觉得好幸福呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_enjoyment005.mp3"
+    },
+    "c/145103/fkg_enjoyment006": {
+      "ja": "ダンナさままた一緒にお祭りに行きたいです。いいですか。その約束です。絶対ですよ。絶対の絶対ですよ。",
+      "zhCN": "主人，下次我还想再和您一起逛祭典！可以吗？那……说定了哦。一言为定，绝对绝对要拉钩哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_enjoyment006.mp3"
+    },
+    "c/145103/fkg_present003": {
+      "ja": "そ、それはヘリオへのプレゼントです。顔がにやけちゃうです。",
+      "zhCN": "呜啊！那、那是送给小天芥的礼物吗？脸都要笑得合不拢啦……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_present003.mp3"
+    },
+    "c/145103/fkg_present004": {
+      "ja": "そんな嬉しいプレゼントされたら体がぴょこぴょこ飛び跳ねちゃいます。浴衣がほどけちゃうと困るんですけど嬉しくてやめられないんです。",
+      "zhCN": "收到这么让人开心的礼物，身体都忍不住一蹦一蹦地跳起来了！虽说浴衣要是松开了会很麻烦，可实在开心得停不下来嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_present004.mp3"
+    },
+    "c/145103/fkg_newyear001": {
+      "ja": "今年もダンナさまと新年を迎えられましたです。これからもヘリオの匂いでたくさん癒せるよう頑張りますです。",
+      "zhCN": "今年也和主人一起迎来了新年呢！今后小天芥也会继续努力，用身上的香味让主人好好放松解乏的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_newyear001.mp3"
+    },
+    "c/145103/fkg_newyear002": {
+      "ja": "ヘリオダンナさまのためにおせち料理を作りましたです。黒豆に数の子に伊達巻に重箱にたくさん詰めました。全部黒くなっちゃいましたけど味はきっと大丈夫なはずですです。",
+      "zhCN": "小天芥为主人做了正月料理哦！黑豆、鲱鱼卵还有厚蛋卷，满满装了一食盒呢！虽然全都烤得黑漆漆的了，但味道肯定没问题的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_newyear002.mp3"
+    },
+    "c/145103/fkg_valentine001": {
+      "ja": "今日のヘリオいつもと違った匂いがしますかです。チョコレートを作りすぎて匂いが移っちゃいましたです。ダンナさまチョコレートと一緒にヘリオのこともどうぞ受け取ってくださいです。",
+      "zhCN": "今天的小天芥是不是闻起来和平时不太一样呀？因为巧克力做太多，身上也沾上香味啦！主人，请把小天芥连同巧克力一起收下吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_valentine001.mp3"
+    },
+    "c/145103/fkg_valentine002": {
+      "ja": "ダンナさまにご主人様にフラワーナイトの皆さんお世話になっている方々に手作りのチョコレートを用意しましたです。甘いものは疲れにいいそうなのでいろんな甘いものを混ぜてみましたです。キャラメルにシロップにピーナッツバターきっと元気になりますです。",
+      "zhCN": "我给主人、以前的主人、各位花骑士，还有平时照顾我的人们准备了手工巧克力哦！听说甜食能解乏，所以我把各种各样的甜食都混进去啦！焦糖、糖浆还有花生酱，吃了肯定会充满干劲的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_valentine002.mp3"
+    },
+    "c/145103/fkg_whiteday001": {
+      "ja": "バレンタインのお返し町まで買いに行きましょうです。ヘリオちゃんとお店の場所まで調べておきましたから道案内以外は任せてくださいです。ダンナさま",
+      "zhCN": "我们一起去镇上买情人节回礼吧！小天芥连店铺的位置都提前查好了，除了带路以外全交给我吧，主人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_whiteday001.mp3"
+    },
+    "c/145103/fkg_whiteday002": {
+      "ja": "チョコレートのお礼がもらえるなら特別なものもらってみたいですです。皆さんと同じじゃなくてヘリオだけの特別メイドのヘリオがこんなこと言っちゃだめだけどそれでもやっぱりわがままなヘリオでごめんなさいです。ダンナさま",
+      "zhCN": "如果能收到巧克力的回礼，小天芥好想收到特别的东西呀！不是和大家一样的，而是只属于小天芥的特别礼物……明明身为女仆不该说这种话的……可我还是忍不住想这样……这么任性的小天芥，对不起，主人……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_whiteday002.mp3"
+    },
+    "c/145103/fkg_spring001": {
+      "ja": "春になるとこんなに風が強くなるなんてお屋敷にいた頃は知りませんでしたです。もっとたくさんのこと、ダンナさまの近くで知っていきたいですです。",
+      "zhCN": "以前住在宅邸的时候，我都不知道到了春天风会刮得这么大呢。我还想在主人身边了解更多、更多的事情呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_spring001.mp3"
+    },
+    "c/145103/fkg_spring002": {
+      "ja": "春は出会いと別れの季節みたいですです。ヘリオはダンナさまとちゃんと出会えたけどお別れなんて絶対しませんです。だから安心してくださいです。ダンナさま",
+      "zhCN": "听说春天是相遇与离别的季节呢。小天芥既然好不容易遇到了主人，就绝对不会和您分开的！所以请您放心吧，主人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_spring002.mp3"
+    },
+    "c/145103/fkg_tanabata001": {
+      "ja": "短冊の他に折り紙もたくさん用意しましたです。ダンナさまのお役に立つようなものだけたくさん作って飾り付けちゃいますです。",
+      "zhCN": "除了许愿签，我还准备了好多折纸哦！小天芥只折能帮上主人忙的东西，折一大堆全挂上去装饰起来！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tanabata001.mp3"
+    },
+    "c/145103/fkg_tanabata002": {
+      "ja": "お星様が集まって川が流れてるみたいですです。ダンナさまも見てくださいです。とっても綺麗ですです。",
+      "zhCN": "好多星星聚在一起，好像化作了一条流淌的小河呢！主人您也快看呀，真是太美了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tanabata002.mp3"
+    },
+    "c/145103/fkg_summer001": {
+      "ja": "夏祭り、行ってみたいけど1人で歩いたら迷っちゃいそうです。ダンナさまが一緒についてきてくれるですか。ならならヘリオの手を引いていってほしいです。それならとっても安心ですです。",
+      "zhCN": "好想去逛夏日祭呀，可我一个人走的话肯定会迷路的。主人愿意陪我一起去吗？真的吗！那、那小天芥希望您牵着我的手走！这样就超级安心啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_summer001.mp3"
+    },
+    "c/145103/fkg_summer002": {
+      "ja": "夏は温かいお風呂だけじゃなくて冷たい水のお風呂も気持ちよくて大好きですです。ダンナさまも今度一緒に入りましょうです。お背中をお流ししますです。",
+      "zhCN": "夏天不仅热水澡很棒，凉水澡泡起来也特别舒服，我最喜欢了！主人下次也一起洗吧，我帮您搓背哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_summer002.mp3"
+    },
+    "c/145103/fkg_tsukimi001": {
+      "ja": "綺麗なお月様をお屋敷からもこうやって眺めてましたです。ご主人様のお膝に乗ってご主人様がいろんなお話してくれてとっても楽しかったの。忘れられませんです。",
+      "zhCN": "以前在宅邸里，小天芥也曾这样望着美丽的月亮呢。坐在以前的主人膝上，听她给我讲各种各样的故事，真是开心极了，至今都难以忘怀呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tsukimi001.mp3"
+    },
+    "c/145103/fkg_tsukimi002": {
+      "ja": "ヘリオ特製のお団子たくさん作っておきましたです。これでお月様へのお供え物はばっちりですです。",
+      "zhCN": "我提前做了好多小天芥特制团子哦！这下敬献给月亮的供品就万无一失啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tsukimi002.mp3"
+    },
+    "c/145103/fkg_autumn001": {
+      "ja": "実りの秋はたくさん木の実が取れますです。そのおかげで大好きなタルトも食べ放題。だからヘリオ秋は大好きですです。",
+      "zhCN": "丰收的秋天能采到好多坚果，托这个福，最喜欢的坚果挞也能吃个饱啦！所以小天芥最喜欢秋天了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_autumn001.mp3"
+    },
+    "c/145103/fkg_autumn002": {
+      "ja": "外のお掃除はヘリオの楽しみの1つですです。秋の匂いを感じながら綺麗な赤色の葉っぱを見ていると掃除もすぐに終わってしまいますです。",
+      "zhCN": "打扫屋外也是小天芥的一大乐趣呢！感受着秋天的气息，看着漂亮的红叶，不知不觉就打扫完啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_autumn002.mp3"
+    },
+    "c/145103/fkg_halloween001": {
+      "ja": "今日はかぼちゃスープを作ってみましたです。かぼちゃを丸ごと入れて栄養も満点。ハロウィンをイメージして魔女のお鍋風にしてみましたです。",
+      "zhCN": "今天我试着煮了南瓜汤哦！把整个南瓜都放进去，营养满分！还配合万圣节的氛围，做成了魔女大锅的风味呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_halloween001.mp3"
+    },
+    "c/145103/fkg_halloween002": {
+      "ja": "ダンナさまがたくさんのおばけに囲まれて大変ですです。お菓子あげますからヘリオのダンナさまに悪戯するのはやめてくださいです。",
+      "zhCN": "主人被好多小幽灵围住了，不得了啦！我会把糖果给你们的，不准对小天芥的主人恶作剧哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_halloween002.mp3"
+    },
+    "c/145103/fkg_holychristmas001": {
+      "ja": "街のどこを歩いても飾りがキラキラしてますです。いろんなとこに目が向いていつもより迷ってしまいそうですです。ヘリオが迷わないように手を引いてもらえませんかです。ダンナさま。",
+      "zhCN": "街上不管走到哪儿，装饰都闪闪发亮的！眼睛东看西看，感觉比平时更容易迷路了呢……为了不让小天芥走丢，主人能牵着我的手走吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_holychristmas001.mp3"
+    },
+    "c/145103/fkg_holychristmas002": {
+      "ja": "メリークリスマスです。ダンナさま。今日はダンナさまが欲しいものをなんでも用意しますです。あれ急にヘリオを抱きしめてどうしたんですです。早く欲しいものを聞かせてくださいです。",
+      "zhCN": "圣诞快乐，主人！今天无论主人想要什么，小天芥都会帮您准备好！咦，突然抱住小天芥是怎么了呀？快告诉我您想要什么嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_holychristmas002.mp3"
+    },
+    "c/145103/fkg_tanabata003": {
+      "ja": "七夕にちなんで今日はおそうめんにしてみましたです。麺を作るのはできなかったからおつゆだけはヘリオの手作り。ちゃんと隠し味も入れておきましたからきっと美味しく食べられますです。",
+      "zhCN": "为了应七夕的景，今天试着做了素面哦！面条我做不来，不过蘸汁是小天芥亲手调的！还好好加了秘密调味料，吃起来一定很美味！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_tanabata003.mp3"
+    },
+    "c/145103/fkg_summer003": {
+      "ja": "夏の暑い日に道に迷って帰れなかったらヘリオにとってはジャングルで遭難するのと同じくらい大変なことです……うぅ……だから1人でお外に出かけるのはやめておきますです。",
+      "zhCN": "这么热的大夏天要是迷路回不来，对小天芥来说可跟在丛林里遇难一样不得了啊！呜……所以我还是不一个人出门了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_summer003.mp3"
+    },
+    "c/145103/fkg_tsukimi003": {
+      "ja": "お月見ということで、お酒をご用意しましたです。お酒っていい香りがするけどヘリオの匂いとは全然違ってあれダンナさまなんだか匂いだけでクラクラしてしまいましたです。",
+      "zhCN": "趁着赏月这个机会，我准备了酒哦！酒虽然有股好闻的香气，可跟小天芥身上的香味完全不一样……咦，主人，我怎么光闻着味道就觉得晕乎乎的啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_tsukimi003.mp3"
+    },
+    "c/145103/fkg_autumn003": {
+      "ja": "読書の秋ですです。さあヘリオをおだっこしてくださいです。ダンナさま。それでヘリオが御本を読んであげますです。",
+      "zhCN": "现在是读书之秋哦！来吧，请抱起小天芥，主人！这样小天芥就能给您念书听啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_autumn003.mp3"
+    },
+    "c/145103/fkg_halloween003": {
+      "ja": "なぜかたくさんお菓子をせがまれてしまいますです。ヘリオの甘い匂いお菓子を持ってるって勘違いさせちゃうみたいですです。",
+      "zhCN": "不知为什么，大家老是缠着我要糖果呢。大概是小天芥身上甜甜的香味，让人误以为我带着很多糖果吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_halloween003.mp3"
+    },
+    "c/145103/fkg_holychristmas003": {
+      "ja": "一緒にクリスマスケーキ食べましょうです。ダンナさま。甘いケーキを食べた後はヘリオの甘い匂いでたくさんダンナさまを癒しちゃいますです。",
+      "zhCN": "主人，我们一起吃圣诞蛋糕吧！吃完甜丝丝的蛋糕之后，就用小天芥甜甜的香味，好好给主人解解乏哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_holychristmas003.mp3"
+    },
+    "c/145103/fkg_newyear004": {
+      "ja": "去年もお世話してもらったお礼ですかです。ええ、ダメです。ダンナさまからお年玉はもらえませんです。命令したら受け取ってくれるかなんて普段より強引なダンナさま。ヘリオ新年からドキドキしちゃいましたです。",
+      "zhCN": "去年照顾您的谢礼吗？哎哎？！不、不行的！小天芥怎么能收主人的压岁钱呢！“如果下命令的话就肯收下吧”，主人今天比平时还要霸道呢……小天芥打新年伊始就心跳加速啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_newyear004.mp3"
+    },
+    "c/145103/fkg_valentine004": {
+      "ja": "ダンナさまのこと考えながらチョコを作るとすっごく楽しいですです。もっともっと美味しくなるようにってつい材料を入れ過ぎちゃったりしてヘリオの愛情たっぷりなチョコレート受け取ってくださいです。",
+      "zhCN": "一边想着主人一边做巧克力，真是太开心啦！光想着要做得更美味一些，一不小心就把材料放多啦……这份饱含小天芥满满爱意的巧克力，请主人收下吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_valentine004.mp3"
+    },
+    "c/145103/fkg_whiteday004": {
+      "ja": "バレンタインのお礼にフラワーナイトの皆さんにキャンディをあげましょうです。きっとすごく喜んでくれるって思いますです。ヘリオも頑張りましたです。はい。ヘリオの手作りキャンディ準備万端ですです。",
+      "zhCN": "作为情人节的回礼，给各位花骑士送些糖果吧！大家一定会特别开心的！小天芥也很努力了哦！来，小天芥的手工糖果已经准备妥当啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_whiteday004.mp3"
+    },
+    "c/145103/fkg_spring004": {
+      "ja": "春の風に吹かれていろんな匂いがしてきますです。お花の匂いにそれにダンナさまの匂いもしますです。ダンナさまの匂いに包まれるととっても安心ですです。",
+      "zhCN": "春风一吹，飘来了各种各样的香气呢！有花朵的香味，还有主人的味道！被主人的气息包围着，觉得好安心呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_spring004.mp3"
+    },
+    "c/145103/fkg_tanabata004": {
+      "ja": "短冊に願い事書き終わりましたです。わあ、ダンナさまかたぐるまをしなくてもありがとうございますです。とっても高くてお星様まで届いちゃいますです。",
+      "zhCN": "我已经把愿望写在许愿签上啦！哇啊，主人，其实不用把我扛在肩上的……嘿嘿，谢谢主人！好高呀，都快够到星星了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tanabata004.mp3"
+    },
+    "c/145103/fkg_summer004": {
+      "ja": "甘くて冷たいアイスクリームダンナさまに食べてもらいたくて買ってきましたです。たくさん道に迷っちゃったけどなんとか溶けちゃう前に届けられましたです。ダンナさまに褒めてもらいたくてヘリオ頑張りましたです。",
+      "zhCN": "好想让主人尝尝这又甜又冰凉的冰淇淋，我就买回来啦！虽然中途迷路了好多回，总算赶在融化前送到啦！为了能得到主人的夸奖，小天芥可是拼命努力了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_summer004.mp3"
+    },
+    "c/145103/fkg_tsukimi004": {
+      "ja": "お月様が綺麗ってヘリオが言うとダンナさまは喜んでくれますかです。大好きな人にはそう言うって聞いたことがありましたです。難しくてヘリオにはよくわからないけどそれが本当なら何度だってダンナさまにお月様が綺麗って言いますです。",
+      "zhCN": "要是小天芥说“今晚的月亮真美”，主人会开心吗？我听说对最喜欢的人就会这么说呢。虽然深奥得我不太懂……可如果真是那样，无论多少次我都要对主人说“今晚的月亮真美”！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tsukimi004.mp3"
+    },
+    "c/145103/fkg_autumn004": {
+      "ja": "見てくださいです。ヘリオ絵を描いてみましたです。こっちの女の人がご主人様でこっちがダンナさま。2人とも優しいヘリオの大好きな人ですです。",
+      "zhCN": "主人您看！小天芥试着画了幅画哦！这边这位女士是以前的主人，这边这位是主人。两位都是特别温柔、小天芥最喜欢的人呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_autumn004.mp3"
+    },
+    "c/145103/fkg_halloween004": {
+      "ja": "ハッピーハロウィンですです。ダンナさまもヘリオと一緒に街を歩いてたくさんお菓子を配りましょうです。きっといろんなおばけたちにダンナさまが感謝されますです。",
+      "zhCN": "万圣节快乐！主人也和小天芥一起上街走走，分发好多好多糖果吧！各个小幽灵们一定都会非常感谢主人的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_halloween004.mp3"
+    },
+    "c/145103/fkg_winter004": {
+      "ja": "お外でお掃除してたら指の先が赤くなっちゃいましたです。お湯で温めたら治るって聞きましたですけどヘリオはダンナさまの手できゅってしてもらえた方が一番いいと思いますです。",
+      "zhCN": "在外面打扫了一圈，手指尖都冻得红通通的了……虽说用热水暖一暖就能缓过来，不过小天芥还是觉得被主人的手紧紧握着最管用了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_winter004.mp3"
+    },
+    "c/145103/fkg_holychristmas004": {
+      "ja": "今日はヘリオだけのダンナさまでいてくれませんかです。クリスマスの日は朝までずっとダンナさまのお世話がしたくって恋人さんのようには行かないかもですけどメイドとしてなら誰にも負けないくらいご奉仕できますです。",
+      "zhCN": "今天能请您做只属于小天芥一个人的主人吗？圣诞节这天，我好想一直侍奉您到天亮……虽然或许做不到像恋人那样，但只要是作为女仆的侍奉，我绝对不会输给任何人的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_holychristmas004.mp3"
+    },
+    "c/145103/fkg_newyear005": {
+      "ja": "初詣にいったらダンナさまと出店を回ってみたいですです。美味しくて気に入ったものがあったら今度ヘリオ風にアレンジしてダンナさまにお作りしちゃいますです。",
+      "zhCN": "新年参拜的时候，好想和主人一起逛逛街边摊位呀！要是有吃到喜欢又美味的东西，下次小天芥就改良成自己的风味，亲手做给主人吃哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_newyear005.mp3"
+    },
+    "c/145103/fkg_valentine005": {
+      "ja": "ダンナさまの体にぴったりくっつきながら甘いチョコをあーんしてあげたいです。ヘリオの甘い匂いとチョコの甘さどっちも感じる特別なチョコの食べさせ方してもいいですかです。",
+      "zhCN": "好想紧紧贴在主人身上，“啊——”地喂您吃甜丝丝的巧克力呀！既能感受到小天芥的甜香，又能尝到巧克力的甘甜……这种特别的喂法，可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_valentine005.mp3"
+    },
+    "c/145103/fkg_whiteday005": {
+      "ja": "街中がすごく賑わってますです。皆さんバレンタインのお礼を買いに来たんでしょうかです。こうしてはいられませんです。売り切れちゃう前にヘリオも買ってきますです。",
+      "zhCN": "整条街都热闹极了！大家都是来买情人节回礼的吧？可不能再这么磨蹭啦，趁还没卖光，小天芥也赶紧去买回来！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_whiteday005.mp3"
+    },
+    "c/145103/fkg_spring005": {
+      "ja": "春のポカポカはとってもリラックスできますです。ヘリオの匂いも負けませんけど同じくらい癒されると思いますです。ダンナさまはそのどっちも感じてリラックスしてくださいです。",
+      "zhCN": "春天暖洋洋的阳光真是令人放松呢！虽说小天芥的香味也不会输，但一样能让人解乏哦。请主人同时感受这两份惬意，好好放松一下吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_spring005.mp3"
+    },
+    "c/145103/fkg_tanabata005": {
+      "ja": "ダンナさまの願い事ならヘリオが叶えてあげますです。それがどんなお願いでもアルジの望みを叶えるのがメイドのお役目ダンナさまは星のお姫様よりヘリオにお願いしてくださいです。",
+      "zhCN": "只要是主人的心愿，小天芥都能为您实现！无论什么样的愿望，满足主人的期许都是女仆的职责！所以与其向星星公主许愿，主人还是向小天芥许愿吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tanabata005.mp3"
+    },
+    "c/145103/fkg_summer005": {
+      "ja": "ダンナさまヘリオと一緒に花火を見に行きましょうです。ドーンって大きい音はびっくりしちゃうけどお空に浮かぶお花はとっても綺麗ですです。",
+      "zhCN": "主人～！一起和小天芥去看烟花吧！“咚——”的一声巨响虽然会吓一跳，可是绽放在夜空里的花朵真的好漂亮呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_summer005.mp3"
+    },
+    "c/145103/fkg_tsukimi005": {
+      "ja": "お月様にいるうさぎさんお風呂に入らないままずっとお餅をぺったんてしてるなんてすごいと思いますです。ヘリオその一生懸命さとても尊敬しちゃいますです。",
+      "zhCN": "月亮上的小兔子一直没洗澡，却还在“咚咚”地捣着年糕，真是太厉害啦！小天芥对它那份拼命的劲头，真是打心底里佩服呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_tsukimi005.mp3"
+    },
+    "c/145103/fkg_autumn005": {
+      "ja": "たくさん運動した後に入るお風呂はとっても気持ちがいいです。汗も疲れもすっきり取れてヘリオなんだか眠くなってきましたです。",
+      "zhCN": "剧烈运动完再泡个澡真是太舒服了！汗水和疲惫全都一扫而空，小天芥……总觉得有点犯困了呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_autumn005.mp3"
+    },
+    "c/145103/fkg_halloween005": {
+      "ja": "う〜ら〜め〜し〜や〜、う〜ら〜め〜し〜や〜、ですです！変ですかですダンナさまお化けならこの格好て聞きましたです。髪もびしょびしょに濡らして……ちくしっ！濡れすぎましたです……",
+      "zhCN": "我～好～恨～呀～，我～好～恨～呀～！奇怪吗，主人？听说演幽灵就要这身打扮呢！我连头发都淋得湿漉漉的……哈啊……阿嚏！……好像淋得太湿了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145103-fkg_halloween005.mp3"
+    },
+    "c/145103/fkg_winter005": {
+      "ja": "ダンナさまも一緒に雪合戦しましょうです。ダンナさまにはヘリオがついてますから湯タンポにもよし戦力にするもよしばっちりサポートできますです。",
+      "zhCN": "主人也一起来打雪仗吧！有小天芥跟在主人身边，既能当暖手宝，又能当战力，绝对能把您照顾得妥妥当当的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_winter005.mp3"
+    },
+    "c/145103/fkg_holychristmas005": {
+      "ja": "ダンナさまと一緒のクリスマスだから今日は念入りにお風呂に入ってきましたです。甘い匂いたくさんしてますかです。ダンナさまさえよかったら朝までずっとかいてくださいです。",
+      "zhCN": "因为是和主人一起过的圣诞节，今天小天芥可是仔仔细细洗了个澡才过来的哦！有没有散发出浓浓的甜香呀？只要主人愿意，一直闻到天亮都可以哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145103-fkg_holychristmas005.mp3"
+    }
+  }
+}

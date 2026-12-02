@@ -1,0 +1,235 @@
+{
+  "characterVersion": "天芥菜［平行学园］",
+  "voices": {
+    "c/145107/fkg_winter001": {
+      "ja": "どうしましょうです。右も左も雪景色でいつも以上に道が分かりませんです。ああ、先生、助けてくださいです。街で遭難していますです。",
+      "zhCN": "哎呀，怎么办呀！左右全是一片雪景，比平时更分不清路了！啊，老师，快救救我！小天芥在街上遇难啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_winter001.mp3"
+    },
+    "c/145107/fkg_gachaget": {
+      "ja": "ヘリオは部活には所属していませんが花花バーガーというお店で放課後アルバイトをしてますです。おすすめのメニューばかりなので先生にも食べに来てほしいです。約束です。絶対ですよ。",
+      "zhCN": "小天芥没有参加社团，不过放学后会在一家叫「花花汉堡」的店里打工哦！店里全都是超赞的推荐餐点，好希望老师也来尝尝！说好了，绝对要来哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_gachaget.mp3"
+    },
+    "c/145107/fkg_battlestart001": {
+      "ja": "やっつけますです。",
+      "zhCN": "看我把它们收拾掉！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_battlestart001.mp3"
+    },
+    "c/145107/fkg_generalvoice001": {
+      "ja": "わーいです！",
+      "zhCN": "哇啊，好耶！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_generalvoice001.mp3"
+    },
+    "c/145107/fkg_normalattack001": {
+      "ja": "先生、あっち行ってください。",
+      "zhCN": "老师，请站到那边去！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_normalattack001.mp3"
+    },
+    "c/145107/fkg_generalvoice003": {
+      "ja": "心が迷子です。",
+      "zhCN": "我的心迷路了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_generalvoice003.mp3"
+    },
+    "c/145107/fkg_skillattack001": {
+      "ja": "先生のために",
+      "zhCN": "为了老师！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_skillattack001.mp3"
+    },
+    "c/145107/fkg_generalvoice002": {
+      "ja": "ぷんぷんですよ！",
+      "zhCN": "哼，生气了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_generalvoice002.mp3"
+    },
+    "c/145107/fkg_damage001": {
+      "ja": "にゃうっ！",
+      "zhCN": "喵呜！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_damage001.mp3"
+    },
+    "c/145107/fkg_damagetrap001": {
+      "ja": "やられましたです。",
+      "zhCN": "中招了呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_damagetrap001.mp3"
+    },
+    "c/145107/fkg_dead001": {
+      "ja": "失敗しちゃったです。",
+      "zhCN": "搞砸了呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_dead001.mp3"
+    },
+    "c/145107/fkg_generalvoice004": {
+      "ja": "最高ですです。",
+      "zhCN": "简直太棒啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_generalvoice004.mp3"
+    },
+    "c/145107/fkg_victory001": {
+      "ja": "やりました。",
+      "zhCN": "成功啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_victory001.mp3"
+    },
+    "c/145107/fkg_bootmypagetalk001": {
+      "ja": "あ、先生、待ってましたです。え?迷子なのかって?違いますです。今日は迷ってないです。先生に会いたかっただけです。",
+      "zhCN": "啊，老师，我一直在等您呢！诶？问我是不是迷路了？不是啦！今天才没有迷路，我只是想见老师而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_bootmypagetalk001.mp3"
+    },
+    "c/145107/fkg_existence001": {
+      "ja": "ががーん……",
+      "zhCN": "晴天霹雳……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_existence001.mp3"
+    },
+    "c/145107/fkg_bootmypagetalk002": {
+      "ja": "え?ヘリオからいい匂いがしてますですか?それはきっとヘリオがさっきまでお風呂に入ってたからかもしれないです。",
+      "zhCN": "诶？小天芥身上有股好闻的香味吗？那说不定是因为我刚才一直在泡澡呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_bootmypagetalk002.mp3"
+    },
+    "c/145107/fkg_defeat001": {
+      "ja": "えへんですです。",
+      "zhCN": "哼哼，厉害吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_defeat001.mp3"
+    },
+    "c/145107/fkg_bootmypagetalk003": {
+      "ja": "花花バーガーのハンバーガーはいかがですか?とっても美味しいですですよ。あ、先生、ハンバーガー食べませんですか?",
+      "zhCN": "来尝尝花花汉堡的汉堡吗？超级美味的哦！啊，老师，要不要吃汉堡呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_bootmypagetalk003.mp3"
+    },
+    "c/145107/fkg_finddoor001": {
+      "ja": "うわあ、これ絶対迷うやつですです。でも先生が行けというなら行きますです。",
+      "zhCN": "哇啊，这地方绝对会迷路的吧！不过只要老师说去，小天芥就去！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_finddoor001.mp3"
+    },
+    "c/145107/fkg_findout001": {
+      "ja": "これは買い食いですか?",
+      "zhCN": "这算不算买零食吃呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_findout001.mp3"
+    },
+    "c/145107/fkg_enjoyment001": {
+      "ja": "先生を見てるともしお父さんが生きてたらこんな感じだったのかなって考えちゃう時があるです。いつも優しくヘリオを見守っててくれて男の人のことをこんな風に思ったのは初めてかもです。",
+      "zhCN": "看着老师的时候，我有时候会想，要是爸爸还在世，大概就是这种感觉吧。您总是这么温柔地照看着小天芥，我对男性有这种想法还是头一次呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_enjoyment001.mp3"
+    },
+    "c/145107/fkg_ptselect001": {
+      "ja": "お任せくださいです。",
+      "zhCN": "尽管交给小天芥吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_ptselect001.mp3"
+    },
+    "c/145107/fkg_equipchange001": {
+      "ja": "先生のコーデですです。",
+      "zhCN": "老师给我挑的穿搭呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_equipchange001.mp3"
+    },
+    "c/145107/fkg_enjoyment002": {
+      "ja": "先生、お疲れではありませんですか?よければヘリオがマッサージしてあげますです。あ、お腹は空いてませんか?ヘリオのバイト先のハンバーガーを買ってきますです。ヘリオは先生の喜ぶことならなんだってしたいですです。",
+      "zhCN": "老师，您累了吗？不介意的话，小天芥帮您按摩吧！啊，肚子饿了吗？我去打工的店里买汉堡过来！只要能让老师开心，小天芥什么都愿意做！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_enjoyment002.mp3"
+    },
+    "c/145107/fkg_charalevelup001": {
+      "ja": "ヘリオはますます成長しました。きっと成長期です。です。",
+      "zhCN": "小天芥又成长了不少！一定是正值成长期呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_charalevelup001.mp3"
+    },
+    "c/145107/fkg_evolut001": {
+      "ja": "ヘリオ、今までよりも先生の期待に応えられるようになった気がしますです。これでもう迷子にならない。といいんですけどね。",
+      "zhCN": "小天芥觉得，比以前更能回应老师的期待了！这样一来应该就不会再迷路……要是真能这样就好了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_evolut001.mp3"
+    },
+    "c/145107/fkg_mypagetalk001": {
+      "ja": "先生、今日のヘリオは何をすればいいですか?ヘリオは先生の指示が欲しいです。先生がやれと言うのならヘリオは火の中水の中というのは無理かもですができるだけ頑張るですです。",
+      "zhCN": "老师，今天小天芥该做什么好呢？我好想要老师的指示呀！只要老师让做，就算赴汤蹈火……那个可能还是有点勉强，不过小天芥会尽力去做好的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_mypagetalk001.mp3"
+    },
+    "c/145107/fkg_enjoyment003": {
+      "ja": "ヘリオ生涯で愛する人は1人だけって決めてますです。でもついに最近その運命の1人と巡り合っちゃったかもって思ってるんです。誰のことかは気づいてくれていますよね。先生。",
+      "zhCN": "小天芥决定好了，这一生只爱一个人！可最近，我好像终于遇上命中注定的那一位了。是谁您应该已经察觉到了吧……老师？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_enjoyment003.mp3"
+    },
+    "c/145107/fkg_mypagetalk002": {
+      "ja": "ヘリオお風呂が大好きなんです。休みの日なんて1日3回くらい入っちゃうこともありますです。",
+      "zhCN": "小天芥最喜欢泡澡了！一到放假，有时候一天还要泡上三次左右呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_mypagetalk002.mp3"
+    },
+    "c/145107/fkg_mypagetalk003": {
+      "ja": "ヘリオのお母さんは女手ひとつでヘリオを育ててくれましたです。だからヘリオはお母さんのこととっても尊敬してるし大好きです。自慢のお母さんなんです。",
+      "zhCN": "小天芥的妈妈是一个人辛苦把我拉扯大的。所以我特别尊敬妈妈，也最喜欢她了！她真是我最自豪的妈妈呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_mypagetalk003.mp3"
+    },
+    "c/145107/fkg_mypageignore": {
+      "ja": "ヘリオ指示を待つのは得意です。何時間でも何日でも待ってますですよ。先生が指示をくれるまでヘリオはずっと待ってるですです。",
+      "zhCN": "小天芥最擅长等指示了！不管等几小时、几天我都行哦！在老师给出指示之前，小天芥会一直等着您的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_mypageignore.mp3"
+    },
+    "c/145107/fkg_present001": {
+      "ja": "ヘリオへのプレゼントありがとうございますです。ヘリオのおうちの家宝として末永く大事に大事に取っておきますです。",
+      "zhCN": "谢谢您送给小天芥的礼物！我要把它当成我们家的传家宝，永远珍重地好好收藏起来！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_present001.mp3"
+    },
+    "c/145107/fkg_present002": {
+      "ja": "先生からこんな素敵なものをいただけるなんてヘリオもお返ししないと気が済まないです。さあ先生ヘリオになんでもお申し付けくださいです。",
+      "zhCN": "居然能收到老师这么棒的礼物，小天芥要是不回礼的话心里可过意不去！来吧，老师，不管什么事都请尽管吩咐小天芥吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_present002.mp3"
+    },
+    "c/145107/fkg_stagestart001": {
+      "ja": "行きます。え?逆?",
+      "zhCN": "出发！诶？走反了？！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_stagestart001.mp3"
+    },
+    "c/145107/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_title001.mp3"
+    },
+    "c/145107/fkg_loginbonus": {
+      "ja": "先生荷物が届いてましたですよ。ヘリオが代わりに受け取っておきましたです。",
+      "zhCN": "老师，有您的包裹送到啦！小天芥已经替您代收好咯！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_loginbonus.mp3"
+    },
+    "c/145107/fkg_newyear001": {
+      "ja": "あけましておめでとうございますです。今年の目標は道に迷わないですです。いいんです。あくまで目標ですから。",
+      "zhCN": "新年好呀！小天芥今年的目标是绝对不迷路！没关系啦，反正也只是个目标嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_newyear001.mp3"
+    },
+    "c/145107/fkg_valentine001": {
+      "ja": "今日もヘリオはいい匂いがしますですか？それはお風呂のせいじゃないかもしれませんです。実はチョコを作ってたのでその香りが残っているのかも。先生受け取ってもらえますですか?",
+      "zhCN": "今天小天芥身上是不是香香的呀？这次说不定不是因为泡澡哦！其实我刚才在做巧克力，大概是留着巧克力的香味呢。老师，您愿意收下吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_valentine001.mp3"
+    },
+    "c/145107/fkg_whiteday001": {
+      "ja": "わあこれってもしかしてチョコのお返しですか?ありがとうございますです。憧れの人からもらえるってこんなに幸せなんですね。やっぱり先生はヘリオのい、いえなんでもないです。",
+      "zhCN": "哇！这难道是巧克力的回礼吗？太谢谢您了！能收到憧憬的人送的礼物，原来这么幸福呀！果然老师是小天芥的……没、没什么！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_whiteday001.mp3"
+    },
+    "c/145107/fkg_spring001": {
+      "ja": "先生こんなにいい天気ですからお花見に行きましょう。ヘリオ先に場所取りしておきますね。えっとここは右だった気がしますです。あれ?逆ですか?",
+      "zhCN": "老师，天气这么好，我们去赏花吧！小天芥先去占位置哦！那个……我记得这儿是往右走来着……咦？反了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_spring001.mp3"
+    },
+    "c/145107/fkg_tanabata001": {
+      "ja": "先生短冊を持ってきましたです。ヘリオと一緒に七夕のお願い事を書きましょうです。では早速先生の願い事聞かせてくださいです。ヘリオが先生の代わりに代筆してあげますです。",
+      "zhCN": "老师，我把许愿签拿来啦！快和小天芥一起写七夕愿望吧！那就赶紧说说老师有什么心愿，小天芥来帮您代笔写上！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 145107-fkg_tanabata001.mp3"
+    },
+    "c/145107/fkg_summer001": {
+      "ja": "待ちに待った夏休みですです。ほら先生家にこもってばかりじゃもったいないですよ。ヘリオと一緒に夏の思い出を作りにバカンスに出かけましょうです。とりあえずこの道をまっすぐレッツゴーです。",
+      "zhCN": "盼了好久的暑假终于到啦！快点嘛，老师，整天宅在家里多浪费呀！和小天芥一起去度假，创造属于夏天的回忆吧！先沿着这条路直走，出发咯！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_summer001.mp3"
+    },
+    "c/145107/fkg_tsukimi001": {
+      "ja": "先生お月見しましょうです。ちゃんとお団子も用意しましたですよ。ご心配には及びませんです。ちゃんと市販品のお団子ですです。ヘリオが作るとまた大変なものができちゃいますですので。",
+      "zhCN": "老师，我们一起赏月吧！我还特意准备好了团子哦！请您尽管放心，这绝对是店里买的现成团子！要是让小天芥自己动手，又要做出不得了的东西来了嘛……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_tsukimi001.mp3"
+    },
+    "c/145107/fkg_autumn001": {
+      "ja": "ううん。今日は何だか先生からいい匂いがしますですね。え?焼き芋を焼いてたですか?ずるいですです。ヘリオも食べたいのに。くれるですか?わあいいただきますです。",
+      "zhCN": "唔……今天老师身上怎么有股好香的味道呀？诶？您刚才在烤红薯吗？太狡猾啦，小天芥也想吃嘛！真的肯分给我吗？哇啊，那我就不客气啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_autumn001.mp3"
+    },
+    "c/145107/fkg_halloween001": {
+      "ja": "先生ちょうどいいところに会えましたです。今白妙菊先輩からハロウィンのお菓子をもらってきましたです。よかったら一緒に食べましょう。とってもハッピーハロウィンですです。",
+      "zhCN": "老师，正好碰到您啦！我刚刚从银叶菊前辈那里领到了万圣节糖果哦！如果不介意的话，我们一起吃吧！万圣节真是超级快乐呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_halloween001.mp3"
+    },
+    "c/145107/fkg_holychristmas001": {
+      "ja": "先生メリークリスマスですです。アルバイト先で余ったクリスマスメニューを分けてもらったです。先生にもお裾分けしたくて持ってきちゃいましたです。2人で仲良く食べましょう。",
+      "zhCN": "老师，圣诞快乐！打工的店里把剩下的圣诞餐点分了我一些呢。我也想分老师一点，就拿过来啦！我们俩一起开开心心地吃吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_holychristmas001.mp3"
+    }
+  }
+}
