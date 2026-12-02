@@ -1,0 +1,240 @@
+{
+  "characterVersion": "薏苡［永远的誓（祝福）］",
+  "voices": {
+    "f/666/fkg_000666_autumn001_forever": {
+      "ja": "町で収穫祭をやってました。一緒に行きましょう、団長さん。ちらっと見ただけですけど団長さんの好きそうな食べ物もいっぱい売ってましたしきっとすっごく楽しいと思います。",
+      "zhCN": "镇上正在举办收获祭呢。团长，我们一起去吧。我只是顺路瞧了一眼，但那儿卖着好多团长会喜欢的食物，去逛逛一定会特别开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_autumn001_forever.mp3"
+    },
+    "f/666/fkg_000666_autumn002_forever": {
+      "ja": "お疲れのようですし気晴らしに絵本の読み聞かせなんてどうですか?子供たちに頼まれてるんです。団長さんも一緒だと子供たちもきっと喜んでくれます。気が向いたらでいいのでよかったら付き合ってください。",
+      "zhCN": "看你好像有些累了，要不要去给孩子们读绘本散散心呢？是孩子们拜托我的。要是有团长陪着，孩子们也一定会很高兴。不用勉强，你有兴致的话就陪我一起去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_autumn002_forever.mp3"
+    },
+    "f/666/fkg_000666_battlestart001_forever": {
+      "ja": "フラスベルグ様のお力があればへっちゃらです。",
+      "zhCN": "只要有弗拉斯贝格大人的力量，根本不在话下！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_battlestart001_forever.mp3"
+    },
+    "f/666/fkg_000666_battlestart002_forever": {
+      "ja": "団長さんと子供たちは私が守ります。",
+      "zhCN": "团长和孩子们，都由我来保护！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_battlestart002_forever.mp3"
+    },
+    "f/666/fkg_000666_bootmypagetalk001_forever": {
+      "ja": "お帰りなさい。お外は大丈夫でしたか?変な人に絡まれたりしたら言ってください。私がビシッとやっつけてあげますから。",
+      "zhCN": "欢迎回来！在外面还顺利吗？要是被什么奇怪的人缠上了，一定要告诉我哦，我会干脆利落地帮你收拾掉的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_bootmypagetalk001_forever.mp3"
+    },
+    "f/666/fkg_000666_bootmypagetalk002_forever": {
+      "ja": "お外から帰ってきましたしお手々を洗いましょう。風邪でも引いたら大変です。はい。一緒に洗面台に立ってこうやって石鹸あわあわしてしっかり洗うんですよ。爪の間も綺麗にしましょうね。",
+      "zhCN": "刚从外面回来，先洗洗小手吧，要是着凉感冒了可就糟了。来，一起站在洗手台前，像这样把香皂搓出满满的泡泡，好好洗干净哦。指甲缝里也要洗干净才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_bootmypagetalk002_forever.mp3"
+    },
+    "f/666/fkg_000666_bootmypagetalk003_forever": {
+      "ja": "はい。かがんでくださいね。お仕事前のキスですっ。んー……ちゅっ、えへへ。これで今日も頑張れますよね。欲しくなったらいつでもしてあげますから遠慮しちゃダメですよ。",
+      "zhCN": "来，蹲低一点哦。这是工作前的亲吻。唔……啾。嘿嘿，这下今天也能好好加油了吧？什么时候想要了都可以来找我，可别客气哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_bootmypagetalk003_forever.mp3"
+    },
+    "f/666/fkg_000666_equipchange001_forever": {
+      "ja": "あなたのそういうとこ大好きです。",
+      "zhCN": "我最喜欢你这一点了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_equipchange001_forever.mp3"
+    },
+    "f/666/fkg_000666_freegachaplay_forever": {
+      "ja": "私たちが新人さんを呼んだらその人は私たちの子供みたいなものいっぱい可愛がっていい子いい子しちゃいますよ。",
+      "zhCN": "我们召来的新人，就像是我们的孩子一样呢。我会好好疼爱人家，多多摸摸头哄一哄的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_freegachaplay_forever.mp3"
+    },
+    "f/666/fkg_000666_generalvoice001_forever": {
+      "ja": "可愛いでちゅね。よちよちよち",
+      "zhCN": "真可爱呀——乖，乖，乖——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_generalvoice001_forever.mp3"
+    },
+    "f/666/fkg_000666_generalvoice002_forever": {
+      "ja": "おしりぺんぺんしちゃいますよ。",
+      "zhCN": "我可要打屁股了哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_generalvoice002_forever.mp3"
+    },
+    "f/666/fkg_000666_generalvoice003_forever": {
+      "ja": "はぁ……悲しすぎますぅ……。",
+      "zhCN": "唉……真是太让人难过了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_generalvoice003_forever.mp3"
+    },
+    "f/666/fkg_000666_generalvoice004_forever": {
+      "ja": "たくさんいい子いい子してあげますね。",
+      "zhCN": "来，好好摸摸头、夸夸你哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_generalvoice004_forever.mp3"
+    },
+    "f/666/fkg_000666_halloween001_forever": {
+      "ja": "団長さんスモックとか着てみませんか?絶対に似合うと思いますし町のみんなも驚きます。着たことがなければこの機会に挑戦してみましょう。",
+      "zhCN": "团长，要不要试着穿穿看幼儿园罩衫呢？我觉得一定很适合你，镇上的大家也都会大吃一惊的。如果以前没穿过，就趁这个机会挑战一下吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_halloween001_forever.mp3"
+    },
+    "f/666/fkg_000666_halloween002_forever": {
+      "ja": "ふう。これだけ作れば大丈夫。お菓子が足りなくなっちゃうこともありません。子供たちを悲しませるなんて許せませんし頑張って作れるだけ作ってみました。",
+      "zhCN": "呼……做这么多应该就够了，点心不会不够分的。怎么能让孩子们难过呢，我拼了劲儿，能做多少就做了多少。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_halloween002_forever.mp3"
+    },
+    "f/666/fkg_000666_holychristmas001_forever": {
+      "ja": "お城のクリスマスパーティーはキラキラしててすごかったですけどあなたに嫉妬してそうな人が何人かいたのが少しだけ心配です。大丈夫ですか?いじめられてませんか?何かされたらちゃんと言うんですよ。私がやっつけてあげます。",
+      "zhCN": "城堡里的圣诞派对亮闪闪的，可真气派呀。不过有几个人看着好像在嫉妒你，这让我有点担心呢。没事吧？没有被欺负吧？要是有人欺负你，一定要老实告诉我哦，我这就去收拾他。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_holychristmas001_forever.mp3"
+    },
+    "f/666/fkg_000666_holychristmas002_forever": {
+      "ja": "パーティーで食べ過ぎちゃったんですね。仕方ない団長さんです。はい。横になってください。落ち着くまで私がおなかなでなでしてあげますね。",
+      "zhCN": "嘿嘿，在派对上吃太撑了吧？团长真是拿你没办法。来，躺下来吧。在肚子舒服些之前，我一直帮你揉揉肚子哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_holychristmas002_forever.mp3"
+    },
+    "f/666/fkg_000666_loginbonus_forever": {
+      "ja": "今日のご褒美を持ってきました。怪我しちゃうかもですしあなたは触っちゃダメですよ。使うときは私が持ってきてあげます。",
+      "zhCN": "我把今天的奖励拿来啦！可能会伤到手，所以你可不能碰哦。要用到的时候，我会替你拿过来的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_loginbonus_forever.mp3"
+    },
+    "f/666/fkg_000666_mypageignore_forever": {
+      "ja": "団長さんどこに行っちゃったんでしょう?1人で大丈夫かな?うう。心配になってきました。迎えに行ってあげないと。待っててくださいね、団長さん。",
+      "zhCN": "团长跑到哪里去了呀？一个人没关系吧……呜，我开始担心了。得去接你才行。等着我呀，团长——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypageignore_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk001_forever": {
+      "ja": "子供たちを守ることができてあなたを守ることもできて今までで今が一番幸せです。私を必要としてくれてありがとうございます。",
+      "zhCN": "既能保护孩子们，又能保护你，现在是我这辈子最幸福的时候。谢谢你愿意需要我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypagetalk001_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk002_forever": {
+      "ja": "苦いものとか酸っぱいものってあんまり好きじゃないんですけど今はもうそんなこと言ってちゃダメですよね。お嫁さんとしてあなたにいろんなものを食べさせてあげられるように苦手なものを克服しようと思います。",
+      "zhCN": "苦味和酸味的东西我都不太喜欢吃，不过现在可不能再挑食啦。身为你的新娘，为了能让你尝到各种各样的食物，我打算克服这些不爱吃的东西。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypagetalk002_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk003_forever": {
+      "ja": "よちよちよち団長さんは毎日頑張ってますよ。私がいつでも見守ってます。自信を持ってお仕事頑張りましょう。",
+      "zhCN": "乖，乖——团长每天都很努力哦。我会一直守望着你的。拿出自信来，加油工作吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypagetalk003_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk004_forever": {
+      "ja": "ストレスが溜まって辛いなあって時は私に全部ぶつけちゃってください。どんな怪我でも私ならすぐに治しちゃいますから遠慮なんてしなくていいですからね。",
+      "zhCN": "要是积攒了压力觉得难受，就全部朝我发泄出来吧。不管受了什么伤，我都能一下子治好，所以完全不用客气哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_mypagetalk004_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk005_forever": {
+      "ja": "フラスベルグ様には感謝でいっぱいです。だってあの方のお恵みがなかったらあなたと出会うこともあなたと結ばれることもありませんでしたから。",
+      "zhCN": "我对弗拉斯贝格大人充满了感激。因为要是没有祂的恩泽，我既不会遇见你，更不会和你走到一起了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypagetalk005_forever.mp3"
+    },
+    "f/666/fkg_000666_mypagetalk006_forever": {
+      "ja": "美味しいご飯を作ってあげたいですし、お布団で子守歌も歌ってあげたいですし、他にもやってあげたいことはいっぱいあります。楽しみにしててくださいね。あなた。",
+      "zhCN": "我想给你做好吃的饭菜，也想在被窝里给你唱摇篮曲，还有好多好多事想为你做呢。敬请期待哦……亲、爱、的。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_mypagetalk006_forever.mp3"
+    },
+    "f/666/fkg_000666_newyear001_forever": {
+      "ja": "明けましておめでとうございます。お年玉をどうぞ。あげたいなって思って少しずつ貯めておいたんです。おもちゃでもお菓子でも好きなことに使ってください。",
+      "zhCN": "新年快乐！压岁钱给你。嘿嘿，我早就想送给你了，所以一点一点攒了下来。不管是买玩具还是买零食，喜欢什么就拿去花吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_newyear001_forever.mp3"
+    },
+    "f/666/fkg_000666_newyear002_forever": {
+      "ja": "今年はもっともっと私に甘えられるように頑張ってみましょう。大人でかっこいい団長さんも好きですけど私の前では無理にかっこつける必要なんてありません。子供に戻って好きなだけ甘えていいんですからね。",
+      "zhCN": "今年也加把劲，试着更依赖我、多向我撒撒娇吧！虽然成熟帅气的团长我也很喜欢，但在我面前可没必要硬撑着装帅。尽管变回小孩子，想怎么向我撒娇都可以呢。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_newyear002_forever.mp3"
+    },
+    "f/666/fkg_000666_ptselect001_forever": {
+      "ja": "フラスベルグ様にお祈りしておきます。",
+      "zhCN": "我会向弗拉斯贝格大人祈祷的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_ptselect001_forever.mp3"
+    },
+    "f/666/fkg_000666_ptselect002_forever": {
+      "ja": "私が帰ってくるまでいい子にしててくださいね。",
+      "zhCN": "在我回来之前，要乖乖的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_ptselect002_forever.mp3"
+    },
+    "f/666/fkg_000666_spring001_forever": {
+      "ja": "春になると変な人が出るって聞きました。町の子供たちが襲われたら大変ですのでパトロールに行ってきますね。ご飯の時間には戻ってくるのでいい子で待っててください。",
+      "zhCN": "听说一到春天就会有怪人出没。要是镇上的孩子们遭到袭击可就糟了，我先去巡逻一趟哦。开饭前就会回来的，要乖乖等着我呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_spring001_forever.mp3"
+    },
+    "f/666/fkg_000666_spring002_forever": {
+      "ja": "お花を眺めてる時は幸せですけど私は可愛い団長さんを眺めてる方が幸せです。子供みたいで可愛いですしほらそういうところとか口のとこにご飯粒がついてます。取ってあげますね。はーむっ。",
+      "zhCN": "赏花的时候虽然很幸福，但我还是看着可爱的团长更幸福呢。像个小孩子似的真可爱……嘿嘿，你看，就是这种地方呀。嘴边沾着米粒呢，我帮你拿掉哦……啊呜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_spring002_forever.mp3"
+    },
+    "f/666/fkg_000666_staminamax_forever": {
+      "ja": "元気いっぱいになったみたいですね。こんなに早く回復するなんてやっぱり団長さんはすごいです。スプリングガーデンのためにいっぱいいっぱい頑張ってます。もっともっと大好きになっちゃいました。",
+      "zhCN": "看来你又精力充沛了呢。能这么快恢复，团长果然好厉害。为了春庭一直这么努力，我变得越来越喜欢你了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_staminamax_forever.mp3"
+    },
+    "f/666/fkg_000666_summer001_forever": {
+      "ja": "もう汗でびっしょりになってますよ。お風呂の用意してきますからちょっと待っててください。一緒にお風呂に入ってお休みしてそれからまた頑張りましょうね。",
+      "zhCN": "真是的，浑身都被汗湿透了哦。我去准备洗澡水，稍微等我一下。我们一起泡个澡、好好歇一歇，然后再继续加油吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_summer001_forever.mp3"
+    },
+    "f/666/fkg_000666_summer002_forever": {
+      "ja": "あらあらお水がぬるくなってます。せっかく冷たいのを用意したのにそれだけお仕事に集中してたってことですね。さすがです、団長さん。みんなのために頑張ってとっても偉いですよ。",
+      "zhCN": "哎呀呀，水都放温了。明明特意准备了冰凉的水呢……嘿嘿，说明你刚才全神贯注在工作上吧。不愧是团长，为了大家这么努力，真了不起哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_summer002_forever.mp3"
+    },
+    "f/666/fkg_000666_tanabata001_forever": {
+      "ja": "ああ団長さんに甘えてもらえるなんてお星様が羨ましいです。私ももっと甘えてもらいたい。団長さん私はあなたのためならどんなことだってできるんですよ。",
+      "zhCN": "啊……真羡慕天上的星星，能让团长这么依赖撒娇呢。我也好想多被你依赖呀……团长，只要是为了你，我什么事都做得到哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_tanabata001_forever.mp3"
+    },
+    "f/666/fkg_000666_tanabata002_forever": {
+      "ja": "えっ？私たちが離れ離れになったら、って……えへへ、どうしたんですか、団長さん？そんなこと聞いちゃうなんて、何か悲しいことでもありました？大丈夫大丈夫ですよ。私はずっとここにいます。あなたのお嫁さんはどこにも行ったりしませんからね。",
+      "zhCN": "咦？「要是我们分开了」……嘿嘿，怎么啦，团长？突然问这种事，是遇到什么难过的事了吗？没事的，没事的哦。我会一直待在这里，你的新娘哪儿也不会去哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_tanabata002_forever.mp3"
+    },
+    "f/666/fkg_000666_teien001_forever": {
+      "ja": "お弁当作ってきました。後で一緒に食べましょうね。",
+      "zhCN": "我做了便当过来！等会儿我们一起吃吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_teien001_forever.mp3"
+    },
+    "f/666/fkg_000666_teien002_forever": {
+      "ja": "あなたは頑張り屋さんですね。いい子いい子してあげます。",
+      "zhCN": "你真是个爱努力的人呢。来，给你摸摸头、夸夸你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_teien002_forever.mp3"
+    },
+    "f/666/fkg_000666_teien003_forever": {
+      "ja": "素敵なお庭ですしフラスベルグ様にも来てほしいです。",
+      "zhCN": "这么漂亮的庭园，真希望弗拉斯贝格大人也能来看看呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_teien003_forever.mp3"
+    },
+    "f/666/fkg_000666_tsukimi001_forever": {
+      "ja": "前に1人で見た時とは全然違います。団長さんとお月様を眺めていると前よりももっともっと綺麗に見えちゃいます。やっぱり夫婦一緒だと違うものなんですかね。",
+      "zhCN": "跟以前一个人看的时候完全不一样了。和团长一起赏月，月亮看起来比从前还要美得多呢。果然夫妻俩待在一起就是不一样呀。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f666-fkg_000666_tsukimi001_forever.mp3"
+    },
+    "f/666/fkg_000666_tsukimi002_forever": {
+      "ja": "団長さんのためにお団子を作りました。上手にできたので美味しく食べてくださいね。はい、お口開けてください。あーん。",
+      "zhCN": "我给团长做了团子！做得很成功，快好好尝尝吧。来，张嘴，「啊——」。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_tsukimi002_forever.mp3"
+    },
+    "f/666/fkg_000666_valentine001_forever": {
+      "ja": "うーん……あなたのこと考えてたらチョコを作りすぎちゃいました。こんなにたくさん食べたらお腹壊しちゃう。そうだ。食べきれない分は近所の子供たちに配ればいいんです。団長さんよかったら付き合ってもらえませんか。",
+      "zhCN": "唔……光顾着想你，结果做了太多巧克力。吃这么多的话会吃坏肚子的……对了！吃不完的分给附近的孩子们不就好了！团长，方便陪我一起去吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_valentine001_forever.mp3"
+    },
+    "f/666/fkg_000666_valentine002_forever": {
+      "ja": "団長さんだけじゃなくてフラスベルグ様にもチョコをあげようと思います。だって私が今こうしていられるのはフラスベルグ様のおかげですからあっ、でも……どうやってあげればいいんでしょう？うーん……。",
+      "zhCN": "不只是团长，我也想给弗拉斯贝格大人送巧克力。因为我能有今天，全都是托了弗拉斯贝格大人的福！啊，不过……该怎么送给祂才好呢？唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_valentine002_forever.mp3"
+    },
+    "f/666/fkg_000666_whiteday001_forever": {
+      "ja": "わあお菓子いっぱい。団長さんも作り過ぎちゃったんですか。えっ？町の子供たちと一緒に食べられるように、って……えへへ、ありがとうございます！じゃあ今からみんなのところに行ってきますね。あの子たちも絶対に喜んでくれます。",
+      "zhCN": "哇，好多点心！团长也是不小心做太多了吗？咦？你说……是为了让我能和镇上的孩子们一起吃？嘿嘿，谢谢你！那我现在就去找大家吧。那些孩子也一定会非常开心的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_whiteday001_forever.mp3"
+    },
+    "f/666/fkg_000666_whiteday002_forever": {
+      "ja": "こうやってお返しをもらうと胸の奥がポカポカになっちゃいます。昔のまだ幸せに暮らせていた瞬間を思い出したりもしてずっと覚えていられるようにいまこの時を大事にしないとですね。",
+      "zhCN": "收到这样的回礼，心底都变得暖洋洋的呢。这也让我想起了从前……还能幸福生活的那段时光……为了永远牢记，一定要好好珍惜此时此刻才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_whiteday002_forever.mp3"
+    },
+    "f/666/fkg_000666_winter001_forever": {
+      "ja": "お布団に入る時はちゃんと腹巻をしてくださいね。はい。私のお手製です。団長さんを守ってあげるのは妻である私の役目ですから！",
+      "zhCN": "进被窝时记得把护肚围戴好哦。来，这是我亲手做的。保护好团长，可是身为妻子的我的职责呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_winter001_forever.mp3"
+    },
+    "f/666/fkg_000666_winter002_forever": {
+      "ja": "マッサージをすると体が温まるって聞きました。今からやってあげますね。はーい、ベッドにごろーん。ふくらはぎ、太ももって流れでギュッギュッてしますから少しだけじっとしてるんですよ。",
+      "zhCN": "听说按摩能让身子暖和起来，我现在就给你按按吧。来，躺到床上去——我会顺着小腿到大腿一路轻轻揉捏，稍微忍耐一会儿，乖乖别动哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f666-fkg_000666_winter002_forever.mp3"
+    }
+  }
+}
