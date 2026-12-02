@@ -1,0 +1,550 @@
+{
+  "characterVersion": "兔耳狸藻［泳装］",
+  "voices": {
+    "c/160043/fkg_winter003": {
+      "ja": "ウサギノオは雪の中でも元気いっぱいなの。雪に足跡をつけて遊んでバタンて倒れ込んだりしててウーちゃんも真似してバタンてしてみたの。冷たかったけどとっても楽しかったの。",
+      "zhCN": "兔尾草在雪地里也精神满满呢。在雪上踩出脚印玩耍，还「啪嗒」一下倒进去……小兔也学着「啪嗒」倒下去试了试。虽然好冰，不过玩得好开心呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_winter003.mp3"
+    },
+    "c/160043/fkg_winter001": {
+      "ja": "寒い寒いなの。団長とぎゅってして温かくなるの。団長と温かくなるために大きいポンチョも用意したの。これで完璧なの。",
+      "zhCN": "好冷、好冷呀。要和团长紧紧抱在一起变暖和。为了和团长一起暖暖和和的，小兔还准备了大号斗篷哦。这下就完美啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_winter001.mp3"
+    },
+    "c/160043/fkg_winter002": {
+      "ja": "みんなで雪合戦をすることになったの。でもチーム分けが絶望的なの。ウサギノオとススキウーちゃんとツキトジ勝てる見込みがないの。だから団長に助っ人を頼むの。",
+      "zhCN": "大家说好要一起打雪仗呢。可是分组实在太绝望了……兔尾草和芒草一队，小兔和月兔耳一队，根本没有赢的希望嘛。所以小兔要请团长来当救兵啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_winter002.mp3"
+    },
+    "c/160043/fkg_gachaget": {
+      "ja": "ウーちゃん水着にお着替えしたの。ウサギノオとススキが一緒に選んでくれたの。選ぶだけでもとっても楽しかった。だから海はもっと楽しいはず。すごく楽しみなの。",
+      "zhCN": "小兔换上泳装了。兔尾草和芒草陪我一起挑的。光是挑泳装就好开心……到了海边一定更好玩……我好期待呀。",
+      "source": "初入手剧情复用 · character story/59306d1eba2a51fac96ae0a63250a191.bin"
+    },
+    "c/160043/fkg_battlestart001": {
+      "ja": "水着だって戦えるの。",
+      "zhCN": "就算穿着泳装也能战斗呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_battlestart001.mp3"
+    },
+    "c/160043/fkg_generalvoice001": {
+      "ja": "えへへっ",
+      "zhCN": "嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_generalvoice001.mp3"
+    },
+    "c/160043/fkg_battlestart002": {
+      "ja": "ぶっすりするのは任せて。",
+      "zhCN": "刺穿敌人就交给小兔吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_battlestart002.mp3"
+    },
+    "c/160043/fkg_normalattack001": {
+      "ja": "えい。",
+      "zhCN": "嘿！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_normalattack001.mp3"
+    },
+    "c/160043/fkg_normalattack002": {
+      "ja": "やあ。",
+      "zhCN": "呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_normalattack002.mp3"
+    },
+    "c/160043/fkg_generalvoice003": {
+      "ja": "ウーちゃん悲しみには強いの。",
+      "zhCN": "小兔面对难过还是很坚强的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_generalvoice003.mp3"
+    },
+    "c/160043/fkg_skillattack001": {
+      "ja": "本気なの。",
+      "zhCN": "小兔要认真啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_skillattack001.mp3"
+    },
+    "c/160043/fkg_skillattack002": {
+      "ja": "手は抜かないの。",
+      "zhCN": "小兔不会手下留情的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_skillattack002.mp3"
+    },
+    "c/160043/fkg_skillattack003": {
+      "ja": "ウーちゃんスペシャル。",
+      "zhCN": "小兔特技！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_skillattack003.mp3"
+    },
+    "c/160043/fkg_skillattack004": {
+      "ja": "いいとこ見せるの。",
+      "zhCN": "要好好表现一番啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_skillattack004.mp3"
+    },
+    "c/160043/fkg_generalvoice002": {
+      "ja": "怒るときは怒るの。",
+      "zhCN": "该生气的时候，小兔也是会生气的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_generalvoice002.mp3"
+    },
+    "c/160043/fkg_damage001": {
+      "ja": "う。",
+      "zhCN": "唔……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_damage001.mp3"
+    },
+    "c/160043/fkg_damagetrap001": {
+      "ja": "大丈夫。",
+      "zhCN": "不要紧的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_damagetrap001.mp3"
+    },
+    "c/160043/fkg_criticaldamage001": {
+      "ja": "痛いの飛んでけなの。",
+      "zhCN": "痛痛都飞走吧……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_criticaldamage001.mp3"
+    },
+    "c/160043/fkg_dead001": {
+      "ja": "現実は辛いの。",
+      "zhCN": "现实……好难熬呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_dead001.mp3"
+    },
+    "c/160043/fkg_generalvoice004": {
+      "ja": "楽しいときはぎゅってするの。",
+      "zhCN": "开心的时候，就要紧紧抱住呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_generalvoice004.mp3"
+    },
+    "c/160043/fkg_victory001": {
+      "ja": "ウーちゃんも役に立てた。だったら嬉しいな。",
+      "zhCN": "小兔也派上用场了吗？那小兔好开心呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_victory001.mp3"
+    },
+    "c/160043/fkg_narrowvictory001": {
+      "ja": "いつもより薄着だから苦労するのは仕方ないの。",
+      "zhCN": "因为穿得比平时单薄嘛，吃点苦头也是没办法的事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_narrowvictory001.mp3"
+    },
+    "c/160043/fkg_bootmypagetalk001": {
+      "ja": "今日は夢を見ないで待ってたの。現実も楽しいって分かったから待っていられたの。",
+      "zhCN": "今天小兔没有靠做梦，一直醒着等您呢。因为已经知道了现实也很开心，所以才能好好等着呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_bootmypagetalk001.mp3"
+    },
+    "c/160043/fkg_easyvictory001": {
+      "ja": "みんな強かった。ウーちゃんはちょっとだけ",
+      "zhCN": "大家都好厉害呀。小兔……只帮了一点点忙。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_easyvictory001.mp3"
+    },
+    "c/160043/fkg_existence001": {
+      "ja": "ウーちゃんびっくり。",
+      "zhCN": "吓了小兔一跳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_existence001.mp3"
+    },
+    "c/160043/fkg_existence002": {
+      "ja": "まだ死なない。",
+      "zhCN": "还没死掉呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_existence002.mp3"
+    },
+    "c/160043/fkg_bootmypagetalk002": {
+      "ja": "おかえりなの。すぐにぎゅってしてほしいの。水着でずっと待ってたら体が冷えちゃったの。",
+      "zhCN": "欢迎回来呀。小兔想马上让您紧紧抱住呢。一直穿着泳装等您，身子都凉透了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_bootmypagetalk002.mp3"
+    },
+    "c/160043/fkg_defeat001": {
+      "ja": "ウーちゃん大成功。",
+      "zhCN": "小兔大成功。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_defeat001.mp3"
+    },
+    "c/160043/fkg_defeat002": {
+      "ja": "やったの。",
+      "zhCN": "做到啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_defeat002.mp3"
+    },
+    "c/160043/fkg_bootmypagetalk003": {
+      "ja": "団長おかえり。転んじゃったの。でもウーちゃん泣かない。これくらいで泣くような子じゃないの。",
+      "zhCN": "团长，欢迎回来。唔……小兔刚刚摔了一跤。不过小兔不会哭的，小兔可不是这点小事就会哭的孩子哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_bootmypagetalk003.mp3"
+    },
+    "c/160043/fkg_finddoor001": {
+      "ja": "この先も水着で大丈夫なの。だったらこのままでいくの。ウーちゃんいっぱい頑張っちゃうの。",
+      "zhCN": "前面也穿着泳装去没关系吗？那小兔就这样继续走啦。小兔会好好加油的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_finddoor001.mp3"
+    },
+    "c/160043/fkg_findout001": {
+      "ja": "もう大丈夫なの。",
+      "zhCN": "已经没事了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_findout001.mp3"
+    },
+    "c/160043/fkg_enjoyment001": {
+      "ja": "水着みんなは恥ずかしいって言ってたの。でもウーちゃんはそんなに恥ずかしくない。これウーちゃんがおかしいの。それともみんながおかしいの。",
+      "zhCN": "大家都说穿泳装会害羞呢。可是小兔倒没觉得有多害羞。这样……是小兔比较奇怪，还是大家比较奇怪呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment001.mp3"
+    },
+    "c/160043/fkg_ptselect001": {
+      "ja": "ウーちゃん薄着いざとなったら守ってほしいの。",
+      "zhCN": "小兔穿得很单薄哦。到了关键时刻，请保护小兔呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_ptselect001.mp3"
+    },
+    "c/160043/fkg_ptselect002": {
+      "ja": "団長と一緒なの。",
+      "zhCN": "嘿嘿，小兔要和团长在一起呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_ptselect002.mp3"
+    },
+    "c/160043/fkg_equipchange001": {
+      "ja": "この子の分までありがとうなの。",
+      "zhCN": "连这孩子的份一起，谢谢团长啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_equipchange001.mp3"
+    },
+    "c/160043/fkg_enjoyment002": {
+      "ja": "水着が恥ずかしい理由ちょっとだけわかったの。ウーちゃんも恥じらい持った方がいいの。団長どうして困るの。ウーちゃんの質問そんなに難しい。",
+      "zhCN": "穿泳装为什么会害羞，小兔好像明白一点了呢。小兔是不是也该学着害羞一点呀？……团长为什么这么为难呀？小兔的问题有那么难回答吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment002.mp3"
+    },
+    "c/160043/fkg_charalevelup001": {
+      "ja": "ウーちゃんちょっとだけパワーアップなの。",
+      "zhCN": "小兔稍微变强了一点点哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_charalevelup001.mp3"
+    },
+    "c/160043/fkg_evolut001": {
+      "ja": "これからはウーちゃんが団長を守るの。えいえいおーなの。",
+      "zhCN": "以后就由小兔来保护团长了哦。加油、加油、噢——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_evolut001.mp3"
+    },
+    "c/160043/fkg_flowering001": {
+      "ja": "ウーちゃん団長のためにもっと強くなるの。ウーちゃんに楽しいこといっぱい教えてくれた団長にもっと恩返しがしたいの。",
+      "zhCN": "为了团长，小兔会变得更强的哦。团长教会了小兔那么多开心的事，小兔想要多多报答您呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_flowering001.mp3"
+    },
+    "c/160043/fkg_freegachaplay": {
+      "ja": "呼んでほしい人が待ってるの。ウーちゃんみたいな子がいるかもしれないの。だから早く呼んであげてほしいの。",
+      "zhCN": "有想被召唤的人正在等着哦。说不定里面也有像小兔一样的孩子呢，所以请快点把她们叫过来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_freegachaplay.mp3"
+    },
+    "c/160043/fkg_mypagetalk001": {
+      "ja": "もう団長その人参さんはご飯じゃないの。ウーちゃんのお友達なの。食べちゃったらウーちゃん悲しんじゃうの。",
+      "zhCN": "真是的，团长，那个胡萝卜先生不是吃的啦，是小兔的朋友呢。要是被吃掉的话，小兔会难过的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_mypagetalk001.mp3"
+    },
+    "c/160043/fkg_enjoyment003": {
+      "ja": "水着ずっと着てると寒いの。でも団長にくっついてれば寒くないの。団長もっとぎゅってして。ウーちゃん温めてほしいの。",
+      "zhCN": "一直穿着泳装好冷呢……不过只要贴着团长，就不冷了哦。团长，再抱紧一点嘛，小兔想让您帮我暖和暖和。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment003.mp3"
+    },
+    "c/160043/fkg_mypagetalk002": {
+      "ja": "団長もウーちゃんの水着選びたかったの。だったらいつでもOKなの。ウーちゃんも団長に選んでほしい。いい記念になるの。",
+      "zhCN": "团长也想帮小兔挑泳装吗？那随时都可以哦。小兔也想让团长来帮我挑呢，一定会是很棒的纪念呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_mypagetalk002.mp3"
+    },
+    "c/160043/fkg_staminamax": {
+      "ja": "スイーツ食べてお腹いっぱいなの。いつでもざっくりいけるの。",
+      "zhCN": "吃了好多甜食，肚子吃得饱饱的啦。随时都能咔嚓一下上阵哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_staminamax.mp3"
+    },
+    "c/160043/fkg_mypagetalk003": {
+      "ja": "ぴょんぴょんぎゅっ団長はやっぱり暖かいの。体の方だけじゃなくて心の方も温かくなるの。すごくすごく安心できるから。",
+      "zhCN": "蹦、蹦、抱紧！嘿嘿，团长果然好暖和呢。不只是身子，连心里也跟着暖融融的……因为有团长在，小兔觉得好安心、好安心呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_mypagetalk003.mp3"
+    },
+    "c/160043/fkg_mypageignore": {
+      "ja": "団長暇なの。だったらウーちゃんとこの子と遊ぶの。したいことがあったら何でも言ってくれていいの。ウーちゃん団長とだったら何だって楽しいの。",
+      "zhCN": "团长闲着吗？那来陪小兔和这孩子玩嘛。有什么想做的事，尽管跟小兔说就好哦。只要是和团长在一起，小兔做什么都开心呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_mypageignore.mp3"
+    },
+    "c/160043/fkg_present001": {
+      "ja": "ウーちゃんにプレゼント。とっても嬉しいの。頭ぺこりなの。",
+      "zhCN": "是给小兔的礼物吗？嘿嘿，小兔好开心呀。向您鞠躬道谢哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_present001.mp3"
+    },
+    "c/160043/fkg_present002": {
+      "ja": "ぬいぐるみこの子のお友達ができたの。ウーちゃんからもいっぱいありがとうなの。後で新しい子にもうさ耳をつけてあげるの。",
+      "zhCN": "玩偶吗？这孩子有新朋友啦！小兔也要向您道好多好多谢呢。待会儿就给这位新伙伴也安上兔耳朵哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_present002.mp3"
+    },
+    "c/160043/fkg_stagestart001": {
+      "ja": "転ばないように行くの。",
+      "zhCN": "小兔会小心不摔跤，好好往前走的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_stagestart001.mp3"
+    },
+    "c/160043/fkg_stagestart002": {
+      "ja": "団長も一緒なの。",
+      "zhCN": "团长也一起去吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_stagestart002.mp3"
+    },
+    "c/160043/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_title001.mp3"
+    },
+    "c/160043/fkg_loginbonus": {
+      "ja": "団長への贈り物ウーちゃんが代表して受け取ったの。配達員さんにちゃんとお礼しておいたの。",
+      "zhCN": "送给团长的礼物，由小兔代表收下啦。小兔也有好好跟快递员道过谢哦，嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_loginbonus.mp3"
+    },
+    "c/160043/fkg_mypagetalk004": {
+      "ja": "うう水遊びしてちょっと疲れたの。団長のところで休憩するの。ううみるみる元気になってきたの。",
+      "zhCN": "呼……玩水玩得有点累啦。来团长这里歇一会儿……唔～感觉一下子就恢复精神了呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_mypagetalk004.mp3"
+    },
+    "c/160043/fkg_mypagetalk005": {
+      "ja": "ウーちゃんも団長の水着選びたいの。今度一緒にお買い物行くなの。それで一緒に水遊びしに行くの。",
+      "zhCN": "小兔也想帮团长挑泳装呢。今后再找时间一起去买吧。然后咱们再一起去玩水哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_mypagetalk005.mp3"
+    },
+    "c/160043/fkg_mypagetalk006": {
+      "ja": "ウーちゃんは水着だからいいけどこの子が水に濡れちゃったら困るの。そうだこの子も水着になればいいの。この子の水着探してくるの。",
+      "zhCN": "小兔穿着泳装倒是没关系，可要是把这孩子弄湿就麻烦了呢……对了！让这孩子也穿上泳装不就好了嘛！小兔这就去给这孩子找泳装哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_mypagetalk006.mp3"
+    },
+    "c/160043/fkg_enjoyment004": {
+      "ja": "水着を着て遊びに行けるなんて小さい頃は夢にも思わなかったの。今のウーちゃんは夢よりも幸せなの。起きてるのに起きたままで夢を見てるみたいなの。",
+      "zhCN": "穿着泳装出门玩什么的，小兔小时候做梦都不敢想呢。现在的小兔，比在梦里还要幸福哦。明明是醒着的，却像醒着在做美梦一样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment004.mp3"
+    },
+    "c/160043/fkg_enjoyment005": {
+      "ja": "団長はどんな時に幸せを感じるの？ウーちゃんと水遊びしてる時だったらウーちゃんずっと水着でいるなの。",
+      "zhCN": "团长什么时候会觉得幸福呀？……是在陪小兔玩水的时候吗？那小兔就一直穿着泳装好啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment005.mp3"
+    },
+    "c/160043/fkg_enjoyment006": {
+      "ja": "ウーちゃんとっても幸せなの。だからみんなも幸せになってほしいの。中でも団長はいっぱい幸せになってほしいの。ウーちゃんを幸せにしてくれた人だから",
+      "zhCN": "小兔现在觉得好幸福哦，所以也希望大家都能够幸福。这当中，小兔最希望团长能够满满地幸福起来……因为团长是把幸福带给小兔的人呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_enjoyment006.mp3"
+    },
+    "c/160043/fkg_present003": {
+      "ja": "団長の優しさを感じるの。ウーちゃん心がポカポカするの。",
+      "zhCN": "小兔能感受到团长的温柔哦……心里暖洋洋的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_present003.mp3"
+    },
+    "c/160043/fkg_present004": {
+      "ja": "やったなの。団長のプレゼントとっても素敵なの。今夜はこれを枕元に置いて寝るの。きっといい夢が見られるの。",
+      "zhCN": "太好啦。团长送的礼物真好看呀。今晚小兔要把它放在枕边睡觉，这样一定能做个好梦呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_present004.mp3"
+    },
+    "c/160043/fkg_newyear001": {
+      "ja": "あけましておめでとうなの。今年もよろしくなの。早速、今年初めてのぎゅっなの。これで今年も1年乗り切れそうなの。",
+      "zhCN": "新年快乐呀。今年也请多指教哦。这就来讨今年第一个抱抱啦。嘿嘿，这样一来今年一整年都能好好坚持下去呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_newyear001.mp3"
+    },
+    "c/160043/fkg_newyear002": {
+      "ja": "鏡餅うさ耳の飾りとかつけたらおかしくなる？つけてもいい？だったらウーちゃんが用意する。鏡餅もうさ耳ならとっても可愛くなるの。",
+      "zhCN": "在镜饼上装个兔耳朵装饰，会不会很奇怪呀？可以装吗？那小兔去准备哦。嘿嘿，镜饼戴上兔耳朵，也会变得特别可爱的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_newyear002.mp3"
+    },
+    "c/160043/fkg_valentine001": {
+      "ja": "は、ハッピーバレンタインだうさ。うう今のはウサギノオの真似なの。団長喜んでくれるかなてでも恥ずかしいの。この1回でおしまいなの。",
+      "zhCN": "情、情人节快乐兔！……呜……刚才是在学兔尾草说话啦。小兔想着团长说不定会喜欢……可是好害羞呀，就只说这一次哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_valentine001.mp3"
+    },
+    "c/160043/fkg_valentine002": {
+      "ja": "うさぎさん型のチョコを作るのは難しいの。型に流し込んでも耳の部分が折れやすくてでも分厚くしたら可愛くないの。このジレンマ団長にも分かってほしいの。",
+      "zhCN": "做兔子形状的巧克力好难呀。倒进模具里定型后，耳朵的部分很容易断掉；可要是做得太厚实，又不可爱了……这种两难的心情，小兔也想让团长明白呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_valentine002.mp3"
+    },
+    "c/160043/fkg_whiteday001": {
+      "ja": "ウーちゃんにポンチョいっぱい持ってるけど団長にもらえるのは特別とっても嬉しいの。ありがとうなの団長ずっとずっと大切にするの。",
+      "zhCN": "给小兔的斗篷吗？小兔虽然有很多件，但团长送的这件很特别，真的好开心呀。谢谢团长，小兔会一直一直好好珍惜的。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_whiteday001.mp3"
+    },
+    "c/160043/fkg_whiteday002": {
+      "ja": "お返し毎年考えるの大変じゃないの。それが楽しい？うーん……男の人の考えることはよくわからないの。ウーちゃんだったらすごく大変に感じるの。",
+      "zhCN": "每年都要想回礼的事，不会很辛苦吗？……觉得这样很开心？唔……男孩子的心思，小兔真是搞不懂呢。要是换作小兔，肯定会觉得好累呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_whiteday002.mp3"
+    },
+    "c/160043/fkg_spring001": {
+      "ja": "ウーちゃん温かくておねむなの。ツキトジみたいにおめめとろんてしてふわぁっ！立ったまま寝るところだったの。せめて団長に抱きつくまでは",
+      "zhCN": "暖洋洋的，小兔好困呀。像月兔耳那样眼睛都眯成一条缝了……哈啊……差点站着就睡着了呢。至少在扑进团长怀里之前……唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_spring001.mp3"
+    },
+    "c/160043/fkg_spring002": {
+      "ja": "ポカポカポカポカウーちゃん暖かいの好きなの。団長もポンチョの中に入りたいの。ウーちゃんのポンチョはウーちゃんサイズだから団長は入れないの。代わりにウーちゃんが抱きつくなの。むぎゅーっ。",
+      "zhCN": "暖洋洋、暖洋洋的……小兔最喜欢暖和的地方了。团长也想钻进斗篷里吗？小兔的斗篷是小兔尺寸的，团长钻不进来呢。那就换小兔抱住团长吧。抱紧——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_spring002.mp3"
+    },
+    "c/160043/fkg_tanabata001": {
+      "ja": "短冊願い事ウーちゃんもう現実が楽しいって知ってるの。でも今が終わっちゃう日が来るのも知ってるの。だから願い事は少し変更今が終わってもううウサギノオとススキとツキトジと団長とずっと仲良しでいたいの。",
+      "zhCN": "许愿签……愿望……小兔已经知道现实也很开心了哦。可是，小兔也知道，现在这样的日子总有一天会结束。所以，愿望稍微改一下吧——就算现在的时光结束了，小兔也想一直和兔尾草、芒草、月兔耳还有团长要好下去。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tanabata001.mp3"
+    },
+    "c/160043/fkg_tanabata002": {
+      "ja": "七夕は雨が降りやすいって聞いたの。だからみんなでテルテルううさちゃんを作ったの。これできっと綺麗な天の川が見られるはずなの。",
+      "zhCN": "听说七夕很容易下雨呢。所以大家一起做了晴天兔兔哦。有它在，一定就能看见漂亮的银河啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_tanabata002.mp3"
+    },
+    "c/160043/fkg_summer001": {
+      "ja": "水着はもう着てるの。いつでも海に行けるの。みんなで海みんなで海ウーちゃん海水浴楽しみなの。",
+      "zhCN": "泳装已经穿好啦！随时都能去海边哦！大家一起去海边，大家一起去海边♪嘿嘿，小兔好期待去海水浴场玩呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_summer001.mp3"
+    },
+    "c/160043/fkg_summer002": {
+      "ja": "暑いから団長にぎゅってするのちょっと我慢なの。お。別に構わないの。もう。じゃあちょっとだけぎゅってするなの。むぎゅーっ。",
+      "zhCN": "天气好热，小兔稍微忍着不抱团长啦……嗯？团长不介意吗？真是的……那小兔就稍微抱一下下哦。抱紧——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_summer002.mp3"
+    },
+    "c/160043/fkg_tsukimi001": {
+      "ja": "おつきみ団長とゆっくり月を眺めるの。何もしないで団長にぎゅってしてただそれだけなの。ウーちゃんはこれだけでもすごく楽しいの。",
+      "zhCN": "赏月的时候，和团长一起静静看着月亮呢。什么也不做，只是紧紧抱住团长……光是这样，小兔就已经觉得好开心了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tsukimi001.mp3"
+    },
+    "c/160043/fkg_tsukimi002": {
+      "ja": "ウサギノオとのお団子作りは戦いだったの。だけどとっても楽しかったの。ウーちゃん1人じゃあんなに楽しくならないの。",
+      "zhCN": "和兔尾草一起做赏月团子，简直像打仗一样呢。不过玩得好开心呀。要是只有小兔一个人，可不会有那么开心呢。嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tsukimi002.mp3"
+    },
+    "c/160043/fkg_autumn001": {
+      "ja": "夜が長くなったの。昔は夜は怖かったけど今は団長もみんなもいるから大丈夫なの。ウーちゃんいつまでも昔のままじゃないの。",
+      "zhCN": "夜晚变长了呢。从前小兔很怕黑夜，不过现在有团长和大家在，已经没事啦。小兔也不会一直停在从前的样子哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_autumn001.mp3"
+    },
+    "c/160043/fkg_autumn002": {
+      "ja": "衣替えウーちゃんも水着でいるの終わりにするの。お。ウーちゃんはこのまま団長ウーちゃんの水着好きなの。団長照れてるの。顔が真っ赤っかなの。",
+      "zhCN": "换季了吗？小兔也该不穿泳装了吗？……嗯？小兔就这样穿着就好？团长，您喜欢小兔穿泳装吗？嘿嘿，团长害羞啦，脸都红透了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_autumn002.mp3"
+    },
+    "c/160043/fkg_halloween001": {
+      "ja": "ウーちゃんも仮装した方がいいの。はバニーガールあ、でもそれってウーちゃんよりも色気のある人のための衣装なの。ウーちゃん色気足りないの。衣装に負けちゃうの。",
+      "zhCN": "小兔也变装比较好吗？……啊！兔女郎！啊，可是那种衣服，是给比小兔更有女人味的人穿的吧……小兔女人味还不够，会撑不起那身衣服的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_halloween001.mp3"
+    },
+    "c/160043/fkg_halloween002": {
+      "ja": "お菓子いっぱい用意したの。だから全員からお菓子を要求されても大丈夫なの。全部うさ耳のついたクッキーにしたの。団長味見したいの。じゃあお口あーんなの。",
+      "zhCN": "小兔准备了好多点心哦，就算所有人都来要糖果也没关系呢。全做成了带兔耳朵的小饼干哦。团长想尝尝味道吗？那张开嘴，「啊——」",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_halloween002.mp3"
+    },
+    "c/160043/fkg_holychristmas001": {
+      "ja": "パーティーはとっても賑やかなの。ここに来たばかりの時は夢みたいって思ったの。でも今はちゃんと現実ってわかるの。ウーちゃんの現実は団長に会って変わったの。",
+      "zhCN": "派对好热闹呀。刚来这里的时候，小兔还以为是在做梦呢。不过现在，小兔已经能真切地明白这就是现实了。因为遇见了团长，小兔的现实才变了样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_holychristmas001.mp3"
+    },
+    "c/160043/fkg_holychristmas002": {
+      "ja": "いつものみんなでプレゼントの交換をしたの。でもびっくり箱だったり枕だったりあの3人とのプレゼント交換はハードルが高いってわかったの。",
+      "zhCN": "小兔和大家像往常一样交换了礼物呢。不过又是惊吓盒，又是枕头的……小兔总算明白，跟那三个人交换礼物门槛有多高了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_holychristmas002.mp3"
+    },
+    "c/160043/fkg_tanabata003": {
+      "ja": "団長あの七夕飾りは団長のパンツでできてるの。違うの。でもウサギノオが確かに言ってたの。ちょっと言いにくいけど団長のパンツが飾られてると思うと願い事が叶わなくなりそうなの。",
+      "zhCN": "团长，那个七夕装饰是用团长的内裤做的吗？……不是吗？可是兔尾草刚才明明这么说呀。虽然有点不好意思说……但一想到上面挂着团长的内裤，总觉得愿望都要不灵了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tanabata003.mp3"
+    },
+    "c/160043/fkg_summer003": {
+      "ja": "普通のおうち用のプールでもウーちゃんには大きいくらいなの。みんなで楽しめないのは残念でも1人なら十分なの。これで夏の暑さもしのげそうなの。",
+      "zhCN": "就算是普通家里用的泳池，对小兔来说也算挺大的了呢。虽然没法大家一起玩有点可惜，不过一个人用已经足够啦。有这个的话，夏天的酷暑应该也熬得过去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_summer003.mp3"
+    },
+    "c/160043/fkg_tsukimi003": {
+      "ja": "おもちぺったんうさぎさんとぺったん夢の中なら月のうさぎさんと一緒におもちつきもできちゃうの。もちろんその夢には団長も出てくるの。ぺったんぺったん一緒におもちつきして一緒に食べるの。",
+      "zhCN": "捣年糕砰咚，和兔兔一起砰咚。在梦里的话，连月亮上的兔兔也能一起陪小兔捣年糕哦。当然，那个梦里也会有团长登场呢。砰咚、砰咚……大家一起捣年糕，再一起吃掉吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160043-fkg_tsukimi003.mp3"
+    },
+    "c/160043/fkg_autumn003": {
+      "ja": "落ち葉を集めてどうするの。焼き芋ウーちゃん落ち葉の焼き芋は初めてなの。すごくワクワクするの。団長早くお芋さん焼くの。",
+      "zhCN": "收集这么多落叶要做什么呀？烤红薯吗？小兔还是第一次吃落叶烤出来的红薯呢！好期待好激动哦。团长，快把红薯烤起来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_autumn003.mp3"
+    },
+    "c/160043/fkg_halloween003": {
+      "ja": "ぴょんぴょんぴょん今年はウサギノオと一緒にパレードの先頭なの。だからいっぱいぴょんぴょんするなの！ぴょんぴょんぴょんぴょんぴょんぴょん",
+      "zhCN": "蹦、蹦、蹦！今年小兔要和兔尾草一起走在游行队伍最前面哦，所以要多跳几下才行呢！蹦、蹦、蹦、蹦、蹦、蹦！嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_halloween003.mp3"
+    },
+    "c/160043/fkg_holychristmas003": {
+      "ja": "メリークリスマスなの。パーティーにはどんな格好して来てもいいって聞いたから思い切って水着になってみたの。ちょっとウーちゃん目立ちすぎ",
+      "zhCN": "圣诞快乐呀！听说不管穿什么衣服来参加派对都可以，小兔就干脆换上泳装试试了。……小兔是不是有点太显眼啦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_holychristmas003.mp3"
+    },
+    "c/160043/fkg_newyear004": {
+      "ja": "ウーちゃんタコあげは初めてなの。ちゃんとうさ耳もつけてもらったオリジナルタコなの。でも今はいい風が吹くのを待ってるの。うずうずうずうず早くいい風来てほしいの。",
+      "zhCN": "小兔还是第一次放风筝呢。这还是特意请人加上了兔耳朵的专属风筝哦。不过现在还在等一阵好风吹来呢……好心急、好心急呀，好想快点来阵好风哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_newyear004.mp3"
+    },
+    "c/160043/fkg_valentine004": {
+      "ja": "ウーちゃんに足りないのは知識と経験なの。だから今年はお店のチョコを徹底的に研究したの。いっぱい通い詰めたおかげでお店の人と仲良くなって試食もいっぱいさせてもらえたの。その成果をこれから見せるの。",
+      "zhCN": "小兔欠缺的是知识和经验呢。所以今年小兔把店里的巧克力彻头彻尾研究了一遍哦。多亏跑了好多趟，小兔跟店员也混熟了，还让小兔试吃了好多呢。现在就把成果展示给团长看哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_valentine004.mp3"
+    },
+    "c/160043/fkg_whiteday004": {
+      "ja": "団長がボロボロなの。おウサギノオとススキの仕業お菓子を渡したら悪戯されたの。ハロウィーンっっぽいけどちょっと違う新しいお返しのスタイルなの。",
+      "zhCN": "团长怎么变得这么狼狈呀……嗯？是兔尾草和芒草干的好事？送了点心给她们，结果被恶作剧了吗？虽然有点像万圣节，又不太一样……难道是新型回礼方式吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_whiteday004.mp3"
+    },
+    "c/160043/fkg_spring004": {
+      "ja": "日差しポカポカウーちゃんこの陽気大好きなの。でも春は長続きしてくれないの。すぐに灼熱になっちゃうの。春の命は短いの。だからとっても大切にしなきゃなの。ポカポカぬくぬくとっても気持ちいいの。",
+      "zhCN": "阳光暖洋洋的……小兔最喜欢这种暖和的天气啦。可是春天总是待不了多久，很快就会变得炎热起来呢。春天的生命很短暂，所以必须好好珍惜才行呀。暖洋洋、热乎乎的……真的好舒服呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_spring004.mp3"
+    },
+    "c/160043/fkg_tanabata004": {
+      "ja": "七夕のお祭りに行くなの？ウーちゃん水着でも大丈夫なの。ああ大きいポンチョを着ればごまかせるの。暑くて少し大変でも変態さんに見られるよりはましなの。",
+      "zhCN": "要去逛七夕祭典吗？小兔穿泳装去也行吗？啊，只要套上大斗篷就能遮住啦。虽然热得有点辛苦，不过总比被变态盯着看强多啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tanabata004.mp3"
+    },
+    "c/160043/fkg_summer004": {
+      "ja": "ススキが日傘かってくれたの。これで夏の強い日差しからウーちゃんを守ってくれるの。この夏最も頼りになるウーちゃんの守護神なの。こればっかりは団長にもかせないの。",
+      "zhCN": "芒草给小兔买了把遮阳伞呢。有它在，就能替小兔挡住夏天毒辣的日头啦。它就是小兔这个夏天最靠得住的守护神哦。唯独这把伞，连团长也不能借哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_summer004.mp3"
+    },
+    "c/160043/fkg_tsukimi004": {
+      "ja": "みんなでお団子を作るのはとってもハードルが高かったの。ウサギノオとススキは悪戯を考えてツキトジは厨房に入ってもすやすや眠ってて気づいた時にはウーちゃんが1人で作ってたの。",
+      "zhCN": "大家一起做团子的门槛实在太高啦。兔尾草和芒草只顾着想恶作剧，月兔耳就算进了厨房也还在呼呼大睡……等小兔回过神来，就只剩小兔一个人在做了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tsukimi004.mp3"
+    },
+    "c/160043/fkg_autumn004": {
+      "ja": "紅葉はウーちゃんにはちょっと難しいの。でも綺麗なのはわかるの。赤と黄色が眩しくてキラキラはしてなくておもしかしてこういうのをわびさびっていうの。",
+      "zhCN": "赏红叶对小兔来说还是有点难懂呢。不过很好看这点，小兔还是看得出来的哦。红红黄黄的很耀眼，却又不是亮闪闪的那种……嗯？难道说，这种感觉就是所谓的「侘寂」吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_autumn004.mp3"
+    },
+    "c/160043/fkg_halloween004": {
+      "ja": "団長が用意した衣装ウーちゃんよりも年下の子が着るやつなの。ウーちゃんもこれにはプンプンなの。団長ニヤニヤしてるの。団長もウサギノオとススキみたく悪戯が好きな人だったの。",
+      "zhCN": "团长准备的这身衣服，明明是比小兔还小的孩子穿的嘛。小兔这回可气鼓鼓的了哦！……唔……团长还在偷笑呢。原来团长也和兔尾草、芒草一样，是个喜欢搞恶作剧的人呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_halloween004.mp3"
+    },
+    "c/160043/fkg_winter004": {
+      "ja": "ウサギノオがソリを用意してくれたの。ウーちゃん実はソリ初体験なの。このソリに乗って雪の上をシュて滑っていくの。でもちょっと怖いの。だから団長に後ろからギュッてしてほしいの。",
+      "zhCN": "兔尾草给小兔准备了雪橇呢。其实小兔还是第一次坐雪橇哦。坐上这个雪橇，就能在雪地上「嗖——」地滑下去啦。不过还是有一点害怕……所以小兔想让团长从后面紧紧抱住我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_winter004.mp3"
+    },
+    "c/160043/fkg_holychristmas004": {
+      "ja": "んだ。団長。今年のプレゼントはウーちゃんなの。べ、別にウーちゃんが計画したんじゃないの。ウサギノオとススキが勝手にウーちゃんをリボンでマキマキしてったの。団長のところに行ったら絶対に喜んでくれるからって。うう。",
+      "zhCN": "嗯、团……团长。今年的礼物，就是小兔哦。才、才不是小兔自己计划的呢！是兔尾草和芒草自作主张，用缎带把小兔一圈圈缠起来的。她们说什么只要跑到团长那里，团长一定会高兴的……呜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_holychristmas004.mp3"
+    },
+    "c/160043/fkg_newyear005": {
+      "ja": "初詣。うう。ウーちゃんに晴れ着が用意されてるの。ウーちゃんに晴れ着。うさ耳はつけてもいいの。だったら着るの。初めての晴れ着ワクワクなの。",
+      "zhCN": "新年参拜吗？唔……还给小兔准备了贺岁新衣吗？给小兔的贺岁新衣……那兔耳朵也可以戴上去吗？那小兔要穿！第一次穿贺岁新衣，好期待呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_newyear005.mp3"
+    },
+    "c/160043/fkg_valentine005": {
+      "ja": "ウーちゃんカルチャーショックなの。女の人の体にチョコを塗る遊びがあるって初めて知ったの。完全に変態さん。団長もこういう遊びが好きなの。ウーちゃん教えてほしいの。団長が変態さんかどうか知っておきたいの。",
+      "zhCN": "小兔受到了文化冲击呀。居然还有往女孩子身上涂巧克力的玩法，小兔还是第一次听说呢。简直彻底是个变态嘛……团长也喜欢玩这种游戏吗？请告诉小兔嘛，小兔想搞清楚团长到底是不是变态呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_valentine005.mp3"
+    },
+    "c/160043/fkg_whiteday005": {
+      "ja": "ウーちゃんからも団長にお菓子渡すの。団長が大変そうにしてるから実際に経験してみたかったの。チョコに限定されてないと選ぶのはすごく大変だったの。これでお返しをもらった時の感謝の気持ちが大きくなるの。",
+      "zhCN": "小兔也来给团长送点心啦。看团长每次好像都很费心，小兔也想亲身体验一次呢。不限制非得送巧克力的话，挑起来可真是辛苦呀。这样一来，下次收到回礼时，小兔心里的感激也会变得更深了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_whiteday005.mp3"
+    },
+    "c/160043/fkg_spring005": {
+      "ja": "ポカポカだけどポンチョを羽織るとちょっと熱いの。だけど水着になっちゃったらちょっと寒いの。だからウーちゃん考えたの。組み合わせたらちょうどいいって。今から実際に試してみるの。",
+      "zhCN": "天气暖洋洋的，可是披上斗篷又有点热呢。但只穿泳装的话，又会有点冷呀。所以小兔想到了一个好办法：把两样搭在一起穿，不就刚刚好了嘛。现在就来实际试试看哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_spring005.mp3"
+    },
+    "c/160043/fkg_tanabata005": {
+      "ja": "ウーちゃんちょっと考えちゃったの。空の2人みたいに団長と離れ離れにされたらどうしようって。うう。団長。別にギュッてしなくても大丈夫なの。今のウーちゃんなら1年ぐらいは待てるはずなの。心の部分が成長してるの。",
+      "zhCN": "小兔刚才稍微胡思乱想了一下呢。要是像天上那两个人一样，被逼着和团长分开的话该怎么办……唔……团长，其实不用紧紧抱住也没关系的哦。现在的小兔，大概等得起一年左右了吧……因为小兔的内心已经成长起来了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tanabata005.mp3"
+    },
+    "c/160043/fkg_summer005": {
+      "ja": "ウーちゃん海の家で働いてみたいの。ウサギノオ、ススキ、ツキトジも一緒に海水浴に来た人たちをもてなすの。トラブルがいっぱい起こりそう。そこも含めて楽しい夏になるの。",
+      "zhCN": "小兔想在海滨小屋打工试试看呢。拉上兔尾草、芒草还有月兔耳，大家一起招待来海边游泳的客人们呀。感觉会捅出好多乱子？就算把那些都算进去，也一定会是个很快乐的夏天哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_summer005.mp3"
+    },
+    "c/160043/fkg_tsukimi005": {
+      "ja": "団長は月見酒しないの。おウーちゃんがいるからお酒を我慢してる。その我慢はしなくてもいいけど気遣ってくれてとっても嬉しいの。団長にくっつきたくなるのは多分こういうところなの。",
+      "zhCN": "团长不喝赏月酒吗？……嗯？因为小兔在旁边，所以特意忍着不喝酒？其实不用那么忍着的啦……不过团长这么体贴，小兔觉得好开心呀。小兔之所以老想黏着团长，大概就是因为这些地方吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_tsukimi005.mp3"
+    },
+    "c/160043/fkg_autumn005": {
+      "ja": "秋は旅行のシーズンなの。じゃあウーちゃんはウサギノオたちと旅行に行くの。んん。団長どうして止めるの。ウーちゃんたちだって旅行ぐらいちゃんとできるの。",
+      "zhCN": "秋天是旅游的季节吗？那小兔就和兔尾草她们一起去旅行啦！……嗯？团长为什么要拦着我呀？就算只有小兔她们，好歹也能好好去旅个游的嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_autumn005.mp3"
+    },
+    "c/160043/fkg_halloween005": {
+      "ja": "今年のウーちゃんは悪戯モードなの。団長にいろんな悪戯をするために何日もかけて練習をしてきたの。だから大人しく悪戯されてほしいの。",
+      "zhCN": "今年的小兔可是捣蛋模式哦。为了对团长使出各种各样的恶作剧，小兔花了好几天练习呢。所以，请乖乖让小兔捣蛋吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_halloween005.mp3"
+    },
+    "c/160043/fkg_winter005": {
+      "ja": "霜柱ザクザク毎朝ザクザクするのが今年の冬の日課なの。だけどウサギノオがいたら要注意なの。霜柱全部ザクザクされちゃうの。だからウサギノオには内緒。ウーちゃんと団長の秘密なの。",
+      "zhCN": "踩霜柱，咔嚓咔嚓！每天早上出门踩霜柱，就是今年冬天的日常功课啦。不过要是兔尾草在场就得小心了，所有的霜柱都会被她一脚踩光光呢。所以这件事要瞒着兔尾草……是小兔和团长的秘密哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_winter005.mp3"
+    },
+    "c/160043/fkg_holychristmas005": {
+      "ja": "クリスマスは大人になるほど特別な日になるって聞いたの。それはウーちゃんにはまだ早いことなの。そう。団長が早いっていうなら仕方ないの。でも教えてもいいって思った時には団長から教えてほしいの。",
+      "zhCN": "听说圣诞节呀，越是长大成人，就越会变成特别的日子呢。对小兔来说，那种事还太早了吗？……这样呀。既然团长说还太早，那也没办法啦。不过等团长觉得可以教小兔的时候，一定要由团长亲口教小兔哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_holychristmas005.mp3"
+    }
+  }
+}

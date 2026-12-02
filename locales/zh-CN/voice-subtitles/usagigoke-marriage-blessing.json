@@ -1,0 +1,245 @@
+{
+  "characterVersion": "兔耳狸藻［永远的誓（祝福）］",
+  "voices": {
+    "f/439/fkg_000439_autumn001_forever": {
+      "ja": "焼き芋おいしいの。団長に食べさせてもらうといつもよりとってもとっても甘くて幸せなの。次は団長の番。今度はウーちゃんが幸せにしてあげるの。",
+      "zhCN": "烤红薯好好吃呀。让团长喂给小兔吃，比平时甜上好多好多，好幸福呢。接下来轮到团长啦，这次换小兔让团长幸福哦。啊——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_autumn001_forever.mp3"
+    },
+    "f/439/fkg_000439_autumn002_forever": {
+      "ja": "読書の秋だしお嫁さんの本でいっぱい勉強するの。それで団長にいっぱいいっぱい喜んでもらえて幸せにしてもらえる素敵なお嫁さんになるの。ウーちゃん頑張るの！",
+      "zhCN": "秋天正好适合看书嘛，小兔要拿当新娘的书好好学一学呢。这样就能变成让团长特别特别开心、也能被团长疼得幸幸福福的好新娘啦。小兔会加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_autumn002_forever.mp3"
+    },
+    "f/439/fkg_000439_battlestart001_forever": {
+      "ja": "ウーちゃん頑張るの！",
+      "zhCN": "小兔会加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_battlestart001_forever.mp3"
+    },
+    "f/439/fkg_000439_battlestart002_forever": {
+      "ja": "ウーちゃんはフラワーナイトなの。",
+      "zhCN": "小兔可是花骑士呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_battlestart002_forever.mp3"
+    },
+    "f/439/fkg_000439_bootmypagetalk001_forever": {
+      "ja": "お帰りなさい。団長が来てくれてとってもとっても嬉しいな。これで今日も一緒。ずっと一緒でずっと幸せなの。",
+      "zhCN": "欢迎回来。团长来看小兔了，真的好开心、好开心呀。这下今天也能在一起了，永远在一起，永远都这么幸福呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_bootmypagetalk001_forever.mp3"
+    },
+    "f/439/fkg_000439_bootmypagetalk002_forever": {
+      "ja": "夢でも一緒だけど起きてる時もずっと一緒がいいの。離れちゃやだ。団長はウーちゃんのとこにいなきゃダメなの。",
+      "zhCN": "虽然梦里也在一起，可醒着的时候，小兔也想一直和你在一起呢。不要分开嘛，团长必须待在小兔身边才行哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_bootmypagetalk002_forever.mp3"
+    },
+    "f/439/fkg_000439_bootmypagetalk003_forever": {
+      "ja": "団長と2人で遅刻なの。一緒に眠って抱っこしてもらってベッドに入ったらすぐにぐっすりだったの。ありがとうなの、団長。お嫁さんとっても幸せなの。",
+      "zhCN": "嘿嘿，小兔和团长两个人都迟到啦。一起睡着、又让团长抱在怀里，一钻进被窝就马上睡得香香的了呢。谢谢你呀，团长。当新娘真是太幸福啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_bootmypagetalk003_forever.mp3"
+    },
+    "f/439/fkg_000439_equipchange001_forever": {
+      "ja": "嬉しいの。大切にするの。",
+      "zhCN": "好开心呀。小兔会好好珍惜的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_equipchange001_forever.mp3"
+    },
+    "f/439/fkg_000439_freegachaplay_forever": {
+      "ja": "新しい人が来ても団長を取られないように頑張るの。団長はウーちゃんと一緒。ウーちゃんのとこにいるの。別のとこに行ったら絶対メソメソになっちゃうの。",
+      "zhCN": "就算来了新伙伴，小兔也会加油不让别人抢走团长的。团长要和小兔在一起，待在小兔身边哦。要是团长去别的地方，小兔肯定会委屈得哭鼻子的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_freegachaplay_forever.mp3"
+    },
+    "f/439/fkg_000439_generalvoice001_forever": {
+      "ja": "起きてるのにとっても幸せなの。",
+      "zhCN": "明明还醒着，却这么幸福呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_generalvoice001_forever.mp3"
+    },
+    "f/439/fkg_000439_generalvoice002_forever": {
+      "ja": "ウーちゃんプンプンなの。",
+      "zhCN": "小兔气鼓鼓了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_generalvoice002_forever.mp3"
+    },
+    "f/439/fkg_000439_generalvoice003_forever": {
+      "ja": "そういうのはダメだってウーちゃんにもわかるの。",
+      "zhCN": "那种事是不对的，连小兔也明白呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_generalvoice003_forever.mp3"
+    },
+    "f/439/fkg_000439_generalvoice004_forever": {
+      "ja": "一緒に一緒にぴょんぴょんするの。えへへ♪",
+      "zhCN": "一起、一起蹦蹦跳跳吧！嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_generalvoice004_forever.mp3"
+    },
+    "f/439/fkg_000439_halloween001_forever": {
+      "ja": "ハロウィンは団長に全部お任せするの。いたずらしてもいいししなくてもいいし仮装させてもいいしさせなくてもいいの。団長のものだからウーちゃんを好きにしちゃってほしいの。",
+      "zhCN": "万圣节的事就全都交给团长啦。想捣蛋也行、不捣蛋也行，想让小兔变装也行、不变装也行哦。因为小兔是团长的人嘛，团长想对小兔怎么样都可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_halloween001_forever.mp3"
+    },
+    "f/439/fkg_000439_halloween002_forever": {
+      "ja": "この子でジャックオランタン作るの結構大変なの。団長手伝ってほしいの。夫婦で作ればきっと簡単だし1人で作るよりずっとずっと楽しいに決まってるの。",
+      "zhCN": "用这孩子刻南瓜灯还挺费劲的呢，想让团长帮帮忙呀。夫妻俩一起做的话，肯定又简单，又比一个人做开心得多呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_halloween002_forever.mp3"
+    },
+    "f/439/fkg_000439_holychristmas001_forever": {
+      "ja": "ウーちゃんはパーティーより団長と2人きりがいい。団長がいればケーキもいらないしあったかいお料理もいらないの。団長と一緒にいるだけでウーちゃんはとってもとっても幸せなの。",
+      "zhCN": "比起参加派对，小兔更想和团长两个人独处。只要有团长在，不要蛋糕也行，不要热腾腾的饭菜也行。只要能和团长待在一起，小兔就已经超级超级幸福啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_holychristmas001_forever.mp3"
+    },
+    "f/439/fkg_000439_holychristmas002_forever": {
+      "ja": "団長サンタさんやめてほしいの。サンタさんは街の人にもプレゼントしなきゃいけないけどウーちゃんそんなの嫌なの。団長はここ。ずっとずっとウーちゃんのとこにいるの。離したくないの。",
+      "zhCN": "小兔不想让团长当圣诞老人嘛。圣诞老人还得给镇上的大家送礼物，可小兔讨厌那样。团长就待在这里，永远永远待在小兔身边。小兔不想放开你呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_holychristmas002_forever.mp3"
+    },
+    "f/439/fkg_000439_introduction001_forever": {
+      "ja": "楽しいこともうれしいことも、夢の中だけじゃなかったの。団長が、教えてくれた……ウーちゃんに教えてくれたの。だからウーちゃん、団長のお嫁さんをいっぱいいっぱいがんばるの♪",
+      "zhCN": "好玩儿的、让人开心的事，原来也不只在梦里才有。是团长……是团长教会小兔的。小兔要很努力、很努力地当团长的新娘♪",
+      "source": "角色词典原文 + 原音复核 · f439-fkg_000439_introduction001_forever.mp3"
+    },
+    "f/439/fkg_000439_loginbonus_forever": {
+      "ja": "ウーちゃん頑張って選んだの。団長嬉しい。団長が嬉しいならウーちゃんも嬉しい。嬉しくてとっても幸せなの。",
+      "zhCN": "这是小兔很努力挑选的哦。团长开心吗？只要团长开心，小兔就也开心。开心得觉得好幸福呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_loginbonus_forever.mp3"
+    },
+    "f/439/fkg_000439_mypageignore_forever": {
+      "ja": "団長お仕事つらいの。大変なの。ならウーちゃんと一緒にお昼寝するの。夢なら幸せ。嫌なことなんて何もないの。",
+      "zhCN": "团长，工作很辛苦吗？很累吗？那来和小兔一起睡午觉吧。在梦里就会很幸福，讨厌的事就一点儿也没有了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypageignore_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk001_forever": {
+      "ja": "お嫁さんってどういうことすればいいのかな。ウーちゃん知らないの。団長教えてほしいの。",
+      "zhCN": "当新娘到底该做些什么才好呢？小兔不知道呀，想请团长教教小兔呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypagetalk001_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk002_forever": {
+      "ja": "団長と結婚したら全部全部きれいに見えるようになったの。嬉しいこといっぱいで楽しいこともいっぱい。結婚てすごいの。びっくりなの。",
+      "zhCN": "和团长结婚以后，眼里的一切全都变得好漂亮了呢。开心的事好多好多，好玩儿的事也好多好多。结婚好厉害呀，吓了小兔一跳呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_mypagetalk002_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk003_forever": {
+      "ja": "結婚したらずっとずっと一緒だって聞いたの。ウーちゃんが大人になってもおばさんになってもおばあちゃんになってもずっとずっと一緒。とっても嬉しい。ウーちゃんにやにやなの。",
+      "zhCN": "小兔听说，结了婚就会永远永远在一起哦。不管小兔长成大人、变成阿姨、还是变成老奶奶，也会永远永远在一起。嘿嘿，真开心呀。小兔都忍不住笑嘻嘻了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypagetalk003_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk004_forever": {
+      "ja": "ウーちゃんはもう泥棒しなくてもいいの。だからこの子に普通の耳もつけてあげたいの。刃物の耳をつけるのはお仕事の時だけ。団長作ってくれる人知ってたら教えてほしいな。",
+      "zhCN": "小兔已经不用再偷东西了呢。所以也想给这孩子装上一对普通的耳朵呀。带刀刃的耳朵只在工作的时候再戴上。团长要是认识会做这种耳朵的人，请告诉小兔哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypagetalk004_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk005_forever": {
+      "ja": "団長と一緒ならウーちゃんころころになったりしないの。とっても安心。団長が絶対に守ってくれるの。",
+      "zhCN": "只要和团长在一起，小兔就不会骨碌碌乱滚起来了呢。好安心呀。团长一定会保护好小兔的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypagetalk005_forever.mp3"
+    },
+    "f/439/fkg_000439_mypagetalk006_forever": {
+      "ja": "団長、団長。大好きなの。とっても大好き。ウーちゃん団長がいればとっても幸せ。夢じゃなくて夢よりももっともっと幸せなの。",
+      "zhCN": "嘿嘿，团长，团长。小兔最喜欢你了，超级超级喜欢你。只要有团长在，小兔就特别幸福。不是做梦，是比梦里还要幸福得多、幸福得多呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_mypagetalk006_forever.mp3"
+    },
+    "f/439/fkg_000439_newyear001_forever": {
+      "ja": "あけましておめでとうなの。今年も一緒にいるの。眠ってる時も起きてる時もお風呂もご飯もおトイレの時も全部全部一緒にいたいの。団長お願いしますなの。",
+      "zhCN": "新年快乐呀。今年也要在一起哦。睡觉的时候也好、醒着的时候也好，洗澡、吃饭、还有上厕所的时候，小兔全都要和团长待在一起呢。拜托团长啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_newyear001_forever.mp3"
+    },
+    "f/439/fkg_000439_newyear002_forever": {
+      "ja": "ウーちゃんね初夢でも団長と仲良しだったの。ずっとずっと仲良し。害虫がいなくなってて団長がどこにも行かなくなったからウーちゃんずっとくっついててすっごくすっごく幸せだったの。",
+      "zhCN": "小兔呀，在新年初梦里也和团长特别要好哦，一直一直那么要好。梦里害虫都不见了，团长哪里也不用去，小兔就一直黏在团长身边，觉得超级超级幸福呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_newyear002_forever.mp3"
+    },
+    "f/439/fkg_000439_ptselect001_forever": {
+      "ja": "こういう時はいってきますのチューをするって聞いたの。",
+      "zhCN": "小兔听说，这种时候要来一个「我出门啦」的亲亲哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_ptselect001_forever.mp3"
+    },
+    "f/439/fkg_000439_ptselect002_forever": {
+      "ja": "団長とこの子がいれば辛いことなんて何もないの。",
+      "zhCN": "只要有团长和这孩子在，就什么难过的事都没有啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_ptselect002_forever.mp3"
+    },
+    "f/439/fkg_000439_spring001_forever": {
+      "ja": "風がすごいの。飛ばされちゃいそうなの。団長抱っこ飛ばされて離れ離れは嫌なの。ぎゅってしてウーちゃんを離さないでほしいの。",
+      "zhCN": "呜哇啊啊……风好大呀！感觉要被吹跑啦！团长，抱抱！小兔不要被吹走跟团长分开嘛。快紧紧抱住，不要松开小兔哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_spring001_forever.mp3"
+    },
+    "f/439/fkg_000439_spring002_forever": {
+      "ja": "お花見のお弁当は甘いものいっぱいがいいの。キャンディとケーキとチョコとビスケットと他にも甘いものたくさんたくさん団長お願いしますなの。",
+      "zhCN": "嘿嘿，赏花的便当里小兔想装满满一盒甜食哦。糖果、蛋糕、巧克力、饼干，还有好多好多别的甜点！拜托团长啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_spring002_forever.mp3"
+    },
+    "f/439/fkg_000439_staminamax_forever": {
+      "ja": "スタミナが全回復したみたいなの。ウーちゃんご報告できた。団長なでなでしてほしいの。してくれなかったらプクーって膨れちゃうの。",
+      "zhCN": "体力好像全都恢复啦。小兔好好来汇报了哦！想让团长摸摸头呢。要是不摸的话，小兔就要噗地鼓起腮帮子啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_staminamax_forever.mp3"
+    },
+    "f/439/fkg_000439_summer001_forever": {
+      "ja": "すごいの。うさぎさんの水着なの。団長ありがとう。今から着替えるから楽しみにしててほしいな。",
+      "zhCN": "唔嘿嘿，好厉害呀！是小兔子的泳装呢！谢谢团长。小兔现在就去换上，请好好期待吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_summer001_forever.mp3"
+    },
+    "f/439/fkg_000439_summer002_forever": {
+      "ja": "アイスありがとうなの。とっても嬉しいの。でもちょっとだけ大きい全部は食べられないの。一緒に食べて団長はい。あーん",
+      "zhCN": "谢谢团长的冰淇淋呀，小兔好开心呢。不过稍微有点大，一个人吃不完啦。团长陪小兔一起吃吧。来，啊——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_summer002_forever.mp3"
+    },
+    "f/439/fkg_000439_tanabata001_forever": {
+      "ja": "七夕におそうめんを食べるのは天の川に似てるからなの。団長物知りなの。ウーちゃん全然知らなかった。もっともっといろいろ教えてほしいの。",
+      "zhCN": "七夕节吃素面，是因为长得像银河吗？团长懂得好多呀！小兔以前完全不知道呢。我还想让团长再多教我各种各样的事哦，嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_tanabata001_forever.mp3"
+    },
+    "f/439/fkg_000439_tanabata002_forever": {
+      "ja": "ウーちゃんの短冊は団長にあげるの。団長と結婚していっつも一緒だからお願いしたいこと思いつかないの。だからウーちゃんの分も団長にお願いしてほしいの。",
+      "zhCN": "小兔的许愿签就送给团长吧。因为和团长结婚后一直都在一起，小兔实在想不出还有什么愿望了呢。所以小兔的那一份，也请团长来许愿吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_tanabata002_forever.mp3"
+    },
+    "f/439/fkg_000439_teien001_forever": {
+      "ja": "害虫きたらおっぱらうの。この子でざっくりなの。",
+      "zhCN": "要是有害虫来了，小兔就赶跑它们。用这孩子咔嚓一下搞定哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_teien001_forever.mp3"
+    },
+    "f/439/fkg_000439_teien002_forever": {
+      "ja": "団長ウーちゃんはここここにいるの。",
+      "zhCN": "团长，小兔在这里！在这里哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_teien002_forever.mp3"
+    },
+    "f/439/fkg_000439_teien003_forever": {
+      "ja": "お庭ばっかりじゃやだ。ウーちゃんを忘れちゃだめなの。",
+      "zhCN": "光顾着看庭园可不行哦。不许把小兔忘掉嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_teien003_forever.mp3"
+    },
+    "f/439/fkg_000439_tsukimi001_forever": {
+      "ja": "月のうさぎさんも頑張ってるけど団長の方がもっともっと頑張り屋さんなの。ウーちゃん知ってるの。団長いつもお疲れ様。頑張ってるの見てるともっともっと団長のことが大好きになっちゃうの。",
+      "zhCN": "虽然月亮上的兔兔也很努力，不过团长还要努力得多、努力得多呢。小兔都知道哦。团长一直都辛苦啦。每次看着团长努力的样子，小兔就会越来越、越来越喜欢团长呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_tsukimi001_forever.mp3"
+    },
+    "f/439/fkg_000439_tsukimi002_forever": {
+      "ja": "ちょっとだけ寒くなってきたの。団長は大丈夫。寒かったらウーちゃん丸くなるからぎゅってしてほしいの。そしたらウーちゃんも団長もポカポカ。お月様見てても風邪なんて引かないの。",
+      "zhCN": "天气稍微有点变凉了呢，团长不要紧吗？要是觉得冷，小兔会缩成圆圆的一团，团长紧紧抱住我吧。那样一来，小兔和团长就都会暖洋洋的，一直赏月也不会着凉感冒啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_tsukimi002_forever.mp3"
+    },
+    "f/439/fkg_000439_valentine001_forever": {
+      "ja": "お嫁さんになったら普通のチョコじゃだめなのかな。違うチョコの方がいい。それともチョコじゃない方がいい。教えてほしいの。ウーちゃんは団長がほしいものをあげたいの。",
+      "zhCN": "成了新娘以后，送普通的巧克力是不是就不行了呢？送别的巧克力比较好吗？还是说，送不是巧克力的东西更好呀？快告诉小兔嘛，小兔想把团长想要的东西送给你呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_valentine001_forever.mp3"
+    },
+    "f/439/fkg_000439_valentine002_forever": {
+      "ja": "団長団長お外に遊びに行きたいの。いろんなとこで甘い匂いがいっぱいしてる。団長と一緒に甘いものたくさん食べたいの。",
+      "zhCN": "团长，团长！小兔想去外面玩嘛。到处都飘着甜甜的香气呢，想和团长一起吃好多好多甜食呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_valentine002_forever.mp3"
+    },
+    "f/439/fkg_000439_whiteday001_forever": {
+      "ja": "お返しを食べた後はきちんと歯磨きすること。うーん団長心配ならなら団長がやってほしいの。ウーちゃんに歯磨きしてほしい。お願いしますなの。",
+      "zhCN": "「吃完回礼之后，要老老实实刷牙」……唔，团长不放心吗？那、那就由团长来帮小兔刷嘛，帮小兔刷牙好不好？拜托你啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_whiteday001_forever.mp3"
+    },
+    "f/439/fkg_000439_whiteday002_forever": {
+      "ja": "あのフラワーナイトさんに会うまで甘いものって知らなかったの。食べたことなかったの。だから初めて食べた時は本当の本当にほっぺた落ちそうなくらい美味しかったの。",
+      "zhCN": "在遇见那位花骑士姐姐之前，小兔还不知道什么是甜食呢，从来没吃过呀。所以第一次吃到的时候，真的真的好吃得脸颊都要融化掉了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f439-fkg_000439_whiteday002_forever.mp3"
+    },
+    "f/439/fkg_000439_winter001_forever": {
+      "ja": "団長ウーちゃんをお着替えさせてほしいの。お部屋が暖かくてポンチョがムレムレで気持ち悪い。丸まった時とかすごいの。だからお着替えお願い団長",
+      "zhCN": "团长，帮小兔换身衣服嘛。房间里好暖和，斗篷里面闷得湿热热的，好难受呀。特别是缩成一团的时候闷得不得了。所以帮小兔换衣服嘛，拜托了，团长。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_winter001_forever.mp3"
+    },
+    "f/439/fkg_000439_winter002_forever": {
+      "ja": "うわあお布団から出たくないの。団長も出ちゃだめ。団長がいるのはここウーちゃんと一緒にお布団にいるの。ぬくぬくだからお外より幸せだと思うの。",
+      "zhCN": "呜哇……小兔不想从被窝里出来嘛。团长也不许出来。团长要待在这里，和小兔一起窝在被子里哦。这里暖烘烘的，肯定比外面幸福多啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f439-fkg_000439_winter002_forever.mp3"
+    }
+  }
+}
