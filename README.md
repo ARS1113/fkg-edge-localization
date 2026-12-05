@@ -1,6 +1,8 @@
 # FLOWER KNIGHT GIRL 文本汉化 0.5.9
 
-在 Edge 打开 `edge://extensions/`，开启开发人员模式，选择「加载解压缩的扩展」，选中本目录。更新插件代码时，点扩展卡片上的「重新加载」，再刷新游戏页。
+安装或更新插件时，从 [`main` 下载 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 并解压。主分支包含界面、剧情和语音字幕的最新汉化。[`feature/voice-subtitles`](https://github.com/ARS1113/fkg-edge-localization/tree/feature/voice-subtitles) 用于维护和备份语音字幕。历史验收版本可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
+
+在 Edge 打开 `edge://extensions/`，开启开发人员模式，选择「加载解压缩的扩展」，选中解压后的插件目录。更新插件代码时，点扩展卡片上的「重新加载」，再刷新游戏页。
 
 在 DMM 上打开游戏后，扩展按实际游戏 iframe 的产品路径加载。实机验证使用非全年龄版。全年龄版入口待非全年龄版完整构建后再验证。
 
