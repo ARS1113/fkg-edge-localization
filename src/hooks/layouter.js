@@ -139,6 +139,13 @@
         register(layout, field, { bounds, garden: layout.startsWith("garden_") });
       }
     }
+    const equipmentNextLevel = { translate(source) {
+      const remaining = /^あと([0-9]+(?:,[0-9]{3})*)$/u.exec(source);
+      return remaining ? ns.api.template("equipmentNextLevelExp", remaining[1]) ?? source : source;
+    } };
+    for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis"]) {
+      register(layout, "NextLevelExp", { bounds: [100, 24, true], scope: equipmentNextLevel });
+    }
     for (const [layout, fields] of Object.entries(whaleLayoutBounds)) {
       for (const [field, bounds] of Object.entries(fields)) register(layout, field, { bounds, whaleBounds: bounds });
     }

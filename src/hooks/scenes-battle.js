@@ -172,7 +172,7 @@
       const name = game.consts?.components?.battle_dialog_status_effect_detail?.descriptionMessage;
       const label = name && (layout?.children?.find(child => child.name === name) ?? layout?.getText(name));
       const frame = layout?.getContainer("textFrame");
-      if (frame && ns.api.fitConfirmationText(label, [frame.width - 8, frame.height - 8], source)) {
+      if (frame && ns.api.fitConfirmationText(label, [frame.width - 8, frame.height - 8], source, true)) {
         label.x = frame.x + (frame.width - label.width) / 2 + label.anchor.x * label.width;
         label.y = frame.y + (frame.height - label.height) / 2 + label.anchor.y * label.height;
       }

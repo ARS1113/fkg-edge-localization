@@ -64,12 +64,15 @@
     style.breakWords = !singleLine;
     style.wordWrapWidth = width - 4;
     if (!metrics?.measureText) return;
-    const fontSize = Number(style.fontSize);
+    const fontSize = Number.parseFloat(style.fontSize);
     if (!(fontSize > 0)) return;
+    if (typeof style.fontSize === "string") style.fontSize = fontSize;
     const lineHeight = Number(style.lineHeight);
+    const stroke = Number(style.strokeThickness) || 0;
+    const checkHeight = !singleLine || output.includes("\n");
     const fits = () => {
       const measured = metrics.measureText(output, style, !singleLine);
-      return measured.height <= height - 2 && measured.maxLineWidth <= width - 2;
+      return (!checkHeight || measured.height <= height - 2) && measured.maxLineWidth + stroke <= width - 2;
     };
     if (fits()) return;
     const minimumSize = Math.min(fontSize, minimumFontSize);

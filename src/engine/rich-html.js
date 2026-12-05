@@ -103,7 +103,7 @@
       const output = ns.api.translateBattleSkillDescription(source) ?? (active.whale ? ns.api.translateWhaleText(source) : source);
       if (output === source) return original.call(this, source, pattern, ...args);
       active.output = output;
-      return original.call(this, output, /[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?[％%]?|单体|全体|最大|每回合|[倍名个次]/gu, ...args);
+      return original.call(this, output, /[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?(?:[％%]|倍)?|敌方单体|敌方全体|单体|全体|最大|每回合|[倍名个次]/gu, ...args);
     });
     ns.patchMethod(util, "convertHtml", "rich-html", (original) => function (source, style, ...args) {
       const mode = ns.state.gachaTextMode();
@@ -128,6 +128,12 @@
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);
       if (mode !== 'original' && localized && rich?.styles && ns.state.fontReady !== false) {
+        if (output !== source && typeof source === "string" &&
+            source.startsWith('<FONT SIZE="20"></FONT><TEXTFORMAT ') &&
+            source.includes("個 売却しますか？<br><br><br><br><br>")) {
+          // Noto's taller empty lines push the PC material balance into the separate gold rows.
+          rich.text = rich.text.replace(/\n{5}(?!\n)/u, "\n\n\n");
+        }
         const originalStyle = rich.styles.default;
         for (const [key, tagStyle] of Object.entries(rich.styles)) {
           if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
@@ -141,12 +147,6 @@
           }
         }
         preserveRichTagMetrics(rich);
-        // The roulette builds a plain message, but the dialog can fit and center its rich replacement
-        // using the same path it uses for messages with span styles.
-        if (reward?.forceRich) {
-          rich.hasHtmlTag = true;
-          if (style?.align) rich.styles.default.align = style.align;
-        }
         if (reward?.bounds) ns.api.fitRichRewardText(rich, reward.bounds);
         if (skill) active.localized = true;
       }

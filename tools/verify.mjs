@@ -14,10 +14,17 @@ for (const dir of ["character story","main and event story"]) {
   folders[dir] = readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".bin"));
 }
 const baseline = parse("tools/baseline-inventory.json");
+// This migrated story was revised to use the approved forest name.
+const revisedForestStory = {
+  path: "locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin",
+  size: 2252,
+  sha256: "4f5cdc575416486912392d484832d147b1e972630bda55d82217470c0110dd57",
+};
 for (const file of baseline.files.filter(file=>file.path.endsWith(".bin"))) {
   const bytes = readFileSync(new URL(file.path,root));
-  assert.equal(bytes.length,file.size,file.path);
-  assert.equal(createHash("sha256").update(bytes).digest("hex"),file.sha256,file.path);
+  const expected = file.path === revisedForestStory.path ? revisedForestStory : file;
+  assert.equal(bytes.length,expected.size,file.path);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),expected.sha256,file.path);
 }
 assert.equal(baseline.files.filter(file=>file.path.endsWith(".json")).length,87);
 assert.equal(baseline.files.filter(file=>file.path.endsWith(".bin")).length,241);
@@ -43,7 +50,28 @@ for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
 assert.equal(catalog.characters.length,55);
 assert.equal(catalog.ui.entries["無効化"],"禁用");
 assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"伤害免疫");
-assert.equal(catalog.ui.normalizedBlocklist.length,24);
+assert.equal(catalog.ui.entries["余剰回復率"], "溢出回复率");
+assert.equal(catalog.ui.scopedEntries.battleStat["余剰回復率"], "溢出回复率");
+assert.equal(catalog.ui.scopedEntries.battleSkill["迎撃"], "迎击");
+assert.equal(catalog.ui.entries["ガッツ"], "毅力");
+assert.equal(catalog.ui.scopedEntries.battleStat["特殊回避"], "特殊回避");
+assert.equal(catalog.generalMenus.filterLabels["交換所"], "交换所");
+assert.equal(catalog.ui.entries["好感度・咲実装"], "好感度·咲上线");
+assert.equal(catalog.generalMenus.filterLabels["4コマ劇場"], "4格剧场");
+for (const kind of ["命", "攻", "守"]) {
+  const source = `霊獣 ${kind}のアンプルゥ`;
+  const target = `灵兽 ${kind}之安瓿`;
+  assert.equal(catalog.ui.entries[source], target);
+  assert.equal(catalog.ui.materialEntries[source], target);
+  assert.equal(catalog.ui.materialEntries[source+"・上"], target+"·上");
+}
+for (const chapter of ["序章", ...Array.from({length: 10}, (_, index) => `第${index+1}章`)]) {
+  const source = `アクアシャドウ像 ${chapter}`;
+  const target = `水影雕像·${chapter}`;
+  assert.equal(catalog.ui.missions.rewards[source], target);
+  assert.equal(catalog.ui.materialEntries[source], target);
+}
+assert.equal(catalog.ui.normalizedBlocklist.length,25);
 const legacy = background.buildStoryRules(folders).find(rule=>rule.action.type==="redirect");
 const baseUrlFilter = legacy.condition.urlFilter.slice(0,-1);
 rules = [
@@ -80,7 +108,7 @@ for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/ext
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
   assert(!redirected(url),url);
 }
-assert.equal(folders["main and event story"].length,4);
+assert.equal(folders["main and event story"].length,10);
 for (const file of folders["main and event story"]) {
   const path = "assets/event/story/"+file;
   const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
@@ -181,6 +209,39 @@ for (const file of readdirSync(new URL("src/",root),{recursive:true}).filter(pat
 }
 assert.match(read("src/hooks/input-hint.css"),/font-family: "Noto Sans SC";/u);
 assert.equal(ns.api.transform("無効化"),"禁用");
+assert.equal(ns.api.transform("力の指輪+10"), "力量戒指+10");
+assert.equal(ns.api.transform("Re:護姫の腕輪EX ×2個"), "Re:护姬手镯 EX ×2 个");
+assert.equal(ns.api.transform("戦闘中、自身の防御時のダメージ軽減率が8%上昇　\n※他アビリティとの組み合わせで軽減率は最大+20%まで上昇可能"),
+  "战斗中，自身防御时的伤害减免率提升 8%。\n※与其他能力叠加时，减免率最多提升 +20%。");
+assert.equal(ns.api.transform("攻撃力+208  防御力+39"), "攻击力 +208  防御力 +39");
+assert.equal(ns.api.transform("攻撃力+421  防御力+252"), "攻击力 +421  防御力 +252");
+assert.equal(ns.api.transform("尊き赤の首飾り"), "尊贵赤红项链");
+assert.equal(ns.api.transform("陽光と深緑の耳飾り"), "阳光与深绿耳饰");
+assert.equal(ns.api.transform("戦闘中、自身を含む斬属性の3人の防御発動率が2％上昇"),
+  "战斗中，包括自身在内的 3 名斩属性队员的防御发动率提升 2%。");
+assert.equal(ns.api.transform("戦闘中、自身を含む3人のボスに対して与えるダメージが2%上昇"),
+  "战斗中，包括自身在内的 3 名队员对首领造成的伤害提升 2%。");
+assert.equal(ns.api.transform("天然キノコの指輪"), "野生蘑菇戒指");
+assert.equal(ns.api.transform("雪解と芽吹の指輪(深い森)"), "雪融萌芽戒指（幽林）");
+assert.equal(ns.api.transform("ほっぺの絆創膏"), "贴在脸颊上的创可贴");
+assert.equal(ns.api.transform("[自身]100%の確率で迎撃4倍\n[自身]攻撃力上昇：10%"),
+  "［自身］有 100% 的概率发动 4 倍迎击。\n［自身］攻击力提升 10%。");
+assert.equal(ns.api.transform("[自身]ターン経過に応じ、攻撃力上昇:5%(10ターンで最大)"),
+  "［自身］攻击力每回合提升 5%，10 回合达到上限。");
+assert.equal(ns.api.transform("舞い散る桜の指輪(深い森)"), "纷飞樱花戒指（幽林）");
+assert.equal(ns.api.transform("[自身]100%の確率で迎撃5倍\n[自身]攻撃力上昇:30%"),
+  "［自身］有 100% 的概率发动 5 倍迎击。\n［自身］攻击力提升 30%。");
+assert.equal(ns.api.transform("   [自身]攻撃属性追加：雪原の力  攻:+1%  防:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n"),
+  "\u2002\u2002\u2002［自身］追加攻击属性：雪原之力  攻:+1%  防:+1%\n仅由冬之蔷薇的花骑士装备时，才会发动「雪原之力」\n");
+assert.equal(ns.api.transform("[自身]攻撃属性追加：深い森の力\nリリィウッド所属の花騎士が装備した時、\nHP+0%  攻撃力+2%  防御力+3%\n"),
+  "［自身］追加攻击属性：深林之力\n由百合树的花骑士装备时，\nHP+0%  攻击力+2%  防御力+3%\n");
+const equipmentSetNote = "セット効果を持つ装備はその属性と装備者の所属国家との一致の際に1として\nカウントされ、それぞれ10、15、25カウントでセット効果が発動する。\nその効果はそのセット効果の条件を満たす装備者のみが受ける。";
+const worldEquipmentPrefix = "   [自身]攻撃属性追加：雪原の力  攻撃力:+1%  防御力:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する";
+assert.equal(ns.api.transform(worldEquipmentPrefix + "\n\n" + equipmentSetNote),
+  "\u2002\u2002\u2002［自身］追加攻击属性：雪原之力  攻击力:+1%  防御力:+1%\n仅由冬之蔷薇的花骑士装备时，才会发动「雪原之力」\n\n" + ns.api.transform(equipmentSetNote));
+for (const name of ["力の指輪+11", "忍耐力の耳飾り", "光華祭総合1等の花冠"]) {
+  assert.equal(ns.api.transform(name), name);
+}
 assert.equal(ns.api.transform("装備所持枠を増やしますか？"),"要扩充装备容量吗？");
 assert.equal(ns.api.transform("あと11日"),"剩11天");
 assert.equal(ns.api.transform("あと 10日 12/7メンテナンスまで"),"剩10天（12/7维护前）");
@@ -195,6 +256,15 @@ for (const date of ["13/1","13/01","１３／１"]) {
 }
 assert.equal(ns.api.transform("あと 2日 13/1メンテナンスまで"),"剩2天（13/1维护前）");
 assert.equal(ns.api.translateWhaleText('未収録の説明'),'未収録の説明');
+assert.equal(ns.api.translateWhaleText("マンタ=レイ"), "蝠鲼射线");
+assert.equal(ns.api.transform("マンタ=レイ"), "マンタ=レイ");
+assert.equal(ns.api.translateWhaleText("戦闘中、クジラ艇の弱点属性の敵に対するダメージが25%上昇する"),
+  "战斗中，鲸鱼艇对弱点属性敌人造成的伤害提升25%");
+assert.equal(ns.api.translateWhaleText("戦闘中、クジラ艇のクリティカル攻撃発生率を15%上昇させる\n※他アビリティとの組み合わせで発生率は最大80%まで上昇可能"),
+  "战斗中，鲸鱼艇暴击率提高15%\n※与其他能力叠加时，暴击率最高可达80%");
+for (const multiplier of ["1.1", "2"]) {
+  assert.equal(ns.api.translateWhaleText(`敵全体に${multiplier}倍のダメージを与える`), `对敌方全体造成${multiplier}倍伤害`);
+}
 assert.equal(ns.api.transform("無効化",false,false,false,"original"),"無効化");
 assert.equal(ns.state.catalog.ui.normalizedEntries.has("団長名:"),false);
 
@@ -274,10 +344,14 @@ const layoutPrefix = '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EM
 const plainFont = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">';
 const raidRed = "<font color='#FF0000'>";
 const templateFixture = {
+  ENCOUNT_RAID_BOSS: (level, name, hp, maxHp, duration) =>
+    `Lv ${level} ${name}\nHP ${hp} / ${maxHp}\nレイドボス逃亡まで あと ${duration}\nレイドボスの討伐にいますぐ向かいますか？`,
   EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE: (item, cost, owned, boss) =>
     '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont + item + "を " + raidRed + cost + "</font> 消費して\n"
     + boss + "を召喚しますか？\n" + item + "　所持数 " + owned + " -> " + raidRed + (owned - cost) + "</font></FONT></P></TEXTFORMAT>",
   WHALE_SKILL_ELEMENT_DESCRIPTION: "{0}属性のキャラから1人の攻撃力を変換し、敵単体に\nダメージを与える\n{1}属性の人数を多く編成するほど、発動率が上昇",
+  WHALE_CRUISER_DEVELOP_DIALOG: "{0}を開発しますか？\n{1}所持数　{2}　→　{3}",
+  WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG: "{0}の開発が完了しました",
   EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + plainFont
     + "{0}<br>「{1}」に {2} BETしますか？<br><br><br>{3}所持数 {4} -> {5}</P></TEXTFORMAT>",
   SHOP_POSSESSIONS_DIALOG: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + '<FONT SIZE="20">'
@@ -402,6 +476,22 @@ plain.updateText(false);
 assert.equal(plain.drawnStyle.fontFamily,"migmix1M");
 
 const decorated = StringUtil.convertHtml(richSource,textStyle());
+const saleMessage = (name, count, owned) => '<FONT SIZE="20"></FONT>' +
+  '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EMBEDFONTS="0"><P ALIGN="CENTER">' +
+  '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">' +
+  `${name}を<font color='#ff0000'> ${count} </font>個 売却しますか？<br><br><br><br><br>` +
+  ` ${name} 所持数 　${owned} -> <font color='#ff0000'>${owned - count}</font></P></TEXTFORMAT>`;
+for (const [name, displayedName, count, owned] of [
+  ["首飾りオキタエール(銀)", "项链强化灵（银）", 1, 346],
+  ["未収録素材", "未収録素材", 99, 12000],
+]) {
+  const dialog = StringUtil.convertHtml(saleMessage(name, count, owned), textStyle());
+  assert.equal(dialog.text, `确定出售「${displayedName}」<style_0> ${count} </style_0> 个吗？\n\n\n ` +
+    `${displayedName}持有数量 ${owned} → <style_1>${owned - count}</style_1>`);
+  assert.equal(dialog.styles.default.fontFamily, ns.api.chineseFont);
+  assert.equal(dialog.styles.style_0.fill, "#ff0000");
+  assert.equal(dialog.styles.style_1.fill, "#ff0000");
+}
 const ownStyles = {default:{fontFamily:"migmix1M"},style_0:{fontFamily:"migmix1M",fill:"gold"}};
 const rich = new MultiStyleText(decorated.text,ownStyles);
 await Promise.resolve();
@@ -456,12 +546,12 @@ for (const [reward,localized] of [
   ["未収録の装備 × 1","未収録の装備 × 1"],
 ]) {
   const original = rouletteMessage(reward);
-  const {dialog,children,button,prizeIcon} = rewardDialog(original);
+  const {dialog,field,children,button,prizeIcon} = rewardDialog(original);
   const label = dialog.onLayouterComplete();
-  assert(label instanceof MultiStyleText);
+  assert.equal(label,field);
   assert.deepEqual(children,[button,label,prizeIcon]);
   assert.equal(label.updateText(false),rouletteCopy(localized));
-  assert.equal(label.textStyles.default.fontFamily,ns.api.chineseFont);
+  assert.equal(label.drawnStyle.fontFamily,ns.api.chineseFont);
   assert.equal(dialog.message,original);
   assert.equal(ns.state.activeRichReward,undefined);
 }
@@ -474,7 +564,7 @@ assert.match(ns.api.stripTags(taggedLabel.text),/华灵石 × 1000/u);
 const unchanged = rewardDialog("未翻訳の本文");
 assert.equal(unchanged.dialog.onLayouterComplete(),unchanged.field);
 assert.equal(unchanged.field.text,"未翻訳の本文");
-const failingDialog = rewardDialog(rouletteMessage("華霊石 × 1")).dialog;
+const failingDialog = rewardDialog(taggedReward).dialog;
 failingDialog._layouter.addChildAt = () => { throw new Error("renderer failed"); };
 const previousReward = {source:"outer",output:"outer"};
 ns.state.activeRichReward = previousReward;
@@ -488,17 +578,39 @@ assert.equal(StringUtil.substitute(context.root.TEXT.SUPPORT_BY_HELP_USER,exactU
 assert.equal(context.root.TEXT.FRIEND_REQUEST_ERROR_REQUESTED(exactUserValue),"已经向"+exactUserValue+"发送过战友申请！");
 
 const substitute = (id, ...args) => StringUtil.substitute(templateFixture[id], ...args);
+for (const [duration, localized] of [["02時間00分00秒", "02小时00分00秒"], ["00時間07分09秒", "00小时07分09秒"]]) {
+  assert.equal(templateFixture.ENCOUNT_RAID_BOSS(90, "シハツクリサリス", "2,237,236", "2,237,236", duration),
+    `Lv 90 シハツクリサリス\nHP 2,237,236 / 2,237,236\n距离突袭首领逃走还剩 ${localized}\n现在前往讨伐突袭首领吗？`);
+}
 const flowerGem = "華霊石";
 assert.match(substitute("WHALE_SKILL_ELEMENT_DESCRIPTION", "斬", "斬"), /1 名 斩 属性角色/u);
+assert.equal(substitute("WHALE_CRUISER_DEVELOP_DIALOG", "マンタ艇", "ゴールド", "196239172", "195989172"),
+  "要开发蝠鲼艇吗？\n金币持有量　196239172 → 195989172");
+assert.equal(substitute("WHALE_CRUISER_DEVELOP_DIALOG", "マンタ艇【防御型】", "未収録素材", "12", "5"),
+  "要开发蝠鲼艇【防御型】吗？\n未収録素材持有量　12 → 5");
+assert.equal(substitute("WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG", "マンタ艇【防御型】"), "蝠鲼艇【防御型】开发完成");
+assert.equal(ns.api.translateWhaleText("クジラ艇の防御力が10%、防御時のダメージ軽減率が1%上昇　"),
+  "鲸鱼艇防御力提升10%，防御时减伤率提高1%。");
+assert.equal(ns.api.translateWhaleText("※他アビリティとの組み合わせで軽減率は最大+20%まで上昇"),
+  "※与其他能力叠加时，减伤率增幅上限为+20%。");
 const stored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9);
 assert.match(stored, /要用「华灵石」/u);
 assert.equal((stored.match(/<br>/gu) ?? []).length, 6);
+const protectedItem = "スゴウデ庭師への依頼状";
+ns.api.otherEntityText.add(protectedItem);
+assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", protectedItem, 1, protectedItem, 10, 9), /「スゴウデ庭師への依頼状」/u);
+ns.api.otherEntityText.delete(protectedItem);
 ns.api.otherEntityText.add(flowerGem);
-assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /「華霊石」/u);
+assert.match(StringUtil.substitute(" " + templateFixture.SHOP_POSSESSIONS_DIALOG,
+  flowerGem, red + "3</font>", "装備所持枠", 5, "装備所持枠", 200, 205, flowerGem, 19, 16), /要消耗华灵石/u);
 ns.api.otherEntityText.delete(flowerGem);
 ns.api.untranslatedSkinText.add(ns.api.skinTextKey(flowerGem));
 assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /「華霊石」/u);
 ns.api.untranslatedSkinText.delete(ns.api.skinTextKey(flowerGem));
+assert.deepEqual(
+  [...ns.api.splitRichMessageRows("<default> 　\n要消耗华灵石 </default><style_0>100</style_0><default> 个</default>")],
+  ["<default>要消耗华灵石 </default><style_0>100</style_0><default> 个</default>"]
+);
 const horse = "華霊石$&{2}";
 const wanted = red + "3</font>";
 const bet = substitute("EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE", "", horse, wanted, red + flowerGem + "</font>", 12, 9);
@@ -741,8 +853,8 @@ assert.equal(ns.api.numbers(thresholdSource),ns.api.numbers(threshold));
 const hpTitle = "HPが低いほど";
 assert.equal(new PixiText(hpTitle).updateText(false),"HP越低");
 for (const [source,localized] of [
-  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」に応じて上限が変動する","当前HP越低，效果越强。\n※该能力的上限会随额外治疗上限变化。"],
-  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」の影響を受けない","当前HP越低，效果越强。\n※该能力不受额外治疗上限影响。"],
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」に応じて上限が変動する","当前HP越低，效果越强。\n※该能力的上限会随溢出回复率变化。"],
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」の影響を受けない","当前HP越低，效果越强。\n※该能力不受溢出回复率影响。"],
 ]) {
   assert.equal(ns.api.transform(source),localized);
   for (const text of [source,source.replace("\n","<br>")]) {
@@ -796,13 +908,15 @@ class PartyCharacterAbility extends PartyAbilityBase {}
 class PartyEquipmentAbility extends PartyAbilityBase {}
 class PartyFlowerMemoryAbility extends PartyAbilityBase {}
 class EquipSetEffectPopup2v2 {
-  constructor(source) {
+  constructor(source, tagged = source, styles = {default:textStyle()}) {
     this.source=source;
+    this.tagged=tagged;
+    this.styles=styles;
     this._layouter=new AbilityLayout();
     for (const name of ["SuffixText1","SuffixText2"]) this._layouter.getText(name).width=20;
   }
   spriteSheetComplete() {
-    this._frame={x:0,children:[{originalText:this.source,x:30,multiStyleText:new MultiStyleText(this.source,{default:textStyle()})}]};
+    this._frame={x:0,children:[{originalText:this.source,x:30,multiStyleText:new MultiStyleText(this.tagged,this.styles)}]};
   }
 }
 const partyGame={
@@ -877,6 +991,16 @@ assert.equal(setLabel.drawnFont,ns.api.chineseFont);
 assert.equal(setLabel.textStyles.default.fontFamily,ns.api.chineseFont);
 assert.equal(setLabel.textStyles.setEffect.fill,"#00FF00");
 assert(setPopup._layouter.getText("SuffixText1").x>=30+setLabel.width);
+const powerSetPopup=new EquipSetEffectPopup2v2("　　HPを維持可能:最大HPの300%まで ",
+  "　　<id93>HPを維持可能</id93>:最大HPの<other>300%</other>まで ",
+  {default:textStyle(),id93:{fill:"#00b0f0"},other:{fill:"#00FF00"}});
+powerSetPopup.spriteSheetComplete();
+const powerSetLabel=powerSetPopup._frame.children[0].multiStyleText;
+assert.equal(powerSetLabel.updateText(false),"　　<id93>HP维持上限</id93>为最大 HP 的 <other>300%</other>");
+assert.equal(powerSetLabel.textStyles.default.fontFamily,ns.api.chineseFont);
+assert.equal(powerSetLabel.textStyles.id93.fill,"#00b0f0");
+assert.equal(powerSetLabel.textStyles.other.fill,"#00FF00");
+assert(powerSetPopup._layouter.getText("SuffixText1").x>=30+powerSetLabel.width);
 
 
 
@@ -1169,14 +1293,159 @@ class GachaSide {
   getText() { return this.field; }
   setCharacterAbilityDescriptionText(text) { this.field.text=text;guardedWrap.calcWordWrap(this.field);return this.field; }
 }
-const wrapGame={util:{PixiTextUtil:guardedWrap},scenedata:{SceneWorkRoom:{ItemListElement:class{}},
-  SceneExchange:{ExchangeListElement:class{}},SceneKnight:{RightSpaceGachaCharaInfo:GachaSide},
+const exchangeSelection = { selectData: null };
+class ExchangeItemInfo extends GuardedLayout {
+  constructor() {
+    super("exchange_right_item");
+    this._description = this.getText("Description");
+  }
+  show() {
+    this._description.text = exchangeSelection.selectData.itemDescription;
+    guardedWrap.calcWordWrap(this._description);
+  }
+}
+const wrapGame={util:{PixiTextUtil:guardedWrap,StringUtil:{conversionString: text => text}},scenedata:{SceneWorkRoom:{ItemListElement:class{}},
+  SceneExchange:{ExchangeListElement:class{},ExchangeItemInfo,Exchange:{instance:exchangeSelection}},SceneKnight:{RightSpaceGachaCharaInfo:GachaSide},
   SceneEventPage:{SwanBoatRaceLayer:RaceLayer}},
   ui:{layout:{Layouter:GuardedLayout,BasicListParameter:{TEXT_SUB_A:"subA",TEXT_SUB_B:"subB"},NewsListParameter:NewsParam,PresentListParameter:PresentParam}},
-  consts:{components:{},layouts:Object.fromEntries(Object.keys(guardedSlots).map(name=>[name,name]))}};
+  consts:{components:{},layouts:Object.fromEntries([...Object.keys(guardedSlots),"exchange_right_item","knight_right_equipinfo","knight_right_equipsale","knight_right_equipsynthesis"].map(name=>[name,name]))}};
 ns.api.installItemTextLayout(wrapGame);
 ns.api.installLayouter(wrapGame);
 ns.api.installWrapBounds(wrapGame);
+{
+  class MaterialLayout extends GuardedLayout {}
+  class KnightDetailBase {
+    constructor(layouter = new MaterialLayout("knight_detail_ref")) {
+      this.layouter = layouter;
+      this.txtSingleLineNameFontSize = 20;
+    }
+    getText(key) { return this.layouter.getText(key); }
+    setCharacterNameText(source) {
+      const title = this.getText("Name");
+      title.text = source;
+      title.style.fontSize = `${this.txtSingleLineNameFontSize}px`;
+      title._width = 0;
+      title.scale.x = 1;
+      const rendered = title.updateText(true);
+      title.dirty = false;
+      return rendered;
+    }
+  }
+  class KnightDetailMaterial extends KnightDetailBase {}
+  class KnightDetailStatus extends KnightDetailBase {}
+  const materialGame = {
+    ui: { layout: { Layouter: MaterialLayout } },
+    scenedata: { SceneKnight: { KnightDetailMaterial, KnightDetailStatus } },
+    consts: { layouts: { knight_detail_ref: "knight_detail_ref" }, components: { knight_detail_ref: { Name: "Name" } } },
+  };
+  ns.api.installLayouter(materialGame);
+  ns.api.installMaterialStorage(materialGame);
+  const sharedLayout = new MaterialLayout("knight_detail_ref");
+  const materialDetail = new KnightDetailMaterial(sharedLayout);
+  const statusDetail = new KnightDetailStatus(sharedLayout);
+  const name = materialDetail.getText("Name");
+  name.scale = { x: 1, y: 1 };
+  assert.equal(ns.getMeta(name).entity, "character");
+  for (const [source, expected] of [
+    ["紫のナーエの感謝の気持ち", "紫色娜艾的谢礼"],
+    ["霊獣 命のアンプルゥ・上", "灵兽 命之安瓿·上"],
+    ["強化霊 赤のマニュ5才", "强化灵 红色玛纽 5 岁"],
+    ["ブラックバッカラ(イースター)の技花", "黑巴卡拉月季（复活节）的技花"],
+    ["ブラックバッカラ(イースター)の装花", "黑巴卡拉月季（复活节）的装花"],
+    ["未収録の素材名", "未収録の素材名"],
+    ["覚醒竜　センティ", "觉醒龙 森蒂"],
+    ["パディントン", "帕丁顿"],
+  ]) {
+    assert.equal(materialDetail.setCharacterNameText(source), expected);
+    assert.equal(name.updateText(), expected);
+    assert.equal(name.text, source);
+    assert.equal(name.drawnStyle.fontFamily, expected === source ? textStyle().fontFamily : ns.api.chineseFont);
+    if (expected !== source) assert.equal(typeof name.drawnStyle.fontSize, "number");
+  }
+  // 1. Late font load: native width clamp & resizeExchangeItemNameText shrink are both cleanly recovered.
+  ns.state.fontReady = false;
+  const gift = "紫のナーエの感謝の気持ち";
+  assert.equal(materialDetail.setCharacterNameText(gift), gift);
+  name.style.fontSize = 15;
+  name._width = 240;
+  name.scale.x = 1.67;
+  name.dirty = false;
+  ns.state.fontReady = true;
+  assert.equal(name.updateText(true), "紫色娜艾的谢礼");
+  assert.equal(name._width, 0);
+  assert.equal(name.scale.x, name.scale.y);
+  assert.equal(name.drawnStyle.fontSize, 20);
+
+  // 2. Untranslated long material preserves native clamp and hits cache on subsequent frames.
+  materialDetail.setCharacterNameText("未収録の素材名");
+  name._width = 240;
+  name.scale.x = 0.9;
+  name.dirty = false;
+  const originalTranslate = ns.getMeta(name).scope.translate;
+  let translateCalls = 0;
+  ns.getMeta(name).scope = { translate(source) { translateCalls++; return originalTranslate(source); } };
+  name.updateText(true);
+  assert.equal(translateCalls, 0);
+  assert.equal(name._width, 240);
+  assert.equal(name.scale.x, 0.9);
+  ns.getMeta(name).scope = { translate: originalTranslate };
+
+  // 3. Ultra-long translated title exceeding 240px even at minFontSize=12 stays clamped proportionally.
+  name.texture = { orig: { width: 280, height: 18 } };
+  name.scale.x = 1;
+  name.scale.y = 1;
+  materialDetail.setCharacterNameText("ブラックバッカラ(イースター)の技花");
+  assert.equal(name._width, 0);
+  assert(Math.abs(name.scale.x - 240 / 280) < 1e-6);
+  assert.equal(name.scale.x, name.scale.y);
+  name.dirty = false;
+  name.updateText(true);
+  assert(Math.abs(name.scale.x - 240 / 280) < 1e-6);
+  // Switching back to a short title restores scale to 1.
+  name.texture = { orig: { width: 120, height: 22 } };
+  materialDetail.setCharacterNameText("パディントン");
+  assert.equal(name.scale.x, 1);
+  assert.equal(name.scale.y, 1);
+  delete name.texture;
+
+  // 4. Shared Layouter switching from KnightDetailMaterial to KnightDetailStatus restores character protection.
+  assert.equal(statusDetail.setCharacterNameText("霊獣 命のアンプルゥ・上"), "霊獣 命のアンプルゥ・上");
+  assert.equal(ns.getMeta(name).entity, "character");
+  assert.equal(ns.getMeta(name).scope, undefined);
+  assert.equal(statusDetail.setCharacterNameText("パディントン"), "帕丁顿");
+
+  const characterName = new MaterialLayout("knight_detail_ref").getText("Name");
+  characterName.text = "霊獣 命のアンプルゥ・上";
+  assert.equal(characterName.updateText(), characterName.text);
+}
+const exchangeItemInfo = new ExchangeItemInfo();
+const exchangeField = exchangeItemInfo._description;
+const smallHeartDetail = "集めると、好感度・咲を解放可能な咲花のハートを精製できる";
+const showExchangeDetail = (name, itemDescription) => {
+  exchangeSelection.selectData = { name, itemDescription };
+  exchangeItemInfo.show();
+  exchangeField.updateText();
+  return ns.getMeta(exchangeField).rendered;
+};
+assert.equal(showExchangeDetail("咲花のプチ・ハート", smallHeartDetail).output, "集齐后可精炼成「咲花之心」，用于解锁好感度·咲。");
+assert.equal(exchangeField.text, smallHeartDetail);
+assert.equal(ns.getMeta(exchangeField).rendered.local, true);
+assert.equal(showExchangeDetail("未収録の道具", smallHeartDetail).output, exchangeField.text);
+assert.equal(ns.getMeta(exchangeField).rendered.local, false);
+const sharedGiftDetail = "花騎士にプレゼントすると好感度・咲が解放できます。";
+const unknownExchangeDetail = showExchangeDetail("未収録の道具", sharedGiftDetail);
+assert.equal(unknownExchangeDetail.output, exchangeField.text);
+assert.equal(unknownExchangeDetail.local, false);
+assert.equal(showExchangeDetail("咲花のハート", sharedGiftDetail).output, "赠送给花骑士即可解锁好感度·咲。");
+assert.equal(ns.getMeta(exchangeField).scope.translate(sharedGiftDetail.replace("好感度", "好感\n度")), "赠送给花骑士即可解锁好感度·咲。");
+for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis"]) {
+  const experience = new GuardedLayout(layout).getText("NextLevelExp");
+  for (const [source, localized] of [["あと2","还差 2 经验"],["あと1,024","还差 1,024 经验"],["-----","-----"]]) {
+    experience.text = source;
+    assert.equal(experience.updateText(), localized);
+  }
+}
+assert.equal(ns.api.transform("あと2"), "あと2");
 for(const [layout,[name,bounds]] of Object.entries(guardedSlots)) {
   const field=new GuardedLayout(layout).getText(name);
   assert.deepEqual(Array.from(ns.getMeta(field).bounds),bounds);
@@ -1262,7 +1531,7 @@ class CommonDialogFixture {
   constructor() {
     this._message="預覽";
     this._layouter={getContainer:()=>({x:10,y:20,width:250,height:114})};
-    this._messageText=Object.assign(new PixiText("預覽"),{parent:{},anchor:{x:0,y:0}});
+    this._messageText=Object.assign(new PixiText("預覽"),{parent:{},anchor:{x:0,y:0},y:39});
   }
   setMessageText(source) {
     this._message=source;
@@ -1283,7 +1552,7 @@ class DirectHarvestFixture {
     host.children=[label];
   }
 }
-const fixtureTextField={AutoReplaceMultiStyleText:(field,source)=>confirmationLabel(source)};
+const fixtureTextField={AutoReplaceMultiStyleText:(field,source)=>Object.assign(confirmationLabel(source),{y:field.y})};
 ns.api.installConfirmationTextBounds({scenes:{SceneDialogCommon:CommonDialogFixture,
   SceneDialogEventAbandonedDirectHarvest:DirectHarvestFixture},ui:{parts:{TextField:fixtureTextField}},
   util:{StringUtil},consts:{components:{dialog_event_abandoned_direct_harvest:{Text3:"Text3",Text4:"Text4"}}}});
@@ -1292,6 +1561,7 @@ commonConfirm.setMessageText(farmConfirm[0][0]);
 assert(commonConfirm._messageText instanceof MultiStyleText);
 assert(commonConfirm._messageText.width<=250 && commonConfirm._messageText.height<=114);
 assert.equal(Math.round(commonConfirm._messageText.x+commonConfirm._messageText.width/2),135);
+assert.equal(commonConfirm._messageText.y,39);
 const harvestSlot={style:{wordWrapWidth:130},name:"Text4"};
 const harvestText=confirmationLabel(farmConfirm[3][0]);
 new DirectHarvestFixture().settingText(farmConfirm[3][0],textStyle(),harvestSlot,harvestText);
@@ -1349,7 +1619,7 @@ const swanUtil = { substitute: StringUtil.substitute };
 ns.api.installTextTemplates({ TEXT: swanFixture, util: { StringUtil: swanUtil } });
 const swanName = "未收录的纪念奖牌";
 const swanWin = swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE, swanName + "×12", swanName);
-assert.equal(swanWin, "恭喜！\n你投注的天鹅船赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！".replace("{0}", swanName + "×12").replace("{1}", swanName));
+assert.equal(swanWin, "恭喜！\n你投注的天鹅艇赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！".replace("{0}", swanName + "×12").replace("{1}", swanName));
 const swanTotal = swanUtil.substitute(swanFixture.EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD, "120", swanName);
 const swanSource = "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>合計<font color='#12e5e8'> {0} </font>BETで<br><font color='#fbd817'> {1} </font><font color='#ffffff'>をGET</font><br></P></TEXTFORMAT>".replace("{0}", "120").replace("{1}", swanName);
 assert.match(swanTotal, /累计投注.*120.*可获得.*未收录的纪念奖牌/u);
@@ -1467,6 +1737,7 @@ ns.state.gachaTextMode=gachaMode;
   const abilityScope=ns.getMeta(scene._texts[0]).scope;
   assert.deepEqual(Array.from(abilityScope.bounds),[248,74]);
   assert.equal(abilityScope.translate("※弱点以外ダメージダウン"),"※非弱点属性伤害降低");
+  assert.equal(abilityScope.translate("※攻撃を回避"), "※回避攻击");
 }
 
 
@@ -1537,7 +1808,7 @@ const presentSamples = [
   ["ミストレコラボ記念！探索へ行こう 2/6 達成報酬", "迷雾列车少女联动纪念！出发去探索 2/6 达成奖励"],
   ["デイリー探訪　達成報酬", "每日任务巡礼 达成奖励"],
   ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
-  ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜节！虹之升华石关卡」勋章 3 获得奖励"],
+  ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜之日！虹之升华石关卡」勋章 3 获得奖励"],
   ["ログインボーナス694日目", "登录奖励 第694天"],
   ["ミストレコラボ記念！ログインボーナス 3日目", "迷雾列车少女联动纪念！登录奖励 第3天"],
   ["新春 2027 ログインボーナス 18日目", "新春 2027登录奖励 第18天"],
@@ -1556,6 +1827,10 @@ for (const [source, expected] of presentSamples) {
   assert.equal(ns.api.sameTags(source, expected), true, source);
 }
 const stageCases = [
+  ["月曜極限任務　選ばれし者の試練", "周一极限任务　天选者的试炼"],
+  ["火曜極限任務　選ばれし者の試練", "周二极限任务　天选者的试炼"],
+  ["木曜極限任務 選ばれし者の試練", "周四极限任务　天选者的试炼"],
+  ["金曜極限任務　選ばれし者の試練", "周五极限任务　天选者的试炼"],
   ["第一部 任務1　フォス丘陵地", "第一部 任务1　芙丝丘陵"],
   ["1-1　橋の下奇襲戦", "1-1　桥下奇袭战"],
   ["第四部　討伐任務9-5", "第四部　讨伐任务9-5"],
@@ -1572,6 +1847,23 @@ const stageCases = [
   ["Lv.250  未収録の害虫", "Lv.250  未収録の害虫"],
 ];
 for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source),expected,source);
+for (const [source, expected] of [
+  ["凍てつく銀の暗殺者", "冰封的银色暗杀者"],
+  ["碧き楽園の狂信徒", "碧绿乐园的狂信徒"],
+  ["燦々たる虚像の英雄", "耀眼的虚像英雄"],
+  ["幽谷に彷徨う月の姫", "徘徊幽谷的月之公主"],
+  ["焦がれる丘園の怪物", "憧憬丘园的怪物"],
+  ["夢見る箱庭の古竜", "箱庭中做梦的古龙"],
+]) {
+  assert.equal(ns.api.transform(source), expected);
+  assert.equal(ns.api.getMissionEntry(source), expected);
+  assert.equal(catalog.ui.leaderCard.titles[source], expected);
+  assert.equal(ns.api.transform(`【封印の古代花騎士】　${source}`), `【被封印的古代花骑士】　${expected}`);
+  assert.equal(ns.api.transform(`封印の古代花騎士『${source}』`), `被封印的古代花骑士『${expected}』`);
+}
+assert.equal(ns.api.transform("VS楽園の創始者"), "挑战乐园的创始者");
+assert.equal(ns.api.translatePattern("VS封印の古代花騎士「VS暗殺者シター」をクリアする",
+  ns.state.catalog.ui.compiledMissionPatterns), "通关对战被封印的古代花骑士的关卡「VS 暗杀者西塔」");
 assert.equal(ns.api.translateStageEnemy("終焉の門番"),"終焉の門番");
 const mapSource = "断崖の水都ロータスルート";
 class MapLayer {
@@ -1581,7 +1873,7 @@ ns.api.installWrapBounds({scenedata:{SceneTrueWorldMap:{AbstractTrueWorldMapLaye
 const place = new MapLayer().addCenterAlignedText(mapSource);
 place.updateText();
 assert.equal(place.text,mapSource);
-assert.equal(ns.getMeta(place).rendered.output,"断崖水都莲藕城");
+assert.equal(ns.getMeta(place).rendered.output,"断崖水都莲花航路");
 const unknownPlace = new MapLayer().addCenterAlignedText("未知の緯度");
 assert.equal(ns.getMeta(unknownPlace).scope,undefined);
 const spoiler = Object.keys(folders.ui.json["stage-confirmations.json"].htmlEntries)[0];
@@ -1597,7 +1889,7 @@ for (const layout of [hintLayout, "event_karakuri_confirmation"]) {
   const field = dialog.getText("abilityName2");
   field.text = "3回回避するごとに、害虫弱体化";
   field.updateText();
-  assert.equal(ns.getMeta(field).rendered.output, "每闪避3次，害虫弱化");
+  assert.equal(ns.getMeta(field).rendered.output, "每回避3次，害虫弱化");
   assert.equal(ns.getMeta(field).bounds[0], layout === hintLayout ? 550 : 240);
   assert.equal(field.text, "3回回避するごとに、害虫弱体化");
   assert.equal(ns.getMeta(dialog.getText("other")).scope, undefined);

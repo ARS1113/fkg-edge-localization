@@ -140,16 +140,20 @@
     return localizedTemplates.has(source);
   }
 
-  function translateTemplateArg(value) {
+  function translateTemplateArg(value, lookup) {
     if (typeof value !== "string" || !value.trim()) return value;
     const { ui, character } = ns.state.catalog;
     const { compact, normalize, numbers, sameTags, getItemTranslation, skinTextKey, tags } = ns.api;
     const translate = (part) => {
       const key = normalize(part);
-      if (!key || ns.api.untranslatedSkinText.has(skinTextKey(key)) ||
-          ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key)) return part;
+      if (!key || ns.api.untranslatedSkinText.has(skinTextKey(key))) return part;
+      const explicit = lookup?.(key) ?? ui.templateArgEntries?.[key];
+      if (typeof explicit === "string" && numbers(key) === numbers(explicit) && sameTags(key, explicit)) {
+        return part.replace(key, () => explicit);
+      }
+      if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key)) return part;
       const normalized = compact(key.normalize("NFKC"));
-      const target = ui.templateArgEntries?.[key] ?? ui.gardenItemEntries[key] ?? ui.normalizedGardenEntries.get(normalized) ??
+      const target = ui.gardenItemEntries[key] ?? ui.normalizedGardenEntries.get(normalized) ??
         getItemTranslation(key) ?? character.nameLabels.get(normalized) ?? character.entries[key];
       return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target) ?
         part.replace(key, () => target) : part;
@@ -168,6 +172,11 @@
     const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
     const fixedNumbers = value => numbers(value.replace(/\{\d+\}/gu, ""));
     const bySource = new Map();
+    const cruiserName = key => ui.whaleEntries?.[key] ?? ui.entries[key];
+    const cruiserArguments = new Map([
+      [text.WHALE_CRUISER_DEVELOP_DIALOG, [cruiserName, ns.api.getItemTranslation]],
+      [text.WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG, [cruiserName]],
+    ]);
     const templates = Object.entries(ui.textTemplates ?? {}).map(([id, target]) =>
       [text[id], target, ui.literalSlots?.[id] ?? []]);
     for (const [source, target] of Object.entries(ui.sourceTemplates ?? {})) {
@@ -191,7 +200,8 @@
       const key = bySource.has(source) ? source : source.trimStart();
       const entry = bySource.get(key);
       if (!entry) return original.call(this, source, ...args);
-      const values = args.map((arg, index) => entry.literalSlots.includes(index) ? arg : translateTemplateArg(arg));
+      const lookups = cruiserArguments.get(key);
+      const values = args.map((arg, index) => entry.literalSlots.includes(index) ? arg : translateTemplateArg(arg, lookups?.[index]));
       // Substitute in one pass so a literal name containing $ or {n} stays intact.
       const output = entry.target.replace(/\{(\d+)\}/gu, (slot, index) =>
         Number(index) < values.length ? values[index] : slot);
@@ -204,9 +214,11 @@
       const pattern = new RegExp(keys.map(escape).join("|"), "gu");
       const localizedSlots = ui.dynamicArgumentSlots?.[id] ?? [];
       const isolatedSlots = new Set([...(ui.literalSlots?.[id] ?? []), ...localizedSlots]);
-      const translateArg = id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT" ?
-        value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line) :
-        translateTemplateArg;
+      let translateArg = translateTemplateArg;
+      if (id === "ENCOUNT_RAID_BOSS") translateArg = ns.api.translateDuration;
+      if (id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT") {
+        translateArg = value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line);
+      }
       ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
         if (ns.state.gachaTextMode() === "original") return original.apply(this, args);
         const markers = new Map();

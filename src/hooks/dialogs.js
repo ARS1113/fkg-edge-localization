@@ -32,6 +32,7 @@
     const layouts = new WeakMap();
     const monthlyLayouts = new WeakMap();
     const refresh = (dialog, batch) => {
+      if (!ns.state.fontReady || ns.state.gachaTextMode(dialog) === "original") return;
       const field = dialog._messageText;
       const frame = dialog._nowSize?.location;
       const layer = dialog._layouter;
@@ -42,6 +43,10 @@
           .replace("</P></TEXTFORMAT>", "</FONT></P></TEXTFORMAT>");
       }
       if (!field || !frame || !layer || !ns.api.translateRichItemMessage(source) || !/交換しますか？/u.test(source)) return;
+      if (field.scale && (field.scale.x !== 1 || field.scale.y !== 1)) {
+        field.scale.set(1);
+        ns.clearMeta(field, "confirmationScale");
+      }
       const input = dialog._textInputBG;
       const list = dialog.listView;
       const max = dialog.upMaxButton;
@@ -72,7 +77,9 @@
       const digits = ns.api.confirmationDigitCount(lines, dialog._maxCount ?? 0);
       const makeRow = (line, styles = rich.styles) => {
         const row = new RichText(line, styles);
-        ns.ensureMeta(row).localizedPopup = true;
+        const rowMeta = ns.ensureMeta(row);
+        rowMeta.localizedPopup = true;
+        rowMeta.confirmationLineHeight = Number(styles?.default?.fontSize ?? style.fontSize) + 4;
         return row;
       };
       const rows = lines.map((line, index) => {
@@ -354,29 +361,33 @@
 
     ns.patchProto(scenes?.SceneDialogSearchSkipResult, "modelComplete", "utility-screens:modelComplete", (original) => function (...args) {
       const result = original.apply(this, args);
-      if (!this._layouter?.visible) return result;
+      if (!this._layouter?.visible || !ns.state.fontReady || ns.state.gachaTextMode(this) === "original") return result;
       const title = this._layouter.getText("titleText");
       const times = /^【(\d+)回】探索を行い、以下の報酬を獲得しました。$/u.exec(title?.text ?? "");
       if (times) title.text = ns.api.template("searchSkipRewards", times[1]);
-      ns.api.placeUtilityText(title, 201, 124, 736, 33);
-      ns.api.placeUtilityText(this._layouter.getText("getItemText"), 680, 249, 200, 39);
+      ns.api.placeUtilityText(title, 201, 124, 736, 36);
+      ns.api.placeUtilityText(this._layouter.getText("getItemText"), 680, 249, 200, 42);
       for (const name of ["stamina", "gold", "seed"]) {
         const panel = this._layouter.getChildByName(name);
         const label = panel?.children.find((child) => child instanceof pixi.Text);
         const value = label?.children.find((child) => child instanceof pixi.Text);
         if (value) panel.addChild(value);
-        ns.api.placeUtilityText(label, 90, 24, 112, 34, "left");
-        ns.api.placeUtilityText(value, 209, 24, 108, 34, "left");
+        ns.api.placeUtilityText(label, 90, 24, 144, 38, "left");
+        const labelPad = Number(label?.style?.padding) || 0;
+        const labelWidth = label ? Math.max(0, (label.width - 2 * labelPad * label.scale.x)) : 112;
+        const valueLeft = Math.min(220, Math.round(90 + labelWidth));
+        ns.api.placeUtilityText(value, valueLeft, 24, Math.max(80, 320 - valueLeft), 38, "left");
       }
       return result;
     });
 
     ns.patchProto(game.ui?.layout?.SearchSkipResultListItemParameter, "create", "utility-screens:create", (original) => function (...args) {
       const icon = original.apply(this, args);
+      if (!ns.state.fontReady || ns.state.gachaTextMode() === "original") return icon;
       const count = icon?.children.find((child) => child instanceof pixi.Text && /^×\d+$/u.test(child.text));
       if (count) {
         const size = game.consts.ConstBook.DEFAULT_ICON_SIZE;
-        ns.api.placeUtilityText(count, 0, count.y, size, 27);
+        ns.api.placeUtilityText(count, 0, count.y, size, 32);
       }
       return icon;
     });
@@ -617,6 +628,7 @@
     if (!prototype || ns.hasPatch(prototype, "installCapacityLayout")) return;
     const layouts = new WeakMap();
     const layout = (view, initial) => {
+      if (!ns.state.fontReady || ns.state.gachaTextMode() === "original") return;
       const fields = [view._messageText, view.chargeMonyeText, view.cationText];
       const button = view._Down1Button;
       const frame = view._nowSize?.location;
@@ -624,17 +636,23 @@
       if (!layer || !frame || fields.some((field) => !field?.style || field.parent !== layer)) return;
       const paper = ns.api.exchangePaperBounds(frame, false);
       const control = ns.api.confirmationButtonBounds(button, layer, 64, 64);
-      const bottom = Math.min(control?.y ?? paper.bottom, paper.bottom) - ns.api.confirmationGap;
+      const bottom = Math.min(control?.y ?? paper.bottom, paper.bottom) - 4;
+      // The capacity layout already separates the three groups with their own row gaps.
+      const main = fields[0];
+      if (main.textStyles) main.text = ns.api.splitRichMessageRows(main.text).join("\n");
       for (const field of fields) {
         ns.api.useChineseFont(field.style, true);
-        field.style.lineHeight = Number(field.style.fontSize) + 4;
+        const fontSize = Number(field.textStyles?.default?.fontSize ?? field.style.fontSize);
+        const lineHeight = fontSize + 3;
+        field.style.lineHeight = lineHeight;
+        if (field.textStyles) ns.ensureMeta(field).confirmationLineHeight = lineHeight;
         field.dirty = true;
       }
       let apply = layouts.get(view);
-      if (initial) {
+      if (initial || !apply) {
         const limit = (view.currentAmount ?? 0) + (view._maxCount ?? 0) * (view.addCount ?? 0);
         const digits = ns.api.confirmationDigitCount(fields.map((field) => field.text), limit);
-        apply = ns.api.planConfirmationRows(fields, (paper.left + paper.right) / 2, paper.top + ns.api.confirmationGap, bottom,
+        apply = ns.api.planConfirmationRows(fields, (paper.left + paper.right) / 2, paper.top, bottom,
           paper.right - paper.left - 2 * ns.api.confirmationGap, digits);
         layouts.set(view, apply);
       }
@@ -659,11 +677,30 @@
     function fitCommon(dialog) {
       const frame = dialog._layouter?.getContainer?.("textFrame");
       const label = dialog._messageText;
-      if (frame && ns.api.fitConfirmationText(label, [frame.width - 12, frame.height - 8], dialog._message)) {
-        label.x = frame.x + (frame.width - label.width) / 2 + label.anchor.x * label.width;
-        label.y = frame.y + (frame.height - label.height) / 2 + label.anchor.y * label.height;
+      if (label?.getChildByName?.("fkg-exchange-confirmation-text")) return;
+      if (label?.textStyles && scenes?.SceneNumberChangeDialogStageOpen &&
+          dialog instanceof scenes.SceneNumberChangeDialogStageOpen) {
+        // Keep the native 24px row advance, including the space for the quantity controls.
+        ns.ensureMeta(label).confirmationLineHeight = 24;
+        label.dirty = true;
+      }
+      if (frame && label && ns.api.fitConfirmationText(label,
+        [frame.width - 12, frame.y + frame.height - label.y - 8], dialog._message, true)) {
+        label.x = frame.x + frame.width / 2 + (label.anchor.x - 0.5) * label.width;
       }
     }
+    ns.patchProto(scenes?.SceneDialogMessage, "onLayouterComplete", "confirmation-text:message", (original) => function (...args) {
+      const result = original.apply(this, args);
+      if (this.isListView || this.isScroll || !this._isCenter) return result;
+      const name = game.consts?.components?.dialog_common?.message;
+      const layer = this._layouter;
+      const label = name && layer?.getChildByName(name);
+      const frame = layer?.getContainer?.("textFrame");
+      if (frame && label && !ns.getMeta(label).localizedPopup) {
+        ns.api.fitConfirmationText(label, [frame.width - 12, frame.height - 8], this.message, true);
+      }
+      return result;
+    });
     ns.patchProto(scenes?.SceneDialogCommon, "onLayouterComplete", "confirmation-text:common", (original) => function (...args) {
       const result = original.apply(this, args);
       fitCommon(this);
@@ -709,7 +746,7 @@
       const host = name && this._layouter?.getText(name);
       const label = host?.children?.find(child => child.textStyles);
       const width = host?.style?.wordWrapWidth;
-      if (label && ns.api.fitConfirmationText(label, [Math.min(868, width), 70], label.text)) {
+      if (label && ns.api.fitConfirmationText(label, [Math.min(868, width), 70], label.text, true)) {
         label.x = (width - label.width) / 2;
       }
       return result;

@@ -132,13 +132,15 @@
 
       const layout = this._layouter;
       const frame = layout?.getContainer?.("textFrame");
-      const bounds = frame?.width > 20 && frame?.height > 20 ? [frame.width - 12, frame.height - 8, true] : undefined;
+      const fitInFrame = this._isCenter && !this.isScroll;
+      const bounds = !fitInFrame && frame?.width > 20 && frame?.height > 20
+        ? [frame.width - 12, frame.height - 8, true] : undefined;
       if (!ns.api.tags(source).length) {
         const field = layout?.getText?.(game.consts?.components?.dialog_common?.message);
         markScopedText(field, (value) => [normalized, output].includes(ns.api.normalize(value)) ? output : value, bounds);
       }
       const previous = ns.state.activeRichReward;
-      ns.state.activeRichReward = { source, output, bounds, forceRich: Boolean(roulette) };
+      ns.state.activeRichReward = { source, output, bounds };
       try {
         return original.apply(this, args);
       } finally {

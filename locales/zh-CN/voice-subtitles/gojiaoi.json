@@ -1,0 +1,235 @@
+{
+  "characterVersion": "午时葵",
+  "voices": {
+    "c/150029/fkg_winter001": {
+      "ja": "冬は特に火の用心じゃ。マッチ1本火事のもとと言うくらいだからのお。まあ、うちのすごいところはマッチ0本からでも余裕で火事が起きるところなんじゃが。",
+      "zhCN": "冬天可尤其得小心火烛啊。常言道一根火柴也能惹出火灾嘛。不过嘛，咱厉害就厉害在，哪怕零根火柴，照样能轻轻松松烧起来就是了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_winter001.mp3"
+    },
+    "c/150029/fkg_gachaget": {
+      "ja": "おぬしがうちの新しい雇い主様じゃな。スーパー霊媒師ゴジアオイ！がっつり稼がせてもらうとしよう。何？フラワーナイトとして戦ってほしい？あー、それはウチが明日も生きてたらな！",
+      "zhCN": "你就是咱的新雇主吧？超级灵媒午时葵，要大赚一笔啦。……什么？想让咱当花骑士去打仗？那就……等咱活到明天再说吧……",
+      "source": "初入手剧情复用 · character story/7918c0a6857d6b69ad99f21cd4759143.bin"
+    },
+    "c/150029/fkg_battlestart001": {
+      "ja": "うわあ",
+      "zhCN": "呜哇啊啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_battlestart001.mp3"
+    },
+    "c/150029/fkg_generalvoice001": {
+      "ja": "んあぁ……",
+      "zhCN": "唔啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_generalvoice001.mp3"
+    },
+    "c/150029/fkg_normalattack001": {
+      "ja": "んぅっ！",
+      "zhCN": "嗯唔！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_normalattack001.mp3"
+    },
+    "c/150029/fkg_generalvoice003": {
+      "ja": "なんじゃなんじゃなんなんじゃ",
+      "zhCN": "啥呀啥呀，这到底是啥啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_generalvoice003.mp3"
+    },
+    "c/150029/fkg_skillattack001": {
+      "ja": "目覚めよ我が力",
+      "zhCN": "觉醒吧，吾之力量！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_skillattack001.mp3"
+    },
+    "c/150029/fkg_generalvoice002": {
+      "ja": "おほぉっ……！",
+      "zhCN": "哦嚯……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_generalvoice002.mp3"
+    },
+    "c/150029/fkg_damage001": {
+      "ja": "ちょわーっ！",
+      "zhCN": "呜哇——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_damage001.mp3"
+    },
+    "c/150029/fkg_damagetrap001": {
+      "ja": "小癪な真似を……！",
+      "zhCN": "竟敢耍这种小把戏……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_damagetrap001.mp3"
+    },
+    "c/150029/fkg_dead001": {
+      "ja": "明日を待たずに死ぬなんて",
+      "zhCN": "居然等不到明天就要死了啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_dead001.mp3"
+    },
+    "c/150029/fkg_generalvoice004": {
+      "ja": "ふうふふ",
+      "zhCN": "呼、呵呵……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_generalvoice004.mp3"
+    },
+    "c/150029/fkg_victory001": {
+      "ja": "くぁっ、くぁっ、くぁっ！見たか、ウチの本気を！",
+      "zhCN": "嘎哈哈哈！见识到咱的真本事了吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_victory001.mp3"
+    },
+    "c/150029/fkg_bootmypagetalk001": {
+      "ja": "んあぁ……旦那が来てしまった。仕方ない。今日も労働の喜びを噛みしめるとするか。",
+      "zhCN": "唔啊……老爷到底还是来了啊。没辙，今天也只好细品一番劳动的喜悦喽……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_bootmypagetalk001.mp3"
+    },
+    "c/150029/fkg_existence001": {
+      "ja": "お、落ち着け。今のは浄化じゃ。",
+      "zhCN": "冷、冷静点！刚才那是在净化！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_existence001.mp3"
+    },
+    "c/150029/fkg_bootmypagetalk002": {
+      "ja": "にふふ言わずともわかるぞ、旦那よ。うちに会いたくて帰ってきたのじゃろ。そう照れるでない。可愛いやつめ！",
+      "zhCN": "嘻嘻……不用说咱也懂，老爷。是想见咱才回来的吧？别害臊嘛，真是个小可爱！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_bootmypagetalk002.mp3"
+    },
+    "c/150029/fkg_defeat001": {
+      "ja": "うちの手柄じゃ。",
+      "zhCN": "都是咱的功劳！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_defeat001.mp3"
+    },
+    "c/150029/fkg_bootmypagetalk003": {
+      "ja": "予定通りに来たな、旦那。そうじゃ。おぬしの到着は霊視でずばっと見抜いておったわ。嘘ではないぞ。信じなければ尻から何か生やしてやるからな。",
+      "zhCN": "果然准时来了啊，老爷。没错，你什么时候回来，咱靠灵视一眼就看穿啦！才没骗你呢，要是不信，咱就让你屁股上长出点啥玩意儿来哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_bootmypagetalk003.mp3"
+    },
+    "c/150029/fkg_finddoor001": {
+      "ja": "んあー、めんどい。追加報酬が出るなら行くんじゃが。黙ってこっそり帰っても気づかれんのではないか。",
+      "zhCN": "唔啊，好麻烦……要是有额外报酬，咱倒肯走一趟……唉，咱一声不吭悄悄溜回去，应该不会被发现吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_finddoor001.mp3"
+    },
+    "c/150029/fkg_findout001": {
+      "ja": "良いものを見つけたな。えへっ、全部ウチのものじゃ。え、そうじゃな？",
+      "zhCN": "发现好宝贝了呀！嘿嘿，全都归咱了。没错吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_findout001.mp3"
+    },
+    "c/150029/fkg_enjoyment001": {
+      "ja": "何も話すことなどない。大事なのは今そしてこれからじゃ。故にうちもおぬしのことを深く聞かぬ。おぬしもうちのことを聞くでないぞ。良いな。特に借金の話などああ、いや、してない。借金などしてないぞ。",
+      "zhCN": "没什么好说的！重要的是现在，还有往后。所以咱也不深究你的底细，你也别打听咱的过去，听见没？尤其是欠债什么的……啊、不对，没欠！咱才没欠过债呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_enjoyment001.mp3"
+    },
+    "c/150029/fkg_ptselect001": {
+      "ja": "次の仕事か。いくら出るんじゃ。",
+      "zhCN": "又有新差事啦？……给多少钱啊？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_ptselect001.mp3"
+    },
+    "c/150029/fkg_equipchange001": {
+      "ja": "もっと豪華な装備がよかったのお……",
+      "zhCN": "要是能给身更阔气的装备就好了啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_equipchange001.mp3"
+    },
+    "c/150029/fkg_enjoyment002": {
+      "ja": "ゴッさん……その呼び名を知ってしまったか……。そうじゃ。ごっさんとはうちのこと。特に大家がそう呼ぶ。ううん、しかし旦那に呼ばれるとなんだかドキドキするな。なんじゃ。おぬしも霊能力や呪術が使えるのか。",
+      "zhCN": "“阿午”……连这个外号你都晓得了啊……没错，阿午就是咱，尤其是房东老这么喊。……唔，不过让老爷这么一叫，心里怪扑通直跳的……怎么，难道你也会使灵力还是咒术不成？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_enjoyment002.mp3"
+    },
+    "c/150029/fkg_charalevelup001": {
+      "ja": "上がれ～、給料～！",
+      "zhCN": "涨上去吧——薪水——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_charalevelup001.mp3"
+    },
+    "c/150029/fkg_evolut001": {
+      "ja": "見たか旦那。成長したぞ。おい。どこ見ておる。パイか。パイじゃな。スケベめ。",
+      "zhCN": "瞧见没，老爷，咱成长啦！喂，你往哪儿瞄呢？看胸吗？是在看胸吧？大色鬼！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_evolut001.mp3"
+    },
+    "c/150029/fkg_mypagetalk001": {
+      "ja": "大家のやつめ、また家賃の催促に来よってからに。い、じゃが、今のウチに怖いものはない！フラワーナイトは正規雇用で死ぬまで安泰じゃからな！くぁっ、くぁっ、くぁっ！",
+      "zhCN": "房东那家伙，又跑来催房租了……啧，不过，眼下的咱才不怕他呢！花骑士可是正式编制，管保咱安稳到死啊！嘎哈哈哈！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_mypagetalk001.mp3"
+    },
+    "c/150029/fkg_enjoyment003": {
+      "ja": "ドキドキ、ドキドキ……はっ！だ、旦那……や、やめい！そんな顔でうちを見つめるでない。恥ずかしいではないか。婚前の男女がそんなに見つめ合うものではないぞ。",
+      "zhCN": "扑通扑通、扑通扑通……唔！老、老爷……别、别这样！别拿那种眼神盯着咱看啊！怪、怪不好意思的……！还没成亲的男女，哪能这么直勾勾地对望啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_enjoyment003.mp3"
+    },
+    "c/150029/fkg_mypagetalk002": {
+      "ja": "おお、うちの溢れる才能は賢人様のおかげだったのじゃな。道理で昔から天才すぎると思っておったんじゃ。凡人から理解されぬ辛さも天才ゆえの宿命だったんじゃのお！",
+      "zhCN": "哦哦，原来咱这一身藏不住的才华，全托了贤者大人的福啊！难怪咱打小就觉得自己天才过头了！不被凡夫俗子理解的苦楚，也是天才的宿命啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_mypagetalk002.mp3"
+    },
+    "c/150029/fkg_mypagetalk003": {
+      "ja": "うちが来たからには火の用心するんじゃぞ旦那。なぜかうちは昔から火難の相が出ているようでな。これまでに何回も住んでる場所が燃えてなくなってきたんじゃ。今生きてるのが不思議なくらいにな。",
+      "zhCN": "既然咱来了，老爷你可得时刻小心火烛啊。不知为啥，咱打小就带火难之相，以前住过的地方已经不知烧没多少回啦。……呵呵，眼下咱还能喘气活着，自己都觉得不可思议呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_mypagetalk003.mp3"
+    },
+    "c/150029/fkg_mypageignore": {
+      "ja": "んあー……日向ぼっこ、日向ぼっこ……ぼっこぼっこの、ぼっかぽっかー……",
+      "zhCN": "唔啊……晒太阳呀晒太阳……暖呼呼呀暖洋洋……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_mypageignore.mp3"
+    },
+    "c/150029/fkg_present001": {
+      "ja": "報酬とは別に贈り物とは殊勝な雇い主様じゃ！もしかしてうちに惚れておるのか？くぁっくぁっくぁっ！苦しゅうない！もっと貢ぐが良いぞ。",
+      "zhCN": "报酬之外还另送礼物，真是个懂事的雇主大人嘛！莫非你迷上咱啦？嘎哈哈哈！干得好，往后尽管多给咱进贡便是！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_present001.mp3"
+    },
+    "c/150029/fkg_present002": {
+      "ja": "ドキッ！あ、いかん、ときめいてしまった。一瞬じゃがドキがムネムネしてしまったぞ。どう責任を取ってくれるつもりなんじゃ。",
+      "zhCN": "扑通！啊、不妙，心动了……虽说只有一刹那，咱居然扑通得胸口都酥麻啦……！你说你打算怎么负责啊？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_present002.mp3"
+    },
+    "c/150029/fkg_stagestart001": {
+      "ja": "誰かー、おんぶー！",
+      "zhCN": "来个人啊——背咱走啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_stagestart001.mp3"
+    },
+    "c/150029/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_title001.mp3"
+    },
+    "c/150029/fkg_loginbonus": {
+      "ja": "うちは何ももらってなどいないぞ。騎士団上層部から褒美など決してああ、やめい。それはうちのものじゃ。返せ。返せ。",
+      "zhCN": "咱、咱可啥都没收到啊！绝没从骑士团上层领过什么赏赐……！啊啊，住手！那是咱的东西！还来！还回来——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_loginbonus.mp3"
+    },
+    "c/150029/fkg_newyear001": {
+      "ja": "年が明けてしまったな。それでもうちは生きていた。不幸なのかめでたいのかよくわからんがとりあえずもらえるものはもらっておこう。そ。お年玉じゃな。旦那。はようよこせ！",
+      "zhCN": "一年又过去啦，结果咱还是活下来了……真搞不清这算倒霉还是可喜可贺，总之能拿的东西先收着再说！……没错，就是压岁钱啦！老爷，快给咱掏出来吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_newyear001.mp3"
+    },
+    "c/150029/fkg_valentine001": {
+      "ja": "良いか。巷では3倍というがお返しは10倍でも100倍でも構わんのじゃぞ。うちのバレンタインチョコにはそれだけの価値があるからな。心して食すが良いぞ！くぁっ、くぁっ、くぁっ！",
+      "zhCN": "听好了啊？虽说坊间都讲回礼要三倍，可你回个十倍、一百倍咱也照样不介意哦？咱的情人节巧克力就值这个价！给我怀着敬畏之心好好品尝吧！嘎哈哈哈！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_valentine001.mp3"
+    },
+    "c/150029/fkg_whiteday001": {
+      "ja": "ど、ドキドキ……。まさかこんなガチめのお返しをされるとは。お主はうちの乙女心をどうしたいんだ。こんなものをもらってはもう一緒に住むしかないぞ。",
+      "zhCN": "扑、扑通扑通……真没料到你会回这么认真的礼啊……你、你把咱一颗少女心撩拨成这样，到底想怎样嘛！？收下这种礼物……咱可就只能搬过去跟你一块儿住喽……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_whiteday001.mp3"
+    },
+    "c/150029/fkg_spring001": {
+      "ja": "花見か。もちろん参加するぞ。タダで飲み食いし放題じゃからな。これがうちの分の弁当じゃな。よしよこせ。ウチが運……うわあああーっ！え？え？ああ……ああああーっ！ウチの、ウチの弁当がー！",
+      "zhCN": "赏花啊！咱当然参加！毕竟能白吃白喝个够嘛！这就是咱那份便当吧？嘿嘿，拿来吧！让咱端……呜哇啊啊啊——！哎、哎呀……呃？……啊……啊啊啊啊——！咱的、咱的便当啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_spring001.mp3"
+    },
+    "c/150029/fkg_tanabata001": {
+      "ja": "タダで人の願いを叶えてくれるとは気前の良い話じゃ。当然うちも書いたぞ。騎士団をクビにならんようにとな。織姫と彦星にそんなことができるかはわからんがこれでクビになったら責任転嫁はできるからな。",
+      "zhCN": "白白替人实现愿望，这事儿可真够阔气的。咱自然也写了许愿签！写的是“可千万别被骑士团炒鱿鱼”。虽说不知织女和牛郎管不管得了这档子事，但真要是被开除了，起码能把锅甩给他们嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_tanabata001.mp3"
+    },
+    "c/150029/fkg_summer001": {
+      "ja": "夏は何もしないに限る。動いても疲れるだけさ。えっ？邪魔？冷たい廊下に寝そべってるだけなのに。うう、無理じゃ動けん。うわ、ああ、引きずるな。乳首が乳首がこすれる。",
+      "zhCN": "夏天就该啥也不干……呼啊，动弹起来只会累着自己嘛。……啥？挡道了？咱不过是在凉快的走廊上趴着歇会儿罢了……呜呜，不行啦，动不了啦……呜哇、啊啊啊——！别拖着咱走啊！乳头、乳头都要磨破啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_summer001.mp3"
+    },
+    "c/150029/fkg_tsukimi001": {
+      "ja": "おお、餅じゃ、団子じゃ。遠慮なくいただくぞ。騎士団に入って良かったのはこういう行事をタダで楽しめるとこじゃな！うへへっ……むしゃ、うま……んぐっ、んぐんぐんぐっ……！",
+      "zhCN": "哦哦，是年糕和团子！那咱就不客气啦！加入骑士团最划算的一点，就是能白蹭这种节庆活动吃吃喝喝呀！唔嘿嘿，真香……唔咕、唔咕……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_tsukimi001.mp3"
+    },
+    "c/150029/fkg_autumn001": {
+      "ja": "旦那、何を食べてるんじゃ。あ、焼き芋か。ちと焦げ臭いのが難点じゃがへへ、うまそうじゃな。じーっ……おお、半分くれるのか。なんじゃなんじゃ。何も言っておらんのに。",
+      "zhCN": "老爷，你在吃啥呢？啊，烤红薯啊。虽说有点焦糊味美中不足……嘿嘿，瞧着倒挺香的嘛……盯——……哦哦，要分咱一半吗！？啥呀啥呀，咱明明啥也没说呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_autumn001.mp3"
+    },
+    "c/150029/fkg_halloween001": {
+      "ja": "ハロウィンは好かん！霊的なものを前向きに受け入れるから霊媒師としてのうちの商売が上がったりなんじゃ。菓子をたかる子供たちを退治しろという仕事でもあれば喜んで引き受けるんじゃがのう。",
+      "zhCN": "咱可讨厌万圣节了！大伙儿把鬼神灵异当好事一样往家里迎，害得咱这灵媒的买卖彻底黄了！要是有“去退治那帮缠人讨糖的小鬼头”这种委托，咱倒很乐意接手啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_halloween001.mp3"
+    },
+    "c/150029/fkg_holychristmas001": {
+      "ja": "うちと2人きりでクリスマスディナー？くぁっ、くぁっ、くぁっ！旦那も冗談がうまくなったのう。じゃが騙されんぞ。ん。お、本当に。う。嘘ではないのか。う。そ。そんな。ドキドキ。バクバク。",
+      "zhCN": "跟咱两个人单独吃圣诞大餐？嘎哈哈哈！老爷你也越来越会开玩笑了！不过，休想骗到咱！……嗯？真、真的吗？没、没骗咱吧……？这、这……心脏扑通扑通、砰砰直跳啊……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_holychristmas001.mp3"
+    }
+  }
+}

@@ -213,8 +213,9 @@
         return original.apply(this, args);
       }
       const styleId = style?.styleID;
+      const scope = meta.scope;
       if (args[0] && previous && previous.source === source && previous.revision === ns.state.revision &&
-          previous.gachaMode === gachaMode &&
+          previous.gachaMode === gachaMode && previous.fontReady === ns.state.fontReady &&
           previous.style === style && previous.styleId === styleId && !this.dirty) {
         return;
       }
@@ -226,7 +227,6 @@
       const ability = rich && !literal && scene === undefined ? ns.api.translateRichText(source, this.textStyles) : source;
       const skinText = meta.skin;
       const skin = skinText?.source === source ? skinText.translate(ns.state.catalog?.ui.skinShop, source) : undefined;
-      const scope = meta.scope;
       const bounds = scope?.bounds ?? (skill !== undefined ? skillField.bounds : whaleBounds) ?? meta.bounds;
       const template = ns.api.isTemplateOutput(source);
       const fittedOutput = fitted?.source === source ? fitted.output : undefined;
@@ -237,12 +237,13 @@
             ns.api.transform(source, false, (meta.bookProfile !== undefined), meta.garden === true, gachaMode ?? null));
       if (typeof output !== 'string' || (bounds && !output.trim())) output = source;
       const convertedFont = scene === undefined && !literal &&
-        (ns.api.usesConvertedFont(style, source) || meta.convertedRichText === source);
+        ((rich && this.textStyles?.default?.fontFamily === ns.api.chineseFont) ||
+          ns.api.usesConvertedFont(style, source) || meta.convertedRichText === source);
       const local = ns.state.fontReady !== false && (convertedFont || template || output !== source || scene === true || (meta.statTitle !== undefined) || meta.localizedPopup === true ||
         (!literal && source.trimStart().startsWith("防御力") && ns.api.statLine.test(ns.api.normalize(source))));
       if (previous?.output !== output || previous?.local !== local || previous?.style !== style ||
           previous?.styleId !== styleId) this.dirty = true;
-      meta.rendered = { source, output, local, revision: ns.state.revision, gachaMode, style, styleId };
+      meta.rendered = { source, output, local, revision: ns.state.revision, gachaMode, fontReady: ns.state.fontReady, style, styleId };
 
       if ((!local && !whaleBounds && skin !== source) || !style?.clone || ns.state.fontReady === false) {
         delete meta.padding;
@@ -254,7 +255,18 @@
         }
         return original.apply(this, args);
       }
+      if (meta.titleScale && this.scale) {
+        this.scale.x = meta.titleScale[0];
+        this.scale.y = meta.titleScale[1];
+        delete meta.titleScale;
+      }
+      if (meta.clampedTitle && output !== source && this._width > 0 && this.scale) {
+        // PIXI keeps an assigned width when the texture changes, stretching the new glyphs.
+        this._width = 0;
+        this.scale.x = Math.sign(this.scale.x || 1) * Math.abs(this.scale.y);
+      }
       const chineseStyle = local ? ns.api.useChineseFont(style.clone(), scene) : style.clone();
+      if (meta.baseFontSize > 0) chineseStyle.fontSize = meta.baseFontSize;
       if (scope?.fontSize) {
         chineseStyle.fontSize = scope.fontSize;
         chineseStyle.lineHeight = scope.fontSize + 3;
@@ -264,7 +276,7 @@
         chineseStyle.textBaseline = "alphabetic";
         chineseStyle.lineHeight = 0;
       }
-      const descriptionWidth = meta.wrapWidth;
+      const descriptionWidth = meta.confirmationWrapWidth ?? meta.wrapWidth;
       if (descriptionWidth !== undefined) {
         chineseStyle.wordWrap = true;
         chineseStyle.breakWords = true;
@@ -279,8 +291,19 @@
       if (fixedWidth) {
         chineseStyle.wordWrap = true;
         chineseStyle.breakWords = true;
-        chineseStyle.wordWrapWidth = style.wordWrapWidth > 0 ? Math.min(style.wordWrapWidth, fixedWidth) : fixedWidth;
+        chineseStyle.wordWrapWidth = meta.confirmationWrapWidth ??
+          (style.wordWrapWidth > 0 ? Math.min(style.wordWrapWidth, fixedWidth) : fixedWidth);
         meta.wrapAbility = true;
+      }
+      if (rich && meta.confirmationWrapWidth !== undefined) meta.wrapAbility = true;
+      if (rich && meta.confirmationLineHeight > 0) {
+        const sample = this.textStyles?.default ?? chineseStyle;
+        const fontString = typeof this.getFontString === "function" ? this.getFontString(sample) : chineseStyle.toFontString();
+        const font = window.PIXI?.TextMetrics?.measureFont(fontString);
+        if (font?.fontSize) {
+          // MultiStyleText adds (this.style.lineHeight - this.style.fontSize) to each line's ascent.
+          chineseStyle.lineHeight = chineseStyle.fontSize + meta.confirmationLineHeight - font.fontSize;
+        }
       }
       const minimum = Math.max(6, Math.ceil(Number(style.fontSize) / 4) || 0);
       if (rich && typeof this.getDropShadowPadding === "function") {
@@ -309,7 +332,17 @@
       this._text = output;
       this._style = chineseStyle;
       try {
-        return ns.api.withOriginalFontMetrics(style, chineseStyle, () => original.apply(this, args));
+        const result = ns.api.withOriginalFontMetrics(style, chineseStyle, () => original.apply(this, args));
+        if (meta.clampedTitle && !rich && bounds?.[0] > 0 && this.scale) {
+          const renderedWidth = this.texture?.orig?.width ?? 0;
+          if (renderedWidth > bounds[0]) {
+            const factor = bounds[0] / renderedWidth;
+            meta.titleScale = [this.scale.x, this.scale.y];
+            this.scale.x *= factor;
+            this.scale.y *= factor;
+          }
+        }
+        return result;
       } finally {
         this._text = source;
         this._style = style;
@@ -325,7 +358,9 @@
     label.updateText(false);
     const size = label.texture?.orig;
     if (size?.width > 0 && size.height > 0) {
-      label.scale.set(Math.min(1, (bounds[0] - 1) / size.width, bounds[1] / size.height));
+      const pad = Math.min(ns.getMeta(label).padding?.rich ?? 0, Math.max(0, (size.height - 8) / 2));
+      const logicalHeight = Math.max(1, size.height - 2 * pad);
+      label.scale.set(Math.min(1, (bounds[0] - 1) / size.width, bounds[1] / logicalHeight));
     }
   }
 

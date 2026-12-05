@@ -94,7 +94,7 @@
     "ORGANIZATION_RESTRICTION_STAGE_NG_TEXT": "<FONT SIZE=\"18\" COLOR=\"#ffff00\">无法出击</FONT><FONT COLOR=\"#ffffff\">的角色在队伍中。</FONT>",
     "CHARACTER_QUEST_CONFIRM_ALL_CLEAR": "将批量视为已完成尚未通关的角色任务。\n\n<font color='#0000ff'>※一次最多批量完成{0}项。</font>",
     "COMPENSATION_GACHAPURCHASE_MESSAGE": "<textformat leftMargin='5' rightMargin='5' leading='-2' embedFonts='0'><p align='center'><font size='28'>每1日1次抽卡<br>参与活动进行中<br>活动期间<br>截至{0}<br>每1日1次抽卡　已使用<font color='#ff7e00'>{1}次</font></font></p></textformat>",
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NZNAVI_AGGREGATE": "<P ALIGN=\"LEFT\"><FONT SIZE=\"14\"><font color='#301C00'>正在统计天鹅船赛事的<br>关注度，请稍候♪<br></font></P>",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NZNAVI_AGGREGATE": "<P ALIGN=\"LEFT\"><FONT SIZE=\"14\"><font color='#301C00'>正在统计天鹅艇赛事的<br>关注度，请稍候♪<br></font></P>",
     "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_CAUTION_MESSAGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">※1次最多可批量消耗100倍。<br>※通关奖励数量将按消耗的强化精灵召唤钥匙数量<br>等比例增加。</font></P></TEXTFORMAT>",
     "BREED_COSTUME_LIST_DIALOG_TEXT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"0\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"15\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">娜艾的成长等级达到 9 时可查看预览。<br>成长等级达到 14 时，活动结束后可从各种娜艾中<br>选择 1 名领取。<br><FONT SIZE=\"15\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\"  COLOR=\"#ff0000\" >※[娜艾的谢礼]按活动结束时的属性发放。</FONT></P></TEXTFORMAT>",
     "NOTIFICATION_TOTAL_COLLECTED_EVENT_ITEMS": "{0}的累计获得量已达到{1}。\n恭喜！\n请到礼物箱领取奖励。",
@@ -142,7 +142,7 @@
     "KNIGHT_PARTY_HAS_NO_NONE_ATTRIBUTE": "队伍中没有无属性的角色",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>要为「{1}」投注 {2} 吗？<br><br><br>{3} 持有量 {4} → {5}</P></TEXTFORMAT>",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已为「{0}」投注 {1}<br>开赛时间：{2}<br>请等待比赛开始。</P></TEXTFORMAT>",
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE": "恭喜！\n你投注的天鹅船赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！",
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE": "恭喜！\n你投注的天鹅艇赢了。\n获得了『{0}』！\n快用获得的『{1}』\n兑换道具吧！",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>累计投注<font color='#12e5e8'> {0} </font>可获得<br><font color='#fbd817'> {1} </font><font color='#ffffff'></font><br></P></TEXTFORMAT>",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_TOTALBET_REWARD_MESSAGE": "恭喜！\n今天的累计投注已达到参与奖门槛。\n下列道具已发放，\n请到礼物箱查收。",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NO_BET": "投注时间已截止，\n本次未能投注。",
@@ -253,19 +253,19 @@
       "エラーが発生しました": "发生了错误"
     },
     "NUMBER_CHANGE_STAGE_OPEN_MANU_DIALOG": {
-      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※1度にまとめて消費できる量は10倍までとなります": "※1 次最多可批量消耗 10 倍",
       "※アイテムは直接付与されます": "※道具将直接发放"
     },
     "NUMBER_CHANGE_STAGE_OPEN_OKITA_DIALOG": {
-      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※1度にまとめて消費できる量は10倍までとなります": "※1 次最多可批量消耗 10 倍",
       "※アイテムは直接付与されます": "※道具将直接发放"
     },
     "NUMBER_CHANGE_STAGE_OPEN_GOLD_DIALOG": {
-      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※1度にまとめて消費できる量は10倍までとなります": "※1 次最多可批量消耗 10 倍",
       "※アイテムは直接付与されます": "※道具将直接发放"
     },
     "NUMBER_CHANGE_STAGE_OPEN_EXP_DIALOG": {
-      "※1度にまとめて消費できる量は10倍までとなります": "※一次最多可批量消耗 10 倍",
+      "※1度にまとめて消費できる量は10倍までとなります": "※1 次最多可批量消耗 10 倍",
       "※アイテムは直接付与されます": "※道具将直接发放"
     },
     "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": {
@@ -277,7 +277,7 @@
     },
     "GACHA_CONFIRM_TICKET_EXCHANGE_MESSAGE": {
       "を獲得しました": "已获得",
-      "交換所で好きなキャラクターと交換しましょう！": "前往兑换所兑换喜欢的角色吧！"
+      "交換所で好きなキャラクターと交換しましょう！": "前往交换所兑换喜欢的角色吧！"
     },
     "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": {
       "では強化霊マニュ100才、強化霊マニュ20才×2を獲得できます": "可获得强化灵玛纽100岁、强化灵玛纽20岁×2"
@@ -398,6 +398,7 @@
     "国家別花びら": "各国花瓣"
   },
   "dynamicArgumentSlots": {
+    "ENCOUNT_RAID_BOSS": [4],
     "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [0, 1],
     "BOX_GACHA_NOTICE_MESSAGE_75": [
       0
