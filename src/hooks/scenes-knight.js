@@ -248,6 +248,33 @@
     return typeof label !== "string" || !ns.api.characterNames.has(ns.api.normalize(label));
   }
 
+  function localizeEquipmentSetRow(row, bounds, title = false) {
+    const label = row?.multiStyleText;
+    const source = row?.originalText;
+    if (!label?.textStyles || typeof source !== "string" || !ns.state.fontReady ||
+        ns.state.gachaTextMode() === "original") return false;
+    const [, body, count] = /^(.*?)(?:[ \u3000]+\((\d+)個\))?$/u.exec(source.trim()) ?? [];
+    const entries = ns.state.catalog?.ui.scopedEntries;
+    let translated = entries?.[title ? "equipmentSetTitles" : "equipmentSetEffects"]?.[body];
+    if (!translated) return false;
+
+    // Keep the native keyword tag so its color and help link survive localization.
+    for (const [, tag, keyword] of label.text.matchAll(/<(id\d+)>([^<>]+)<\/\1>/gu)) {
+      const aliases = ns.state.catalog.character.keywords?.[ns.api.abilityKey(keyword)] ?? [];
+      const word = [keyword === "無効化" ? "无效化" : ns.api.transform(keyword), ...aliases]
+        .find(candidate => candidate && translated.includes(candidate));
+      if (word) translated = translated.replace(word, () => `<${tag}>${word}</${tag}>`);
+    }
+    translated = translated.replace(/【([^】]+)】/gu, "<other>$1</other>");
+    const requirement = count && ns.api.template("equipmentSetRequirement", count);
+    if (requirement) translated += " " + requirement;
+    label.styles = Object.fromEntries(Object.entries(label.textStyles).map(([key, style]) =>
+      [key, ns.api.useChineseFont({ ...style })]));
+    label.text = source.match(/^[ \u3000]*/u)[0] + translated;
+    fitLocalizedAbility(label, bounds, true);
+    return true;
+  }
+
   function installPartyAbilityRows(game) {
     const knight = game?.scenedata?.SceneKnight;
     const ability = knight?.KnightPartyDetailAbilityListItemBase;
@@ -291,10 +318,40 @@
       });
     }
 
+    const setComponents = game?.consts?.components?.equip_set_effect_popup_v2;
+    ns.patchProto(game?.scenedata?.EquipSetEffectPopup2, "spriteSheetComplete", "equipment-set-effect", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const row = this._frame?.children?.find(child => child.multiStyleText);
+      const count = this._layouter?.getSprite(setComponents?.SuffixText1);
+      const suffix = this._layouter?.getSprite(setComponents?.SuffixText2);
+      if (localizeEquipmentSetRow(row, [290, 28, true], true) && count && suffix) {
+        count.x = row.x + row.multiStyleText.width + 5;
+        suffix.x = count.x + count.width;
+      }
+      const details = this._layouter?.getSprite(setComponents?.AbilityFrame);
+      for (const detail of details?.children ?? []) {
+        localizeEquipmentSetRow(detail, [390, 28, true]);
+      }
+      return result;
+    });
+
     const setEffect = game?.scenedata?.EquipSetEffectPopup2v2;
     ns.patchProto(setEffect, "spriteSheetComplete", "party-set-effect", (original) => function (...args) {
       const result = original.apply(this, args);
       const row = this._frame?.children?.find(child => child.multiStyleText);
+      if (!row) return result;
+      const count = this._layouter?.getText(setComponents?.SuffixText1);
+      const suffix = this._layouter?.getText(setComponents?.SuffixText2);
+      const x = (this._frame.x || 0) + (row.x || 0);
+      const available = (this.parent?.texture?.orig?.width ?? bounds[0]) - x -
+        (count?.width ?? 0) - (suffix?.width ?? 0) - 12;
+      if (localizeEquipmentSetRow(row, [Math.max(40, available), bounds[1], true])) {
+        if (count && suffix) {
+          count.x = x + row.multiStyleText.width + 6;
+          suffix.x = count.x + count.width;
+        }
+        return result;
+      }
       const translation = ns.api.translatePartyAbilityText(row?.originalText);
       if (!translation) return result;
 
@@ -303,12 +360,6 @@
         setEffect: { fill: "#00FF00" } };
       label.text = row.originalText.match(/^[ \u3000]*/u)[0] +
         translation.replace(/【([^】]+)】/gu, "<setEffect>$1</setEffect>");
-      const components = game.consts?.components?.equip_set_effect_popup_v2;
-      const count = this._layouter?.getText(components?.SuffixText1);
-      const suffix = this._layouter?.getText(components?.SuffixText2);
-      const x = (this._frame.x || 0) + (row.x || 0);
-      const available = (this.parent?.texture?.orig?.width ?? bounds[0]) - x -
-        (count?.width ?? 0) - (suffix?.width ?? 0) - 12;
       fitLocalizedAbility(label, [Math.max(40, available), this.parent?.texture?.orig?.height ?? bounds[1]], true);
       if (count && suffix) {
         count.x = x + label.width + 6;
@@ -345,6 +396,11 @@
           if (active.localized) {
             const field = (this._layouter ?? this).getText?.(fieldName);
             const child = field?.children?.find(text => text.textStyles);
+            if (isWhale && child) {
+              // Match the native single-line height and baseline against the rate label.
+              ns.ensureMeta(child).confirmationLineHeight = Number(child.textStyles?.default?.fontSize) || 13;
+              child.y = 4;
+            }
             fitLocalizedAbility(child, bounds);
           }
           return result;

@@ -46,7 +46,7 @@
     "dmmUnlimited": "购买期限：不限",
     "dmmRemaining": "剩余 {0} 次",
     "dmmExpiration": "付费华灵石自购买之日起\n{0} 天内有效",
-    "searchSkipRewards": "已探索 {0} 次，获得以下奖励。",
+    "searchSkipRewards": "【{0}次】完成探索，获得以下奖励。",
     "raidFullRecovery": "消耗 {0} 个华灵石，完全恢复突袭点数？",
     "flowerGemsBalance": "华灵石余额",
     "paidFlowerGemsLabel": "付费华灵石",

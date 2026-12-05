@@ -24,7 +24,45 @@
   }
 
   function installMaterialStorage(game) {
-    ns.patchProto(game?.scenedata?.SceneKnight?.RightSpaceEquipMaterial, "setItemDescriptionText", "material-storage:setItemDescriptionText", (original) => function (source) {
+    const knight = game?.scenedata?.SceneKnight;
+    const nameField = game?.consts?.components?.knight_detail_ref?.Name;
+    const titleScope = { translate(source) {
+      const name = ns.api.normalize(source);
+      const translated = ns.api.getItemTranslation(name);
+      if (translated && ns.api.sameTags(name, translated) && ns.api.numbers(name) === ns.api.numbers(translated)) {
+        return source.match(/^\s*/u)[0] + translated + source.match(/\s*$/u)[0];
+      }
+      return ns.api.isExplicitCharacterText(source) ? ns.api.transform(source) : source;
+    } };
+    const prepareDetailTitle = (detail, material) => {
+      const field = detail.getText(nameField);
+      if (!field) return;
+      const meta = ns.ensureMeta(field);
+      if (material) {
+        delete meta.entity;
+        meta.scope = titleScope;
+      } else {
+        meta.entity = "character";
+        if (meta.scope === titleScope) delete meta.scope;
+      }
+      meta.clampedTitle = true;
+      const baseFontSize = Number.parseFloat(detail.txtSingleLineNameFontSize) || Number.parseFloat(field.style?.fontSize);
+      if (baseFontSize > 0) meta.baseFontSize = baseFontSize;
+      field.dirty = true;
+    };
+    if (nameField) {
+      ns.patchProto(knight?.KnightDetailMaterial, "setCharacterNameText", "material-detail:title", (original) => function (...args) {
+        // Install the material lookup before the shared name setter measures the title.
+        prepareDetailTitle(this, true);
+        return original.apply(this, args);
+      });
+      ns.patchProto(knight?.KnightDetailStatus, "setCharacterNameText", "character-detail:title", (original) => function (...args) {
+        // Restore character entity protection when a shared Layouter switches back from a material detail.
+        prepareDetailTitle(this, false);
+        return original.apply(this, args);
+      });
+    }
+    ns.patchProto(knight?.RightSpaceEquipMaterial, "setItemDescriptionText", "material-storage:setItemDescriptionText", (original) => function (source) {
       const item = this.localData?.thisMasterItemData;
       // The character-material branch leaves the description empty for some categories.
       if (typeof source !== "string" || !source.trim()) {
@@ -70,6 +108,27 @@
       return ns.api.transform(description, false) !== description ? description : original.call(this, source, ...args);
     });
     const exchange = game.scenedata.SceneExchange;
+    ns.patchProto(exchange.ExchangeItemInfo, "show", "exchange-item-details:show", (original) => function (...args) {
+      const field = this._description;
+      if (field) {
+        const item = exchange.Exchange.instance.selectData;
+        const translate = (source) => {
+          const name = item?.name;
+          if (!name || ns.api.transform(name, false, false, false, null) === name) return source;
+          // The game may have wrapped the Japanese text before the Chinese font finished loading.
+          const raw = item.itemDescription && game.util.StringUtil.conversionString(item.itemDescription);
+          const description = raw && ns.api.compact(source) === ns.api.compact(raw) ? raw : source;
+          const key = ns.api.normalize(description);
+          const scoped = ns.state.catalog?.ui.scopedEntries?.exchangeItemDetails?.[key];
+          if (scoped !== undefined) return scoped;
+          const translated = ns.api.transform(description, false);
+          return translated === description ? source : translated;
+        };
+        ns.ensureMeta(field).scope = { translate };
+        field.dirty = true;
+      }
+      return original.apply(this, args);
+    });
     for (const [detail, bounds] of [
       [exchange.ExchangeCharaSideDetail, [295, 120]],
       [exchange.ExchangeEquipSideDetail, [294, 160]],

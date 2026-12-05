@@ -41,6 +41,12 @@
       ns.state.catalog.flowerMemory.normalizedText.get(ns.api.compact(source.normalize("NFKC")));
   }
 
+  function retainEquipmentPowerIconIndent(source, output) {
+    // These three original spaces reserve 1.5 em for the world-power icon.
+    return source !== output && source.startsWith("   [自身]攻撃属性追加：") ?
+      output.replace(/^ {3}/u, "\u2002\u2002\u2002") : output;
+  }
+
   function getGachaEntry(source) {
     const entries = ns.state.catalog.ui.gacha?.entries;
     return entries && Object.hasOwn(entries, source) ? entries[source] :
@@ -112,7 +118,8 @@
           (rules === ns.state.catalog.ui.compiledItemRichPatterns ?
             ns.state.catalog.ui.htmlEntries[key] ?? ns.state.catalog.ui.gardenItemEntries[key] ?? ns.state.catalog.ui.entries[key] : undefined) ??
           (rules === ns.state.catalog.ui.compiledWhalePatterns ?
-            ns.state.catalog.ui.entries[key] ?? ns.state.catalog.ui.normalizedEntries.get(ns.api.compact(key.normalize("NFKC"))) : undefined) ??
+            ns.state.catalog.ui.whaleEntries?.[key] ?? ns.state.catalog.ui.entries[key] ??
+              ns.state.catalog.ui.normalizedEntries.get(ns.api.compact(key.normalize("NFKC"))) : undefined) ??
           ns.state.catalog.character.normalizedEntries.get(ns.api.compact(capture.normalize("NFKC")));
         return format(typeof knownCapture === "string" && ns.api.numbers(capture) === ns.api.numbers(knownCapture) &&
           ns.api.sameTags(capture, knownCapture) ? knownCapture : capture);
@@ -196,12 +203,16 @@
 
   const timeUnits = { 日: 'timeDay', 時間: 'timeHour', 時: 'timeHour', 分: 'timeMinute', 秒: 'timeSecond' };
 
+  function translateDuration(duration) {
+    return duration.replace(/([0-9０-９]+)[ 　]*(日|時間|時|分|秒)[ 　]*/gu,
+      (_, amount, unit) => amount + (ns.api.template(timeUnits[unit]) ?? unit));
+  }
+
   function translateEventCountdown(source) {
     const countdown = /^あと[ 　]*((?:[0-9０-９]+[ 　]*(?:日|時間|時|分|秒)[ 　]*)+)(?:([0-9０-９]{1,2}[/／][0-9０-９]{1,2})[ 　]*(メンテナンスまで|に勲章報酬リセット))?$/u.exec(source);
     if (!countdown) return undefined;
     const [, duration, date, end] = countdown;
-    const remaining = duration.replace(/([0-9０-９]+)[ 　]*(日|時間|時|分|秒)[ 　]*/gu,
-      (_, amount, unit) => amount + (ns.api.template(timeUnits[unit]) ?? unit));
+    const remaining = translateDuration(duration);
     const resetDate = end === "に勲章報酬リセット" && /^13\/0?1$/u.test(date.normalize("NFKC")) ? "1/1" : date;
     const notice = !date ? "" : end === "メンテナンスまで" ? ns.api.template("countdownMaintenance", date) : ns.api.template("countdownMedalReset", resetDate);
     const prefix = ns.api.template('countdownPrefix');
@@ -254,6 +265,21 @@
     const getKnown = (key) => ns.state.catalog.ui.staticTextTemplates?.[key] ?? ns.api.characterNames.get(key) ?? ns.state.catalog.character.normalizedEntries.get(ns.api.compact(key.normalize('NFKC'))) ??
       (Object.hasOwn(character.entries, key) ? character.entries[key] :
       Object.hasOwn(entries, key) ? entries[key] : ns.state.catalog.ui.normalizedEntries.get(ns.api.compact(key.normalize("NFKC"))));
+    const setNote = source.indexOf("\n\nセット効果を持つ装備");
+    if (setNote !== -1 && source.startsWith("[自身]攻撃属性追加：")) {
+      const note = getKnown(source.slice(setNote + 2));
+      if (note) return retainEquipmentPowerIconIndent(value,
+        replaceBody(transform(source.slice(0, setNote), _context, profile, garden, gachaMode) + "\n\n" + note));
+    }
+    const worldStats = /^(\[自身\]攻撃属性追加：([^\n]+))\n([^\n]+)\n(HP[+]\d+%)  攻撃力([+]\d+%)  防御力([+]\d+%)$/u.exec(source);
+    if (worldStats) {
+      const [, title, power, condition, hp, offense, defense] = worldStats;
+      const header = getKnown(title);
+      const activation = getKnown(power + "\n" + condition)?.split("\n")[1];
+      if (header && activation) {
+        return replaceBody(`${header}\n${activation}\n${hp}  ${entries["攻撃力"]}${offense}  ${entries["防御力"] ?? "防御力"}${defense}`);
+      }
+    }
     const known = (profile && Object.hasOwn(ns.state.catalog.ui.bookProfileEntries, source) ?
       ns.state.catalog.ui.bookProfileEntries[source] : undefined) ?? getKnown(source);
     const compactSource = source.includes("\n") ? ns.api.compact(source) : source;
@@ -261,7 +287,9 @@
     const direct = typeof known === "string" &&
       (ns.api.numbers(source) === ns.api.numbers(known) ||
         known === characterAlias && ns.api.numbers(compactSource) === ns.api.numbers(known)) ? known : undefined;
-    if (typeof direct === "string" && ns.api.sameTags(source, direct)) return replaceBody(direct);
+    if (typeof direct === "string" && ns.api.sameTags(source, direct)) {
+      return retainEquipmentPowerIconIndent(value, replaceBody(direct));
+    }
     if (!ns.api.tags(source).length) {
       const plainAbility = ns.api.translateRichText(source);
       if (plainAbility !== source) return replaceBody(plainAbility);
@@ -345,9 +373,9 @@
         span.replace(normalized, () => result) : span;
     }).join("");
 
-    return split;
+    return retainEquipmentPowerIconIndent(value, split);
   }
   Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
     translatePresentSource, translatePresentDate, translateStageEnemy, translateBattleSkillDescription, translateBattleSkillField,
-    translateEnchantAbility, statLine, transform });
+    translateEnchantAbility, translateDuration, statLine, transform });
 })();

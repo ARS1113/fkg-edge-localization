@@ -3,15 +3,15 @@
   const ns = window.__FKG_L10N__;
 
   function splitRichMessageRows(text) {
-    let style = "default";
+    let openTag = "";
     return text.split("\n").map((line) => {
-      const initial = style;
+      const initial = openTag;
       for (const [, closing, name] of line.matchAll(/<(\/?)(default|style_\d+)>/gu)) {
-        style = closing ? "default" : name;
+        openTag = closing ? "" : name;
       }
       if (!ns.api.stripTags(line).trim()) return "";
       const trimmed = line.replace(/^((?:<[^<>]+>)*)[ \u3000]+/u, "$1");
-      return (initial === "default" ? "" : `<${initial}>`) + trimmed + (style === "default" ? "" : `</${style}>`);
+      return (initial ? `<${initial}>` : "") + trimmed + (openTag ? `</${openTag}>` : "");
     }).filter(Boolean);
   }
 
@@ -139,11 +139,20 @@
     const gap = 3;
     const available = bottom - top - gap * (rows.length - 1);
     if (available <= 0) return () => {};
+    const measureRowBounds = (field) => {
+      const bounds = confirmationBounds(field);
+      const pad = Math.min(ns.getMeta(field).padding?.rich ?? 0, Math.max(0, (bounds.height - 8) / 2));
+      if (pad > 0) {
+        bounds.y += pad;
+        bounds.height -= 2 * pad;
+      }
+      return bounds;
+    };
     const reserved = rows.map((field) => {
       prepareConfirmationRow(field);
       const source = field.text;
       field.text = reserveConfirmationText(source, digits);
-      const bounds = confirmationBounds(field);
+      const bounds = measureRowBounds(field);
       field.text = source;
       return { bounds, scale: Math.min(1, width / bounds.width) };
     });
@@ -166,7 +175,7 @@
         const slot = slots[index];
         if (!slot) continue;
         prepareConfirmationRow(field);
-        const bounds = confirmationBounds(field);
+        const bounds = measureRowBounds(field);
         const scale = Math.min(slot.scale,
           bounds.x < 0 ? (slot.x - left) / -bounds.x : Infinity,
           bounds.right > 0 ? (right - slot.x) / bounds.right : Infinity,
@@ -183,7 +192,9 @@
   function fitShopConfirmation(field, width, height) {
     if (!field || !(width > 0 && height > 0)) return;
     const bounds = confirmationBounds(field);
-    const scale = Math.min(1, width / bounds.width, height / bounds.height);
+    const pad = Math.min(Number(field.style?.padding) || 0, Math.max(0, (bounds.height - 8) / 2));
+    const logicalHeight = Math.max(1, bounds.height - 2 * pad);
+    const scale = Math.min(1, width / bounds.width, height / logicalHeight);
     if (scale > 0) field.scale.set(scale);
   }
 
@@ -197,12 +208,16 @@
     fitShopConfirmation(field, width, height);
   }
 
-  function fitConfirmationText(label, bounds, source) {
+  function fitConfirmationText(label, bounds, source, wrap = false) {
     if (!label || !label.scale || !(bounds?.[0] > 4) || !(bounds[1] > 4)) return false;
     const meta = ns.ensureMeta(label);
     if (meta.confirmationScale) {
       label.scale.set(...meta.confirmationScale);
       delete meta.confirmationScale;
+    }
+    if (meta.confirmationWrapWidth !== undefined) {
+      delete meta.confirmationWrapWidth;
+      label.dirty = true;
     }
     if (!ns.state.fontReady || ns.state.gachaTextMode(label) === "original" ||
         typeof source !== "string" || !source.trim()) return false;
@@ -211,11 +226,27 @@
     if (!ns.getMeta(label).rendered?.local && label.textStyles?.default?.fontFamily !== ns.api.chineseFont &&
         !ns.api.isTemplateOutput(source) && ns.api.translateRichSource(source) === source) return false;
 
-    const size = label.texture?.orig;
     const [width, height] = bounds;
+    const size = label.texture?.orig;
     if (!size?.width || !size.height) return false;
     const [x, y] = [label.scale.x, label.scale.y];
-    const factor = Math.min(1, (width - 4) / (size.width * Math.abs(x)), (height - 4) / (size.height * Math.abs(y)));
+    const widthLimit = (width - 4) / Math.abs(x);
+    const heightLimit = (height - 4) / Math.abs(y);
+    const scaleToFit = (textureSize) => Math.min(1, widthLimit / textureSize.width, heightLimit / textureSize.height);
+    let factor = scaleToFit(size);
+    if (wrap && size.width > widthLimit && widthLimit > 16) {
+      // Measure the actual styled output at the native size before shrinking a paragraph.
+      meta.confirmationWrapWidth = widthLimit - 12;
+      label.dirty = true;
+      label.updateText(false);
+      const wrapped = scaleToFit(label.texture.orig);
+      if (wrapped >= factor) factor = wrapped;
+      else {
+        delete meta.confirmationWrapWidth;
+        label.dirty = true;
+        label.updateText(false);
+      }
+    }
     if (factor < 1) {
       meta.confirmationScale = [x, y];
       label.scale.set(x * factor, y * factor);
