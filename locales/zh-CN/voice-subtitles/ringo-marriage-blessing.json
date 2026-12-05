@@ -1,0 +1,245 @@
+{
+  "characterVersion": "苹果［永远的誓（祝福）］",
+  "voices": {
+    "f/138/fkg_000138_autumn001_forever": {
+      "ja": "だんだんと夜が長くなってきましたね。気温も下がってるので、風邪を引かないように体調管理にはお互い気をつけましょう。",
+      "zhCN": "夜晚渐渐变长了呢。气温也降下来了，我们彼此都要注意照顾好身体，可别着凉感冒哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_autumn001_forever.mp3"
+    },
+    "f/138/fkg_000138_autumn002_forever": {
+      "ja": "すっかり木々が色づいてあちこち色鮮やかです。あ、落ち葉で滑って転ばないように気をつけないと。あ、あ、えっと、その団長さん手を繋ぎませんか。あ、ほら、危ないので。",
+      "zhCN": "树木全都染上秋色，到处都色彩斑斓呢。啊，得留神别踩到落叶滑倒了。啊、那个……团长，要不要牵着手呀？啊，您看，因为很危险嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_autumn002_forever.mp3"
+    },
+    "f/138/fkg_000138_battlestart001_forever": {
+      "ja": "お嫁さんパワーを見せてやりますよ。",
+      "zhCN": "见识一下新娘的力量吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_battlestart001_forever.mp3"
+    },
+    "f/138/fkg_000138_battlestart002_forever": {
+      "ja": "美しい結婚生活の邪魔をさせません。",
+      "zhCN": "休想妨碍我们美好的婚姻生活！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_battlestart002_forever.mp3"
+    },
+    "f/138/fkg_000138_bootmypagetalk001_forever": {
+      "ja": "お帰りなさいませ。団長さんの帰りを待ってる間お掃除しておきましたよ。",
+      "zhCN": "欢迎回来！在等团长回来的时候，我已经先打扫干净啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_bootmypagetalk001_forever.mp3"
+    },
+    "f/138/fkg_000138_bootmypagetalk002_forever": {
+      "ja": "こうして奥さんとして団長さんをお迎えできるなんてたまらんですよ。たまらんのですよ。",
+      "zhCN": "能像这样以妻子的身份迎接团长回来……嘿嘿、嘿嘿嘿！真是让人受不了呀！实在受不了啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_bootmypagetalk002_forever.mp3"
+    },
+    "f/138/fkg_000138_bootmypagetalk003_forever": {
+      "ja": "今日も団長さんのお顔を見れて幸せです。あ、てえ、結婚してるんですから毎日見れるんですけどね。",
+      "zhCN": "今天也能看到团长的脸，真是好幸福呀！啊、嘿嘿，反正都已经结婚了，每天都能看得到就是了呢。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_bootmypagetalk003_forever.mp3"
+    },
+    "f/138/fkg_000138_equipchange001_forever": {
+      "ja": "結婚指輪だけでもりんごちゃんは最強になれちゃいます。",
+      "zhCN": "就算只有结婚戒指，小苹果也能变得所向无敌啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_equipchange001_forever.mp3"
+    },
+    "f/138/fkg_000138_freegachaplay_forever": {
+      "ja": "どんな可愛い子が来てくれるのかめっちゃ楽しみですね。",
+      "zhCN": "会有什么样可爱的女孩子过来呢，真是超级期待呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_freegachaplay_forever.mp3"
+    },
+    "f/138/fkg_000138_generalvoice001_forever": {
+      "ja": "むっはー！たまらんですよー！",
+      "zhCN": "呼哈——！简直让人受不了啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_generalvoice001_forever.mp3"
+    },
+    "f/138/fkg_000138_generalvoice002_forever": {
+      "ja": "もう怒りますよ。",
+      "zhCN": "真是的，我可要生气了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_generalvoice002_forever.mp3"
+    },
+    "f/138/fkg_000138_generalvoice003_forever": {
+      "ja": "そんなあ",
+      "zhCN": "怎么会这样……唉……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_generalvoice003_forever.mp3"
+    },
+    "f/138/fkg_000138_generalvoice004_forever": {
+      "ja": "ルンルン気分ですねっ！",
+      "zhCN": "心情真是乐陶陶的呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_generalvoice004_forever.mp3"
+    },
+    "f/138/fkg_000138_halloween001_forever": {
+      "ja": "ハロウィンということで手作りのお菓子を作ったんです。もちろん団長さんに食べて欲しいっていうのもあるんですけどあ、美しい女の子にこれをあげればお近づきに……むっはー！！",
+      "zhCN": "趁着万圣节，我亲手做了点心哦！当然也是想让团长尝尝啦……不过，要是把这个送给漂亮的女孩，就能跟人家拉近距离……呼哈——！！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_halloween001_forever.mp3"
+    },
+    "f/138/fkg_000138_halloween002_forever": {
+      "ja": "ハッピーハロウィン。団長さん、団長さん一緒にお揃いの仮装をして街を歩きましょう。夫婦のペアルックってやつですよ。",
+      "zhCN": "万圣节快乐！嘿嘿，团长、团长！我们一起换上配套的变装去街上逛逛吧！这就是所谓的夫妻情侣装哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_halloween002_forever.mp3"
+    },
+    "f/138/fkg_000138_holychristmas001_forever": {
+      "ja": "メリークリスマス。こうして夫婦でクリスマスをお祝いできるなんて……むっはー！！テンション上がっちゃいます。今日は素敵な1日を過ごしましょうね。",
+      "zhCN": "圣诞快乐！能像这样作为夫妻一起庆祝圣诞节……呼哈——！！情绪一下子高涨起来啦！今天一定要度过美好的一天哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_holychristmas001_forever.mp3"
+    },
+    "f/138/fkg_000138_holychristmas002_forever": {
+      "ja": "団長さんにプレゼントをご用意しました。何だと思います。何だと思います。ひひひ夜になるまで秘密です。楽しみにしててくださいね。",
+      "zhCN": "我给团长准备了礼物哦。您猜是什么？您猜是什么？嘿嘿，到晚上之前都是秘密！敬请期待哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_holychristmas002_forever.mp3"
+    },
+    "f/138/fkg_000138_introduction001_forever": {
+      "ja": "むぅっはー！この度晴れて、りんごちゃんは団長さんのお嫁さんになりましたよー！やりましたー！美しい夢の新婚生活の始まりですねぇ！",
+      "zhCN": "呜哇！今天小苹果正式成为团长的新娘啦！太好啦！像梦一样美好的新婚生活就要开始了！",
+      "source": "角色词典原文 + 原音复核 · f138-fkg_000138_introduction001_forever.mp3"
+    },
+    "f/138/fkg_000138_loginbonus_forever": {
+      "ja": "サポートは任せてください。これもお嫁さんのお仕事ですから。",
+      "zhCN": "支援工作就交给我吧！这也是新娘的工作嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_loginbonus_forever.mp3"
+    },
+    "f/138/fkg_000138_mypageignore_forever": {
+      "ja": "もう結婚もしてるんだから少し落ち着かないと……だよね。うん、うん。うん、だから美しい女性を見ても心乱すことなく……むっはー！！すっごい美しい女性発見しました。",
+      "zhCN": "都已经结婚了，怎么也得稍微稳重一点……对吧。嗯、嗯。嗯，所以就算看见美丽的女性，也绝不能乱了方寸……呼哈——！！发现超级美丽的女性啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_mypageignore_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk001_forever": {
+      "ja": "団長さん呼んでみただけです。だってこの人が私の旦那様だなんてもう胸がポカポカしちゃいますよ。",
+      "zhCN": "团长——！嘿嘿，我就是想叫叫看而已！因为一想到这个人就是我的老公，心里就已经暖洋洋的了呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_mypagetalk001_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk002_forever": {
+      "ja": "団長さんとの結婚生活がもう美しいもの過ぎて私これから先の幸せな未来を想像すると鼻血が出そうです。",
+      "zhCN": "和团长的婚姻生活实在太美好了，我……哈啊……一想象起今后幸福的未来，鼻血都要流出来啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_mypagetalk002_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk003_forever": {
+      "ja": "えっ？最近気になる可愛いフラワーナイトですか？はい。そりゃもちろんいっぱいいますよ。まず最初はああ、てえっと団長さんその信用してますからね。",
+      "zhCN": "咦？您问我最近在意的可爱花骑士吗？嘻嘻，那当然有好多好多啦！首先第一个是……啊……啊、那、那个……团长？那个……我可是信任着团长的哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_mypagetalk003_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk004_forever": {
+      "ja": "とても美しくて可愛くて素敵なフラワーナイトがたくさんいる中で団長さんは私を可愛いと言ってお嫁さんにしてくれました。だからその言葉に恥じることのないフラワーナイトに女性になりますよ。",
+      "zhCN": "在那么多又美又可爱、又出色的花骑士之中，团长却夸我可爱，还娶我当了新娘。所以，我一定要成为无愧于那句话的花骑士、无愧于那句话的女性！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_mypagetalk004_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk005_forever": {
+      "ja": "私との結婚生活はどうですか。私はとっても幸せです。だから団長さんも私と同じくらい幸せに思ってくれてると嬉しいです。",
+      "zhCN": "和我的婚姻生活感觉怎么样呀？我可是非常幸福哦！所以，要是团长也觉得和我一样幸福，我会很开心的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_mypagetalk005_forever.mp3"
+    },
+    "f/138/fkg_000138_mypagetalk006_forever": {
+      "ja": "そ、そんなに見つめてどうしたんですか？もしかして団長さんも私を見て胸がポカポカしてるのでは。",
+      "zhCN": "这、这么盯着我看是怎么啦？难道说，团长看着我也觉得心里暖洋洋的吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_mypagetalk006_forever.mp3"
+    },
+    "f/138/fkg_000138_newyear001_forever": {
+      "ja": "夫婦水入らずでゆっくり過ごす元旦も悪くないですね。あ、私新しいお茶入れてきます。",
+      "zhCN": "夫妻俩独处、悠闲度过的元旦也不错呢。啊，我去泡壶新茶过来！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_newyear001_forever.mp3"
+    },
+    "f/138/fkg_000138_newyear002_forever": {
+      "ja": "今年は私もばっちり振り袖で決めてみようかと思います。だってその旦那様に少しでも喜んで欲しいですからね。",
+      "zhCN": "今年我也打算好好穿一身振袖和服，打扮得漂漂亮亮的！因为……那个……我想让老公哪怕多开心一点点嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_newyear002_forever.mp3"
+    },
+    "f/138/fkg_000138_ptselect001_forever": {
+      "ja": "旦那様に選ばれちゃいました。",
+      "zhCN": "呼哈——！被老公选中啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_ptselect001_forever.mp3"
+    },
+    "f/138/fkg_000138_ptselect002_forever": {
+      "ja": "胸が胸がいつもよりポカポカしちゃいますよ。",
+      "zhCN": "心里……心里比平时还要暖洋洋的啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_ptselect002_forever.mp3"
+    },
+    "f/138/fkg_000138_spring001_forever": {
+      "ja": "ああ。ようやくお外がポカポカ陽気になりましたね。なんだか私の胸もポカポカしてきちゃいますよ。",
+      "zhCN": "哈啊……外面总算变得暖洋洋的了呢！总觉得我的心里也跟着暖洋洋起来啦！嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_spring001_forever.mp3"
+    },
+    "f/138/fkg_000138_spring002_forever": {
+      "ja": "今日はとってもいいお天気でピクニック日和ですよね。というわけで愛情たっぷりのお弁当を用意してきました。一緒にお外で食べましょう。",
+      "zhCN": "今天天气这么好，真是适合野餐的好日子呢！所以呢，我准备了满满爱意的便当哦！我们一起去外面吃吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_spring002_forever.mp3"
+    },
+    "f/138/fkg_000138_staminamax_forever": {
+      "ja": "団長さん。体力もばっちり回復してますよ。一緒にお仕事頑張りましょう。",
+      "zhCN": "团长——！体力也已经恢复得满满的啦！我们一起加油工作吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_staminamax_forever.mp3"
+    },
+    "f/138/fkg_000138_summer001_forever": {
+      "ja": "団長さん、どうぞこれを飲んでください。りんごちゃん特製ジュースですよ。これは旦那様にしか出さない特別なやつですからね。",
+      "zhCN": "团长，请喝这个吧！这是小苹果特制的果汁哦！这可是只拿给老公喝的特别款嘛！嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_summer001_forever.mp3"
+    },
+    "f/138/fkg_000138_summer002_forever": {
+      "ja": "青い空、青い海、そして灼熱ビーチ。美しい女の子の美しい水着姿を堪能できるなんて最高です。で、私旦那様の前でちょっとはしたなかったですかね。",
+      "zhCN": "蓝天！碧海！还有火辣辣的海滩！能大饱眼福欣赏漂亮姑娘们的美丽泳姿，简直太棒啦！哎呀，糟了……我在老公面前是不是有点太不矜持了呀……？啊哈哈哈……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_summer002_forever.mp3"
+    },
+    "f/138/fkg_000138_tanabata001_forever": {
+      "ja": "見てくださいよ団長さん。とっても美しい星空ですよ。こうやって2人で美しいものを見られて幸せですね。",
+      "zhCN": "呼哈——！您快看呀，团长！这片星空真是太美啦！嘿嘿，能像这样两个人一起欣赏美好的景色，好幸福呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_tanabata001_forever.mp3"
+    },
+    "f/138/fkg_000138_tanabata002_forever": {
+      "ja": "短冊にはずっと仲良し夫婦でいられますようにってお願いを書いておきましたからね。",
+      "zhCN": "在许愿签上呀，我写下了「希望我们能一直一直做一对恩爱夫妻」的愿望哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_tanabata002_forever.mp3"
+    },
+    "f/138/fkg_000138_teien001_forever": {
+      "ja": "団長さんのりんごちゃんはここですよ。",
+      "zhCN": "呼哈——！团长的小苹果就在这里哦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_teien001_forever.mp3"
+    },
+    "f/138/fkg_000138_teien002_forever": {
+      "ja": "新婚生活はやっぱり美しいものに囲まれていたいですよね。",
+      "zhCN": "新婚生活果然还是希望能被美丽的事物包围着呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_teien002_forever.mp3"
+    },
+    "f/138/fkg_000138_teien003_forever": {
+      "ja": "団長さんと私の愛の巣……むっはー！！テンション上がってきました。",
+      "zhCN": "团长和我的爱之巢……呼哈——！！情绪高涨起来啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_teien003_forever.mp3"
+    },
+    "f/138/fkg_000138_tsukimi001_forever": {
+      "ja": "お月様にはうさぎさん以外にも美しい女の子はいるんですかね。いたらいいな。会えないですかね。何か都合のいい間違いが起こって会えたりしませんかね。",
+      "zhCN": "月亮上除了小兔子之外，还会有美丽的女孩子吗？要是有就好了……就没有办法见上一面吗？会不会刚好阴差阳错地让我见上一面呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_tsukimi001_forever.mp3"
+    },
+    "f/138/fkg_000138_tsukimi002_forever": {
+      "ja": "あんまりお月様ばっかり見つめちゃ嫌ですよ。だってその隣に団長さんのお嫁さんが寂しそうにしてるんですから。",
+      "zhCN": "别一直光盯着月亮看嘛，人家会不开心的。因为……那个……团长的新娘就在旁边孤零零的呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_tsukimi002_forever.mp3"
+    },
+    "f/138/fkg_000138_valentine001_forever": {
+      "ja": "え、ああ、すみません。どうしても笑顔が抑えられなくて。いや、だってチョコを渡そうと頑張る女の子。可愛い、美しい、むっはー！！",
+      "zhCN": "嘿嘿、嘿嘿嘿……咦！？哇啊，对不起！怎么也忍不住笑出来呀！哎呀，您看那些为了送出巧克力而努力的女孩子！好可爱！好美丽！呼哈——！！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_valentine001_forever.mp3"
+    },
+    "f/138/fkg_000138_valentine002_forever": {
+      "ja": "頑張って美しいチョコレートを手作りしました。受け取ってください。え、大変だった。いえいえ、愛する旦那様を思えば全然苦じゃないですよ。",
+      "zhCN": "我努力亲手做了漂亮的巧克力哦！请收下吧！咦？辛苦吗？哪里哪里，一想到心爱的老公，就一点儿也不辛苦啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_valentine002_forever.mp3"
+    },
+    "f/138/fkg_000138_whiteday001_forever": {
+      "ja": "こういう特別な日にしてもらえるデートはいつものデートと違ってドキドキしちゃいますね。頑張ってチョコレートを作って良かったですよ。",
+      "zhCN": "像这样在特别的日子里约会，和平时的约会感觉不一样，心跳得好快呢。嘿嘿，当初那么努力做巧克力真是太值得啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_whiteday001_forever.mp3"
+    },
+    "f/138/fkg_000138_whiteday002_forever": {
+      "ja": "むっはー！！愛する旦那様からチョコのお返し。ダメです。胸が胸がポカポカしちゃいます。",
+      "zhCN": "呼哈——！！心爱的老公送来的巧克力回礼！不行了啦！心里……心里变得暖洋洋的啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · f138-fkg_000138_whiteday002_forever.mp3"
+    },
+    "f/138/fkg_000138_winter001_forever": {
+      "ja": "団長さん寒くありませんか。どうぞりんごちゃんを抱きしめて温まってください。ポカポカしますけど熱すぎて焼きりんごちゃんになっちゃいそうです。",
+      "zhCN": "团长，冷不冷呀？来，抱紧小苹果暖和暖和吧！哈……嗯——……虽然暖洋洋的，可太热啦，小苹果都要变成烤苹果啦！嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_winter001_forever.mp3"
+    },
+    "f/138/fkg_000138_winter002_forever": {
+      "ja": "美しい。雪景色に立つフラワーナイトはどうしてこうも美しいんでしょうか。あ、なんか普段の3倍は美のステータス上がってません。",
+      "zhCN": "哈啊……好美……矗立在雪景中的花骑士，为什么能美成这样呢……啊，总觉得美的数值是不是比平时高了三倍呀！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f138-fkg_000138_winter002_forever.mp3"
+    }
+  }
+}
