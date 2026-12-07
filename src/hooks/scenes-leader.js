@@ -31,7 +31,11 @@
     ns.patchProto(game.masterdata?.MasterTrophysData, "getDisplayName", "leader-card:getDisplayName", (original) => function (name, ...args) {
       const native = original.call(this, name, ...args);
       const character = typeof name === "string" && name && name !== "[キャラ名]" ? localCharacter(name) : undefined;
-      return titleText(this.name, character) ?? native;
+      const output = titleText(this.name, character);
+      if (typeof output !== "string") return native;
+      const translated = output !== native ||
+        (ns.api.isChineseDisplay(output) && Object.hasOwn(translations.titles, ns.api.normalize(this.name ?? "")));
+      return translated ? ns.api.rememberTemplate(output) : output;
     });
 
     {

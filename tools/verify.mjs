@@ -14,15 +14,70 @@ for (const dir of ["character story","main and event story"]) {
   folders[dir] = readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".bin"));
 }
 const baseline = parse("tools/baseline-inventory.json");
-// This migrated story was revised to use the approved forest name.
-const revisedForestStory = {
-  path: "locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin",
-  size: 2252,
-  sha256: "4f5cdc575416486912392d484832d147b1e972630bda55d82217470c0110dd57",
-};
+// Migrated stories revised for approved terminology (forest name, 执务室, 弗拉斯贝格 & roster character names).
+const revisedStories = new Map([
+  ["locales/zh-CN/character story/0977d08a5b2aa6e82d7e80e0a0008b9e.bin", { size: 3770, sha256: "7a41a673f87313c3d7a2964c2bb68625a16eb792f526db1e73af126b33e0ffa7" }],
+  ["locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin", { size: 4236, sha256: "ffb3e4b5ed85e1831a277843238a9bbac95c1e3f79661b618d418d192f22c1f6" }],
+  ["locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin", { size: 2739, sha256: "0f33048501c4e6a1bb5f44645b14012593ceb1e11f92a3a5df8d082e11f2524b" }],
+  ["locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin", { size: 4192, sha256: "52d4c5e8b0d1cc8296485ca2dfac8fc4a269c0bdec99af2525732ec9f62fc72e" }],
+  ["locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin", { size: 522, sha256: "d45ee2e6e1ec441e0c0d5c97ddc9f813d743d7156e2f0a618924365f078a0061" }],
+  ["locales/zh-CN/character story/19125556e246869c626f563f98750533.bin", { size: 2856, sha256: "120a23223e4b2d5271abf197ebb2ce99b1fa85265cf7f004c4d4d5af795799bd" }],
+  ["locales/zh-CN/character story/212894f7b0b4f8b4c636322ccb8e91f5.bin", { size: 2199, sha256: "e32370102e6a330fe7c59ad512b1c1dea994b962355251aaabecc5397ce361e7" }],
+  ["locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin", { size: 3633, sha256: "26bbe5626a33c3ce764b429dbc9d85a0178074d3cdc99687843354c7872c98ef" }],
+  ["locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin", { size: 2607, sha256: "588c966cb936d5a44f4a0508d007f0fc0b224107eb3643b47931980bd14f5931" }],
+  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4506, sha256: "347a8bf0f13b92601dc42c9aebd171df4b54b8d670b52edaa81fb18fc9bea083" }],
+  ["locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin", { size: 5011, sha256: "73d32253394ae547cfaa0f859c5699f65b583f010105735996c4814dd765b886" }],
+  ["locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin", { size: 4278, sha256: "ffb80e856403b03362283d7048c37d66f7c28cdb18294f223c2673050707c332" }],
+  ["locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin", { size: 3322, sha256: "5ca64060551f59bd3197745bcb535be982491d1a414a70c49f00db37cee05df6" }],
+  ["locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
+  ["locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin", { size: 2696, sha256: "28c71fa9382021b34851f15382257f420cc752427554097a90164c41d23fb6be" }],
+  ["locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin", { size: 2454, sha256: "faa03c2aa01e0dd0cf6cc3ab95dcfe035851d3acebbdc2295f0e60b6e653c01e" }],
+  ["locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin", { size: 2411, sha256: "b15882f36a11c618137163ab4090aa90ee872811d0bd8be45d008608a0dfa904" }],
+  ["locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
+  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4748, sha256: "0336926503dfcb710395a8333ee00065b480013b210c55c80a37e080edf66303" }],
+  ["locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin", { size: 2235, sha256: "772df4bcde94a3aa8f49fef8311f4ad9ed374f3abd433e7bd9fbcb6de05c92cb" }],
+  ["locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin", { size: 2742, sha256: "14c5ca3f632217a4dbb64e90e7b107c277e56a6d7baa4de11bcf14346dbb310c" }],
+  ["locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin", { size: 4521, sha256: "e6def14cd3217c5b0a167a56616af484def62292723761ebff330e3acd096fe8" }],
+  ["locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin", { size: 4414, sha256: "faf2f0ed5d8c665cf19d33d9ee204970af1eb089856e48ef6b3728bd107aeb98" }],
+  ["locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin", { size: 2574, sha256: "39548cf2c9ea4181c2e16192df18d811fdbd629efabbd7aab37d8b6aec47974c" }],
+  ["locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin", { size: 2677, sha256: "bcf5710c3a74ab5cde4bcc3f066bdebdb22ee5581a1716b36ba96380790ca17d" }],
+  ["locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin", { size: 4990, sha256: "6f6d3c3680d22acf3bfd3a0a8df88f967562305670613919f73450d4946a0779" }],
+  ["locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin", { size: 3572, sha256: "d6febad331df508d6ece7314a61fa00bfb183fd20db7f3af8eab6774039e5e32" }],
+  ["locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin", { size: 3855, sha256: "c3cad5da63faddff597f7fc075c5ce9e13e9496f1cc62a6261ace981e3d06c6f" }],
+  ["locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin", { size: 2572, sha256: "5361cf65b093268197a39cac824580a57346456086a6095ea9f3f3b6bd2a8a94" }],
+  ["locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin", { size: 2703, sha256: "bd2388773acd15b149a9f303e746f35e8601da1c4f1a6b7592d3727fba8e0b77" }],
+  ["locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin", { size: 4188, sha256: "5a233e316b37e021683a8e99ddb1fe22e66d2d8075917c86d7b5113a8f6e5fd5" }],
+  ["locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin", { size: 4359, sha256: "3b0da66a69ec0bcfc4d2244bb7ba16327599e85831d28b4e0b8e7d9c7fc0a88b" }],
+  ["locales/zh-CN/character story/80ab4bd6c00a2d45ea5090195a1aacf2.bin", { size: 5925, sha256: "f7e1571755d30a419fc1eb323865d71f881e677d0f1836b4d164a631c38bd5f8" }],
+  ["locales/zh-CN/character story/81fe043bbc89af1c2a4a823bc3ba7c7b.bin", { size: 4003, sha256: "852bdefdd10259c4d66706bc5c968ad1dcffd031a85248b2363f4a89134ba710" }],
+  ["locales/zh-CN/character story/8419dc87023622d02d5e0987999adba7.bin", { size: 1843, sha256: "581fb68578efbbaff0fff786ce7bdc199c7531ce70e4798c27453596c0b835f3" }],
+  ["locales/zh-CN/character story/867e42cdf9f5c12f34b42fac03e3d99c.bin", { size: 2830, sha256: "84b1104d268b6e157bba49fc55789a7cd1eaa734907d1b9239608d852b0e262c" }],
+  ["locales/zh-CN/character story/87a4e2e1101ca914f15b767a52464f80.bin", { size: 3512, sha256: "f28ffb4768a715061c6834d304f28cb7f522477bd053809a1723b4888ec5a7b0" }],
+  ["locales/zh-CN/character story/8d43e216d64ca046dd1fa9bd7a33ce91.bin", { size: 1612, sha256: "ebc9d3770c4bd57502bfa5841d88d91b78c4efb009e18392856376c0bdfdc2ae" }],
+  ["locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin", { size: 3724, sha256: "2b33bdf76b36ae38986567f84a119db0c4c8cfacb1596a687f57f6d981b28536" }],
+  ["locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin", { size: 4527, sha256: "721690c5f365155b0cac2d4d83a2df28b6c532a5aaa25417b4e6c8124d74911a" }],
+  ["locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin", { size: 2681, sha256: "01a8243a2edd366e4c03e68c32965f3ca68710b9b9ac245d038bace12fc71cc7" }],
+  ["locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin", { size: 3869, sha256: "9047ba3ef422caf5d84b45bb25fa334a7c5e95d9fed719a2f2dfa4268a426ee1" }],
+  ["locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin", { size: 2189, sha256: "830c8b5b8ddf904d28fd8417de0086bd16cd17b0a3ae258e6b8ae2a499146029" }],
+  ["locales/zh-CN/character story/a9e4da2995b0b3937ec295aa8cf15b9e.bin", { size: 3084, sha256: "25da67515cb56cfe37e0701344b36269bf3c3d5cdd6d23ab8d27649220941abf" }],
+  ["locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin", { size: 2252, sha256: "0fbf8b4bf4c5e35bcbcebf00f1b0eb2b03674d607639790dec9716ad4a6865cc" }],
+  ["locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin", { size: 4003, sha256: "1291ac36b16b44f1013a9ce00462af8fbb23b9e4a1cd2128ef6e7c381b011325" }],
+  ["locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin", { size: 2308, sha256: "a6982fff03a5a62bcbda33fba3ca6713816573512ed419b8d2b316db28a3cb58" }],
+  ["locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin", { size: 4307, sha256: "fb0399fb728ffc4b772302d53a37315dccb86741e23ab5b5d85704b863505599" }],
+  ["locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin", { size: 4074, sha256: "fd0c590c8df83ad60237ccd58c0f23e30b47e4308b72d1fd4ac2fb374b95b823" }],
+  ["locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin", { size: 4005, sha256: "2b1ddab2703a8a76572ef1871a225581c9b4030de645f05b4565384b761b2565" }],
+  ["locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin", { size: 3922, sha256: "9801243da044be98abfaf9843c365a7a2247a74c8cc0ab733b6b9512f826682b" }],
+  ["locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin", { size: 2931, sha256: "3bb30190d269183e44bd37257f24af321ce36edf8c5a863fd2458b4a5ac6f0e5" }],
+  ["locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin", { size: 2185, sha256: "d6261ee00d6ceba6e6079598c904415f42cc2f50d09bf373b5268bfc0d6b4e63" }],
+  ["locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin", { size: 2685, sha256: "9b3256051f6528f139d138ee5c57f0b0ff0c511a231ea18ba02f2c4647245b97" }],
+  ["locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin", { size: 2459, sha256: "6c4333c9ed9ce4ec44381eba3cb4e4ea891d78833fafa80849c853b47733d29d" }],
+  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4690, sha256: "d6b8a9d6d61844cf500e52960bf025ee0ceefdc14f873c9a9f1ac423f0d70672" }],
+  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3881, sha256: "f8da022a0c5e0dadc2341e61342b725dfada8d033d9f2fb711b1abd3c55505fe" }],
+  ["locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
+]);
 for (const file of baseline.files.filter(file=>file.path.endsWith(".bin"))) {
   const bytes = readFileSync(new URL(file.path,root));
-  const expected = file.path === revisedForestStory.path ? revisedForestStory : file;
+  const expected = revisedStories.get(file.path) ?? file;
   assert.equal(bytes.length,expected.size,file.path);
   assert.equal(createHash("sha256").update(bytes).digest("hex"),expected.sha256,file.path);
 }
@@ -49,7 +104,7 @@ for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
 }
 assert.equal(catalog.characters.length,55);
 assert.equal(catalog.ui.entries["無効化"],"禁用");
-assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"伤害免疫");
+assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"无效化");
 assert.equal(catalog.ui.entries["余剰回復率"], "溢出回复率");
 assert.equal(catalog.ui.scopedEntries.battleStat["余剰回復率"], "溢出回复率");
 assert.equal(catalog.ui.scopedEntries.battleSkill["迎撃"], "迎击");
@@ -222,23 +277,35 @@ assert.equal(ns.api.transform("戦闘中、自身を含む斬属性の3人の防
 assert.equal(ns.api.transform("戦闘中、自身を含む3人のボスに対して与えるダメージが2%上昇"),
   "战斗中，包括自身在内的 3 名队员对首领造成的伤害提升 2%。");
 assert.equal(ns.api.transform("天然キノコの指輪"), "野生蘑菇戒指");
-assert.equal(ns.api.transform("雪解と芽吹の指輪(深い森)"), "雪融萌芽戒指（幽林）");
+assert.equal(ns.api.transform("雪解と芽吹の指輪(深い森)"), "雪融萌芽戒指（深林）");
 assert.equal(ns.api.transform("ほっぺの絆創膏"), "贴在脸颊上的创可贴");
 assert.equal(ns.api.transform("[自身]100%の確率で迎撃4倍\n[自身]攻撃力上昇：10%"),
   "［自身］有 100% 的概率发动 4 倍迎击。\n［自身］攻击力提升 10%。");
 assert.equal(ns.api.transform("[自身]ターン経過に応じ、攻撃力上昇:5%(10ターンで最大)"),
   "［自身］攻击力每回合提升 5%，10 回合达到上限。");
-assert.equal(ns.api.transform("舞い散る桜の指輪(深い森)"), "纷飞樱花戒指（幽林）");
+assert.equal(ns.api.transform("舞い散る桜の指輪(深い森)"), "纷飞樱花戒指（深林）");
 assert.equal(ns.api.transform("[自身]100%の確率で迎撃5倍\n[自身]攻撃力上昇:30%"),
   "［自身］有 100% 的概率发动 5 倍迎击。\n［自身］攻击力提升 30%。");
 assert.equal(ns.api.transform("   [自身]攻撃属性追加：雪原の力  攻:+1%  防:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n"),
-  "\u2002\u2002\u2002［自身］追加攻击属性：雪原之力  攻:+1%  防:+1%\n仅由冬之蔷薇的花骑士装备时，才会发动「雪原之力」\n");
+  "\u2002\u2002\u2002[自身]追加攻击属性：雪原之力  攻:+1%  防:+1%\n仅由[冬之蔷薇]的花骑士装备时发动[雪原之力]\n");
 assert.equal(ns.api.transform("[自身]攻撃属性追加：深い森の力\nリリィウッド所属の花騎士が装備した時、\nHP+0%  攻撃力+2%  防御力+3%\n"),
-  "［自身］追加攻击属性：深林之力\n由百合树的花骑士装备时，\nHP+0%  攻击力+2%  防御力+3%\n");
+  "[自身]追加攻击属性：深林之力\n由百合树的花骑士装备时，\nHP+0%  攻击力+2%  防御力+3%\n");
 const equipmentSetNote = "セット効果を持つ装備はその属性と装備者の所属国家との一致の際に1として\nカウントされ、それぞれ10、15、25カウントでセット効果が発動する。\nその効果はそのセット効果の条件を満たす装備者のみが受ける。";
 const worldEquipmentPrefix = "   [自身]攻撃属性追加：雪原の力  攻撃力:+1%  防御力:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する";
 assert.equal(ns.api.transform(worldEquipmentPrefix + "\n\n" + equipmentSetNote),
-  "\u2002\u2002\u2002［自身］追加攻击属性：雪原之力  攻击力:+1%  防御力:+1%\n仅由冬之蔷薇的花骑士装备时，才会发动「雪原之力」\n\n" + ns.api.transform(equipmentSetNote));
+  "\u2002\u2002\u2002[自身]追加攻击属性：雪原之力  攻击力:+1%  防御力:+1%\n仅由[冬之蔷薇]的花骑士装备时发动[雪原之力]\n\n" + ns.api.transform(equipmentSetNote));
+const exclusiveEffect = "戦闘中、自身の属性と同じパーティメンバーの攻撃力と防御力が2%上昇";
+const exclusiveRestriction = "\n※ネリネのみ装備可\n※異なる衣装のネリネには装備できません\n※装備合成の素材として選択不可";
+const deepWoodsEquipment = "   [自身]攻撃属性追加：深い森の力  HP:+20%  攻撃力:+5%  防御力:+10%\n[リリィウッド]の花騎士が装備したときのみ[深い森の力]が発動する\n";
+const localizedDeepWoods = "\u2002\u2002\u2002[自身]追加攻击属性：深林之力  HP:+20%  攻击力:+5%  防御力:+10%\n仅由[百合树]的花骑士装备时发动[深林之力]\n";
+assert.equal(ns.api.transform(exclusiveEffect + "\n" + deepWoodsEquipment),
+  ns.api.transform(exclusiveEffect) + "\n" + localizedDeepWoods);
+assert.equal(ns.api.transform(deepWoodsEquipment + exclusiveEffect + exclusiveRestriction),
+  localizedDeepWoods + ns.api.transform(exclusiveEffect + exclusiveRestriction));
+const untranslatedEquipment = exclusiveEffect + exclusiveRestriction.replaceAll("ネリネ", "未収録の花騎士");
+ns.api.otherEntityText.add(untranslatedEquipment);
+assert.equal(ns.api.transform(deepWoodsEquipment + untranslatedEquipment), deepWoodsEquipment + untranslatedEquipment);
+ns.api.otherEntityText.delete(untranslatedEquipment);
 for (const name of ["力の指輪+11", "忍耐力の耳飾り", "光華祭総合1等の花冠"]) {
   assert.equal(ns.api.transform(name), name);
 }
@@ -358,15 +425,26 @@ const templateFixture = {
     + "{0}を{1}消費して{2}を {3} 増加しますか？<br><br>{4} {5} -> {6}<br>{7}所持数 {8} -> {9}</P></TEXTFORMAT>",
   STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE: '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont
     + "{0}を" + red + " {1} </font>個 合成に使用しますか？<br><br><br><br><br><br> {2} 所持数 　{3} -> " + red + "{4}</font></P></TEXTFORMAT>",
+  GARDEN_SHOP_LAYER_INFORMATION: "購入する{0}を選択してください",
   GARDEN_SHOP_CONFIRM_MESSAGE: "{0}を購入しますか？",
+  GARDEN_SHOP_COMPLETE_MESSAGE: "{0}の購入が完了しました",
+  GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE: "\n{0}所持数 {1} -> {2}",
   GARDEN_SHOP_REQUIRE_POINT: "必要{0}数:{1}",
   GARDEN_SHOP_POSSESSION_POINT: "所持{0}数:{1}",
+  GARDEN_SHOP_SEED_SHORTAGE_ERROR: "{0}が足りません",
+  GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR: "{0}が足りません\nショップで購入しますか？",
   GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE: "{0}(有償)所持数 {1} -> {2}\n{3}(無償)所持数 {4} -> {5}",
   BOX_GACHA_NOTICE_MESSAGE_75: name => "<FONT>※イベントガチャのラインナップは、通常BOXが10種、<br />　無限にリセット可能なEX BOXが1種となります。<br />"
     + "※イベントガチャは次のラインナップに進むとプレイに<br />　必要な『" + name + "』が多くなります。<br /></FONT>",
   GIGANTIC_PEST_LOG_JOIN_LINE_1: name => '<FONT SIZE="12">' + name + "が</FONT>",
   GIGANTIC_PEST_LOG_NUM_LINE_1: name => '<FONT SIZE="12">' + name + "が</FONT>",
   STAGE_LOG_ADD_GOLD: amount => "ゴールドを<font color='#FFFF00'>" + amount + "</font>獲得",
+  GIFT_LIMIT_OVER_CONFIRMATION_DIALOG: "{0}を使用して、好感度・咲を解放しますか？\n{1}　所持数　{2}->　{3}",
+  GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG: "{0}を使用して、好感度・誓を解放しますか？\n{1}　所持数　{2}->　{3}",
+  GIFT_MARRIAGE_CONFIRMATION_DIALOG: "{0}を使用して、永遠の誓いを行いますか？\n{1}　所持数　{2}->　{3}",
+  GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG: "{0}を使用して、永遠の誓い(祝福)を行いますか？\n{1}　所持数　{2}->　{3}",
+  GIFT_LIMIT_OVER_DIALOG_MESSAGE: "{0}が解放されました",
+  GIFT_MAX_BONUS_GET_MESSAGE: "ご褒美で華霊石を{0}個獲得！\n同一キャラ1人につき1回まで獲得できます",
 };
 
 const StringUtil = {
@@ -404,10 +482,13 @@ const PixiTextUtil = {
 };
 context.PIXI = {Text:PixiText};
 context.MultiStyleText = MultiStyleText;
+class SceneDialogGiftRewardVoice {
+  initialize() {}
+}
 context.root = {
   system:{NativeSound:{instance:{}}},
   masterdata:{MasterData},
-  scenes:{SceneDialogMessage},
+  scenes:{SceneDialogMessage,SceneDialogGiftRewardVoice},
   scenedata:{SceneWorkRoom:{ItemListElement:class {}},SceneExchange:{ExchangeListElement:class {}}},
   ui:{layout:{Layouter,BasicListParameter:{}}},
   util:{StringUtil,PixiTextUtil},
@@ -624,7 +705,72 @@ const capacity = StringUtil.substitute(" " + templateFixture.SHOP_POSSESSIONS_DI
 assert.match(capacity, /^ <FONT.*要消耗华灵石 .*扩充装备容量 5 格/u);
 assert.match(capacity, /装备容量 200 → 205<br>华灵石 持有量 19 → 16/u);
 
+// Favorability dialogs: gift item args, concatenated date-scene notice, love-meter reward, and voice reward list.
+const giftItems = ["咲花のハート", "誓いのハート", "誓いの指輪", "誓いの指輪(祝福)"];
+for (const item of giftItems) ns.api.otherEntityText.add(item);
+try {
+  const sakuConfirm = substitute("GIFT_LIMIT_OVER_CONFIRMATION_DIALOG", "咲花のハート", "咲花のハート", "81", "80");
+  assert.equal(sakuConfirm, "要使用咲花之心解锁好感度·咲吗？\n咲花之心　持有量　81 → 80");
+  const sakuConverted = StringUtil.convertHtml(sakuConfirm, textStyle());
+  const sakuField = new PixiText(sakuConverted.text, textStyle());
+  assert.equal(sakuField.updateText(false), sakuConfirm);
+  assert.equal(sakuField.drawnStyle.fontFamily, ns.api.chineseFont);
+  assert.equal(substitute("GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG", "誓いのハート", "誓いのハート", "12", "11"),
+    "要使用誓约之心解锁好感度·誓吗？\n誓约之心　持有量　12 → 11");
+  assert.equal(substitute("GIFT_MARRIAGE_CONFIRMATION_DIALOG", "誓いの指輪", "誓いの指輪", "3", "2"),
+    "要使用誓约戒指缔结永恒誓约吗？\n誓约戒指　持有量　3 → 2");
+  assert.equal(substitute("GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG", "誓いの指輪(祝福)", "誓いの指輪(祝福)", "2", "1"),
+    "要使用誓约戒指（祝福）缔结永恒誓约（祝福）吗？\n誓约戒指（祝福）　持有量　2 → 1");
+  assert.equal(substitute("GIFT_LIMIT_OVER_DIALOG_MESSAGE", "好感度・咲"), "已解锁好感度·咲");
+  assert.equal(substitute("GIFT_LIMIT_OVER_DIALOG_MESSAGE", "好感度・誓"), "已解锁好感度·誓");
+} finally {
+  for (const item of giftItems) ns.api.otherEntityText.delete(item);
+}
+const maxBonusWithDate = substitute("GIFT_MAX_BONUS_GET_MESSAGE", "100") +
+  "\n\nさらにキャラクターのデートシーン(1回目)も解放されました。\n執務室の図鑑から確認できます。";
+const maxBonusStyle = textStyle();
+const maxBonusConverted = StringUtil.convertHtml(maxBonusWithDate, maxBonusStyle);
+assert.equal(maxBonusConverted.text,
+  "获得100个华灵石作为奖励！\n每1名角色最多可获得1次。\n\n同时解锁了角色的第1段约会剧情。\n可在执务室的图鉴中查看。");
+const maxBonusField = new PixiText(maxBonusConverted.text, maxBonusStyle);
+assert.equal(maxBonusField.updateText(false), maxBonusConverted.text);
+assert.equal(maxBonusField.drawnStyle.fontFamily, ns.api.chineseFont);
+const loveMeterReward = StringUtil.convertHtml(
+  "おめでとうございます！\nラブメーターランクが10になったことで\n特別な専用装備がプレゼントBOXに贈られました。\n\n<font color='#FF0000'>※再度、報酬を受け取ることはできません</font>",
+  textStyle(),
+);
+assert.equal(ns.api.stripTags(loveMeterReward.text),
+  "恭喜！\n爱之计量条等级达到10，\n已将特别专用装备发至礼物箱。\n\n※无法再次领取此奖励");
+assert.equal(loveMeterReward.styles.default.fontFamily, ns.api.chineseFont);
+assert.equal(loveMeterReward.styles.style_0.fontFamily, ns.api.chineseFont);
+const voiceRewardRows = [new PixiText("・自己紹介"), new PixiText("・戦闘開始①")];
+const voiceRewardDialog = Object.assign(new SceneDialogGiftRewardVoice(), {
+  _layouter: { getContainer: () => ({ width: 700 }) },
+  _scrollView: { getContentLayer: () => ({ children: voiceRewardRows }) },
+});
+voiceRewardDialog.initialize();
+assert.equal(voiceRewardRows[0].updateText(false), "・自我介绍");
+assert.equal(voiceRewardRows[0].drawnStyle.fontFamily, ns.api.chineseFont);
+assert.equal(voiceRewardRows[1].updateText(false), "・战斗开始①");
+assert.equal(voiceRewardRows[1].drawnStyle.fontFamily, ns.api.chineseFont);
+
 const gardener = "スゴウデ庭師への依頼状";
+for (const [category, localized] of [
+  ["背景", "背景"], ["東屋", "凉亭"], ["庭木", "庭园树木"], ["オブジェ", "摆件"],
+  ["BGM", "BGM"], ["植木", "盆栽"], ["庭園キャラ", "庭园角色"], ["ミニゲーム", "小游戏"], ["テーマセット", "主题套装"],
+]) {
+  assert.equal(substitute("GARDEN_SHOP_LAYER_INFORMATION", category), `请选择要购买的${localized}`);
+  assert.equal(ns.api.transform(`購入する${category}を選択してください`), `请选择要购买的${localized}`);
+}
+assert.equal(substitute("GARDEN_SHOP_SEED_SHORTAGE_ERROR", "庭園メダル"), "庭园勋章不足");
+assert.equal(substitute("GARDEN_SHOP_SEED_SHORTAGE_ERROR", "ゴールド"), "金币不足");
+assert.equal(substitute("GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR", gardener), "巧匠园丁委托书不足。\n要前往商店购买吗？");
+assert.equal(substitute("GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE", "庭園メダル", 100, 40), "\n庭园勋章 持有量 100 → 40");
+for (const key of ["スノーガーデンツリー", "ノーマル鉢植え"]) ns.api.otherEntityText.add(key);
+assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", "スノーガーデンツリー"), "要购买雪园树吗？");
+assert.equal(substitute("GARDEN_SHOP_COMPLETE_MESSAGE", "ノーマル鉢植え"), "已购买" + catalog.ui.gardenItemEntries["ノーマル鉢植え"]);
+assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", "未収録の庭園家具"), "要购买未収録の庭園家具吗？");
+for (const key of ["スノーガーデンツリー", "ノーマル鉢植え"]) ns.api.otherEntityText.delete(key);
 assert.equal(substitute("GARDEN_SHOP_REQUIRE_POINT", gardener, 2), "所需巧匠园丁委托书：2");
 assert.equal(substitute("GARDEN_SHOP_POSSESSION_POINT", gardener, 5), "巧匠园丁委托书持有量：5");
 const confirmation = "<font color='#000000'>" + substitute("GARDEN_SHOP_CONFIRM_MESSAGE", gardener)
@@ -635,6 +781,14 @@ assert.match(localConfirmation, /购买.*巧匠园丁委托书.*\n所需巧匠�
 assert.match(localConfirmation, /付费巧匠园丁委托书 持有量 1 → 1\n免费巧匠园丁委托书 持有量 4 → 2/u);
 assert.equal(ns.api.translateGardenConfirmation("<font color='#000000'>道具不足\n所需道具：2</font>"), undefined);
 
+assert.equal(ns.api.transform("スプリングガーデン各地", false, false, true), "春庭各地");
+assert.equal(ns.api.transform("ウインターローズ", false, false, true), "冬之蔷薇");
+assert.equal(ns.api.transform("ハイスコア ―"), "最高分 ―");
+assert.equal(ns.api.transform("ハイスコア 12345"), "最高分 12345");
+assert.equal(ns.api.transform("03時間59分43秒"), "03小时59分43秒");
+assert.equal(ns.api.transform("00時間07分09秒"), "00小时07分09秒");
+assert.equal(ns.api.transform("2時間30分"), "2小时30分");
+assert.equal(ns.api.transform("3時間くらい"), "3時間くらい");
 const insect = new Layouter();
 insect._layoutName = "garden_insect_detail";
 const species = insect.getText("type");
@@ -752,7 +906,7 @@ assert.equal(ns.state.entityReady,true);
 assert.equal(ns.state.skinReady,false);
 master.setLoginMasterData();
 assert.equal(ns.state.skinReady,true);
-assert.equal(ns.api.translateBattleSkillDescription("無効化"),"伤害免疫");
+assert.equal(ns.api.translateBattleSkillDescription("無効化"),"无效化");
 
 function nativeHalfWidthLength(text) {
   return [...text].reduce((length, char) => {
@@ -847,7 +1001,7 @@ for (const [source,expected,size] of [
 delete ns.state.catalog.character.entries["テスト用の長い技名"];
 const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
 const [thresholdSource,threshold] = originalJuzudama.abilities.find(([key]) => key.includes("30%未満"));
-assert.equal(threshold,"[【5人】] 队员因敌方攻击而使HP低于【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");
+assert.equal(threshold,"[【5人】] 队伍成员因敌方攻击而使HP未满【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");
 assert.equal(ns.state.catalog.richEntries.get(ns.api.abilityKey(thresholdSource))[0],threshold);
 assert.equal(ns.api.numbers(thresholdSource),ns.api.numbers(threshold));
 const hpTitle = "HPが低いほど";
@@ -1255,7 +1409,7 @@ ns.state.fontReady=true;
 const guardedSlots = {
   knight_detail_ref_window:["DetailWindowText",[500,240]],
   knight_right_equipsynthesis:["Description",[295,80]],
-  equip_evolution_item:["EquipText",[708,71]],
+  equip_evolution_item:["EquipText",[708,80]],
   garden_insect_popup:["DummyText",[100,20,true]],
   dialog_full_skip_synopsis:["MESSAGE",[620,115]],
   dialog_swan_boat_eventpage_tipster_mini:["TEXT_PERSONAL_3",[384,51]],
@@ -1350,8 +1504,8 @@ ns.api.installWrapBounds(wrapGame);
     ["紫のナーエの感謝の気持ち", "紫色娜艾的谢礼"],
     ["霊獣 命のアンプルゥ・上", "灵兽 命之安瓿·上"],
     ["強化霊 赤のマニュ5才", "强化灵 红色玛纽 5 岁"],
-    ["ブラックバッカラ(イースター)の技花", "黑巴卡拉月季（复活节）的技花"],
-    ["ブラックバッカラ(イースター)の装花", "黑巴卡拉月季（复活节）的装花"],
+    ["ブラックバッカラ(イースター)の技花", "黑巴卡拉(复活节)的技花"],
+    ["ブラックバッカラ(イースター)の装花", "黑巴卡拉(复活节)的装花"],
     ["未収録の素材名", "未収録の素材名"],
     ["覚醒竜　センティ", "觉醒龙 森蒂"],
     ["パディントン", "帕丁顿"],
@@ -1725,7 +1879,7 @@ ns.state.gachaTextMode=gachaMode;
   }
   ns.api.installBattleText({scenedata:{SceneBattle:{StatusBattleDialogItem:BattleStatRow}}, scenes:{SceneDialogAbilityList:StageAbilityList}});
   const record=new BattleStatRow().addAbilityText({},1,true,2,"HP50%以上の敵へのダメージ","+","% (付与属性を含まない)",null,"斬属性");
-  assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5%（不含附加属性）/u);
+  assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5%（不含赋予属性）/u);
   assert.equal(record.styles.default.fontFamily,ns.api.chineseFont);
   assert(record.text.startsWith("<battleIndent>   </battleIndent>"));
   assert.equal(record.styles.battleIndent.fontFamily,"migmix1M");
@@ -1842,7 +1996,7 @@ const stageCases = [
   ["一話　初仕事", "一话　初次任务"],
   ["月曜任務　ウィンターローズ防衛戦", "周一任务　冬之蔷薇防卫战"],
   ["黄金の世界花『ザフラ・アルアマル』", "黄金世界花「扎夫拉·阿马尔」"],
-  ["Lv.250  オヨゲナイモムシ", "Lv.250  不会游泳的毛虫"],
+  ["Lv.250  オヨゲナイモムシ", "Lv.250  旱鸭子幼虫"],
   ["LV??　カラクリメガロマックス", "LV??　机关巨无霸"],
   ["Lv.250  未収録の害虫", "Lv.250  未収録の害虫"],
 ];
@@ -2023,6 +2177,159 @@ archiveScene.setText(archiveText);
 archiveText.updateText();
 assert.equal(ns.getMeta(archiveText).scope, undefined);
 assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
+
+{
+  // Single-source-of-truth regressions after deduplicating item-catalog.json against gacha, archive, garden, and character dictionaries.
+  const itemCatalog = folders.ui.json["item-catalog.json"];
+  assert.equal(Object.hasOwn(itemCatalog.materialEntries, "11連★5確定特別ガチャチケット"), false);
+  assert.equal(ns.api.getItemTranslation("11連★5確定特別ガチャチケット"), "11连★5必出特别扭蛋券");
+  assert.equal(ns.api.translateGachaText("11連★5確定特別ガチャチケット"), "11连★5必出特别扭蛋券");
+  assert.equal(ns.api.transform("11連★5確定特別ガチャチケット", false, false, false, "original"), "11連★5確定特別ガチャチケット");
+  assert.equal(ns.api.translateGachaText("オモイデ種"), "回忆种子");
+
+  assert.equal(Object.hasOwn(itemCatalog.materialEntries, "冒険への門出"), false);
+  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries, "ガルシンBGM①"), false);
+  assert.equal(ns.api.getItemTranslation("冒険への門出"), "踏上冒险之旅");
+  assert.equal(ns.api.transform("冒険への門出"), "踏上冒险之旅");
+  assert.equal(ns.api.getItemTranslation("ガルシンBGM①"), "少女交响诗 BGM①");
+  assert.equal(ns.api.transform("ガルシンBGM①", false, false, true), "少女交响诗 BGM①");
+
+  assert.equal(Object.hasOwn(itemCatalog.materialEntries, "和風の鉢植え"), false);
+  assert.equal(ns.api.getItemTranslation("和風の鉢植え"), "和风盆栽");
+  assert.equal(ns.api.transform("和風の鉢植え", false, false, false), "和风盆栽");
+  assert.equal(ns.api.transform("和風の鉢植え", false, false, true), "和风盆栽");
+
+  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries, "生命樹 赤のナーエ(庭園)"), false);
+  assert.equal(ns.api.transform("生命樹 赤のナーエ(庭園)", false, false, true), "生命树 红色娜艾(庭园)");
+  assert.match(
+    ns.api.translateGardenConfirmation("<font color='#000000'>生命樹 赤のナーエ(庭園)を購入しますか？\n所持数 10 -> 5</font>"),
+    /生命树 红色娜艾\(庭园\)/u
+  );
+}
+
+{
+  // Font coverage regressions across concatenated/wrapped templates, identical-spelling catalog entries,
+  // battle stats, play log, world map, claim-all rewards, shared convertHtml styles, popups, and DOM dialogs.
+  const shortageBody = [
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR, gardener),
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_REQUIRE_POINT, gardener, "1"),
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_POSSESSION_POINT, gardener, "0"),
+  ].join("\n");
+  const wrappedShortage = '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2"><P ALIGN="CENTER">'
+    + '<FONT SIZE="20" LETTERSPACING="0" KERNING="0">'
+    + `<font color='#000000'>${shortageBody}</font></FONT></P></TEXTFORMAT>`;
+  assert.equal(ns.api.hasTemplateOutput(wrappedShortage), true);
+  const convertedShortage = StringUtil.convertHtml(wrappedShortage, textStyle());
+  assert.equal(convertedShortage.styles.default.fontFamily, ns.api.chineseFont);
+  assert.equal(convertedShortage.styles.style_0.fontFamily, ns.api.chineseFont);
+  const shortageLabel = new MultiStyleText(convertedShortage.text, convertedShortage.styles);
+  shortageLabel.updateText(false);
+  assert.equal(shortageLabel.drawnFont, ns.api.chineseFont);
+  assert.equal(shortageLabel.drawnTagFont, ns.api.chineseFont);
+
+  const seedShortage = [
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_SEED_SHORTAGE_ERROR, "ガチャ種"),
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_REQUIRE_POINT, "ガチャ種", "100"),
+    StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_POSSESSION_POINT, "ガチャ種", "20"),
+  ].join("\n");
+  const seedField = new PixiText(seedShortage);
+  assert.equal(seedField.updateText(false), seedShortage);
+  assert.equal(seedField.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // Mixed concatenated template + Japanese tail still translates the Japanese tail and uses Noto Sans SC.
+  const mixedTemplate = StringUtil.substitute(context.root.TEXT.GARDEN_SHOP_REQUIRE_POINT, gardener, "2") + "\n無効化";
+  const mixedField = new PixiText(mixedTemplate);
+  assert.equal(mixedField.updateText(false), "所需巧匠园丁委托书：2\n禁用");
+  assert.equal(mixedField.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // Empty-replacement dynamic templates (player-name-only) must not pollute template block matching.
+  templateFixture.GIGANTIC_PEST_LOG_JOIN_LINE_1("未収録団長");
+  const unrelatedPlayer = new PixiText("未収録団長");
+  unrelatedPlayer.updateText(false);
+  assert.equal(unrelatedPlayer.drawnStyle.fontFamily, "migmix1M");
+
+  // Identical-spelling Chinese catalog entries use Noto Sans SC, while kana/dummy entries stay in original font.
+  for (const sameChinese of ["属性", "打属性", "好感度", "特殊回避", "月光石", "追悼", "浴衣", "忘我幽谷"]) {
+    const field = new PixiText(sameChinese);
+    assert.equal(field.updateText(false), sameChinese);
+    assert.equal(field.drawnStyle.fontFamily, ns.api.chineseFont, sameChinese);
+  }
+  for (const nonChinese of ["あいうえおかきくけこ", "を", "あ行", "？？？", "未収録の説明"]) {
+    const field = new PixiText(nonChinese);
+    assert.equal(field.updateText(false), nonChinese);
+    assert.equal(field.drawnStyle.fontFamily, "migmix1M", nonChinese);
+  }
+
+  // AutoCenteringText uses Noto Sans SC for concatenated templates and identical-spelling entries.
+  for (const sample of [seedShortage, "属性"]) {
+    const autoField = new AutoCenteringText(sample);
+    autoField.autoFitFontSize();
+    assert.equal(autoField.layoutFont, ns.api.chineseFont, sample);
+  }
+
+  // Shared style passed to convertHtml for multiple plain texts keeps Noto Sans SC for both.
+  const sharedStyle = textStyle();
+  const convA = StringUtil.convertHtml("無効化", sharedStyle);
+  const convB = StringUtil.convertHtml("報酬", sharedStyle);
+  const fieldA = new PixiText(convA.text, sharedStyle);
+  const fieldB = new PixiText(convB.text, sharedStyle);
+  fieldA.updateText(false);
+  fieldB.updateText(false);
+  assert.equal(fieldA.drawnStyle.fontFamily, ns.api.chineseFont);
+  assert.equal(fieldB.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // Battle stat identical-spelling entries ("特殊回避", "打属性") get Noto Sans SC.
+  class BattleStatIdentical {
+    addAbilityText(_target, _id, _isBuff, _icon, label, prefix, suffix, _calc, attribute) {
+      return StringUtil.convertHtml("   <font color='#00B0F0'>" + attribute + "</font>" + label +
+        "<font color='#00B0F0'>" + prefix + "10" + suffix + "</font>", textStyle());
+    }
+  }
+  ns.api.installBattleText({ scenedata: { SceneBattle: { StatusBattleDialogItem: BattleStatIdentical } } });
+  const identicalStat = new BattleStatIdentical().addAbilityText({}, 1, true, 2, "特殊回避", "+", "", null, "打属性");
+  assert.equal(identicalStat.styles.default.fontFamily, ns.api.chineseFont);
+  assert.equal(identicalStat.styles.style_0.fontFamily, ns.api.chineseFont);
+
+  // Whale cruiser identical-spelling entries ("打属性", "第1章") report localized.
+  assert.equal(ns.api.translateWhaleTextDetailed("打属性").localized, true);
+  assert.equal(ns.api.translateWhaleTextDetailed("第1章").localized, true);
+  assert.equal(ns.api.translateWhaleTextDetailed("未収録の説明").localized, false);
+
+  // World map identical-spelling location ("白百合街道") gets Noto Sans SC.
+  const whiteLily = new MapLayer().addCenterAlignedText("白百合街道");
+  whiteLily.updateText(false);
+  assert.equal(whiteLily.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // Claim-all identical-spelling material reward ("月光石 × 10") gets Noto Sans SC.
+  data.MasterItemList.DataList.push({ strName: "月光石", ItemCategoryID: 7 });
+  const identicalClaim = new ClaimAllDialog(["月光石 × 10"]);
+  identicalClaim.initialList();
+  assert.equal(identicalClaim.list.rows[0].create(true).label.textStyles.default.fontFamily, ns.api.chineseFont);
+  data.MasterItemList.DataList.pop();
+
+  // PlayLogWindow with dynamic template output gets Noto Sans SC.
+  const goldLog = templateFixture.STAGE_LOG_ADD_GOLD(50);
+  const logField = new PixiText(goldLog + "\n");
+  ns.api.markScopedText(logField, (text) => text.split("\n").map(ns.api.translateRichSource).join("\n"),
+    undefined, undefined, undefined, (text) => ns.api.hasTemplateOutput(text));
+  logField.updateText(false);
+  assert.equal(logField.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // CommonMiniPopup and DOM dialogs apply Noto Sans SC for concatenated templates and identical-spelling entries.
+  mini.setContent(seedShortage);
+  mini.content.updateText(false);
+  assert.equal(mini.content.drawnStyle.fontFamily, ns.api.chineseFont);
+  mini.setContent("属性");
+  mini.content.updateText(false);
+  assert.equal(mini.content.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  domDialog._overlayElement = null;
+  domDialog.open(seedShortage, callback);
+  assert.equal(domDialog._overlayElement.querySelector().style.fontFamily, ns.api.chineseFont);
+  assert.equal(modal.createInfotmationElement("url", "属性", callback).querySelector().style.fontFamily, ns.api.chineseFont);
+  captionInput.setInputText(0, 0, 80, 20, callback, "無効化", "属性");
+  assert.equal(captionInput.spanElement.style.fontFamily, ns.api.chineseFont);
+}
 
 console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
 

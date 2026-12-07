@@ -7,7 +7,7 @@
     const black = /<font color='#000000'>([^<]*)<\/font>/iu.exec(source)?.[1];
     if (!black || !/^(?:[^\n]+を購入しますか？|要购买[^\n]+吗？|购买「[^\n]+」？)\n/u.test(black) ||
         !/(?:所持数 |持有量 )[\d,]+ (?:->|→) -?[\d,]+/u.test(source)) return undefined;
-    const name = (key) => ns.state.catalog.ui.gardenItemEntries[key] ?? ns.api.getItemTranslation(key) ?? ns.state.catalog.ui.entries[key] ?? key;
+    const name = (key) => ns.state.catalog.ui.gardenItemEntries[key] ?? ns.api.getItemTranslation(key) ?? ns.state.catalog.character.entries[key] ?? ns.state.catalog.ui.entries[key] ?? key;
     return source.replace(/(<font color='#(?:000000|ff0000)'>)([^<]*)(<\/font>)/giu, (_, start, body, end) =>
       start + body.split("\n").map((line) => {
         const purchase = /^(.+)を購入しますか？$/u.exec(line);
@@ -597,7 +597,8 @@
             textBaseline: "top", wordWrap: false,
           }));
           ns.api.markScopedText(field, (source) => ns.api.translateRewardLine(source,
-            (name) => ns.api.translateGameRewardName(game, name)), [width - 12, rowHeight + 2, true]);
+            (name) => ns.api.translateGameRewardName(game, name)), [width - 12, rowHeight + 2, true], undefined, undefined,
+            (source) => ns.api.translateRewardLineDetailed(source, (name) => ns.api.translateGameRewardNameDetailed(game, name)).localized);
           field.updateText();
           const padding = ns.getMeta(field).padding?.total ?? 0;
           const logicalHeight = Math.max(1, field.height - 2 * padding);
@@ -710,7 +711,7 @@
       function (source, ...args) {
         const field = this._messageText;
         if (ns.state.fontReady && fieldType?.AutoReplaceMultiStyleText && field?.parent && !field.textStyles && typeof source === "string" &&
-            ns.api.tags(source).length && ns.api.translateRichSource(source) !== source) {
+            ns.api.tags(source).length && (ns.api.translateRichSourceDetailed(source).localized || ns.api.hasTemplateOutput(source))) {
           this._messageText = fieldType.AutoReplaceMultiStyleText(field, source);
         }
         const result = original.call(this, source, ...args);
@@ -724,7 +725,8 @@
         const result = original.call(this, source, ...args);
         let label = this._messageUnderText;
         if (!label || typeof source !== "string") return result;
-        if (before && ns.state.fontReady && ns.api.tags(source).length && ns.api.translateRichSource(source) !== source) {
+        if (before && ns.state.fontReady && ns.api.tags(source).length &&
+            (ns.api.translateRichSourceDetailed(source).localized || ns.api.hasTemplateOutput(source))) {
           if (!label.textStyles && label.parent && fieldType?.AutoReplaceMultiStyleText) label = this._messageUnderText = fieldType.AutoReplaceMultiStyleText(label, source);
           else if (label.textStyles) {
             const converted = util.convertHtml(source, label.style);
@@ -763,6 +765,23 @@
         }
         return result;
       });
+    ns.patchProto(scenes?.SceneDialogGiftRewardVoice, "initialize", "gift-reward-voice:initialize", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const content = this._scrollView?.getContentLayer?.();
+      const frame = this._layouter?.getContainer?.("textFrame");
+      const maxWidth = frame?.width > 180 ? frame.width - 170 : 420;
+      for (const field of content?.children ?? []) {
+        if (typeof field?.text !== "string" || !field.text.startsWith("・")) continue;
+        ns.api.markScopedText(field, (source) => {
+          const label = ns.api.normalize(source.slice(1));
+          const translated = ns.state.catalog?.ui.entries[label] ??
+            ns.state.catalog?.ui.normalizedEntries.get(ns.api.compact(label.normalize("NFKC")));
+          return typeof translated === "string" && ns.api.numbers(label) === ns.api.numbers(translated) ?
+            "・" + translated : source;
+        }, [maxWidth, 34, true]);
+      }
+      return result;
+    });
   }
 
   Object.assign(ns.api, { installConfirmationTextBounds, translateGardenConfirmation, installExchangeConfirmations, installUtilityScreens, installShopConfirmations, installRewardListLayout, installCapacityLayout });

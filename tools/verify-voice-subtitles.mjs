@@ -24,9 +24,9 @@ function advance(ms) {
   }
 }
 vm.runInContext("window = globalThis", context);
-for (const file of ["core/namespace.js", "core/patcher.js", "core/state.js", "engine/font-layout.js",
-  "hooks/player-protect.js", "hooks/voice-subtitles.js"]) {
-  vm.runInContext(readFileSync(new URL("../src/" + file, import.meta.url), "utf8"), context);
+for (const file of ["src/core/namespace.js", "config.js", "src/core/patcher.js", "src/core/state.js",
+  "src/engine/font-layout.js", "src/hooks/player-protect.js", "src/hooks/voice-subtitles.js"]) {
+  vm.runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), context);
 }
 const ns = context.__FKG_L10N__;
 
@@ -176,11 +176,13 @@ sound.queuedStart(1);
 assert.equal(panel(), undefined);
 advance(0);
 assert.equal(panel().x + panel().frame[0], 188);
+assert.equal(panel().y, 478);
 assert.equal(text(), "magical sample");
 assert.deepEqual(panel().fill, [0xffffff, 0.5]);
 assert.equal(panel().interactive, false);
 assert.equal(panel().interactiveChildren, false);
 const label = panel().children[0];
+assert.equal(label.alpha, 1);
 assert.equal(label.style.fill, 0);
 assert.equal(label.style.fontFamily, ns.api.chineseFont);
 assert.equal(label.style.fontWeight, "700");
@@ -239,15 +241,28 @@ assert.equal(panel(), undefined);
 const home = new Home();
 sceneIndex.CurrentScene = home;
 sound = voice.playHowl(magical);
+sound.emit("play", 70);
+assert.deepEqual([panel().x, panel().y], [765, 493]);
+home.buttonUiRightAlignment();
+assert.deepEqual([panel().x, panel().y], [568, 493]);
+home.buttonUiLeftAlignment();
+sound.emit("stop", 70);
+const defaultConfig = ns.config;
+ns.config = { ...defaultConfig, voiceSubtitleBoxOpacity: 0, voiceSubtitleTextOpacity: 35 };
+game.consts = { layouts_version: { home: "45245a158149f18570823b7d49f84656" } };
+sound = voice.playHowl(magical);
 home.myPageCharacterUseBustup.skinCharacterId = 420069;
 sound.emit("play", 7);
-const right = panel().x;
+assert.deepEqual([panel().x, panel().y], [730, 424]);
+assert.deepEqual(panel().fill, [0xffffff, 0]);
+assert.equal(panel().children[0].alpha, 0.35);
+ns.config = defaultConfig;
 const dimensions = panel().frame.slice();
 home.buttonUiRightAlignment();
-assert.notEqual(panel().x, right);
+assert.deepEqual([panel().x, panel().y], [430, 424]);
 assert.deepEqual(panel().frame, dimensions);
 home.buttonUiLeftAlignment();
-assert.equal(panel().x, right);
+assert.deepEqual([panel().x, panel().y], [730, 424]);
 home.myPageCharacterUseBustup.setCharacterId(120053);
 assert.equal(panel(), undefined);
 sound = voice.playHowl(normal);

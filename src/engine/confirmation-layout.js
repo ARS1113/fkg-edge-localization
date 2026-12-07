@@ -224,7 +224,7 @@
 
     label.updateText(false);
     if (!ns.getMeta(label).rendered?.local && label.textStyles?.default?.fontFamily !== ns.api.chineseFont &&
-        !ns.api.isTemplateOutput(source) && ns.api.translateRichSource(source) === source) return false;
+        !ns.api.hasTemplateOutput(source) && !ns.api.translateRichSourceDetailed(source).localized) return false;
 
     const [width, height] = bounds;
     const size = label.texture?.orig;

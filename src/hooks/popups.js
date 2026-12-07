@@ -25,7 +25,8 @@
     ns.patchProto(balloon, "startAnimation", "navigation-help:startAnimation", (original) => function (source, ...args) {
       const field = this.balloonText;
       const output = ns.state.catalog && typeof source === "string" && field ? translateNavigationHelp(source) : undefined;
-      if (field && ns.clearMeta(field, "localizedPopup")) {
+      if (field && ns.getMeta(field).localizedPopup !== undefined) {
+        ns.clearMeta(field, "localizedPopup");
         ns.clearMeta(field, "bounds");
         field.dirty = true;
       }
@@ -92,14 +93,22 @@
       const meta = ns.ensureMeta(this);
       const active = ns.api.rewardPopupTranslations.get(this);
       const field = this.content;
-      const template = ns.api.isTemplateOutput(source);
-      let output = template ? source : active ? active(source) : meta.popupTranslator?.(source);
+      const exactTemplate = ns.api.isTemplateOutput(source);
+      const template = exactTemplate || ns.api.hasTemplateOutput(source);
+      let output = exactTemplate ? source : active ? active(source) : meta.popupTranslator?.(source);
       if (output === undefined && worldLayouts.has(meta.ownerLayout)) {
         output = translateWorldSearchPopup(source, meta.ownerLayout === game.consts.layouts.dialog_world_search_result);
       }
-      output ??= ns.api.translateRichSource(source);
+      const richResult = output === undefined ? ns.api.translateRichSourceDetailed(source) : undefined;
+      output ??= richResult.output;
+      const normalizedSource = ns.api.normalize(source);
+      const identicalLocalized = output === source && ns.api.isChineseDisplay(output) &&
+        (Boolean(richResult?.localized) ||
+          (meta.popupTranslator && Object.hasOwn(ns.state.catalog.ui.leaderCard?.titles ?? {}, normalizedSource)) ||
+          (active && ns.api.getItemTranslation(normalizedSource) === normalizedSource));
       const localized = ns.state.fontReady && ns.state.gachaTextMode(this) !== "original" &&
-        (template || output !== source && ns.api.numbers(output) === ns.api.numbers(source) && ns.api.sameTags(source, output));
+        (template || Boolean(richResult?.localized) || identicalLocalized ||
+          (output !== source && ns.api.numbers(output) === ns.api.numbers(source) && ns.api.sameTags(source, output)));
       const label = ns.ensureMeta(field);
       if (label.localizedPopup !== (localized || undefined)) field.dirty = true;
       if (localized) label.localizedPopup = true;

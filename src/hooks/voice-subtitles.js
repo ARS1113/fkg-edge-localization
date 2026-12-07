@@ -4,11 +4,16 @@
   const positions = {
     book: { x: 361, y: 478, width: 346, height: 105 },
     home: { right: 765, center: 568, y: 493, width: 340, height: 104 },
+    revisedHome: { right: 730, center: 430, y: 424 },
   };
 
   function resourceKey(url) {
     const match = /(?:^|\/)voice\/([cf])\/(\d+)\/([a-z0-9_]+)\.mp3(?:[?#].*)?$/u.exec(url);
     return match && match[1] + "/" + Number(match[2]) + "/" + match[3];
+  }
+
+  function opacityToAlpha(percent, fallback) {
+    return Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) / 100 : fallback;
   }
 
   const runtimes = new WeakMap();
@@ -79,9 +84,13 @@
 
     function position(panel, scene) {
       const book = isBook(scene);
-      panel.position.set(book ? positions.book.x :
-        positions.home[scene.myPageCharacterUseBustupCenter ? "center" : "right"],
-        book ? positions.book.y : positions.home.y);
+      if (book) {
+        panel.position.set(positions.book.x, positions.book.y);
+        return;
+      }
+      const layout = app.consts?.layouts_version?.home === "45245a158149f18570823b7d49f84656"
+        ? positions.revisedHome : positions.home;
+      panel.position.set(layout[scene.myPageCharacterUseBustupCenter ? "center" : "right"], layout.y);
     }
 
     function fitCaption(label, width, height) {
@@ -107,7 +116,8 @@
       const panel = new pixi.Graphics();
       panel.interactive = false;
       panel.interactiveChildren = false;
-      panel.beginFill(0xffffff, 0.5).drawRect(-width / 2, -height / 2, width, height).endFill();
+      const backgroundAlpha = opacityToAlpha(ns.config?.voiceSubtitleBoxOpacity, 0.5);
+      panel.beginFill(0xffffff, backgroundAlpha).drawRect(-width / 2, -height / 2, width, height).endFill();
       const label = new pixi.Text(caption, ns.api.useChineseFont({
         fontSize: 20,
         fontWeight: "700",
@@ -117,6 +127,7 @@
         wordWrap: true,
         wordWrapWidth: width - 24,
       }));
+      label.alpha = opacityToAlpha(ns.config?.voiceSubtitleTextOpacity, 1);
       ns.api.protectText(label);
       label.anchor.set(0.5);
       fitCaption(label, width, height);

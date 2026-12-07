@@ -10,7 +10,12 @@
     if (typeof text !== "string" || !text.trim()) return;
 
     // Some PIXI callers copy the text back into the control that supplied the style.
-    if (inputStyle && typeof inputStyle === "object") convertedTextByStyle.set(inputStyle, text);
+    if (inputStyle && typeof inputStyle === "object") {
+      let texts = convertedTextByStyle.get(inputStyle);
+      if (!texts) convertedTextByStyle.set(inputStyle, texts = new Set());
+      if (texts.size >= 32) texts.delete(texts.values().next().value);
+      texts.add(text);
+    }
     if (!result.hasHtmlTag) return;
 
     // A few rich-text callers supply a different style set within the same call stack.
@@ -19,7 +24,7 @@
   }
 
   function usesConvertedFont(style, text) {
-    return convertedTextByStyle.get(style) === text;
+    return convertedTextByStyle.get(style)?.has(text) ?? false;
   }
 
   function wasRichTextConverted(text) {
@@ -120,10 +125,15 @@
       const localizedBattle = mode === "original" || !ns.state.catalog ? undefined : battleScope?.translate(source);
       const battle = typeof localizedBattle === "string" && ns.api.sameTags(source, localizedBattle) &&
         ns.api.numbers(source) === ns.api.numbers(localizedBattle) ? localizedBattle : undefined;
+      const gachaOutput = mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined;
+      const richResult = mode === "original" || archive !== undefined || battle !== undefined ||
+        reward?.output !== undefined || gachaOutput !== undefined || skill ?
+        undefined : translateRichSourceDetailed(source);
       const output = mode === "original" ? source :
-        archive ?? battle ?? reward?.output ?? (mode === "local" && typeof source === "string" ? ns.api.translateGachaText(ns.api.normalize(source)) : undefined) ??
-        (skill ? source : translateRichSource(source));
-      const localized = battle !== undefined || output !== source || Boolean(skill) || ns.api.isTemplateOutput(source) || reward?.localized === true;
+        archive ?? battle ?? reward?.output ?? gachaOutput ?? (skill ? source : richResult.output);
+      const localized = battle !== undefined || output !== source || Boolean(skill) ||
+        Boolean(richResult?.localized) || (gachaOutput !== undefined && ns.api.isChineseDisplay(gachaOutput)) ||
+        ns.api.hasTemplateOutput(source) || reward?.localized === true;
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);
@@ -160,17 +170,24 @@
     return ns.api.translatePattern(ns.api.normalize(source), ns.state.catalog.ui.compiledItemRichPatterns) ?? ns.api.translateGardenConfirmation(source);
   }
 
-  function translateRichSource(source) {
-    if (!ns.state.catalog || typeof source !== "string" || ns.state.gachaTextMode() === "original") return source;
+  function translateRichSourceDetailed(source) {
+    const unchanged = { output: source, localized: false };
+    if (!ns.state.catalog || typeof source !== "string" || ns.state.gachaTextMode() === "original") return unchanged;
     const clean = ns.api.normalize(source);
     if (ns.api.otherEntityText.has(clean) && !ns.api.characterText.has(clean) ||
-        ns.api.battleSkillDescriptions.has(clean) || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(clean))) return source;
+        ns.api.battleSkillDescriptions.has(clean) || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(clean))) return unchanged;
     const rich = ns.state.catalog.ui.htmlEntries?.[clean] ?? ns.api.translatePattern(clean, ns.state.catalog.ui.compiledHtmlPatterns) ??
       translateRichItemMessage(source);
-    if (typeof rich === "string" && ns.api.numbers(source) === ns.api.numbers(rich) && ns.api.sameTags(source, rich)) return rich;
-    if (ns.api.tags(source).length || ns.api.isTemplateOutput(source)) return source;
-    return ns.api.transform(source, false);
+    if (typeof rich === "string" && ns.api.numbers(source) === ns.api.numbers(rich) && ns.api.sameTags(source, rich)) {
+      return { output: rich, localized: rich !== source || ns.api.isChineseDisplay(ns.api.stripTags(rich)) };
+    }
+    if (ns.api.tags(source).length || ns.api.isTemplateOutput(source)) return unchanged;
+    return ns.api.transformDetailed(source, false);
   }
-  Object.assign(ns.api, { translateRichText, preserveRichTagMetrics, installRichItemMessages, translateRichItemMessage, translateRichSource,
+
+  function translateRichSource(source) {
+    return translateRichSourceDetailed(source).output;
+  }
+  Object.assign(ns.api, { translateRichText, preserveRichTagMetrics, installRichItemMessages, translateRichItemMessage, translateRichSourceDetailed, translateRichSource,
     usesConvertedFont, wasRichTextConverted, translatePartyAbilityText });
 })();

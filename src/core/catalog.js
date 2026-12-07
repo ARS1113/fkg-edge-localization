@@ -129,15 +129,55 @@
   }
 
   const localizedTemplates = new Set();
+  const localizedTemplateBlocks = new Set();
 
-  function rememberTemplate(output) {
+  function plainTemplateLines(value) {
+    return ns.api.stripTags(value.replace(/<br\s*\/?>/giu, "\n"))
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+
+  function rememberTemplate(output, trackBlocks = true) {
+    if (typeof output !== "string" || !output.trim()) return output;
     if (localizedTemplates.size >= 1024) localizedTemplates.delete(localizedTemplates.values().next().value);
     localizedTemplates.add(output);
+    if (trackBlocks) {
+      const plain = plainTemplateLines(output).join("\n");
+      if (plain && /\p{Script=Han}/u.test(plain)) {
+        if (localizedTemplateBlocks.size >= 1024) {
+          localizedTemplateBlocks.delete(localizedTemplateBlocks.values().next().value);
+        }
+        localizedTemplateBlocks.add(plain);
+      }
+    }
     return output;
   }
 
   function isTemplateOutput(source) {
     return localizedTemplates.has(source);
+  }
+
+  function hasTemplateOutput(source) {
+    if (typeof source !== "string" || !source.trim()) return false;
+    if (localizedTemplates.has(source)) return true;
+    if (!localizedTemplateBlocks.size) return false;
+    const lines = plainTemplateLines(source);
+    if (!lines.length) return false;
+    const joined = lines.join("\n");
+    if (localizedTemplateBlocks.has(joined)) return true;
+    // Match concatenated or HTML-wrapped template outputs on complete line boundaries.
+    for (let i = 0; i < lines.length; i++) {
+      let block = lines[i];
+      if (localizedTemplateBlocks.has(block)) return true;
+      const maxEnd = Math.min(lines.length, i + 8);
+      for (let j = i + 1; j < maxEnd; j++) {
+        block += "\n" + lines[j];
+        if (localizedTemplateBlocks.has(block)) return true;
+      }
+    }
+    return false;
   }
 
   function translateTemplateArg(value, lookup) {
@@ -173,9 +213,26 @@
     const fixedNumbers = value => numbers(value.replace(/\{\d+\}/gu, ""));
     const bySource = new Map();
     const cruiserName = key => ui.whaleEntries?.[key] ?? ui.entries[key];
-    const cruiserArguments = new Map([
+    const gardenItem = key => ui.gardenItemEntries[key] ??
+      ui.normalizedGardenEntries.get(ns.api.compact(key.normalize("NFKC"))) ?? ns.api.getItemTranslation(key);
+    const gardenTerm = key => gardenItem(key) ?? ui.entries[key];
+    const templateArguments = new Map([
       [text.WHALE_CRUISER_DEVELOP_DIALOG, [cruiserName, ns.api.getItemTranslation]],
       [text.WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG, [cruiserName]],
+      [text.GIFT_LIMIT_OVER_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
+      [text.GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
+      [text.GIFT_MARRIAGE_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
+      [text.GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
+      [text.GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION, [ns.api.getItemTranslation]],
+      [text.GARDEN_SHOP_LAYER_INFORMATION, [gardenTerm]],
+      [text.GARDEN_SHOP_CONFIRM_MESSAGE, [gardenItem]],
+      [text.GARDEN_SHOP_COMPLETE_MESSAGE, [gardenItem]],
+      [text.GARDEN_SHOP_SEED_SHORTAGE_ERROR, [gardenTerm]],
+      [text.GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR, [gardenTerm]],
+      [text.GARDEN_SHOP_REQUIRE_POINT, [gardenTerm]],
+      [text.GARDEN_SHOP_POSSESSION_POINT, [gardenTerm]],
+      [text.GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE, [gardenTerm]],
+      [text.GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE, [gardenTerm, undefined, undefined, gardenTerm]],
     ]);
     const templates = Object.entries(ui.textTemplates ?? {}).map(([id, target]) =>
       [text[id], target, ui.literalSlots?.[id] ?? []]);
@@ -200,12 +257,12 @@
       const key = bySource.has(source) ? source : source.trimStart();
       const entry = bySource.get(key);
       if (!entry) return original.call(this, source, ...args);
-      const lookups = cruiserArguments.get(key);
+      const lookups = templateArguments.get(key);
       const values = args.map((arg, index) => entry.literalSlots.includes(index) ? arg : translateTemplateArg(arg, lookups?.[index]));
       // Substitute in one pass so a literal name containing $ or {n} stays intact.
       const output = entry.target.replace(/\{(\d+)\}/gu, (slot, index) =>
         Number(index) < values.length ? values[index] : slot);
-      return rememberTemplate(source.slice(0, source.length - key.length) + output);
+      return rememberTemplate(source.slice(0, source.length - key.length) + output, /\p{Script=Han}/u.test(entry.target));
     });
     for (const [id, phrases] of Object.entries(ui.dynamicTemplates ?? {})) {
       const keys = Object.keys(phrases).sort((a, b) => b.length - a.length);
@@ -219,6 +276,7 @@
       if (id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT") {
         translateArg = value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line);
       }
+      const hasChineseReplacement = Object.values(phrases).some((value) => /\p{Script=Han}/u.test(value));
       ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
         if (ns.state.gachaTextMode() === "original") return original.apply(this, args);
         const markers = new Map();
@@ -248,7 +306,7 @@
         }).join("");
         const output = markers.size ? restore(patched, 1) : patched;
         return output !== source && numbers(source) === numbers(output) && sameTags(source, output) ?
-          rememberTemplate(output) : source;
+          rememberTemplate(output, hasChineseReplacement) : source;
       });
     }
     for (const [source, entry] of bySource) {
@@ -261,5 +319,5 @@
     }
   }
 
-  Object.assign(ns.api, { installCatalog, installTextTemplates, isTemplateOutput, template });
+  Object.assign(ns.api, { installCatalog, installTextTemplates, rememberTemplate, isTemplateOutput, hasTemplateOutput, template });
 })();

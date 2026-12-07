@@ -42,16 +42,26 @@
 
   }
 
-  function translateWhaleText(value) {
+  function translateWhaleTextDetailed(value) {
     const source = ns.api.normalize(value);
     const entries = ns.state.catalog.ui.entries;
     const candidates = [ns.state.catalog.ui.whaleEntries?.[source],
       ns.api.translatePattern(source, ns.state.catalog.ui.compiledWhalePatterns), entries[source]]
       .filter((text) => typeof text === "string" && ns.api.numbers(text) === ns.api.numbers(source) && ns.api.sameTags(text, source));
     const known = candidates.find((text) => !ns.api.japanese.test(text));
-    if (known) return known.trim();
-    const output = candidates[0]?.trim() ?? ns.api.transform(value, false);
-    return output;
+    if (known) {
+      const output = known.trim();
+      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+    }
+    if (candidates[0] !== undefined) {
+      const output = candidates[0].trim();
+      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+    }
+    return ns.api.transformDetailed(value, false);
   }
-  Object.assign(ns.api, { installWhaleTextLayout, translateWhaleText });
+
+  function translateWhaleText(value) {
+    return translateWhaleTextDetailed(value).output;
+  }
+  Object.assign(ns.api, { installWhaleTextLayout, translateWhaleTextDetailed, translateWhaleText });
 })();

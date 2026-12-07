@@ -356,8 +356,11 @@
       if (!translation) return result;
 
       const label = row.multiStyleText;
-      label.styles = { ...label.textStyles, default: ns.api.useChineseFont({ ...label.textStyles.default }),
-        setEffect: { fill: "#00FF00" } };
+      label.styles = {
+        ...Object.fromEntries(Object.entries(label.textStyles).map(([key, style]) =>
+          [key, ns.api.useChineseFont({ ...style })])),
+        setEffect: ns.api.useChineseFont({ ...label.textStyles.default, fill: "#00FF00" }),
+      };
       label.text = row.originalText.match(/^[ \u3000]*/u)[0] +
         translation.replace(/【([^】]+)】/gu, "<setEffect>$1</setEffect>");
       fitLocalizedAbility(label, [Math.max(40, available), this.parent?.texture?.orig?.height ?? bounds[1]], true);
@@ -412,22 +415,124 @@
   }
 
   function installEquipmentStatusPanel(game) {
-    ns.patchProto(game?.scenedata?.SceneKnight?.EquipmentStatusPanel, "update", "equipment-status-panel:update", (original) => function (...args) {
+    const knight = game?.scenedata?.SceneKnight;
+    function setEquipmentItem(field, item) {
+      if (!field || ns.getMeta(field).equipmentItem === item) return;
+      ns.ensureMeta(field).equipmentItem = item;
+      field.dirty = true;
+    }
+    ns.patchProto(knight?.EquipmentStatusPanel, "update", "equipment-status-panel:update", (original) => function (...args) {
       for (const field of [
         this._attackDifferenceCaptionText, this._attackDifferenceSignText, this._attackDifferenceValueText,
         this._defenceDifferenceCaptionText, this._defenceDifferenceSignText, this._defenceDifferenceValueText,
       ]) ns.api.protectText(field);
 
-      const result = original.apply(this, args);
-      if (!this.equipmentData) return result;
+      const item = this.equipmentData?.thisMasterItemData;
+      setEquipmentItem(this._equipmentDescriptionText, item);
       const description = this._equipmentDescriptionText;
       const icon = this._layouter?.getSprite("CharacterIcon");
-      if (description && icon?.x > description.x + 12) {
-        ns.ensureMeta(description).wrapWidth = icon.x - description.x - 12;
+      if (item && description && icon?.x > description.x + 12) {
+        const meta = ns.ensureMeta(description);
+        meta.wrapWidth = icon.x - description.x - 12;
+        meta.scope = { translate: (source) => ns.api.transform(source)
+          .replace(/队伍成员攻击力和防御力提升 ?(?=\d+%)/gu, "队伍成员攻防提升") };
         description.dirty = true;
       }
-      return result;
+      return original.apply(this, args);
     });
+
+    ns.patchProto(knight?.EquipmentDetailStatusPanel, "update", "equipment-tooltip:layout", (original) => function (...args) {
+      setEquipmentItem(this._equipmentDescriptionText, this.equipmentData?.thisMasterItemData);
+      return original.apply(this, args);
+    });
+    ns.patchMethod(game?.util?.PixiTextUtil, "calcWordWrap", "equipment-description:wrap", (original) => function (field, ...args) {
+      const source = field?.text;
+      const width = field?.style?.wordWrapWidth;
+      const meta = ns.getMeta(field);
+      const equipment = meta.equipmentItem || /^\s*\[自身\]攻撃属性追加：/u.test(source ?? "");
+      if (equipment && width > 40 && !ns.api.untranslatedExclusiveEquipment(meta.equipmentItem) &&
+          ns.api.transformDetailed(source).localized) {
+        // The native helper inserts line breaks into the Japanese source.
+        // Keep the source intact and wrap the translated description in PIXI.
+        ns.ensureMeta(field).wrapWidth = Math.min(meta.wrapWidth ?? width, width);
+        field.dirty = true;
+        return;
+      }
+      return original.call(this, field, ...args);
+    });
+
+    ns.patchProto(knight?.RightSpace, "setEquipmentItemPopUpDescriptionText", "equipment-tooltip:layout", (original) => function (...args) {
+      const field = this.getText("PopUpDescriptionText");
+      const item = (this._baseUserEquipData ?? this.localData)?.thisMasterItemData;
+      setEquipmentItem(field, item);
+      const background = this.layouter?.getNineSlicePlane?.("PopUpDescription");
+      if (field && background?.width > 0) {
+        const width = background.x + background.width - field.x - 8;
+        if (width > 40) ns.ensureMeta(field).wrapWidth = width;
+      }
+      return original.apply(this, args);
+    });
+
+    const previewFields = game?.consts?.components?.equip_evolution_item;
+    if (previewFields) {
+      for (const scene of [game.scenes?.SceneKnightEquipmentEvolutionConfirm, game.scenes?.SceneEquipmentEvolutionDialog]) {
+        for (const [method, after] of [["setBase", false], ["setAfterEquipment", true]]) {
+          ns.patchProto(scene, method, "equipment-evolution:preview", (original) => function (...args) {
+            const panel = after ? this._afterFlame : this._beforeFlame;
+            const field = panel?.getText(previewFields.EquipText);
+            const meta = field && ns.ensureMeta(field);
+            if (after && field?.style) {
+              // The native preview increases lineHeight after every rebuild.
+              meta.equipmentPreviewLineHeight ??= field.style.lineHeight;
+              field.style.lineHeight = meta.equipmentPreviewLineHeight;
+            }
+            if (meta?.equipmentPowerIcon && meta.equipmentPowerIcon.parent === field) {
+              field.removeChild(meta.equipmentPowerIcon);
+              meta.equipmentPowerIcon.destroy();
+              delete meta.equipmentPowerIcon;
+            }
+            const base = this._baseEquip?.thisMasterItemData;
+            const items = game.masterdata?.MasterData?.Instance?.MasterItemList;
+            const item = after ? items?.GetEquipItemData?.(base?.EvolveEquipmentId) : base;
+            setEquipmentItem(field, item);
+            setEquipmentItem(panel?.getText(previewFields.EquipName), item);
+            const result = original.apply(this, args);
+            if (meta && after && item?.WorldFlowerPowerType > 0) {
+              meta.equipmentPowerIcon = field.children?.[0];
+              field.dirty = true;
+            }
+            return result;
+          });
+        }
+      }
+    }
+
+    ns.patchMethod(knight?.KnightAbilityPopUp, "addAbilityText", "equipment-effect:character-detail", (original) =>
+      function (container, ...args) {
+        const height = original.call(this, container, ...args);
+        const field = container?.children?.findLast((child) => child.text?.trimStart?.().startsWith("[自身]攻撃属性追加：") &&
+          child.text.includes("\nHP+"));
+        if (!field) return height;
+        const width = ns.state.detailWrapWidth ?? (505 - field.x);
+        if (width > 40) {
+          const title = container.children.find((child) => child.text?.includes?.("━━━━━━━━　装備による効果　━━━━━━━━"));
+          if (title) {
+            ns.ensureMeta(title).centerToSource = true;
+            title.dirty = true;
+          }
+          const originalHeight = field.height;
+          const meta = ns.ensureMeta(field);
+          meta.wrapWidth = width;
+          // Keep the original inset of the first line under the heading.
+          meta.scope = { translate: (source) => {
+            const output = ns.api.transform(source);
+            return output === source ? source : output.trimEnd().replace(/^ (?=\[自身\])/u, "\u2002");
+          } };
+          field.dirty = true;
+          return height + field.height - originalHeight;
+        }
+        return height;
+      });
   }
 
   function installCharacterRoleDialog(game) {

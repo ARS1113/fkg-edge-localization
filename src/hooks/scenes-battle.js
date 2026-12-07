@@ -128,10 +128,16 @@
       for (const index of [4, 5, 6, 8]) {
         const input = args[index];
         const output = translateBattleStat(input, index);
-        if (typeof output !== "string" || output === input || !ns.api.sameTags(input, output) ||
+        if (typeof output !== "string" || !ns.api.sameTags(input, output) ||
             ns.api.numbers(input) !== ns.api.numbers(output)) continue;
-        args[index] = output;
-        translated = true;
+        if (output !== input) {
+          args[index] = output;
+          translated = true;
+        } else if (ns.api.isChineseDisplay(output) &&
+            (battleEntry("battleStat", input) !== undefined ||
+              (index !== 8 && Object.hasOwn(ns.state.catalog.ui.entries, input)))) {
+          translated = true;
+        }
       }
       return translated ? withBattleRich(source => source, () => original.apply(this, args), true) : original.apply(this, args);
     });
@@ -143,7 +149,8 @@
         const field = names?.[key] && layout?.getText(names[key]);
         const width = field?.style?.wordWrapWidth;
         if (width > 0) ns.api.markScopedText(field, source =>
-          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true]);
+          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true], undefined, undefined,
+          (source, output) => ns.api.isChineseDisplay(output) && battleEntry("battleAutoResult", ns.api.normalize(source)) !== undefined);
       }
       return result;
     });
@@ -152,7 +159,8 @@
       for (const field of this._texts ?? []) {
         const width = field.style?.wordWrapWidth;
         if (width > 0) ns.api.markScopedText(field, source =>
-          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74]);
+          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74], undefined, undefined,
+          (source, output) => ns.api.isChineseDisplay(output) && battleEntry("battleStageAbility", ns.api.normalize(source)) !== undefined);
       }
       return result;
     });

@@ -2,13 +2,16 @@
   "use strict";
   const ns = window.__FKG_L10N__;
 
-  function staticText(value) {
+  function staticTextResult(value) {
     const ui = ns.state.catalog?.ui;
-    if (!ui || typeof value !== "string" || ns.state.gachaTextMode() === "original") return value;
+    if (!ui || typeof value !== "string" || ns.state.gachaTextMode() === "original") return { output: value, localized: false };
     const source = ns.api.normalize(value);
     const output = ui.staticTextTemplates?.[source] ?? ui.entries[source];
-    return typeof output === "string" && ns.api.sameTags(source, output) &&
-      ns.api.numbers(source) === ns.api.numbers(output) ? output : value;
+    if (typeof output === "string" && ns.api.sameTags(source, output) &&
+        ns.api.numbers(source) === ns.api.numbers(output)) {
+      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+    }
+    return { output: value, localized: ns.api.hasTemplateOutput(value) };
   }
 
   function setFont(element) {
@@ -19,17 +22,19 @@
     const dialog = game?.UIcomponent?.dialog?.HtmlDialog;
     ns.patchMethod(dialog, "open", "dom-dialog:message", (original) => function (source, ...args) {
       const overlay = this._overlayElement;
-      const output = typeof source === "string" ? ns.api.transform(source) : source;
+      const transformed = typeof source === "string" ? ns.api.transformDetailed(source) : { output: source, localized: false };
+      const output = transformed.output;
+      const localized = transformed.localized || ns.api.hasTemplateOutput(source);
       const result = original.call(this, output, ...args);
-      if (!overlay && output !== source) setFont(this._overlayElement?.querySelector("font"));
+      if (!overlay && localized) setFont(this._overlayElement?.querySelector("font"));
       return result;
     });
 
     ns.patchProto(game?.scenes?.SceneModalWindow, "createInfotmationElement", "dom-dialog:title", (original) =>
       function (url, title, ...args) {
-        const output = staticText(title);
+        const { output, localized } = staticTextResult(title);
         const section = original.call(this, url, output, ...args);
-        if (output !== title) setFont(section?.querySelector("#titleTag h3"));
+        if (localized) setFont(section?.querySelector("#titleTag h3"));
         return section;
       });
 
@@ -47,11 +52,11 @@
     ns.patchProto(game?.ui?.parts?.DomTextInput, "setInputText", "dom-dialog:input-caption", (original) =>
       function (...args) {
         const caption = args[6];
-        const output = staticText(caption);
+        const { output, localized } = staticTextResult(caption);
         const result = original.apply(this, args);
         const span = this.spanElement;
         const text = span?.firstChild;
-        if (output !== caption && text?.nodeType === 3 && text.nodeValue === caption) {
+        if (localized && text?.nodeType === 3 && text.nodeValue === caption) {
           text.nodeValue = output;
           setFont(span);
         }
