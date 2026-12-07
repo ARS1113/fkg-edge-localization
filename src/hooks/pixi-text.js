@@ -91,9 +91,11 @@
           (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
         return original.apply(this, args);
       }
-      const output = ns.state.catalog?.ui.graphicPreview?.[ns.getMeta(this).graphicPreview] ??
-        ns.api.transform(source, false, false, false, gachaMode ?? null);
-      if (source === output && !ns.api.isTemplateOutput(source)) return original.apply(this, args);
+      const preview = ns.state.catalog?.ui.graphicPreview?.[ns.getMeta(this).graphicPreview];
+      const result = preview !== undefined ? { output: preview, localized: true } :
+        ns.api.transformDetailed(source, false, false, false, gachaMode ?? null);
+      const output = result.output;
+      if (!result.localized && !ns.api.hasTemplateOutput(source)) return original.apply(this, args);
 
       // AutoCenteringText measures the child before assigning its anchor offsets.
       const originalStyle = field._style;
@@ -193,6 +195,7 @@
         ns.api.translateBattleSkillField(source, skillField) : undefined;
       if ((gachaMode === "original") ||
           (meta.skill && !ns.state.entityReady)
+          || (meta.equipmentItem && ns.api.untranslatedExclusiveEquipment(meta.equipmentItem))
           || (meta.entity === 'character' && !ns.api.isExplicitCharacterText(source)) || (literal && !whaleBounds && !meta.localizedPopup)) {
         if (previous?.local) this.dirty = true;
         delete meta.rendered;
@@ -228,18 +231,50 @@
       const skinText = meta.skin;
       const skin = skinText?.source === source ? skinText.translate(ns.state.catalog?.ui.skinShop, source) : undefined;
       const bounds = scope?.bounds ?? (skill !== undefined ? skillField.bounds : whaleBounds) ?? meta.bounds;
-      const template = ns.api.isTemplateOutput(source);
+      const exactTemplate = ns.api.isTemplateOutput(source);
+      const template = exactTemplate || ns.api.hasTemplateOutput(source);
       const fittedOutput = fitted?.source === source ? fitted.output : undefined;
-      let output = literal || scene !== undefined ? source : template ? fittedOutput ?? source : ability !== source ? ability :
-        scope ? scope.translate(source) : skill ?? skin ?? (whaleBounds ? ns.api.translateWhaleText(source) :
-        fittedOutput ??
-          ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview] ??
-            ns.api.transform(source, false, (meta.bookProfile !== undefined), meta.garden === true, gachaMode ?? null));
-      if (typeof output !== 'string' || (bounds && !output.trim())) output = source;
+      let output;
+      let matchedLocal = false;
+      if (literal || scene !== undefined) {
+        output = source;
+      } else if (exactTemplate) {
+        output = fittedOutput ?? source;
+      } else if (ability !== source) {
+        output = ability;
+        matchedLocal = true;
+      } else if (scope) {
+        output = scope.translate(source);
+        matchedLocal = output !== source || Boolean(scope.isLocalized?.(source, output));
+      } else if (skill !== undefined) {
+        output = skill;
+        matchedLocal = output !== source || ns.api.isChineseDisplay(output);
+      } else if (skin !== undefined) {
+        output = skin;
+        matchedLocal = output !== source;
+      } else if (whaleBounds) {
+        const whaleResult = ns.api.translateWhaleTextDetailed(source);
+        output = whaleResult.output;
+        matchedLocal = whaleResult.localized;
+      } else if (fittedOutput !== undefined) {
+        output = fittedOutput;
+        matchedLocal = true;
+      } else if (ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview] !== undefined) {
+        output = ns.state.catalog.ui.graphicPreview[meta.graphicPreview];
+        matchedLocal = true;
+      } else {
+        const transformed = ns.api.transformDetailed(source, false, (meta.bookProfile !== undefined), meta.garden === true, gachaMode ?? null);
+        output = transformed.output;
+        matchedLocal = transformed.localized;
+      }
+      if (typeof output !== 'string' || (bounds && !output.trim())) {
+        output = source;
+        matchedLocal = false;
+      }
       const convertedFont = scene === undefined && !literal &&
         ((rich && this.textStyles?.default?.fontFamily === ns.api.chineseFont) ||
           ns.api.usesConvertedFont(style, source) || meta.convertedRichText === source);
-      const local = ns.state.fontReady !== false && (convertedFont || template || output !== source || scene === true || (meta.statTitle !== undefined) || meta.localizedPopup === true ||
+      const local = ns.state.fontReady !== false && (convertedFont || template || matchedLocal || output !== source || scene === true || (meta.statTitle !== undefined) || meta.localizedPopup === true ||
         (!literal && source.trimStart().startsWith("防御力") && ns.api.statLine.test(ns.api.normalize(source))));
       if (previous?.output !== output || previous?.local !== local || previous?.style !== style ||
           previous?.styleId !== styleId) this.dirty = true;
@@ -282,6 +317,15 @@
         chineseStyle.breakWords = true;
         chineseStyle.wordWrapWidth = descriptionWidth;
       }
+      const metrics = window.PIXI?.TextMetrics;
+      if (local && meta.equipmentItem && descriptionWidth > 0 && metrics?.measureText && !rich) {
+        output = output.split("\n").map((line) => {
+          const width = metrics.measureText(line, chineseStyle, false).maxLineWidth;
+          if (width <= descriptionWidth - (chineseStyle.strokeThickness || 0)) return line;
+          // Break at effect clauses, keeping the value with its label and percent sign.
+          return line.replace(/^(.*?)(?: {2}(?=HP:\+)|(?=发动\[)|(?=攻击力和防御力提升))/u, "$1\n");
+        }).join("\n");
+      }
       if (bounds && !rich) {
         const minimumSize = scope?.minFontSize ?? (skillField?.title ? 11 : whaleBounds ? 8 : 12);
         ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, minimumSize));
@@ -319,8 +363,11 @@
           overhang: Math.ceil(Number(style.fontSize) / 2) || 6,
         };
       }
-      if (meta.preserveLeadingSpace) {
-        const metrics = window.PIXI?.TextMetrics;
+      if (meta.centerToSource && metrics?.measureText) {
+        const originalWidth = metrics.measureText(source.trimEnd(), style, false).maxLineWidth;
+        const localizedWidth = metrics.measureText(output.trimEnd(), chineseStyle, false).maxLineWidth;
+        setLeadingSpaceOffset(this, meta, (originalWidth - localizedWidth) / 2);
+      } else if (meta.preserveLeadingSpace) {
         const indent = /^ +/u.exec(source)?.[0];
         const translatedIndent = /^ +/u.exec(output)?.[0] ?? "";
         const originalWidth = indent && metrics?.measureText(indent, style, false)?.maxLineWidth;

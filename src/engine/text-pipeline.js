@@ -31,9 +31,11 @@
   function getItemTranslation(source) {
     if (!ns.state.catalog || typeof source !== 'string') return undefined;
     if (ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) return source;
+    const compact = ns.api.compact(source.normalize("NFKC"));
     return ns.state.catalog.ui.giftEntries?.[source] ?? ns.state.catalog.ui.materialEntries?.[source] ??
-      ns.state.catalog.ui.normalizedItemEntries?.get(ns.api.compact(source.normalize("NFKC"))) ??
-      ns.state.catalog.flowerMemory.names[source] ?? ns.state.catalog.flowerMemory.normalizedNames.get(ns.api.compact(source.normalize("NFKC")));
+      ns.state.catalog.ui.normalizedItemEntries?.get(compact) ??
+      ns.state.catalog.flowerMemory.names[source] ?? ns.state.catalog.flowerMemory.normalizedNames.get(compact) ??
+      ns.state.catalog.ui.gardenItemEntries?.[source] ?? ns.state.catalog.ui.normalizedGardenEntries?.get(compact);
   }
 
   function getFlowerMemoryText(source) {
@@ -41,16 +43,54 @@
       ns.state.catalog.flowerMemory.normalizedText.get(ns.api.compact(source.normalize("NFKC")));
   }
 
-  function retainEquipmentPowerIconIndent(source, output) {
-    // These three original spaces reserve 1.5 em for the world-power icon.
-    return source !== output && source.startsWith("   [自身]攻撃属性追加：") ?
-      output.replace(/^ {3}/u, "\u2002\u2002\u2002") : output;
+  function translateEquipmentPower(value, getKnown, translate, character) {
+    const lines = value.split(/\r?\n/u);
+    const index = lines.findIndex((line) => /^\s*\[自身\]攻撃属性追加：/u.test(line));
+    if (index < 0) return undefined;
+    const match = /^(\s*)(\[自身\]攻撃属性追加：(\S+))((?:  (?:HP|攻撃力|防御力|攻|防):[+]\d+%)*)$/u.exec(lines[index]);
+    if (!match) return undefined;
+    const [, indent, title, power, stats] = match;
+    const header = getKnown(title);
+    if (!header) return undefined;
+
+    const condition = lines[index + 1];
+    const active = condition && getKnown(power + "\n" + condition.trim())?.split("\n")[1];
+    const restricted = condition?.trim().endsWith(`[${power}]が発動する`) && getKnown(condition.trim());
+    const localizeStats = (text) => text.replace(/攻撃力|防御力/gu, (stat) => getKnown(stat) ?? stat);
+    if (active && /^HP[+]\d+%  攻撃力[+]\d+%  防御力[+]\d+%$/u.test(lines[index + 2] ?? "")) {
+      lines[index] = indent + header;
+      lines[index + 1] = active;
+      lines[index + 2] = localizeStats(lines[index + 2]);
+    } else {
+      if (stats && !restricted) return undefined;
+      const remainder = lines.slice(index + 2).join("\n");
+      const note = /^(\s*)(セット効果を持つ装備[^\n]*\n[^\n]*\nその効果はそのセット効果の条件を満たす装備者のみが受ける。)/u.exec(remainder);
+      const tail = note ? remainder.slice(note[0].length) : remainder;
+      const key = ns.api.normalize(tail);
+      // The full native description includes the owning character, even when
+      // the power and battle lines are shared by equipment outside the catalog.
+      if (key && ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) &&
+          !Object.hasOwn(character.entries, key)) return value;
+      const inset = indent === "   " ? "\u2002\u2002\u2002" : indent;
+      lines[index] = inset + header + localizeStats(stats);
+      if (restricted) {
+        lines[index + 1] = restricted;
+        const translatedTail = translate(tail);
+        const translatedNote = note ? note[1] + (getKnown(note[2]) ?? note[2]) : "";
+        const separator = note && translatedTail && !translatedTail.startsWith("\n") ? "\n" : "";
+        lines.splice(index + 2, lines.length, translatedNote + separator + translatedTail);
+      }
+      if (index > 0) lines.splice(0, index, translate(lines.slice(0, index).join("\n")));
+    }
+    const output = lines.join("\n");
+    return ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ? output : undefined;
   }
 
   function getGachaEntry(source) {
     const entries = ns.state.catalog.ui.gacha?.entries;
-    return entries && Object.hasOwn(entries, source) ? entries[source] :
-      ns.state.catalog.ui.normalizedGachaEntries.get(ns.api.compact(source.normalize("NFKC")));
+    return (entries && Object.hasOwn(entries, source) ? entries[source] :
+      ns.state.catalog.ui.normalizedGachaEntries.get(ns.api.compact(source.normalize("NFKC")))) ??
+      getItemTranslation(source);
   }
 
   function translateGachaText(source) {
@@ -114,6 +154,7 @@
             translated : capture;
         }
         const knownCapture = (rules === ns.state.catalog.ui.compiledGachaPatterns ? getGachaEntry(key) : undefined) ??
+          ns.state.catalog.ui.templateArgEntries?.[key] ??
           getItemTranslation(key) ??
           (rules === ns.state.catalog.ui.compiledItemRichPatterns ?
             ns.state.catalog.ui.htmlEntries[key] ?? ns.state.catalog.ui.gardenItemEntries[key] ?? ns.state.catalog.ui.entries[key] : undefined) ??
@@ -219,26 +260,32 @@
     return prefix ? prefix + remaining + notice : undefined;
   }
 
-  function transform(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
-    if (!ns.state.catalog || gachaMode === "original") return value;
+  const hanzi = /\p{Script=Han}/u;
+
+  const isChineseDisplay = (value) => typeof value === "string" && hanzi.test(value) && !ns.api.japanese.test(value);
+
+  function transformDetailed(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
+    const unchanged = { output: value, localized: false };
+    const matched = (output) => ({ output, localized: output !== value || isChineseDisplay(output) });
+    if (!ns.state.catalog || gachaMode === "original" || typeof value !== "string") return unchanged;
     const source = ns.api.normalize(value);
     // Layouts measure repeated kana before assigning the real label and its center anchor.
-    if (/^あ+$/u.test(source)) return value;
+    if (/^あ+$/u.test(source)) return unchanged;
 
     const withSourceSpacing = (result) => value.match(/^\s*/u)[0] + result + value.match(/\s*$/u)[0];
     const replaceBody = (result) => withSourceSpacing(result);
     if (gachaMode === "local") {
       const gacha = translateGachaText(source);
-      if (gacha !== undefined) return replaceBody(gacha);
+      if (gacha !== undefined) return matched(replaceBody(gacha));
     }
     const countdown = translateEventCountdown(source);
-    if (countdown !== undefined) return replaceBody(countdown);
+    if (countdown !== undefined) return matched(replaceBody(countdown));
     const stageEnemy = translateStageEnemy(source);
-    if (stageEnemy !== source) return replaceBody(stageEnemy);
+    if (stageEnemy !== source) return matched(replaceBody(stageEnemy));
     const entries = ns.state.catalog.ui.entries;
     if (/^(?:クジラ艇(?:攻撃力|防御力))|を開発しますか？\n|の開発が完了しました$|を変更しました\n総合力/u.test(source)) {
       const whale = translatePattern(source, ns.state.catalog.ui.compiledWhalePatterns);
-      if (whale !== undefined) return withSourceSpacing(whale);
+      if (whale !== undefined) return matched(withSourceSpacing(whale));
     }
     const character = ns.state.catalog.character;
     const gardenTranslation = garden ? ns.state.catalog.ui.gardenItemEntries[source] ??
@@ -247,38 +294,29 @@
       translateEnchantAbility(source) ?? translateExchangeDescription(source);
     if (typeof itemTranslation === "string" && itemTranslation.trim() &&
         ns.api.numbers(source) === ns.api.numbers(itemTranslation) && ns.api.sameTags(source, itemTranslation)) {
-      return replaceBody(itemTranslation);
+      return matched(replaceBody(itemTranslation));
     }
     const quantity = /^(.*?)((?:\s*[×xXｘＸ]\s*)[0-9０-９][0-9０-９,，]*)(個?)$/u.exec(source);
     if (quantity) {
       const name = getItemTranslation(quantity[1]);
       if (name && ns.api.numbers(quantity[1]) === ns.api.numbers(name) && ns.api.sameTags(quantity[1], name)) {
-        return replaceBody(name + quantity[2] + (quantity[3] ? ns.api.template("quantitySuffix") : ""));
+        return matched(replaceBody(name + quantity[2] + (quantity[3] ? ns.api.template("quantitySuffix") : "")));
       }
     }
     const ratedMemory = /^([★☆][3-6]\s*)(.+)$/u.exec(source);
     if (ratedMemory) {
       const name = ns.state.catalog.flowerMemory.normalizedNames.get(ns.api.compact(ratedMemory[2].normalize("NFKC")));
-      if (name && ns.api.numbers(ratedMemory[2]) === ns.api.numbers(name)) return replaceBody(ratedMemory[1] + name);
+      if (name && ns.api.numbers(ratedMemory[2]) === ns.api.numbers(name)) return matched(replaceBody(ratedMemory[1] + name));
     }
-    if (ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source) && !Object.hasOwn(character.entries, source)) return value;
-    const getKnown = (key) => ns.state.catalog.ui.staticTextTemplates?.[key] ?? ns.api.characterNames.get(key) ?? ns.state.catalog.character.normalizedEntries.get(ns.api.compact(key.normalize('NFKC'))) ??
+    if (ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source) && !Object.hasOwn(character.entries, source)) return unchanged;
+    const getKnown = (key) => ns.state.catalog.ui.staticTextTemplates?.[key] ?? ns.api.characterNames.get(key) ??
       (Object.hasOwn(character.entries, key) ? character.entries[key] :
-      Object.hasOwn(entries, key) ? entries[key] : ns.state.catalog.ui.normalizedEntries.get(ns.api.compact(key.normalize("NFKC"))));
-    const setNote = source.indexOf("\n\nセット効果を持つ装備");
-    if (setNote !== -1 && source.startsWith("[自身]攻撃属性追加：")) {
-      const note = getKnown(source.slice(setNote + 2));
-      if (note) return retainEquipmentPowerIconIndent(value,
-        replaceBody(transform(source.slice(0, setNote), _context, profile, garden, gachaMode) + "\n\n" + note));
-    }
-    const worldStats = /^(\[自身\]攻撃属性追加：([^\n]+))\n([^\n]+)\n(HP[+]\d+%)  攻撃力([+]\d+%)  防御力([+]\d+%)$/u.exec(source);
-    if (worldStats) {
-      const [, title, power, condition, hp, offense, defense] = worldStats;
-      const header = getKnown(title);
-      const activation = getKnown(power + "\n" + condition)?.split("\n")[1];
-      if (header && activation) {
-        return replaceBody(`${header}\n${activation}\n${hp}  ${entries["攻撃力"]}${offense}  ${entries["防御力"] ?? "防御力"}${defense}`);
-      }
+      ns.state.catalog.character.normalizedEntries.get(ns.api.compact(key.normalize('NFKC'))) ??
+      (Object.hasOwn(entries, key) ? entries[key] : ns.state.catalog.ui.normalizedEntries.get(ns.api.compact(key.normalize("NFKC")))));
+    if (source.includes("[自身]攻撃属性追加：")) {
+      const equipment = translateEquipmentPower(value, getKnown,
+        (part) => transform(part, _context, profile, garden, gachaMode), character);
+      if (equipment !== undefined) return equipment === value ? unchanged : matched(equipment);
     }
     const known = (profile && Object.hasOwn(ns.state.catalog.ui.bookProfileEntries, source) ?
       ns.state.catalog.ui.bookProfileEntries[source] : undefined) ?? getKnown(source);
@@ -288,14 +326,14 @@
       (ns.api.numbers(source) === ns.api.numbers(known) ||
         known === characterAlias && ns.api.numbers(compactSource) === ns.api.numbers(known)) ? known : undefined;
     if (typeof direct === "string" && ns.api.sameTags(source, direct)) {
-      return retainEquipmentPowerIconIndent(value, replaceBody(direct));
+      return matched(replaceBody(direct));
     }
     if (!ns.api.tags(source).length) {
       const plainAbility = ns.api.translateRichText(source);
-      if (plainAbility !== source) return replaceBody(plainAbility);
+      if (plainAbility !== source) return matched(replaceBody(plainAbility));
     }
     const characterLabel = translateCharacterLabel(source);
-    if (characterLabel && ns.api.numbers(source) === ns.api.numbers(characterLabel)) return replaceBody(characterLabel);
+    if (characterLabel && ns.api.numbers(source) === ns.api.numbers(characterLabel)) return matched(replaceBody(characterLabel));
     if (source.includes("の報酬獲得上限") && source.includes("華霊石を")) {
       const limit = source
         .replace(/華霊石を/gu, ns.api.template("spendPrefix"))
@@ -304,36 +342,36 @@
         .replace(/ 増加しますか？/gu, ns.api.template("confirmQuestion"))
         .replace(/([^<>\n]+)の報酬獲得上限/gu, (_, name) => ns.api.template("rewardLimitLabel", getItemTranslation(name) ?? name))
         .replace(/華霊石所持数/gu, ns.api.template("flowerGemsCount"));
-      if (ns.api.sameTags(source, limit) && ns.api.numbers(source) === ns.api.numbers(limit)) return replaceBody(limit);
+      if (ns.api.sameTags(source, limit) && ns.api.numbers(source) === ns.api.numbers(limit)) return matched(replaceBody(limit));
     }
     const capacity = translateCapacityText(source);
     if (capacity !== source && ns.api.sameTags(source, capacity) && ns.api.numbers(source) === ns.api.numbers(capacity)) {
-      return replaceBody(capacity);
+      return matched(replaceBody(capacity));
     }
     const skill = /^(.*?)\s*Lv\.?\s*([0-9０-９]+)$/u.exec(source);
     if (skill) {
       const title = skill[1] === "なし" ? entries["なし"] :
         character.normalizedEntries.get(ns.api.compact(skill[1].normalize("NFKC")));
       if (title && ns.api.sameTags(skill[1], title) && ns.api.numbers(skill[1]) === ns.api.numbers(title)) {
-        return replaceBody(`${title} Lv.${skill[2]}`);
+        return matched(replaceBody(`${title} Lv.${skill[2]}`));
       }
     }
 
     const patterned = translatePattern(source, ns.state.catalog.ui.compiledPatterns);
-    if (patterned !== undefined) return withSourceSpacing(patterned);
+    if (patterned !== undefined) return matched(withSourceSpacing(patterned));
     const stat = statLine.exec(source);
-    if (stat) return replaceBody((entries[stat[1]] ?? stat[1]) + stat[2]);
-    if (ns.api.battleSkillDescriptions.has(source) && !ns.api.characterText.has(source)) return value;
+    if (stat) return matched(replaceBody((entries[stat[1]] ?? stat[1]) + stat[2]));
+    if (ns.api.battleSkillDescriptions.has(source) && !ns.api.characterText.has(source)) return unchanged;
 
     const condition = /^条件[ :：]+(.+)$/su.exec(source);
     if (condition) {
       const body = condition[1];
       const local = getKnown(body);
       if (typeof local === "string" && ns.api.numbers(body) === ns.api.numbers(local) && ns.api.sameTags(body, local)) {
-        return replaceBody(ns.api.template("conditionPrefix") + local);
+        return matched(replaceBody(ns.api.template("conditionPrefix") + local));
       }
 
-      return replaceBody(ns.api.template("conditionPrefix") + body);
+      return matched(replaceBody(ns.api.template("conditionPrefix") + body));
     }
 
     const flower = /^花言葉\s*[:：]\s*(.*)$/su.exec(source);
@@ -341,15 +379,15 @@
       const body = flower[1];
       const local = getKnown(body);
       if (typeof local === "string" && ns.api.numbers(body) === ns.api.numbers(local) && ns.api.sameTags(body, local)) {
-        return replaceBody(ns.api.template("flowerLanguagePrefix") + local);
+        return matched(replaceBody(ns.api.template("flowerLanguagePrefix") + local));
       }
 
-      return replaceBody(ns.api.template("flowerLanguagePrefix") + body);
+      return matched(replaceBody(ns.api.template("flowerLanguagePrefix") + body));
     }
 
     // These labels share a single text field. The trailing notes may be player text.
     if (/^(?:入団日[:：][^\n]*?\s+)?所属国家[:：]/u.test(source)) {
-      return replaceBody(source.replace(
+      return matched(replaceBody(source.replace(
         /(^|[\s　])(入団日|所属国家|品種)[:：]([^\n　]*?)(?=\s+(?:所属国家|品種)[:：]|[\n　]|$)/gu,
         (_, space, label, field) => {
           const body = field.trim();
@@ -357,10 +395,11 @@
           return space + getKnown(label + "：") + field.replace(body, () =>
             typeof local === "string" && ns.api.numbers(body) === ns.api.numbers(local) ? local : body);
         },
-      ));
+      )));
     }
 
     const spans = value.split(/(<\/?[A-Za-z][^<>]*>|\r?\n)/u);
+    let matchedSpan = false;
     const split = spans.map((span, index) => {
       if (index % 2 || !span.trim()) return span;
       const normalized = ns.api.normalize(span);
@@ -369,13 +408,21 @@
       if (!item && ns.api.otherEntityText.has(normalized) && !ns.api.characterText.has(normalized) &&
           !Object.hasOwn(character.entries, normalized)) return span;
       const result = item ?? getKnown(normalized);
-      return typeof result === "string" && ns.api.sameTags(span, result) && ns.api.numbers(span) === ns.api.numbers(result) ?
-        span.replace(normalized, () => result) : span;
+      if (typeof result === "string" && ns.api.sameTags(span, result) && ns.api.numbers(span) === ns.api.numbers(result)) {
+        const replaced = span.replace(normalized, () => result);
+        if (replaced !== span || isChineseDisplay(result)) matchedSpan = true;
+        return replaced;
+      }
+      return span;
     }).join("");
 
-    return retainEquipmentPowerIconIndent(value, split);
+    return { output: split, localized: split !== value || matchedSpan };
   }
-  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
+
+  function transform(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
+    return transformDetailed(value, _context, profile, garden, gachaMode).output;
+  }
+  Object.assign(ns.api, { isChineseDisplay, getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
     translatePresentSource, translatePresentDate, translateStageEnemy, translateBattleSkillDescription, translateBattleSkillField,
-    translateEnchantAbility, translateDuration, statLine, transform });
+    translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });
 })();

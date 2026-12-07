@@ -1,0 +1,550 @@
+{
+  "characterVersion": "乌头［天花千金］",
+  "voices": {
+    "c/112907/fkg_winter003": {
+      "ja": "冬は乾布摩擦をやるのがいいらしいの。さ、団長。私がゴシゴシするから脱いで脱いで。それじゃあ団長、どこをゴシゴシしてほしいか私に教えて。",
+      "zhCN": "冬天好像很适合做干布摩擦哦。来吧，团长。我来帮你使劲擦擦，快脱掉快脱掉。……那么团长，你想让我帮你擦哪里呢？告诉我嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_winter003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_winter001": {
+      "ja": "フラワーナイトだけの寒中水泳大会に誘われたけどお断りしちゃった。私は冷たい川よりも団長のベッドで泳ぐみたいにもぞもぞする方が好き。すっぽんぽんで。",
+      "zhCN": "她们邀我参加只有花骑士的寒中冬泳大会，不过我拒绝啦。比起冰冷的河水，我更喜欢像游泳一样在团长的床上钻来钻去蹭蹭哦……光溜溜地。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_winter002": {
+      "ja": "氷の張ったお池に穴を開けて団長がお魚釣りしてるの。あれれ、釣れないの？ ん、だったら私のパンツ、餌にする？ くすくす、団長が釣れちゃったの。",
+      "zhCN": "在结了冰的池塘上凿了个洞，团长正在钓鱼呢。咦咦，钓不到吗？……嗯，那用我的小裤裤当鱼饵好不好？嘻嘻，把团长钓上来啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_winter002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_gachaget": {
+      "ja": "団長、どう？ 天つ花の令嬢なの。このキラキラの素敵な衣装、私が着てても変じゃない？ あのね、才華祭っていうすごいお祭りで一等賞に選ばれちゃったの。私なんかがいいのかな……団長、どうしよう。",
+      "zhCN": "团长……怎么样？我是『天花千金』啦。我穿这么闪亮漂亮的衣服……不会很奇怪吗？我在才华祭上拿了第一名。选我真的好吗……团长，怎么办呀？",
+      "source": "初入手剧情复用 · character story/5b279cc2393b17270976c9c4eb3f0086.bin"
+    },
+    "c/112907/fkg_battlestart001": {
+      "ja": "団長見てて。",
+      "zhCN": "团长，看着我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_generalvoice001": {
+      "ja": "たくさんの人に想ってもらうのってすごく幸せなことだったんだね。",
+      "zhCN": "原来能被这么多人记挂在心里，是这么幸福的一件事呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_battlestart002": {
+      "ja": "私がなんとかする。",
+      "zhCN": "我会想办法解决的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_battlestart002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_normalattack001": {
+      "ja": "ガブガブ。",
+      "zhCN": "咬住咬住！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_normalattack002": {
+      "ja": "モグモグするの。",
+      "zhCN": "嚼呀嚼呀哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_normalattack002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_generalvoice003": {
+      "ja": "団長にぎゅってしてもらえば、悲しい気持ちなんてどっかへ行っちゃうの。",
+      "zhCN": "只要让团长紧紧抱一下，难过的心情什么的就全都跑到九霄云外去啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_skillattack001": {
+      "ja": "みんなでかじっちゃえ。",
+      "zhCN": "大家一起咬上去吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_skillattack002": {
+      "ja": "ガブガブ。ごっくん。",
+      "zhCN": "咬住……咕嘟吞掉！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_skillattack002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_skillattack003": {
+      "ja": "ガブガブのぐしゃぐしゃ。",
+      "zhCN": "咬碎之后再嚼个稀巴烂！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_skillattack003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_skillattack004": {
+      "ja": "全員ガブガブの刑なの。",
+      "zhCN": "全员都要受咬咬之刑哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_skillattack004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_generalvoice002": {
+      "ja": "ムカムカしても、団長のお膝に座ればほっこりなの。",
+      "zhCN": "就算心里再气鼓鼓的，只要坐到团长的膝盖上，马上就变得暖呼呼的啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_damage001": {
+      "ja": "ふにっ！",
+      "zhCN": "呜咪！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_damagetrap001": {
+      "ja": "ひゃあっ！",
+      "zhCN": "呀啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_criticaldamage001": {
+      "ja": "今のは痛かったの。",
+      "zhCN": "刚才那下好痛哦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_criticaldamage001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_dead001": {
+      "ja": "団長……",
+      "zhCN": "团长……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_generalvoice004": {
+      "ja": "団長のお膝の上は特等席なの。団長、おっきい……",
+      "zhCN": "团长的膝盖上可是特等席哦……唔……团长，好大呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_victory001": {
+      "ja": "ペロペロすれば治る傷なの。",
+      "zhCN": "只要舔一舔就会好起来的伤口啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_narrowvictory001": {
+      "ja": "後でなでなでしてほしい。",
+      "zhCN": "待会儿想要你摸摸头嘛……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_narrowvictory001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_bootmypagetalk001": {
+      "ja": "あ、団長、お帰りなの。くすくす、ね、ね、お膝の上、座ってもいい？",
+      "zhCN": "啊，团长，欢迎回来呀。嘻嘻，呐、呐，我可以坐到你膝盖上吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_easyvictory001": {
+      "ja": "団長が見ててくれたおかげなの。",
+      "zhCN": "都是多亏了团长一直看着我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_easyvictory001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_existence001": {
+      "ja": "次こそごっくんなの。",
+      "zhCN": "下次一定要咕嘟吞下去哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_existence002": {
+      "ja": "まだまだ噛み放題。",
+      "zhCN": "还能继续随便咬个够呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_existence002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_bootmypagetalk002": {
+      "ja": "団長なんだか眠そうなの。ベッド一緒に行こう。私のこと抱き枕にして。",
+      "zhCN": "团长看起来好像有点困了呢。一起去床上吧？把我当成抱枕嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_defeat001": {
+      "ja": "お腹パンパン。大満足なの。",
+      "zhCN": "肚子吃得鼓鼓的。大满足啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_defeat002": {
+      "ja": "みんな、美味しかった？",
+      "zhCN": "大家，觉得好吃吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_defeat002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_bootmypagetalk003": {
+      "ja": "お疲れ様、団長。いっぱい働いてとっても偉いの。ご褒美あげるから少し目をつむって。",
+      "zhCN": "辛苦啦，团长。工作了这么多，真的超级棒哦。嘻嘻……我要给你奖励，稍微闭上眼睛嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_finddoor001": {
+      "ja": "団長あっちに怪しい道があったの。人気がなくて私にこっそり悪戯するのにちょうどいい道。くすくす。",
+      "zhCN": "团长，那边有条看起来好可疑的路呢。都没什么人影，正适合对我悄悄搞恶作剧哦。嘻嘻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_finddoor001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_findout001": {
+      "ja": "私に捕まって。",
+      "zhCN": "快抓住我呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment001": {
+      "ja": "スプリングガーデン中の人たちが私に投票券たくさんくれたの。一等賞は嬉しいけどすごくびっくりしたの。だって才能を競うお祭りのはずなのに私お祭りの間は団長にくっついてただけで何もしてないのに。",
+      "zhCN": "春庭各地的人们给了我好多好多的投票券呢。能拿到第一名我很开心，但也吓了一跳。因为那明明是比拼才能的祭典，可我在祭典期间就只是黏在团长身边，明明什么也没做嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_ptselect001": {
+      "ja": "私も連れて行ってくれるの。",
+      "zhCN": "也要带我一起去吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_ptselect002": {
+      "ja": "団長のそばにいたいの。",
+      "zhCN": "我想待在团长身边嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_ptselect002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_equipchange001": {
+      "ja": "私これ好き。団長のことは大好き。",
+      "zhCN": "这个我很喜欢。团长嘛，我最喜欢了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment002": {
+      "ja": "団長どうして急に頭なでなでしたの。そういえばお祭りの間会う人会う人みんな私の頭なでなでしてくれた。一等賞に選んでもらえたのと何か関係あるのかな。",
+      "zhCN": "团长，怎么突然摸起我的头来了呀？说起来，祭典期间碰到的每一个人，大家也都一个劲儿地摸我的头呢。这和我能被选为第一名，难道有什么关系吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_charalevelup001": {
+      "ja": "入ってくる。大きな力私の中に。",
+      "zhCN": "流进来了……好强大的力量，涌进我的身体里了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_evolut001": {
+      "ja": "団長私のこと大事にしてくれて本当にありがとうなの。",
+      "zhCN": "团长，谢谢你这么珍惜我，真的好谢谢你呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_flowering001": {
+      "ja": "今までで一番大きな力私の中にいっぱい入ってきて。団長ありがとう。団長……ちゅっ。",
+      "zhCN": "迄今为止最强大的力量，满满地涌进我的身体里了……团长，谢谢你……团长……啵♡",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_flowering001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_freegachaplay": {
+      "ja": "後輩ができたら、私、優しくするよ。",
+      "zhCN": "要是有了后辈的话，我会温柔待她的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_freegachaplay.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk001": {
+      "ja": "ねえ、団長……なでなでして。あ、うぅ……もう、なでなでしてほしかったのは頭なのに。……でも、気持ちよかったから、いい。",
+      "zhCN": "呐，团长……摸摸我嘛。啊、呜……真是的，明明想让你摸的是脑袋瓜嘛。……不过，很舒服，所以算啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment003": {
+      "ja": "え？ 団長は私の頭をなでなですると、優しい気持ちになるの？……愛しい気持ちにもなる？ それじゃあ、私、お祭りの間になでなでされた人たちに、そんな気持ちを届けられたのかな？……そうだったら、すごく嬉しい。",
+      "zhCN": "哎？团长一摸我的头，心里就会变得温柔起来吗？……还会觉得心生怜爱吗？那这么说，我在祭典期间也把这样的心情，传达给那些摸过我头的人们了吗？……要是那样的话，我会超级开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk002": {
+      "ja": "団長……抱っこ。",
+      "zhCN": "团长……嘻嘻，抱抱嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_staminamax": {
+      "ja": "うぅ……なんだかムラムラするの。あ、うん、違うの。そういう気持ちじゃなくて、今すぐ討伐に出て、いっぱいガブガブしたいの。",
+      "zhCN": "呜……总觉得浑身燥燥痒痒的。啊、嗯，不是啦，不是那种心情啦！是想现在马上去讨伐，痛痛快快咬个够嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_staminamax.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk003": {
+      "ja": "この服、どうやって着てるのか知りたい？ うん、それじゃあ一度脱ぐから、仕組み、覚えて。よいしょ、よいしょ。",
+      "zhCN": "想知道这件衣服是怎么穿上去的吗？嗯，那我先脱下来一次，你把穿法记住哦。嘿咻，嘿咻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypageignore": {
+      "ja": "ふふーん……団長がいないな。くすくす……今なら団長の服も、枕も、お椅子も、お机の角も……どこでも使い放題なの！",
+      "zhCN": "哼哼～……团长不在呢。嘻嘻……趁现在，团长的衣服也好、枕头也好、椅子也好、桌子角也好……全都能随便我用个够哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/112907/fkg_present001": {
+      "ja": "団長、これ、くれるの？ ふふっ、ありがとなの。団長の気持ち、すっごく近くに感じられるの。",
+      "zhCN": "团长，这个要送给我吗？嘻嘻，谢谢你啦。我能好近好近地感受到团长的心意呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_present001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_present002": {
+      "ja": "これすごく素敵。どうして団長には私の欲しいものが分かっちゃうの。こんなのもらったらドキドキし過ぎて今夜はきっと眠れないの。",
+      "zhCN": "这个好漂亮呀。为什么团长总是能猜中我想要什么呢？收到这样的礼物，心跳得扑通扑通的，今晚肯定睡不着啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_present002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_stagestart001": {
+      "ja": "私は揺れない。揺れないのが長所。",
+      "zhCN": "我不会晃哦。不会晃才是优点。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_stagestart002": {
+      "ja": "胸が揺れない分早く走れる。完全に長所。",
+      "zhCN": "正因为胸不会晃，才能跑得更快。完全是优点嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_stagestart002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_title001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_loginbonus": {
+      "ja": "これあげるの。私がほかほかに温めておいたから大事に使って。どこで温めてたかは内緒。",
+      "zhCN": "这个给你哦。我提前帮它捂得暖呼呼的了，要好好珍惜着用呀。嘻嘻……是在哪里捂热的嘛，保密。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_loginbonus.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk004": {
+      "ja": "とっても大事なお話があるの。ねえ団長。お耳貸して。それじゃあ言うの。団長大好き。くすくす。",
+      "zhCN": "我有超级重要的话要跟你说哦。呐，团长，把耳朵凑过来嘛？那我要说咯……团长，最喜欢你了♡嘻嘻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk005": {
+      "ja": "団長赤ちゃんってどこから来るの。私に教えて。できるだけ詳しく。",
+      "zhCN": "团长，小宝宝是从哪里来的呀？教教我嘛，越详细越好哦。嘻嘻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_mypagetalk006": {
+      "ja": "ねえねえ今日は私に甘えてみて赤ちゃんの育て方の本を読んでお勉強したの。団長ぎゅー。ぎゅー。団長どう私ママになれるかな。",
+      "zhCN": "呐呐，今天试着向我撒撒娇嘛？我可是看了育儿书好好学习过的哦。团长，抱紧——……再抱紧——嘻嘻……团长，怎么样？我能当个好妈妈吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_mypagetalk006.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment004": {
+      "ja": "え、足の裏マッサージしてくれるの？ 団長優しいの。そんなオイルでにゅるにゅるして。気持ちいい。にゅるにゅる気持ちいいよ。団長にもお返ししちゃうの。",
+      "zhCN": "哎，你要帮我做脚底按摩吗？团长好温柔呀……唔、用那种精油滑溜溜地揉弄……好舒服……黏糊滑溜的好舒服呀……人家也要好好回报团长才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment005": {
+      "ja": "今日は団長の方からキスして欲しい気分なの。ね、団長して？……んっ……もう、恥ずかしがっちゃって。団長可愛いの。",
+      "zhCN": "今天我好想让团长主动亲亲我呀。呐，团长，亲我嘛？……唔……真是的，居然还害羞起来了。团长好可爱哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_enjoyment006": {
+      "ja": "いっぱい運動するとお腹が空いちゃうの。あ、団長食べさせてくれるの？ はい、あーん……じゃあ団長、お返しのあーんなの。一緒にいっぱい運動したもんね。",
+      "zhCN": "做完剧烈运动肚子就会饿呢。啊，团长要喂我吃吗？好，啊——……唔……那接下来换我回礼啦，团长，啊——毕竟咱们刚刚一起做了那么多运动嘛，对吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_enjoyment006.mp3 + 原音复核"
+    },
+    "c/112907/fkg_present003": {
+      "ja": "団長プレゼントありがとなの。可愛かったり美味しかったり楽しかったり私とっても幸せなの。",
+      "zhCN": "团长，谢谢你的礼物啦。又可爱、又好吃、又好玩……我真的超级幸福哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_present003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_present004": {
+      "ja": "ああこれもらっちゃっていいの。私これがずっと欲しかったって一度も言ったことないのに。団長は私の心が読めるみたいなの。",
+      "zhCN": "啊，这个真的可以送给我吗？我明明一次都没有说过一直很想要这个呢。团长就像能看穿我的心思一样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_present004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_newyear001": {
+      "ja": "明けましておめでとう団長。え何でドレス脱いでるのかって。あのねお腹調べて欲しいの。お餅を食べ過ぎてお腹もちもちしてきた気がして",
+      "zhCN": "新年快乐，团长。哎，你问我为什么把礼服脱了？那个呀，我想让你帮忙检查一下肚子嘛。年糕吃太多，总觉得小肚子也变得软糯糯、鼓鼓的了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_newyear002": {
+      "ja": "見て見て団長、これ私の書き初め。私の胸に墨を塗り塗りして、紙に寝転がったの。執務室に飾ろうよ。ねえねえ。",
+      "zhCN": "快看快看，团长，这是我的新年试笔哦。我在自己胸口涂满墨汁，然后趴到纸上滚出来的呢。把它挂在执务室里装饰吧，好不好嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_newyear002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_valentine001": {
+      "ja": "団長召し上がれ。私が作ったむにゃむにゃチョコケーキなの。え、ぼかしちゃだめ？ 成分がほぼ媚薬の夜のチョコケーキ。大丈夫。味は美味しいの。",
+      "zhCN": "团长，请慢用。这是我亲手做的“唔喵唔喵”巧克力蛋糕哦。……哎，不能含糊带过吗？……是成分几乎全都是媚药的夜晚专用巧克力蛋糕。放心吧，味道很好吃的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_valentine002": {
+      "ja": "あ団長あっちでみんながチョコレートフォンデュっていうのやってるの。団長チョコの中入ってそしたら私が一生懸命ペロペロするから",
+      "zhCN": "啊，团长，大家在那边玩叫做巧克力火锅的东西呢。团长，你进到巧克力里面去嘛？那样的话，我就会拼命帮你舔干净哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_valentine002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_whiteday001": {
+      "ja": "チョコのお返しは執務室に隠されてるの。宝探しゲーム楽しそう。じゃあ団長おズボン脱いで隅々まで探して宝物見つけるの。",
+      "zhCN": "巧克力的回礼藏在执务室里吗？寻宝游戏听起来好有趣呀。那团长，先把裤子脱下来嘛？我要从里到外仔细翻找，把宝贝找出来哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_whiteday002": {
+      "ja": "ああ、お返しのクッキー私のお顔の形してるの。くすくす、団長ありがとなの。それじゃあ、はい、あーん。団長、私を食べて？",
+      "zhCN": "啊，回礼的饼干做成我脸蛋的形状了呢。嘻嘻，谢谢团长啦。那我来喂你咯，啊——。团长，把我吃掉嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_whiteday002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_spring001": {
+      "ja": "団長を見ながら1本まるまる太い巻き物を食べる風習があるの？ なら今やってみるの。太くて長いのは得意なの。",
+      "zhCN": "有一边看着团长、一边一整根吃掉粗大饭卷的习俗吗？那我现在就试试看哦。……唔、嗯……呼……又粗又长的东西，我最拿手了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_spring002": {
+      "ja": "あらあら団長酔い潰れちゃったの。お花見だからってはしゃぎ過ぎ。それじゃあ私がひと肌脱ぐの。まずは人工呼吸から。",
+      "zhCN": "哎呀呀，团长喝醉倒下啦？就算是为了赏花也太贪杯了吧。那就由我挺身而出啦。先从人工呼吸开始……唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_spring002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tanabata001": {
+      "ja": "私の衣装七夕の雰囲気に合ってる気がするの。ねえ団長デートしよう。年に一度会えるかどうかのカップルみたいなアツアツデート。もちろん朝まで",
+      "zhCN": "我总觉得这身衣服很符合七夕的气氛呢。呐，团长，我们去约会吧？就像一年才见一次的情侣那样，甜蜜热恋的约会。当然要到天亮哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tanabata002": {
+      "ja": "私の願い事を書いた短冊をお部屋に飾るの。みんなに見られちゃいけない秘密のお願いだもん。うん。主に憲兵さんに見られちゃだめなお願い。",
+      "zhCN": "我要把写着愿望的许愿签挂在房间里哦。毕竟是不能被大家看到的秘密愿望嘛。嗯……主要是绝对不能被宪兵先生看到的愿望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tanabata002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_summer001": {
+      "ja": "団長私がこんがり肌を焼いちゃうのと夏の間も真っ白なの。どっちがいい。こんがり肌ならサンオイル白い肌なら日焼け止め全身に塗り塗りして欲しいの。",
+      "zhCN": "团长，我是晒成小麦色肌肤好，还是夏天也保持雪白肌肤好呀？想要晒黑的话就帮我涂助晒油，想要白白的话就涂防晒霜，想要你帮我全身涂得满满的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_summer002": {
+      "ja": "団長、見て見て。騎士学校の指定水着着てみたの。紺色の生地におっきな名札。かわいいの。だけど食い込みがあ、あ、あ。団長食い込み直して。",
+      "zhCN": "团长，快看快看。我试穿了骑士学校的指定泳衣哦。深蓝色的布料配大大的名牌……好可爱呢。可是有点卡进去了，啊、啊、啊……团长，帮我把勒进去的地方整理一下嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_summer002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tsukimi001": {
+      "ja": "ねえ、団長、月はうさぎさんの模様だって聞いたんだけど、私には裸の団長の模様にしか見えないの。どうしよう。うん、でもそれはそれでお得かも。くすくす。",
+      "zhCN": "呐，团长。人家听说月亮上是小兔子的花纹，可在我眼里却怎么看都像是光溜溜的团长的花纹呢。怎么办呀。嗯……不过这样倒也算挺划算的呢。嘻嘻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tsukimi002": {
+      "ja": "満月の夜には興奮する人が増えるみたい。だからね、心が落ち着くお香買ってきた。すんすん……団長どうしよう。これムラムラするお香だったみたい。",
+      "zhCN": "满月之夜好像容易让人变得兴奋呢。所以呀，我买来了能让人心绪平静的熏香。嗅嗅……呼……团长，怎么办呀。这好像是会让人躁动起来的熏香呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tsukimi002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_autumn001": {
+      "ja": "畑で収穫のお手伝いをしたらね、お礼に好きなお野菜あげるって言われたの。もちろん一番いやらしい形のやつ厳選してきた。",
+      "zhCN": "在田里帮忙收割之后呀，人家说作为谢礼可以挑自己喜欢的蔬菜带走哦。嗯，我当然是精挑细选了形状最色色的那一根回来啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_autumn002": {
+      "ja": "芸術の秋だし、ご本、貸してあげる。うん、私のおすすめなの。大人の騎士団長と騎士学校の新入生の恋愛小説。濡れ場しかないからすごく捗る。",
+      "zhCN": "既然是艺术之秋，就借你一本书看吧。嗯，这是我特别推荐的哦。讲的是成熟的骑士团长和骑士学校新生的恋爱小说。嘻嘻……里面从头到尾全都是亲热戏，看起来进度飞快呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_autumn002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_halloween001": {
+      "ja": "この衣装で街を歩いたらみんながいっぱい頭なでなでしてくれたの。でもね団長のなでなではやっぱり特別。胸の奥がきゅんとするなでなでは団長だけなの。",
+      "zhCN": "穿着这身衣服在街上走的时候，大家都使劲摸了摸我的头呢。不过呀，团长的摸头果然还是最特别的。只有团长的摸头，才会让我的心口扑通一颤呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_halloween002": {
+      "ja": "今年の仮装は2人用なの。ほら見て、ロングドレスのお姫様。うんとね、団長の定位置はスカートの中。これを着てる間、団長はいたずらし放題なの。",
+      "zhCN": "今年的变装是双人款的哦。你看你看，穿着长裙的公主殿下。嗯……团长的专属位置就在裙子里面呢。嘻嘻……只要我穿着这身衣服，团长想怎么恶作剧都行哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_halloween002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_holychristmas001": {
+      "ja": "良い子のところにはサンタさんがプレゼントを届けてくれるってお勉強した。私良い子なのかな。いつもギリギリ健全だから多分良い子なの。",
+      "zhCN": "我学到过，圣诞老人会给乖孩子送来礼物呢。我算不算乖孩子呀？我平时一直都压在健康擦边线上，所以大概算乖孩子吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_holychristmas001.mp3 + 原音复核"
+    },
+    "c/112907/fkg_holychristmas002": {
+      "ja": "私がリクエストしたプレゼント恥ずかしくて買えなかったの。じゃあ一緒にお店入ろう。え、余計に恥ずかしい。だったらなおさら入ろう。",
+      "zhCN": "我点名想要的礼物，你因为太害羞没买成吗？那我们一起进店里买嘛？哎，那样更害羞了？嘻嘻，那不就更该一起进去逛逛了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_holychristmas002.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tanabata003": {
+      "ja": "団長ゲームしよう。私の体の見えちゃいけないところに短冊が3枚貼り付けてあるの。そこに書いてある大人の願い事を叶えるごとに1枚ずつ剥がしていい。",
+      "zhCN": "团长，我们来玩游戏吧。在我身上不可以被看到的地方，贴着三张许愿签哦。每实现一个上面写着的大人的愿望，就可以揭下来一张哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tanabata003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_summer003": {
+      "ja": "暑い日のお食事には涼しげな食器を使うってお勉強した。ねえ、団長今日の晩ご飯は私の体をお皿にしてみる。ちょっと体温高めだから急いで食べて。",
+      "zhCN": "我学到过，天气热的时候吃饭要用清凉的餐具呢。呐，团长，今天的晚饭要不要试试看用我的身体当盘子呀？不过人家体温有点偏高，你要抓紧时间吃掉哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_summer003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tsukimi003": {
+      "ja": "団長、ちゅっ……ん、ちゅっ……大丈夫、他のフラワーナイトはお月様に見とれてるから、この隙にいくらでも……お月様もいいけど、やっぱり私は団長をじっと見ていたいの。",
+      "zhCN": "团长……啵……嗯、啾……没关系的，其他花骑士都看月亮看得入迷了，趁这个空当想亲多久都可以……月亮虽然也好看，可我果然还是想一直凝望着团长呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tsukimi003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_autumn003": {
+      "ja": "最近冷えてきたから毛糸のパンツ編んだの。はい、団長にあげる。毛糸が足りなくてすごく大胆なデザインだけど平気。団長ならきっと着こなせるの。",
+      "zhCN": "最近天气转凉了，所以我织了条毛线小裤裤哦。来，送给团长。因为毛线不够，做成了超级大胆的款式……没关系啦，团长的话肯定能驾驭得住的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_autumn003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_halloween003": {
+      "ja": "今年の仮装はバニーさんなの。でもね胸のところがスカスカでこうやって前に屈むと見えちゃうの。だからね、これを着るのは団長と2人の時だけ。",
+      "zhCN": "今年的变装是兔女郎哦。不过呀，胸口那里空荡荡的，像这样往前一弯腰就会走光呢。所以呀，这件衣服只会在和团长两个人独处的时候穿哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_halloween003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_holychristmas003": {
+      "ja": "枕元につける靴下用意するの忘れてたの。ねえ、団長今履いてる靴下貸して。大丈夫。枕元につけるだけだから。その前に少しだけすんすんするけど。",
+      "zhCN": "我忘了准备挂在枕边的袜子了呢。呐，团长，把你现在正穿着的袜子借给我嘛？放心啦，我只是挂在枕边而已。……在那之前，会先稍微嗅几下就是了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_holychristmas003.mp3 + 原音复核"
+    },
+    "c/112907/fkg_newyear004": {
+      "ja": "明けましておめでとうなの。さ、団長おズボン脱いでそこに墨を塗り塗りして紙にペタンってするの。そしたらね、私のお部屋に額に入れて飾るの。",
+      "zhCN": "新年快乐呀。来吧，团长，把裤子脱掉嘛？往那里涂满墨汁，再啪嗒一下印到纸上去哦。然后呀……嘻嘻，我要把它装进相框里，摆在我房间里装饰呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_newyear004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_valentine004": {
+      "ja": "これ大人のチョコでお酒が多めに入ってて、そうなの。作ってるうちに酔っちゃって団長好き。好き。好き。大好き。",
+      "zhCN": "这个是大人味的巧克力，酒放得有点多……嗯，是呀，做着做着就喝醉了呢……团长，喜欢你……喜欢、喜欢，最喜欢你了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_valentine004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_whiteday004": {
+      "ja": "贈り物大切にするの。あとね私今は酔ってないからちゃんと言うね。団長好き。大好き。愛してるの。好き。好き。誰よりも大好きなの。",
+      "zhCN": "这份礼物，我会好好珍惜的。还有呀，我现在没有喝醉，所以要好好说给你听哦。团长，喜欢你……最喜欢你了，我爱你哦。喜欢、喜欢……比谁都最喜欢你了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_whiteday004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_spring004": {
+      "ja": "団長、お花見が待ち遠しいの？ じゃあこの衣装キラキラしててお花みたいだし、私をおつまみにお酒飲んで？ おつまみ……おかず、だっけ？ 団長、私をおかずにして？",
+      "zhCN": "团长，很期待去赏花吗？那我这身衣服亮晶晶的就像花儿一样，你就拿我当下酒菜来喝酒嘛？……下酒菜……还是该说“配菜”来着？……团长，把我当成“配菜”嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_spring004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tanabata004": {
+      "ja": "団長のおっきいよ。太くて硬くてたくましいの。団長これなら短冊うんとつけられそうだね。団長が用意してくれた竹とってもご立派なの。",
+      "zhCN": "啊啊……团长的，好大呀……又粗又硬又威武呢……团长，这样的话感觉能挂上好多好多许愿签呢？团长准备的竹子，真是超级雄伟呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tanabata004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_summer004": {
+      "ja": "ねえねえ騎士団の夏の旅行はここのビーチがいいと思うの。自然に帰れる最高の開放感が売りみたい。それじゃあ予約しちゃうね。",
+      "zhCN": "呐呐，我觉得骑士团的夏天旅行选这里的海滩最好哦。好像是以能够回归自然的最棒开放感为卖点呢。嘻嘻……那我就直接预订咯？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_summer004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tsukimi004": {
+      "ja": "お月見団子の生地はもっとこねこねしないとだめなの。そう、ちょうど私の体の一番柔らかいところと同じくらいになるまで団長触って確かめてみて。",
+      "zhCN": "赏月团子的面团还得再好好揉一揉才行呢。对，直到变得刚好跟我身上最软的地方差不多柔软为止……团长，摸摸看确认一下嘛？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tsukimi004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_autumn004": {
+      "ja": "ねえねえ、団長はキノコとタケノコ、どっちが好き？ 私はどっちも好きだけど、頭に「団長の」って付けたら……それでもキノコとタケノコ、どっちも大好き。",
+      "zhCN": "呐呐，团长你更喜欢蘑菇还是竹笋呀？我两边都喜欢哦……不过如果在前面加上“团长的”三个字……嘻嘻，就算那样，蘑菇和竹笋我也依然两边都最喜欢啦♡",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_autumn004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_halloween004": {
+      "ja": "今年は私の仮装をしてる子たくさんいるの。面白いから私あの中混ざってくる。どれが私か分からなくなったらパンツ調べて今履いてないから",
+      "zhCN": "今年打扮成我模样的孩子有好多呢。嘻嘻……太有趣了，我也要混进她们里面去。要是分不清哪个是我了，就来检查小裤裤哦？我现在可是没穿的哟。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_halloween004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_winter004": {
+      "ja": "才華祭のお祝いにって街のみんなが私の雪像作ってくれたの。団長、今から雪像ごっこしよ。私は動かないからなんでもしていいよ。",
+      "zhCN": "说是为了庆祝才华祭，镇上的大家为我堆了座雪雕呢。团长，咱们现在来玩雪雕游戏吧？我不会动的……嘻嘻，你想对我做什么都可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_winter004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_holychristmas004": {
+      "ja": "才華祭の記念に私をテーマにしたクリスマスディナーを企画してもらったの。いろいろ元気になる食材がたっぷりなの。団長一緒に食べよ。その後はおとまり。",
+      "zhCN": "为了纪念才华祭，人家帮我策划了以我为主题的圣诞晚餐呢。里面放了满满各种能让人精力充沛的食材哦。团长，我们一起吃吧？吃完之后就是……嘻嘻，留·宿·过·夜♡",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_holychristmas004.mp3 + 原音复核"
+    },
+    "c/112907/fkg_newyear005": {
+      "ja": "団長わかめ酒って知ってる。とてもおめでたい風習だってお勉強したの。それでね練習したんだけど私だとわかめよくわからなかった。",
+      "zhCN": "团长，你知道“裙带菜酒”吗？我学到过那是个特别喜庆吉利的风俗哦。然后呀，我试着练习了一下……可换作是我来，完全搞不懂“裙带菜”是怎么一回事嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_newyear005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_valentine005": {
+      "ja": "チョコは溶けかけが美味しいの。さあ団長私のお腹にチョコ乗せて。お部屋も温かくしたしチョコがとろっとしてきたらペロペロタイムの始まりなの。",
+      "zhCN": "巧克力还是快融化的时候最好吃哦。来吧，团长，把巧克力放到我肚子上嘛？我也把房间弄得暖呼呼的了，等巧克力变得黏滑融化，就是舔舔时间的开始啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_valentine005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_whiteday005": {
+      "ja": "わあそれ私への贈り物。団長ありがとうなの。私のリクエスト通り団長の使用済みハンカチで包んでくれてるの。すんすん……",
+      "zhCN": "哇，那个是送给我的礼物吗？团长，谢谢你啦。你真的照我的要求，用团长用过的手帕帮我包起来了呢。嗅嗅……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_whiteday005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_spring005": {
+      "ja": "春は出会いの季節なの。私にも後輩のフラワーナイトができたから先輩としてご挨拶してきたの。私と団長はただならぬ関係だって説明した。",
+      "zhCN": "春天是邂逅的季节呢。我也有了后辈花骑士，所以以前辈的身份去打过招呼了哦。我跟她们好好解释过，我和团长可是非同寻常的关系呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_spring005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tanabata005": {
+      "ja": "ねえねえ団長、今年は私が笹役やるの。さあ団長、私にいっぱい短冊付けて。2人でできる気持ちいい願い事ならすぐに叶えてあげられるの。",
+      "zhCN": "呐呐团长，今年由我来当七夕竹枝哦。嘻嘻……来吧团长，在我身上挂满许愿签嘛？只要是两个人能一起做的舒爽愿望，我马上就能帮你实现哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tanabata005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_summer005": {
+      "ja": "団長いいこと思いついたの。夏の間は暑いから執務室の中ではスッポンポンになるルール。まずは私と団長で実践するの。職場改革なの。",
+      "zhCN": "团长，我想到了个好主意哦。因为夏天很热，所以规定在执务室里面必须光溜溜的。先由我和团长来带头实践吧。这可是职场改革哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_summer005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_tsukimi005": {
+      "ja": "お月様には人の心を惑わす力があるっていう伝説を聞いたの。お月様……お月様……団長の心を惑わせて、私に悪戯したくなるようにお月様にお祈りしてるの。",
+      "zhCN": "我听说过一个传说，月亮拥有蛊惑人心的力量呢。月亮大人……月亮大人……我正在向月亮大人祈祷，希望它能蛊惑团长的心，让你变得好想对我恶作剧呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_tsukimi005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_autumn005": {
+      "ja": "あっ、団長、あそこになってるブドウ、おっきい！ え、肩車してくれるの？ それじゃあお言葉に甘えて、団長、遠慮せずに太ももモミモミしていいよ。",
+      "zhCN": "啊，团长，那边结出来的葡萄好大呀……！哎，你要让我骑在肩膀上吗？那我就不客气地盛情难却咯……团长，别客气，可以随便捏捏揉揉我的大腿哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_autumn005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_halloween005": {
+      "ja": "今年は団長の仮装に挑戦してみるの。それじゃあまずは服を脱ぎ脱ぎしてと……にゃっ、どうして止めるの？ 団長は団長でも夜の団長の仮装なの。",
+      "zhCN": "今年我打算挑战一下Cos团长哦。那么首先要把衣服一件件脱掉……喵呀！干嘛拦着我呀？虽然同样是扮演团长，我这可是“夜晚的团长”的变装呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_halloween005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_winter005": {
+      "ja": "騎士団の冬の旅行は温泉がいいの。もちろん混浴。風紀が乱れる？ だったらお部屋に温泉があるやつにするの。愛ある家族風呂なら風紀とは無関係なの。",
+      "zhCN": "骑士团的冬天旅行去泡温泉最好了呢。当然要混浴哦。……哎，会有伤风化？那我们就选房间里自带温泉的那种吧。充满爱意的家庭私汤的话，就跟有伤风化毫无关系啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_winter005.mp3 + 原音复核"
+    },
+    "c/112907/fkg_holychristmas005": {
+      "ja": "ケーキ作りが得意なフラワーナイトが私をモチーフにしたクリスマスケーキ作ってくれたの。さあ団長、入刀して。団長は私のどこに入刀したいの。くすくす。",
+      "zhCN": "擅长做蛋糕的花骑士帮我做了个以我为原型的圣诞蛋糕哦。来吧团长，切下去吧？团长，想从我的哪里切进去呢？嘻嘻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112907-fkg_holychristmas005.mp3 + 原音复核"
+    }
+  }
+}

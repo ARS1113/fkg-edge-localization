@@ -24,7 +24,7 @@
     knight_party_detail_ability_item: { AbilityDetailText: [590, 50] },
     knight_detail_ref_window: { DetailWindowText: [500, 240] },
     knight_right_equipsynthesis: { Description: [295, 80] },
-    equip_evolution_item: { EquipText: [708, 71] },
+    equip_evolution_item: { EquipName: [708, 25, true], EquipText: [708, 80] },
     garden_insect_detail: { name: [196, 32, true], type: [132, 37, true], area: [194, 29, true], informationText: [549, 150] },
     garden_insect_popup: { NameText: [100, 20, true], DummyText: [100, 20, true] },
     mini_game_kedama_game_select_character: { skillNameText: [370, 37, true], skillDescriptionText: [428, 90], skillCostText: [206, 36, true] },
@@ -146,6 +146,30 @@
     for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis"]) {
       register(layout, "NextLevelExp", { bounds: [100, 24, true], scope: equipmentNextLevel });
     }
+    register("equip_evolution_item", "EquipText", { scope: {
+      translate(source) {
+        const output = ns.api.transform(source);
+        return output.includes("[自身]追加攻击属性：") ? output.trimEnd() : output;
+      },
+    } });
+    for (const [key, original, translated] of [
+      ["EquipAtk", "攻撃力", "攻击力"], ["EquipDef", "防御力", "防御力"],
+    ]) {
+      register("equip_evolution_item", key, { bounds: [150, 25, true], scope: {
+        translate: (source) => source.replace(new RegExp(`^${original}(?=:[0-9]+$)`, "u"), translated),
+        isLocalized: (source) => source.startsWith(original + ":"),
+      } });
+    }
+    register("knight_equip_evolution", "MaterialName", { bounds: [268, 25, true], scope: {
+      translate(source) {
+        const material = /^([☆★])([2-6]水影の秘石(?:の欠片)?)所持数$/u.exec(source);
+        if (!material) return source;
+        const japanese = "★" + material[2];
+        const name = ns.api.getItemTranslation(japanese) ?? ns.api.transform(japanese);
+        const quantity = ns.api.template("ownedQuantity");
+        return name !== japanese && quantity ? material[1] + name.slice(1) + quantity : source;
+      },
+    } });
     for (const [layout, fields] of Object.entries(whaleLayoutBounds)) {
       for (const [field, bounds] of Object.entries(fields)) register(layout, field, { bounds, whaleBounds: bounds });
     }
@@ -177,11 +201,18 @@
     })) {
       for (const field of fields) register(layout, field, { entity: 'character' });
     }
-    const stageHint = { translate: (source) => {
-      const key = ns.api.normalize(source);
-      const output = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
-      return output ? source.replace(key, () => output) : ns.api.transform(source);
-    } };
+    const stageHint = {
+      translate: (source) => {
+        const key = ns.api.normalize(source);
+        const output = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
+        return output ? source.replace(key, () => output) : ns.api.transform(source);
+      },
+      isLocalized: (source, output) => {
+        const key = ns.api.normalize(source);
+        const scoped = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
+        return scoped !== undefined ? ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
+      },
+    };
     for (const [layout, bounds] of [["dialog_stage_clear_hint", [550, 40, true]], ["event_karakuri_confirmation", [240, 40]]]) {
       for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { bounds, scope: stageHint });
     }
@@ -195,14 +226,27 @@
         register(layout, field, { scope: {
           minFontSize: layout === "garden_insect_popup" ? 8 : undefined,
           translate: (source) => ns.state.catalog?.ui.scopedEntries?.[key]?.[source] ?? ns.api.transform(source),
+          isLocalized: (source, output) => {
+            const entries = ns.state.catalog?.ui.scopedEntries?.[key];
+            return entries && Object.hasOwn(entries, source) ?
+              ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
+          },
         } });
       }
     }
-    const glossaryTitle = { translate: (source) => {
-      const key = ns.api.normalize(source);
-      const output = ns.state.catalog?.ui.entries[key];
-      return output ? source.replace(key, () => output) : ns.api.transform(source);
-    } };
+    const glossaryTitle = {
+      translate: (source) => {
+        const key = ns.api.normalize(source);
+        const output = ns.state.catalog?.ui.entries[key];
+        return output ? source.replace(key, () => output) : ns.api.transform(source);
+      },
+      isLocalized: (source, output) => {
+        const key = ns.api.normalize(source);
+        const entries = ns.state.catalog?.ui.entries;
+        return entries && Object.hasOwn(entries, key) ?
+          ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
+      },
+    };
     register("workroom_glossary_list", "titleText", { scope: glossaryTitle });
     register("workroom_glossary", "nameText", { scope: glossaryTitle });
     const sideLayouts = new Set(["gacha_right_char_preview", "garden_char_select_side_detail_normal",
@@ -294,8 +338,9 @@
       const entries = ns.state.catalog?.ui.entries;
       if (!entries || !Object.hasOwn(entries, source)) return label;
       const output = entries[source];
-      if (output === source || !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) return label;
-      ns.api.markScopedText(label, value => value.replace(source, () => output));
+      if ((output === source && !ns.api.isChineseDisplay(output)) ||
+          !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) return label;
+      ns.api.markScopedText(label, value => value.replace(source, () => output), undefined, undefined, undefined, () => true);
       if (area?.width > 0 && ns.state.fontReady) ns.api.fitRenderedRichText(label, [area.width, Infinity]);
       return label;
     });

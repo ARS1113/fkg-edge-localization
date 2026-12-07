@@ -1,0 +1,550 @@
+{
+  "characterVersion": "卫矛",
+  "voices": {
+    "c/155201/fkg_winter003": {
+      "ja": "団長さん、ご飯ですよ！今日は冬が旬のものをいっぱい使ってみました。食材はギリギリより旬のど真ん中が1番です。",
+      "zhCN": "团长，吃饭啦！今天用了好多冬天的当季食材呢。食材与其卡在过季边缘，还是正值当季最棒！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_winter003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_winter001": {
+      "ja": "団長さん、ちょっと遅刻ですよ。暖かいお布団に負けてお寝坊さんですか？……あっ、それとも遅刻ギリギリを狙った、とか？",
+      "zhCN": "团长，您稍微迟到了哦。难道是败给暖烘烘的被窝睡懒觉了吗？……啊，还是说您故意掐着迟到边缘踩点来的？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_winter002": {
+      "ja": "団長さんにくっついてると暖かいです。それに周りの視線も熱いくらいで……ふぅ、危険です！ドキドキです！目立ちたくないけど、団長さん……キュンキュンです！",
+      "zhCN": "紧贴着团长好暖和呀。而且周围投来的视线也火热得不得了……呼，好危险！心跳得好快！虽然不想引人注目，但团长……真的让人怦然心动呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_winter002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_gachaget": {
+      "ja": "うう……えっと、団長さんですよね？私はニシキギって言います。目立つのが苦手で、恥ずかしがり屋でして……。でも、でも、一生懸命頑張りますね！今日からよろしくお願いします！",
+      "zhCN": "哇哇……呃，您就是团长吧？我叫卫矛。我很怕引人注目，也很容易害羞……不过、不过，我会拼命努力的！从今天起请多关照！",
+      "source": "初入手剧情复用 · character story/34e4beeae59fc0d2f95cbc30b88dc83a.bin"
+    },
+    "c/155201/fkg_battlestart001": {
+      "ja": "うぅ……緊張しちゃいますね。",
+      "zhCN": "呜……好紧张呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_generalvoice001": {
+      "ja": "わぁい！",
+      "zhCN": "好耶！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_battlestart002": {
+      "ja": "つ、強そうな敵……きっと危ないですよね……えへへっ♪",
+      "zhCN": "看、看起来好强的敌人……一定很危险吧……嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_battlestart002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_normalattack001": {
+      "ja": "えい！",
+      "zhCN": "嘿！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_normalattack002": {
+      "ja": "それ！",
+      "zhCN": "看招！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_normalattack002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_generalvoice003": {
+      "ja": "シクシク……。",
+      "zhCN": "呜呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_skillattack001": {
+      "ja": "えいえい！",
+      "zhCN": "嘿呀嘿呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_skillattack002": {
+      "ja": "それそれ！",
+      "zhCN": "看招看招！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_skillattack002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_skillattack003": {
+      "ja": "もっと近くで！",
+      "zhCN": "再靠近一点！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_skillattack003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_skillattack004": {
+      "ja": "ギリギリ狙います！",
+      "zhCN": "瞄准极限边缘！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_skillattack004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_generalvoice002": {
+      "ja": "プンプン！",
+      "zhCN": "气鼓鼓！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_damage001": {
+      "ja": "もうちょっと……いけますね！",
+      "zhCN": "还能……再多撑一下呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_damagetrap001": {
+      "ja": "ああっ！び、びっくりしたぁ……！",
+      "zhCN": "啊啊！吓、吓我一跳……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_criticaldamage001": {
+      "ja": "このギリギリ感……ワクワクしちゃいます！",
+      "zhCN": "这种游走在危险边缘的感觉……真是让人兴奋不已呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_criticaldamage001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_dead001": {
+      "ja": "これはちょっと……危険すぎます……",
+      "zhCN": "这实在有点……太危险了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_generalvoice004": {
+      "ja": "うふふっ♪",
+      "zhCN": "嘻嘻♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_victory001": {
+      "ja": "や、やりましたよ！危険もちょうど良かったです！",
+      "zhCN": "成、成功了哦！危险程度也刚刚好呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_narrowvictory001": {
+      "ja": "こ、このギリギリの感じが止まりません！",
+      "zhCN": "这、这种紧贴边缘的刺激感，根本停不下来呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_narrowvictory001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_bootmypagetalk001": {
+      "ja": "今日も団長さんに会えました！良かったです！",
+      "zhCN": "今天也见到团长了！真是太好了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_easyvictory001": {
+      "ja": "ふあぁ……ぬるま湯ですよ。もっとビリビリ来て欲しかったです。",
+      "zhCN": "呼啊……真是太温吞了啦。真希望能再来点刺激带劲的感觉呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_easyvictory001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_existence001": {
+      "ja": "倒せませんでした……。",
+      "zhCN": "没能打倒呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_existence002": {
+      "ja": "これじゃダメダメですよ！",
+      "zhCN": "这样可完全不行呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_existence002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_bootmypagetalk002": {
+      "ja": "ふあぁっ！だ、団長さん！？い、いえいえ、何もしてないですよ！……はぁ、危なかった……。",
+      "zhCN": "哇啊！团、团长！？没、没有没有，我什么都没做哦！……呼，好险好险……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_defeat001": {
+      "ja": "余裕です！しゃくしゃくです！",
+      "zhCN": "游刃有余！绰绰有余！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_defeat002": {
+      "ja": "うう……なんか目立っちゃいました……。",
+      "zhCN": "呜呜……总觉得一不小心出风头了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_defeat002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_bootmypagetalk003": {
+      "ja": "お帰りなさい、団長さん。お疲れじゃないですか？",
+      "zhCN": "欢迎回来，团长。您不累吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_finddoor001": {
+      "ja": "団長さん、隠しステージですよ！危険が待ってるのかな？",
+      "zhCN": "团长，发现隐藏关卡了哦！不知道前面是不是正等着什么危险呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_finddoor001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_findout001": {
+      "ja": "あっ、お仲間さんがいましたね！",
+      "zhCN": "啊，找到同伴了呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment001": {
+      "ja": "私って目立つのが苦手でして、なんだか華やかさに欠けてすみません……。あの、団長さんは地味な子は嫌いですか？",
+      "zhCN": "我这个人很怕出风头，总觉得少了点光彩，实在抱歉……那个，团长您讨厌朴素的女生吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_ptselect001": {
+      "ja": "わ、私ですか？あ、わかりました。お役に立てるよう、頑張ります！",
+      "zhCN": "选、选我吗？啊，明白了。为了能帮上您的忙，我会加油的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_ptselect002": {
+      "ja": "団長さん、わ、私でいいんですか！？……やりました！選ばれましたよ！",
+      "zhCN": "团长，真、真的选我可以吗！？……太棒了！我被选中了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_ptselect002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_equipchange001": {
+      "ja": "これで準備は万端ですね！",
+      "zhCN": "这下就准备万全了呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment002": {
+      "ja": "あ、き、気づかれちゃいました……！あの、どれくらい団長さんに近づけるか、ギリギリのラインを見極める遊びは……次はもっと息を殺さなきゃダメですね。",
+      "zhCN": "啊，被、被您发现了……！那个，试探能靠近团长到什么地步、拿捏极限界线的游戏……下次看来必须更加屏息敛气才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_charalevelup001": {
+      "ja": "まだまだどんどん強くなれるでしょうか？",
+      "zhCN": "我还能继续不断变得更强吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_evolut001": {
+      "ja": "団長さん、どうでしょうか？へ、変じゃないですか？め、目立ったりしてません？",
+      "zhCN": "团长，您觉得怎么样？没、没有很奇怪吧？应、应该没有太引人注目吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_flowering001": {
+      "ja": "め、目立つのは苦手ですけど、団長さんに見てもらいたかったので……。えへへ……すごい見つめられてます……。こ、このまま襲われちゃったりして……！",
+      "zhCN": "虽、虽然我很怕引人注目，但还是想让团长看一看……嘿嘿……您正一动不动地盯着我看呢……难、难道就这样要被您扑倒了吗……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_flowering001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_freegachaplay": {
+      "ja": "新しい仲間……ドキドキです！",
+      "zhCN": "新的同伴……好让人心跳加速呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_freegachaplay.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk001": {
+      "ja": "モミジお姉ちゃんが戦ってると、普段と違う鬼気迫る感じで、とってもかっこいいんですよ！",
+      "zhCN": "枫叶姐姐战斗的时候，会有一种和平时截然不同的慑人气势，超级帅气的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment003": {
+      "ja": "団長さんとくっついてると、胸の奥がポカポカして安心して……そういうの私、好きじゃないはずなのに、離れられないんです。どうしてなんでしょう？よくわからないです……。",
+      "zhCN": "跟团长贴在一起的时候，胸口深处暖洋洋的，觉得好安心……那种感觉我本来应该不喜欢的才对，却怎么也舍不得离开。到底是为什么呢？我也不太明白……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk002": {
+      "ja": "スズランノキのお姉ちゃんによく注意されます。おとなしいのか活発なのかはっきりしなさいって……。",
+      "zhCN": "铃兰树姐姐经常会提醒我，让我赶紧弄清楚自己到底是文静还是活泼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_staminamax": {
+      "ja": "団長さん、お気づきかもですけど、スタミナがタプタプですよ！",
+      "zhCN": "团长，说不定您已经注意到了，体力都满得快溢出来了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_staminamax.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk003": {
+      "ja": "ドキドキシュークリーム！団長さんもご一緒にどうです？ドキドキしますよ！",
+      "zhCN": "心跳泡芙！团长要不要也一起来一个？保证让您心跳加速哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypageignore": {
+      "ja": "あれ？団長さんがいない？……ふぅ、今がチャンスです！危険な遊びに挑戦です！",
+      "zhCN": "咦？团长不在吗？……呼，现在正是好机会！这就去挑战危险的游戏！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/155201/fkg_present001": {
+      "ja": "ふぁあ！？プレゼントですか？ありがとうございます！",
+      "zhCN": "哇啊！？是礼物吗？非常感谢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_present001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_present002": {
+      "ja": "私がもらっちゃってもいいんですか？ふぅ……心がポカポカです！ありがとうございます！",
+      "zhCN": "我真的可以收下吗？呼……心里暖洋洋的！谢谢您！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_present002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_stagestart001": {
+      "ja": "と、突撃です！",
+      "zhCN": "突、突击！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_stagestart002": {
+      "ja": "こっちは危険そうですね！ドキドキ……。",
+      "zhCN": "这边看起来挺危险的呢！心跳都加速了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_stagestart002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_title001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_loginbonus": {
+      "ja": "あの、これ……よかったら何かに役立ててください！",
+      "zhCN": "那个，这个……如果不嫌弃的话，请拿去派上用场吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_loginbonus.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk004": {
+      "ja": "目立つことにも慣れなきゃですね。私だっていつかは堂々と人前に……うう、やっぱり無理です！想像しただけで顔真っ赤ですよ！",
+      "zhCN": "得慢慢习惯引人注目才行呢。总有一天，我也要堂堂正正地站在人前……呜呜，果然还是不行！光是想一想脸就红透了啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk005": {
+      "ja": "モミジお姉ちゃんを守れるくらい強くなりたいなあ。それにはいっぱい訓練しなくちゃですね。団長さん、今日もよろしくお願いします！",
+      "zhCN": "好想变得足以保护枫叶姐姐那么强呀。为此得多多训练才行呢。团长，今天也请多关照！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_mypagetalk006": {
+      "ja": "何事も、ギリギリのさらにギリギリを狙っていきますよ！ギリギリの追求に終わりはないのです！",
+      "zhCN": "无论做什么事，我都要瞄准极限中的极限！对极限边缘的追求是没有尽头的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_mypagetalk006.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment004": {
+      "ja": "シュークリームを買ってきました！あ、これは何にも入ってませんよ？団長さん、半分こしたかったんです。団長さんと一緒だと、美味しさは2倍ですよ！",
+      "zhCN": "我买来泡芙啦！啊，这个里面什么奇怪的东西都没加哦？团长，我想和您分着吃。只要和团长在一起，美味就会翻倍呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment005": {
+      "ja": "ずっと目立つのが苦手でした。でも、最近はちょっと違うんです。団長さんに見てもらえるなら、目立っても悪くないかな……むしろ、もっと目立ちたいなって、そんな風に思っちゃいます。",
+      "zhCN": "一直以来我都很怕出风头。不过，最近稍微有点不一样了。只要能被团长看到，偶尔显眼一点或许也不赖……倒不如说，我反而会觉得想要更加显眼呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_enjoyment006": {
+      "ja": "もっと華やかな人なら、堂々と団長さんの前に立てるんだと思います。私はそうじゃない。けど……それでも、団長さんのそばにいたいです。いいですか？団長さん……。",
+      "zhCN": "我想，如果是更光彩夺目的人，一定能堂堂正正地站在团长面前吧。我并不是那样的人。但是……即便如此，我还是想留在团长身边。可以吗？团长……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_enjoyment006.mp3 + 原音复核"
+    },
+    "c/155201/fkg_present003": {
+      "ja": "ありがとうございます！えへへっ、こういうの、かえって照れちゃいますね……ドキドキしてきました！",
+      "zhCN": "谢谢您！嘿嘿，收到这种礼物，反而让人不好意思了呢……心跳都开始加速了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_present003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_present004": {
+      "ja": "やったあ！ありがとうございます、団長さん！せっかくなので一緒にケーキを食べたいです。ちょっとドキドキしちゃいますね。",
+      "zhCN": "太好啦！谢谢您，团长！机会难得，我想和您一起吃蛋糕呢。稍微有点让人心跳加速了呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_present004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_newyear001": {
+      "ja": "あけましておめでとうございます、団長さん！実は振袖って初めて着るんですけど、やっぱり下がスースーしますね。じゃあ、早速初詣に行きましょうか！",
+      "zhCN": "新年快乐，团长！其实我还是第一次穿振袖和服呢，下面果然凉飕飕的呀。那我们事不宜迟，赶紧去新年参拜吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_newyear002": {
+      "ja": "団長さん、私と羽根突きをしませんか？あの、負けたら体中に筆で落書きするのをやってみたいんです。",
+      "zhCN": "团长，要不要和我一起打板羽球呢？那个，我想试试看输了之后用毛笔在浑身上下涂鸦的惩罚。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_newyear002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_valentine001": {
+      "ja": "どうぞ！新ドキドキシュークリームです！中には食べたらドキドキしちゃう成分が入ってるんですよ！ここじゃ目立っちゃいますから、執務室で食べましょっか！",
+      "zhCN": "请用！这是新·心跳泡芙！里面加了吃下去就会让人心跳加速的成分哦！在这里太显眼了，我们回执务室再吃吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_valentine002": {
+      "ja": "バレンタイン1番のドキドキは、団長さんに私の気持ちを受け止めてもらえるかどうかです。これは本当に、いつものそういうのじゃなくて……ダメだったら、すごくショックです……。",
+      "zhCN": "情人节最让人心跳加速的事，就是团长能不能接纳我的心意了。这次真的和平时那种玩笑不一样……要是被拒绝的话，我会大受打击的……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_valentine002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_whiteday001": {
+      "ja": "おぉっ！団長さんもドキドキシュークリームのお返しできましたか！？中のクリームには一体何が混ぜられてるんでしょうか……すごくドキドキしますね！",
+      "zhCN": "噢噢！团长您也准备了心跳泡芙当回礼吗！？里面的奶油到底掺了什么东西呢……真是让人心跳加速得不行呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_whiteday002": {
+      "ja": "この1ヶ月間、ずっとドキドキしていました。ドキドキしすぎて、今日が来なければいいのにって思っちゃったこともありましたけど……でも、やっぱり団長さんの答えは聞きたいです。だ、団長さん……私のこと、どう思って……ますか？",
+      "zhCN": "这一个月以来，我一直都在忐忑不安。心跳得太厉害，甚至曾想过要是今天永远别来就好了……可是，我果然还是想听团长的回答。团、团长……您对我是怎么想的……呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_whiteday002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_spring001": {
+      "ja": "今年はどんな新人さんがやってくるんでしょうね。も、もし、とんがった不良さんたちに目をつけられちゃったら……！",
+      "zhCN": "今年会有什么样的新人来呢。万、万一被那些刺头不良分子盯上的话……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_spring002": {
+      "ja": "今日もポアポアと平和ですねぇ……。騎士にとって、平和こそが天敵かもです。ふぁあ〜……。",
+      "zhCN": "今天也是暖洋洋又和平的一天呢……对骑士来说，和平说不定才是天敌呀。哈啊～……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_spring002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tanabata001": {
+      "ja": "へえ……1年に1度しか会えないんですか？でも実際は、ちょくちょく会っていたりするんじゃないでしょうか。神様の目を盗んでのラブラブ……このドキドキは計り知れないですよ！",
+      "zhCN": "诶……一年只能见一次吗？不过实际上，他们说不定私下里经常偷偷见面呢。避开神明的耳目卿卿我我……这股心跳加速的刺激感简直难以估量呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tanabata002": {
+      "ja": "この短冊にお願いを書くんですか？うーん……モミジお姉ちゃんみたいに強くなりたいって気持ちはありますけど、でもやっぱり、毎日ドキドキしていたいです！",
+      "zhCN": "要把愿望写在这张许愿签上吗？唔……虽然我也想变得像枫叶姐姐那样强，不过果然还是想要每天都过得心跳加速呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tanabata002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_summer001": {
+      "ja": "はあ……この暑さは危険ですね……。団長さんは水分ちゃんと取ってますか？ギリギリを攻めるには、まず体調が良くないとですから、団長さんも気をつけてくださいね！",
+      "zhCN": "呼……这暑热真够危险的呢……团长有好好补充水分吗？要想游走在危险边缘，首先身体状态得好才行，所以团长也请多加小心哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_summer002": {
+      "ja": "今年の水着は大冒険しちゃおうかなーって思ってるんです！みんなには当日まで秘密にしたいので、1人で買いに行ってきます！みんなどんな反応をするか、ドキドキです！",
+      "zhCN": "我在想今年的泳装要不要大胆冒险一次呢！我想对大家保密到当天，所以先自己一个人去买了！大家都会有什么反应，真是让人心跳加速呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_summer002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tsukimi001": {
+      "ja": "薄手の浴衣を1枚着ただけの格好で、深夜の屋外に出るだなんて……な、なんだかもう、ドキドキが溢れちゃいそうです！",
+      "zhCN": "只穿了一件薄薄的浴衣就深夜跑到屋外来什么的……总、总觉得心跳都要满得溢出来了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tsukimi002": {
+      "ja": "お月見と言えばドキドキ月見団子ですね！もちろん、1つだけすごく辛いものがあるんです。えへへ……さっきまでしっとりした雰囲気だったのに、ドキドキしてきちゃいましたね！",
+      "zhCN": "说到赏月，当然少不了心跳赏月团子啦！理所当然，里面只有一个是超级辣的哦。嘿嘿……明明刚才还是静谧温柔的气氛，一下子就让人心跳加速起来了呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tsukimi002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_autumn001": {
+      "ja": "最近ご飯食べ過ぎちゃってて……団長さんに太ったと思われたらどうしましょう……！",
+      "zhCN": "最近老是吃得太多了……要是被团长觉得我长胖了可怎么办呀……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_autumn002": {
+      "ja": "秋はスズランノキのお姉ちゃんがいっぱい焼き芋を焼いてくれるんですよ！他にも炊き込みご飯とか、スイートポテトにもしてくれるので、毎年楽しみなんです！",
+      "zhCN": "一到秋天，铃兰树姐姐就会烤好多烤红薯给我们吃哦！除此之外还会做成红薯焖饭和甜薯泥，所以我每年都可期待了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_autumn002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_halloween001": {
+      "ja": "うわぁ、おばけです、おばけです！逃げないと！……で、でもでも、捕まったら一体どんなことをされちゃうのかも気になっちゃいます！",
+      "zhCN": "呜哇，有鬼呀，有鬼呀！得赶紧逃才行！……可、可是可是，我也好好奇要是被抓住了到底会被怎么样呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_halloween002": {
+      "ja": "だ、団長さんの悪戯は過激すぎます！みんなにバレちゃう……モミジお姉ちゃんに変態だと思われちゃうよぉ……！",
+      "zhCN": "团、团长的恶作剧也太过火了啦！会被大家发现的……会被枫叶姐姐当成变态的啦……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_halloween002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_holychristmas001": {
+      "ja": "団長さん、メリークリスマスです！あ、なんですかその顔。クリスマスに危ないことなんてしないですよ？そんなのなくても私は、団長さんと聖なる夜を過ごすだけで……とってもドキドキしちゃってるんですよ！",
+      "zhCN": "团长，圣诞快乐！啊，您那是什么表情呀。圣诞节才不会做什么危险的事呢！就算没有那些，我只要能和团长一起度过圣夜……就已经激动得心跳加速啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_holychristmas001.mp3 + 原音复核"
+    },
+    "c/155201/fkg_holychristmas002": {
+      "ja": "クリスマスパーティー、私と行きませんか？こう、腕組んで歩いたりして……目立っちゃうけど、私、危険な目で見られそう……だ、団長さん、ぜひお願いします！",
+      "zhCN": "圣诞派对，要不要和我一起去呢？像这样挽着胳膊走什么的……虽然会很显眼，感觉大家还会用危险的眼神盯着我……团、团长，请务必答应我！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_holychristmas002.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tanabata003": {
+      "ja": "団長さん、短冊に書けないお願い事があるんじゃないですか？えへへ、その顔は図星ですね！私にもあるんですよ。団長さんの教えてくれたら、私のお願いも教えてあげます！",
+      "zhCN": "团长，您是不是有什么不好写在许愿签上的愿望呀？嘿嘿，看您那表情，被我说中了吧！其实我也有哦。只要团长告诉我您的愿望，我也把我的告诉您！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tanabata003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_summer003": {
+      "ja": "あー、暑いですぅ……溶けちゃいそうですよぉ……。こんなギリギリは攻めたくないです……溶けるぅ……。",
+      "zhCN": "啊——好热呀……都要化掉了啦……这种煎熬的极限我才不想挑战呢……要融化啦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_summer003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tsukimi003": {
+      "ja": "団長さん、ちょっとお胸を貸してください。ふぅ……ドキドキしてるのが聞こえますよ。満月を見ると興奮するのって、本当みたいですね！",
+      "zhCN": "团长，请借您的胸膛让我听一下。呼……我听见您心跳扑通扑通的了哦。看来看到满月就会兴奋起来，是真的呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tsukimi003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_autumn003": {
+      "ja": "団長さん……運動の秋、だからモミジお姉ちゃんと走ってきたんですけど……ついていくだけで限界ギリギリでした……。",
+      "zhCN": "团长……说是运动之秋，我就跟着枫叶姐姐去跑步了……光是跟上她就已经到极限边缘了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_autumn003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_halloween003": {
+      "ja": "私だって、されっぱなしじゃ終わりませんよ！団長さんにも悪戯しちゃいます！ものすごくドキドキさせちゃいますからね！",
+      "zhCN": "就算是我，也不会白白被捉弄就算了哦！我也要对团长恶作剧！一定会让您心跳狂飙个不停的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_halloween003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_holychristmas003": {
+      "ja": "団長さんと一緒にいると、いつもドキドキしますけど、今日はいつもよりドキドキがすごいです……。クリスマスって、やっぱり特別な夜ですね。",
+      "zhCN": "和团长在一起时我总是会心跳加速，可今天比平时还要跳得厉害呢……圣诞节，果然是个特别的夜晚呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_holychristmas003.mp3 + 原音复核"
+    },
+    "c/155201/fkg_newyear004": {
+      "ja": "団長さん、今年も1年ギリギリを攻めて、たくさん2人でドキドキしていきましょう！それじゃあ早速、ドキドキ始め、やっちゃいます？",
+      "zhCN": "团长，今年一整年我们也要继续挑战危险边缘，两个人一起多来几场心跳加速吧！那么事不宜迟，现在就来试试新年“初次心跳”吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_newyear004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_valentine004": {
+      "ja": "甘いクリームの中には、ドキドキをたくさん詰めました！きっと団長さんの心も体も、夢中になっちゃうはずです！",
+      "zhCN": "甜甜的奶油里面，装了满满的心跳加速呢！相信团长无论是身心都会沉醉其中的！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_valentine004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_whiteday004": {
+      "ja": "こんなにたくさんお返しをもらえるなんて……！団長さん、私のシュークリームに夢中になっちゃいました？また作ってあげますよ！団長さんをギリギリまでドキドキさせたいですから。",
+      "zhCN": "居然能收到这么多回礼……！团长，您是迷上我的泡芙了吗？我还会再做给您的哦！因为我想让团长心跳加速到极限呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_whiteday004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_spring004": {
+      "ja": "うわあああ！んもぉ〜！今日は風が強いですぅ……春の嵐ってやつでしょうか……。て、団長さん、いたんですか！？もしかして、着物の下、ギリギリ見えちゃいました！？",
+      "zhCN": "呜哇啊啊！真是的～！今天风好大呀……这就是所谓的春岚吧……咦、团长，您原来在这儿吗！？该不会……衣服下面刚好被您看到一点了吧！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_spring004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tanabata004": {
+      "ja": "本当に年に1回しか会えないってなっちゃったら、その1日はきっともう大変ですよね。私だったらドキドキでわけわかんなくなっちゃいます！",
+      "zhCN": "要是真的一年只能见上一次面，那一天肯定会不得了呢。要是换成我的话，早就心跳加速得晕头转向啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tanabata004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_summer004": {
+      "ja": "海もいいですけど、川もいいですよね！特に山奥の、人があんまり来ない場所であんな格好で泳いだら……想像だけでドキドキです！",
+      "zhCN": "海边固然不错，不过河边也很棒呢！尤其是在深山里那种几乎没人来的地方，穿着那样的衣服游泳的话……光靠想象就让人心跳加速啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_summer004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tsukimi004": {
+      "ja": "団長さん、いいこと教えてあげます。浴衣の下って、何もつけないのが正解らしいですよ？……急にどうしたのかって？なんとなくですよ、えへへっ。",
+      "zhCN": "团长，悄悄告诉您一个好消息。听说穿浴衣时里面什么都不穿才是正确的哦？……问我干嘛突然说这个？就是突然想起来了嘛，嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tsukimi004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_autumn004": {
+      "ja": "秋ですね……ちょっと寂しいような、黄昏ちゃいます。私がこんなこと言うの、珍しいですか？私だって、ドキドキしてるだけじゃないんですからね！",
+      "zhCN": "已是秋天了呢……总觉得有点寂寞，忍不住感伤起来了。我说这种话很稀奇吗？就算是我，也不只是成天只顾着心跳加速的嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_autumn004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_halloween004": {
+      "ja": "街の皆さんのおばけの仮装、怖すぎですよ！むしろ本物混じっているんじゃないですか！？うぅ、ギリギリアウトですぅ……！",
+      "zhCN": "镇上大家的鬼怪装扮也太吓人了吧！不如说里面根本混了真货进来吧！？呜呜，这已经擦边出局了啦……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_halloween004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_winter004": {
+      "ja": "今日も寒いですね……でも、こんな寒い日を1日乗り切った後のあったかいお風呂は最高ですよ！頑張りましょう！",
+      "zhCN": "今天也好冷呢……不过，撑过这样寒冷的一天之后，泡个暖呼呼的热水澡是最棒的哦！加油吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_winter004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_holychristmas004": {
+      "ja": "今年1年、団長さんをたくさんドキドキさせちゃいました。団長さん、こんな私って悪い子でしょうか？個人的にはギリギリいい子だと思いますけど……サンタさんが優しい人だといいな。",
+      "zhCN": "今年一整年，让团长心跳加速了这么多次。团长，像我这样的算坏孩子吗？我自己倒是觉得勉强擦边算个好孩子啦……希望圣诞老人是个温柔的人呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_holychristmas004.mp3 + 原音复核"
+    },
+    "c/155201/fkg_newyear005": {
+      "ja": "団長さんは初日の出見ましたか？私はちゃんと見てきました！願掛けもしてきましたよ！団長さんやみんなが、今年も1年健康にドキドキできますようにって！",
+      "zhCN": "团长看新年第一次日出了吗？我可是好好看过了哦！还去许了愿呢！许愿说“希望团长还有大家今年一整年都能健健康康地享受心跳加速”！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_newyear005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_valentine005": {
+      "ja": "今日の贈り物は、ドキドキシュークリームだけじゃありません。団長さんに……私もあげちゃいます！……わあああ、言っちゃいましたぁ〜！すっごいドキドキしますぅ〜！",
+      "zhCN": "今天的礼物，可不只是心跳泡芙哦。连我……也要一起送给团长！……哇啊啊，我说出来了～！心跳得好厉害呀～！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_valentine005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_whiteday005": {
+      "ja": "お返しに欲しいものは、お菓子だけじゃありません。……団長さんなら、分かりますよね？",
+      "zhCN": "作为回礼我想要的东西，可不只是点心哦。……如果是团长的话，应该明白吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_whiteday005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_spring005": {
+      "ja": "今日も春らしい温かい日で……ふぁぁ、むにゃむにゃ……たまにはこういうゆったりした日もいいですね……ドキドキさせてばかりの胸をお休みさせてあげましょう……。",
+      "zhCN": "今天也是充满春意、暖洋洋的一天呢……哈啊、唔嗯……偶尔像这样悠闲地度过一天也很不错呢……就让总是扑通直跳的胸口好好歇一歇吧……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_spring005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tanabata005": {
+      "ja": "ふと思ったんですけど、お空の2人は神様に引き離されたんですよね？だったら2人が会っている時って、神様はどうしてるんでしょう？……まさか、ラブラブの2人を覗いて……っ！",
+      "zhCN": "我突然想到，天上的那两位是被神明拆散的吧？那么当他们俩相会的时候，神明都在干什么呢？……难道说，是在偷窥恩爱的两个人……吗！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tanabata005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_summer005": {
+      "ja": "うぅ……かき氷を食べ過ぎました……体が内側からキンキンしますぅ……団長さん、温めてくださぁい……。",
+      "zhCN": "呜呜……刨冰吃太多了……身体从里往外都在发凉……团长，快来暖暖我嘛……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_summer005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_tsukimi005": {
+      "ja": "あー……夜風がスースーして気持ちいいですね。ドキドキで熱くなった体にはちょうどいい感じ！今夜はお月様が見えなくなるまでドキドキするつもりですから、お休みを挟まないと持たないです。",
+      "zhCN": "啊……晚风凉飕飕的好舒服呢。对因心跳加速而发热的身体来说刚刚好！今晚我可是打算心跳加速到月亮落下去为止，中途不歇一歇可撑不住呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_tsukimi005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_autumn005": {
+      "ja": "団長さん、次のお休みは山にピクニックに行きましょう！決して食べ過ぎた分を帳消しにしたいとか思ってるわけじゃないですよ？行楽の秋を楽しみたいだけです！",
+      "zhCN": "团长，下次休息日我们去山上郊游野餐吧！我可绝对不是想着把吃太多的热量抵消掉哦？只是想享受一下出游的秋天罢了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_autumn005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_halloween005": {
+      "ja": "私も何か仮装をしたいと思います！団長さん、私がどんな格好をしたら一番ドキドキしますか？参考にしますから教えてください！",
+      "zhCN": "我也想试着做点变装打扮！团长，您觉得我穿什么样的装扮最让您心跳加速呢？我要拿来做参考，快告诉我嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_halloween005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_winter005": {
+      "ja": "団長さん、夜が寒いなら……一緒に寝ます？私のことぎゅってしてくれたら、ドキドキして湯たんぽみたいにあったかくなりますよ？",
+      "zhCN": "团长，要是夜里冷的话……要一起睡吗？只要您紧紧抱住我，我就会心跳加速得像热水袋一样暖烘烘的哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_winter005.mp3 + 原音复核"
+    },
+    "c/155201/fkg_holychristmas005": {
+      "ja": "団長さんへのクリスマスプレゼントのために、リボンを買っておきました！……このリボンを何に巻くと思いますか？答え合わせをする時は、きっと団長さんもドキドキすると思いますよ！",
+      "zhCN": "为了给团长准备圣诞礼物，我提前买好了丝带哦！……您猜这条丝带要绑在什么上面呀？等到揭晓答案的时候，团长肯定也会心跳加速的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_holychristmas005.mp3 + 原音复核"
+    }
+  }
+}

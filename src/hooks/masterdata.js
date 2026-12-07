@@ -1,6 +1,13 @@
 (() => {
   "use strict";
   const ns = window.__FKG_L10N__;
+  const translatedEquipmentBooks = new Set();
+
+  function untranslatedExclusiveEquipment(item) {
+    const owners = item?.MasterEquipExclusiveValue;
+    return ns.state.entityReady && owners?.length > 0 &&
+      !owners.some((id) => translatedEquipmentBooks.has(Number(id)));
+  }
 
   function collectCharacterText(game) {
     const data = game.masterdata?.MasterData?.Instance;
@@ -79,12 +86,18 @@
         }
       }
     }
-    const bookIds = new Set([...related.keys()].map((character) => Number(character.MasterCharacterBookID)).filter((id) => id > 0));
+    translatedEquipmentBooks.clear();
+    for (const character of related.keys()) {
+      if (character.MasterCharacterBookID > 0) translatedEquipmentBooks.add(Number(character.MasterCharacterBookID));
+    }
     for (const item of data.MasterItemList?.DataList ?? []) {
-      const exclusive = item.MasterEquipExclusiveValue?.some((id) => bookIds.has(Number(id)));
+      const exclusive = item.MasterEquipExclusiveValue?.some((id) => translatedEquipmentBooks.has(Number(id)));
       if (!exclusive && !ns.state.catalog.character.names.some((name) => item.Description?.includes(name) || item.strName?.includes(name))) {
         for (const value of [item.strName, item.Description, item.MasterEquipDescription]) {
           if (typeof value === "string" && value.trim()) ns.api.otherEntityText.add(ns.api.normalize(value));
+        }
+        if (item.MasterEquipExclusiveValue?.length && item.MasterEquipDescription) {
+          ns.api.otherEntityText.add(ns.api.normalize(item.MasterEquipDescription.replace(/※/gu, "\n※")));
         }
         continue;
       }
@@ -184,5 +197,6 @@
       character.nameLabels.get(key) !== undefined;
   }
 
-  Object.assign(ns.api, { isExplicitCharacterText, skinTextKey, keepSkinText, isSkinPackTitle, installMasterData, refreshMasterData });
+  Object.assign(ns.api, { isExplicitCharacterText, skinTextKey, keepSkinText, isSkinPackTitle, installMasterData, refreshMasterData,
+    untranslatedExclusiveEquipment });
 })();

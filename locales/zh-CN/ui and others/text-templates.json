@@ -48,8 +48,8 @@
     "GIFT_NEXT_REWARD_SAKU": "好感度·咲达到{0}%时获得奖励！",
     "GIFT_LIMIT_OVER_CONFIRMATION_DIALOG": "要使用{0}解锁好感度·咲吗？\n{1}　持有量　{2} → {3}",
     "GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG": "要使用{0}解锁好感度·誓吗？\n{1}　持有量　{2} → {3}",
-    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": "要使用{0}缔结永恒之誓吗？\n{1}　持有量　{2} → {3}",
-    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": "要使用{0}缔结永恒之誓（祝福）吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": "要使用{0}缔结永恒誓约吗？\n{1}　持有量　{2} → {3}",
+    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": "要使用{0}缔结永恒誓约（祝福）吗？\n{1}　持有量　{2} → {3}",
     "GIFT_LIMIT_OVER_DIALOG_MESSAGE": "已解锁{0}",
     "GIFT_MAX_BONUS_GET_MESSAGE": "获得{0}个华灵石作为奖励！\n每1名角色最多可获得1次。",
     "GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION": "需要{0}\n{1}个",
@@ -60,7 +60,7 @@
     "EXCHANGE_MESSAGE_CONFIRM": "要消耗{0} {1}个\n兑换{2}吗？\n\n{3}持有量 {4} → {5}",
     "EXCHANGE_MESSAGE_LACK_OF_MATERIAL": "{0}不足",
     "ELECTION_VOTE_SELECT_COUNT": "请选择投给{0}的票数",
-    "ELECTION_HELP_POPUP_MESSAGE_2026": "【「{0}」特典】\n・推出其他版本的角色：{1}\n・推出可解锁全部能力槽的专用装备：第1名\n・推出团长助理：第1名、第2名",
+    "ELECTION_HELP_POPUP_MESSAGE_2026": "【「{0}」特典】\n・推出其他版本的角色：{1}\n・推出可解锁全部能力槽的专用装备：第1名\n・推出团长辅佐：第1名、第2名",
     "ELECTION_POSSIBLE_LIMIT_DATE": "※投票截止于{0}维护前。",
     "RESTRICTIONS_COUNTRY_ERROR": "队伍中含有不属于「{0}」的角色，\n请重新编队。",
     "CONCEPT_STAGE_PARTY_NUM_OVER_TEXT": "只有前{0}支队伍会出击。\n确定继续吗？",
@@ -68,6 +68,7 @@
     "EVENT_PAGE_GOTO_OPEN_STAGE_MESSAGE": "已新增{0}。\n要前往关卡吗？",
     "GARDEN_SHOP_LAYER_INFORMATION": "请选择要购买的{0}",
     "GARDEN_SHOP_CONFIRM_MESSAGE": "要购买{0}吗？",
+    "GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE": "\n{0} 持有量 {1} → {2}",
     "GARDEN_SHOP_COMPLETE_MESSAGE": "已购买{0}",
     "GARDEN_SHOP_SEED_SHORTAGE_ERROR": "{0}不足",
     "GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR": "{0}不足。\n要前往商店购买吗？",
@@ -216,7 +217,7 @@
       "増加！": "！"
     },
     "STAGE_LOG_ADD_GPOINT": {
-      "ガチャ種が": "抽卡种子增加了",
+      "ガチャ種が": "扭蛋种子增加了",
       "増加！": "！"
     },
     "STAGE_LOG_ADD_GOLD": {
@@ -395,11 +396,35 @@
     "所持枠": "容量",
     "華霊石": "华灵石",
     "花びら": "花瓣",
-    "国家別花びら": "各国花瓣"
+    "国家別花びら": "各国花瓣",
+    "好感度・咲": "好感度·咲",
+    "好感度・誓": "好感度·誓",
+    "咲花のハート": "咲花之心",
+    "誓いのハート": "誓约之心",
+    "誓いの指輪": "誓约戒指",
+    "誓いの指輪(祝福)": "誓约戒指（祝福）",
+    "誓いの指輪（祝福）": "誓约戒指（祝福）",
+    "誓いの指輪(エイプリルフール)": "誓约戒指（愚人节）",
+    "背景": "背景",
+    "東屋": "凉亭",
+    "庭木": "庭园树木",
+    "オブジェ": "摆件",
+    "植木": "盆栽",
+    "庭園キャラ": "庭园角色",
+    "ミニゲーム": "小游戏",
+    "テーマセット": "主题套装",
+    "ゴールド": "金币",
+    "ガチャ種": "扭蛋种子",
+    "庭園メダル": "庭园勋章"
   },
   "dynamicArgumentSlots": {
-    "ENCOUNT_RAID_BOSS": [4],
-    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [0, 1],
+    "ENCOUNT_RAID_BOSS": [
+      4
+    ],
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [
+      0,
+      1
+    ],
     "BOX_GACHA_NOTICE_MESSAGE_75": [
       0
     ]
@@ -460,6 +485,13 @@
         7,
         8,
         10
+      ]
+    ],
+    [
+      "^おめでとうございます！\\nラブメーターランクが(\\d+)になったことで\\n特別な専用装備がプレゼントBOXに贈られました。\\n\\n<font color='#FF0000'>※再度、報酬を受け取ることはできません</font>$",
+      "恭喜！\n爱之计量条等级达到$1，\n已将特别专用装备发至礼物箱。\n\n<font color='#FF0000'>※无法再次领取此奖励</font>",
+      [
+        1
       ]
     ]
   ]

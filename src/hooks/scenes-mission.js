@@ -17,15 +17,24 @@
     return output && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : source;
   }
 
-  function translateMissionRewardName(source, requireItemEntry = false) {
+  function translateMissionRewardNameDetailed(source, requireItemEntry = false) {
+    const unchanged = { output: source, localized: false };
     const key = ns.api.compact(source.normalize('NFKC'));
-    if (requireItemEntry && !ns.state.entityReady) return source;
+    if (requireItemEntry && !ns.state.entityReady) return unchanged;
     if (requireItemEntry && ns.api.otherEntityText.has(source) && !ns.api.isExplicitCharacterText(source) &&
-        !Object.hasOwn(ns.state.catalog.ui.materialEntries,source) && !Object.hasOwn(ns.state.catalog.ui.giftEntries,source)) return source;
+        !Object.hasOwn(ns.state.catalog.ui.materialEntries,source) && !Object.hasOwn(ns.state.catalog.ui.giftEntries,source) &&
+        !Object.hasOwn(ns.state.catalog.ui.gardenItemEntries,source)) return unchanged;
     const output = ns.state.catalog.ui.missions.rewards.get(key) ?? ns.api.getItemTranslation(source) ??
       ns.state.catalog.character.nameLabels.get(key) ?? ns.state.catalog.character.normalizedEntries.get(key) ??
       (requireItemEntry ? undefined : ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key));
-    return typeof output === "string" && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : source;
+    if (typeof output === "string" && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output)) {
+      return { output, localized: output !== source || ns.api.isChineseDisplay(output) };
+    }
+    return unchanged;
+  }
+
+  function translateMissionRewardName(source, requireItemEntry = false) {
+    return translateMissionRewardNameDetailed(source, requireItemEntry).output;
   }
 
   function rewardNeedsExplicitName(game, item, reward) {
@@ -35,14 +44,14 @@
       category === types.ITEM_CATEGORY_ID_CHARACTER || category === types.ITEM_CATEGORY_ID_EQUIPMENT;
   }
 
-  function translateGameRewardName(game, value, itemId) {
+  function translateGameRewardNameDetailed(game, value, itemId) {
     const source = ns.api.normalize(value);
     const master = game.masterdata?.MasterData?.Instance?.MasterItemList;
     if (itemId !== undefined) {
-      return translateMissionRewardName(source, rewardNeedsExplicitName(game, master?.Get?.(itemId)));
+      return translateMissionRewardNameDetailed(source, rewardNeedsExplicitName(game, master?.Get?.(itemId)));
     }
     const list = master?.DataList;
-    if (!Array.isArray(list) || !list.length) return translateMissionRewardName(source, true);
+    if (!Array.isArray(list) || !list.length) return translateMissionRewardNameDetailed(source, true);
     let index = ns.api.rewardItemNames.get(list);
     if (index?.length !== list.length) {
       const names = new Map();
@@ -54,19 +63,31 @@
       index = { length: list.length, names };
       ns.api.rewardItemNames.set(list, index);
     }
-    return translateMissionRewardName(source, index.names.get(source) !== false);
+    return translateMissionRewardNameDetailed(source, index.names.get(source) !== false);
+  }
+
+  function translateGameRewardName(game, value, itemId) {
+    return translateGameRewardNameDetailed(game, value, itemId).output;
+  }
+
+  function translateRewardLineDetailed(source, nameOfDetailed) {
+    const line = ns.api.normalize(source);
+    if (line === "----以下はプレゼントボックスに含まれません----") return { output: ns.api.template("rewardDirect"), localized: true };
+    const points = /^本日のデイリークエストポイント\s*[:：]\s*([\d,]+)$/u.exec(line);
+    if (points) return { output: ns.api.template("dailyQuestPoints", points[1]), localized: true };
+    const reward = /^(.+?)\s+([x×XｘＸ]|[:：])\s*([\d,]+)$/u.exec(line);
+    if (!reward) return { output: source, localized: false };
+    const [, name, separator, amount] = reward;
+    const named = name === "戦友数上限増加" ? { output: ns.api.template("friendSlot"), localized: true } : nameOfDetailed(name);
+    const output = named.output + (/[:：]/u.test(separator) ? "：" : " × ") + amount;
+    return { output, localized: output !== source || named.localized };
   }
 
   function translateRewardLine(source, nameOf) {
-    const line = ns.api.normalize(source);
-    if (line === "----以下はプレゼントボックスに含まれません----") return ns.api.template("rewardDirect");
-    const points = /^本日のデイリークエストポイント\s*[:：]\s*([\d,]+)$/u.exec(line);
-    if (points) return ns.api.template("dailyQuestPoints", points[1]);
-    const reward = /^(.+?)\s+([x×XｘＸ]|[:：])\s*([\d,]+)$/u.exec(line);
-    if (!reward) return source;
-    const [, name, separator, amount] = reward;
-    const label = name === "戦友数上限増加" ? ns.api.template("friendSlot") : nameOf(name);
-    return label + (/[:：]/u.test(separator) ? "：" : " × ") + amount;
+    return translateRewardLineDetailed(source, (name) => {
+      const output = nameOf(name);
+      return { output, localized: output !== name };
+    }).output;
   }
 
   function translateRouletteWin(game, source) {
@@ -155,7 +176,8 @@
         const itemId = this.masterRouletteItemsData?.[index]?.item_id;
         // The original odds column stays at x=530 in each row.
         markScopedText(field, (source) => translateRewardLine(source,
-          (name) => translateGameRewardName(game, name, itemId)), [386, 38, true]);
+          (name) => translateGameRewardName(game, name, itemId)), [386, 38, true], undefined, undefined,
+          (source) => translateRewardLineDetailed(source, (name) => translateGameRewardNameDetailed(game, name, itemId)).localized);
       });
       return result;
     });
@@ -174,9 +196,9 @@
       });
   }
 
-  function markScopedText(field, translate, bounds, fontSize, minFontSize) {
+  function markScopedText(field, translate, bounds, fontSize, minFontSize, isLocalized) {
     if (!field?.style) return;
-    ns.ensureMeta(field).scope = { translate, bounds, fontSize, minFontSize };
+    ns.ensureMeta(field).scope = { translate, bounds, fontSize, minFontSize, isLocalized };
     field.dirty = true;
   }
 
@@ -256,7 +278,9 @@
         const itemEntriesOnly = rewardNeedsExplicitName(game, item, reward);
         const translate = hasFriendSlot && index === 0 ? () => ns.api.template("friendSlot") :
           (source) => translateMissionRewardName(source, itemEntriesOnly);
-        markScopedText(field, translate, [290, 27, true]);
+        const isLocalized = hasFriendSlot && index === 0 ? () => true :
+          (source) => translateMissionRewardNameDetailed(source, itemEntriesOnly).localized;
+        markScopedText(field, translate, [290, 27, true], undefined, undefined, isLocalized);
       });
       return result;
     });
@@ -291,8 +315,8 @@
       ns.ensureMeta(this).rewardLines = translatedLines;
       return lines.map(line => {
         if (typeof line !== "string") return line;
-        const output = translateRewardLine(line, name => translateGameRewardName(game, name));
-        if (output !== line) {
+        const { output, localized } = translateRewardLineDetailed(line, name => translateGameRewardNameDetailed(game, name));
+        if (localized) {
           for (const translated of output.split("\n")) translatedLines.add(ns.api.normalize(translated));
         }
         return output;
@@ -328,9 +352,11 @@
             ns.state.gachaTextMode(this) === "original") return original.apply(this, args);
 
         const lines = source.split("\n");
-        const output = lines.map(line => translateRewardLine(line,
-          name => translateGameRewardName(game, name))).join("\n");
-        const localized = output !== source || lines.some(line => rewardLines.has(ns.api.normalize(line)));
+        const results = lines.map(line => translateRewardLineDetailed(line,
+          name => translateGameRewardNameDetailed(game, name)));
+        const output = results.map(entry => entry.output).join("\n");
+        const localized = output !== source || results.some(entry => entry.localized) ||
+          lines.some(line => rewardLines.has(ns.api.normalize(line)));
         if (!localized) return original.apply(this, args);
 
         const bounds = [730, 26, true];
@@ -351,14 +377,19 @@
     return source.split("\n").map(ns.api.translateRichSource).join("\n");
   }
 
+  function isPlayLogLocalized(source) {
+    return ns.api.hasTemplateOutput(source) ||
+      source.split("\n").some(line => ns.api.translateRichSourceDetailed(line).localized);
+  }
+
   function installPlayLog(game) {
     const type = game?.scenedata?.SceneStage?.PlayLogWindow;
     ns.patchProto(type, "AddPlayLog", "stage:play-log", (original) => function (...args) {
       const field = this.logTextWindow;
-      if (field && !ns.getMeta(field).scope) markScopedText(field, translatePlayLog);
+      if (field && !ns.getMeta(field).scope) markScopedText(field, translatePlayLog, undefined, undefined, undefined, isPlayLogLocalized);
       return original.apply(this, args);
     });
   }
 
-  Object.assign(ns.api, { getMissionEntry, installPlayLog, translateGameRewardName, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
+  Object.assign(ns.api, { getMissionEntry, installPlayLog, translateGameRewardNameDetailed, translateGameRewardName, translateRewardLineDetailed, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
 })();
