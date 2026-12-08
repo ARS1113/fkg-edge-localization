@@ -163,7 +163,10 @@ for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/ext
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
   assert(!redirected(url),url);
 }
-assert.equal(folders["main and event story"].length,10);
+assert.equal(folders["main and event story"].length,12);
+for (const file of ["0b3fe5e66626ffb29068d97e9d3a2fa5.bin","c9b27fa891abcced88478b0fd48bb66d.bin"]) {
+  assert(folders["main and event story"].includes(file),file);
+}
 for (const file of folders["main and event story"]) {
   const path = "assets/event/story/"+file;
   const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
