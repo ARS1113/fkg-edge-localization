@@ -2055,6 +2055,8 @@ const presentSamples = [
   ["毛玉１００個もらえる！100日間毎日無料ガチャ", "可获得 １００ 个毛球！连续 100 天每日免费抽卡"],
   ["イベントレイドボスを2回召喚しよう 達成報酬", "召唤活动突袭首领 2 次的达成奖励"],
   ["ミストレコラボ記念！探索へ行こう 2/6 達成報酬", "迷雾列车少女联动纪念！出发去探索 2/6 达成奖励"],
+  ["ミストレコラボ記念！討伐へ行こう 6/6 達成報酬", "迷雾列车少女联动纪念！出击讨伐 6/6 达成奖励"],
+  ["他イベント！討伐へ行こう 1/6 達成報酬", "他イベント！出击讨伐 1/6 达成奖励"],
   ["デイリー探訪　達成報酬", "每日任务巡礼 达成奖励"],
   ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
   ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜之日！虹之升华石关卡」勋章 3 获得奖励"],
@@ -2093,9 +2095,47 @@ const stageCases = [
   ["黄金の世界花『ザフラ・アルアマル』", "黄金世界花「扎夫拉·阿马尔」"],
   ["Lv.250  オヨゲナイモムシ", "Lv.250  旱鸭子幼虫"],
   ["LV??　カラクリメガロマックス", "LV??　机关巨无霸"],
+  ["緊急任務　サンタは夜更かしがお好き", "紧急任务　圣诞老人爱熬夜"],
+  ["聖夜の1日5回 アンプルゥ・上 ダンジョン", "圣夜 1 天 5 次 安瓿·上副本"],
+  ["1日5回 アンプルゥ・上 ダンジョン", "1 天 5 次 安瓿·上副本"],
+  ["Lv.80  プレゼントクバリモス", "Lv.80  派礼物蛾"],
+  ["LV??　クリスマスネナイ", "LV??　圣诞不睡虫"],
   ["Lv.250  未収録の害虫", "Lv.250  未収録の害虫"],
 ];
 for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source),expected,source);
+for (const name of ["イチネンハエー", "パーリィピューパー"]) {
+  assert.equal(ns.api.transform(`Lv.80 ${name}`), `Lv.80 ${catalog.ui.scopedEntries.insectBookName[name]}`);
+}
+for (const [source, expected] of [
+  ["クリスマスキャラ交換チケット2026", "圣诞节角色兑换券2026"],
+  ["ミストレコラボキャラ復刻交換チケット2026", "迷雾列车少女联动复刻角色兑换券2026"],
+  ["スペシャル交換チケット(復刻ミストレコラボ2026)", "特别兑换券(迷雾列车少女联动复刻2026)"],
+  ["★6キャラ選択券(復刻ブロス)", "★6 角色自选券(复刻布洛丝)"],
+  ["シギラリア(水着)団長補佐任命権", "团长辅佐任命权（封印木［泳装］）"],
+]) {
+  assert.equal(ns.api.getItemTranslation(source), expected);
+  assert.equal(ns.api.transform(source, undefined, false, false, "original"), source);
+}
+class CampaignMissionRow {
+  _container = { children: [] };
+  createTitle({ name }) { this._container.children.push(new PixiText(name, textStyle())); }
+  createCondition({ description }) {
+    this._container.children.push(new PixiText(description.replace("キャンペーン中", "キャンペーン\n中"), textStyle()));
+  }
+}
+ns.api.installMissionText({ UIcomponent: { MissionListItem: CampaignMissionRow } });
+const campaignMissionRow = new CampaignMissionRow();
+for (const [name, description, title, condition] of [
+  ["討伐へ行こう 6/6", "討伐に120回出撃してクリアする", "出击讨伐 6/6", "完成 120 次讨伐"],
+  ["レイドボスと戦おう 4/5", "レイドボスと10回戦闘する", "挑战突袭首领 4/5", "与突袭首领战斗 10 次"],
+  ["探索へ行こう 2/5", "探索を12回プレイする", "出发去探索 2/5", "进行 12 次探索"],
+]) {
+  campaignMissionRow.createTitle({ name: `ミストレコラボ記念！${name}` });
+  campaignMissionRow.createCondition({ description: `キャンペーン中に${description}` });
+  const [titleField, conditionField] = campaignMissionRow._container.children.slice(-2);
+  assert.equal(titleField.updateText(false), `迷雾列车少女联动纪念！${title}`);
+  assert.equal(conditionField.updateText(false), `活动期间${condition}`);
+}
 for (const [source, expected] of [
   ["凍てつく銀の暗殺者", "冰封的银色暗杀者"],
   ["碧き楽園の狂信徒", "碧绿乐园的狂信徒"],
