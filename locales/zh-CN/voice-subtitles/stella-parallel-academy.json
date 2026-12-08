@@ -92,9 +92,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144421-fkg_bootmypagetalk003.mp3"
     },
     "c/144421/fkg_finddoor001": {
-      "ja": "今キラッと感じました。どうやらこの先に何かあるみたいです。行ってみましょうか。",
-      "zhCN": "我刚刚闪亮地感应到了！前面似乎有什么东西，我们过去看看吧？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_finddoor001.mp3"
+      "ja": "今、キラっと感じました。どうやらこの先になにかあるみたいです。行ってみましょうか……！",
+      "zhCN": "刚才灵光一闪，我感觉到了。前面好像有什么东西。我们过去看看吧……！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 144421-fkg_finddoor001.mp3"
     },
     "c/144421/fkg_findout001": {
       "ja": "何か道端で光りましたか？",

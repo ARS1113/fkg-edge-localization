@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160013-fkg_bootmypagetalk003.mp3"
     },
     "c/160013/fkg_finddoor001": {
-      "ja": "みんなちょっとだけヘトヘトだけど団長のためみんなもウーちゃんも頑張れるの。安心して頑張れって言ってほしいな。",
-      "zhCN": "大家都有点累垮了。不过为了团长，大家和小兔都能继续加油哦。希望团长能放心地对我们说声“加油”呢。",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160013-fkg_finddoor001.mp3"
+      "ja": "みんな、ちょっとだけヘトヘト。だけど、団長のため、みんなもウーちゃんもがんばれるの。安心して、がんばれって言ってほしいの",
+      "zhCN": "大家都有点累了。不过为了团长，大家和小兔都还能加油。希望团长能放心地给我们打气",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160013-fkg_finddoor001.mp3"
     },
     "c/160013/fkg_findout001": {
       "ja": "ちっちゃくなってたの。",

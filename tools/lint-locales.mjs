@@ -124,7 +124,7 @@ for (const directory of ["ui and others","skills","characters","voice-subtitles"
     }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
     const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
-    for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries"]) {
+    for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries"]) {
       for (const [source,target] of Object.entries(data[field] ?? {})) register(scope + field,source,target,relative);
     }
     for (const [area,terms] of Object.entries(data.scopedEntries ?? {})) {

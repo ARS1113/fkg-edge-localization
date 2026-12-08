@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 142009-fkg_bootmypagetalk003.mp3"
     },
     "c/142009/fkg_finddoor001": {
-      "ja": "これはサンタさんとしての勘ですがこの先まだ害虫がいますね。やっつけちゃいましょう。",
-      "zhCN": "凭我作为圣诞老人的直觉，前面还有害虫哦。我们去把它们解决掉吧！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 142009-fkg_finddoor001.mp3"
+      "ja": "これはサンタさんとしての勘ですが、この先、まだ害虫がいますね……やっつけちゃいましょう！",
+      "zhCN": "凭我作为圣诞老人的直觉，前面还有害虫呢……我们去把它们解决掉吧！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 142009-fkg_finddoor001.mp3"
     },
     "c/142009/fkg_findout001": {
       "ja": "私が連れて行きますよ。",

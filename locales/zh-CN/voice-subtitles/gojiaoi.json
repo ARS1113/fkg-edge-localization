@@ -92,9 +92,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 150029-fkg_bootmypagetalk003.mp3"
     },
     "c/150029/fkg_finddoor001": {
-      "ja": "んあー、めんどい。追加報酬が出るなら行くんじゃが。黙ってこっそり帰っても気づかれんのではないか。",
-      "zhCN": "唔啊，好麻烦……要是有额外报酬，咱倒肯走一趟……唉，咱一声不吭悄悄溜回去，应该不会被发现吧？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_finddoor001.mp3"
+      "ja": "んあ～、めんどい……追加報酬が出るなら行くんじゃが。黙ってこっそり帰っても、気づかれんのではないか？",
+      "zhCN": "唔啊～，好麻烦……要是有额外报酬，咱倒肯走一趟。咱一声不吭悄悄溜回去，应该不会被发现吧？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 150029-fkg_finddoor001.mp3"
     },
     "c/150029/fkg_findout001": {
       "ja": "良いものを見つけたな。えへっ、全部ウチのものじゃ。え、そうじゃな？",

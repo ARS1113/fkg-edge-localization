@@ -1,6 +1,6 @@
 # FLOWER KNIGHT GIRL 文本汉化 0.5.9
 
-安装或更新插件时，从 [`main` 下载 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 并解压。主分支包含界面、剧情和语音字幕的最新汉化。[`feature/voice-subtitles`](https://github.com/ARS1113/fkg-edge-localization/tree/feature/voice-subtitles) 用于维护和备份语音字幕。历史验收版本可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
+安装或更新插件时，从 [`main` 下载 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 并解压。界面、剧情和语音字幕的汉化统一在 `main` 维护。历史验收版本可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
 
 在 Edge 打开 `edge://extensions/`，开启开发人员模式，选择「加载解压缩的扩展」，选中解压后的插件目录。更新插件代码时，点扩展卡片上的「重新加载」，再刷新游戏页。
 
@@ -12,6 +12,7 @@
 
 ## 0.5.9 更新日志
 
+- 汉化「圣诞老人爱熬夜」副本名和两篇前篇剧情，补齐图鉴素材名称与简介、秘密花园副本名和角色播报，校对对应语音字幕及蚕豆语音。修正扫荡、强化和秘密花园确认弹窗的排版与译文命中。
 - 补齐已收录角色专属装备的国家之力、发动条件和装备限制，修正进化预览、换装及角色详情的排版。按当前游戏主表核对 114 条装备记录，并用 Edge 原生控件对照一阶、二阶和角色详情样本。
 - 新增苹果、尼润花、乌头和卫矛共 1,304 条语音字幕，累计收录 3,013 条。调整首页字幕位置，并允许分别配置字幕背景和文字的不透明度。
 - 校对角色译名、道具与庭园词条，补齐好感度、庭园商店、害虫图鉴和小游戏的漏译，修正部分富文本、弹窗及同形译文的中文字体。

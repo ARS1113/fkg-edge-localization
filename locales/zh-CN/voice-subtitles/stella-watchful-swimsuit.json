@@ -92,9 +92,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 144419-fkg_bootmypagetalk003.mp3"
     },
     "c/144419/fkg_finddoor001": {
-      "ja": "ふあぁっ！見てください、団長さん！あのキラキラきっと特別な場所に違いありません。ドキドキするけど一緒に見に行ってみませんか?",
-      "zhCN": "哇啊！团长，您快看！那抹亮晶晶的光，一定是个特别的地方！虽然有点心跳加速，但我们要不要一起去看看呢？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144419-fkg_finddoor001.mp3"
+      "ja": "わぁー！見てください、団長さん！あのキラキラ、きっと特別な場所に違いありません。ドキドキするけど、一緒に見に行ってみませんか？",
+      "zhCN": "哇啊！团长，您快看！那抹亮晶晶的光，一定是个特别的地方。虽然有点心跳加速，要不要一起去看看呢？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144419-fkg_finddoor001.mp3"
     },
     "c/144419/fkg_findout001": {
       "ja": "団長さん新しい仲間ですよ。今度はどんな人かな?",

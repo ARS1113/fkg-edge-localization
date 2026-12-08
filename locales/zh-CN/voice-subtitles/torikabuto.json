@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 112901-fkg_bootmypagetalk003.mp3 + 原音复核"
     },
     "c/112901/fkg_finddoor001": {
-      "ja": "団長変な道見つけた。すぐ行く?",
-      "zhCN": "团长，我发现一条奇怪的路，要马上去吗？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 112901-fkg_finddoor001.mp3"
+      "ja": "……団長、変な道、見つけた。すぐ行く……？",
+      "zhCN": "……团长，发现了一条奇怪的路。要马上去吗……？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 112901-fkg_finddoor001.mp3"
     },
     "c/112901/fkg_findout001": {
       "ja": "中身気になる。",

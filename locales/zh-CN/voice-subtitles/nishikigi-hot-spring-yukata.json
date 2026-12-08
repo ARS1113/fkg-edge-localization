@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 155203-fkg_bootmypagetalk003.mp3 + 原音复核"
     },
     "c/155203/fkg_finddoor001": {
-      "ja": "ドキドキの隠しステージです！ 一体何が待ってるんでしょうか。今からワクワクが止まりません！",
-      "zhCN": "是让人心跳加速的隐藏关卡呢！里面到底有什么在等着我们呀？现在就已经激动得停不下来了！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 155203-fkg_finddoor001.mp3 + 原音复核"
+      "ja": "ドキドキの隠しステージです！いったい、なにが待ってるんでしょうか？今からワクワクが止まりません！",
+      "zhCN": "是让人心跳加速的隐藏关卡！里面到底有什么在等着我们呀？现在就已经激动得停不下来了！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 155203-fkg_finddoor001.mp3 + 原音复核"
     },
     "c/155203/fkg_findout001": {
       "ja": "お仲間さんです！ まずはお風呂ですね。",

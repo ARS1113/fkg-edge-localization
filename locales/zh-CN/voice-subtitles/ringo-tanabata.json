@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 151909-fkg_bootmypagetalk003.mp3"
     },
     "c/151909/fkg_finddoor001": {
-      "ja": "もしかしたら可愛い子が隠しステージに。団長さん、行ってみましょうか。リンゴちゃんは問題ありませんよ。",
-      "zhCN": "说不定隐藏关卡里会有可爱的女孩子呢……！团长，我们过去看看吧？小苹果完全没问题哦！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 151909-fkg_finddoor001.mp3"
+      "ja": "もしかしたら可愛い子が隠しステージに……団長さん、行ってみましょうか！？リンゴちゃんは問題ありませんよっ！",
+      "zhCN": "说不定隐藏关卡里有可爱的女孩子……团长，我们过去看看吧！？小苹果完全没问题哦！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 151909-fkg_finddoor001.mp3"
     },
     "c/151909/fkg_findout001": {
       "ja": "むはあ。可愛いフラワーナイトさんです。",

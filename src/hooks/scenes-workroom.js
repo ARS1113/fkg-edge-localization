@@ -2,7 +2,57 @@
   "use strict";
   const ns = window.__FKG_L10N__;
 
+  function formatBookMaterialText(source, key, output) {
+    if (!key || !output || !ns.api.sameTags(key, output) || ns.api.numbers(key) !== ns.api.numbers(output)) return source;
+    return source.match(/^\s*/u)[0] + output + source.match(/\s*$/u)[0];
+  }
+
   function installBookProfile(game) {
+    const scene = game.scenes?.SceneWorkRoomBookProfile;
+    ns.patchProto(scene, "setStatus", "book-material:name", (original) => function (...args) {
+      const field = this._layouter.getText("characterNameText");
+      const master = this._targetBookCharacter?.Master;
+      if (field) {
+        const meta = ns.ensureMeta(field);
+        if (master?.IsMaterial?.()) {
+          delete meta.entity;
+          meta.scope = {
+            translate(source) {
+              const key = ns.api.normalize(source);
+              const item = game.masterdata.MasterData.Instance.MasterItemList.Get(master.ItemID);
+              const canonical = ns.api.normalize(item?.strName ?? key);
+              const output = ns.api.getItemTranslation(canonical) ??
+                ns.api.getItemTranslation(key) ?? ns.state.catalog?.character.entries[key];
+              return formatBookMaterialText(source, key, output);
+            },
+          };
+        } else {
+          meta.entity = "character";
+          delete meta.scope;
+        }
+        field.dirty = true;
+      }
+      return original.apply(this, args);
+    });
+    const materialIntroduction = {
+      translate(source) {
+        const key = ns.api.normalize(source);
+        const entries = ns.state.catalog?.ui.scopedEntries?.bookMaterialIntroduction;
+        const output = entries && Object.hasOwn(entries, key) ? entries[key] : undefined;
+        return formatBookMaterialText(source, key, output);
+      },
+    };
+    ns.patchProto(scene, "setIntroductionText", "book-material:introduction", (original) => function (...args) {
+      const field = this._layouter.getAutoCenteringText("introductionText");
+      const material = this._targetBookCharacter?.Master?.IsMaterial?.();
+      for (const node of [field, field?._textField]) {
+        if (!node) continue;
+        if (material) ns.ensureMeta(node).scope = materialIntroduction;
+        else if (ns.getMeta(node).scope === materialIntroduction) ns.clearMeta(node, "scope");
+      }
+      return original.apply(this, args);
+    });
+
     const prototype = game.scenes?.WorkRoomBookProfileListParameter?.prototype;
     const listName = game.consts?.components?.workroom_book_profile_detail?.list;
     if (typeof prototype?.createBase !== "function" || ns.hasPatch(prototype, "installBookProfile")) return;

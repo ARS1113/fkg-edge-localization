@@ -96,6 +96,25 @@
   function installBattleText(game) {
     const battle = game?.scenedata?.SceneBattle;
 
+    ns.patchProto(game?.scenedata?.SceneResult?.BonusMissionCharacter, "onDownloadImageSprite",
+      "battle-result:bonus-stage-dialogue", (original) => function (...args) {
+        const result = original.apply(this, args);
+        if (this._isNZN) return result;
+        const id = Number(this._masterCharacteSkinId || this._voiceCharacterId);
+        const wrap = game.util?.StringUtil?.SpecifyNumberOfCharactersNewLine;
+        const columns = this.ONE_PER_LINE_WORDS_COUNT;
+        ns.api.markScopedText(this._message, (source) => {
+          const entries = ns.state.catalog?.characters.find(profile =>
+            profile.masterCharacterIds?.includes(id))?.bonusStageEntries;
+          if (!entries || !wrap || !(columns > 0)) return source;
+          for (const [ja, zh] of Object.entries(entries)) {
+            if (wrap(ja, columns) === source) return ja === zh ? source : wrap(zh, columns);
+          }
+          return source;
+        });
+        return result;
+      });
+
     const bossSuffix = / \[ボス\](?= HP:[0-9]+(?:\.[0-9]+)?%$|$)/u;
     for (const [type, method] of [
       [battle?.StatusBattleDialog, "clickStatusButton"],

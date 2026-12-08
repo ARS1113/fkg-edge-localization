@@ -49,6 +49,8 @@
     "searchSkipRewards": "【{0}次】完成探索，获得以下奖励。",
     "raidFullRecovery": "消耗 {0} 个华灵石，完全恢复突袭点数？",
     "flowerGemsBalance": "华灵石余额",
+    "gachaDrawConfirmation": "要抽取{0}吗？",
+    "gachaItemBalance": "{0}持有量",
     "paidFlowerGemsLabel": "付费华灵石",
     "freeFlowerGemsLabel": "免费华灵石",
     "raidRecoveryCheckbox": "勾选下方选项后即可恢复。",

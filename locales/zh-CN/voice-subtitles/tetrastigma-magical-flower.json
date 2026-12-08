@@ -87,9 +87,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_bootmypagetalk003.mp3"
     },
     "c/120069/fkg_finddoor001": {
-      "ja": "私ここに入って生きて帰れますか?最終回になっちゃったりしませんか?",
-      "zhCN": "我进去这里还能活着回来吗？该不会直接迎来大结局了吧……？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_finddoor001.mp3"
+      "ja": "わ、わたし、ここに入って生きて帰れますか……？最終回になっちゃったりしませんか……？",
+      "zhCN": "我、我进去以后真的能活着回来吗……？该不会就这么迎来大结局了吧……？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 120069-fkg_finddoor001.mp3"
     },
     "c/120069/fkg_findout001": {
       "ja": "すみません。誰かの落とし物です。",

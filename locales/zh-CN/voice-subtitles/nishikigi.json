@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_bootmypagetalk003.mp3 + 原音复核"
     },
     "c/155201/fkg_finddoor001": {
-      "ja": "団長さん、隠しステージですよ！危険が待ってるのかな？",
-      "zhCN": "团长，发现隐藏关卡了哦！不知道前面是不是正等着什么危险呢？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_finddoor001.mp3 + 原音复核"
+      "ja": "団長さん、隠しステージですよ。危険が待ってるのかな？",
+      "zhCN": "团长，是隐藏关卡哦。不知道前面有没有危险呢？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 155201-fkg_finddoor001.mp3 + 原音复核"
     },
     "c/155201/fkg_findout001": {
       "ja": "あっ、お仲間さんがいましたね！",

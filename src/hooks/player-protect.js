@@ -13,6 +13,7 @@
       .filter(Boolean);
     const dialogs = [scenes.SceneDialogBase, scenes.SceneDialogCommon].filter(Boolean);
     ns.state.gachaTextMode = (field) => {
+      if (field && ns.getMeta(field).gachaConfirmation) return "local";
       const main = mainType.getSharedInstance();
       const stack = main?._sceneList;
       let index = main?._nowSceneIndex ?? -1;
