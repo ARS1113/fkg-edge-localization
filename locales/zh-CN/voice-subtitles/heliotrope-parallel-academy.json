@@ -92,9 +92,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_bootmypagetalk003.mp3"
     },
     "c/145107/fkg_finddoor001": {
-      "ja": "うわあ、これ絶対迷うやつですです。でも先生が行けというなら行きますです。",
-      "zhCN": "哇啊，这地方绝对会迷路的吧！不过只要老师说去，小天芥就去！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_finddoor001.mp3"
+      "ja": "うわー！これ、絶対迷うやつですです～！でも、先生が行けと言うなら……行きますです！",
+      "zhCN": "哇啊！这地方绝对会迷路的呀～！不过老师要是叫我去……我就去！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 145107-fkg_finddoor001.mp3"
     },
     "c/145107/fkg_findout001": {
       "ja": "これは買い食いですか?",

@@ -792,6 +792,22 @@ assert.equal(ns.api.transform("03時間59分43秒"), "03小时59分43秒");
 assert.equal(ns.api.transform("00時間07分09秒"), "00小时07分09秒");
 assert.equal(ns.api.transform("2時間30分"), "2小时30分");
 assert.equal(ns.api.transform("3時間くらい"), "3時間くらい");
+{
+  function SceneDialogHarvest() { this._insectIconList = []; }
+  SceneDialogHarvest.ITEM_ICON_SIZE = 94;
+  SceneDialogHarvest.prototype.setName = function (container, name) {
+    const field = new context.PIXI.Text(name, textStyle());
+    field.scale = { x: 1, y: 1, set(x, y) { this.x = x; this.y = y; } };
+    container.children.push(field);
+  };
+  ns.api.installConfirmationTextBounds({ scenes: { SceneDialogHarvest } });
+  const harvest = new SceneDialogHarvest();
+  const icon = { children: [] };
+  harvest._insectIconList.push(icon);
+  harvest.setName(icon, "アクアラクラン");
+  assert.equal(icon.children[0].updateText(false), "水底蝎");
+  assert.equal(icon.children[0].drawnStyle.fontFamily, ns.api.chineseFont);
+}
 const insect = new Layouter();
 insect._layoutName = "garden_insect_detail";
 const species = insect.getText("type");
@@ -892,6 +908,20 @@ assert(localSummon.includes("「华灵石」持有量 10 → " + redCount + "6</
 assert(ns.api.sameTags(summon, localSummon));
 const noMaterial = "選択できる素材がありません\n<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>";
 assert.match(ns.api.translateRichSource(noMaterial), /^没有可选素材。\n<font color='0xFF0000'>原因：连 1 个可选素材都没有。/u);
+assert.equal(
+  ns.api.translateRichSource("選択できる素材がありません\n<font color='0xFF0000'>原因：これ以上レベルが上がりません</font>"),
+  "没有材料可供选择\n<font color='0xFF0000'>原因：等级已达上限</font>"
+);
+assert.equal(
+  ns.api.translateRichSource("選択できる素材がありません\n<font color='0xFF0000'>原因：対象のステータス上昇が限界に達しています</font>"),
+  "没有材料可供选择\n<font color='0xFF0000'>原因：该属性的提升量已达上限</font>"
+);
+assert.equal(ns.api.transform("特命任務　シークレットガーデン"), "特命任务　秘密花园");
+assert.equal(ns.api.transform("初級　シークレットガーデン探索"), "初级　秘密花园探索");
+assert.equal(ns.api.transform("中級　シークレットガーデン探索"), "中级　秘密花园探索");
+assert.equal(ns.api.transform("上級　シークレットガーデン探索"), "上级　秘密花园探索");
+assert.equal(ns.api.transform("スキルレベル　Lv.5/5"), "技能等级　Lv.5/5");
+assert.equal(ns.api.transform("スキルレベル Lv. 5/5"), "技能等级 Lv. 5/5");
 const refineWarning = red + "※+8以上の装備が含まれています</font>";
 const refine = layoutPrefix + plainFont.replace('SIZE="20"', 'SIZE="16"')
   + "華霊石を " + red + "4</font> 使用して、華霊石を " + red + "1</font> 精製しますか？<br>"
@@ -1629,6 +1659,68 @@ for (const get of [
   assert.equal(get("無効化").text,"無効化");
   assert.match(get("未収録の日本語").text,/\n原版分行$/u);
 }
+{
+  const savedMode = ns.state.gachaTextMode;
+  const savedGame = ns.state.gachaScopeGame;
+  const insufficient = "華霊石が不足しています\n華霊石購入へ移動しますか？";
+  const field = (text, x = 0) => ({ text, x, style: { wordWrapWidth: 800, lineHeight: 26 } });
+  class GachaPage { static _selectTabOrderNum = 0; }
+  class YesNo {
+    constructor(message) { this._message = message; }
+    onLayouterComplete() { this.confirmText = field(this._message); }
+  }
+  class DrawConfirmation {
+    _title = "期間限定ガチャ 12";
+    fields = {
+      message: field(this._title + "を引きますか？"),
+      sum_item: field("華霊石所持数", 360),
+      pay_item: field("華霊石(有償)"),
+      free_item: field("華霊石(無償)"),
+      warning_message: field("※華霊石(無償)から優先して消費されます\n※ガチャの結果を確定した際に、華霊石が消費されます"),
+      sum_stone_before: field("5500", 535),
+      sum_stone_after: field("500", 700),
+    };
+    _layouter = { getText: id => this.fields[id] };
+    onLayouterComplete() {}
+  }
+  const draw = new DrawConfirmation();
+  const stack = { _sceneList: [new GachaPage(), draw], _nowSceneIndex: 1 };
+  const gachaGame = {
+    scenes: { SceneGacha: GachaPage, sceneDialogYesNoClose: YesNo, SceneDialogGachaConfirm: DrawConfirmation },
+    scenedata: { SceneGacha: { tabOrderNum: { seed: 1, ticket: 2 } } },
+    consts: { components: { dialog_gacha_confirm: Object.fromEntries(Object.keys(draw.fields).map(key => [key, key])) } },
+    TEXT: { DIALOG_GACHA_STONE_MISSING_GOTO_STONE_PAYMENT: insufficient },
+  };
+  ns.api.installGachaScope(gachaGame, { getSharedInstance: () => stack });
+  ns.api.installConfirmationTextBounds(gachaGame);
+  try {
+    draw.onLayouterComplete();
+    const translate = field => ns.getMeta(field).scope.translate(field.text);
+    assert.equal(ns.state.gachaTextMode(), "original");
+    assert.equal(ns.state.gachaTextMode(draw.fields.message), "local");
+    assert.equal(translate(draw.fields.message), "要抽取期間限定ガチャ 12吗？");
+    assert.equal(translate(draw.fields.sum_item), "华灵石持有量");
+    assert.equal(translate(draw.fields.pay_item), "华灵石(付费)");
+    assert.equal(translate(draw.fields.free_item), "华灵石(免费)");
+    assert.equal(translate(draw.fields.warning_message),
+      "※优先消耗免费华灵石\n※确认扭蛋结果后，将消耗华灵石");
+    assert.deepEqual(Array.from(ns.getMeta(draw.fields.sum_item).scope.bounds), [175, 26, true]);
+    assert.equal(ns.state.gachaTextMode(draw.fields.sum_stone_after), "original");
+    assert.equal(draw.fields.sum_stone_after.text, "500");
+    const shortage = new YesNo(insufficient);
+    shortage.onLayouterComplete();
+    assert.equal(ns.state.gachaTextMode(shortage.confirmText), "local");
+    assert.equal(translate(shortage.confirmText), "华灵石不足\n要前往华灵石购买页面吗？");
+    const unrelated = new YesNo("別の確認");
+    unrelated.onLayouterComplete();
+    assert.equal(ns.state.gachaTextMode(unrelated.confirmText), "original");
+    assert.equal(ns.getMeta(unrelated.confirmText).scope, undefined);
+  } finally {
+    ns.state.gachaTextMode = savedMode;
+    ns.state.gachaScopeGame = savedGame;
+  }
+}
+
 const prevGachaMode=ns.state.gachaTextMode;
 ns.state.gachaTextMode=()=> "local";
 assert.equal(new GachaSide().setCharacterAbilityDescriptionText("無効化").text,"無効化");
@@ -2244,6 +2336,72 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   const mixedField = new PixiText(mixedTemplate);
   assert.equal(mixedField.updateText(false), "所需巧匠园丁委托书：2\n禁用");
   assert.equal(mixedField.drawnStyle.fontFamily, ns.api.chineseFont);
+
+  // Curated material names in MasterCharacterList + MasterItemList are not blocked by otherEntityText, while uncurated items stay protected.
+  const ampouleMaster = { MasterCharacterID: { value: 5030 }, Nickname: "霊獣 命のアンプルゥ・上", dressName: "" };
+  const stellaBride = { MasterCharacterID: { value: 144427 }, Nickname: "ステラ", dressName: "ジューンブライド" };
+  const uncuratedBride = { MasterCharacterID: { value: 999991 }, Nickname: "未収録キャラ", dressName: "ジューンブライド" };
+  data.MasterCharacterList.DataList.push(ampouleMaster, stellaBride, uncuratedBride);
+  data.MasterItemList.DataList.push(
+    { strName: "霊獣 命のアンプルゥ・上", ItemCategoryID: 100 },
+    { strName: "指輪オキタエール(金)", ItemCategoryID: 100 },
+    { strName: "未収録素材", ItemCategoryID: 100 },
+    { strName: "未収録専用装備", ItemCategoryID: 2, MasterEquipExclusiveValue: [999999] },
+  );
+  ns.state.masterSnapshot = undefined;
+  ns.api.refreshMasterData(context.root);
+  try {
+    assert.equal(ns.api.otherEntityText.has("霊獣 命のアンプルゥ・上"), false);
+    assert.equal(ns.api.otherEntityText.has("指輪オキタエール(金)"), false);
+    assert.equal(ns.api.otherEntityText.has("未収録素材"), true);
+    assert.equal(ns.api.otherEntityText.has("未収録専用装備"), true);
+
+    const ampouleStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "霊獣 命のアンプルゥ・上", 1, "霊獣 命のアンプルゥ・上", 602, 601);
+    assert.match(ampouleStored, /要用「灵兽 命之安瓿·上」/u);
+    assert.match(ampouleStored, /灵兽 命之安瓿·上 持有量 602 → <font color='#ff0000'>601<\/font>/u);
+    const equipMatStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "指輪オキタエール(金)", 2, "指輪オキタエール(金)", 10, 8);
+    assert.match(equipMatStored, /要用「戒指强化灵（金）」/u);
+    assert.match(equipMatStored, /戒指强化灵（金） 持有量 10 → <font color='#ff0000'>8<\/font>/u);
+    const uncuratedStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "未収録素材", 1, "未収録素材", 5, 4);
+    assert.match(uncuratedStored, /要用「未収録素材」/u);
+
+    // SceneDialogSynthesisMaterialSelect: curated character translates Name1 + 「dressName」, uncurated keeps both original, and SkillLevel aligns with EquipmentSlot.
+    class SynthMaterialDialog {
+      constructor(baseMaster) {
+        this._base = { Master: baseMaster };
+        this._fields = {
+          Name1: new PixiText(""),
+          Name2: new PixiText(""),
+          SkillLevel: new PixiText(""),
+        };
+        this._layoutParts = { getText: (key) => this._fields[key] };
+      }
+      setStatusText() {
+        this._fields.Name1.text = this._base.Master.Nickname;
+        this._fields.Name2.text = this._base.Master.dressName ? `「${this._base.Master.dressName}」` : "";
+        this._fields.SkillLevel.text = "スキルレベル　Lv.5/5";
+      }
+    }
+    ns.api.installConfirmationTextBounds({
+      scenes: { SceneDialogSynthesisMaterialSelect: SynthMaterialDialog },
+      consts: { components: { dialog_synthesis_material_select: { Name1: "Name1", Name2: "Name2", SkillLevel: "SkillLevel" } } },
+    });
+    const curatedDlg = new SynthMaterialDialog(stellaBride);
+    curatedDlg.setStatusText();
+    assert.equal(curatedDlg._fields.Name1.updateText(false), "百可花");
+    assert.equal(curatedDlg._fields.Name2.updateText(false), "「六月新娘」");
+    assert.equal(curatedDlg._fields.SkillLevel.updateText(false), "技能等级　　　Lv.5/5");
+
+    const uncuratedDlg = new SynthMaterialDialog(uncuratedBride);
+    uncuratedDlg.setStatusText();
+    assert.equal(uncuratedDlg._fields.Name1.updateText(false), "未収録キャラ");
+    assert.equal(uncuratedDlg._fields.Name2.updateText(false), "「ジューンブライド」");
+  } finally {
+    data.MasterCharacterList.DataList.splice(-3, 3);
+    data.MasterItemList.DataList.splice(-4, 4);
+    ns.state.masterSnapshot = undefined;
+    ns.api.refreshMasterData(context.root);
+  }
 
   // Empty-replacement dynamic templates (player-name-only) must not pollute template block matching.
   templateFixture.GIGANTIC_PEST_LOG_JOIN_LINE_1("未収録団長");

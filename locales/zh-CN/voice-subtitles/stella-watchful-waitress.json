@@ -92,9 +92,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 144423-fkg_bootmypagetalk003.mp3"
     },
     "c/144423/fkg_finddoor001": {
-      "ja": "あの暗がりを通れば目立たずに先へ進めそうです。何かあったら僕が団長さんを絶対にお守りしてみせますので任せてください。",
+      "ja": "あの暗がりを通れば、目立たずに先へ進めそうです。何かあったら、ボクが団長さんを絶対にお守りしてみせますので、任せてください！",
       "zhCN": "从那片暗处穿过去，应该就能不引人注意地继续前进了。要是出了什么事，我一定会保护好团长的，请交给我吧！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_finddoor001.mp3"
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144423-fkg_finddoor001.mp3"
     },
     "c/144423/fkg_findout001": {
       "ja": "僕の直感がピカッときました。中にはきっと役に立つものが入っているはずですよ。",

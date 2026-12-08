@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 145101-fkg_bootmypagetalk003.mp3"
     },
     "c/145101/fkg_finddoor001": {
-      "ja": "隠しステージ出てきましたです。はあ、ヘリオ迷っちゃいそう。",
-      "zhCN": "发现隐藏关卡啦！唉，小天芥感觉要迷路了呢……",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 145101-fkg_finddoor001.mp3"
+      "ja": "隠しステージ出てきましたです～！うぅ…ヘリオ、迷っちゃいそう…",
+      "zhCN": "隐藏关卡出现啦～！呜呜…小天芥好像要迷路了…",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 145101-fkg_finddoor001.mp3"
     },
     "c/145101/fkg_findout001": {
       "ja": "フラワーナイトお迎えしますです。",

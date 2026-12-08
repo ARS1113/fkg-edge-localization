@@ -675,12 +675,68 @@
     const fieldType = game?.ui?.parts?.TextField;
     const util = game?.util?.StringUtil;
 
+    function markGachaText(field, translate, bounds) {
+      if (!field?.style) return;
+      ns.ensureMeta(field).gachaConfirmation = true;
+      ns.api.markScopedText(field, translate, bounds);
+    }
+
+    ns.patchProto(scenes?.sceneDialogYesNoClose, "onLayouterComplete", "gacha-confirmation:insufficient", (original) =>
+      function (...args) {
+        const result = original.apply(this, args);
+        const message = game.TEXT?.DIALOG_GACHA_STONE_MISSING_GOTO_STONE_PAYMENT;
+        if (typeof message === "string" && this._message === message) {
+          markGachaText(this.confirmText, source => source === message ?
+            ns.state.catalog?.ui.entries[source] ?? source : source);
+        }
+        return result;
+      });
+
+    ns.patchProto(scenes?.SceneDialogGachaConfirm, "onLayouterComplete", "gacha-confirmation:draw", (original) =>
+      function (...args) {
+        const result = original.apply(this, args);
+        const layout = this._layouter;
+        const ids = game.consts?.components?.dialog_gacha_confirm;
+        if (!layout || !ids) return result;
+        const title = this._title;
+        const item = this._itemMasterData?.strName;
+        const heading = layout.getText(ids.message);
+        const headingWidth = heading?.style?.wordWrapWidth;
+        markGachaText(heading, source => title && source === title + "を引きますか？" ?
+          ns.api.template("gachaDrawConfirmation", title) ?? source : source,
+        headingWidth > 0 ? [headingWidth, heading.style.lineHeight, true] : undefined);
+
+        for (const key of ["sum_item", "pay_item", "free_item", "warning_message"]) {
+          const field = layout.getText(ids[key]);
+          const width = field?.style?.wordWrapWidth;
+          const balanceWidth = key === "sum_item" ?
+            layout.getText(ids.sum_stone_before)?.x - field?.x : width;
+          markGachaText(field, source => {
+            const ui = ns.state.catalog?.ui;
+            const entries = ui?.entries;
+            if (key === "warning_message") return source.split("\n").map(line => entries?.[line] ?? line).join("\n");
+            if (key === "sum_item" && item && source === item + "所持数") {
+              const name = ns.api.getItemTranslation(item) ?? entries?.[item] ?? item;
+              return ns.api.template("gachaItemBalance", name) ?? source;
+            }
+            return ui?.scopedEntries?.gachaConfirmation?.[source] ?? entries?.[source] ?? source;
+          }, key !== "warning_message" && balanceWidth > 0 ?
+            [Math.min(width, balanceWidth), field.style.lineHeight, true] : undefined);
+        }
+        return result;
+      });
+
     function fitCommon(dialog) {
       const frame = dialog._layouter?.getContainer?.("textFrame");
       const label = dialog._messageText;
       if (label?.getChildByName?.("fkg-exchange-confirmation-text")) return;
-      if (label?.textStyles && scenes?.SceneNumberChangeDialogStageOpen &&
-          dialog instanceof scenes.SceneNumberChangeDialogStageOpen) {
+      const keepNativeRows = [
+        scenes?.SceneNumberChangeDialogStageOpen,
+        scenes?.SceneDialogSynthesisMaterialSelect,
+        scenes?.SceneDialogEquipmentSynthesisMaterialSelect,
+        scenes?.SceneDialogFlowerMemorySynthesisMaterialSelect,
+      ].some((type) => type && dialog instanceof type);
+      if (label?.textStyles && keepNativeRows) {
         // Keep the native 24px row advance, including the space for the quantity controls.
         ns.ensureMeta(label).confirmationLineHeight = 24;
         label.dirty = true;
@@ -779,6 +835,125 @@
           return typeof translated === "string" && ns.api.numbers(label) === ns.api.numbers(translated) ?
             "・" + translated : source;
         }, [maxWidth, 34, true]);
+      }
+      return result;
+    });
+    ns.patchProto(scenes?.SceneDialogHarvest, "setName", "harvest-dialog:setName", (original) => function (container, name, ...args) {
+      const result = original.call(this, container, name, ...args);
+      const field = container?.children?.[container.children.length - 1];
+      if (!field || typeof field.text !== "string") return result;
+      const isInsect = this._insectIconList?.includes(container);
+      const iconSize = this.constructor?.ITEM_ICON_SIZE || 94;
+      if (isInsect) {
+        ns.api.markScopedText(field,
+          (source) => ns.state.catalog?.ui.scopedEntries?.insectBookName?.[source] ?? ns.api.transform(source),
+          undefined, undefined, undefined,
+          (source, output) => {
+            const entries = ns.state.catalog?.ui.scopedEntries?.insectBookName;
+            return entries && Object.hasOwn(entries, source) ?
+              ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
+          });
+      }
+      field.scale?.set?.(1, 1);
+      field.updateText?.(false);
+      const ratio = field.width > 0 ? Math.min(1, iconSize / field.width) : 1;
+      field.scale?.set?.(ratio, ratio);
+      return result;
+    });
+
+    const alignItemUseDescription = (dialog) => {
+      const label = dialog?._description2;
+      if (!label?.textStyles || !ns.state.fontReady || ns.state.gachaTextMode(dialog) === "original") return;
+      ns.ensureMeta(label).confirmationLineHeight = 26;
+      label.dirty = true;
+      label.updateText?.(false);
+      if (!ns.getMeta(label).rendered?.local) return;
+      label.position.x = -label.width / 2;
+      if (dialog._parameter?.secondaryKey === 0) {
+        const comps = game.consts?.components?.dialog_item_use;
+        const desc2 = comps && dialog._layouter?.getAutoCenteringText?.(comps.description2);
+        const desc3 = comps && dialog._layouter?.getAutoCenteringText?.(comps.description3);
+        const pad = ns.getMeta(label).padding?.rich ?? 0;
+        const logicalHeight = Math.max(1, label.height - 2 * pad);
+        const top = desc3 ? desc3.y + desc3.height : 239;
+        const bottom = 316;
+        if (desc2 && bottom > top) {
+          label.position.y = top + (bottom - top - logicalHeight) / 2 - desc2.y - pad;
+        }
+      }
+    };
+    for (const method of ["getUseItem", "changeUseItem"]) {
+      ns.patchProto(scenes?.SceneDialogItemUse, method, `item-use:${method}`, (original) => function (...args) {
+        const result = original.apply(this, args);
+        alignItemUseDescription(this);
+        return result;
+      });
+    }
+
+    const alignBonusConfirmPopup = (dialog) => {
+      if (!ns.state.fontReady || ns.state.gachaTextMode(dialog) === "original") return;
+      const layer = dialog?._layouter;
+      const comps = game.consts?.components?.dialog_bonus_stage_confirm;
+      if (!layer || !comps) return;
+      const pairs = dialog._isGiganticPest
+        ? [[comps.LeftTimeText, comps.LeftTime, 18]]
+        : dialog._isCampaign
+          ? [[comps.EventOnStaminaTitle, comps.EventOnStaminaNum, 18], [comps.EventLeftTimeText, comps.EventLeftTime, 14]]
+          : [[comps.StaminaTitle, comps.StaminaNum, 18], [comps.LeftTimeText, comps.LeftTime, 14]];
+      for (const [labelKey, valueKey, gap] of pairs) {
+        const title = layer.getText?.(labelKey);
+        const value = layer.getText?.(valueKey);
+        if (!title || !value || !title.visible) continue;
+        title.updateText?.(false);
+        const pad = ns.getMeta(title).padding?.extra ?? 0;
+        if (ns.getMeta(title).rendered?.local && title.width > 0) {
+          title.x = value.x - (title.width - pad) - gap;
+        }
+      }
+    };
+    ns.patchProto(game?.scenedata?.SceneResult?.BonusMissionConfirmPopup, "messageSettings", "bonus-confirm:messageSettings", (original) => function (...args) {
+      const result = original.apply(this, args);
+      alignBonusConfirmPopup(this);
+      return result;
+    });
+
+    ns.patchProto(scenes?.SceneDialogSynthesisMaterialSelect, "setStatusText", "synthesis-material:status", (original) => function (...args) {
+      const result = original.apply(this, args);
+      const layer = this._layoutParts;
+      const comps = game.consts?.components?.dialog_synthesis_material_select;
+      if (!layer || !comps || !ns.state.catalog || ns.state.gachaTextMode(this) === "original") return result;
+
+      const master = this._base?.Master;
+      const profile = ns.state.entityReady ? ns.api.getCharacterProfile(master) : undefined;
+      const name1 = layer.getText?.(comps.Name1);
+      const name2 = layer.getText?.(comps.Name2);
+      if (profile) {
+        if (name1) {
+          ns.clearMeta(name1, "literal");
+          ns.ensureMeta(name1).bounds = [200, 30, true];
+          name1.dirty = true;
+        }
+        if (name2) {
+          const dress = master?.dressName;
+          const dressTr = dress ? (profile.entries?.[dress] ?? ns.state.catalog.character.entries?.[dress]) : undefined;
+          if (dress && dressTr) {
+            ns.clearMeta(name2, "literal");
+            ns.api.markScopedText(name2, (source) => source === `「${dress}」` ? `「${dressTr}」` : source, [200, 30, true]);
+          } else {
+            ns.api.protectText(name2);
+          }
+        }
+      } else {
+        if (name1) ns.api.protectText(name1);
+        if (name2) ns.api.protectText(name2);
+      }
+
+      const skill = layer.getText?.(comps.SkillLevel);
+      if (skill) {
+        // Original "スキルレベル　Lv." is 7 full-width cells before "Lv.", aligning with EquipmentSlot at x=652.
+        ns.api.markScopedText(skill, (source) =>
+          source.replace(/^スキルレベル[ \u3000]+Lv\.([ \u3000]*\d+\/\d+)$/u, "技能等级　　　Lv.$1"),
+          [300, 30, true]);
       }
       return result;
     });

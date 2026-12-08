@@ -91,8 +91,12 @@
           (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
         return original.apply(this, args);
       }
-      const preview = ns.state.catalog?.ui.graphicPreview?.[ns.getMeta(this).graphicPreview];
-      const result = preview !== undefined ? { output: preview, localized: true } :
+      const meta = ns.getMeta(this);
+      const preview = ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview];
+      const scope = meta.scope;
+      const scopedOutput = scope?.translate(source);
+      const result = preview !== undefined ? { output: preview, localized: true } : scope ?
+        { output: scopedOutput, localized: scopedOutput !== source || scope.isLocalized?.(source, scopedOutput) } :
         ns.api.transformDetailed(source, false, false, false, gachaMode ?? null);
       const output = result.output;
       if (!result.localized && !ns.api.hasTemplateOutput(source)) return original.apply(this, args);
@@ -244,7 +248,7 @@
         output = ability;
         matchedLocal = true;
       } else if (scope) {
-        output = scope.translate(source);
+        output = fittedOutput ?? scope.translate(source);
         matchedLocal = output !== source || Boolean(scope.isLocalized?.(source, output));
       } else if (skill !== undefined) {
         output = skill;

@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 144409-fkg_bootmypagetalk003.mp3"
     },
     "c/144409/fkg_finddoor001": {
-      "ja": "キラッと感じました。この先にまだ害虫がいますね。どうしましょう。",
-      "zhCN": "刚才灵光一闪感应到了，前面还有害虫呢。该怎么办呀？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 144409-fkg_finddoor001.mp3"
+      "ja": "キラっと感じました……この先にまだ害虫がいますね。どうしましょう？",
+      "zhCN": "刚才灵光一闪，我感觉到了……前面还有害虫呢。该怎么办呀？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 144409-fkg_finddoor001.mp3"
     },
     "c/144409/fkg_findout001": {
       "ja": "僕と一緒に行きませんか。",

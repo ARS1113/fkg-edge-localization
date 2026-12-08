@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_bootmypagetalk003.mp3"
     },
     "c/160043/fkg_finddoor001": {
-      "ja": "この先も水着で大丈夫なの。だったらこのままでいくの。ウーちゃんいっぱい頑張っちゃうの。",
-      "zhCN": "前面也穿着泳装去没关系吗？那小兔就这样继续走啦。小兔会好好加油的哦！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_finddoor001.mp3"
+      "ja": "この先も水着で大丈夫なの？だったら、このままで行くの。ウーちゃん、いっぱい頑張っちゃうの",
+      "zhCN": "前面也穿着泳装去没关系吗？那小兔就这样继续走啦。小兔会好好加油的哦",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe + 原音复核 · 160043-fkg_finddoor001.mp3"
     },
     "c/160043/fkg_findout001": {
       "ja": "もう大丈夫なの。",

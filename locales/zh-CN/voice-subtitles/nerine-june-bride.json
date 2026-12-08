@@ -152,9 +152,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 142007-fkg_bootmypagetalk003.mp3"
     },
     "c/142007/fkg_finddoor001": {
-      "ja": "あやしいところには絶対にいいものがあるはずです。行きましょう、団長さん。",
-      "zhCN": "可疑的地方肯定藏着好东西呢！我们走吧，团长！",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 142007-fkg_finddoor001.mp3"
+      "ja": "怪しいところには絶対にいいものがあるはずです！行きましょ、団長さん！",
+      "zhCN": "可疑的地方肯定藏着好东西！我们走吧，团长！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 142007-fkg_finddoor001.mp3"
     },
     "c/142007/fkg_findout001": {
       "ja": "新しいフラワーナイトさん発見です。",

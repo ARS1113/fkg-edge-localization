@@ -87,9 +87,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 120053-fkg_bootmypagetalk003.mp3"
     },
     "c/120053/fkg_finddoor001": {
-      "ja": "これ言っていいやつですか?やめといた方がいいやつですか?",
-      "zhCN": "这、这个是可以说的吗？还是不说比较好的那种？",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 120053-fkg_finddoor001.mp3"
+      "ja": "これ、行っていいやつですか……？やめといた方がいいやつですか……？",
+      "zhCN": "这个，可以进去吗……？还是别进去比较好……？",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 120053-fkg_finddoor001.mp3"
     },
     "c/120053/fkg_findout001": {
       "ja": "あ、あの何か見つけちゃいました。",

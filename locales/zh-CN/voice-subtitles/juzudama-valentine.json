@@ -97,9 +97,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 103503-fkg_bootmypagetalk003.mp3"
     },
     "c/103503/fkg_finddoor001": {
-      "ja": "隠しステージです。ありがとうございます、フラスベルグ様。後でチョコをお供えします。",
-      "zhCN": "是隐藏关卡。谢谢弗拉斯贝格大人，等会儿我会供上巧克力。",
-      "source": "Google AI Studio Gemini 3.5 Transcribe · 103503-fkg_finddoor001.mp3"
+      "ja": "隠しステージです！ありがとうございます、フラスベルグ様。後でチョコをお供えします！",
+      "zhCN": "是隐藏关卡！谢谢弗拉斯贝格大人。等会儿我会供上巧克力！",
+      "source": "游戏主数据 HIDDEN_DOOR_DISCOVERY · Google AI Studio Gemini 3.5 Transcribe · 103503-fkg_finddoor001.mp3"
     },
     "c/103503/fkg_findout001": {
       "ja": "一緒に頑張りましょう。",
