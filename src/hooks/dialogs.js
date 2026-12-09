@@ -674,6 +674,42 @@
     const scenes = game?.scenes;
     const fieldType = game?.ui?.parts?.TextField;
     const util = game?.util?.StringUtil;
+    const loginSpeakers = new WeakMap();
+    const loginLineKey = source => source.normalize("NFKC").replace(/[\s、。,.!?…〜~♪「」]/gu, "");
+
+    function scopeLoginBalloon(balloon) {
+      const speakerId = loginSpeakers.get(balloon);
+      if (!speakerId || !balloon.text?.style) return;
+      ns.api.markScopedText(balloon.text, source => {
+        const profile = ns.state.catalog?.characters.find(character => character.masterCharacterIds?.includes(speakerId));
+        const entries = profile?.loginBonusEntries;
+        if (!entries) return source;
+        if (Object.hasOwn(entries, source)) return entries[source];
+        // Voice transcriptions may punctuate the displayed line differently.
+        const key = loginLineKey(source);
+        if (!key) return source;
+        const matches = Object.entries(entries).filter(([ja]) => loginLineKey(ja) === key);
+        return matches.length === 1 ? matches[0][1] : source;
+      });
+    }
+
+    ns.patchProto(game?.scenedata?.SceneLoginBonus?.NormalLoginBonusTask, "createTalkBalloon", "login-bonus:character",
+      (original) => function (...args) {
+        const result = original.apply(this, args);
+        const data = this._loginBonusCharacterData;
+        const id = Number(data?._data?.characterSkinId || data?.characterId);
+        if (this._talkBalloon && id > 0) {
+          loginSpeakers.set(this._talkBalloon, id);
+          scopeLoginBalloon(this._talkBalloon);
+        }
+        return result;
+      });
+    ns.patchProto(game?.ui?.layout?.TalkBalloon, "onLoadCompleteLayoute", "login-bonus:balloon",
+      (original) => function (...args) {
+        const result = original.apply(this, args);
+        scopeLoginBalloon(this);
+        return result;
+      });
 
     function markGachaText(field, translate, bounds) {
       if (!field?.style) return;

@@ -7,7 +7,11 @@ const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name,root),"utf8").replace(/^\uFEFF/u,"");
 const parse = name => JSON.parse(read(name));
 const catalogRoot = "locales/zh-CN/";
-const folders = Object.fromEntries([["ui","ui and others"],["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"]].map(([key,dir]) => [
+const folders = Object.fromEntries([
+  ["ui","ui and others"],["stages","stages"],["items","items"],["equipment","equipment"],
+  ["garden","garden"],["archive","archive"],["story-meta","story-meta"],["flower-memory","flower-memory"],
+  ["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"],
+].map(([key,dir]) => [
   key,{json:Object.fromEntries(readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json")).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
 ]));
 for (const dir of ["character story","main and event story"]) {
@@ -177,7 +181,7 @@ for (const file of folders["main and event story"]) {
       "/locales/zh-CN/main%20and%20event%20story/"+file);
   }
 }
-const firstGetPaths = Object.entries(folders.ui.json["story-paths.json"].storyPaths)
+const firstGetPaths = Object.entries(folders["story-meta"].json["story-paths.json"].storyPaths)
   .flatMap(([file, paths]) => paths.filter(path => path.startsWith("assets/event/new/")).map(path => [file, path]));
 assert(firstGetPaths.length > 0);
 for (const [file, path] of firstGetPaths) {
@@ -1540,8 +1544,8 @@ ns.api.installWrapBounds(wrapGame);
     ["紫のナーエの感謝の気持ち", "紫色娜艾的谢礼"],
     ["霊獣 命のアンプルゥ・上", "灵兽 命之安瓿·上"],
     ["強化霊 赤のマニュ5才", "强化灵 红色玛纽 5 岁"],
-    ["ブラックバッカラ(イースター)の技花", "黑巴卡拉(复活节)的技花"],
-    ["ブラックバッカラ(イースター)の装花", "黑巴卡拉(复活节)的装花"],
+    ["ウサギゴケの技花", "兔兔苔的技花"],
+    ["ウサギゴケの装花", "兔兔苔的装花"],
     ["未収録の素材名", "未収録の素材名"],
     ["覚醒竜　センティ", "觉醒龙 森蒂"],
     ["パディントン", "帕丁顿"],
@@ -1584,7 +1588,7 @@ ns.api.installWrapBounds(wrapGame);
   name.texture = { orig: { width: 280, height: 18 } };
   name.scale.x = 1;
   name.scale.y = 1;
-  materialDetail.setCharacterNameText("ブラックバッカラ(イースター)の技花");
+  materialDetail.setCharacterNameText("トリカブト(天つ花の令嬢)の技花");
   assert.equal(name._width, 0);
   assert(Math.abs(name.scale.x - 240 / 280) < 1e-6);
   assert.equal(name.scale.x, name.scale.y);
@@ -2345,7 +2349,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
 
 {
   // Single-source-of-truth regressions after deduplicating item-catalog.json against gacha, archive, garden, and character dictionaries.
-  const itemCatalog = folders.ui.json["item-catalog.json"];
+  const itemCatalog = folders.items.json["event-and-common-items.json"];
   assert.equal(Object.hasOwn(itemCatalog.materialEntries, "11連★5確定特別ガチャチケット"), false);
   assert.equal(ns.api.getItemTranslation("11連★5確定特別ガチャチケット"), "11连★5必出特别扭蛋券");
   assert.equal(ns.api.translateGachaText("11連★5確定特別ガチャチケット"), "11连★5必出特别扭蛋券");
@@ -2353,7 +2357,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(ns.api.translateGachaText("オモイデ種"), "回忆种子");
 
   assert.equal(Object.hasOwn(itemCatalog.materialEntries, "冒険への門出"), false);
-  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries, "ガルシンBGM①"), false);
+  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries ?? {}, "ガルシンBGM①"), false);
   assert.equal(ns.api.getItemTranslation("冒険への門出"), "踏上冒险之旅");
   assert.equal(ns.api.transform("冒険への門出"), "踏上冒险之旅");
   assert.equal(ns.api.getItemTranslation("ガルシンBGM①"), "少女交响诗 BGM①");
@@ -2364,7 +2368,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(ns.api.transform("和風の鉢植え", false, false, false), "和风盆栽");
   assert.equal(ns.api.transform("和風の鉢植え", false, false, true), "和风盆栽");
 
-  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries, "生命樹 赤のナーエ(庭園)"), false);
+  assert.equal(Object.hasOwn(itemCatalog.gardenItemEntries ?? {}, "生命樹 赤のナーエ(庭園)"), false);
   assert.equal(ns.api.transform("生命樹 赤のナーエ(庭園)", false, false, true), "生命树 红色娜艾(庭园)");
   assert.match(
     ns.api.translateGardenConfirmation("<font color='#000000'>生命樹 赤のナーエ(庭園)を購入しますか？\n所持数 10 -> 5</font>"),

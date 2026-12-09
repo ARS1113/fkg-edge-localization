@@ -64,7 +64,7 @@
           ui.enchant.sortedPrefixes = Object.keys(ui.enchant.prefixes).sort((a, b) => b.length - a.length);
         }
         const character = { entries: Object.create(null), normalizedEntries: new Map(), nameLabels: new Map(),
-          keywords: Object.create(null), names: [] };
+          keywords: Object.create(null), names: [], skinNames: new Map() };
         const abilities = new Map();
         const addUnambiguous = (map, key, value) => {
           if (!map.has(key)) map.set(key, value);
@@ -92,6 +92,22 @@
             if (typeof value !== "string" || !value.trim()) continue;
             addUnambiguous(exact, key, value);
             addUnambiguous(character.normalizedEntries, ns.api.compact(key.normalize("NFKC")), value);
+          }
+          if (profile.skinNames && typeof profile.skinNames === "object" && typeof profile.baseName === "string") {
+            const ownerKeys = [ns.api.skinTextKey(profile.baseName)];
+            if (ownerKeys[0] === "団長補佐ナズナ") ownerKeys.push("ナズナ");
+            for (const ownerKey of ownerKeys) {
+              let map = character.skinNames.get(ownerKey);
+              if (!map) {
+                map = new Map();
+                character.skinNames.set(ownerKey, map);
+              }
+              for (const [key, value] of Object.entries(profile.skinNames)) {
+                if (typeof value !== "string" || !value.trim()) continue;
+                map.set(key, value);
+                map.set(ns.api.compact(key.normalize("NFKC")), value);
+              }
+            }
           }
           for (const [key, words] of Object.entries(profile.keywords ?? {})) {
             if (!Array.isArray(words)) continue;
@@ -319,5 +335,12 @@
     }
   }
 
-  Object.assign(ns.api, { installCatalog, installTextTemplates, rememberTemplate, isTemplateOutput, hasTemplateOutput, template });
+  function translateCharacterSkinName(ownerName, dressName) {
+    if (!ns.state.catalog || typeof ownerName !== "string" || typeof dressName !== "string" || !dressName.trim()) return undefined;
+    const map = ns.state.catalog.character.skinNames?.get(ns.api.skinTextKey(ownerName));
+    if (!map) return undefined;
+    return map.get(dressName) ?? map.get(ns.api.compact(dressName.normalize("NFKC")));
+  }
+
+  Object.assign(ns.api, { installCatalog, installTextTemplates, rememberTemplate, isTemplateOutput, hasTemplateOutput, template, translateCharacterSkinName });
 })();

@@ -76,9 +76,17 @@
 
 | 目录 | 文件格式 |
 | --- | --- |
-| `ui and others/` | 界面、菜单、提示、素材和礼物。新 JSON 用 `entries` 收录界面译文，用 `patterns` 收录动态文字。素材库的译文放在 `material-storage.json`，角色礼物的译文放在 `character-gifts.json`。修改现有排序、筛选等专用字段时，编辑对应的菜单文件。 |
-| `skills/` | 通用技能描述。沿用 `entries` 和 `patterns` 格式，以 `battle-skill-templates.json` 为例。 |
+| `ui and others/` | 基础界面、布局、模板、通用排序筛选菜单、各类弹窗与常驻玩法界面。新 JSON 用 `entries` 收录界面译文，用 `patterns` 收录动态文字。修改现有排序、筛选等专用字段时，编辑对应的菜单文件。 |
+| `stages/` | 主线、五国防卫、常驻、支线、鲸鱼艇、终局、回顾、活动限定关卡、敌人、地图与关卡提示（`stage-*.json`、`world-map.json`）。 |
+| `items/` | 通用／活动道具、素材库（`material-storage.json`）、素材简介（`book-materials.json`）、兑换券／封印石（`item-exchanges.json`）、礼包与皮肤券（`skin-and-packs.json`）、背景道具（`workroom-items.json`）与角色礼物（`character-gifts.json`）。 |
+| `equipment/` | 通用、EX、活动装备与附魔（`equipment-ordinary-ex.json`、`equipment-event-*.json`、`equipment-enchant.json`）。 |
+| `garden/` | 庭园装扮／家具／背景（`garden-items.json`）与害虫图鉴（`garden-archive.json`）。 |
+| `archive/` | 执务室标题、梗概、用语集、调查报告与季节寄语卡（`archive-*.json`）。 |
+| `flower-memory/` | 花之记忆卡片名与档案（`flower-memory-cards.json`）及各解放阶段能力（`flower-memory-abilities.json`）；花之记忆界面与券类位于 `ui and others/flower-memory-ui.json`。 |
+| `story-meta/` | 剧情请求路径索引（`story-paths.json`）及主线／活动／支线说话人映射（`story-*.json`、`collab-event-*.json`）。 |
+| `skills/` | 通用战斗技能描述、战斗状态与能力关键词。沿用 `entries` 和 `patterns` 格式，以 `battle-skill-templates.json` 为例。 |
 | `characters/` | 每个角色版本一个 JSON，包含该版本的角色名、图鉴、角色任务、技能专用说明和专属装备。以 `juzudama-parallel-messiah.json` 为例。 |
+| `voice-subtitles/` | 每个角色版本一个语音字幕 JSON，收录图鉴与首页语音的 `ja`、`zhCN` 与 `source`。 |
 | `character story/` | 已经编译好的角色剧情汉化 `.bin`。 |
 | `main and event story/` | 已经编译好的主线与活动剧情汉化 `.bin`。 |
 
@@ -93,13 +101,13 @@
 
 `$1` 代表原文里捕获到的第一个数值。动态规则须保留原文中的数值和标记。新增条目避免与既有动态规则重叠。如需修正同一条动态规则，直接编辑它所在的文件。模糊匹配采用 NFKC 归一化。通过 locale-policies.json 为多义词和排版变体保留精确匹配。
 
-`character-gifts.json` 用 `giftEntries` 收录角色礼物的名称与道具介绍，包含赠礼及精炼弹窗里引用的名称。礼物效果的百分比沿用游戏实时计算的数值。
+`items/character-gifts.json` 用 `giftEntries` 收录角色礼物的名称与道具介绍，包含赠礼及精炼弹窗里引用的名称。礼物效果的百分比沿用游戏实时计算的数值。
 
-`world-search.json` 中的 `places` 和 `rewards` 分别记录探索地名与地点名称中的奖励类型。探索道具悬浮提示复用素材库和礼物的译文，额外的道具译文登记在该文件的 `materialEntries`。
+`ui and others/world-search.json` 中的 `places` 和 `rewards` 分别记录探索地名与地点名称中的奖励类型。探索道具悬浮提示复用素材库和礼物的译文，额外的道具译文登记在该文件的 `materialEntries`。
 
 ### 道具
 
-`item-catalog.json` 收录游戏道具主表中的补译，以及庭园道具名称和详情。`item-dialogs.json` 收录购买、兑换、强化、精炼、出售和奖励中的动态说明，保留游戏传入的道具名称、数量和高亮样式。
+`items/event-and-common-items.json` 等 `items/` 词库收录游戏道具主表中的通用／活动道具、素材、兑换券、礼包与背景道具，庭园装扮与家具独立存放在 `garden/garden-items.json`。`ui and others/item-dialogs.json` 收录购买、兑换、强化、精炼、出售和奖励中的动态说明，保留游戏传入的道具名称、数量和高亮样式。
 
 0.4.52 调整了普通兑换、华灵石兑换、批量兑换和活动兑换的确认弹窗。提示和余额按图标、数量控件及按钮留出空间。庭园购买和皮肤解锁弹窗也补上了动态译文，并按各自栏位调整字号。
 
@@ -157,7 +165,7 @@
 
 ### 花之记忆
 
-`ui and others/flower-memory-cards.json` 的 `flowerMemoryNames` 和 `flowerMemoryEntries` 分别收录卡名和图鉴文案。`skills/flower-memory-abilities.json` 收录各解放阶段的能力原文，并为分栏显示的能力正文与注释提供译文。`ui and others/flower-memory-ui.json` 收录相关界面、任务、兑换和礼包文字。0.4.49 的卡名和能力以游戏主数据为准，并参照日文 Wiki 核对。
+`flower-memory/flower-memory-cards.json` 的 `flowerMemoryNames` 和 `flowerMemoryEntries` 分别收录卡名和图鉴文案。`flower-memory/flower-memory-abilities.json` 收录各解放阶段的能力原文，并为分栏显示的能力正文与注释提供译文。`ui and others/flower-memory-ui.json` 收录相关界面、任务、兑换和礼包文字。0.4.49 的卡名和能力以游戏主数据为准，并参照日文 Wiki 核对。
 
 ### 角色 JSON
 
@@ -177,11 +185,11 @@
 
 ### 剧情文件
 
-将译文编译为游戏原格式的 `.bin`，保留原资源文件名（32 位小写十六进制），按剧情类型放入上述两个剧情目录。刷新游戏页后，插件按已记录的完整路径替换对应资源。新 BIN 尚无路径记录时，扩展会按文件名在该游戏产品的 assets/event/ 目录下匹配。关卡名称放在 `ui and others/` 的 `entries` 中。
+将译文编译为游戏原格式的 `.bin`，保留原资源文件名（32 位小写十六进制），按剧情类型放入上述两个剧情目录。刷新游戏页后，插件按 `story-meta/story-paths.json` 记录的完整路径替换对应资源。新 BIN 尚无路径记录时，扩展会按文件名在该游戏产品的 assets/event/ 目录下匹配。关卡名称放在 `stages/` 的 `entries` 中。
 
 游戏会按原有逻辑播放 BIN 里的译文，包括逐字显示与 LOG 回看。加载汉化 BIN 后，剧情台词、说话人名和选项使用扩展附带的 Noto Sans SC。
 
-主线和活动剧情可在对应界面 JSON 中通过 `storySpeakers.files` 指定 BIN 文件名，通过 `storySpeakers.names` 维护对话框和回看窗口的说话人显示名。BIN 中保留控制立绘、表情和演出的角色标识。
+主线和活动剧情可在 `story-meta/` 对应 JSON 中通过 `storySpeakers.files` 指定 BIN 文件名，通过 `storySpeakers.names` 维护对话框和回看窗口的说话人显示名。BIN 中保留控制立绘、表情和演出的角色标识。
 
 扩展从本地词典查找译文。未收录的玩家自定义文本、角色、专属装备及皮肤沿用原文。Noto Sans SC 字体和 OFL 许可证位于 fonts/。
 

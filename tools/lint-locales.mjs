@@ -93,7 +93,7 @@ for (const directory of ["character story", "main and event story"]) {
   }
 }
 
-for (const directory of ["ui and others","skills","characters","voice-subtitles"]) {
+for (const directory of ["ui and others","stages","items","equipment","garden","archive","story-meta","flower-memory","skills","characters","voice-subtitles"]) {
   for (const file of readdirSync(join(root,directory)).filter(name => name.endsWith(".json")).sort()) {
     const relative = directory + "/" + file;
     const bytes = readFileSync(join(root,relative),"utf8").replace(/^\uFEFF/u,"");
@@ -124,7 +124,7 @@ for (const directory of ["ui and others","skills","characters","voice-subtitles"
     }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
     const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
-    for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries"]) {
+    for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries","loginBonusEntries","skinNames"]) {
       for (const [source,target] of Object.entries(data[field] ?? {})) register(scope + field,source,target,relative);
     }
     for (const [area,terms] of Object.entries(data.scopedEntries ?? {})) {

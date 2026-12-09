@@ -3,6 +3,7 @@ const storyFolders = ["character story", "main and event story"];
 const storyFilename = /^[a-f0-9]{32}\.bin$/u;
 const readerPage = "catalog-reader.html";
 const coreUiFiles = ["layout.json", "interface.json", "character-menu.json", "equipment-menu.json", "additional-menus.json", "general-menus.json"];
+const dataFolders = ["stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory"];
 let pendingRedirects = Promise.resolve();
 
 function entriesOf(value) {
@@ -34,7 +35,7 @@ function valuesByName(files) {
 }
 
 function buildCatalog(folders) {
-  const files = folders.ui.json;
+  const files = Object.assign(Object.create(null), folders.ui?.json, ...dataFolders.map((name) => folders[name]?.json));
   const [layout, common, characterMenu, equipmentMenu, additionalMenus, generalMenus] = coreUiFiles.map((name) => files[name] ?? {});
   const extraUi = Object.fromEntries(Object.entries(files).filter(([name]) => !coreUiFiles.includes(name)));
   const ui = { ...common, entries: Object.create(null), patterns: [], richEntries: [], itemRichPatterns: [],
@@ -130,7 +131,7 @@ function buildStoryRules(folders) {
       destinations.set(file, encodeURIComponent(directory));
     }
   }
-  const pathIndex = folders.ui.json["story-paths.json"]?.storyPaths ?? {};
+  const pathIndex = (folders["story-meta"]?.json?.["story-paths.json"] ?? folders.ui?.json?.["story-paths.json"])?.storyPaths ?? {};
   const rules = [];
   for (const [file, directory] of [...destinations].sort(([a], [b]) => a.localeCompare(b))) {
     const paths = Array.isArray(pathIndex[file]) ? [...new Set(pathIndex[file])].filter(path =>

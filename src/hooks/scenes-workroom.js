@@ -283,7 +283,10 @@
       const preserve = (_, source) => !ns.state.skinReady || ns.api.untranslatedSkinIds.has(id) ||
         !ns.state.catalog.characters.some(({ baseName }) => baseName === owner) ? source : undefined;
       setSkinShopText(ownerField, preserve);
-      setSkinShopText(dressField, preserve);
+      setSkinShopText(dressField, (_, source) => {
+        if (preserve(_, source) !== undefined) return source;
+        return ns.api.translateCharacterSkinName(owner, source);
+      });
       setSkinShopText(layout.getText(fields.itemNumText), (_, source) => translateSkinShopPrice(source));
       const deadline = layout.getChildByName("limitedTimeText");
       if (deadline) {
@@ -292,6 +295,27 @@
       }
       return result;
     });
+
+    const iconBase = game.scenedata?.SceneCharacterDetail?.SkinChangeIconBase;
+    const iconFields = game.consts?.components?.skin_change_icon_base;
+    if (iconBase && iconFields) {
+      ns.patchProto(iconBase, "onLayouterCompleteAndImageComplete", "skin-change:text", (original) => function (...args) {
+        const result = original.apply(this, args);
+        const field = this._layouter?.getText?.(iconFields.textArea);
+        if (!field || !this._dressName) return result;
+        const skinId = this._skinData?.getSkinIds?.()?.[0];
+        const masterSkin = skinId !== undefined ? this._skinData?.getSkinCharaData?.(skinId)?.masterSkinCharacterData : undefined;
+        const owner = masterSkin ? game.masterdata?.MasterData?.Instance?.MasterCharacterList?.Get?.(masterSkin.CharacterID) : undefined;
+        const ownerName = owner?.Nickname ?? "";
+        const maxWidth = this._baseSprite?.width ? Math.max(160, Math.round(this._baseSprite.width - 24)) : 260;
+        ns.ensureMeta(field).bounds = [maxWidth, 44, true];
+        setSkinShopText(field, (_, source) => {
+          if (!ns.state.skinReady || !masterSkin || ns.api.untranslatedSkinIds.has(Number(masterSkin.ID))) return source;
+          return ns.api.translateCharacterSkinName(ownerName, source);
+        });
+        return result;
+      });
+    }
   }
 
   function installItemPackTitles(game) {
@@ -325,9 +349,14 @@
       title.styles = label.styles;
       if (ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) ns.ensureMeta(title).literal = true;
       if (localized) ns.ensureMeta(title).localizedPopup = true;
+      if (styled) {
+        ns.ensureMeta(title).confirmationLineHeight = curated
+          ? Number(style.fontSize) + 2
+          : (Number(this._nameText.style.lineHeight) || (Number(this._nameText.style.fontSize) + 4));
+      }
       title.dirty = true;
       // The template's title box extends to y=97, but the first item icons start at y=87.
-      ns.api.placeConfirmationRows([title], 149, 38, 83, 258, this._layout, !curated);
+      ns.api.placeConfirmationRows([title], 149, 38, 83, 258, this._layout, false);
       return result;
     });
 
@@ -338,15 +367,9 @@
       if (typeof source !== "string" || !caption?.style) return result;
       const output = ns.api.transform(source, false);
       const title = ns.api.stripTags(output).replace(/\s*\n\s*/gu, "") + " 详情";
-      if (output !== source && ns.state.catalog.ui.skinShop?.packIds?.includes(Number(schedule.packItemId))) {
-        setSkinShopText(caption, () => title);
-      } else {
-        caption.text = title;
-        ns.ensureMeta(caption).literal = true;
-        ns.api.useChineseFont(caption.style);
-      }
-      caption.dirty = true;
-      ns.api.placeConfirmationRows([caption], 0, -10, 25, 600);
+      setSkinShopText(caption, () => title);
+      ns.ensureMeta(caption).localizedPopup = true;
+      ns.api.placeConfirmationRows([caption], 0, -10, 25, 600, undefined, false);
       return result;
     });
   }
