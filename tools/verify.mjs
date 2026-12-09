@@ -167,7 +167,7 @@ for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/ext
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
   assert(!redirected(url),url);
 }
-assert.equal(folders["main and event story"].length,12);
+assert.equal(folders["main and event story"].length,18);
 for (const file of ["0b3fe5e66626ffb29068d97e9d3a2fa5.bin","c9b27fa891abcced88478b0fd48bb66d.bin"]) {
   assert(folders["main and event story"].includes(file),file);
 }
@@ -180,6 +180,14 @@ for (const file of folders["main and event story"]) {
     assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
       "/locales/zh-CN/main%20and%20event%20story/"+file);
   }
+}
+const frostStory = folders["story-meta"].json["story-frost-little-thorn.json"];
+assert.equal(frostStory.storySpeakers.files.length,6);
+for (const file of frostStory.storySpeakers.files) {
+  assert(folders["main and event story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],["assets/event/story/"+file]);
+  assert.equal(catalog.storySpeakers[file]["ウィン"],"Win");
+  assert.equal(catalog.storySpeakers[file]["ヒーちゃん"],"小希");
 }
 const firstGetPaths = Object.entries(folders["story-meta"].json["story-paths.json"].storyPaths)
   .flatMap(([file, paths]) => paths.filter(path => path.startsWith("assets/event/new/")).map(path => [file, path]));
