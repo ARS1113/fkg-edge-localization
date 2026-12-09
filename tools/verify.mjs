@@ -414,6 +414,7 @@ const layoutPrefix = '<TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="-2" EM
 const plainFont = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">';
 const raidRed = "<font color='#FF0000'>";
 const templateFixture = {
+  DESIGNATED_NUM_TURNING_CARD_TEXT: "{0}を{1}消費して\n{2}枚のカードをめくりますか？\n{3}所持数 {4} → {5}",
   ENCOUNT_RAID_BOSS: (level, name, hp, maxHp, duration) =>
     `Lv ${level} ${name}\nHP ${hp} / ${maxHp}\nレイドボス逃亡まで あと ${duration}\nレイドボスの討伐にいますぐ向かいますか？`,
   EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE: (item, cost, owned, boss) =>
@@ -662,6 +663,8 @@ assert.equal(StringUtil.substitute(context.root.TEXT.SUPPORT_BY_HELP_USER,exactU
 assert.equal(context.root.TEXT.FRIEND_REQUEST_ERROR_REQUESTED(exactUserValue),"已经向"+exactUserValue+"发送过战友申请！");
 
 const substitute = (id, ...args) => StringUtil.substitute(templateFixture[id], ...args);
+assert.equal(substitute("DESIGNATED_NUM_TURNING_CARD_TEXT", "ゲームコイン", 100, 2, "ゲームコイン", "2,000", "1,900"),
+  "要消耗 100 个「游戏币」，\n翻开 2 张卡片吗？\n游戏币 持有量 2,000 → 1,900");
 for (const [duration, localized] of [["02時間00分00秒", "02小时00分00秒"], ["00時間07分09秒", "00小时07分09秒"]]) {
   assert.equal(templateFixture.ENCOUNT_RAID_BOSS(90, "シハツクリサリス", "2,237,236", "2,237,236", duration),
     `Lv 90 シハツクリサリス\nHP 2,237,236 / 2,237,236\n距离突袭首领逃走还剩 ${localized}\n现在前往讨伐突袭首领吗？`);
@@ -2060,6 +2063,9 @@ const presentSamples = [
   ["デイリー探訪　達成報酬", "每日任务巡礼 达成奖励"],
   ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
   ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜之日！虹之升华石关卡」勋章 3 获得奖励"],
+  ["「サンタは夜更かしがお好き」の勲章3 獲得報酬", "「圣诞老人爱熬夜」勋章 3 获得奖励"],
+  ["クリスマスキャンペーン！　ログインボーナス 7日目", "圣诞节庆典！登录奖励 第7天"],
+  ["マンスリーCPクエスト（前半）4/5 達成報酬", "月度活动任务（前半）4/5 达成奖励"],
   ["ログインボーナス694日目", "登录奖励 第694天"],
   ["ミストレコラボ記念！ログインボーナス 3日目", "迷雾列车少女联动纪念！登录奖励 第3天"],
   ["新春 2027 ログインボーナス 18日目", "新春 2027登录奖励 第18天"],
@@ -2112,6 +2118,7 @@ for (const [source, expected] of [
   ["スペシャル交換チケット(復刻ミストレコラボ2026)", "特别兑换券(迷雾列车少女联动复刻2026)"],
   ["★6キャラ選択券(復刻ブロス)", "★6 角色自选券(复刻布洛丝)"],
   ["シギラリア(水着)団長補佐任命権", "团长辅佐任命权（封印木［泳装］）"],
+  ["スキン交換チケット(ミストレコラボ2026)", "皮肤兑换券（迷雾列车少女联动 2026）"],
 ]) {
   assert.equal(ns.api.getItemTranslation(source), expected);
   assert.equal(ns.api.transform(source, undefined, false, false, "original"), source);
@@ -2136,6 +2143,29 @@ for (const [name, description, title, condition] of [
   assert.equal(titleField.updateText(false), `迷雾列车少女联动纪念！${title}`);
   assert.equal(conditionField.updateText(false), `活动期间${condition}`);
 }
+for (const [name, description, title, condition] of [
+  ["プレゼントクバリモスを捕獲", "「サンタは夜更かしがお好き」に\n出現するボスを5体討伐", "捕获派礼物蛾", "讨伐「圣诞老人爱熬夜」中的 5 只首领"],
+  ["緊急任務要請　その3", "「サンタは夜更かしがお好き」\nステージを3回クリアする", "紧急任务委托·第 3 项", "通关「圣诞老人爱熬夜」关卡 3 次"],
+  ["EXダンジョン・世界花の力EXステージをクリア", "「サンタは夜更かしがお好き」\n世界花の力EXステージを1回クリア", "通关 EX 副本「世界花之力 EX」", "通关「圣诞老人爱熬夜」的世界花之力 EX 关卡 1 次"],
+  ["マンスリーCPクエスト（前半）4/5", "キャンペーン中に探索を24回プレイする", "月度活动任务（前半）4/5", "活动期间进行 24 次探索"],
+]) {
+  campaignMissionRow.createTitle({ name });
+  campaignMissionRow.createCondition({ description });
+  const [titleField, conditionField] = campaignMissionRow._container.children.slice(-2);
+  assert.equal(titleField.updateText(false), title);
+  assert.equal(conditionField.updateText(false), condition);
+}
+for (const retired of [
+  "シハツクリサリスを捕獲",
+  "「花の世界の向こうから」に出現するボスを5体討伐",
+  "「花の世界の向こうから」で出現するレイドボスと3回戦闘する",
+  "「花の世界の向こうから」世界花の力EXステージを1回クリア",
+]) {
+  assert.equal(ns.api.getMissionEntry(retired), undefined);
+  assert.equal(ns.api.translatePattern(retired, catalog.ui.compiledMissionPatterns), undefined);
+}
+assert.equal(ns.api.getItemTranslation("ミストレコラボ記念！スペシャルスキンパックA"), undefined);
+assert.equal(ns.api.transform("花の世界の向こうから～トライアゲイン～"), "来自花界彼方～再度启程～");
 for (const [source, expected] of [
   ["凍てつく銀の暗殺者", "冰封的银色暗杀者"],
   ["碧き楽園の狂信徒", "碧绿乐园的狂信徒"],
