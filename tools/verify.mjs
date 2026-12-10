@@ -106,7 +106,16 @@ const catalog = background.buildCatalog(folders);
 for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
   for (const [key, line] of Object.entries(voices)) assert.equal(catalog.voiceSubtitles[key], line.zhCN);
 }
-assert.equal(catalog.characters.length,55);
+assert.equal(catalog.characters.length,96);
+const worldFlowerNames = new Set(["ブロス", "ウィン", "ベル", "サン", "リリ", "レン", "アマル", "アルカ"]);
+const worldFlowerProfiles = catalog.characters.filter(({ baseName }) => worldFlowerNames.has(baseName));
+const worldFlowerSkins = worldFlowerProfiles.filter(({ skinNames }) => skinNames);
+assert.equal(worldFlowerProfiles.length - worldFlowerSkins.length,16);
+assert.equal(worldFlowerSkins.length,25);
+assert.equal(new Set(worldFlowerProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size,74);
+assert.deepEqual(Array.from(worldFlowerSkins.find(({ variant }) => variant === "彼シャツ").masterCharacterIds),[130049002,130049003]);
+assert.deepEqual(Array.from(worldFlowerSkins.filter(({ variant }) => variant === "別バージョン")
+  .flatMap(({ masterCharacterIds }) => Array.from(masterCharacterIds))).sort(),[190001000,190002000]);
 assert.equal(catalog.ui.entries["無効化"],"禁用");
 assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"无效化");
 assert.equal(catalog.ui.entries["余剰回復率"], "溢出回复率");
@@ -269,6 +278,15 @@ message("font-ready",{status:"fallback"});
 assert.equal(ns.state.fontReady,false);
 message("font-ready",{status:"loaded"});
 assert.equal(ns.state.fontReady,true);
+for (const { abilities = [], skinNames = {}, baseName } of worldFlowerProfiles) {
+  for (const [source, translation] of abilities) {
+    assert.equal(ns.api.translateRichText(source, undefined, true),translation,source);
+    assert.equal(ns.api.numbers(source),ns.api.numbers(translation),source);
+  }
+  for (const [source, translation] of Object.entries(skinNames)) {
+    assert.equal(ns.api.translateCharacterSkinName(baseName,source),translation,source);
+  }
+}
 assert.equal(ns.api.chineseFont,'"Noto Sans SC"');
 for (const file of readdirSync(new URL("src/",root),{recursive:true}).filter(path=>/\.(?:js|css|html)$/iu.test(path))) {
   const content = read("src/"+file.replaceAll("\\","/"));
@@ -847,7 +865,11 @@ for (const key of ["NameText", "DummyText"]) {
 }
 const kedama = Object.assign(new Layouter(), { _layoutName: "mini_game_kedama_game_select_character" });
 assert.equal(ns.getMeta(kedama.getText("characterNameText")).scope.translate("ブロス"), "布洛丝");
-assert.equal(ns.api.transform("ブロス"), "ブロス");
+assert.equal(ns.api.transform("ブロス"), "布洛丝");
+assert.equal(ns.api.transform("ウィン(雪原のフォーマルワンピース)"), "Win(雪原礼服裙)");
+assert.equal(ns.api.translateCharacterSkinName("アマル", "別バージョン"), "另一版本");
+assert.equal(ns.api.translateCharacterSkinName("ベル", "ハロウィン　セクシー"), "万圣节　性感");
+assert.equal(ns.api.translateCharacterSkinName("アルカ", "毛玉形態"), undefined);
 assert.equal(ns.api.transform("(あと10ターン)"), "（剩余 10 回合）");
 assert.equal(ns.api.transform("4 マス進めます"), "可前进 4 格");
 assert.equal(ns.api.transform("エリア 11"), "区域 11");
