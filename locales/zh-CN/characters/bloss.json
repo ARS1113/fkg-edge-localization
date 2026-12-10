@@ -52,6 +52,20 @@
   "bonusStageEntries": {
     "まだ行ったことない場所だって、団長ちゃん！どんなところなんだろ？早く行ってみようよ～！": "那是咱们还没去过的地方哦，团长亲！会是什么样呢？快去看看吧～！"
   },
+  "loginBonusEntries": {
+    "うわー！何これ、何これー！団長ちゃんにプレゼントだって！いいなー！": "哇！这是什么，这是什么呀！\n说是给团长亲的礼物呢！真好呀！"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 8,
+      "characterOrSkinIds": [
+        130049
+      ],
+      "audioResource": "c/130049/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "ブロス": "布洛丝",
     "知徳、翳らない希望": "知德、永不黯淡的希望",

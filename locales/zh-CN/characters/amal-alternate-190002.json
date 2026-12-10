@@ -14,6 +14,21 @@
   "bonusStageEntries": {
     "みしらぬみちでも……いたずらにふあんがるでない。みらいにきたい、ぞ……。": "就算是不熟悉的路……也莫要白白担惊受怕。可以期待未来……哦……"
   },
+  "loginBonusEntries": {
+    "支給品が届いたのかい？良き果物があれば……剥いてたもえ。": "补给送到了么？\n若有好果子……替妾身剥了吧。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 22,
+      "characterOrSkinIds": [
+        190002000
+      ],
+      "audioResource": "c/190001/fkg_loginbonus.mp3",
+      "association": "client-resolved-audio",
+      "status": "音频转录，待核对游戏气泡",
+      "uncertainty": "「のかい／のかえ」及「たもえ／たもへ」的气泡写法待核。"
+    }
+  ],
   "entries": {
     "アマル(別バージョン)": "阿玛尔(另一版本)",
     "アマル（別バージョン）": "阿玛尔（另一版本）",

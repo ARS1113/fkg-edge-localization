@@ -38,6 +38,20 @@
   "bonusStageEntries": {
     "抜け道、はっけーん！ねぇ団長ちゃん、行ってみてもい～い？": "发现小路啦！呐，团长亲，可以过去看看吗～？"
   },
+  "loginBonusEntries": {
+    "団長ちゃんにプレゼントがあるってさー！やったねー！うふふ。ブロスの予想ではねー、とってもいいものが入ってる気がするよー！": "听说有给团长亲的礼物哦！太好啦！嘻嘻。\n布洛丝猜呀，里面一定装着特别好的东西！"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 11,
+      "characterOrSkinIds": [
+        130091
+      ],
+      "audioResource": "c/130091/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "ブロス(クリスマス)": "布洛丝(圣诞节)",
     "(クリスマス)": "(圣诞节)",

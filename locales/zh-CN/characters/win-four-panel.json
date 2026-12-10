@@ -14,6 +14,21 @@
   "bonusStageEntries": {
     "未調査の地ですから、十分に気をつけてください。撤退も選択のひとつですよ。": "前方是未经调查的地方，请务必小心。撤退也是一种选择。"
   },
+  "loginBonusReview": [
+    {
+      "clip": 1,
+      "characterOrSkinIds": [
+        110021002
+      ],
+      "audioResource": "c/110021/fkg_loginbonus.mp3",
+      "association": "candidate-base-fallback",
+      "status": "待确认皮肤语音回退",
+      "candidate": {
+        "ja": "騎士団長に、物資の支給がありましたよ。私が中身を改めましたが、危険物ではないようです。安心して受け取ってください。",
+        "zhCN": "骑士团长，您的补给送到了。\n我已经查看过内容，似乎没有危险品。\n请放心收下吧。"
+      }
+    }
+  ],
   "entries": {
     "ウィン(4コマ劇場)": "Win(4格剧场)",
     "ウィン（4コマ劇場）": "Win（4格剧场）",

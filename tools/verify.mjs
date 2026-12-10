@@ -1069,6 +1069,43 @@ for (const [source,expected,size] of [
   }
 }
 delete ns.state.catalog.character.entries["テスト用の長い技名"];
+{
+  class LoginBonusTaskFixture {
+    createTalkBalloon(source) { this._talkBalloon = { text: new PixiText(source) }; }
+  }
+  ns.api.installConfirmationTextBounds({ scenedata: { SceneLoginBonus: { NormalLoginBonusTask: LoginBonusTaskFixture } } });
+  const reviewedIds = new Set();
+  const audioClips = new Set();
+  let active = 0;
+  let pending = 0;
+  for (const { masterCharacterIds, loginBonusReview, loginBonusEntries } of worldFlowerProfiles) {
+    assert.ok(loginBonusReview?.length);
+    for (const row of loginBonusReview) {
+      audioClips.add(row.clip);
+      const [source, expected] = row.candidate ? [row.candidate.ja, row.candidate.zhCN] :
+        Object.entries(loginBonusEntries ?? {})[0] ?? [];
+      assert.ok(source && expected && expected.split("\n").length <= 4);
+      if (row.candidate) assert.equal(loginBonusEntries,undefined);
+      for (const id of row.characterOrSkinIds) {
+        assert.ok(masterCharacterIds.includes(id) && !reviewedIds.has(id));
+        reviewedIds.add(id);
+        const task = new LoginBonusTaskFixture();
+        task._loginBonusCharacterData = { characterId: 1, _data: { characterSkinId: id } };
+        task.createTalkBalloon(source);
+        const { translate } = ns.getMeta(task._talkBalloon.text).scope;
+        const repunctuated = source.replaceAll("。","。\n");
+        assert.equal(translate(source),row.candidate ? source : expected);
+        assert.equal(translate(repunctuated),row.candidate ? repunctuated : expected);
+        const different = source + "別の台詞です。";
+        assert.equal(translate(different),different);
+        if (row.candidate) pending++; else active++;
+      }
+    }
+  }
+  assert.equal(audioClips.size,23);
+  assert.equal(active,35);
+  assert.equal(pending,7);
+}
 const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
 const [thresholdSource,threshold] = originalJuzudama.abilities.find(([key]) => key.includes("30%未満"));
 assert.equal(threshold,"[【5人】] 队伍成员因敌方攻击而使HP未满【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");

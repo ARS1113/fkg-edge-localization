@@ -14,6 +14,21 @@
   "bonusStageEntries": {
     "むむっ？ここはどこだ？この先に何かあるのか？よくわからないが、行ってみるか！": "唔唔？这是哪儿？前面有什么吗？虽然搞不清楚，还是去看看吧！"
   },
+  "loginBonusReview": [
+    {
+      "clip": 5,
+      "characterOrSkinIds": [
+        120043002
+      ],
+      "audioResource": "c/120043/fkg_loginbonus.mp3",
+      "association": "candidate-base-fallback",
+      "status": "待确认皮肤语音回退",
+      "candidate": {
+        "ja": "何をもらったんだ？サンにも見せるといい。これは……うーむ、うむ、なるほどー！……よくわからん！",
+        "zhCN": "你拿到什么了？也给Sun看看。\n这是……唔，嗯，原来如此——！\n……完全看不懂！"
+      }
+    }
+  ],
   "entries": {
     "サン(4コマ劇場)": "Sun(4格剧场)",
     "サン（4コマ劇場）": "Sun（4格剧场）",

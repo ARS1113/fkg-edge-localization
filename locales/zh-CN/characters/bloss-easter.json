@@ -38,6 +38,20 @@
   "bonusStageEntries": {
     "おおー！別の道があるよ、団長ちゃん！もしかしたら、この先に卵があるかも……行ってみよー！": "哇！这里还有条路哦，团长亲！说不定前面有彩蛋……去看看吧！"
   },
+  "loginBonusEntries": {
+    "お届け物だって！なんだろ、なんだろ？私が開けてもいい？": "说是送来的包裹呢！会是什么，会是什么呀？\n我可以打开看看吗？"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 10,
+      "characterOrSkinIds": [
+        130063
+      ],
+      "audioResource": "c/130063/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "ブロス(イースター)": "布洛丝(复活节)",
     "(イースター)": "(复活节)",

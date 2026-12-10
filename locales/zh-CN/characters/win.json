@@ -55,6 +55,20 @@
   "bonusStageEntries": {
     "未調査の地ですから、十分に気をつけてください。撤退も選択のひとつですよ。": "前方是未经调查的地方，请务必小心。撤退也是一种选择。"
   },
+  "loginBonusEntries": {
+    "騎士団長に、物資の支給がありましたよ。私が中身を改めましたが、危険物ではないようです。安心して受け取ってください。": "骑士团长，您的补给送到了。\n我已经查看过内容，似乎没有危险品。\n请放心收下吧。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 1,
+      "characterOrSkinIds": [
+        110021
+      ],
+      "audioResource": "c/110021/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "ウィン": "Win",
     "雪原、降り積もる苦境": "雪原、层层堆积的困境",

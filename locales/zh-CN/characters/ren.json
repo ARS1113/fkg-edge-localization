@@ -74,6 +74,20 @@
   "bonusStageEntries": {
     "……見なかったことにして、もう帰らない？": "……可不可以装作没看见，直接回去呀？"
   },
+  "loginBonusEntries": {
+    "いいものもらえた？もらえなかったら、もう一回もらいに行く？怒られちゃうかな。": "领到好东西了吗？\n要是没领到，要不要再去领一次？\n会不会挨骂呀。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 18,
+      "characterOrSkinIds": [
+        160057
+      ],
+      "audioResource": "c/160057/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "レン": "莲",
     "湖畔、分け隔てる水面": "湖畔、划分彼此的水面",

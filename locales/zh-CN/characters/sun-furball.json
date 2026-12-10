@@ -14,6 +14,21 @@
   "bonusStageEntries": {
     "変な場所を見つけたぞ！さあ、冒険の始まりだ！": "发现奇怪的地方啦！来吧，冒险要开始啦！"
   },
+  "loginBonusEntries": {
+    "ふんっ、ふんっ、うぅっ……この姿だと、物を運ぶのが大変だな。でも、団長のためなら頑張るぞ！このまま、執務室へ！うむ、うむむー！": "哼、哼、呜……这副模样搬东西可真费劲。\n不过，为了团长我会加油的！\n就这么搬去执务室！唔，唔嗯——！"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 6,
+      "characterOrSkinIds": [
+        120043001
+      ],
+      "audioResource": "c/120043001/fkg_loginbonus.mp3",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡",
+      "uncertainty": "开头三次用力声的写法和「頑張るぞ」的句尾待核。"
+    }
+  ],
   "entries": {
     "サン(毛玉形態)": "Sun(毛团形态)",
     "サン（毛玉形態）": "Sun（毛团形态）",
