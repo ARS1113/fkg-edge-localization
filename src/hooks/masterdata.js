@@ -152,11 +152,14 @@
     const known = new Set(ns.state.catalog.characters.map(({ baseName }) => skinTextKey(baseName)));
     if (known.has("団長補佐ナズナ")) known.add("ナズナ");
     const items = data.MasterItemList;
+    const navigatorSkinIds = new Set(ns.state.catalog.ui.skinShop?.navigatorSkinIds ?? []);
     for (const skin of data.MasterSkinCharacterList?.DataList ?? []) {
+      const id = Number(skin.ID);
+      const item = items?.Get?.(id);
+      if (navigatorSkinIds.has(id) && Object.hasOwn(ns.state.catalog.ui.materialEntries ?? {}, item?.strName)) continue;
       const owner = data.MasterCharacterList.Get?.(skin.CharacterID);
       if (owner && (related.has(owner) || known.has(skinTextKey(owner.Nickname ?? "")))) continue;
-      ns.api.untranslatedSkinIds.add(Number(skin.ID));
-      const item = items?.Get?.(skin.ID);
+      ns.api.untranslatedSkinIds.add(id);
       keepSkinText(item?.strName);
       keepSkinText(item?.Description);
     }
