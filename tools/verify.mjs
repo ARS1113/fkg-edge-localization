@@ -106,7 +106,17 @@ const catalog = background.buildCatalog(folders);
 for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
   for (const [key, line] of Object.entries(voices)) assert.equal(catalog.voiceSubtitles[key], line.zhCN);
 }
-assert.equal(catalog.characters.length,96);
+assert.equal(catalog.characters.length,105);
+const outerKnightNames = new Set(["ナイドホグル", "ミズウォルム", "フラスベルグ"]);
+const outerKnightProfiles = catalog.characters.filter(({ baseName }) => outerKnightNames.has(baseName));
+assert.equal(outerKnightProfiles.length, 9);
+assert.equal(new Set(outerKnightProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 25);
+assert.equal(outerKnightProfiles.filter(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {}).length === 1).length, 8);
+const nidhoggFourPanel = outerKnightProfiles.find(({ masterCharacterIds }) => masterCharacterIds.includes(180001001));
+assert.equal(nidhoggFourPanel.loginBonusEntries, undefined);
+assert.equal(nidhoggFourPanel.loginBonusReview[0].association, "candidate-base-fallback");
+assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["天雷の使徒"], "天雷使徒");
+assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ほっぺちゃん"], "脸颊酱");
 const worldFlowerNames = new Set(["ブロス", "ウィン", "ベル", "サン", "リリ", "レン", "アマル", "アルカ"]);
 const worldFlowerProfiles = catalog.characters.filter(({ baseName }) => worldFlowerNames.has(baseName));
 const worldFlowerSkins = worldFlowerProfiles.filter(({ skinNames }) => skinNames);
@@ -278,7 +288,7 @@ message("font-ready",{status:"fallback"});
 assert.equal(ns.state.fontReady,false);
 message("font-ready",{status:"loaded"});
 assert.equal(ns.state.fontReady,true);
-for (const { abilities = [], skinNames = {}, baseName } of worldFlowerProfiles) {
+for (const { abilities = [], skinNames = {}, baseName } of [...worldFlowerProfiles, ...outerKnightProfiles]) {
   for (const [source, translation] of abilities) {
     assert.equal(ns.api.translateRichText(source, undefined, true),translation,source);
     assert.equal(ns.api.numbers(source),ns.api.numbers(translation),source);

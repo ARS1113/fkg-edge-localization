@@ -139,6 +139,14 @@
         register(layout, field, { bounds, garden: layout.startsWith("garden_") });
       }
     }
+    const navigationCharacterSelect = {
+      translate: (source) => ns.state.catalog?.ui.scopedEntries?.navigationCharacterSelect?.[source] ?? ns.api.transform(source),
+      isLocalized: (source) => ns.state.catalog?.ui.scopedEntries?.navigationCharacterSelect?.[source] !== undefined ||
+        ns.api.transformDetailed(source).localized,
+    };
+    for (const field of ["characterNameText", "skinNameText"]) {
+      register("navigation_character_select_list", field, { scope: navigationCharacterSelect });
+    }
     const equipmentNextLevel = { translate(source) {
       const remaining = /^あと([0-9]+(?:,[0-9]{3})*)$/u.exec(source);
       return remaining ? ns.api.template("equipmentNextLevelExp", remaining[1]) ?? source : source;
