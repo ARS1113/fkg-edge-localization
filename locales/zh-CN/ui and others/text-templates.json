@@ -419,7 +419,14 @@
   },
   "dynamicArgumentSlots": {
     "ENCOUNT_RAID_BOSS": [
+      1,
       4
+    ],
+    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": [
+      3
+    ],
+    "WIN_SUMMON_BOSS_GIVING_ITEM": [
+      0
     ],
     "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [
       0,

@@ -134,6 +134,17 @@
       add(item.Description);
       add(item.MasterEquipDescription);
     }
+    const catalog = ns.state.catalog;
+    const help = new Map();
+    for (const { key, description } of data.masterKeywordsTable?.list ?? []) {
+      if (!description || !Object.hasOwn(catalog.character.keywords, key)) continue;
+      const translated = catalog.character.entries[description] ?? catalog.ui.entries[description];
+      if (!translated) continue;
+      const normalized = ns.api.abilityKey(description);
+      if (help.has(normalized) && help.get(normalized) !== translated) help.set(normalized, undefined);
+      else help.set(normalized, translated);
+    }
+    catalog.keywordHelp = help;
     ns.state.gameData = characters;
     ns.state.revision++;
   }
@@ -207,7 +218,7 @@
     const tables = ["MasterCharacterList", "MasterCharacterTextResourceList", "MasterBattleSkillDataList", "MasterItemList"];
     if (!tables.every(name => data[name]) || !Array.isArray(data.MasterCharacterList.DataList)) return;
     const snapshot = [data, ...tables.map(name => data[name]), data.MasterSkinCharacterList,
-      data.MasterPaymentList, data.MasterPaymentItemPackList, data.MasterPaymentBonusList];
+      data.MasterPaymentList, data.MasterPaymentItemPackList, data.MasterPaymentBonusList, data.masterKeywordsTable];
     const old = ns.state.masterSnapshot;
     if (old && snapshot.every((value, index) => old[index] === value)) return;
     try {

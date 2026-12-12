@@ -50,6 +50,7 @@
     "raidFullRecovery": "消耗 {0} 个华灵石，完全恢复突袭点数？",
     "flowerGemsBalance": "华灵石余额",
     "gachaDrawConfirmation": "要抽取{0}吗？",
+    "gachaRetryConfirmation": "要以 ★{0} {1} 确认扭蛋结果吗?",
     "gachaItemBalance": "{0}持有量",
     "paidFlowerGemsLabel": "付费华灵石",
     "freeFlowerGemsLabel": "免费华灵石",

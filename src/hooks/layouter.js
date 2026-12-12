@@ -110,6 +110,8 @@
         dialog_login_migrationconfirmation: ["name"],
         dialog_text_customizer: ["InputField"],
         dialog_tweet_garden_snapshot: ["message"],
+        raid_boss_list_item: ["FinderNameText"],
+        raid_boss_list_history_item: ["FinderNameText"],
         raid_boss_participant_panel: ["UserName"],
         flower_pot_container: ["name"],
         gigantic_pest_ranking_list_item: ["name"],
@@ -186,6 +188,16 @@
     }
     for (const [layout, bounds] of [["raid_boss_confirmation", [115, 38, true]], ["raid_boss_list_item", [115, 30, true]]]) {
       register(layout, "EscapeTimeText", { bounds });
+    }
+    const raidBossName = { translate: ns.api.translateRaidBossName };
+    for (const [layout, bounds] of Object.entries({
+      raid_boss_list_item: [300, 32, true],
+      raid_boss_list_history_item: [300, 32, true],
+      raid_boss_confirmation: [320, 39, true],
+      event_raidboss_layer: [320, 40, true],
+      event_raid_second: [380, 40, true],
+    })) {
+      register(layout, "BossNameText", { scope: raidBossName, bounds });
     }
     for (const [layout, fields] of Object.entries({
       knight_detail_ref: { SkillsName: [150, 24, true], SkillsDescription: [526, 57] },

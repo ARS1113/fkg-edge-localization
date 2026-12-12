@@ -100,13 +100,30 @@
       translatePattern(source, ns.state.catalog.ui.compiledGachaPatterns);
   }
 
-  function translateStageEnemy(source) {
+  function translateRaidBossName(source) {
+    const ui = ns.state.catalog?.ui;
+    if (!ui || typeof source !== "string") return source;
+    const name = ns.api.normalize(source);
+    const aliases = ui.scopedEntries?.raidBossAlias;
+    const key = aliases && Object.hasOwn(aliases, name) ? aliases[name] : name;
+    for (const names of [ui.scopedEntries?.raidBossName, ui.scopedEntries?.stageEnemy,
+      ui.scopedEntries?.insectBookName, ui.presentSources?.names]) {
+      if (!names || !Object.hasOwn(names, key)) continue;
+      const output = names[key];
+      if (ns.api.numbers(name) === ns.api.numbers(output) && ns.api.sameTags(name, output)) {
+        return source.replace(name, () => output);
+      }
+    }
+    return source;
+  }
+
+  function translateStageEnemy(source, raidBattle = false) {
     const names = ns.state.catalog?.ui.scopedEntries?.stageEnemy;
-    if (!names) return source;
     const match = /^(Lv\.?[ 　]*(?:[0-9０-９]+|\?\?|？？)[ 　]*)([^<>\r\n]+)$/iu.exec(source);
     if (!match) return source;
     const name = match[2].trimEnd();
-    const output = Object.hasOwn(names, name) ? names[name] : undefined;
+    const output = raidBattle ? translateRaidBossName(name) :
+      names && Object.hasOwn(names, name) ? names[name] : undefined;
     return output && ns.api.numbers(name) === ns.api.numbers(output) && ns.api.sameTags(name, output) ?
       match[1] + match[2].replace(name, () => output) : source;
   }
@@ -117,6 +134,7 @@
     const source = ns.api.normalize(value);
     const { entries, names } = ui.presentSources;
     const translateName = key => {
+      if (/」[ 　]*(?:討伐戦[ 　]*参加報酬|発見者報酬)$/u.test(source)) return translateRaidBossName(key);
       if (Object.hasOwn(names, key)) return names[key];
       const compact = ns.api.compact(key.normalize("NFKC"));
       return ui.missions.entries.get(compact) ?? translatePattern(compact, ui.compiledMissionPatterns);
@@ -423,6 +441,7 @@
     return transformDetailed(value, _context, profile, garden, gachaMode).output;
   }
   Object.assign(ns.api, { isChineseDisplay, getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
-    translatePresentSource, translatePresentDate, translateStageEnemy, translateBattleSkillDescription, translateBattleSkillField,
+    translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy,
+    translateBattleSkillDescription, translateBattleSkillField,
     translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });
 })();

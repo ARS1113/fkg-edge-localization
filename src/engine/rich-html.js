@@ -51,7 +51,33 @@
     });
   }
 
+  function translateKeywordHelp(value, styles) {
+    const catalog = ns.state.catalog;
+    const output = catalog.keywordHelp?.get(ns.api.abilityKey(value));
+    if (!output || ns.api.numbers(value) !== ns.api.numbers(output)) return undefined;
+    const tags = new Map();
+    for (const [, tag, word] of value.matchAll(/<(id\d+)>([^<>]+)<\/\1>/gu)) {
+      if (!Object.hasOwn(styles, tag)) continue;
+      const aliases = catalog.character.keywords[ns.api.abilityKey(word)] ?? [];
+      for (const label of [...aliases, catalog.ui.entries[word], catalog.character.entries[word], word]) {
+        if (label && output.includes(label)) tags.set(label, tag);
+      }
+    }
+    const labels = [...tags.keys()].sort((a, b) => b.length - a.length).map(label =>
+      label.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
+    const pattern = new RegExp([...labels, "【[^】]+】", "\\d+(?:\\.\\d+)?(?:%|倍|次|名|人)?", "敌方全体", "敌方单体", "自身"].join("|"), "gu");
+    return output.replace(pattern, token => {
+      const word = token.replace(/[【】]/gu, "");
+      const tag = tags.get(word) ?? (Object.hasOwn(styles, "other") ? "other" : undefined);
+      return tag ? `<${tag}>${word}</${tag}>` : word;
+    });
+  }
+
   function translateRichText(value, styles, keepHighlights = false) {
+    if (styles && !keepHighlights && /<(?:id\d+|other)>/u.test(value)) {
+      const help = translateKeywordHelp(value, styles);
+      if (help !== undefined) return help;
+    }
     const translated = translateRichEntry(value, styles, keepHighlights);
     if (translated !== undefined) return translated;
     if (value.includes("\n")) {

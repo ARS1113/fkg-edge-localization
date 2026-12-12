@@ -95,6 +95,28 @@
 
   function installBattleText(game) {
     const battle = game?.scenedata?.SceneBattle;
+    const raidBattle = () => typeof game?.scenes?.SceneRaidBossBattle === "function" &&
+      game.scenes.SceneIndex?.Instance?.CurrentScene instanceof game.scenes.SceneRaidBossBattle;
+
+    ns.patchProto(game?.scenes?.SceneRaidBossPartySelection, "initialize", "raid-party:boss-name",
+      (original) => function (...args) {
+        const result = original.apply(this, args);
+        const field = this._layouter?.getText(game.consts?.components?.party_select?.DungeonText);
+        ns.api.markScopedText(field, ns.api.translateRaidBossName, [480, 35, true]);
+        return result;
+      });
+    const infoPanel = battle?.BattleCharacterInfoPanel;
+    for (const method of ["onLoadCompleteLayout", "setName"]) {
+      ns.patchProto(infoPanel, method, "raid-battle:boss-name", (original) => function (...args) {
+        const result = original.apply(this, args);
+        const enemyAttribute = infoPanel.WEAK_ATTRIBUTE_NODE_PREFIX;
+        if (raidBattle() && enemyAttribute && this._attributeName?.startsWith(enemyAttribute)) {
+          const field = this._layout?.getText(game.consts?.components?.battle_charinfo?.NameText);
+          ns.api.markScopedText(field, ns.api.translateRaidBossName, [180, 43, true]);
+        }
+        return result;
+      });
+    }
 
     ns.patchProto(game?.scenedata?.SceneResult?.BonusMissionCharacter, "onDownloadImageSprite",
       "battle-result:bonus-stage-dialogue", (original) => function (...args) {
@@ -132,7 +154,7 @@
             ns.api.markScopedText(field, source => {
               const suffix = bossSuffix.exec(source);
               if (!suffix) return source;
-              const heading = ns.api.translateStageEnemy(source.slice(0, suffix.index));
+              const heading = ns.api.translateStageEnemy(source.slice(0, suffix.index), raidBattle());
               return heading + " [首领]" + source.slice(suffix.index + suffix[0].length);
             });
           }

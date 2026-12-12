@@ -717,13 +717,28 @@
       ns.api.markScopedText(field, translate, bounds);
     }
 
-    ns.patchProto(scenes?.sceneDialogYesNoClose, "onLayouterComplete", "gacha-confirmation:insufficient", (original) =>
+    ns.patchProto(scenes?.sceneDialogYesNoClose, "onLayouterComplete", "gacha-confirmation:yes-no", (original) =>
       function (...args) {
         const result = original.apply(this, args);
         const message = game.TEXT?.DIALOG_GACHA_STONE_MISSING_GOTO_STONE_PAYMENT;
         if (typeof message === "string" && this._message === message) {
           markGachaText(this.confirmText, source => source === message ?
             ns.state.catalog?.ui.entries[source] ?? source : source);
+        }
+        const owner = this._closeDialogInstance;
+        const characters = scenes.SceneGachaProduction && owner instanceof scenes.SceneGachaProduction ?
+          owner.sceneDialogGachaRetry?.currentCharacterDatas : undefined;
+        if (characters?.length === 1) {
+          const [character] = characters;
+          const { Rarity: rarity, Fullname: name } = character;
+          const heading = `★${rarity} ${name} でガチャ結果を確定させますか?`;
+          if (this._message === heading) {
+            const field = this.confirmText;
+            const width = field?.style?.wordWrapWidth;
+            markGachaText(field, source => source === heading ? ns.api.template("gachaRetryConfirmation",
+              rarity, ns.api.getCharacterProfile(character)?.displayName ?? name) ?? source : source,
+            width > 0 ? [width, field.style.lineHeight, true] : undefined);
+          }
         }
         return result;
       });

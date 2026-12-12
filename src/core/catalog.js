@@ -233,6 +233,8 @@
       ui.normalizedGardenEntries.get(ns.api.compact(key.normalize("NFKC"))) ?? ns.api.getItemTranslation(key);
     const gardenTerm = key => gardenItem(key) ?? ui.entries[key];
     const templateArguments = new Map([
+      [text.RAID_WITHDRAWAL_MESSAGE, [undefined, ns.api.translateRaidBossName]],
+      [text.RAID_WITHDRAWAL_SUCCESS_MESSAGE, [undefined, ns.api.translateRaidBossName]],
       [text.WHALE_CRUISER_DEVELOP_DIALOG, [cruiserName, ns.api.getItemTranslation]],
       [text.WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG, [cruiserName]],
       [text.GIFT_LIMIT_OVER_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
@@ -280,6 +282,11 @@
         Number(index) < values.length ? values[index] : slot);
       return rememberTemplate(source.slice(0, source.length - key.length) + output, /\p{Script=Han}/u.test(entry.target));
     });
+    const dynamicArgumentTranslation = {
+      ENCOUNT_RAID_BOSS: { 1: ns.api.translateRaidBossName, 4: ns.api.translateDuration },
+      EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE: { 3: ns.api.translateRaidBossName },
+      WIN_SUMMON_BOSS_GIVING_ITEM: { 0: ns.api.translateRaidBossName },
+    };
     for (const [id, phrases] of Object.entries(ui.dynamicTemplates ?? {})) {
       const keys = Object.keys(phrases).sort((a, b) => b.length - a.length);
       if (!keys.length) continue;
@@ -288,7 +295,6 @@
       const localizedSlots = ui.dynamicArgumentSlots?.[id] ?? [];
       const isolatedSlots = new Set([...(ui.literalSlots?.[id] ?? []), ...localizedSlots]);
       let translateArg = translateTemplateArg;
-      if (id === "ENCOUNT_RAID_BOSS") translateArg = ns.api.translateDuration;
       if (id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT") {
         translateArg = value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line);
       }
@@ -300,7 +306,8 @@
           if (typeof arg !== "string" || !arg || !isolatedSlots.has(index)) return arg;
           // Mask these interpolated names before replacing fixed sentence fragments.
           const token = "\uE000" + index + "\uE001";
-          markers.set(token, [arg, localizedSlots.includes(index) ? translateArg(arg) : arg]);
+          const localize = dynamicArgumentTranslation[id]?.[index] ?? translateArg;
+          markers.set(token, [arg, localizedSlots.includes(index) ? localize(arg) : arg]);
           return token;
         });
         const masked = original.apply(this, renderArgs);
