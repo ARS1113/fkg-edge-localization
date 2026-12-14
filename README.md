@@ -197,7 +197,7 @@
 
 扩展从本地词典查找译文。未收录的玩家自定义文本、角色、专属装备及皮肤沿用原文。Noto Sans SC 字体和 OFL 许可证位于 fonts/。
 
-0.4.41 已完成 `interface.json`、`layout.json` 中剩余 3,767 条静态译文的人工核对，修正 2,015 处文件条目并移除 197 条内部日志及资源文件名的无用译文。已校对的角色、TIPS、菜单和弹窗条目沿用此前结果。审校差异及原文件备份位于插件目录外的 `E:/Codex/artifacts/fkg-ui-audit/`。
+0.4.41 已完成 `interface.json`、`layout.json` 中剩余 3,767 条静态译文的人工核对，修正 2,015 处文件条目并移除 197 条内部日志及资源文件名的无用译文。已校对的角色、TIPS、菜单和弹窗条目沿用此前结果。
 
 ### 角色语音字幕
 
@@ -210,9 +210,10 @@
 在扩展目录使用 Node.js 20.19 或更新版本运行。
 
 ```powershell
-node tools/lint-locales.mjs
+node tools/lint-locales.mjs --warnings
 node tools/verify.mjs
-node tools/audit-game-js.mjs "C:/Users/ARS/Downloads/js/index.js"
+node tools/verify-voice-subtitles.mjs
+node tools/audit-game-js.mjs <游戏 index.js 路径>
 ```
 
 词典裁定过程见 [词典冲突裁定](conflict-resolution-report.md)。`tools/baseline-inventory.json` 记录原迁移资源的相对路径、大小和 SHA-256。
@@ -228,3 +229,10 @@ node tools/audit-game-js.mjs "C:/Users/ARS/Downloads/js/index.js"
 离线词典检查通过 90 份 JSON 和 241 个 BIN，错误和警告均为零。回归脚本覆盖两处旧版 Hook 冲突、预设名字、玩家输入参数、主数据分批就绪、剧情请求边界，以及规则新增、删除和失败回退。所有迁移 BIN 的 SHA-256 均与 v0.4.80 一致。
 
 游戏源码审计校验了 118 个新增或单列的静态模板和 36 个动态键。仍有未单列译文的模板，也有使用旧词典、专用处理及原文保留的分支。可运行 audit-game-js.mjs 并加上 --missing 查看具体键。全年龄版及全部场景的逐项画面验收仍待验证。
+
+## 免责声明
+
+- 本项目为面向玩家的非官方开源简体中文汉化扩展，与《FLOWER KNIGHT GIRL》开发及运营方（EXNOA / DMM GAMES 等）无任何关联，亦未获得官方授权或背书。
+- 游戏内的所有角色、设定、美术、音频、剧本及相关商标与著作权均归原版权方所有。本仓库仅包含社区整理的本地化词库、脚本及遵循 SIL Open Font License（见 `fonts/OFL.txt`）分发的 Noto Sans SC 字体，严禁将本项目用于任何商业用途。
+- 本扩展仅在用户浏览器本地进行界面文本替换、字幕渲染与已收录剧情资源的本地加载，不修改游戏服务端数据，不涉及外挂、加速或自动化游玩功能。尽管如此，使用任何第三方浏览器扩展均可能因游戏更新产生显示异常或潜在合规风险，请自行评估并承担使用后果。
+- 本项目按「现状（AS IS）」提供，不对其完整性、准确性或持续可用性作任何明示或默示保证；对于因安装、使用或无法使用本扩展而导致的任何直接或间接损失，维护者概不负责。如版权方认为本项目内容存在不当之处，请通过仓库渠道联系，我们将及时配合处理。
