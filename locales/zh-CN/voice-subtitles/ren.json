@@ -1,0 +1,235 @@
+{
+  "characterVersion": "莲",
+  "voices": {
+    "c/160057/fkg_winter001": {
+      "ja": "ウィンちゃん、ちょっと寒いかも。手加減して。あ、サンちゃん来た！サンちゃん来たから大丈夫。うわっ、熱っ！う、熱いよ、サンちゃん！近い！直火焼きになってる！うぅ……ウィンちゃん、やっぱりもっと頑張って……！",
+      "zhCN": "Win，好像有点冷呢。手下留情呀。啊，Sun来了！Sun来了就没事了。哇啊，好烫！好、好烫呀，Sun！太近了！都要变成明火烧烤了！呜呜……Win，果然还是得再加把劲呀……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_gachaget": {
+      "ja": "せ……世界花ロータスレイクの、レンです……。遅くなってごめんね、その……色々、あって……。こ、これから頑張るから……許して、くれる……？",
+      "zhCN": "世……世界花莲花湖……我是莲……对不起，来晚了，那个……发生了很多事……接、接下来我会努力的……能……原谅我吗……？",
+      "source": "初入手剧情复用 · character story/fc0c92be99cd442b9346e17314bd43d4.bin"
+    },
+    "c/160057/fkg_battlestart001": {
+      "ja": "みんな、気をつけてね……。",
+      "zhCN": "大家要小心哦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_generalvoice001": {
+      "ja": "えへっ、えへへへへ……。",
+      "zhCN": "嘿嘿、嘿嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_normalattack001": {
+      "ja": "ごめんなさいっ！",
+      "zhCN": "对不起！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_generalvoice003": {
+      "ja": "こ、こんなのってないよ……。",
+      "zhCN": "哪、哪有这样的嘛……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/160057/fkg_skillattack001": {
+      "ja": "ふ、フラワー……！",
+      "zhCN": "花、花朵……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_generalvoice002": {
+      "ja": "も、もう……！",
+      "zhCN": "真、真是的……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/160057/fkg_damage001": {
+      "ja": "あにゃっ！",
+      "zhCN": "啊喵！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_damagetrap001": {
+      "ja": "ひゃっ！",
+      "zhCN": "呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_dead001": {
+      "ja": "あにゃぁ……。",
+      "zhCN": "啊喵……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_generalvoice004": {
+      "ja": "あ、お兄ちゃん！",
+      "zhCN": "啊，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/160057/fkg_victory001": {
+      "ja": "これで……良かったのかな……。",
+      "zhCN": "这样……就可以了吗……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_bootmypagetalk001": {
+      "ja": "サンちゃんが、よくすっぽんぽんで歩いてるけど、恥ずかしくないのかな……。恥ずかしいと感じる僕が変なのかな。お兄ちゃんはどう思う？",
+      "zhCN": "Sun经常光着身子到处走，她不会觉得害羞吗……会觉得害羞的我才比较奇怪吗？哥哥怎么看？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_existence001": {
+      "ja": "まだ生きてる……。",
+      "zhCN": "还活着呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_bootmypagetalk002": {
+      "ja": "お兄ちゃん、おかえりなさい。あのね、さっきベルちゃんが……はっ！ベルちゃん！？あ、あ、ううん！なんでもない！なんでもないから忘れてー！",
+      "zhCN": "哥哥，欢迎回来。那个呀，刚才贝尔她……啊！贝尔！？不、不、不是啦！什么都没有！什么事都没有，快忘掉吧——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/160057/fkg_defeat001": {
+      "ja": "ちゃんと……死んだ？",
+      "zhCN": "好好地……死掉了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_bootmypagetalk003": {
+      "ja": "おかえりの抱っこする？それとも……お、おかえりのキス？お兄ちゃんがしたいなら……い、いいよ。僕……お兄ちゃんのこと……す、す……すぅ……。",
+      "zhCN": "要来个欢迎回来的抱抱吗？还是说……欢、欢迎回来的亲亲？哥哥要是想的话……可、可以哦。我……对哥哥……喜、喜……呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/160057/fkg_finddoor001": {
+      "ja": "……見なかったことにして、もう帰らない？",
+      "zhCN": "……可不可以装作没看见，直接回去呀？",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/ren.json"
+    },
+    "c/160057/fkg_findout001": {
+      "ja": "な、何を見つけたの？",
+      "zhCN": "发、发现什么了呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_enjoyment001": {
+      "ja": "えっと、その……うーんと……え、えへへ……はぁ……ふぅ……。あ、あのね……あの……う、うぅ……やっぱりなんでもない……。",
+      "zhCN": "那个，就是……唔……嘿、嘿嘿……哈啊……呼……那、那个呀……就是……呜、呜呜……果然还是没什么……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_ptselect001": {
+      "ja": "僕でいいのかな……。",
+      "zhCN": "选我真的好吗……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_equipchange001": {
+      "ja": "僕に使いこなせるかな……。",
+      "zhCN": "我能用得好吗……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_enjoyment002": {
+      "ja": "お、お兄ちゃんって呼んでもいい？ベルちゃんが「兄さん」って呼んでたから……。いいの？本当に？ふふ、えへっ……ありがとう、お兄ちゃん！",
+      "zhCN": "可、可以叫你「哥哥」吗？因为贝尔也在叫你「哥哥」嘛……可以吗？真的吗？呼呼，嘿嘿……谢谢你，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/160057/fkg_charalevelup001": {
+      "ja": "おにゃにゃっ！",
+      "zhCN": "哦喵喵！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_evolut001": {
+      "ja": "うわぁっ！あ……夢か……夢じゃない！僕の力、なんだか大きくなってる！",
+      "zhCN": "哇啊！啊……是梦吗……不是梦！我的力量，总觉得变强大了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_mypagetalk001": {
+      "ja": "みんなは、まんまるな状態の僕たちのこと「毛玉」って呼んでたの？そっか、毛玉……ちょっと可愛いかも。お兄ちゃんも撫でてみる？あ、僕じゃなくって、このぬいぐるみの方！",
+      "zhCN": "大家以前一直管圆滚滚状态的我们叫「毛团」吗？这样啊，毛团……好像还有点可爱呢。哥哥也要摸摸看吗？啊，不是摸我，是这个玩偶啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_enjoyment003": {
+      "ja": "はぁ……お兄ちゃん呼びの許可はもらえたけど、よく考えるとみんなの前で呼ぶのは結構恥ずかしいかも。やっぱり他の呼び方に……えっ、だめ？お兄ちゃん以外禁止？な、な、なんでぇ……！？",
+      "zhCN": "哈啊……虽然允许我叫「哥哥」了，但仔细一想，在大家面前这么叫好像还是挺害羞的。果然还是换个别的称呼……咦，不行？除了「哥哥」以外一律禁止？为、为、为什么呀……！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/160057/fkg_mypagetalk002": {
+      "ja": "これでも僕はこの世界の神様の1つだから、時々みんながぎょっとするようなことも言うと思う。そういうの、なるべくなくしていこうと思ってるから、仲良くしてくれると嬉しいな。",
+      "zhCN": "别看我这样，我也算是这个世界的神明之一，所以有时可能会说出让大家吓一跳的话。那种话我会尽量改掉不说的，如果能和我好好相处，我会很开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/160057/fkg_mypagetalk003": {
+      "ja": "ロータスレイクの世界花は見た目的には2つあるけど、僕の性格とか考え方にはあんまり影響ないかな。しっかりとした自我が生まれ始めたのが1000年前からだから、変わるも何もないと思うけど。",
+      "zhCN": "莲花湖的世界花虽然看起来有两株，但对我的性格和想法好像没什么太大影响呢。毕竟我是从一千年前才开始有了清晰的自我，本来也就谈不上什么变不变吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/160057/fkg_mypageignore": {
+      "ja": "はぁ……やっぱり1人は落ち着くなぁ。でも……寂しい……。うぅ……心が2つあるぅ……。",
+      "zhCN": "哈啊……果然还是一个人最自在呀。可是……好寂寞……呜呜……我有两颗心呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/160057/fkg_present001": {
+      "ja": "えっ、こ、これ僕に？いいの？あ、いいんだ……えへっ、ありがとう！",
+      "zhCN": "咦，这、这是给我的吗？可以收下吗？啊，可以呀……嘿嘿，谢谢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_present001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_present002": {
+      "ja": "ほにゃっ！こ、これって、すごく可愛いね！本当に僕へのプレゼントなの？えへ……ありがとう、お兄ちゃん！",
+      "zhCN": "呼喵！这、这个，好可爱呀！真的是送给我的礼物吗？嘿嘿……谢谢你，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_present002.mp3 + 原音复核"
+    },
+    "c/160057/fkg_stagestart001": {
+      "ja": "す、進めばいいのかな？",
+      "zhCN": "往、往前走就行了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_title001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_loginbonus": {
+      "ja": "いいものもらえた？もらえなかったら、もう一回もらいに行く？怒られちゃうかな。",
+      "zhCN": "领到好东西了吗？要是没领到，要不要再去领一次？会不会挨骂呀。",
+      "source": "角色 JSON loginBonusEntries · characters/ren.json"
+    },
+    "c/160057/fkg_newyear001": {
+      "ja": "初日の出、ロータスレイクの湖に映ってすごかったね！水中から見上げても感動的なんだよ。今度はそっちから一緒に見てみようね。えへへ……来年の予約、もう取っちゃった！",
+      "zhCN": "新年日出倒映在莲花湖面上，真是太壮观了呢！从水底往上看也很让人感动哦。下次我们就从那边一起看吧。嘿嘿……明年的预约，我已经先订好啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_valentine001": {
+      "ja": "は、ハッピーバレンタイン、お兄ちゃん！チョコレート作ってみたんだ。今日は……そういう日だから……。えっと、その……気持ち込めたから、食べてくれると、嬉しい……です……。はぁ……",
+      "zhCN": "情、情人节快乐，哥哥！我试着做了巧克力哦。毕竟今天……就是那样的日子嘛……那个，就是……里面饱含了我的心意，要是你愿意吃的话，我会……很开心的……哈啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_whiteday001": {
+      "ja": "あ、ありがとう、お兄ちゃん！バレンタインのお返し、嬉しいな。えへへ……こんなに幸せでいいのかな、僕。うん……人の姿になってよかった。",
+      "zhCN": "谢、谢谢你，哥哥！收到情人节回礼好开心呀。嘿嘿……我真的可以这么幸福吗。嗯……能化作人形真是太好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_spring001": {
+      "ja": "ふぁっ……見て、お兄ちゃん！毛玉状態のブロスちゃんが、僕の膝の上で寝てる！可愛いね……。はぁ……ちょっとくらい吸っても、バレないかな……",
+      "zhCN": "哇啊……快看，哥哥！毛团状态的布洛丝正在我腿上睡觉呢！好可爱呀……哈啊……稍微吸一下，应该不会被发现吧……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_tanabata001": {
+      "ja": "湖一面に映る夜空の天の川、綺麗だね。お兄ちゃん、靴脱いで！ほら、裸足でパチャパチャ、気持ちいいよ！本物の夜空には、僕らはきっと一生届かないけど……こんな風に自分の幸せや納得を手に入れることは、できるよね。",
+      "zhCN": "整片湖面倒映着夜空中的银河，好美呀。哥哥，快把鞋子脱掉！你看，光着脚啪嗒啪嗒地踩水好舒服哦！真正的夜空，我们大概一辈子都触碰不到吧……但像这样收获属于自己的幸福和满足，还是做得到的对吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_summer001": {
+      "ja": "サンちゃんは海を自慢してくるけど、湖も気持ちいいよ！ベルちゃんの山や川もいいけど、僕的にはやっぱり湖かな。お兄ちゃんはどこ行きたい？待って、当てるね！うーんと……やっぱり、湖？",
+      "zhCN": "虽然Sun老是跟我炫耀大海，但湖也很舒服哦！贝尔的山和河也不错，不过对我来说果然还是湖吧。哥哥想去哪里呀？等等，让我猜猜！嗯……果然还是，湖吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_tsukimi001": {
+      "ja": "料理上手なフラワーナイトにお願いして、僕たちをモチーフにしたお月見団子を作ってもらったんだ！ほら、可愛いでしょ？まんまる団子、まんまる毛玉。並べて眺めてるだけで幸せ……えへっ！",
+      "zhCN": "我拜托了擅长料理的花骑士，请她以我们为原型做了赏月团子哦！你看，很可爱吧？圆滚滚的团子，圆滚滚的毛团。光是排在一起看着就觉得好幸福……嘿嘿！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_autumn001": {
+      "ja": "ベルちゃんの気配がする……。はっ！いつの間に後ろに！？落ち葉に紛れて現れるなんて、風流だよ、ベルちゃん……。おっ、焼き芋もくれるの？あ、ありがとう！お兄ちゃん、半分こする？",
+      "zhCN": "感觉到贝尔的气息了……啊！什么时候跑到后面去的！？混在落叶里悄然现身什么的，好风雅呀，贝尔……哦，烤红薯也分我吗？谢、谢谢！哥哥，我们要不要一人一半？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_halloween001": {
+      "ja": "リリィちゃんがハロウィンなのに水着を着てる……なんでだろう。お兄ちゃん、何か知ってる？えっ、僕の分の仮装もあるの？……でも、それって水着……？お、お兄ちゃん！？正気に戻ってぇー！",
+      "zhCN": "明明是万圣节，莉莉却穿着泳装……为什么呢。哥哥，你知道什么吗？咦，也有我的那份变装吗？……可是，那不也是泳装吗……？哥、哥哥！？快清醒一点啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/160057/fkg_holychristmas001": {
+      "ja": "あ、お兄ちゃん！今日の夜、空いてるかな？よ、よかったら僕と……その……デ、デートしませんか！えっ、オッケー？ほ、本当に！？や、やったぁ……！えへ、えへへへ……",
+      "zhCN": "啊，哥哥！今天晚上，你有空吗？要、要是不介意的话，能和我……那个……约、约会吗！咦，可以吗？真、真的吗！？太、太好了……！嘿嘿、嘿嘿嘿……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057-fkg_holychristmas001.mp3 + 原音复核"
+    }
+  }
+}

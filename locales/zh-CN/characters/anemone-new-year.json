@@ -18,6 +18,25 @@
   "bonusStageEntries": {
     "ん……いいものを見つけた。今年の私は、ちょっと希望が持てるかも……なんてね。": "嗯……找到好东西了。今年的我，大概可以多抱一点希望吧……开玩笑的。"
   },
+  "loginBonusEntries": {
+    "頑張ってる人には、ちゃんとご褒美があるんだよ。はい、いつもお疲れ様。": "努力的人当然会有奖励啦。\n来，一直以来辛苦了。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132931/fkg_loginbonus": "努力的人当然会有奖励啦。\n来，一直以来辛苦了。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 10,
+      "characterOrSkinIds": [
+        132931,
+        132932,
+        432931
+      ],
+      "audioResource": "c/132931/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "新春": "新春",
     "(新春)": "(新春)",

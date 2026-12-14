@@ -20,6 +20,23 @@
   "bonusStageEntries": {
     "こっちに進めるみたいだけど……。どうするかは、貴方の……ご主人様の判断に従うよ": "好像可以往这边走……。要怎么做，我听你……听主人的"
   },
+  "loginBonusEntries": {
+    "ご主人様、今日の支給品です。ちゃんと保管しておくから、必要な時は言ってね。": "主人，这是今天发的物资。\n我会好好保管的，需要时就告诉我吧。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132901001/fkg_loginbonus": "主人，这是今天发的物资。\n我会好好保管的，需要时就告诉我吧。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 14,
+      "characterOrSkinIds": [
+        132901001
+      ],
+      "audioResource": "c/132901001/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "メイド服": "女仆装",
     "(メイド服)": "(女仆装)",

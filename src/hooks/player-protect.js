@@ -7,7 +7,8 @@
     const scenes = game?.scenes;
     const gacha = game?.scenedata?.SceneGacha;
     if (!scenes?.SceneGacha || !gacha?.tabOrderNum || !mainType?.getSharedInstance) return;
-    const flow = [scenes.SceneGacha, scenes.SceneGachaLineup, scenes.SceneGachaAnyPickupLineup, scenes.SceneGachaAnyPickupTop,
+    const lineups = [scenes.SceneGachaLineup, scenes.SceneGachaAnyPickupLineup].filter(Boolean);
+    const flow = [scenes.SceneGacha, scenes.SceneGachaAnyPickupTop,
       scenes.SceneGachaProduction, scenes.SceneGachaProductionAdd, scenes.SceneGachaFlowerMemory, scenes.SceneDialogGachaConfirm,
       scenes.ScenePotSelectGachaproduction, scenes.SceneDialogPotSelectNewCard, scenes.SceneDialogPotSelectChangeCard]
       .filter(Boolean);
@@ -35,6 +36,8 @@
       for (let i = index; i >= 0; i--) {
         const scene = stack[i];
         if (!scene) continue;
+        // The shared roster is independent of the originating pool's payment and time restrictions.
+        if (lineups.some((type) => scene instanceof type)) return "local";
         if (!flow.some((type) => scene instanceof type)) {
           if (dialogs.some((type) => scene instanceof type)) continue;
           return undefined;

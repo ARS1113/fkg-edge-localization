@@ -19,6 +19,9 @@
   "bonusStageEntries": {
     "こっちにも道があるみたい。行ってみる？": "这边好像也有条路。去看看吗？"
   },
+  "loginBonusVoiceEntries": {
+    "c/141005/fkg_loginbonus": "看你平时这么努力，给你一点小奖励。\n收下吧。"
+  },
   "loginBonusEntries": {
     "いつも頑張ってるから、ささやかなご褒美よ。受け取って。": "看你平时这么努力，给你一点小奖励。\n收下吧。"
   },

@@ -1,0 +1,285 @@
+{
+  "characterVersion": "枸杞(复活节)",
+  "voices": {
+    "c/165613/fkg_winter001": {
+      "ja": "雪、降る、冬の訪れ。寒さ、感じる。団長、温もり、クコ、共有。手を繋ぐ、凍えずに。団結。これはきっと、冬の奇跡。",
+      "zhCN": "下雪，冬天来了。感觉，好冷。团长，这份温暖，枸杞，共享。牵起手，就不会受冻。团结。这一定是，冬天的奇迹。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_gachaget": {
+      "ja": "クコ、イースター、参加。団長、一緒？卵、発見、ワクワク、不可避。トリトニア調査隊、本領発揮",
+      "zhCN": "枸杞，复活节，参加。团长，一起吗？蛋，发现，期待，不可避免。观音兰调查队，大显身手！",
+      "source": "初入手剧情复用 · character story/9b1a5b55472a575b720ca6ca879f3775.bin"
+    },
+    "c/165613/fkg_battlestart001": {
+      "ja": "勝利、必須！",
+      "zhCN": "胜利，必须！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_generalvoice001": {
+      "ja": "クコ、喜ばしい。",
+      "zhCN": "枸杞，甚是欣喜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_normalattack001": {
+      "ja": "ぴょん！",
+      "zhCN": "蹦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_generalvoice003": {
+      "ja": "寂しいの、ダメ！",
+      "zhCN": "寂寞，不行！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_skillattack001": {
+      "ja": "クコ、躍動！",
+      "zhCN": "枸杞，跃动！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_skillattack003": {
+      "ja": "ウサギ、強い！",
+      "zhCN": "兔子，很强！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_skillattack003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_generalvoice002": {
+      "ja": "クコの心、沸点迎えた。",
+      "zhCN": "枸杞的心，迎来沸点！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/165613/fkg_damage001": {
+      "ja": "痛み……！",
+      "zhCN": "疼痛……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_damagetrap001": {
+      "ja": "おらら……",
+      "zhCN": "哎呀呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_dead001": {
+      "ja": "撤退、いたしかたなし……。",
+      "zhCN": "撤退，实属无奈……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_generalvoice004": {
+      "ja": "心が踊る。",
+      "zhCN": "心潮雀跃。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/165613/fkg_victory001": {
+      "ja": "クコ、勝利。ぴょんぴょん、跳躍！",
+      "zhCN": "枸杞，胜利。蹦蹦，跳跃！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_bootmypagetalk001": {
+      "ja": "団長、クコから質問、あり。豪華絢爛、勝負事、満載。そこにもバニーさん、いる。本当？",
+      "zhCN": "团长，枸杞，有问题。豪华绚烂，胜负云集。那里也有兔女郎，真的吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_existence001": {
+      "ja": "面目ない……。",
+      "zhCN": "实在惭愧……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_bootmypagetalk002": {
+      "ja": "ウサギの尻尾、モフモフする？団長、疲れ取れる。効果は抜群。心の癒し、クコがご提供。",
+      "zhCN": "兔子的尾巴，要摸摸看吗？团长，能消除疲劳。效果拔群。心灵治愈，由枸杞提供。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/165613/fkg_defeat001": {
+      "ja": "クコ、勝利に貢献。",
+      "zhCN": "枸杞，助阵胜利。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_bootmypagetalk003": {
+      "ja": "団長、お顔、一目見れば、クコ、疲労回復。いつも一緒、繋がる未来。明るい未来。",
+      "zhCN": "团长，只要看一眼你的脸，枸杞，疲劳恢复。永远在一起，相连的未来。光明的未来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_finddoor001": {
+      "ja": "団長、新たな道、クコ、確認。何があるか、見定める。役目、許可。",
+      "zhCN": "团长，新路，枸杞已确认。前方有什么，去查明。请准许，交给枸杞。",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/kuko-easter.json"
+    },
+    "c/165613/fkg_findout001": {
+      "ja": "卵、発見……卵じゃない？",
+      "zhCN": "蛋，发现……不是蛋？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment001": {
+      "ja": "イースターバニー。この衣装、ヘナ、同一。嬉し恥ずかしい。二人とも可愛い？クコ、団長の感想、欲しい。",
+      "zhCN": "复活节兔女郎。这身衣服，和散沫花，同款。又开心又害羞。两个人都可爱吗？枸杞，想要团长的感想。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_ptselect001": {
+      "ja": "クコ、選出。団長、正しい選択！",
+      "zhCN": "枸杞，入选。团长，正确的选择！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_equipchange001": {
+      "ja": "整われていく……。",
+      "zhCN": "逐渐整备好了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment002": {
+      "ja": "ウサギ、ぴょんぴょん、跳躍。クコ、同じく跳躍。ウサ耳、ゆらゆら。心と同じ、ご機嫌。団長、クコと一緒、ぴょんぴょん、する？",
+      "zhCN": "兔子，蹦蹦，跳跃。枸杞，同样跳跃。兔耳朵，摇摇晃晃。和心情一样，欢欣雀跃。团长，和枸杞一起，蹦蹦跳吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/165613/fkg_charalevelup001": {
+      "ja": "クコ、さらに高く、飛翔！",
+      "zhCN": "枸杞，向更高处，飞翔！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_evolut001": {
+      "ja": "団長、卵、発見した。クコ、大量獲得。団長にもお裾分け。まだまだ、お祭り継続。ワクワクが止まらない。",
+      "zhCN": "团长，蛋，发现了。枸杞，大量收获。也分给团长一份。庆典，仍在继续。期待得停不下来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_flowering001": {
+      "ja": "団長、一緒。収穫祭、楽しい。もっと、もっと、幸せ継続。クコ、感謝感激。ウサギ生活で、祝福も大収穫！",
+      "zhCN": "团长，一起。收获祭，真开心。更加，更加，延续幸福。枸杞，感激不尽。借着兔兔生活，祝福也大丰收！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_flowering001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypagetalk001": {
+      "ja": "クコ、過去、考慮、こだわらない。未来、考慮、強いこだわり。団長、クコと一緒、安心。",
+      "zhCN": "枸杞，考量过去，并不执着。考量未来，十分执着。团长，和枸杞在一起，安心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment003": {
+      "ja": "クコ、団長とイースター、楽しむ、幸せ。永遠に続く、ワクワクドキドキ、感じる。この先も、ずっとずっと、心、飛翔。クコ、幸せウサギ。",
+      "zhCN": "枸杞，和团长共度复活节，开心，幸福。感受到了，永远持续的激动与心动。今后也会，一直一直，心情飞翔。枸杞，幸福小兔。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypagetalk002": {
+      "ja": "卵、捜索。団長、協力要請。クコ、遠方。団長、近辺。作戦開始！",
+      "zhCN": "蛋，搜寻。团长，请求协助。枸杞，负责远处。团长，负责近处。作战开始！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypagetalk003": {
+      "ja": "団長、視線、感じる。クコに用事？だけど、ジロジロ、ダメ。クコ、赤くなる。茹で上がる。",
+      "zhCN": "团长，视线，感受到了。找枸杞有事？不过，直勾勾地看，不行。枸杞，会脸红的。要煮熟了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypageignore": {
+      "ja": "ウサギ、寂しい、ダメ、絶対。クコ、緊急事態。団長、探す。卵と一緒。",
+      "zhCN": "兔子，寂寞，绝对，不行。枸杞，紧急事态。寻找，团长。和找蛋一样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/165613/fkg_present001": {
+      "ja": "突然の喜び、心躍る。団長、感謝。",
+      "zhCN": "突如其来的喜悦，心情雀跃。团长，感谢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_present001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_present002": {
+      "ja": "クコ、歓喜。団長に感謝。終始、微笑み。溢れる、ご機嫌。",
+      "zhCN": "枸杞，欢喜。感谢团长。始终，保持微笑。好心情，满溢而出。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_present002.mp3 + 原音复核"
+    },
+    "c/165613/fkg_stagestart001": {
+      "ja": "クコ、脱兎の如く！",
+      "zhCN": "枸杞，动如脱兔！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_title001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_loginbonus": {
+      "ja": "お荷物、配達。クコ、受け取り完了。団長、中身、確認。卵？ウサギ？ワクワク。",
+      "zhCN": "包裹，送达。枸杞，签收完毕。团长，请检查包裹。蛋？兔子？好期待。",
+      "source": "角色 JSON loginBonusEntries · characters/kuko-easter.json"
+    },
+    "c/165613/fkg_mypagetalk004": {
+      "ja": "イースター、ご馳走、多数。団長、食べ過ぎ？胃薬、漢方、用意。",
+      "zhCN": "复活节，佳肴，众多。团长，吃撑了？胃药，中药，备好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk004.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypagetalk005": {
+      "ja": "ウサギ、幸運、配達。クコ、幸せ、探す。団長に届ける。",
+      "zhCN": "兔子，派送幸运。枸杞，寻找幸福。送到团长手中。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk005.mp3 + 原音复核"
+    },
+    "c/165613/fkg_mypagetalk006": {
+      "ja": "ウサギ、優秀。感覚鋭敏、危険察知。トリトニア調査隊、活動、お役立ち。",
+      "zhCN": "兔子，优秀。感官敏锐，察觉危险。观音兰调查队，行动，能帮上忙。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_mypagetalk006.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment004": {
+      "ja": "祝祭、幸福。団長一緒、クコ幸福。両方、重複。クコ、歓喜、重複。",
+      "zhCN": "庆典，幸福。和团长在一起，枸杞幸福。两者，叠加。枸杞，双倍欢喜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment004.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment005": {
+      "ja": "ウサギ、可愛い。団長、着用志向？可愛い、確信。クコとお揃い、ダメ？",
+      "zhCN": "兔子，可爱。团长，想试穿吗？肯定可爱，确信。和枸杞穿同款，不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment005.mp3 + 原音复核"
+    },
+    "c/165613/fkg_enjoyment006": {
+      "ja": "ウサギ、多産、象徴。団長、子孫、所望？はい、クコ、尽力！",
+      "zhCN": "兔子，多产，象征。团长，渴望子嗣？好的，枸杞，尽力！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_enjoyment006.mp3 + 原音复核"
+    },
+    "c/165613/fkg_present003": {
+      "ja": "イースター、ご祝儀？クコ、感謝。",
+      "zhCN": "复活节，贺礼？枸杞，感谢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_present003.mp3 + 原音复核"
+    },
+    "c/165613/fkg_present004": {
+      "ja": "団長、慧眼！クコ、これ、必要！歓喜！とっても感謝！",
+      "zhCN": "团长，好眼光！枸杞，正需要这个！欢喜！非常感谢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_present004.mp3 + 原音复核"
+    },
+    "c/165613/fkg_newyear001": {
+      "ja": "感謝、新春。未来への願い、詰め込む。過去、忘れる。昨年の苦悩、水に流す。クコの願い、みんなと共に。幸せ、今年も。",
+      "zhCN": "感恩，新春。把对未来的祈愿，悉数装入。过往，忘却。去年的苦恼，随水流去。枸杞的心愿，与大家同在。幸福，今年也要继续。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_valentine001": {
+      "ja": "心、きらめく、バレンタイン。愛、贈る、勇気。チョコレート、甘美な証。団長、特別な贈り物。一粒、一心。クコ、想い込めて。団長、幸せ？クコ、幸せ。",
+      "zhCN": "心灵，闪耀，情人节。献出爱意的，勇气。巧克力，甘美的证明。团长，特别的礼物。一颗，一心。枸杞，倾注心意。团长，幸福吗？枸杞，很幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_whiteday001": {
+      "ja": "今日、返礼の舞台。クコ、待つ。ドキドキ、ドキドキ。けど、クコの心、軽やか。微笑み、答え、待つ。",
+      "zhCN": "今日，回礼的舞台。枸杞，等待。扑通扑通，扑通扑通。不过，枸杞的心情，很轻快。面带微笑，静候回答。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_spring001": {
+      "ja": "花開く春、命の息吹、溢れる大地。クコ、微笑む。桜の舞、心に彩り。団長と共に歩む。春風、誘う冒険。",
+      "zhCN": "百花绽放的春天，生命的气息，满溢大地。枸杞，微笑。樱花飞舞，装点心间。与团长携手同行。春风，邀往冒险。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_tanabata001": {
+      "ja": "星空、織りなす奇跡。七夕の夜、願いを込めて。クコ、手に筆。短冊に書く。団長との、未来の夢。",
+      "zhCN": "星空，织就奇迹。七夕之夜，倾注心愿。枸杞，手执笔。写在许愿签上。与团长的，未来之梦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_summer001": {
+      "ja": "陽光、凛々。夏の日、暑い。海辺、波音に耳を澄ませば、クコ、幸せな笑顔。団長、一緒に海行く。きらめく砂浜、冒険の舞台。",
+      "zhCN": "艳阳，熠熠。夏日，炎炎。海边，侧耳倾听海浪声，枸杞，露出幸福的笑容。团长，一起去海边。闪耀的沙滩，冒险的舞台。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_tsukimi001": {
+      "ja": "月明かり、照らす祭り。ワクワク。団長、一緒に盃、交わす。クコ、団長に寄り添う。心に満たされる。月の光と一緒。",
+      "zhCN": "月光，照亮的祭典。好期待。团长，一起共饮一杯。枸杞，依偎在团长身旁。内心，充盈满足。与月光一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_autumn001": {
+      "ja": "紅葉、彩る秋。クコ、思わず感動。クコ、心落ち着かせて、秋の風景、感じる。団長、手を繋ぐ。大丈夫？秋の散歩、二人の思い出、刻む。",
+      "zhCN": "红叶，点缀之秋。枸杞，不禁感动。枸杞，静下心来，感受，秋日的风景。团长，牵起手。可以吗？秋日漫步，铭刻，两人的回忆。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_halloween001": {
+      "ja": "変身、祝う、ハロウィン。仮装、楽しむ。トリトニア調査隊、モンスター。クコ、お化け。笑顔、不変。ハッピー、不変。いつも、仲間と。",
+      "zhCN": "变身，欢庆，万圣节。变装，尽情享受。观音兰调查队，化身怪物。枸杞，扮演幽灵。笑容，不变。快乐，不变。永远，和伙伴们在一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/165613/fkg_holychristmas001": {
+      "ja": "ツリー輝く、クリスマスの夜。団長、贈り物。クコ、喜ぶ。笑顔、溢れる。一緒に祝う、クリスマス、特別。体は冷たい、けど、心、温かい。",
+      "zhCN": "圣诞树闪耀，圣诞之夜。团长，送来礼物。枸杞，开心。笑容，满溢。共同庆祝，圣诞节，格外特别。身体冰凉，但是，心，很温暖。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165613-fkg_holychristmas001.mp3 + 原音复核"
+    }
+  }
+}

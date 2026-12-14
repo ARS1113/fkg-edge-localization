@@ -1,0 +1,245 @@
+{
+  "characterVersion": "散沫花［永远的誓（祝福）］",
+  "voices": {
+    "f/380/fkg_000380_introduction001_forever": {
+      "ja": "ヘナ、愛、わかった。にぃに、愛の授業、たくさんしてくれた。ヘナ、これからも、愛、求む、にぃにも、求めて。ヘナ、にぃにに、贈る、愛、たくさん……なの！",
+      "zhCN": "散沫花，懂爱了。哥哥，给散沫花，上了好多爱的课。散沫花，今后也想要，爱。哥哥，也要向散沫花要哦。散沫花，送给哥哥，好多好多，爱……呢！",
+      "source": "角色词典原文 + 原音复核 · f380-fkg_000380_introduction001_forever.mp3"
+    },
+    "f/380/fkg_000380_autumn001_forever": {
+      "ja": "芸術の秋。ヘナもデザイン捗る。作品、創作、快調！でも、メトメトと採用作品選択、悩んでる。夫の意見、求む。",
+      "zhCN": "艺术之秋。散沫花的设计也进展顺利。作品、创作、状态极佳！不过，和梅托梅托在选定采用哪件作品上，有点烦恼。征求丈夫的意见。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_autumn001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_autumn002_forever": {
+      "ja": "空気、清涼。お外でお散歩。ヘナの心、爽やか。森、真っ赤、綺麗……。葉っぱ、なぜ紅葉？不思議？一緒に、もっと歩く。綺麗な不思議、味わう……なの。",
+      "zhCN": "空气，清凉。到外面散步。散沫花的心情，神清气爽。森林，红彤彤，好漂亮……树叶，为什么会变红？好神奇？一起，再多走走。品味这美丽的不可思议……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_autumn002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_battlestart001_forever": {
+      "ja": "ヘナとにぃにの仲、壊させない！",
+      "zhCN": "不会让人破坏散沫花和哥哥的关系！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_battlestart001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_battlestart002_forever": {
+      "ja": "ニーニーいる。だからヘナ平気。",
+      "zhCN": "有哥哥在。所以散沫花不要紧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_battlestart002_forever.mp3"
+    },
+    "f/380/fkg_000380_bootmypagetalk001_forever": {
+      "ja": "ヘナお留守番してた。寂しかったちょっと。でも心ニーニーと一緒。帰ってきて嬉しいの。",
+      "zhCN": "散沫花一直在看家。有一点点寂寞。不过心里一直和哥哥在一起。你回来真开心……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_bootmypagetalk001_forever.mp3"
+    },
+    "f/380/fkg_000380_bootmypagetalk002_forever": {
+      "ja": "ボンジュール！クレソン語、習得順調！にぃにも学びたい？2人一緒、お勉強。素敵！憧憬……なの！",
+      "zhCN": "邦茹尔！豆瓣菜语，掌握顺利！哥哥也想学吗？两个人一起，学习。好棒！好向往……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_bootmypagetalk002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_bootmypagetalk003_forever": {
+      "ja": "メトメト、副隊長……みんな最近、ニコニコ。ヘナとにぃに、仲良しなの見て、ニコニコ。ヘナとにぃに、ニコニコ。みんな、幸せ！",
+      "zhCN": "梅托梅托、副队长……大家最近，都笑眯眯的。看着散沫花和哥哥，那么要好，笑眯眯的。散沫花和哥哥，笑眯眯。大家都，好幸福！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_bootmypagetalk003_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_equipchange001_forever": {
+      "ja": "ニーニー選択ヘナの服なんでも好き。",
+      "zhCN": "哥哥选的，散沫花的衣服，哪件都喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_equipchange001_forever.mp3"
+    },
+    "f/380/fkg_000380_freegachaplay_forever": {
+      "ja": "新しい仲間、ワクワク。でも、にぃに、ヘナのこと放置、ダメ。ヘナ、嫉妬……うぅー……。",
+      "zhCN": "新伙伴，好期待。不过，哥哥，不许冷落散沫花哦。散沫花，会吃醋……呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_freegachaplay_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_generalvoice001_forever": {
+      "ja": "喜色満面！ヘナの顔、キラキラ！",
+      "zhCN": "喜色满面！散沫花的脸蛋，亮晶晶！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_generalvoice001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_generalvoice002_forever": {
+      "ja": "ヘナ、プンプン！怒り心頭！",
+      "zhCN": "散沫花，气鼓鼓！怒火中烧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_generalvoice002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_generalvoice003_forever": {
+      "ja": "しょんぼり。ニーニー元気頂戴。",
+      "zhCN": "垂头丧气。哥哥，请分我一点精神。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_generalvoice003_forever.mp3"
+    },
+    "f/380/fkg_000380_generalvoice004_forever": {
+      "ja": "楽しくてふわふわ。",
+      "zhCN": "好开心，轻飘飘的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_generalvoice004_forever.mp3"
+    },
+    "f/380/fkg_000380_halloween001_forever": {
+      "ja": "にぃに、街に仮装した人いっぱい。仮装、興味津々！ヘナ、にぃにと夫婦のお化け希望。夫婦のお化け、どんな衣装？考える。",
+      "zhCN": "哥哥，街上好多变装的人。对变装，兴趣浓厚！散沫花，希望能和哥哥扮成夫妻幽灵。夫妻幽灵，该穿什么样的衣服呢？思考一下。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_halloween001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_halloween002_forever": {
+      "ja": "トリック・オア・トリート！いたずら、いけない。お菓子、いい。だからにぃににお菓子あげる。にぃに、いたずらしたら、めっ！なの。",
+      "zhCN": "不给糖就捣蛋！恶作剧，不可以。糖果，可以。所以送给哥哥糖果。哥哥要是敢恶作剧，不许……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_halloween002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_holychristmas001_forever": {
+      "ja": "にぃに、大きな靴下、吊るすこと奨励。ヘナ、サンタになる。にぃに、いい子？プレゼント贈呈。え？にぃにもヘナにプレゼント？サンタになる？えへへ……愛情交換♪",
+      "zhCN": "哥哥，建议挂上大大的袜子。散沫花，来当圣诞老人。哥哥，是好孩子吗？呈上礼物。咦？哥哥也要送散沫花礼物？要当圣诞老人吗？嘿嘿……交换爱意♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_holychristmas001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_holychristmas002_forever": {
+      "ja": "クリスマスパーティー料理はヘナの手作り。ニーニー期待推奨妻から夫へのプレゼント2人きりクリスマス楽しむなの。",
+      "zhCN": "圣诞派对，料理是散沫花亲手做的。推荐哥哥多多期待。妻子送给丈夫的礼物。两个人独处，享受圣诞节……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_holychristmas002_forever.mp3"
+    },
+    "f/380/fkg_000380_loginbonus_forever": {
+      "ja": "にぃに、贈り物、来てる。きっと、いいもの。ヘナ、ワクワク。にぃにも、ワクワク？",
+      "zhCN": "哥哥，礼物，来了。肯定是好东西。散沫花，好期待。哥哥，也期待？",
+      "source": "角色 JSON loginBonusEntries · characters/henna.json"
+    },
+    "f/380/fkg_000380_mypageignore_forever": {
+      "ja": "にぃに、お疲れ？夫を癒やす、妻の務め。肩、もみもみ……背中、さすさす……夫は、はぁ……あぅ……。にぃに、待ってたら、ヘナ、眠い……おやすみ……なの……。ふぅ……ぅ……。",
+      "zhCN": "哥哥，累了吗？抚慰丈夫，是妻子的职责。捏捏，肩膀……揉揉，后背……丈夫呀，哈啊……唔嗯……等哥哥的时候，散沫花，好困……晚安……呢……呼……呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypageignore_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_mypagetalk001_forever": {
+      "ja": "今日もヘナデザインの練習。これ練習の成果。ニーニーどれが1番好き。ああニーニー困ってる。全部好き。",
+      "zhCN": "今天，散沫花也在练习设计。这是练习的成果。哥哥，最喜欢哪一个？啊，哥哥犯难了。全都喜欢吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk001_forever.mp3"
+    },
+    "f/380/fkg_000380_mypagetalk002_forever": {
+      "ja": "鏡の料理ワイルドクレソンの料理綺麗。ヘナも料理作る。どれ好き。ヘナの個性ニーニーの好みどうしよう。悩む。",
+      "zhCN": "萝藦的料理，豪放。豆瓣菜的料理，精致。散沫花也来做料理。喜欢哪一种？散沫花的个性，哥哥的喜好，怎么办好呢。好烦恼。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk002_forever.mp3"
+    },
+    "f/380/fkg_000380_mypagetalk003_forever": {
+      "ja": "ヘナ記憶の明瞭化希望してる。でも怖い悲しい辛い予感。ううん、ニーニーぎゅっとして旦那様一緒なら怖くない。なの。",
+      "zhCN": "散沫花，希望能找回清晰的记忆。可是，有种害怕、悲伤、痛苦的预感。嗯……哥哥，紧紧抱住我。只要和老公在一起，就不害怕……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk003_forever.mp3"
+    },
+    "f/380/fkg_000380_mypagetalk004_forever": {
+      "ja": "クコも、メトメトも、背中あったかい。好き。でも、にぃに、一番広い、一番あったかい、大好き……なの。にぃにも、ヘナの背中、抱きついて、好きって思って。切実に希望。",
+      "zhCN": "枸杞也好，梅托梅托也好，后背都暖呼呼的。喜欢。不过，哥哥的，最宽阔，最温暖，最喜欢……啦。哥哥也请，抱住散沫花的后背，心里想着喜欢我。迫切希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk004_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_mypagetalk005_forever": {
+      "ja": "結婚報告手紙準備ヘナデザインたくさんした全部ヘナとニーニー2人が並ぶデザイン充実充実心温かポカポカ",
+      "zhCN": "准备结婚报告的信。散沫花设计了好多图案。全都是散沫花和哥哥两个人并肩在一起的图案。充实，充实。心里暖呼呼、暖洋洋。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk005_forever.mp3"
+    },
+    "f/380/fkg_000380_mypagetalk006_forever": {
+      "ja": "ニーニー愛をくれた。ヘナも愛をあげる。気持ち、幸せ。もっと幸せいっぱい。求む。みんなに愛与える。世界幸せいっぱい。きっと嬉しい。",
+      "zhCN": "哥哥，给了我爱。散沫花，也把爱给你。这份心情，好幸福。想要，更多满满的幸福。把爱分给大家。世界，充满幸福。大家一定会开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_mypagetalk006_forever.mp3"
+    },
+    "f/380/fkg_000380_newyear001_forever": {
+      "ja": "あけましておめでとう。なの。クコヘナにお年玉くれた。ヘナクコにお年玉あげた。2人でほんわか。おめでとう。なの。",
+      "zhCN": "新年快乐……呢。枸杞，给了散沫花压岁钱。散沫花，也给了枸杞压岁钱。两个人，暖融融的。新年快乐……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_newyear001_forever.mp3"
+    },
+    "f/380/fkg_000380_newyear002_forever": {
+      "ja": "おもち、ぷにぷに。にょーん……伸びる。珍妙、楽しい！はむ……美味！……うん、にょーん……はい。にぃにも食べる、推奨。縁起物、健康長生き。これはいいもの……なの。",
+      "zhCN": "年糕，软乎乎。咻地……拉长啦。新奇又好玩！啊呜……美味！……嗯，拉长……给你。也推荐，哥哥吃。好彩头，健康长寿。这是好东西……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_newyear002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_ptselect001_forever": {
+      "ja": "今日もにぃにと一緒。出航！",
+      "zhCN": "今天也和哥哥在一起。出航！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_ptselect001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_ptselect002_forever": {
+      "ja": "出発。ドキドキワクワク。",
+      "zhCN": "出发。心跳加速，满怀期待。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_ptselect002_forever.mp3"
+    },
+    "f/380/fkg_000380_spring001_forever": {
+      "ja": "レジャー、みんなでお花見！クレソン、カガミ、料理いっぱい！お花、華美！料理、美味！みんな一緒、お花の下、のどかなひととき。",
+      "zhCN": "郊游，大家一起赏花！豆瓣菜、萝藦，做了好多料理！花朵，绚丽！料理，美味！大家在一起，在花树下，度过悠闲的时光。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_spring001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_spring002_forever": {
+      "ja": "気温、暖かい。にぃに、眠い？にぃに、ヘナの背中、どうぞ。妻、夫を支える。……ん、うー、重いかも……。やっぱり、ヘナ、にぃにの背中で寝たい。",
+      "zhCN": "气温，好暖和。哥哥，困了吗？哥哥，散沫花的后背，请用。妻子，支撑丈夫。……嗯、唔，可能有点重……果然，散沫花，还是想趴在哥哥的背上睡。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_spring002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_staminamax_forever": {
+      "ja": "ニーニー元気いっぱい。ヘナも元気いっぱい。ニーニーと一緒。どこまでも行けそう。なの。",
+      "zhCN": "哥哥，精力充沛。散沫花，也精力充沛。和哥哥在一起，无论哪里都能去……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_staminamax_forever.mp3"
+    },
+    "f/380/fkg_000380_summer001_forever": {
+      "ja": "かき氷、美食。でも、頭キーン。これ、美味の代償？等価交換？キーン、いや。でも、甘味、清涼……うぅー、ヘナ、どうしよう……困惑……。",
+      "zhCN": "刨冰，美食。可是，冰得头疼。这难道是，美味的代价？等价交换？冰得头疼，讨厌。可是，甘甜，清凉……呜，散沫花，怎么办好……困惑……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_summer001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_summer002_forever": {
+      "ja": "みんなヘナに水着プレゼント。色気のある水着。可愛い水着。夫が喜ぶ水着。ニーニーどっちが好き。",
+      "zhCN": "大家送了散沫花泳衣当礼物。性感的泳衣。可爱的泳衣。丈夫会喜欢的泳衣。哥哥，更喜欢哪一款？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_summer002_forever.mp3"
+    },
+    "f/380/fkg_000380_tanabata001_forever": {
+      "ja": "特製短冊イラストヘナのデザイン。短冊目立つ。みんなの願い叶う。ニーニーの願い叶うの希望。",
+      "zhCN": "特制许愿签，插图是散沫花设计的。许愿签，很显眼。大家的愿望，都会实现。希望哥哥的愿望，也能实现。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_tanabata001_forever.mp3"
+    },
+    "f/380/fkg_000380_tanabata002_forever": {
+      "ja": "天の川伝説。会えない2人、悲哀。でも、七夕には会える。よかった……なの。にぃには、離れない？ヘナは、離れるの、いや。だから、抱擁！ぎゅうぅーっ！",
+      "zhCN": "银河的传说。不能相见的两人，好悲伤。不过，到了七夕就能见面。太好了……呢。哥哥，不会离开吧？散沫花，讨厌分开。所以，拥抱！紧紧抱～住！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_tanabata002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_teien001_forever": {
+      "ja": "ヘナとニーニー愛のお庭",
+      "zhCN": "散沫花和哥哥，爱的庭园。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_teien001_forever.mp3"
+    },
+    "f/380/fkg_000380_teien002_forever": {
+      "ja": "ベンチにテーブルヘナ模様デザインする。",
+      "zhCN": "长椅和桌子，散沫花来设计花纹。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_teien002_forever.mp3"
+    },
+    "f/380/fkg_000380_teien003_forever": {
+      "ja": "ニーニーヘナと一緒に土いじり希望。",
+      "zhCN": "哥哥，希望能和散沫花一起摆弄泥土。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_teien003_forever.mp3"
+    },
+    "f/380/fkg_000380_tsukimi001_forever": {
+      "ja": "お月見団子大量生産。みんなでモグモグ。月はまんまる。お団子もまんまる。これ月の味。お月様も甘くてビミ",
+      "zhCN": "赏月团子，大批量生产。大家一起，啊呜啊呜。月亮，圆滚滚。团子，也圆滚滚。这就是月亮的味道。月亮也甜甜的，好美味。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_tsukimi001_forever.mp3"
+    },
+    "f/380/fkg_000380_tsukimi002_forever": {
+      "ja": "プレーヌ・リュンヌ……えへへ。ヘナ、クレソン語練習。今、発音可能。クレソン語で満月。ヘナ、発音流暢。にぃに、ヘナを賞賛。ヘナ、嬉しい……なの。",
+      "zhCN": "普莱娜·吕娜……嘿嘿。散沫花，练习豆瓣菜语。现在，会发音了。用豆瓣菜语来说就是满月。散沫花，发音流利。哥哥，称赞散沫花。散沫花，好开心……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_tsukimi002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_valentine001_forever": {
+      "ja": "ヘナチョコを作り過ぎた。愛情過多抑制困難。ニーニーたくさん食べるの強く推奨。ニーニー美味しそう。ニーニー幸福。ヘナも幸福。",
+      "zhCN": "散沫花，巧克力做太多了。爱意过剩，难以抑制。强烈建议哥哥多吃一点。哥哥，吃得好香。哥哥，好幸福。散沫花，也好幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_valentine001_forever.mp3"
+    },
+    "f/380/fkg_000380_valentine002_forever": {
+      "ja": "ヘナチョコをデザインする。夫への愛ハートがたくさん。ニーニーのためのヘナの愛たくさん食べて",
+      "zhCN": "散沫花，来设计巧克力。对丈夫的爱，好多好多的爱心。献给哥哥的、散沫花的爱，请多吃一点。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_valentine002_forever.mp3"
+    },
+    "f/380/fkg_000380_whiteday001_forever": {
+      "ja": "にぃに、甘い匂いする。予測。これはホワイトデーのお返し。夫から妻への愛。ヘナ、ニコニコで待ってる。",
+      "zhCN": "哥哥，身上有甜甜的香味。预测。这是白色情人节的回礼。丈夫对妻子的爱。散沫花，笑眯眯地等着哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_whiteday001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_whiteday002_forever": {
+      "ja": "これ、ホワイトデー、愛のお返し？夫からの愛。はむ……んー、美味！とろけて……ふぅ、んー……愛、いっぱい！にぃにの愛の味、至高……なの！",
+      "zhCN": "这是，白色情人节，爱的回礼？来自丈夫的爱。啊呜……嗯～，美味！入口即化……呼、嗯～……爱，满满的！哥哥的爱的味道，至高无上……呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_whiteday002_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_winter001_forever": {
+      "ja": "寒い日はお部屋でぬくぬく。もっとぬくぬく所望。にぃに、着座希望。広い背中、ぎゅうーっ！……はぁ、愛がいっぱい。あったかいの、好き……なの。",
+      "zhCN": "寒冷的日子，在房间里暖融融的。想要更暖和一点。哥哥，请坐下。宽阔的后背，紧紧抱住——！……哈啊，爱意满满。暖呼呼的感觉，最喜欢……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_winter001_forever.mp3 + 原音复核"
+    },
+    "f/380/fkg_000380_winter002_forever": {
+      "ja": "フローズンヨーグルト？凍らせてカチカチ？はむ……ん！これ未知の味！シャリシャリ、美味！にぃに、感謝！はむ、んー……んーっ！暖かい部屋、冷たいヨーグルト、贅沢……！",
+      "zhCN": "冷冻酸奶？冻得硬邦邦的吗？啊呜……嗯！这是未知的味道！沙沙脆脆，美味！谢谢，哥哥！啊呜、嗯～……嗯——！温暖的房间，冰凉的酸奶，好奢华……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f380-fkg_000380_winter002_forever.mp3 + 原音复核"
+    }
+  }
+}

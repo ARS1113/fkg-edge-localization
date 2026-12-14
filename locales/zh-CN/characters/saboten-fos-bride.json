@@ -19,6 +19,9 @@
   "bonusStageEntries": {
     "隠しステージ……？行った方がいいって、思う": "隐藏关卡……？我觉得，还是去看看比较好。"
   },
+  "loginBonusVoiceEntries": {
+    "c/131003/fkg_loginbonus": "今天的……奖励。\n为了和平……好好用它吧。"
+  },
   "loginBonusEntries": {
     "今日の……ご褒美。平和のために……使おうね。": "今天的……奖励。\n为了和平……好好用它吧。"
   },

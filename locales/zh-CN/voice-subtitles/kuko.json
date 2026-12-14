@@ -1,0 +1,550 @@
+{
+  "characterVersion": "枸杞",
+  "voices": {
+    "c/165601/fkg_winter003": {
+      "ja": "あぁ……風邪、罹患？体温上昇、発汗確認。団長、看病所望？……うぅん。クコ、発奮！葛根湯、用意あり。クコ特製。……はっ、治療方法、追加。葛根湯、口移し。人に移す、治癒加速。んちゅーっ。",
+      "zhCN": "啊……感染风寒了？体温上升，确认出汗。团长，想要照料？……嗯。枸杞，干劲十足！备有葛根汤。枸杞特制。……啊，治疗方法，追加。葛根汤，嘴对嘴喂。过给别人，加速痊愈。啾——。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_winter003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_winter001": {
+      "ja": "団長、同行希望。目的、セーター受領。カガミ特製。えへへっ……。クコ、待望、待望。着衣、お出かけ希望。団長、一緒、お散歩。クコ、セーター着衣、ぎゅって密着。団長、寒い、ない。",
+      "zhCN": "团长，请求同行。目的，领取毛衣。萝藦特制。嘿嘿……枸杞，期盼，好期盼。穿上衣服，想要出门。团长，一起，散步。枸杞，穿上毛衣，紧紧贴在一起。团长，不会觉得冷。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_winter002": {
+      "ja": "雪……はぁぁ……白い、純白。チラチラ、チラチラ、綺麗。クコ初見。ロータスレイク、降雪なし。お外出発！遊戯、雪、全部体験希望！",
+      "zhCN": "雪……哈啊……白白的，纯白。纷纷扬扬，纷纷扬扬，好漂亮。枸杞第一次见。莲花湖，不下雪。出发去外面！玩耍，雪，全都想要体验！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_winter002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_gachaget": {
+      "ja": "クコは、クコって言う。お医者さん、トリトニア調査隊の。漢方、好き、得意。情報、提供。クコ、記憶皆無。無いけど、気にしてない。あなた、団長も気にしない。オーケー？　そしたら、クコ頑張る。あい",
+      "zhCN": "枸杞，名字叫枸杞。是医生，观音兰调查队的。中药，喜欢，拿手。情报，提供。枸杞，毫无记忆。虽然没有，但并不在意。你，团长也不在意。OK？那，枸杞会努力的。嗯。",
+      "source": "初入手剧情复用 · character story/8ef8cc847473254e1c5f6d1b45bbf68a.bin"
+    },
+    "c/165601/fkg_battlestart001": {
+      "ja": "汚れ、不可。フェンネル、激怒。",
+      "zhCN": "弄脏，不行。茴香，会大发雷霆。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_generalvoice001": {
+      "ja": "乳房、パンパン！……ん？誤用？",
+      "zhCN": "乳房，胀鼓鼓！……嗯？用错词了？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_battlestart002": {
+      "ja": "害虫、打倒。オニヴァー！",
+      "zhCN": "害虫，打倒。出发！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_battlestart002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_normalattack001": {
+      "ja": "邪魔。",
+      "zhCN": "碍事。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_normalattack002": {
+      "ja": "攻撃。",
+      "zhCN": "攻击。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_normalattack002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_generalvoice003": {
+      "ja": "帰る……バイバイ。",
+      "zhCN": "回去了……拜拜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_skillattack001": {
+      "ja": "魔法、ドン！",
+      "zhCN": "魔法，咚！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_skillattack002": {
+      "ja": "存在、不許可。",
+      "zhCN": "存在，不许可。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_skillattack002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_skillattack003": {
+      "ja": "ぶんぶん、攻撃！",
+      "zhCN": "呼呼挥动，攻击！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_skillattack003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_skillattack004": {
+      "ja": "消滅！",
+      "zhCN": "消灭！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_skillattack004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_generalvoice002": {
+      "ja": "コレール……クコ、プンプン！",
+      "zhCN": "生气了……枸杞，气鼓鼓！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_damage001": {
+      "ja": "無謀！",
+      "zhCN": "鲁莽！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_damagetrap001": {
+      "ja": "嫌悪……罠。",
+      "zhCN": "厌恶……陷阱。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_criticaldamage001": {
+      "ja": "痛い……大丈夫。",
+      "zhCN": "好痛……没事。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_criticaldamage001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_dead001": {
+      "ja": "体調、心配……ごめん……。",
+      "zhCN": "身体，让大家担心了……抱歉……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_generalvoice004": {
+      "ja": "にっか、にっか、にっか、にっか。愉快！",
+      "zhCN": "笑眯眯、笑眯眯、笑眯眯、笑眯眯。愉快！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_victory001": {
+      "ja": "勝利、勝利！歓喜！",
+      "zhCN": "胜利，胜利！欢喜！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_narrowvictory001": {
+      "ja": "生存、問題なし。",
+      "zhCN": "生存，没有问题。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_narrowvictory001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_bootmypagetalk001": {
+      "ja": "帰還、執着至極。団長、今日も来た。クコの前、来た。今、目の前に。歓喜。団長、なでなで希望。",
+      "zhCN": "归来，执着至极。团长，今天也来了。来到枸杞面前了。此刻，就在眼前。欢喜。团长，请求摸摸头。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_easyvictory001": {
+      "ja": "眠り姫、加護？感謝！",
+      "zhCN": "睡美人，庇佑？感谢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_easyvictory001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_existence001": {
+      "ja": "不当！",
+      "zhCN": "不讲理！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_existence002": {
+      "ja": "驚愕！",
+      "zhCN": "惊愕！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_existence002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_bootmypagetalk002": {
+      "ja": "はぁ……うぅ、うぅ……疲労、疲労。クコ、大疲労。クレソンと研究。薬膳研究。失敗、失敗、失敗。たくさん失敗。団長、喜ぶ顔、見るの不可。残念、とても残念。みんなの帰還までに成功……失敗。残念。もう……。",
+      "zhCN": "哈啊……唔、唔……疲劳，疲劳。枸杞，超级疲劳。和豆瓣菜一起研究。药膳研究。失败，失败，失败。失败了好多。团长，高兴的表情，看不到了。遗憾，非常遗憾。本想在大家回来前成功……失败。遗憾。真是的……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_defeat001": {
+      "ja": "爽快！",
+      "zhCN": "痛快！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_defeat002": {
+      "ja": "順風！",
+      "zhCN": "顺风！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_defeat002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_bootmypagetalk003": {
+      "ja": "隊長がいる。団長もいる。クコ、幸福。顔、にやける。来訪、感謝。心から。嬉しい。えへっ、嬉しい！",
+      "zhCN": "队长在。团长也在。枸杞，幸福。脸上，忍不住笑开。感谢，造访。发自内心。好开心。嘿嘿，好开心！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_finddoor001": {
+      "ja": "害虫、発見。団長…乞う、命令",
+      "zhCN": "害虫，发现。团长……请下令。",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/kuko.json"
+    },
+    "c/165601/fkg_findout001": {
+      "ja": "救助、薬所望？",
+      "zhCN": "救助，需要药吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment001": {
+      "ja": "隊長、心配。フェンネル、努力。カガミ、眠り姫と船舶。クレソン、料理。クコ、それで構成。他、不要。ずっと継続、所望、希望。変化、拒否。クコ、不要。昔も、未来も、不要。今が大事。とても大事。",
+      "zhCN": "队长，爱操心。茴香，很努力。萝藦，睡美人与船只。豆瓣菜，料理。枸杞，就是由这些构成的。其他，不需要。一直持续下去，渴望，希望。变化，拒绝。枸杞，不需要。过去也好，未来也好，不需要。现在才重要。非常重要。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_ptselect001": {
+      "ja": "滋養強壮、薬飲む？団長、元気。クコも、元気。飲む？飲む？",
+      "zhCN": "滋补强壮，要喝药吗？团长，精神。枸杞也，精神。喝吗？喝吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_ptselect002": {
+      "ja": "あい！心配無用。クコ、発奮！",
+      "zhCN": "嗯！不必担心。枸杞，干劲十足！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_ptselect002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_equipchange001": {
+      "ja": "キラキラ、キラキラ！歓喜、歓喜！",
+      "zhCN": "闪闪发亮，闪闪发亮！欢喜，欢喜！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment002": {
+      "ja": "変化、不要。昔、不要。未来、不要。不変。ずっと、ずっと。けど、感じる。変化。団長、調査隊じゃない。じゃないけど、クコ、変化。お胸、苦しい……。",
+      "zhCN": "变化，不需要。过去，不需要。未来，不需要。不变。一直，一直。可是，感受到了。变化。团长，不是调查队的人。虽然不是，枸杞，还是变了。胸口，好难受……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_charalevelup001": {
+      "ja": "クコ、成長。要因、クレソンの料理。美味、美味！",
+      "zhCN": "枸杞，成长。原因，豆瓣菜的料理。美味，美味！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_evolut001": {
+      "ja": "変化、変化。クコ、不安、少し。現在、変化。けど、嬉しい、団長？なら、クコも歓喜。えへへっ。",
+      "zhCN": "变化，变化。枸杞，不安，有一点。现在，变化了。不过，高兴吗，团长？那，枸杞也欢喜。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_flowering001": {
+      "ja": "団長、感謝。クコ、歓喜。変化、大歓喜。お礼、一生、ずっと、クコが守護。大好きな団長、隣でクコが守護。",
+      "zhCN": "团长，感谢。枸杞，欢喜。变化，大欢喜。作为答谢，一生，永远，由枸杞守护。最喜欢的团长，在身旁由枸杞守护。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_flowering001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_freegachaplay": {
+      "ja": "フラワーナイト、増員！あい、クコ、お出迎え。料理作ってもらう、クレソンに。漢方も投入。歓迎の準備。クコ、発奮！",
+      "zhCN": "花骑士，增员！嗯，枸杞，前去迎接。让豆瓣菜，帮忙做菜。也放进中药。欢迎的准备。枸杞，干劲十足！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_freegachaplay.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypagetalk001": {
+      "ja": "病気、クコに相談。クコ、治す、団長。漢方、覚えあり。けど、迷信、らしい。他の漢方薬剤師から助言受領。現在廃れてる、古い漢方。けど、治る。なら、問題なし。",
+      "zhCN": "生病，找枸杞商量。枸杞，给团长治好。中药，略有心得。不过，似乎是迷信。从其他中药师那里，得到了建议。说是如今已经过时的，古老中药。不过，能治好。那就，没问题。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment003": {
+      "ja": "隊長、心配。クコのこと、心配。聞いてくる。フェンネルも。原因、あなた。クコ、理解。理解して、不安。変化、感じる。あなたといると、クコ、変わっちゃう。",
+      "zhCN": "队长，担心。担心枸杞的事。跑来问我。茴香也是。原因，是你。枸杞，明白。明白之后，感到不安。感受到了，变化。待在你身边的话，枸杞，会变掉的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypagetalk002": {
+      "ja": "調査隊、クコの全部。トリトニア隊長、フェンネル、カガミ、クレソン。好き、大好き。それ、壊れる恐怖。記憶戻る、崩壊。記憶、不要。今、維持、守護。クコの希望。",
+      "zhCN": "调查队，是枸杞的全部。观音兰队长、茴香、萝藦、豆瓣菜。喜欢，最喜欢。害怕那些，会坏掉。记忆恢复，就会崩塌。记忆，不需要。维持现在，守护现在。枸杞的希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_staminamax": {
+      "ja": "疲労、砂糖、甘味、効果一番。付属、甘い飲み物。けど、これも迷信。クコ、失敗。残念。とにかく、みんな元気。団長、命令所望。",
+      "zhCN": "消除疲劳，砂糖，甜味，效果第一。附带，甜饮品。不过，这也是迷信。枸杞，失败。遗憾。总之，大家都精神。团长，请下命令。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_staminamax.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypagetalk003": {
+      "ja": "ポリポリ、ポリポリ。ナッツ、美味。歯ごたえ、至高。団長、食べる？クコ、譲渡。代替、ドライフルーツ。モグモグ、モグモグ……美味。これも美味。",
+      "zhCN": "咔嚓咔嚓，咔嚓咔嚓。坚果，美味。嚼劲，至高。团长，要吃吗？枸杞，让给你。替代品，果干。嚼嚼，嚼嚼……美味。这个也美味。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypageignore": {
+      "ja": "団長、存在。クコの前、いる？お腹、接触。触れる。確認。うん……ちゃんと存在。クコ、歓喜。なでなで継続。範囲、拡大。ん、よいしょ……膝の上。抱擁……ぎゅーっ。えへへっ……安心。おっきい。",
+      "zhCN": "团长，存在。在枸杞面前吗？接触，肚子。碰一碰。确认。嗯……好好地存在着。枸杞，欢喜。摸摸，继续。范围，扩大。嗯，嘿咻……坐到腿上。拥抱……紧紧抱住——嘿嘿……安心。好高大。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/165601/fkg_present001": {
+      "ja": "クコ、感謝。返礼、必ず。",
+      "zhCN": "枸杞，感谢。回礼，一定。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_present001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_present002": {
+      "ja": "クコの好み。団長、選択？クコのため？感謝。心から、感謝。お胸、キュン。えへっ……これ、好き。",
+      "zhCN": "枸杞的喜好。团长，挑选的？为了枸杞？感谢。发自内心，感谢。胸口，怦然心动。嘿嘿……这个，喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_present002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_stagestart001": {
+      "ja": "隊長、心配無用。クコ、頑張る。",
+      "zhCN": "队长，不必担心。枸杞，会努力。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_stagestart002": {
+      "ja": "クコ、問題なし。クコ、前進！",
+      "zhCN": "枸杞，没有问题。枸杞，前进！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_stagestart002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_title001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_loginbonus": {
+      "ja": "感謝、心から。贈り物、贈与。団長、歓喜？クコも、歓喜。えへっ、えへへっ。",
+      "zhCN": "感谢，发自内心。礼物，送给团长。团长，高兴？枸杞，也高兴。嘿嘿，嘿嘿嘿。",
+      "source": "角色 JSON loginBonusEntries · characters/kuko.json"
+    },
+    "c/165601/fkg_mypagetalk004": {
+      "ja": "団長、お腹なでなで。団長のお腹、クコ、占有権主張。団長の背中、ヘナ、占有許可。共存可能。問題なし。",
+      "zhCN": "团长，摸摸肚子。团长的肚子，枸杞，主张占有权。团长的后背，允许，散沫花占有。可以共存。没有问题。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypagetalk005": {
+      "ja": "団長、疲労困憊？クコ、漢方処方。団長、疲労回復、体力増強、精力向上。男性ホルモン、トプトプ。",
+      "zhCN": "团长，疲惫不堪？枸杞，开具中药。团长，恢复疲劳，增强体力，提升精力。雄性荷尔蒙，汩汩涌出。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_mypagetalk006": {
+      "ja": "クコ、元気、元気。団長、オニヴァ、オニヴァ。一緒に遊戯、出発。鬼ごっこ希望。",
+      "zhCN": "枸杞，精神，精神。团长，出发，出发。一起去玩，启程。想玩捉人游戏。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_mypagetalk006.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment004": {
+      "ja": "トリトニア調査隊、ヘナ加入。ヘナ、新人。クコ、先輩。クコ、お姉さん。お世話、頑張る。けど、周囲、ヘナ、お姉さん呼称。如何なる理由？理不尽……お姉さん、クコ！",
+      "zhCN": "观音兰调查队，散沫花加入。散沫花，新人。枸杞，前辈。枸杞，是姐姐。照顾她，要加油。可是，周围的人，管散沫花叫姐姐。什么原因？太不讲理……姐姐，是枸杞！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment005": {
+      "ja": "隊長、心配性。門限、厳しい。団長、門限交渉。クコの手助け希望。クコ、夜遊び興味津々。女性ホルモン、出す。あい！",
+      "zhCN": "队长，爱操心。门禁，很严格。团长，去交涉门禁。请求帮帮枸杞。枸杞，对夜游兴趣浓厚。分泌，雌性荷尔蒙。嗯！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_enjoyment006": {
+      "ja": "団長と一緒。クコ、成長。調査隊のみんな、助ける。団長、助ける。クコ、みんな、相互助力。仲間、絆。クコ、成長。これはいい変化。クコに教えてくれた未来。クコ、感謝。ずっと感謝。",
+      "zhCN": "和团长在一起。枸杞，成长了。帮助，调查队的大家。帮助，团长。枸杞，大家，相互协助。伙伴，羁绊。枸杞，成长了。这是好的变化。教给枸杞的未来。枸杞，感谢。永远感谢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_enjoyment006.mp3 + 原音复核"
+    },
+    "c/165601/fkg_present003": {
+      "ja": "団長、贈り物、恵与。クコ、感謝感激。女性ホルモン、ドプドプ。……ん？誤用？",
+      "zhCN": "团长，赠与礼物。枸杞，感激不尽。雌性荷尔蒙，咕嘟咕嘟往外冒。……嗯？用错词了？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_present003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_present004": {
+      "ja": "新しい本！クコ、興奮、歓喜！団長、感謝。クコ、団長好き。返礼、如何なるもの所望？クコの出来ること、何でも実行！",
+      "zhCN": "新书！枸杞，兴奋，欢喜！团长，感谢。枸杞，喜欢团长。回礼，想要什么样的？枸杞做得到的，什么都照办！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_present004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_newyear001": {
+      "ja": "団長、クコ、空腹推奨。ペコペコ推奨。クレソン、新年料理、現在料理中。厨房引きこもり中。クコ、待望。ワクワク！えへへっ。",
+      "zhCN": "团长，枸杞，建议空腹。建议饿得咕咕叫。豆瓣菜，新年料理，正在烹制中。闭关在厨房中。枸杞，好期待。激动！嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_newyear002": {
+      "ja": "謹賀新年、新春初診察。まず腹診。おお……パンパン。次、眼診。はぁ……疲労確認。最後、舌診。むぅ……お酒臭い。結果、宴会不許可。団長、めっ！",
+      "zhCN": "恭贺新年，新春初诊。先腹诊。哦……鼓鼓的。接着，眼诊。哈……确认疲劳。最后，舌诊。唔……一股酒味。结果，宴会不许可。团长，不许！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_newyear002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_valentine001": {
+      "ja": "ショコラ、団長贈呈。味、保証。クレソン直伝。けど、漢方はめっ。残念無念。また来年。",
+      "zhCN": "巧克力，献给团长。味道，保证。豆瓣菜亲传。不过，不许放中药。遗憾万分。明年再来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_valentine002": {
+      "ja": "バレンタイン。恋人の日、告白、贈呈、男子、笑顔。団長、男子。バレンタイン、好き？ショコラ、好き？贈呈、なし。それでも好き？もらえないと、嫌い？",
+      "zhCN": "情人节。恋人的日子，告白，送礼，男生，露出笑容。团长，是男生。情人节，喜欢吗？巧克力，喜欢吗？送礼，没有。这样也喜欢吗？收不到的话，会讨厌吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_valentine002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_whiteday001": {
+      "ja": "お返し。バレンタインのお返し。団長、クコに贈呈。はぁ……えへへっ。クコ、歓喜、大歓喜。抱擁、たくさん。ぎゅーっ！",
+      "zhCN": "回礼。情人节的回礼。团长，送给枸杞。哈啊……嘿嘿。枸杞，欢喜，大欢喜。拥抱，要好多。紧紧抱住——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_whiteday002": {
+      "ja": "クコ、提案。団長のお返し作り、クコに託す。漢方、お返しに混入。フラワーナイト、健康。騎士団、戦力アップ。クコ、頑張る。団長、ダメ？",
+      "zhCN": "枸杞，提议。团长的回礼制作，托付给枸杞。把中药，混入回礼。花骑士，身体健康。骑士团，战力提升。枸杞，加油。团长，不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_whiteday002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_spring001": {
+      "ja": "クコ、お出かけ所望。カガミくれた春物、クコに。クコ、自慢希望。いろんな人、羨望、視線。楽しみ。",
+      "zhCN": "枸杞，想要出门。萝藦送的春装，给了枸杞。枸杞，想要炫耀。各种人的，羡慕，目光。好期待。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_spring002": {
+      "ja": "隊長、スペース心配。お花見、人たくさん。そわそわ、そわそわ。クコ、頑張る。団長、お花見会場、地図所望。隊長の代替、クコ、発奮。",
+      "zhCN": "队长，担心占位。赏花，人好多。坐立不安，坐立不安。枸杞，努力。团长，赏花会场，需要地图。代替队长，枸杞，干劲十足。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_spring002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tanabata001": {
+      "ja": "星、星空、綺麗。クコ、うっとり。団長も、うっとり？えへへっ……クコと共有。歓喜、共有。もっと共有希望。密着、乞う。えへへっ……団長、好き。",
+      "zhCN": "星星，星空，好漂亮。枸杞，陶醉了。团长也，陶醉了？嘿嘿……和枸杞共享。欢喜，共享。希望能共享更多。恳求，贴近。嘿嘿……团长，喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tanabata002": {
+      "ja": "トリトニア隊長みたく、なれますように。クコ、理解。フェンネルの短冊。内容、毎年同様。フェンネル、隊長大好き。とってもとっても、大好き。",
+      "zhCN": "希望，能变得像观音兰队长那样。枸杞，理解。茴香的许愿签。内容，每年一样。茴香，最喜欢队长。非常非常，喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tanabata002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_summer001": {
+      "ja": "クコ、夏好き。クレソン、ソルベ美味。カガミ、水着、可愛い。けど、フェンネル、プンプン。おっぱい敵視。理解不能。クコ、不思議。隊長、心配。クコ、同感。",
+      "zhCN": "枸杞，喜欢夏天。豆瓣菜，雪葩美味。萝藦，泳衣，可爱。可是，茴香，气鼓鼓。敌视胸部。无法理解。枸杞，不可思议。队长，担心。枸杞，同感。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_summer002": {
+      "ja": "雨……クコ、変な感じ。恐怖？不安？モヤモヤ、すごい。うぅ……頭痛、ズキズキ。これ、嫌……。団長、なでなで所望。ズキズキ、消去希望……。",
+      "zhCN": "下雨……枸杞，感觉怪怪的。恐惧？不安？心里闷闷的，好难受。唔……头痛，一跳一跳地痛。讨厌，这样……团长，请求摸摸头。希望，把这痛感消除掉……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_summer002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tsukimi001": {
+      "ja": "お団子、お供え用、獲得失敗。カガミ、クコ、めっ。クコ、しょんぼり。団長も激怒？めっ、する？うぅ……ごめんなさい。クコ、謝罪。叱られるの、嫌……。",
+      "zhCN": "团子，祭月用的，获取失败。萝藦，训了枸杞「不许」。枸杞，垂头丧气。团长也大发雷霆？也要训「不许」吗？呜……对不起。枸杞，谢罪。讨厌，被责骂……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tsukimi002": {
+      "ja": "風、冷たい。団長、プルプル？クコ、知識あり。お酒、推奨。持参、クレソン隠してた。クコもご相伴。ほぇ？だ、団長、疑問、疑問。クコのグラス、奪取。如何なる理由？クコ、飲酒、ダメ？",
+      "zhCN": "风，好冷。团长，在发抖？枸杞，有知识。推荐，喝酒。自带了，豆瓣菜藏起来的。枸杞也沾光喝一点。咦？团、团长，疑问，疑问。抢走，枸杞的酒杯。什么原因？枸杞，不准，喝酒吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tsukimi002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_autumn001": {
+      "ja": "ナッツ、美味。秋の味覚、美味、美味。けど、大量摂取我慢。お腹壊す。医者の不養生、不許可。団長、途中停止希望。独力停止、不可能。団長頼り。もぐもぐ……。",
+      "zhCN": "坚果，美味。秋天的味道，美味，美味。不过，忍住不大量摄入。会吃坏肚子。医者不自医，不许可。团长，请在中途叫停。仅靠自己停下来，不可能。拜托团长。嚼嚼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_autumn002": {
+      "ja": "紅葉、クコ初見。赤、茶色、黄色。綺麗、感動。団長、山登り希望。クコ、至近観察所望。もっと綺麗、紅葉希望。",
+      "zhCN": "红叶，枸杞初见。红色、褐色、黄色。好漂亮，感动。团长，想去爬山。枸杞，想近距离观察。希望看到，更漂亮的红叶。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_autumn002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_halloween001": {
+      "ja": "えへへっ、クコ、待望。カガミ、仮装衣装、クコに縫製。完成後、クコは着衣。着衣でパレード出発。団長、同行希望。一緒にパレード、一緒。えへへっ、クコ、待望！",
+      "zhCN": "嘿嘿，枸杞，好期盼。萝藦，变装服装，为枸杞缝制。完成后，枸杞穿上。穿着出发去游行。团长，请求同行。一起游行，一起。嘿嘿，枸杞，好期盼！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_halloween002": {
+      "ja": "イタズラ。クコ、イタズラ。如何なるイタズラ？思考、モヤモヤ、閃き、不可能。団長、質問。如何なるイタズラ所望？クコ、それ実行。教示、希望。団長？団長？",
+      "zhCN": "恶作剧。枸杞，恶作剧。哪种恶作剧？思绪，一团浆糊，想出灵感，不可能。团长，提问。想要哪种恶作剧？枸杞，这就执行。请求，指教。团长？团长？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_halloween002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_holychristmas001": {
+      "ja": "1年終了。団長、感謝。クコ、歓喜。団長の隣、不安、希薄。未来、待望。クコ、変化。これ、この先も所望。団長の隣、クコ、所望。メリークリスマス。",
+      "zhCN": "一年结束。团长，感谢。枸杞，欢喜。在团长身旁，不安，淡薄。期待，未来。枸杞，变了。这样，今后也想要。在团长身旁，枸杞，渴望。圣诞快乐。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_holychristmas001.mp3 + 原音复核"
+    },
+    "c/165601/fkg_holychristmas002": {
+      "ja": "サンタさん、到来希望。クコ、1年いい子。到来確実。プレゼント、えへへっ……漢方の本希望。新知識、みんな守る、健康守る。クコ、頑張る。サンタさん、待ち遠しい。",
+      "zhCN": "圣诞老人，盼望到来。枸杞，一年都是好孩子。到来确定。礼物，嘿嘿……想要中药的书。新知识，守护大家，守护健康。枸杞，努力。圣诞老人，好盼望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_holychristmas002.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tanabata003": {
+      "ja": "前、隊長、可愛いことあった。七夕飾り、心配。何度も確認。こそこそ確認。それ、バレバレ。みんな感知。いい記憶。忘れない、絶対。",
+      "zhCN": "以前，队长，发生过可爱的趣事。担心，七夕装饰。确认了好多遍。偷偷摸摸地确认。那个，早就穿帮了。大家全都察觉了。美好的记忆。不会忘记，绝对。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tanabata003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_summer003": {
+      "ja": "湖、知識あり。観察済み。海、知識あり。観察経験、なし。クコ、好奇心。海水浴、希望。水着所持、カガミ特製。団長、クコの水着、興味？えへへっ……クコ、許可。むしろ、希望。",
+      "zhCN": "湖，有知识。观察完毕。海，有知识。观察经验，无。枸杞，好奇心。请求，海水浴。备有泳衣，萝藦特制。团长，对枸杞的泳衣，感兴趣？嘿嘿……枸杞，许可。倒不如说，正合我意。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_summer003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tsukimi003": {
+      "ja": "フェンネル、呟きブツブツ。「月、おっぱい誤認」？クコ、理解不能。執着、意味不明。団長、共感？おっぱいなくても、共感可能？",
+      "zhCN": "茴香，自言自语碎碎念。「把月亮，误认成胸部了」？枸杞，无法理解。这种执着，莫名其妙。团长，有同感吗？没有胸部，也能有同感吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tsukimi003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_autumn003": {
+      "ja": "残念。漢方の秋、不許可。クレソン、クコ、めっ。お薬混ぜ混ぜ、失敗。けど、約束締結。ナッツ料理、クレソン作ってくれる。えへへっ……クコ、待望。睡眠不可。楽しみ。",
+      "zhCN": "遗憾。中药之秋，不许可。豆瓣菜，训枸杞「不许」。把药混进去，失败。不过，缔结了约定。坚果料理，豆瓣菜答应给做。嘿嘿……枸杞，好期待。睡不着了。好期待。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_autumn003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_halloween003": {
+      "ja": "お菓子、クレソン特製！配る、もったいない。うぅ……ダメ？クコ、我慢。食べる、めっ？承知。クコ、忍耐。我慢、我慢。",
+      "zhCN": "点心，豆瓣菜特制！分给别人，好可惜。唔……不行吗？枸杞，忍耐。不许吃？收到。枸杞，忍耐。忍住，忍住。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_halloween003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_holychristmas003": {
+      "ja": "靴下、クコ受領。カガミ特製。巨大、とっても巨大。プレゼント、問題なし。サンタさん、心配なし。クコ、待望。サンタさん、早く到来！",
+      "zhCN": "袜子，枸杞签收。萝藦特制。巨大，非常巨大。装礼物，没问题。圣诞老人，不用担心。枸杞，好期待。圣诞老人，快来吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_holychristmas003.mp3 + 原音复核"
+    },
+    "c/165601/fkg_newyear004": {
+      "ja": "フェンネル、槍好き？けど、過剰。クコ、知識あり。槍、お正月飾るもの違う。クコ、不思議。",
+      "zhCN": "茴香，喜欢长枪？不过，太夸张了。枸杞，有知识。长枪，不是正月用来装饰的东西。枸杞，不可思议。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_newyear004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_valentine004": {
+      "ja": "クコのナッツチョコ。美味？好きな気持ち、たくさん注入。美味？えへへっ……歓喜。日頃の報恩、成功。けど、もう……団長、1個所望。クコ、味見要求。あーん、希望！",
+      "zhCN": "枸杞的坚果巧克力。美味吗？喜欢的心情，注入了好多。美味吗？嘿嘿……欢喜。平日的报恩，成功。不过，唔……团长，想要一颗。枸杞，要求试吃。请求，啊——地喂我！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_valentine004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_whiteday004": {
+      "ja": "お返し。お菓子、不要。接触、お腹、直接希望。はぁ……えへへっ……スリスリ、スリスリ。クコ、体温上昇。団長、クコと同感？歓喜！面積増加……ぎゅーっ！",
+      "zhCN": "回礼。点心，不需要。接触，想要直接摸肚子。哈啊……嘿嘿……蹭蹭，蹭蹭。枸杞，体温上升。团长，和枸杞同感？欢喜！接触面积增加……紧紧抱住——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_whiteday004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_spring004": {
+      "ja": "騎士学校、新入生。瞳、キラキラ。視線、未来。変化、待望。今のクコと一緒。団長、クコに贈呈。幸福。変化、幸福。えへへっ……団長、好き。",
+      "zhCN": "骑士学校，新生。眼睛，闪闪发亮。目光，望向未来。期待，变化。和现在的枸杞一样。团长，赠予枸杞。幸福。变化，好幸福。嘿嘿……团长，喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_spring004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tanabata004": {
+      "ja": "航海、星大事。隊長、カガミ、クコに教示。空の地図、道しるべ。航海に使用。けど、フェンネル、理解不能。紙の地図、空の地図、両方、読み取り不可。えへへっ……可愛い。",
+      "zhCN": "航海，星星很重要。队长，萝藦，教给了枸杞。天上的地图，指路标。用于航海。可是，茴香，无法理解。纸上的地图，天上的地图，两边，都看不懂。嘿嘿……好可爱。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tanabata004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_summer004": {
+      "ja": "ソルベ、ソルベ。えへへっ……美味。クコ、好き。ん？団長、猛暑？体、げんなり？うん。クコ、救助。団長、お口あーん。ソルベ、お裾分け。あーん。",
+      "zhCN": "雪葩，雪葩。嘿嘿……美味。枸杞，喜欢。嗯？团长，太热了？身体，乏力没劲？嗯。枸杞，救助。团长，张嘴啊——。雪葩，分你一份。啊——。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_summer004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tsukimi004": {
+      "ja": "朧月。輪郭、曖昧。丸い、ぼんやり。ケサランパサラン、酷似。カガミ、お友達。可愛い。観察、永遠に可能。えへへっ。",
+      "zhCN": "朦胧月。轮廓，暧昧。圆圆的，朦朦胧胧。跟凯萨兰帕萨兰，酷似。是萝藦的，朋友。好可爱。观察，可以一直看下去。嘿嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tsukimi004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_autumn004": {
+      "ja": "読書の秋。クコ、教養の本、読了。「ぬいぐるみ、依存の証」。クコ、覚えた。覚えたけど、理解不能。クコ、ぬいぐるみ不要。団長、存在、クコの隣。それで十分。他、不要。",
+      "zhCN": "读书之秋。枸杞，教养书，读完。「玩偶，是依赖的证明」。枸杞，记住了。记住了，但无法理解。枸杞，不需要玩偶。团长，存在，在枸杞身旁。这样就足够。其他，不需要。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_autumn004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_halloween004": {
+      "ja": "子供、いっぱい、仮装。お母さん、お父さん、着付け助力。あいっ、クコ、平気。過去、不要。トリトニア調査隊、団長。それだけで十分。けど、抱擁希望。団長、密着、ダメ？",
+      "zhCN": "小孩子，好多，变装。妈妈，爸爸，帮忙穿衣。嗯，枸杞，不要紧。过去，不需要。观音兰调查队，团长。光这样就足够。不过，请求拥抱。团长，贴近，不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_halloween004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_winter004": {
+      "ja": "雪合戦！えへへっ……びしょびしょ。勇気、たくさん。クコ、頑張った。団長、お着替え所望。代替衣服、持参。クコ、万歳。団長、脱衣、乞う。",
+      "zhCN": "打雪仗！嘿嘿……湿漉漉的。勇气，满满。枸杞，努力了。团长，需要换衣服。替换衣物，随身带着。枸杞，万岁。团长，请脱衣。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_winter004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_holychristmas004": {
+      "ja": "ダンス？パーティー、ダンス？男女、社交ダンス？クコ、知識ない。団長、知識あり？なら、えへへっ……クコ、希望。団長とダンス、希望。",
+      "zhCN": "跳舞？派对，跳舞？男女，交谊舞？枸杞，没有知识。团长，有知识？那，嘿嘿……枸杞，请求。请求，和团长跳舞。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_holychristmas004.mp3 + 原音复核"
+    },
+    "c/165601/fkg_newyear005": {
+      "ja": "お薬処方。カガミ、胸パンパン。症状、気滞。肝・経絡、流れ阻害。お正月、疲労蓄積。心配無用。カガミ、悪化ない。すぐ治癒。クコ、保証。",
+      "zhCN": "开具药方。萝藦，胸口胀闷。症状，气滞。肝与经络，运行受阻。正月，疲劳累积。不必担心。萝藦，不会恶化。马上痊愈。枸杞，保证。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_newyear005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_valentine005": {
+      "ja": "ショコラ配る、完了。トリトニア調査隊、全員。隊長、カガミ、クレソン、フェンネル。笑顔。クコ、歓喜。残り、団長。特別製。体、ドクドク。健康保証。はいっ、あーん。",
+      "zhCN": "派发巧克力，完毕。观音兰调查队，全员。队长、萝藦、豆瓣菜、茴香。露出笑容。枸杞，欢喜。剩下的，是团长的。特别制作。身体，扑通扑通。保证健康。来，啊——。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_valentine005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_whiteday005": {
+      "ja": "隊長、心配。クコのこと、たくさん心配。クコ、払拭邁進。日頃のお礼、クコ、献上。けど、献上品、思考モヤモヤ。団長、お買い物希望。一緒に選択、クコ、懇願。ん？ダメ？",
+      "zhCN": "队长，担心。非常担心枸杞的事。枸杞，努力打消她的顾虑。平日的谢礼，枸杞，献上。不过，献上的礼物，思绪纷乱。团长，想去购物。一起挑选，枸杞，恳求。嗯？不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_whiteday005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_spring005": {
+      "ja": "ポカポカ、ポカポカ。クコ、おねむ。団長、抱擁希望。ベッド希望。一緒におねむ、希望。肌、密着。団長の体、クコ、安心。ぐっすり、確信。",
+      "zhCN": "暖洋洋，暖洋洋。枸杞，困了。团长，想要抱抱。想要床。想要，一起睡觉。肌肤，贴近。团长的身体，让枸杞，安心。睡得香甜，确信。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_spring005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tanabata005": {
+      "ja": "七夕、お姫様、王子様、逢瀬、一年に一度だけ。寂しい、絶対。クコ、想像、忍耐不可。寂しい……。団長、抱擁希望。なでなで希望。クコ、共感、お願い。",
+      "zhCN": "七夕，公主，王子，相会，一年只有一次。好寂寞，绝对。枸杞，光是想象，就无法忍受。好寂寞……团长，请求拥抱。请求摸摸头。枸杞，请感同身受，拜托了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tanabata005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_summer005": {
+      "ja": "団長、肌ヒリヒリ？日差し？クコ、治癒知識あり。皮、摂取。患部、同じもの吸収。皮は皮、臓器は臓器、目は目。クコ、市場出発。団長、待機。了解？",
+      "zhCN": "团长，皮肤火辣辣地痛？晒伤？枸杞，有治疗知识。摄入，外皮。患处，吸收同样的东西。吃皮补皮，吃脏器补脏器，吃眼补眼。枸杞，出发去市场。团长，待命。了解？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_summer005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_tsukimi005": {
+      "ja": "月光浴、効果あり。心身鎮静化。強い高揚、減少。あぁ……別の効果、逆効果？興奮、熱情。月光、酩酊。団長、どっち？両方、クコ、甘受。",
+      "zhCN": "月光浴，有效果。使身心镇静。强烈的亢奋，减少。啊……别的效果，反效果？兴奋，热情。月光，令人酩酊。团长，是哪一种？无论哪种，枸杞，全都欣然接受。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_tsukimi005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_autumn005": {
+      "ja": "うぅ……クコ、失敗。秋の味覚、食欲暴走。口の周り、ベタベタ。フェンネル、プンプン。ハンカチ、ゴシゴシ、ゴシゴシ。けど、不思議。プンプン、でも笑顔。",
+      "zhCN": "唔……枸杞，失败。秋天的美味，食欲暴走。嘴巴周围，黏糊糊。茴香，气鼓鼓。手帕，擦呀擦，擦呀擦。不过，真不可思议。明明气鼓鼓，却带着笑容。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_autumn005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_halloween005": {
+      "ja": "団長、仮装無用。お仕事忙殺？時間皆無？……うん。残念、一緒仮装。けど、我慢可能。クコ、フラワーナイト。子供違う。お仕事助力、命令、乞う。",
+      "zhCN": "团长，不必变装。被工作忙得不可开交？完全没有时间？……嗯。遗憾，不能一起变装。不过，可以忍耐。枸杞，是花骑士。不是小孩子。协助工作，请下命令。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_halloween005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_winter005": {
+      "ja": "寒い、空気乾燥。クコ、出番。他の漢方薬剤師、懇願、知識吸収。クコ、完璧。体調不調、クコに報告。クコ、治す。絶対治す。",
+      "zhCN": "好冷，空气干燥。枸杞，出场。恳请，其他中药师，吸收知识。枸杞，完美。身体不适，向枸杞报告。枸杞，治好。绝对治好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_winter005.mp3 + 原音复核"
+    },
+    "c/165601/fkg_holychristmas005": {
+      "ja": "団長、クコ、プレゼント所望。サンタさん、違う。団長、所望。クコと同衾。夜いっぱい、同衾希望。団長、くれる？クコ、密着。団長、熱、乞う。",
+      "zhCN": "团长，枸杞，想要礼物。不是向圣诞老人。是向团长，讨要。和枸杞同衾。一整夜，请求同床共枕。团长，会给吗？枸杞，贴紧。团长，渴望，你的温暖。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601-fkg_holychristmas005.mp3 + 原音复核"
+    }
+  }
+}

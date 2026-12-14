@@ -670,6 +670,33 @@
     }
     ns.markPatched(prototype, "installCapacityLayout");
   }
+  // NormalLoginBonusTask has already chosen the deputy and marriage override
+  // when it creates the balloon. Mirror PlayVoiceTask without calling the
+  // game's getSearchCharacterId, which mutates character-detail state.
+  function loginVoiceKey(override, deputy) {
+    if (!override || override === "fkg_loginbonus.mp3") return "";
+    if (!deputy || typeof override !== "string") return null;
+    if (/^[1-9]\d*$/.test(override)) return "c/" + override + "/fkg_loginbonus";
+    const match = /(?:^|\/)voice\/f\/(\d+)\/(fkg_\1_loginbonus_forever)\.mp3(?:\?[^#]*)?$/u.exec(override);
+    return match ? "f/" + Number(match[1]) + "/" + match[2] : null;
+  }
+
+  function loginVoiceTranslation(profiles, profile, key) {
+    if (key) {
+      // Blessing audio is shared across outfits. A numeric override can also
+      // reference another outfit, never a different speaker.
+      const results = new Set();
+      for (const other of profiles) {
+        if (other.baseName !== profile.baseName) continue;
+        const line = other.loginBonusVoiceEntries?.[key];
+        if (line) results.add(line);
+      }
+      return results.size === 1 ? results.values().next().value : undefined;
+    }
+    const normal = Object.entries(profile.loginBonusVoiceEntries ?? {}).filter(([k]) => k.startsWith("c/"));
+    return normal.length === 1 ? normal[0][1] : undefined;
+  }
+
   function installConfirmationTextBounds(game) {
     const scenes = game?.scenes;
     const fieldType = game?.ui?.parts?.TextField;
@@ -678,16 +705,27 @@
     const loginLineKey = source => source.normalize("NFKC").replace(/[\s、。,.!?…〜~♪「」]/gu, "");
 
     function scopeLoginBalloon(balloon) {
-      const speakerId = loginSpeakers.get(balloon);
-      if (!speakerId || !balloon.text?.style) return;
+      const binding = loginSpeakers.get(balloon);
+      if (!binding || !balloon.text?.style) return;
+      const { id, voiceId, serif, voiceKey } = binding;
       ns.api.markScopedText(balloon.text, source => {
-        const profile = ns.state.catalog?.characters.find(character => character.masterCharacterIds?.includes(speakerId));
-        const entries = profile?.loginBonusEntries;
-        if (!entries) return source;
-        if (Object.hasOwn(entries, source)) return entries[source];
-        // Voice transcriptions may punctuate the displayed line differently.
+        if (!source || voiceKey === null) return source;
+        const profiles = ns.state.catalog?.characters;
+        const profile = profiles?.find(p => p.masterCharacterIds?.includes(id));
+        if (!profile) return source;
         const key = loginLineKey(source);
-        if (!key) return source;
+        // The game can reuse the balloon for a subsequent system notice.
+        if (!key || (serif && key !== serif)) return source;
+        const entries = profile.loginBonusEntries ?? {};
+        if (serif) {
+          const speaker = voiceId === id ? profile :
+            profiles.find(p => p.baseName === profile.baseName && p.masterCharacterIds?.includes(voiceId));
+          if (!speaker) return source;
+          const line = loginVoiceTranslation(profiles, speaker, voiceKey);
+          if (line) return line;
+        }
+        if (voiceKey) return source;
+        if (Object.hasOwn(entries, source)) return entries[source];
         const matches = Object.entries(entries).filter(([ja]) => loginLineKey(ja) === key);
         return matches.length === 1 ? matches[0][1] : source;
       });
@@ -699,7 +737,14 @@
         const data = this._loginBonusCharacterData;
         const id = Number(data?._data?.characterSkinId || data?.characterId);
         if (this._talkBalloon && id > 0) {
-          loginSpeakers.set(this._talkBalloon, id);
+          const raw = data.serifText ?? data._data?.serifText;
+          const override = data.overrideLoginVoice ?? data._data?.overrideLoginVoice;
+          const deputy = game.util?.LocalSaveData?.Instance?.loginBonusCharacter;
+          loginSpeakers.set(this._talkBalloon, {
+            id, voiceId: Number(data.characterId || id),
+            serif: typeof raw === "string" ? loginLineKey(util?.conversionString?.(raw) ?? raw) : "",
+            voiceKey: loginVoiceKey(override, deputy),
+          });
           scopeLoginBalloon(this._talkBalloon);
         }
         return result;

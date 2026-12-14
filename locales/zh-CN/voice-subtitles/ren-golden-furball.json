@@ -1,0 +1,75 @@
+{
+  "characterVersion": "莲(黄金毛团)",
+  "voices": {
+    "c/160057002/fkg_generalvoice001": {
+      "ja": "はにゃ～♪",
+      "zhCN": "哈喵～♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_generalvoice001.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_generalvoice003": {
+      "ja": "はにゃ……",
+      "zhCN": "哈喵……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_generalvoice003.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_generalvoice002": {
+      "ja": "はにゃにゃっ！",
+      "zhCN": "哈喵喵！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_generalvoice002.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_generalvoice004": {
+      "ja": "はにゃあ～……",
+      "zhCN": "哈喵啊～……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_generalvoice004.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_bootmypagetalk001": {
+      "ja": "お兄ちゃん、お帰り。あのね、あのね、今日ね……あ、まずは、んー……お帰りの抱っこ、してほしいなぁ。",
+      "zhCN": "哥哥，欢迎回来。那个呀，那个呀，今天呀……啊，首先呀……嗯～……想让你给我一个欢迎回来的抱抱嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_bootmypagetalk001.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_bootmypagetalk002": {
+      "ja": "今日はね、ブロスちゃんとベルちゃんに誘われて、山の中の温泉に行く予定なんだ。全身の毛がふわふわに仕上がる秘湯なんだって。帰ったら、お兄ちゃんに抱き心地確かめてもらいたいなぁ。",
+      "zhCN": "今天呀，布洛丝和贝尔约我去山里的温泉呢。听说那是个能让全身的毛都变得蓬松松、软乎乎的秘汤哦。等我回来以后，想让哥哥确认一下抱起来的手感呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_bootmypagetalk002.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_bootmypagetalk003": {
+      "ja": "ウィンちゃんと一緒にパトロールしてきたよ。途中、僕がカラスに連れ去られたり、ウィンちゃんが子供たちに取り囲まれたりして大変だったけど、今日も街は平和……だったよ。",
+      "zhCN": "我和Win一起巡逻回来啦。半路上我被乌鸦叼走，Win又被小孩子们团团围住，真是够呛呢……不过今天，镇上也算和平……的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_bootmypagetalk003.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_finddoor001": {
+      "ja": "寄り道するの？　お兄ちゃん。気を付けてね。ムリはしないでね。ぼくは先に帰って……ダメ……？",
+      "zhCN": "要绕过去看看吗，哥哥？你要小心哦，别逞强。我就先回去……不行吗……？",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/ren-golden-furball.json"
+    },
+    "c/160057002/fkg_mypagetalk001": {
+      "ja": "風が強いとよく飛ばされちゃうんだけど、飛べた距離をみんなで競ったりして、楽しいこともあるんだよ。でね、サンちゃんとベルちゃんがすっごくよく飛ぶの！僕は大体ビリだよ……へたくそなんだ。はにゃ……。",
+      "zhCN": "风一大的时候经常会被吹飞呢，不过大家还会一起比谁飞得更远，其实也有挺好玩的一面哦。而且呀，Sun和贝尔飞得可远啦！我差不多总是倒数第一……太不擅长这个了。哈喵……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_mypagetalk001.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_mypagetalk002": {
+      "ja": "お兄ちゃんの体、どこに乗っていい？膝と腕は人気スポットだよね。みんなが乗ってるの、よく見るよ。えっ？全身試して乗り心地を確認していいって！？そ、そんな……そんな贅沢なことが許されちゃうの！？",
+      "zhCN": "哥哥身上，我可以趴到哪里呀？腿上和手臂可是热门位置呢，我经常看见大家趴在上面哦。咦？全身都可以试一遍，确认一下趴着舒不舒服吗！？这、这种……这种奢侈的事，居然也可以吗！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_mypagetalk002.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_mypagetalk003": {
+      "ja": "リリちゃんはね、僕たちの中で一番すごくて、かっこよくて、僕の憧れなんだ。みんな大好きだけど、リリちゃんはちょっと特別……特別なんだ。",
+      "zhCN": "莉莉呀，在我们之中最厉害也最帅气，是我憧憬的对象呢。虽然大家我都很喜欢，不过莉莉有点特别……真的很特别呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_mypagetalk003.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_mypageignore": {
+      "ja": "はにゃ……みんな集まってお昼寝してる。いいなぁ、気持ちよさそう……。僕も混ざってこよっと。",
+      "zhCN": "哈喵……大家都聚在一起睡午觉呢。真好呀，看起来好舒服……我也混进去一起吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_mypageignore.mp3（与 160057001 同源音频） + 原音复核"
+    },
+    "c/160057002/fkg_loginbonus": {
+      "ja": "あ、あにゃ！今日の支給品は、僕だよー！な、なんちゃってー。えへへへへ。",
+      "zhCN": "哥、哥哥！今天的补给是我哦～！开、开玩笑啦。嘿嘿嘿嘿。",
+      "source": "角色 JSON loginBonusEntries · characters/ren-golden-furball.json"
+    },
+    "c/160057002/fkg_costume_001": {
+      "ja": "はにゃにゃ……毛玉になっちゃった……。こんなんじゃもう、お兄ちゃんに抱っこされ放題だよ……！……ちらっ。ちらちらっ……ちら～……",
+      "zhCN": "哈喵喵……变成毛团了……这副样子，岂不是要被哥哥抱个够啦……！……偷瞄。偷瞄偷瞄……偷瞄～……",
+      "source": "皮肤入手剧情复用 · character story/0b329e1117c11f42daab39f4a8f77b19.bin"
+    }
+  }
+}

@@ -13,6 +13,38 @@
   "bonusStageEntries": {
     "こういうの見つけられるのは嬉しいかな": "能找到这种地方，还是挺高兴的"
   },
+  "loginBonusEntries": {
+    "これ、あげる。いつも私といてくれるから、お礼。": "这个，给你。\n谢谢你一直陪着我。",
+    "あなたの頑張りに、私が応えてあげられる。幸せだって、そう思うよ。これからも、私に応えさせてね。妻として、私がそうしたいの。": "你的努力，能由我来回报。\n我觉得，这就是幸福吧。\n以后也让我来回报你，好吗？\n身为你的妻子，我自己就想这么做。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132901/fkg_loginbonus": "这个，给你。\n谢谢你一直陪着我。",
+    "f/79/fkg_000079_loginbonus_forever": "你的努力，能由我来回报。\n我觉得，这就是幸福吧。\n以后也让我来回报你，好吗？\n身为你的妻子，我自己就想这么做。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 1,
+      "characterOrSkinIds": [
+        132901,
+        132902,
+        432901
+      ],
+      "audioResource": "c/132901/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    },
+    {
+      "clip": 18,
+      "characterOrSkinIds": [
+        132901,
+        132902,
+        432901
+      ],
+      "audioResource": "f/79/fkg_000079_loginbonus_forever",
+      "association": "direct-blessing-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "アネモネ": "银莲花",
     "★6アネモネ": "★6银莲花",

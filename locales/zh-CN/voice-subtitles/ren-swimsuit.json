@@ -1,0 +1,235 @@
+{
+  "characterVersion": "莲(泳装)",
+  "voices": {
+    "c/160065/fkg_winter001": {
+      "ja": "さすがにこの格好は寒いかも……お兄ちゃん、温めてくれる？",
+      "zhCN": "穿成这样果然还是有点冷呢……哥哥，能帮我暖一暖吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_gachaget": {
+      "ja": "ロータスレイクの世界花、レンです。うう……水着、ちょっと落ち着かない……。でも、せっかく選んでもらったし……が、頑張る……！……何を頑張るかは、よくわかんないけど",
+      "zhCN": "我是莲花湖的世界花，莲。呜……穿着泳装有点不太自在……不过既然特意帮我选了……我、我会努力的……！……虽然要努力些什么，我也搞不太清楚就是了。",
+      "source": "初入手剧情复用 · character story/b69aa06bdcc69b508f7a41db9ac8388a.bin"
+    },
+    "c/160065/fkg_battlestart001": {
+      "ja": "や、やるぞーっ！",
+      "zhCN": "上、上啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_generalvoice001": {
+      "ja": "わぁ、やったー！",
+      "zhCN": "哇啊，太好啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_normalattack001": {
+      "ja": "えーいっ！",
+      "zhCN": "嘿——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_normalattack001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_generalvoice003": {
+      "ja": "はぁ……暑い……。",
+      "zhCN": "唉……好热呀……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/160065/fkg_skillattack001": {
+      "ja": "スプラッシュフラワー！",
+      "zhCN": "水花绽放！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_generalvoice002": {
+      "ja": "だ、だ、だめだよーっ！",
+      "zhCN": "不、不、不可以啦——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/160065/fkg_damage001": {
+      "ja": "いや、やめてよっ！",
+      "zhCN": "不要，快住手啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_damagetrap001": {
+      "ja": "はにゃあーっ！",
+      "zhCN": "哈喵啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_dead001": {
+      "ja": "か、帰るぅ……",
+      "zhCN": "我、我要回去了……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_dead001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_generalvoice004": {
+      "ja": "てへっ……えへへへっ♪",
+      "zhCN": "诶嘿……嘿嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/160065/fkg_victory001": {
+      "ja": "はぁ……はぁ……あ、終わった？",
+      "zhCN": "呼……呼……啊，结束了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_victory001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_bootmypagetalk001": {
+      "ja": "あ、お兄ちゃん！ごめん。海で集めた貝殻コレクション整理してて。こういうの、集めだすとハマっちゃうよね。えへへ♪",
+      "zhCN": "啊，哥哥！抱歉。我正在整理从海边捡来的贝壳收藏呢。这种东西啊，一旦开始收集就容易入迷呢。嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_existence001": {
+      "ja": "あ、あれぇ……？",
+      "zhCN": "咦、咦……？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_existence001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_bootmypagetalk002": {
+      "ja": "あのさ……今日はお部屋でまったりしない？……あ、うん。だめだよね、ごめんなさい……。ぜ、全然、外出るの嫌とかじゃないからっ！",
+      "zhCN": "那个呀……今天要不要在房间里舒舒服服地待着呀？……啊，嗯，不行对吧，对不起……我、我完全不是讨厌出门什么的哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/160065/fkg_defeat001": {
+      "ja": "僕、すごい？",
+      "zhCN": "我、很厉害吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_defeat001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_bootmypagetalk003": {
+      "ja": "お兄ちゃん、おかえりなさい。ウィンちゃんが、しっかり水分補給しなさいって言ってたよ。僕はさっき飲んだから……はい！お兄ちゃんもお水どうぞ？",
+      "zhCN": "哥哥，欢迎回来。Win叮嘱过要好好补充水分哦。我刚才已经喝过了……来，哥哥也请喝水吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/160065/fkg_finddoor001": {
+      "ja": "うぅ……お、お兄ちゃん、ちゃんとついてきてね……絶対だよ！？",
+      "zhCN": "呜……哥、哥哥，一定要跟紧我哦……说好了！",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/ren-swimsuit.json"
+    },
+    "c/160065/fkg_findout001": {
+      "ja": "見て！僕が見つけたよ！えへっ♪",
+      "zhCN": "你看！是我找到的哦！嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_enjoyment001": {
+      "ja": "湖と海って全然違うよね。大きい波も来るし、水もしょっぱいし、ちょっと慣れないけど……でも、興味はある……かも。",
+      "zhCN": "湖和大海完全不一样呢。会有大浪打过来，水也是咸咸的，还有点不太习惯……不过，我还是有点……感兴趣的吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_enjoyment001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_ptselect001": {
+      "ja": "わ、わかった！やってみる！",
+      "zhCN": "我、我知道了！我试试看！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_equipchange001": {
+      "ja": "うん！使ってみるね！",
+      "zhCN": "嗯！我来用用看哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_equipchange001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_enjoyment002": {
+      "ja": "僕も海でみんなと一緒に遊びたい！サンちゃんたちとも、フラワーナイトのみんなとも！でも……日差しが眩しくて……はにゃにゃー……。日陰で少し休憩してくるね……。",
+      "zhCN": "我也想在海边和大家一起玩！不管是和Sun她们，还是和花骑士的大家！可是……阳光太刺眼了……哈喵喵……我去阴凉处稍微休息一下哦……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_enjoyment002.mp3 + 原音复核"
+    },
+    "c/160065/fkg_charalevelup001": {
+      "ja": "ね、ね、褒めてくれる？",
+      "zhCN": "呐、呐，你会夸夸我吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_evolut001": {
+      "ja": "み、見て見て！僕、結構海に慣れてきたよ。慣れると楽しいね。ちっちゃい魚たちも可愛いし。お兄ちゃんも、一緒に泳ごうよ。",
+      "zhCN": "快、快看快看！我已经很习惯大海了哦。习惯之后可好玩啦，小鱼儿们也很可爱。哥哥也一起来游泳嘛！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_mypagetalk001": {
+      "ja": "ふぅ……海って、なんかすぐに疲れちゃうような……僕、世界花なのに。これって気のせい？改めて、サンちゃんはすごいよ。いつも元気いっぱいなんだもん。",
+      "zhCN": "呼……大海这边，总觉得好容易累啊……明明我可是世界花呢。这只是我的错觉吗？这样一想，Sun真的好厉害啊，总是那么精神满满的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_enjoyment003": {
+      "ja": "あ、あのね……一緒に海へ入ってくれる？お兄ちゃんと一緒なら、僕、行ける気がするんだ。海だけじゃなくて、一人じゃちょっと怖いところでも、お兄ちゃんがいてくれるなら、僕、きっと大丈夫だから。",
+      "zhCN": "那、那个……能陪我一起下海吗？只要和哥哥在一起，我就觉得自己敢去呢。不只是大海，哪怕是一个人有点害怕的地方，只要有哥哥陪在身边，我一定没问题的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/160065/fkg_mypagetalk002": {
+      "ja": "ねえねえ、お兄ちゃん。この水着、どうかな？いや、その……みんなが僕に似合うって言ってくれたから、お兄ちゃんから見ても似合ってたら嬉しいなぁ……なんて。えへっ♪",
+      "zhCN": "呐呐，哥哥。这件泳装怎么样呀？不是，那个……因为大家都夸很适合我，要是哥哥也觉得好看的话，我会很开心的……什么的。嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/160065/fkg_mypagetalk003": {
+      "ja": "海もいいけど、ロータスレイクの湖で泳ぐのも気持ちがいいよ。静かで落ち着くんだ。ぷかぷか浮かんでるのも、潜るのも好き。お兄ちゃんはどっちが好き？",
+      "zhCN": "大海虽然也不错，不过在莲花湖里游泳也很舒服哦，安静又让人安心。不管是漂在水面上，还是潜到水下我都喜欢。哥哥更喜欢哪一种呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/160065/fkg_mypageignore": {
+      "ja": "お兄ちゃん、考え事かな？それともお昼寝？邪魔しないから、近くにいてもいいかな？何にも言わずに一緒にいるのも、落ち着くよね。えへへ♪",
+      "zhCN": "哥哥是在想事情吗？还是在睡午觉呢？我不会打扰你的，可以待在你身边吗？什么都不说就这样待在一起，也很让人安心呢。嘿嘿♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/160065/fkg_present001": {
+      "ja": "もらっていいの？ありがとう。やっぱりお兄ちゃんは優しいね。",
+      "zhCN": "真的可以送给我吗？谢谢你。哥哥果然好温柔呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_present001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_present002": {
+      "ja": "わぁ……！僕のために用意してくれたの？う、嬉しい……！お兄ちゃん、あのね……えへっ、大好き……だよ。",
+      "zhCN": "哇……！是特意为我准备的吗？好、好开心……！哥哥，那个……嘿嘿，我最喜欢……你了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_present002.mp3 + 原音复核"
+    },
+    "c/160065/fkg_stagestart001": {
+      "ja": "ザブンと飛び込んでっ！",
+      "zhCN": "扑通一下跳进去！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_title001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_loginbonus": {
+      "ja": "はぁ……はぁ……お兄ちゃん、持ってきたよ。褒めてほしいなー、なんて。",
+      "zhCN": "哈……哈……哥哥，我拿来啦。想让你夸夸我呢……开玩笑的。",
+      "source": "角色 JSON loginBonusEntries · characters/ren-swimsuit.json"
+    },
+    "c/160065/fkg_newyear001": {
+      "ja": "初日の出はロータスレイクで……と、思ってたけど、海で見る初日の出も悪くなかったね。でも、潮風がちょっと冷たかったかも。お兄ちゃん、あったかいお雑煮で温まろうよ。",
+      "zhCN": "本来还想着新年日出要在莲花湖看呢……不过在海边看的新年日出也挺不错的。只是海风好像稍微有点凉。哥哥，我们来吃碗热腾腾的年糕汤暖暖身子吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_valentine001": {
+      "ja": "本で読んだんだけど……バレンタインに溶けたチョコを体に塗る、なんていうのが喜ばれるって本当？お兄ちゃんがそういうの好きなら……ぼ、僕、頑張ろうかな。",
+      "zhCN": "我在书上看到的……听说情人节把融化的巧克力涂在身上会让人很高兴，这是真的吗？如果哥哥喜欢那样的话……我、我也努力试试吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_valentine001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_whiteday001": {
+      "ja": "えへへっ♪お返し目当てってわけじゃなかったけど、お兄ちゃんからもらえるとやっぱり嬉しいね。ありがとう、お兄ちゃん！",
+      "zhCN": "嘿嘿♪虽然我本来也不是冲着回礼才送的，不过能收到哥哥的礼物果然还是好开心呢。谢谢你，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_spring001": {
+      "ja": "お兄ちゃん……よ、よかったら僕と一緒に……お花見、行かない？……うわっ、誘っちゃった……！",
+      "zhCN": "哥哥……要、要是你不介意的话，要不要和我一起去赏花……？……哇，我居然真的开口约了……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_tanabata001": {
+      "ja": "もっとみんなと一緒に遊ぶのに慣れますように……よし、短冊にお願い事書けた！叶うといいなー。",
+      "zhCN": "「希望能更习惯和大家一起玩」……好，把愿望写在许愿签上啦！要是能实现就好了——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_summer001": {
+      "ja": "はぁ……海って、日差しが特に暑く感じるよね。こんなに薄着なのに……。でも、ダラダラしてたらリリちゃんに怒られちゃう……。",
+      "zhCN": "呼……海边的阳光感觉格外晒人呢，明明我都穿得这么清凉了……不过，要是偷懒发呆的话，会被莉莉训的……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_tsukimi001": {
+      "ja": "月が映った湖も、とっても綺麗なんだよ。海も綺麗だろうけど、夜の海はちょっと怖いかも……。あんまり大きくて深いから、飲み込まれそうな感じ。",
+      "zhCN": "倒映着月亮的湖面也特别漂亮哦。大海应该也很美吧，但夜晚的大海总觉得有点可怕呢……因为实在太大又太深了，感觉像是要被吞进去一样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_tsukimi001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_autumn001": {
+      "ja": "秋っていうだけで、なんだか静かでいいよね。僕、お部屋の中で過ごすのが好きだから。あ、新作のボードゲームがあるんだけど、一緒に遊ばない？",
+      "zhCN": "光是提到秋天，就觉得安静又舒服呢。我本来就喜欢待在房间里嘛。啊，我这儿有新出的桌游，要不要一起玩呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_halloween001": {
+      "ja": "トリック・オア・トリート！お菓子をくれないと、イタズラしちゃうぞー……でも、イタズラって何すればいいんだろう。ベルちゃんなら詳しいかな？",
+      "zhCN": "不给糖就捣蛋！要是不给点心，我可要恶作剧啦……不过，恶作剧具体该做些什么才好呢。贝尔的话，会不会很懂呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_halloween001.mp3 + 原音复核"
+    },
+    "c/160065/fkg_holychristmas001": {
+      "ja": "お、お兄ちゃん、どうしよう……！フラワーナイトのみんなからクリスマスパーティーにお呼ばれしちゃったよ！何持っていったらいい？どんな格好で行けばいいの？き、緊張するぅ……でも、嬉しい！",
+      "zhCN": "哥、哥哥，怎么办……！花骑士的大家邀请我去参加圣诞派对了！我该带什么过去好？穿什么打扮去才好呢？好、好紧张啊……不过，好开心！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160065-fkg_holychristmas001.mp3 + 原音复核"
+    }
+  }
+}

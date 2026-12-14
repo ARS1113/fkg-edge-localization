@@ -31,6 +31,9 @@
   "bonusStageEntries": {
     "何か発見したみたい……。みんなと一緒なら怖くない。挑戦、してみたいな……。": "好像发现了什么……和大家一起就不怕。我想……试着挑战一下。"
   },
+  "loginBonusVoiceEntries": {
+    "c/160825/fkg_loginbonus": "喏，这是今天给老师带的东西。\n平时总是承蒙老师照顾，\n这点小事就让我来做吧。"
+  },
   "loginBonusReview": [
     {
       "clip": 7,
@@ -38,8 +41,8 @@
         160825000
       ],
       "audioResource": "c/160825/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
+      "association": "client-resolved-audio",
+      "status": "客户端已确认语音回退，待核对游戏气泡",
       "candidate": {
         "ja": "はい、今日の差し入れだよ。先生にはいつもお世話になってるからね。これくらいさせてほしいな。",
         "zhCN": "喏，这是今天给老师带的东西。\n平时总是承蒙老师照顾，\n这点小事就让我来做吧。"

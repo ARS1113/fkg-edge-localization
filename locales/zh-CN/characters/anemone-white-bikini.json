@@ -20,6 +20,23 @@
   "bonusStageEntries": {
     "あっちの岩場……何かいるね。どうする？私なら大丈夫。いつでも戦えるよ": "那边的岩地……有什么东西呢。怎么办？我没问题，随时可以战斗"
   },
+  "loginBonusEntries": {
+    "はい、お土産。あと、飲み物とか軽い食べ物も持ってきたよ。一緒にパラソルの下で休もう。": "来，给你带的伴手礼。\n我还带了饮料和一些小吃。\n一起去遮阳伞下歇歇吧。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132901002/fkg_loginbonus": "来，给你带的伴手礼。\n我还带了饮料和一些小吃。\n一起去遮阳伞下歇歇吧。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 15,
+      "characterOrSkinIds": [
+        132901002
+      ],
+      "audioResource": "c/132901002/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "白ビキニ": "白色比基尼",
     "(白ビキニ)": "(白色比基尼)",

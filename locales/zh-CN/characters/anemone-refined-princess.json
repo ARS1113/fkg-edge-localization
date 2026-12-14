@@ -18,6 +18,25 @@
   "bonusStageEntries": {
     "隠しステージを発見したみたい。皆もまだまだいけそうだし、このまま攻略しちゃってもいいかもね": "好像发现了隐藏关卡。大家看起来还有余力，或许可以接着攻略呢"
   },
+  "loginBonusEntries": {
+    "頑張ってる貴方に、ご褒美をプレゼント。受け取ってくれると嬉しいな。": "这份奖励，送给一直努力的你。\n你能收下的话，我会很开心的。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132921/fkg_loginbonus": "这份奖励，送给一直努力的你。\n你能收下的话，我会很开心的。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 5,
+      "characterOrSkinIds": [
+        132921,
+        132922,
+        432921
+      ],
+      "audioResource": "c/132921/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "精華の王女": "精华的王女",
     "(精華の王女)": "(精华的王女)",

@@ -18,6 +18,25 @@
   "bonusStageEntries": {
     "安心して、この先で何か怪我するようなことがあっても、私が手当てするから。": "放心吧。就算在前面受了伤，也有我给你处理。"
   },
+  "loginBonusEntries": {
+    "今日はこんなものが届いてたよ。きちんと保管しておくね。備えておけば、いざという時に安心だから。": "今天送来了这个哦。我会好好保管的。\n平时备好了，真有急用时才安心嘛。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132937/fkg_loginbonus": "今天送来了这个哦。我会好好保管的。\n平时备好了，真有急用时才安心嘛。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 11,
+      "characterOrSkinIds": [
+        132937,
+        132938,
+        432937
+      ],
+      "audioResource": "c/132937/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "儚い夢のナース": "幻梦护士",
     "(儚い夢のナース)": "(幻梦护士)",

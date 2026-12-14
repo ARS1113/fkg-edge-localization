@@ -1,0 +1,550 @@
+{
+  "characterVersion": "散沫花(圣诞节)",
+  "voices": {
+    "c/168305/fkg_winter003": {
+      "ja": "ケサラン、パサラン。防寒具不要。ううん……でも、かわいそうなの。防寒具着用、カガミに要望。2人ともぬくぬく……なの。",
+      "zhCN": "凯萨兰、帕萨兰。不需要防寒具。嗯……不过，好可怜……哦。给它们穿防寒具，向萝藦提了请求。两个都暖呼呼……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_winter003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_winter001": {
+      "ja": "にぃにの背中、ぎゅーっ。ぬくもり最高。独り占め所望……ん？にぃに、お仕事あり？残念。背中にぎゅー、時間制限あり。でも、制限時間内、独り占め……なの。",
+      "zhCN": "抱紧哥哥的后背——！温暖最棒了。好想独占……嗯？哥哥，有工作要做？真遗憾。抱后背，有时间限制。不过，在限制时间内，独占……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_winter002": {
+      "ja": "雪、しもやけ注意。メトメト心配。副隊長ぷんすか。カガミお手製手袋着用。しもやけ予防完璧。いかなることも問題なし……なの。",
+      "zhCN": "雪天，注意冻疮。梅托梅托很担心。副队长气鼓鼓。戴上萝藦亲手做的手套。预防冻疮完美。任何事都没有问题……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_winter002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_gachaget": {
+      "ja": "にぃにっ！　ヘナ、特別衣装、カガミお手製……なの！調査隊全員、パーティー準備……ヘナ、プレゼント係！にぃに、いかなるプレゼント所望？ヘナ、希望品準備！　クコと一緒……なの！",
+      "zhCN": "哥哥！散沫花，特别服装，萝藦亲手做的……哦！调查队全员，准备派对……散沫花，负责礼物！哥哥，想要什么礼物？散沫花，备好心愿礼物！和枸杞一起……哦！",
+      "source": "初入手剧情复用 · character story/d0c2527b568eb19d678885167a40184f.bin"
+    },
+    "c/168305/fkg_battlestart001": {
+      "ja": "戦闘海域！",
+      "zhCN": "战斗海域！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_generalvoice001": {
+      "ja": "にぃに、にぃに！",
+      "zhCN": "哥哥，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_generalvoice001.mp3"
+    },
+    "c/168305/fkg_battlestart002": {
+      "ja": "シルブプレ！",
+      "zhCN": "请多指教！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_battlestart002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_normalattack001": {
+      "ja": "ヨーソロー！",
+      "zhCN": "稳住航向！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_normalattack001.mp3"
+    },
+    "c/168305/fkg_normalattack002": {
+      "ja": "プレゼント！",
+      "zhCN": "礼物！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_normalattack002.mp3"
+    },
+    "c/168305/fkg_generalvoice003": {
+      "ja": "しょぼん……。",
+      "zhCN": "好失落……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_generalvoice003.mp3"
+    },
+    "c/168305/fkg_skillattack001": {
+      "ja": "うなれ、ヘナ……なの！",
+      "zhCN": "咆哮吧，散沫花……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_skillattack001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_skillattack002": {
+      "ja": "ぶんぶんぶん！",
+      "zhCN": "呼呼呼！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_skillattack002.mp3"
+    },
+    "c/168305/fkg_skillattack003": {
+      "ja": "ピカピカ……なの！",
+      "zhCN": "亮晶晶……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_skillattack003.mp3"
+    },
+    "c/168305/fkg_skillattack004": {
+      "ja": "どかんどかん！",
+      "zhCN": "轰隆轰隆！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_skillattack004.mp3"
+    },
+    "c/168305/fkg_generalvoice002": {
+      "ja": "ぷんぷん……なの！",
+      "zhCN": "气鼓鼓……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_generalvoice002.mp3"
+    },
+    "c/168305/fkg_damage001": {
+      "ja": "痛恨！",
+      "zhCN": "痛恨！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_damage001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_damagetrap001": {
+      "ja": "不意打ち！",
+      "zhCN": "偷袭！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_damagetrap001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_criticaldamage001": {
+      "ja": "涙禁止……！",
+      "zhCN": "禁止流泪……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_criticaldamage001.mp3"
+    },
+    "c/168305/fkg_dead001": {
+      "ja": "にぃに……。",
+      "zhCN": "哥哥……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_dead001.mp3"
+    },
+    "c/168305/fkg_generalvoice004": {
+      "ja": "乳房パンパン！ヘナ、ときめき！",
+      "zhCN": "乳房胀鼓鼓！散沫花，心跳加速！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_victory001": {
+      "ja": "勝利、勝利！にぃにへプレゼント……なの！",
+      "zhCN": "胜利，胜利！送给哥哥的礼物……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_victory001.mp3"
+    },
+    "c/168305/fkg_narrowvictory001": {
+      "ja": "メトメト心配。反省必須。",
+      "zhCN": "梅托梅托会担心的。必须反省。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_narrowvictory001.mp3"
+    },
+    "c/168305/fkg_bootmypagetalk001": {
+      "ja": "にぃに帰還。みんなに情報伝達……なの。",
+      "zhCN": "哥哥回来了。向大家传达情报……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_bootmypagetalk001.mp3"
+    },
+    "c/168305/fkg_easyvictory001": {
+      "ja": "背中にぎゅー……。ヘナ、ご褒美享受。",
+      "zhCN": "从背后抱紧……散沫花，正在享受奖励。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_easyvictory001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_existence001": {
+      "ja": "予想外。",
+      "zhCN": "出乎意料。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_existence001.mp3"
+    },
+    "c/168305/fkg_existence002": {
+      "ja": "ぷんすか！",
+      "zhCN": "气鼓鼓！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_existence002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_bootmypagetalk002": {
+      "ja": "門限破り。にぃに、いけない子……なの。ヘナ、ずっとずっと待機。寂しい、寂しい……なの。",
+      "zhCN": "违反门禁。哥哥，是坏孩子……呢。散沫花，一直一直等着。好寂寞，好寂寞……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_bootmypagetalk002.mp3"
+    },
+    "c/168305/fkg_defeat001": {
+      "ja": "歓喜！",
+      "zhCN": "欢喜！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_defeat001.mp3"
+    },
+    "c/168305/fkg_defeat002": {
+      "ja": "順風！",
+      "zhCN": "顺风！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_defeat002.mp3"
+    },
+    "c/168305/fkg_bootmypagetalk003": {
+      "ja": "背中発見……なの！おかえりのぎゅーっ！にぃに、にぃに！",
+      "zhCN": "发现后背……哦！欢迎回来的抱抱——！哥哥，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_finddoor001": {
+      "ja": "にぃに、にぃにっ！新たなる配送先、出現！ヘナ、びやんぶにゅー……なの！",
+      "zhCN": "哥哥，哥哥！新的送货地点，出现！散沫花，热烈欢～迎……哦！",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/henna-christmas.json"
+    },
+    "c/168305/fkg_findout001": {
+      "ja": "新たなる仲間。",
+      "zhCN": "新的伙伴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_findout001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_enjoyment001": {
+      "ja": "ヘナ、プレゼント係。サンタさんの補佐……なの。でも、姿見えず。サンタさん、対面求む。",
+      "zhCN": "散沫花，负责礼物。是圣诞老人的助手……哦。可是，一直没见到人影。想和圣诞老人，见上一面。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment001.mp3"
+    },
+    "c/168305/fkg_ptselect001": {
+      "ja": "にぃにと一緒。背中にぎゅーっ。",
+      "zhCN": "和哥哥一起。从背后紧紧抱住——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_ptselect001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_ptselect002": {
+      "ja": "出撃、拝命……なの。",
+      "zhCN": "领命出击……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_ptselect002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_equipchange001": {
+      "ja": "にぃにのプレゼント。ヘナ、歓喜。",
+      "zhCN": "哥哥送的礼物。散沫花，好高兴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_equipchange001.mp3"
+    },
+    "c/168305/fkg_enjoyment002": {
+      "ja": "サンタさん、対面果たせず。メトメト言及、サンタさん照れ屋。でもヘナ、対面所望。お仕事、共に遂行。仕事仲間……なの。",
+      "zhCN": "还是没见到圣诞老人。梅托梅托说，圣诞老人很害羞。可散沫花，想见他。工作，一起完成。是工作伙伴……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment002.mp3"
+    },
+    "c/168305/fkg_charalevelup001": {
+      "ja": "プレゼント配送上達。にぃにの指導、的確。",
+      "zhCN": "派送礼物变熟练了。哥哥的指导，很精准。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_charalevelup001.mp3"
+    },
+    "c/168305/fkg_evolut001": {
+      "ja": "トナカイ、ゴーゴー！オニヴァー！クコとお揃い……なの。",
+      "zhCN": "驯鹿，冲呀！出发！和枸杞是配套的……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_evolut001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_flowering001": {
+      "ja": "にぃに、にぃに！ヘナ、ドレスアップ……なの。ドレス、カガミお手製。デザイン、ヘナ担当。共作……なの。",
+      "zhCN": "哥哥，哥哥！散沫花，盛装打扮……啦。礼服，是萝藦亲手做的。设计，由散沫花负责。共同作品……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_flowering001.mp3"
+    },
+    "c/168305/fkg_freegachaplay": {
+      "ja": "にぃに、新たなる人員招聘？ヘナ、歓迎！",
+      "zhCN": "哥哥，招募了新人员？散沫花，欢迎！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_freegachaplay.mp3 + 原音复核"
+    },
+    "c/168305/fkg_mypagetalk001": {
+      "ja": "メトメト、料理係。料理増えて、調査隊みんな心配。ヘナも心配。クレソン大変。過労不可避……なの。",
+      "zhCN": "梅托梅托，当起厨师。菜色变多，调查队大家都很担心。散沫花也担心。豆瓣菜好辛苦。过劳不可避……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_enjoyment003": {
+      "ja": "にぃに、サンタさん、面識あり？なら連絡……なの。ヘナ、会いたい。サンタさんに伝言依頼……なの。",
+      "zhCN": "哥哥，认识圣诞老人？那帮忙联系一下……哦。散沫花，想见他。请帮我给圣诞老人带个话……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_mypagetalk002": {
+      "ja": "調査隊みんなクリスマス衣装。カガミお手製……なの。カガミ、一番大変。ヘナ、受領時、頭なでなで。カガミ、ニコニコ。にぃにも、カガミの頭なでなで。カガミ、歓喜……なの。",
+      "zhCN": "调查队大家的圣诞服装。都是萝藦亲手做的……哦。萝藦，最辛苦。散沫花收到衣服时，摸了摸她的头。萝藦，笑眯眯的。哥哥也去摸摸萝藦的头吧。萝藦，会很开心的……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk002.mp3"
+    },
+    "c/168305/fkg_staminamax": {
+      "ja": "にぃに、にぃに！ヘナ、元気。とってもとっても元気。一緒にお出かけ……なの。",
+      "zhCN": "哥哥，哥哥！散沫花，很有精神。非常非常有精神。一起出门吧……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_staminamax.mp3"
+    },
+    "c/168305/fkg_mypagetalk003": {
+      "ja": "クリスマス、愛の日……なの？ヘナ、初耳。詳細求む。クリスマス、いかなる愛、存在？ヘナ、興味津々。教授希望。にぃに、にぃに！",
+      "zhCN": "圣诞节，是爱的日子……吗？散沫花，头一次听说。求告知详情。圣诞节，存在什么样的爱？散沫花，兴致勃勃。请教教我。哥哥，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_mypageignore": {
+      "ja": "背中発見。ヘナ、にぃにの背中独占……なの！ぎゅーっ。ヘナ、にぃにの背中、好き。とってもとっても安心。……でも、睡魔襲来……すぴー、すぴー、すぴー。",
+      "zhCN": "发现后背。散沫花，独占哥哥的后背……啦！紧紧抱住——。散沫花，喜欢哥哥的后背。非常非常安心。……不过，睡魔袭来……呼、呼、呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/168305/fkg_present001": {
+      "ja": "ヘナもプレゼント係。でも、にぃにのプレゼント、特別。ヘナ、プレゼント受領……なの。",
+      "zhCN": "散沫花也负责发礼物。不过，哥哥的礼物，很特别。散沫花，收下礼物了……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_present001.mp3"
+    },
+    "c/168305/fkg_present002": {
+      "ja": "にぃにのプレゼント。愛、同梱！ずっとずっと宝物。ヘナ、忘れず……なの。",
+      "zhCN": "哥哥的礼物。把爱，一并装在里面！永远永远是宝物。散沫花，不会忘记的……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_present002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_stagestart001": {
+      "ja": "総帆パンパン！",
+      "zhCN": "全帆鼓满！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_stagestart002": {
+      "ja": "プレゼント配送！",
+      "zhCN": "礼物派送！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_stagestart002.mp3"
+    },
+    "c/168305/fkg_title001": {
+      "ja": "フラワーナイトガール！",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_title001.mp3"
+    },
+    "c/168305/fkg_loginbonus": {
+      "ja": "にぃに、にぃに！プレゼント……なの！ヘナ、プレゼント係。ゆえに、プレゼント、選択。にぃに、きっと歓喜。ヘナも歓喜……なの！",
+      "zhCN": "哥哥，哥哥！是礼物……哦！散沫花，负责礼物。所以，礼物，亲手挑的。哥哥，一定高兴。散沫花，也高兴……呢！",
+      "source": "角色 JSON loginBonusEntries · characters/henna-christmas.json"
+    },
+    "c/168305/fkg_mypagetalk004": {
+      "ja": "唐揚げ、クリスマスバージョン。すなわち、フライドチキン。メトメト、べたべた。笑顔いっぱい。ヘナも所望……なの。",
+      "zhCN": "炸鸡块，圣诞节版本。也就是，炸鸡。梅托梅托，爱不释手。满脸笑容。散沫花也想要……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_mypagetalk005": {
+      "ja": "新しい衣装のお礼、カガミにプレゼント。ボトルシップ。カガミ歓喜？にぃに、助言所望。ヘナ、おねだり……なの。",
+      "zhCN": "新衣服的谢礼，送给萝藦礼物。瓶中船。萝藦会喜欢吗？哥哥，想要听听建议。散沫花，来讨教了……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk005.mp3 + 原音复核"
+    },
+    "c/168305/fkg_mypagetalk006": {
+      "ja": "煙突設置なし。戸締まり万全。サンタさん侵入不可。でもプレゼント到着。サンタさん、超人。ヘナ、びっくり。",
+      "zhCN": "没有装烟囱。门窗锁得严严实实。圣诞老人无法潜入。可礼物还是送到了。圣诞老人，是超人。散沫花，吓了一跳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_mypagetalk006.mp3"
+    },
+    "c/168305/fkg_enjoyment004": {
+      "ja": "愛の存在、サンタさん……なの。愛情プレゼント。サンタさん、すごい。愛情いっぱいいっぱい、にぃにと同じ……なの。",
+      "zhCN": "爱的化身，就是圣诞老人……呢。饱含爱意的礼物。圣诞老人，好厉害。满溢而出的爱意，和哥哥一样……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment004.mp3"
+    },
+    "c/168305/fkg_enjoyment005": {
+      "ja": "サンタさん、にぃに、同じ。にぃにもプレゼント配送。ヘナにも配送？なら、リクエスト……なの。にぃに、許可？おねだり、有効？",
+      "zhCN": "圣诞老人和哥哥，一样。哥哥也负责送礼物。也会送给散沫花吗？那，我要点单……哦。哥哥，许可吗？撒娇讨礼物，有效吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment005.mp3 + 原音复核"
+    },
+    "c/168305/fkg_enjoyment006": {
+      "ja": "ヘナ、にぃにと一緒。ずっと一緒。希望プレゼント、それだけ。にぃに、にぃに、ずっとずっと一緒……なの。",
+      "zhCN": "散沫花，想和哥哥在一起。永远在一起。想要的礼物，只有这个。哥哥，哥哥，要永远永远在一起……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_enjoyment006.mp3"
+    },
+    "c/168305/fkg_present003": {
+      "ja": "にぃにのプレゼント。ヘナ、参考。勉強たくさん、みんなに配送……なの。",
+      "zhCN": "哥哥送的礼物。散沫花，拿来参考。学习好多东西，再派送给大家……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_present003.mp3"
+    },
+    "c/168305/fkg_present004": {
+      "ja": "伝達。にぃにの愛。ヘナ、歓喜歓喜。にぃにの愛、宝物。一番……なの。",
+      "zhCN": "传达到了。哥哥的爱。散沫花，好高兴好高兴。哥哥的爱，是宝物。最珍贵……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_present004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_newyear001": {
+      "ja": "ケサラン確保。ヘナ、福笑い挑戦。ケサランで挑戦……おお、ケサラン逃亡！再確保必須……なの。",
+      "zhCN": "抓住凯萨兰了。散沫花，挑战玩福笑游戏。用凯萨兰来挑战……哇，凯萨兰逃跑了！必须重新抓回来……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_newyear001.mp3"
+    },
+    "c/168305/fkg_newyear002": {
+      "ja": "お年玉、感謝……なの。ヘナ、ずっと貯金。メトメト、管理係。これも預ける……なの。",
+      "zhCN": "压岁钱，谢谢……啦。散沫花，一直存着。梅托梅托，负责保管。这份也交给她存着……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_newyear002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_valentine001": {
+      "ja": "ヘナ、チョコ作り上達。今年のデザイン、調査隊の船……なの。大きい、大きい、とっても大きい……なの。",
+      "zhCN": "散沫花，做巧克力变厉害了。今年的造型，是调查队的船……哦。好大，好大，非常非常大……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_valentine001.mp3"
+    },
+    "c/168305/fkg_valentine002": {
+      "ja": "ショコラ作り、片付け必須。道具放置、クレソンぷんぷん。ヘナ、いい子。ゆえに片付け済み……なの。",
+      "zhCN": "做完巧克力，必须收拾干净。乱放厨具，豆瓣菜会气鼓鼓的。散沫花，是乖孩子。所以已经收拾好了……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_valentine002.mp3"
+    },
+    "c/168305/fkg_whiteday001": {
+      "ja": "にぃにのお返し、ヘナ歓喜！クッキー、愛同梱？本当？ヘナ、もっともっと歓喜！にぃにの愛、ヘナ感動……なの。",
+      "zhCN": "哥哥的回礼，散沫花好高兴！饼干里，也装着爱吗？真的吗？散沫花，更加更加高兴了！哥哥的爱，让散沫花好感动……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_whiteday001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_whiteday002": {
+      "ja": "メトメト、にぃににキス？ヘナもキス！にぃににキス！お返しのちゅー……なの！",
+      "zhCN": "梅托梅托，亲了哥哥吗？散沫花也要亲！亲亲哥哥！这是回礼的亲亲……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_whiteday002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_spring001": {
+      "ja": "背中の季節……なの。でも、ヘナ任務あり。おねむ禁止。背中我慢。おねむでも我慢……！",
+      "zhCN": "抱后背的季节……呢。不过，散沫花有任务。禁止犯困。忍着不抱后背。再犯困也要忍住……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_spring002": {
+      "ja": "ヘナ驚愕。メトメト、冬支度開始……なの！心配症悪化。カウンセリング必須。クコ、お医者さん。ヘナ助手。にぃにも同行！",
+      "zhCN": "散沫花惊呆了。梅托梅托，开始准备过冬……啦！爱操心的毛病恶化了。必须接受心理辅导。枸杞，当医生。散沫花当助手。哥哥也同行！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_spring002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_tanabata001": {
+      "ja": "七夕、記憶の手がかり？でも、新たな記憶、蘇らず。願い事、記憶が戻る……なの。記憶のため、いかなる手段も検討。ヘナ、本気……なの。",
+      "zhCN": "七夕，会是找回记忆的线索吗？不过，还是没有新的记忆苏醒。我的愿望，是找回记忆……哦。为了记忆，任何办法都要试试。散沫花，是认真的……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tanabata001.mp3"
+    },
+    "c/168305/fkg_tanabata002": {
+      "ja": "司聖官、とっても賑やか。調査隊以上、ヘナ驚愕。七夕、司聖官、重要行事？ヘナ興味あり、カガミに教授希望……なの。",
+      "zhCN": "司圣官那边，非常热闹。比调查队还热闹，散沫花吓了一跳。七夕，是司圣官的重要活动吗？散沫花很感兴趣，希望萝藦教教我……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tanabata002.mp3 + 原音复核"
+    },
+    "c/168305/fkg_summer001": {
+      "ja": "調査隊、海旅行、大切な思い出。でも、アクシデントあり。クレソンの帽子紛失。ヘナ反省。ゆえに、新たなる帽子購入。クレソンに譲渡……なの。",
+      "zhCN": "调查队的海边旅行，是珍贵的回忆。不过，出了点意外。豆瓣菜的帽子弄丢了。散沫花反省。所以，买了顶新帽子。送给豆瓣菜……啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_summer001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_summer002": {
+      "ja": "にぃに、汗だく。体調悪化懸念。クコの診療必須。ヘナ、クコ呼ぶ。にぃに待機。逃亡禁止……なの。",
+      "zhCN": "哥哥，满身大汗。担心身体状况恶化。必须让枸杞看看。散沫花，去叫枸杞。哥哥原地待命。禁止逃跑……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_summer002.mp3"
+    },
+    "c/168305/fkg_tsukimi001": {
+      "ja": "満月きれい。お月見日和。でもヘナ、おねむ。夜更かし不可。うん、にぃにの背中、ぎゅーっ……すぴー、すぴー。",
+      "zhCN": "满月真漂亮。正适合赏月。不过散沫花，犯困了。不能熬夜。嗯，抱紧哥哥的后背……呼、呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tsukimi001.mp3"
+    },
+    "c/168305/fkg_tsukimi002": {
+      "ja": "お月様、信仰対象。カガミから教授。願いごと許可？なら、記憶覚醒希望……なの。お月様、ヘナの記憶戻して……なの。",
+      "zhCN": "月亮大人，是信仰的对象。听萝藦教的。可以向它许愿吗？那，希望唤醒记忆……呢。月亮大人，请把散沫花的记忆还回来吧……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tsukimi002.mp3"
+    },
+    "c/168305/fkg_autumn001": {
+      "ja": "秋の味覚、ケサランに餌付け……なの。でも、ケサラン逃亡。ヘナしょんぼり。代替案、パサラン確保！ヘナ、追いかける……なの！",
+      "zhCN": "用秋天的美味，投喂凯萨兰……哦。可是，凯萨兰逃跑了。散沫花好失落。替代方案，抓住帕萨兰！散沫花，去追……啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/168305/fkg_autumn002": {
+      "ja": "紅葉、とってもとってもきれい。新たなるデザイン想起……なの。今すぐデザイン考案。デザイナーの血、ふつふつ。",
+      "zhCN": "红叶，非常非常漂亮。想到了新的设计……哦。现在就构思方案。设计师之血，沸腾起来了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_autumn002.mp3"
+    },
+    "c/168305/fkg_halloween001": {
+      "ja": "ヘナ、仮装用水着入手。とってもとっても落ち着く……なの。でも、本来季節限定、水着夏限定。もったいない……なの。ヘナ、いつでも着用。ずっとずっと着用……なの。",
+      "zhCN": "散沫花，拿到了变装用的泳衣。感觉非常非常安心……呢。不过，本来是季节限定，泳衣只限夏天穿。太可惜……啦。散沫花，随时都要穿。一直一直穿着……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_halloween001.mp3"
+    },
+    "c/168305/fkg_halloween002": {
+      "ja": "にぃに、トリック・オア・トリート……なの。おイタズラ所望？なら、ヘナ、イタズラ開始。にぃにの背中ぎゅー。耳たぶ、はむはむ……なの。",
+      "zhCN": "哥哥，不给糖就捣蛋……哦。想要恶作剧吗？那，散沫花，开始恶作剧了。抱紧哥哥的后背。再轻轻咬一口耳垂……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_halloween002.mp3"
+    },
+    "c/168305/fkg_holychristmas001": {
+      "ja": "クリスマス、ヘナ、お仕事の日。プレゼント調達、サンタさんのお手伝い。サンタさん大変。ゆえに、ヘナ頑張る……なの。",
+      "zhCN": "圣诞节，是散沫花工作的日子。筹备礼物，给圣诞老人打下手。圣诞老人好辛苦。所以，散沫花要加油……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_holychristmas001.mp3"
+    },
+    "c/168305/fkg_holychristmas002": {
+      "ja": "就寝時間、ヘナ、ワクワク……なの。起床後、プレゼント確認。ヘナ、いっぱいお手伝い。プレゼント、きっと豪華……なの。",
+      "zhCN": "睡觉时间到，散沫花，好期待……哦。睡醒后，确认礼物。散沫花，帮了好多忙。礼物，一定很豪华……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_holychristmas002.mp3"
+    },
+    "c/168305/fkg_tanabata003": {
+      "ja": "副隊長、方向音痴の改善希望。ヘナ助力、分かりやすい地図制作。副隊長、プレゼント配達迷走。すごくすごくしょんぼり。でも、分かりやすい地図、悩み解決。副隊長、にっこり……なの。",
+      "zhCN": "副队长，希望能治好路痴。散沫花来帮忙，制作了简单易懂的地图。副队长，派送礼物时老是迷路。非常非常失落。不过，有了易懂的地图，烦恼解决。副队长，笑眯眯了……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tanabata003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_summer003": {
+      "ja": "大規模工事進行中。カガミ、クレソン、氷室改造。工事後、食材保存機能大幅上昇。美味しいものいっぱいいっぱい、ハムハム可能……なの。",
+      "zhCN": "大规模工程施工中。萝藦和豆瓣菜，在改造冰窖。完工后，食材保鲜功能大幅提升。好多好多好吃的，都能啊呜啊呜吃……啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_summer003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_tsukimi003": {
+      "ja": "クレソン、ヘナのお団子賛美。とってもとっても嬉しい……なの。ヘナ、将来お団子職人。にぃに、来店希望！",
+      "zhCN": "豆瓣菜，夸赞了散沫花做的团子。非常非常开心……呢。散沫花，将来要当团子师傅。希望哥哥，光临捧场！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tsukimi003.mp3"
+    },
+    "c/168305/fkg_autumn003": {
+      "ja": "にぃに、お尻ヒリヒリ？メトメトからお説教？秋旅行のしおり、扱い雑。お尻、お薬必須？なら、ヘナ、塗り塗り……なの。痛いの痛いの飛んでけ……なの。",
+      "zhCN": "哥哥，屁股火辣辣的吗？被梅托梅托训斥了吗？对秋游手册太随便了。屁股，必须擦药吗？那，散沫花来帮忙涂涂……哦。痛痛飞走啦……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_autumn003.mp3 + 原音复核"
+    },
+    "c/168305/fkg_halloween003": {
+      "ja": "ケサランとパサランに帽子プレゼント。とってもとっても可愛い……なの。二人とも、ハロウィンの空気、享受すべき……なの。",
+      "zhCN": "给凯萨兰和帕萨兰送了帽子礼物。非常非常可爱……呢。它们俩，也该好好感受一下万圣节的气氛……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_halloween003.mp3"
+    },
+    "c/168305/fkg_holychristmas003": {
+      "ja": "パーティー終了。クレソン、何故お酒準備？パーティー後、飲酒……なの？ヘナ参加不可。うぅっ……残念。でも、悪い子プレゼントなし。ヘナ、良い子。夜更かしなし……なの。",
+      "zhCN": "派对结束。豆瓣菜，为什么要准备酒？派对之后，还要喝酒……吗？散沫花不能参加。呜……好遗憾。不过，坏孩子没有礼物。散沫花，是乖孩子。绝对不熬夜……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_holychristmas003.mp3"
+    },
+    "c/168305/fkg_newyear004": {
+      "ja": "にぃにからお年玉！ヘナ、歓喜！今年もメトメトに報告。……ん？お年玉、記憶あり？ヘナ、とってもとっても笑顔……でも、詳細不明。笑顔以外、記憶なし。",
+      "zhCN": "收到哥哥的压岁钱！散沫花，好高兴！今年也去向梅托梅托汇报。……嗯？关于压岁钱，有过记忆吗？散沫花，笑得非常非常开心……不过，详情不明。除了笑容以外，什么都没记起来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_newyear004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_valentine004": {
+      "ja": "ヘナのショコラ、クレソン賞賛！ヘナ、歓喜。ヘナ、もっともっとショコラ制作。でも、にぃにのショコラ、特別……なの。",
+      "zhCN": "散沫花做的巧克力，得到了豆瓣菜的夸奖！散沫花，好高兴。散沫花，要制作更多更多巧克力。不过，给哥哥的巧克力，是最特别的……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_valentine004.mp3"
+    },
+    "c/168305/fkg_whiteday004": {
+      "ja": "調査隊のみんな、お返し用意。隊長、唐揚げ。クレソン、服。カガミ、裁縫道具。クコ、お薬の本。副隊長、胸パッド。……んぅ？副隊長用、変更必須？何故？",
+      "zhCN": "给调查队的大家，准备了回礼。队长，炸鸡块。豆瓣菜，衣服。萝藦，裁缝工具。枸杞，医药书。副队长，胸垫。……唔？给副队长的，必须换掉？为什么？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_whiteday004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_spring004": {
+      "ja": "ケサラン、枕に最適……なの。ぬくぬく、ふわふわ、もふもふ。日差しもぬくぬく。ヘナ、おねむ……睡眠不可避……すぴー、すぴー。",
+      "zhCN": "凯萨兰，最适合当枕头……啦。暖呼呼、软绵绵、毛茸茸。阳光也暖洋洋的。散沫花，犯困了……睡眠不可避……呼、呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_spring004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_tanabata004": {
+      "ja": "七夕お祭り、クコと一緒……なの。ヘナ、準備万端。メトメトの言いつけ厳守、門限も厳守。門限破り、メトメト激怒。絶対死守……なの。",
+      "zhCN": "七夕祭典，和枸杞一起去……哦。散沫花，准备万全。严格遵守梅托梅托的吩咐，也严格遵守门禁。违反门禁，梅托梅托会发火的。绝对要守住……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tanabata004.mp3"
+    },
+    "c/168305/fkg_summer004": {
+      "ja": "サンタさん衣装、夏と相性最悪。とってもとっても暑い……なの。調査隊みんな汗だく。水浴び必須……なの。",
+      "zhCN": "圣诞老人的服装，和夏天最不搭了。非常非常热……哦。调查队大家都汗流浃背。必须去冲个水……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_summer004.mp3"
+    },
+    "c/168305/fkg_tsukimi004": {
+      "ja": "調査隊の船、お月見場所最適。にぃに、ヘナと乗船！オニヴァー！船、停泊中。操舵手不在、問題なし……なの。",
+      "zhCN": "调查队的船，最适合赏月了。哥哥，和散沫花一起登船吧！出发！船，正在停泊中。没有舵手，也没问题……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tsukimi004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_autumn004": {
+      "ja": "にぃに、ぐったり？カガミ式マッサージ要員？ヘナも経験。カガミのマッサージ、危険。体の力入らず……でも、翌日元気！効き目抜群。夏の疲労払拭……なの。",
+      "zhCN": "哥哥，累瘫了吗？要预约萝藦式按摩吗？散沫花也体验过。萝藦的按摩，很危险。浑身使不上劲……不过，第二天就元气满满！效果拔群。一扫夏天的疲劳……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_autumn004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_halloween004": {
+      "ja": "今年のヘナ、吸血鬼。にぃにの首筋、かぷ……なの。……お？にぃに困惑顔。かぷ、苦手？なら、遠慮……なの。嫌なことしない、メトメトの教え遵守！",
+      "zhCN": "今年的散沫花，是吸血鬼。轻轻咬一口哥哥的脖颈……哦。……喔？哥哥一脸困惑。不喜欢被咬吗？那，散沫花克制一下……哦。不做别人讨厌的事，遵守梅托梅托的教诲！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_halloween004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_winter004": {
+      "ja": "冬、水着不可？でもヘナ、水着好き……なの。体にフィット。とっても安心。ゆえに冬も着用。にぃにも着用？",
+      "zhCN": "冬天，不能穿泳衣？可散沫花，喜欢泳衣……呢。贴合身体。特别安心。所以冬天也要穿。哥哥也要穿吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_winter004.mp3"
+    },
+    "c/168305/fkg_holychristmas004": {
+      "ja": "ヘナ、今年は夜更かし。でも、睡魔来訪。うぅっ……にぃにの背中所望。おねむ不可避……すぴー、すぴー、すぴー。",
+      "zhCN": "散沫花，今年要熬夜。可是，睡魔来敲门了。呜……想要哥哥的后背。犯困不可避……呼、呼、呼……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_holychristmas004.mp3 + 原音复核"
+    },
+    "c/168305/fkg_newyear005": {
+      "ja": "羽根突きの勝者、落書きの権利手中。ヘナ、必勝。にぃにに落書き。ワクワク、ワクワク。にぃにの顔、キャンバスにする……なの。",
+      "zhCN": "板羽球的胜者，把涂鸦的权利握在手中。散沫花，必胜。要在哥哥脸上涂鸦。好期待，好期待。要把哥哥的脸，当成画布……哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_newyear005.mp3"
+    },
+    "c/168305/fkg_valentine005": {
+      "ja": "ショコラのデザイン、毎年楽しみ……なの。今年、クコイメージ。クコのためのショコラ、ヘナ制作。反応ワクワク。",
+      "zhCN": "巧克力的造型设计，每年都很期待……呢。今年，以枸杞为主题。专属于枸杞的巧克力，散沫花来制作。好期待她的反应。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_valentine005.mp3"
+    },
+    "c/168305/fkg_whiteday005": {
+      "ja": "お返し文化、愛の証？でも、お返し強制？強制、愛、違う。お返し文化、いかなる愛の反映？ヘナ、勉強不足。にぃにから教授希望。",
+      "zhCN": "回礼文化，是爱的证明吗？可是，回礼是强制的吗？强制，和爱，不一样。回礼文化，究竟映照着怎样的爱？散沫花，学识不足。希望哥哥教教我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_whiteday005.mp3"
+    },
+    "c/168305/fkg_spring005": {
+      "ja": "ヘナ、リース制作。ケサランとパサラン、プレゼント……なの。二人、とっても可愛い。にぃにも見る……なの？",
+      "zhCN": "散沫花，编了花环。送给凯萨兰和帕萨兰当礼物……哦。它们俩，特别可爱。哥哥也要看……吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_spring005.mp3"
+    },
+    "c/168305/fkg_tanabata005": {
+      "ja": "ウルシ、何故マッドサイエンティスト所望？短冊、毎年記入、「マッドサイエンティストになれますように」。ヘナ、疑問。ウルシ、いい人。マッド不向き。今のまま、とってもとってもいい……なの。",
+      "zhCN": "漆树，为什么想当疯狂科学家？许愿签上，每年都写“希望能成为疯狂科学家”。散沫花，好疑惑。漆树，是个好人。不适合疯狂。保持现在这样，就非常非常好了……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tanabata005.mp3"
+    },
+    "c/168305/fkg_summer005": {
+      "ja": "水着、カガミと共作。でも進捗心配。副隊長用デザイン、難しい……なの。副隊長、ちっぱいコンプレックス！巨乳、敵視！納得のデザイン、未だ考案中……むむむむ。",
+      "zhCN": "泳衣，和萝藦一起制作。不过进度令人担心。给副队长用的设计，好难……哦。副队长，有平胸情结！敌视巨乳！让人满意的设计，还在构思中……唔唔唔唔。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_summer005.mp3 + 原音复核"
+    },
+    "c/168305/fkg_tsukimi005": {
+      "ja": "うさぎ、ぴょんぴょん。お月様、ぴょんぴょん。お月様、うさぎ存在？おもち、ぺったん？ヘナ、ぴょんぴょん、うさぎ。おもち、ぺったん。にぃに、にぃに！",
+      "zhCN": "小兔子，蹦蹦跳。月亮大人，蹦蹦跳。月亮上，真的有兔子吗？还在啪嗒啪嗒捣年糕吗？散沫花，也学兔子蹦蹦跳。啪嗒啪嗒捣年糕。哥哥，哥哥！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_tsukimi005.mp3"
+    },
+    "c/168305/fkg_autumn005": {
+      "ja": "ヨーグルト、秋限定、クレソンお手製……なの。秋の味覚いっぱいいっぱい。にぃにもヨーグルト所望？なら、あーんなの、あーん！",
+      "zhCN": "酸奶，秋季限定，豆瓣菜亲手做的……哦。满满都是秋天的美味。哥哥也想吃酸奶吗？那，张嘴啊——哦，啊——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_autumn005.mp3"
+    },
+    "c/168305/fkg_halloween005": {
+      "ja": "仮装、カガミと共作予定。デザイン、ヘナ制作。カガミ、謳い文句、「全ロータスレイクが泣いた」……なの！",
+      "zhCN": "变装，预定和萝藦一起做。设计图，由散沫花绘制。萝藦给的宣传语，是“全莲花湖都为之落泪”……哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_halloween005.mp3"
+    },
+    "c/168305/fkg_winter005": {
+      "ja": "雪像制作中……なの。メトメト、カガミ、フェンネル、クレソン、クコ、ヘナ……みんなの顔、彫刻で再現。トリトニア調査隊、みんなに見てもらう……なの。",
+      "zhCN": "正在堆雪雕……哦。梅托梅托、萝藦、茴香、豆瓣菜、枸杞、散沫花……把大家的脸，用雕刻还原出来。想让观音兰调查队的大家，都来看看……呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_winter005.mp3"
+    },
+    "c/168305/fkg_holychristmas005": {
+      "ja": "今年、ヘナも夜更かし。お昼寝たっぷり、睡眠対策万全。夜更かし、悪い子……でも、サンタさんと遭遇可能性あり。ヘナ、ワクワクワクワク！",
+      "zhCN": "今年，散沫花也要熬夜。午觉睡得足足的，防困对策万全。熬夜，是坏孩子……不过，说不定能撞见圣诞老人。散沫花，好期待好期待！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 168305-fkg_holychristmas005.mp3"
+    }
+  }
+}

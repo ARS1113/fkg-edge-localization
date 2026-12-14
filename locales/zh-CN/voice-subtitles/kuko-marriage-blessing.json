@@ -1,0 +1,245 @@
+{
+  "characterVersion": "枸杞［永远的誓（祝福）］",
+  "voices": {
+    "f/305/fkg_000305_introduction001_forever": {
+      "ja": "クコ、変化。団長のお嫁さん、奥さん、妻、ハニー、パートナー。全部、大歓迎。クコ、団長好き。とってもとっても、大好き♪",
+      "zhCN": "枸杞，变了。团长的新娘、太太、妻子、亲爱的、伴侣。全部，热烈欢迎。枸杞，喜欢团长。非常非常，喜欢♪",
+      "source": "角色词典原文 + 原音复核 · f305-fkg_000305_introduction001_forever.mp3"
+    },
+    "f/305/fkg_000305_autumn001_forever": {
+      "ja": "食欲の秋。食べすぎ厳禁、飲みすぎダメ。希望、節制、適度な食事。クコの胃薬、過信、不許可。ちゃんとお腹と相談。お願い、団長。",
+      "zhCN": "食欲之秋。严禁吃太多，不许喝太多。希望，节制。适量饮食。过度依赖枸杞的胃药，不准。要好好跟肚子商量。拜托了，团长。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_autumn001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_autumn002_forever": {
+      "ja": "ご本、読む、いっぱい。漢方の本、読破、目標。団長のため。みんなのため。クコ、お医者さん。奮起、奮起。",
+      "zhCN": "书本，多读，好多好多。中药的书，全部读完，目标。为了团长。为了大家。枸杞，是医生。奋起，奋起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_autumn002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_battlestart001_forever": {
+      "ja": "旦那様、見てる。クコ、奮起。",
+      "zhCN": "老公，在看着。枸杞，奋起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_battlestart001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_battlestart002_forever": {
+      "ja": "みんな、守護。",
+      "zhCN": "大家，由我守护。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_battlestart002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_bootmypagetalk001_forever": {
+      "ja": "団長帰還。待望、待望。要求、抱っこ。所望、密着。いっぱい、いっぱい所望。クコ、おねだり。",
+      "zhCN": "团长归来。盼望，盼望。要求，抱抱。渴望，贴贴。渴望好多、好多。枸杞，撒娇恳求。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_bootmypagetalk001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_bootmypagetalk002_forever": {
+      "ja": "到着、旦那様。視認、顔。クコ、笑顔。好き、団長。ずっとずっと、たくさんたくさん、大好き。",
+      "zhCN": "抵达，老公。看到，脸庞。枸杞，展露笑容。喜欢，团长。永远永远，好多好多，最喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_bootmypagetalk002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_bootmypagetalk003_forever": {
+      "ja": "不在中、お仕事準備完了。お嫁さん、お手伝い。クコ、偉い？お役立ち？なら、なでなで。なでなで所望。",
+      "zhCN": "不在期间，工作准备完毕。新娘，来帮忙。枸杞，厉害吗？帮上忙了吗？那，摸摸头。渴望摸摸头。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_bootmypagetalk003_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_equipchange001_forever": {
+      "ja": "装飾品、団長、手ずから。特別。とてもとても、特別。",
+      "zhCN": "饰品，团长，亲手戴上。好特别。非常非常，特别。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_equipchange001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_freegachaplay_forever": {
+      "ja": "雇用、追加人員。クコ、発奮。とてもとても発奮。お出迎え、お役目、お嫁さん。タイミング、委託。クコ、準備万端。",
+      "zhCN": "雇用，追加人员。枸杞，干劲十足。非常非常，干劲十足。迎接，职责，是新娘的。时机，全权交给你。枸杞，准备万全。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_freegachaplay_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_generalvoice001_forever": {
+      "ja": "トプトプ。噴出、歓喜。トプトプ、トプトプ。",
+      "zhCN": "汩汩。喷涌，欢喜。汩汩，汩汩。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_generalvoice001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_generalvoice002_forever": {
+      "ja": "プンプン。プンプンプン。",
+      "zhCN": "气鼓鼓。气鼓鼓、气鼓鼓。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_generalvoice002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_generalvoice003_forever": {
+      "ja": "クコ、落涙。メソメソ。乞う、慰撫。抱っこ、密着。いっぱい抱っこ。",
+      "zhCN": "枸杞，落泪。抽抽搭搭。恳求，安抚。抱抱，贴贴。要好多抱抱。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_generalvoice003_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_generalvoice004_forever": {
+      "ja": "はいっ♪ 幸せ、お嫁さん。ずっとずっと、幸せ。",
+      "zhCN": "好耶♪ 好幸福，当新娘。永远永远，好幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_generalvoice004_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_halloween001_forever": {
+      "ja": "トリックオアトリート。イタズラ、お菓子、選択希望。クコ、許容、両方。団長に委託。好きな方、クコ、対応可能。",
+      "zhCN": "不给糖就捣蛋。捣蛋，糖果，请选一个。枸杞，接受，两个都要也行。交给团长决定。喜欢哪边，枸杞，都能应对。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_halloween001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_halloween002_forever": {
+      "ja": "クコ、仮装選択、団長に委託。悪魔？吸血鬼？幽霊？ナース？クコ、全部問題無し。教示、希望。早く、早く。",
+      "zhCN": "枸杞，变装选择，全权委托给团长。恶魔？吸血鬼？幽灵？护士？枸杞，全都毫无问题。请指示。快点，快点。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_halloween002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_holychristmas001_forever": {
+      "ja": "プレゼント受領。サンタさん、漢方の本、クコに贈答。お礼、必須。団長、サンタさん、いずこ？居場所、教示希望。",
+      "zhCN": "礼物，签收。圣诞老人，中药的书，送给枸杞。答谢，必须的。团长，圣诞老人，在何方？所在之处，请告诉我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_holychristmas001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_holychristmas002_forever": {
+      "ja": "ひひっ♪ 団長、旦那様。クコ、お嫁さん。二人きり。二人きりでクリスマス。幸せ、幸福。クコ、ニカニカ。ニカニカ。",
+      "zhCN": "嘿嘿♪ 团长，老公。枸杞，新娘。只有两个人。两个人一起过圣诞节。好幸福，满心欢喜。枸杞，笑眯眯。笑眯眯。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_holychristmas002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_loginbonus_forever": {
+      "ja": "感謝、心から。ボーナス、贈与。クコ、お役立ち？団長、歓喜？なら、クコも歓喜。お嫁さん、お手伝い、完了。えへっ、えへへっ。",
+      "zhCN": "感谢，发自内心。奖励，奉上。枸杞，帮上忙了？团长，高兴？那，枸杞也高兴。新娘，帮忙完毕。嘿嘿，嘿嘿嘿。",
+      "source": "角色 JSON loginBonusEntries · characters/kuko.json"
+    },
+    "f/305/fkg_000305_mypageignore_forever": {
+      "ja": "お仕事、団長。お仕事、クコ。共同作業、お嫁さん、旦那さん。幸せ。とてもとても幸せ。ずっと一緒、幸福。好き、団長。",
+      "zhCN": "工作，团长。工作，枸杞。共同作业，新娘，老公。好幸福。非常非常幸福。永远在一起，美满幸福。喜欢，团长。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypageignore_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk001_forever": {
+      "ja": "変化、忌避。現状維持、幸福。けど、結婚、例外。団長、好き、好き。",
+      "zhCN": "变化，排斥。维持现状，幸福。不过，结婚，例外。团长，喜欢，喜欢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk002_forever": {
+      "ja": "不要、過去の記憶。乞う、未来の思い出。二人。団長と二人。クコ、おねだり。",
+      "zhCN": "不需要，过去的记忆。恳求，未来的回忆。两个人。和团长两个人。枸杞，撒娇恳求。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk003_forever": {
+      "ja": "調査隊、祝福。クコ、歓喜。発奮。団長、相談、選択、お返し。所望、お出かけ。お返し、選択、二人で。握手、希望。",
+      "zhCN": "调查队，送来祝福。枸杞，欢喜。充满干劲。找团长，商量，挑选，回礼。希望，一起出门。挑选回礼，两个人一起。牵手，希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk003_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk004_forever": {
+      "ja": "触診、お腹。そわそわ。なでなで、完了。健康確認、完璧、気血水。体調万全。クコ、歓喜。希望、永続。ずっとずっと、希望。",
+      "zhCN": "触诊，肚子。心里痒痒。摸摸，完毕。健康确认，完美，气血水通畅。身体状况万全。枸杞，欢喜。希望，长长久久。永远永远，希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk004_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk005_forever": {
+      "ja": "ぎゅっ、団長。密着、あったかい。幸せ、抱っこ、幸福。乞う、密着、団長も。クコ、抱っこ、抱っこ、おねだり。",
+      "zhCN": "抱紧，团长。贴紧，暖呼呼。好幸福，抱抱，美满幸福。恳求，贴紧，团长也要。枸杞，抱抱，抱抱，撒娇恳求。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk005_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_mypagetalk006_forever": {
+      "ja": "ポリポリ、ナッツ。ポリポリ、ドライフルーツ。お裾分け、団長。開口所望。手ずから、クコ。あーん♪",
+      "zhCN": "咔嚓咔嚓，坚果。咔嚓咔嚓，果干。分你一份，团长。请求张嘴。枸杞，亲手喂你。啊——♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_mypagetalk006_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_newyear001_forever": {
+      "ja": "受領、お年玉。クコ、感謝。いっぱいいっぱい歓喜。希望、お返し贈与。団長のほっぺ、クコ、接吻。ちゅっ♪",
+      "zhCN": "签收，压岁钱。枸杞，感谢。好多好多的欢喜。希望，回赠礼物。团长的脸颊，枸杞，亲吻。啾♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_newyear001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_newyear002_forever": {
+      "ja": "お雑煮、もちもち。お餅、もちもち。美味、美味。団長、感謝、調理。クコ、乞う、来年も。ずっとずっと所望。",
+      "zhCN": "年糕汤，软软糯糯。年糕，软软糯糯。美味，美味。团长，感谢，亲自下厨。枸杞，恳求，明年也要。永远永远，渴望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_newyear002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_ptselect001_forever": {
+      "ja": "妻、討伐参加可能？許可？感謝、感謝。",
+      "zhCN": "妻子，可以参加讨伐吗？准许？感谢，感谢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_ptselect001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_ptselect002_forever": {
+      "ja": "乞う、注入。団長の愛情。",
+      "zhCN": "恳求，注入。团长的爱情。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_ptselect002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_spring001_forever": {
+      "ja": "気候、温暖。油断大敵。体調不良、可能性大。クコ、不許可。漢方、準備万端。団長の健康、お嫁さんが死守。",
+      "zhCN": "气候，温暖。切莫大意。身体不适，可能性很大。枸杞，不准。中药，准备万全。团长的健康，由新娘死守。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_spring001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_spring002_forever": {
+      "ja": "お花見、お団子。漢方、パラパラ。最強お団子、完成。効能、二日酔い防止、その他いろいろ。所望、お口あーん♪",
+      "zhCN": "赏花，吃团子。中药粉，撒一撒。最强团子，完成。功效，防止宿醉，以及其他种种。请求，张嘴啊——♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_spring002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_staminamax_forever": {
+      "ja": "スタミナ、全回復完了。漢方、準備完璧。クコ、お医者さん。お役立ち、団長のため。仲間、同胞、全員生還、クコ、確約。",
+      "zhCN": "体力，完全恢复完毕。中药，准备完美。枸杞，是医生。帮上忙，为了团长。伙伴，同胞，全员生还，枸杞，保证。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_staminamax_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_summer001_forever": {
+      "ja": "所望、水着。乞う、新婚旅行。思い出、二人きり。団長とクコ、海でお遊び。仲良しいっぱい。希望、いっぱい希望。",
+      "zhCN": "渴望，泳衣。恳求，新婚旅行。回忆，只有两个人。团长和枸杞，在海边玩耍。亲亲密密，好多好多。希望，无比希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_summer001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_summer002_forever": {
+      "ja": "夏バテ、お任せ。クコ、お医者さん。健康保護、お薬いっぱい準備。団長専用。用法用量、死守。クコと約束。",
+      "zhCN": "苦夏，交给枸杞。枸杞，是医生。保护健康，准备了好多药。团长专用。用法用量，严格遵守。和枸杞约定好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_summer002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_tanabata001_forever": {
+      "ja": "クコのお願い、唯一無二。団長、クコ、幸せ。織姫、彦星、不許可。夫婦、密着。離れ離れ、ダメ。ずっとずっと一緒。",
+      "zhCN": "枸杞的心愿，独一无二。团长，枸杞，幸福。织女，牛郎，不准那样。夫妻，要贴紧。天各一方，不行。永远永远在一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_tanabata001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_tanabata002_forever": {
+      "ja": "お素麺、薬味。漢方、薬味、投入許可？……多分、味、平気。良薬、口に苦し。許可？許可？",
+      "zhCN": "素面，佐料。中药，当佐料，准许放进去吗？……大概，味道，没问题。良药，苦口。准许吗？准许吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_tanabata002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_teien001_forever": {
+      "ja": "庭園、漢方投入。乞う、団長の許可。",
+      "zhCN": "庭园，投入中药。恳求，团长准许。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_teien001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_teien002_forever": {
+      "ja": "団長、匠、造園。クコ、惚れ惚れ。",
+      "zhCN": "团长，巧匠，造园。枸杞，看得着迷。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_teien002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_teien003_forever": {
+      "ja": "はいっ、クコ、ここ。団長のクコ、ここにあり。",
+      "zhCN": "在！枸杞，在这。团长的枸杞，就在这里。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_teien003_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_tsukimi001_forever": {
+      "ja": "クコ、おねむ。膝枕希望。なでなで希望。……ふぁ……えへへっ♪ 歓喜、歓喜。団長、好き。夢でも一緒。ずっと一緒。",
+      "zhCN": "枸杞，困了。希望膝枕。希望摸摸头。……呼啊……嘿嘿♪ 欢喜，欢喜。团长，喜欢。梦里也要在一起。永远在一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_tsukimi001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_tsukimi002_forever": {
+      "ja": "うさぎさん、一人ぼっち。クコ、自分投影。胸、痛い。一人、無理。団長、必須。離れ離れ、ダメ。団長、抱っこ希望。",
+      "zhCN": "兔子，孤零零一个。枸杞，自我代入。胸口，好痛。一个人，做不到。团长，不可或缺。分开，不行。团长，希望抱抱。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_tsukimi002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_valentine001_forever": {
+      "ja": "クコ、大好物、ナッツ。当然、団長贈与、ナッツチョコレート。とっても美味、美味しい。受領希望。ハッピーバレンタイン。",
+      "zhCN": "枸杞，最爱，坚果。当然，送给团长，坚果巧克力。超级美味，很好吃。希望收下。情人节快乐。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_valentine001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_valentine002_forever": {
+      "ja": "チョコレート、お口ベタベタ、厳禁、禁物、要注意。団長も、約束。お嫁さん、所望、指切りげんまん。",
+      "zhCN": "巧克力，把嘴巴弄得黏糊糊，严禁，大忌，要小心。团长也，约定好。新娘，渴望，拉钩约定。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_valentine002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_whiteday001_forever": {
+      "ja": "ケーキ、ドライフルーツ混入。お返し、歓喜、歓喜。感謝、団長。大好き、大好き！ぎゅーっ！",
+      "zhCN": "蛋糕，里面拌了果干。回礼，欢喜，欢喜。感谢，团长。最喜欢，最喜欢！抱紧——！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_whiteday001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_whiteday002_forever": {
+      "ja": "クッキー、ポリポリ。食べかす、パラパラ。ダメ、絶対ダメ。お掃除、大変。団長、要注意。お嫁さん、お願い。",
+      "zhCN": "饼干，咔哧咔哧。碎屑，簌簌掉落。不行，绝对不行。打扫，好麻烦。团长，要注意。新娘的请求，拜托了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_whiteday002_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_winter001_forever": {
+      "ja": "足元注意、氷、ツルツル。とても滑る、尻餅、危険。団長、握手、クコと連結。転倒防止、安心、安心。",
+      "zhCN": "注意脚下，冰面，滑溜溜。特别滑，摔屁股墩，危险。团长，牵手，和枸杞连在一起。防止摔倒，安心，安心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_winter001_forever.mp3 + 原音复核"
+    },
+    "f/305/fkg_000305_winter002_forever": {
+      "ja": "むぅ……お外、極寒。お布団、温暖。クコ、このままお休み。団長も、お休み希望。クコ、抱っこ、お嫁さん希望。拒絶、不許可。",
+      "zhCN": "唔……外面，极寒。被窝，温暖。枸杞，就这样休息。团长也，希望一起睡。抱抱枸杞，新娘的心愿。拒绝，不准。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f305-fkg_000305_winter002_forever.mp3 + 原音复核"
+    }
+  }
+}

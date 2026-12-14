@@ -1,0 +1,75 @@
+{
+  "characterVersion": "Win(圣诞毛团)",
+  "voices": {
+    "c/110021004/fkg_generalvoice001": {
+      "ja": "みゃあみゃあ。",
+      "zhCN": "咪呀咪呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_generalvoice001.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_generalvoice003": {
+      "ja": "ふみゅ……",
+      "zhCN": "呼咪……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_generalvoice003.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_generalvoice002": {
+      "ja": "みゃあ！",
+      "zhCN": "咪呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_generalvoice002.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_generalvoice004": {
+      "ja": "ふみゅみゅ……",
+      "zhCN": "呼咪咪……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_generalvoice004.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_bootmypagetalk001": {
+      "ja": "お帰りなさい、騎士団長。ご飯とお風呂ができていますよ。この体でどうやって成し遂げたのか気になりますか？ふふ、秘密です。",
+      "zhCN": "欢迎回来，骑士团长。饭菜和洗澡水都已经准备好了哦。您很好奇我是怎么用这副身体办到的吗？呵呵，这是秘密。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_bootmypagetalk001.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_bootmypagetalk002": {
+      "ja": "ブロスやベルたちと会合をしてきました。この世界をより良くするために必要な活動です。今度、騎士団長も参加してみますか？",
+      "zhCN": "我刚去和布洛丝、贝尔她们开完会回来。这是为了让这个世界变得更美好而必不可少的活动。下次，骑士团长也来参加看看吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_bootmypagetalk002.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_bootmypagetalk003": {
+      "ja": "みゃ……みゃ……。何って、お帰りのなでなでを所望しているのです。ふわっとしていて、気持ちいいらしいですよ？",
+      "zhCN": "咪呀……咪呀……您问这是在干什么？我是在讨要「欢迎回来的摸摸」呢。听说毛茸茸的，摸起来很舒服哦？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_bootmypagetalk003.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_finddoor001": {
+      "ja": "ま、待ちなさい、騎士団長。行くならせめて、人の姿に戻ってから……！",
+      "zhCN": "等、等一下，骑士团长。真要去的话，至少等我变回人形……！",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/win-christmas-furball.json"
+    },
+    "c/110021004/fkg_mypagetalk001": {
+      "ja": "風と日差しが気持ちいいですね。天気が良いと、体がふわっと仕上がるのです。ふみゅ……なんだか眠くなってきました。……ふぁぁ……。",
+      "zhCN": "微风和阳光都好舒服呢。只要天气好，身体就会变得蓬蓬松松的。呼咪……不知怎么有些犯困了……哈啊……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_mypagetalk001.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_mypagetalk002": {
+      "ja": "ふむ。騎士団長の膝の上も、この姿だとまた違った趣がありますね。あっ……今なら、肩の上や頭の上もいけるのではないでしょうか？",
+      "zhCN": "嗯……以这副模样坐在骑士团长的腿上，也别有一番情趣呢。啊……要是现在的话，说不定连您的肩膀和头顶也能上去呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_mypagetalk002.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_mypagetalk003": {
+      "ja": "この姿でも、ノヴァーリス女王はウィンに敬意を払ってくれました。さすがは我が国の女王ですね。騎士団長は、この姿のわたくしをどう思いますか？",
+      "zhCN": "即便变成这副模样，诺瓦利斯女王也依然对Win抱有敬意。真不愧是我国的女王呢。那么骑士团长，您觉得这副模样的我怎么样呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_mypagetalk003.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_mypageignore": {
+      "ja": "暇ですね。シーちゃんの様子でも見に行きましょうか？ヒーちゃんにも教えてあげないといけませんからね。",
+      "zhCN": "真是闲呢。要不去看看小西的情况吗？毕竟也得告诉小希一声才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110021004-fkg_mypageignore.mp3（与 110021001 同源音频） + 原音复核"
+    },
+    "c/110021004/fkg_loginbonus": {
+      "ja": "こうどうでのんびりしていたら、お供え物をされました。せっかくですので、騎士団長にもお裾分けしてあげます。特別ですよ。",
+      "zhCN": "我正悠闲地歇着，就有人来给我上供了。难得收到供品，也分一些给骑士团长吧。这是特例哦。",
+      "source": "角色 JSON loginBonusEntries · characters/win-christmas-furball.json"
+    },
+    "c/110021004/fkg_costume_001": {
+      "ja": "この姿で登場する予定はなかったのですが……本当に物好きですね、騎士団長は。そこまで言うのでしたら、もう少しこのままでいてあげますよ",
+      "zhCN": "本来并没有打算以这副模样登场的……骑士团长还真是品味独特呢。既然您都说到这份上了，我就再多保持一会儿这副模样吧。",
+      "source": "皮肤入手剧情复用 · character story/e19a8b7518be012453a141fc898fbd94.bin"
+    }
+  }
+}

@@ -19,6 +19,26 @@
   "bonusStageEntries": {
     "害虫、増援呼んだみたい……どうすればいいかな？命令を頂戴。貴方の命令なら、必ず果たしてみせる": "害虫好像叫来了增援……该怎么办呢？请下令吧。只要是你的命令，我一定会做到"
   },
+  "loginBonusEntries": {
+    "貴方に何か渡すの、世界花の儀式より緊張する……あの、早く受け取ってほしいな。": "给你送东西，比参加世界花的仪式还紧张……\n那个，真希望你能快点收下。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132911/fkg_loginbonus": "给你送东西，比参加世界花的仪式还紧张……\n那个，真希望你能快点收下。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 2,
+      "characterOrSkinIds": [
+        132911,
+        132912,
+        432911,
+        432912
+      ],
+      "audioResource": "c/132911/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "世界花の巫女": "世界花的巫女",
     "(世界花の巫女)": "(世界花的巫女)",

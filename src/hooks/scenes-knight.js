@@ -178,6 +178,8 @@
     if (!style || typeof source !== "string" || !Number.isFinite(baseY)) return;
 
     const meta = ns.ensureMeta(field);
+    // Preview controllers share a title field and can read its already adjusted Y as their baseline.
+    meta.skillNameBaseY ??= baseY;
     const skill = meta.skill ??= { bounds: [150, 24, true], title: true };
     const output = ns.state.fontReady && ns.state.gachaTextMode(field) !== "original" ?
       ns.api.translateBattleSkillField(source, skill) : undefined;
@@ -206,7 +208,7 @@
       }
     }
     style.fontSize = size;
-    field.y = baseY + baseSize - size;
+    field.y = meta.skillNameBaseY + baseSize - size;
   }
 
   function installSkillNameLayout(game) {

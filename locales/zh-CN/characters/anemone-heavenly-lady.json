@@ -19,6 +19,26 @@
   "bonusStageEntries": {
     "隠しステージを発見。いいものありそうだし、突入する？判断は、貴方に任せるよ": "发现隐藏关卡。里面好像有好东西，要闯进去吗？由你来决定"
   },
+  "loginBonusEntries": {
+    "毎日お疲れ様。はい、今日の分。無駄遣いしちゃダメだからね？　分かった？": "每天都辛苦了。来，这是今天的份。\n可不许乱花哦？听到了吗？"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132917/fkg_loginbonus": "每天都辛苦了。来，这是今天的份。\n可不许乱花哦？听到了吗？"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 4,
+      "characterOrSkinIds": [
+        132917,
+        132918,
+        432917,
+        432918
+      ],
+      "audioResource": "c/132917/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "天つ花の令嬢": "天花千金",
     "(天つ花の令嬢)": "(天花千金)",

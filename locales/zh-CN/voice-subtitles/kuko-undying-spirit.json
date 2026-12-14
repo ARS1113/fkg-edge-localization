@@ -1,0 +1,75 @@
+{
+  "characterVersion": "枸杞(不死妖灵)",
+  "voices": {
+    "c/165601001/fkg_generalvoice001": {
+      "ja": "歓喜、歓喜。きゅっ、きゅっ、きゅ♪",
+      "zhCN": "欢喜，欢喜。啾、啾、啾♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_generalvoice001.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_generalvoice003": {
+      "ja": "不要……。クコ、悲哀……不要……。",
+      "zhCN": "不要……枸杞，悲伤……不要……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_generalvoice003.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_generalvoice002": {
+      "ja": "漢方、提供不可。謝罪まで、絶対不許可。",
+      "zhCN": "中药，不予提供。道歉之前，绝对不许可。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_generalvoice002.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_generalvoice004": {
+      "ja": "命令、待望。クコ、とっても従順。",
+      "zhCN": "期待，命令。枸杞，非常听话。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_generalvoice004.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_bootmypagetalk001": {
+      "ja": "団長、帰宅。任務、出撃？クコ、準備万端。引率希望。みんな一緒、オニヴァ、オニヴァ♪",
+      "zhCN": "团长，回来了。任务，出击？枸杞，准备万全。请求带队。大家一起，出发，出发♪",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_bootmypagetalk001.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_bootmypagetalk002": {
+      "ja": "クコ、待望。ずっと、ずっと待望。帰還、団長。歓喜。極めて、歓喜。",
+      "zhCN": "枸杞，期待。一直、一直在期待。团长，归来。欢喜。极其，欢喜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_bootmypagetalk003": {
+      "ja": "あい……お腹、なでなで。ポカポカ。団長、健康、健全。クコ、満足。反面、わずかな違和感。クコ、お人形。お人形、医療行為、違和感。クコ、診察、問題なし？お人形でも、問題なし？",
+      "zhCN": "嗯……摸摸，肚子。暖呼呼的。团长，健康，健全。枸杞，满足。不过另一方面，有一丝违和感。枸杞，是人偶。人偶，进行医疗行为，有违和感。枸杞，来诊察，没问题吗？就算是人偶，也没问题吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_bootmypagetalk003.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_finddoor001": {
+      "ja": "発見、隠しステージ。害虫確認。お宝確認。乞う、命令。今のクコ、従順。団長、ご主人様。命令、待望",
+      "zhCN": "发现，隐藏关卡。确认有害虫。确认有宝物。请下令。现在的枸杞，很听话。团长，主人。期待，命令。",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/kuko-undying-spirit.json"
+    },
+    "c/165601001/fkg_mypagetalk001": {
+      "ja": "お化け、駆動。命令通り。団長、クコのご主人様。いかなる時でも、クコ、従順。",
+      "zhCN": "妖怪，启动。遵照命令。团长，枸杞的主人。无论何时，枸杞，都很听话。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_mypagetalk002": {
+      "ja": "謎、お札。意味不明。けど、知識、あり。教授、いろんな人。跳躍、ぴょんぴょん。お人形。命令、待望。いつでも待望。",
+      "zhCN": "神秘符咒。含义不明。不过，知识，还是有的。教我的，是好多人。跳跃，蹦蹦跳。人偶。期待，命令。随时都期待。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_mypagetalk002.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_mypagetalk003": {
+      "ja": "関節、ガチガチ。動作、跳躍限定。他、不許可。ルール、お約束。歩行、走行、極めて不粋。",
+      "zhCN": "关节，硬邦邦。动作，仅限跳跃。其余，不许可。规矩，约定俗成。步行、奔跑，极其不解风情。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_mypageignore": {
+      "ja": "クコ、居場所、調査隊。団長の隣。帰還、調査隊。団長のお膝。違うとこ、不可、不要。調査隊だけ。団長だけ。クコ、満足。とっても満足。",
+      "zhCN": "枸杞，容身之处，调查队。团长身旁。归处，调查队。团长腿上。别的地方，不行，不需要。只要调查队。只要团长。枸杞，满足。非常满足。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 165601001-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/165601001/fkg_loginbonus": {
+      "ja": "ご褒美、贈呈。購入、クコ、お小遣い。提供、他のお医者フラワーナイト。方法、お手伝いたくさん。ようやく、出稼ぎ、成功。団長のため、大成功。なでなで、いっぱい要求。なでなで、なでなで、いっぱいいっぱい。",
+      "zhCN": "奖励，奉上。用枸杞的零花钱买的。给其他当医生的花骑士帮了好多忙，终于，打工挣钱，成功。为了团长，大成功！要求，摸摸头。摸摸，摸摸，要好多好多。",
+      "source": "角色 JSON loginBonusEntries · characters/kuko-undying-spirit.json"
+    },
+    "c/165601001/fkg_costumeepisode001": {
+      "ja": "クコ、仮装、変身。お札お化け！予習、完璧。団長、乞う、期待。クコ、発奮！完璧演技、奮励努力！あい♪",
+      "zhCN": "枸杞，变装，变身。符咒妖怪！预习，完美。团长，敬请期待。枸杞，干劲十足！完美演技，奋发努力！嗯♪",
+      "source": "皮肤入手剧情复用 · character story/58b41a87e7d1aa089dbb84f7441a50a0.bin"
+    }
+  }
+}

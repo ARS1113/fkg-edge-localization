@@ -20,6 +20,23 @@
   "bonusStageEntries": {
     "行ってらっしゃい、って言ってくれる？……うん、ありがと。帰ってきたときには、おかえりって出迎えてね": "可以对我说声「路上小心」吗？……嗯，谢谢。我回来的时候，也要说「欢迎回来」迎接我哦"
   },
+  "loginBonusEntries": {
+    "はい、どうぞ。もしすぐ使わないなら、貯金に回しておくよ。家計を守るのも、私の役目。": "来，给你。要是不急着用，我就存起来哦。\n管好家里的钱也是我的职责。"
+  },
+  "loginBonusVoiceEntries": {
+    "c/132901000/fkg_loginbonus": "来，给你。要是不急着用，我就存起来哦。\n管好家里的钱也是我的职责。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 13,
+      "characterOrSkinIds": [
+        132901000
+      ],
+      "audioResource": "c/132901000/fkg_loginbonus",
+      "association": "direct-audio",
+      "status": "音频转录，待核对游戏气泡"
+    }
+  ],
   "entries": {
     "新妻エプロン": "新妻围裙",
     "(新妻エプロン)": "(新妻围裙)",

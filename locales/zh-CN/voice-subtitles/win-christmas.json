@@ -1,0 +1,235 @@
+{
+  "characterVersion": "Win(圣诞节)",
+  "voices": {
+    "c/110031/fkg_winter001": {
+      "ja": "ヴィンターローゼの冬は寒いですが、だからこそ、街を照らす家々の明かりが眩しく、そして、温かく感じられるのです。こうした人の子の営みは、いつもわたくしの心を豊かにしてくれます。本当に素敵なものです。",
+      "zhCN": "冬之蔷薇的冬天虽然寒冷，但也正因如此，照亮街道的万家灯火才显得格外耀眼，而又令人感到温暖呢。人之子这般的日常景象，总是能让我的心灵变得丰盈。真是无比美好啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_winter001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_gachaget": {
+      "ja": "人の子たちとクリスマスを祝うため、サンタという者の格好を真似てみましたが……いかがでしょうか、騎士団長。メリークリスマス、できていますか？",
+      "zhCN": "为了与人之子们一同庆祝圣诞节，我试着模仿了那位「圣诞老人」的装扮……您觉得如何呢，骑士团长？「圣诞快乐」，我有好好做到吗？",
+      "source": "初入手剧情复用 · character story/618f68a8da27036b443e4a7f383b6ccb.bin"
+    },
+    "c/110031/fkg_battlestart001": {
+      "ja": "聖夜に悪さとは、感心しません。",
+      "zhCN": "在圣夜里做坏事，实在令人不敢恭维。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_battlestart001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_generalvoice001": {
+      "ja": "胸が温まるようです。",
+      "zhCN": "心中仿佛涌起一阵暖意。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_generalvoice001.mp3"
+    },
+    "c/110031/fkg_normalattack001": {
+      "ja": "ふん。",
+      "zhCN": "哼。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_normalattack001.mp3"
+    },
+    "c/110031/fkg_generalvoice003": {
+      "ja": "心配で心配でどうしたら良いのか。",
+      "zhCN": "真是担心得不知该如何是好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_generalvoice003.mp3"
+    },
+    "c/110031/fkg_skillattack001": {
+      "ja": "クリスマスフラワー。",
+      "zhCN": "圣诞之花！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_skillattack001.mp3"
+    },
+    "c/110031/fkg_generalvoice002": {
+      "ja": "悪い子にはプレゼントはあげませんよ。",
+      "zhCN": "坏孩子可是拿不到礼物的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_generalvoice002.mp3"
+    },
+    "c/110031/fkg_damage001": {
+      "ja": "プレゼントが",
+      "zhCN": "礼物……！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_damage001.mp3"
+    },
+    "c/110031/fkg_damagetrap001": {
+      "ja": "モコモコ衣装で助かりました。",
+      "zhCN": "多亏了这身毛茸茸的衣服呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_damagetrap001.mp3"
+    },
+    "c/110031/fkg_dead001": {
+      "ja": "プレゼントを配らないと。",
+      "zhCN": "还得去派发礼物才行……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_dead001.mp3"
+    },
+    "c/110031/fkg_generalvoice004": {
+      "ja": "メリークリスマスです。",
+      "zhCN": "圣诞快乐。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_generalvoice004.mp3"
+    },
+    "c/110031/fkg_victory001": {
+      "ja": "サンタは不滅なのです。",
+      "zhCN": "圣诞老人是不灭的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_victory001.mp3"
+    },
+    "c/110031/fkg_bootmypagetalk001": {
+      "ja": "騎士団長お疲れ様です。甘いココアなど飲んで一息つきませんか?休息も大切な生存戦略ですよ。",
+      "zhCN": "骑士团长，辛苦了。要不要喝杯甜可可歇口气呢？休息也是很重要的生存策略哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_bootmypagetalk001.mp3"
+    },
+    "c/110031/fkg_existence001": {
+      "ja": "下がりましょう。反撃が来ます。",
+      "zhCN": "快退后吧，反击要来了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_existence001.mp3"
+    },
+    "c/110031/fkg_bootmypagetalk002": {
+      "ja": "こら、ブロス、それは配るプレゼントです。あなたの分もちゃんとありますから。ベルとサンも、大人しくクリスマスを待っていなさい。ふう……世話の焼ける子たちですね。",
+      "zhCN": "喂，布洛丝，那些是要派发出去的礼物。也有好好留着你的那份呢。贝尔和Sun也是，都老实等着圣诞节吧。呼……真是一群让人操心的孩子。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_bootmypagetalk002.mp3 + 原音复核"
+    },
+    "c/110031/fkg_defeat001": {
+      "ja": "冬の寒さは厳しいのです。",
+      "zhCN": "冬天的寒冷可是非常严酷的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_defeat001.mp3"
+    },
+    "c/110031/fkg_bootmypagetalk003": {
+      "ja": "ああちょうど良いところに実はフラワーナイトたちへの贈り物を運んでいたのですが重くて動けずにいたのです。手伝っていただけませんか、騎士団長。",
+      "zhCN": "啊，您来得正好。其实我刚才正搬运着送给花骑士们的礼物，结果太重搬不动了。能请您帮帮忙吗，骑士团长？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_bootmypagetalk003.mp3"
+    },
+    "c/110031/fkg_finddoor001": {
+      "ja": "まさか、この先にサンタの隠れ家が……？まあ、わたくしはリアリストですから、サンタの存在を信じているわけではありませんけど……見に行きますか？",
+      "zhCN": "难道前面是圣诞老人的藏身之处……？好吧，我是现实主义者，倒也不相信真有圣诞老人……要去看看吗？",
+      "source": "角色 JSON bonusStageEntries（HIDDEN_DOOR_DISCOVERY） · characters/win-christmas.json"
+    },
+    "c/110031/fkg_findout001": {
+      "ja": "誰かプレゼントを落としませんでしたか?",
+      "zhCN": "有人把礼物掉在这里了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_findout001.mp3"
+    },
+    "c/110031/fkg_enjoyment001": {
+      "ja": "こちらをじっと見つめてどうしたのですか?もしや私のサンタ衣装の素晴らしさに見惚れていたのではありませんか?正直なのは良いですが少々照れてしまいますね。",
+      "zhCN": "一直盯着我这边看，是怎么了吗？莫非是被我这身出色的圣诞装给迷住了不成？坦率固然是好事，但也让人有些不好意思呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_enjoyment001.mp3"
+    },
+    "c/110031/fkg_ptselect001": {
+      "ja": "ソリとトナカイはどこですか、騎士団長。",
+      "zhCN": "雪橇和驯鹿在哪里呢，骑士团长？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_ptselect001.mp3"
+    },
+    "c/110031/fkg_equipchange001": {
+      "ja": "これがサンタの装備。ふむ。",
+      "zhCN": "这就是圣诞老人的装备……嗯。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_equipchange001.mp3"
+    },
+    "c/110031/fkg_enjoyment002": {
+      "ja": "人の子たちと共に過ごすクリスマス楽しいものですね。凍える季節だというのに不思議と温かくなります。これは生存戦略というよりも幸せというものなのでしょうね。",
+      "zhCN": "与人之子们一同度过的圣诞节，真是快乐啊。明明正值天寒地冻的季节，心里却不可思议地暖融融的。这或许已经不能说是生存策略，而是一种名为幸福的感觉吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_enjoyment002.mp3"
+    },
+    "c/110031/fkg_charalevelup001": {
+      "ja": "ジングルベル、ジングルベル……。ベル？",
+      "zhCN": "铃儿响叮当、铃儿响叮当……贝尔？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_charalevelup001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_evolut001": {
+      "ja": "クリスマスプレゼントは私ウィンです。この程度ではもはや驚かないのですね。さすが騎士団長です。",
+      "zhCN": "圣诞礼物就是我Win哦。……这种程度已经没法让您惊讶了吗？不愧是骑士团长呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_evolut001.mp3"
+    },
+    "c/110031/fkg_mypagetalk001": {
+      "ja": "クリスマスについて、基本的な知識は得ていましたが、実際にこの身で体験してみると、こんなにワクワクするものなのですね。例えば、プレゼントの中身は何なのか、など……。子供っぽい？失礼な。",
+      "zhCN": "关于圣诞节，我原本只了解一些基本知识，但亲身体验过后才发现，竟是如此令人雀跃的事啊。比如礼物里面究竟装着什么之类的……您说像小孩子？真失礼呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_mypagetalk001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_enjoyment003": {
+      "ja": "クリスマス……。街に恋人たちがあふれる理由も納得できます。こんなに素敵な日は、大切な相手と過ごしたくなりますから。……ですから、騎士団長。クリスマスの日は、わたくしのために空けておいてくださいね。約束ですよ。",
+      "zhCN": "圣诞节啊……街上到处都是恋人的理由，我也能够理解了。在这样美好的日子里，任谁都会想和重要的人一起度过嘛。……所以呢，骑士团长，圣诞节那天，请务必为我空出时间来哦。说好了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_enjoyment003.mp3 + 原音复核"
+    },
+    "c/110031/fkg_mypagetalk002": {
+      "ja": "騎士団長。今日は早く寝るのですよ。明日は早いですからね。早寝早起きを推奨します。寝つけなかったとしてもちゃんと目をつむっているように夜中誰かが部屋に入ってきても起きてはいけませんよ。",
+      "zhCN": "骑士团长，今天要早点睡哦，因为明天还要早起呢。我建议您养成早睡早起的习惯。就算睡不着也要好好闭上眼睛，半夜就算听到有人进房间，也绝对不可以醒过来哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_mypagetalk002.mp3"
+    },
+    "c/110031/fkg_mypagetalk003": {
+      "ja": "ナイドホグルも、クリスマスの準備をしていましたね。とても美しい装いに身を包んでいました。騎士団長も、ちゃんと褒めてあげるのですよ。いいですね？",
+      "zhCN": "尼德霍格也已经在为圣诞节做准备了呢。她换上了一身非常漂亮的装扮。骑士团长您也要好好夸夸她才行哦。明白了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_mypagetalk003.mp3 + 原音复核"
+    },
+    "c/110031/fkg_mypageignore": {
+      "ja": "もしや、騎士団長は眠ってしまったのでしょうか？では、プレゼントを置くなら今のうち……。いえ、しかし、わたくしからと気づくかどうか……。うーん……。",
+      "zhCN": "莫非，骑士团长已经睡着了吗？那要放礼物的话，趁现在正是时候……不对，不过也不知能不能发现是我送的呢……唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_mypageignore.mp3 + 原音复核"
+    },
+    "c/110031/fkg_present001": {
+      "ja": "これはクリスマスプレゼントですか?ちょっと驚きました。嬉しいです。ありがとうございます。",
+      "zhCN": "这是圣诞礼物吗？有点吃惊呢。我很开心，非常感谢您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_present001.mp3"
+    },
+    "c/110031/fkg_present002": {
+      "ja": "欲しかったものを的確にプレゼントしてくださるとは騎士団長はサンタみたいですね。ありがとうございます。忘れられない日になりました。",
+      "zhCN": "竟能精准地送出我恰好想要的东西，骑士团长简直就像圣诞老人一样呢。非常感谢您，今天成了我难以忘怀的日子。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_present002.mp3"
+    },
+    "c/110031/fkg_stagestart001": {
+      "ja": "トナカイとソリの準備をお願いできますか？",
+      "zhCN": "能请您帮忙准备驯鹿和雪橇吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_stagestart001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "FLOWER KNIGHT GIRL！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_title001.mp3"
+    },
+    "c/110031/fkg_loginbonus": {
+      "ja": "サンタからプレゼントが届いたようです。……なんて、ほんの冗談ですよ。ほら、私はリアリストですから。",
+      "zhCN": "圣诞老人好像送来了礼物。……开个玩笑而已。您瞧，我可是现实主义者。",
+      "source": "角色 JSON loginBonusEntries · characters/win-christmas.json"
+    },
+    "c/110031/fkg_newyear001": {
+      "ja": "クリスマスが過ぎたと思ったら、もう新年なのですね。催し事が続くと、時の流れが早く感じてしまいます。長い間、意識したことなどなかったのに。今年もよろしくお願いいたします。",
+      "zhCN": "总觉得圣诞节才刚过去，转眼就已经是新年了呢。接连不断的节庆活动，让我觉得时间流逝得好快啊。明明在漫长的岁月里，我从未在意过这种事。今年也请多指教了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_newyear001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_valentine001": {
+      "ja": "クリスマスにクッキーを作った知識を生かしてチョコがけクッキーを作ってみました。あなたの口に合うといいのですが。",
+      "zhCN": "我活用了圣诞节做饼干时学到的知识，试着做了巧克力淋面饼干。希望合您的口味。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_valentine001.mp3"
+    },
+    "c/110031/fkg_whiteday001": {
+      "ja": "あなたからのお返しだと思うと胸の中に温かなものが広がっていきます。これがどういう意味かあなたならもうお分かりですよね。",
+      "zhCN": "一想到这是您送我的回礼，胸口便涌起阵阵暖意。这代表着什么含义，若是您的话，想必已经明白了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_whiteday001.mp3"
+    },
+    "c/110031/fkg_spring001": {
+      "ja": "春は少しだけ苦手です。いいえ、とてもいい季節なのですが、この陽気に当てられると、どうしても眠く……ふぁ……ふぅ……。はっ！ね、寝ていません。寝ていませんとも。",
+      "zhCN": "我稍微有点不擅长应对春天呢。不，虽然是个很美好的季节，但被这暖洋洋的春意一熏，总是会犯困……哈啊……唔……！啊！我、我没有睡着！绝对没有睡着！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_spring001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_tanabata001": {
+      "ja": "騎士団長、天気はどうですか？今夜は晴れるでしょうか？べ、別に、わたくしが天の川を見たいとか、そういうのではなくてですね……。あ、もし見えたら、人の子たちが喜ぶと思ったのです。ほ、本当ですよ。",
+      "zhCN": "骑士团长，今天天气怎么样？今晚会放晴吗？倒、倒不是说我自己想看银河之类的……啊，我是想着要是能看到的话，人之子们肯定会很高兴的。真、真的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_tanabata001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_summer001": {
+      "ja": "暑い。今年は特に危険な暑さです。え?この装いのせい?なるほど。うっかりしていました。考えてみればこの衣装生地がもこもこでしたね。",
+      "zhCN": "好热……今年尤其热得危险呢。哎？是因为这身装扮的缘故吗？原来如此，是我一时疏忽了。仔细想想，这件衣服的布料确实毛茸茸的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_summer001.mp3"
+    },
+    "c/110031/fkg_tsukimi001": {
+      "ja": "月は姿を変えようともいつもそこにあってずっと空から見守っている。そう思うとなんだか親近感を覚えます。私もどんな姿であろうと人の子たちを見守る気持ちに変わりはありませんから。",
+      "zhCN": "月亮无论模样如何变化，也始终挂在那里，一直从空中守望着。一想到这一点，就不由得觉得有几分亲近呢。因为无论我化作什么模样，守望人之子们的心意都不会改变。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_tsukimi001.mp3"
+    },
+    "c/110031/fkg_autumn001": {
+      "ja": "読書の秋、という言葉があるそうですね。人の子の文化や芸術について学ぶために、読書は良い機会です。騎士団長、そこの本棚から一冊取ってもらえますか？その……手が届かなくて……。",
+      "zhCN": "听说有「读书之秋」这样的说法呢。为了学习人之子的文化与艺术，读书是个很好的契机。骑士团长，能帮我从那边的书架上拿一本书下来吗？那个……我够不到……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_autumn001.mp3 + 原音复核"
+    },
+    "c/110031/fkg_halloween001": {
+      "ja": "先ほど仮装した子供に囲まれてっきりお菓子を要求されるものと思いましたがプレゼントをねだられました。この衣装の時は常に贈り物を用意しておくべきですね。",
+      "zhCN": "刚才被变装的孩子们围住了，本以为是要向我讨糖果，结果却被缠着要礼物呢。穿着这身衣服的时候，看来必须时刻备好礼物才行啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_halloween001.mp3"
+    },
+    "c/110031/fkg_holychristmas001": {
+      "ja": "クリスマスとはサンタが子供たちにプレゼントを配る催しでもありますが大切な相手にもプレゼントを送るものだと聞いています。私からのプレゼント楽しみにしていてくださいね。",
+      "zhCN": "我听说圣诞节不仅是圣诞老人给孩子们派发礼物的节日，也是向重要之人赠送礼物的日子。我为您准备的礼物，还请您满怀期待地等着吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 110031-fkg_holychristmas001.mp3"
+    }
+  }
+}

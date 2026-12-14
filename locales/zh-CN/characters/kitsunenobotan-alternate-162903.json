@@ -19,6 +19,9 @@
   "bonusStageEntries": {
     "隠しステージを発見。団長、行くよね？行って、お宝奪うんだよね？えへへ……楽しみ、楽しみ♪わたし、燃えてきた……♪": "发现隐藏关卡。团长，要去的吧？要去把宝物抢过来，对吧？嘿嘿……好期待，好期待♪ 我，燃起来了……♪"
   },
+  "loginBonusVoiceEntries": {
+    "c/162903/fkg_loginbonus": "辛苦了，辛苦了。每天都来，真棒。\n所以，这是奖励。要好好用哦。"
+  },
   "loginBonusReview": [
     {
       "clip": 1,
@@ -26,8 +29,8 @@
         162903000
       ],
       "audioResource": "c/162903/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
+      "association": "client-resolved-audio",
+      "status": "客户端已确认语音回退，待核对游戏气泡",
       "candidate": {
         "ja": "お疲れ、お疲れ。毎日来れて偉い。だから、これはご褒美。役立ててね。",
         "zhCN": "辛苦了，辛苦了。每天都来，真棒。\n所以，这是奖励。要好好用哦。"

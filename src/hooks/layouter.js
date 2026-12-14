@@ -332,7 +332,7 @@
         field === row._tipsterIconMouseOverPopupExplanationText ?
           [350, Math.max(40, (row._tipsterIconMouseOverPopup?.texture?.orig?.height || 110) - field.y - 4)] : undefined],
       [knight?.RightSpaceGachaCharaInfo, "setCharacterAbilityDescriptionText", (field, row) =>
-        ns.state.gachaTextMode(row.layouter ?? field) === "local" && field === row.getText("AbilityDescription") ?
+        ns.state.gachaTextMode(row.layouter ?? field) !== "original" && field === row.getText("AbilityDescription") ?
           [295, 200] : undefined],
     ]) {
       ns.patchProto(type, method, "layout:wrap-bounds", (original) => function (...args) {
@@ -365,13 +365,29 @@
       return label;
     });
     const masterCharacter = game?.masterdata?.MasterCharacterData;
-    ns.patchProto(masterCharacter, "getInformationDispList", "layout:gacha-information", (original) => function (width, ...args) {
+    // Only scope the rendered sidebar rows. getInformationDisp also supplies the search index.
+    function translateSidebarRow(source) {
+      const catalog = ns.state.catalog;
+      const row = /^(所属国家：|タイプ：|品種：|戦闘スキル：)([^<>\r\n]+)$/u.exec(source);
+      if (!catalog || !row) return source;
+      const [, label, body] = row;
+      const entries = catalog.ui.entries;
+      const value = (Object.hasOwn(entries, body) ? entries[body] : undefined) ??
+        (label === "品種：" ? catalog.character.entries[body] : undefined);
+      return (entries[label] ?? label) + (value && ns.api.numbers(body) === ns.api.numbers(value) ? value : body);
+    }
+    ns.patchProto(masterCharacter, "getInformationDispList", "layout:character-information", (original) => function (width, ...args) {
       const rows = original.call(this, width, ...args);
-      if (ns.state.gachaTextMode() !== "local" || !(width > 0)) return rows;
+      if (!(width > 0)) return rows;
       for (const row of rows ?? []) {
-        if (typeof row.text !== "string" || ns.api.transform(row.text, false, false, false, "local") === row.text) continue;
-        ns.ensureMeta(row).bounds = [width, 35, true];
-        row.dirty = true;
+        if (typeof row.text !== "string" || ns.state.gachaTextMode(row) === "original") continue;
+        const bounds = [width, 35, true];
+        if (translateSidebarRow(row.text) !== row.text) {
+          ns.api.markScopedText(row, translateSidebarRow, bounds);
+        } else if (ns.api.transform(row.text) !== row.text) {
+          ns.ensureMeta(row).bounds = bounds;
+          row.dirty = true;
+        } else continue;
         row.x = (width - row.width) / 2;
       }
       return rows;
