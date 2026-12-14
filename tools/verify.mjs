@@ -449,10 +449,21 @@ for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/ext
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
   assert(!redirected(url),url);
 }
-assert.equal(folders["main and event story"].length,18);
-for (const file of ["0b3fe5e66626ffb29068d97e9d3a2fa5.bin","c9b27fa891abcced88478b0fd48bb66d.bin"]) {
+assert.equal(folders["main and event story"].length,24);
+for (const file of [
+  "0b3fe5e66626ffb29068d97e9d3a2fa5.bin",
+  "5e8758a1d8a7f9ffc2e06d905b5b2636.bin",
+  "c9b27fa891abcced88478b0fd48bb66d.bin",
+  "816b820e159518b033b8982cf7fd58a1.bin",
+  "0996451a0806df8f11924e28fdd1d4c0.bin",
+  "ab2d7a7f190141156be72b8307307b78.bin",
+  "bafdc3f72d6b1584e78137cee9668b06.bin",
+  "becfc7b876a3b23f4a2724daaa1a6c1d.bin",
+]) {
   assert(folders["main and event story"].includes(file),file);
 }
+assert.equal(catalog.storySpeakers["5e8758a1d8a7f9ffc2e06d905b5b2636.bin"]["コルベット"],"加拿大耧斗菜");
+assert.equal(catalog.storySpeakers["816b820e159518b033b8982cf7fd58a1.bin"]["ヒルガオ"],"柔毛打碗花");
 for (const file of folders["main and event story"]) {
   const path = "assets/event/story/"+file;
   const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
@@ -2926,6 +2937,10 @@ for (const [name, description, title, condition] of [
   ["緊急任務要請　その3", "「サンタは夜更かしがお好き」\nステージを3回クリアする", "紧急任务委托·第 3 项", "通关「圣诞老人爱熬夜」关卡 3 次"],
   ["EXダンジョン・世界花の力EXステージをクリア", "「サンタは夜更かしがお好き」\n世界花の力EXステージを1回クリア", "通关 EX 副本「世界花之力 EX」", "通关「圣诞老人爱熬夜」的世界花之力 EX 关卡 1 次"],
   ["マンスリーCPクエスト（前半）4/5", "キャンペーン中に探索を24回プレイする", "月度活动任务（前半）4/5", "活动期间进行 24 次探索"],
+  ["マンスリーCPクエスト（後半）1/5", "キャンペーン中に討伐に10回出撃してクリアする", "月度活动任务（后半）1/5", "活动期间完成 10 次讨伐"],
+  ["マンスリーCPクエスト（後半）5/5", "キャンペーン中に討伐に50回出撃してクリアする", "月度活动任务（后半）5/5", "活动期间完成 50 次讨伐"],
+  ["新たな時代へ その10", "七部 十章　四話　大地の奥底に潜むものをクリアする", "迈向新时代·第 10 项", "通关第七部第十章第四话「潜伏于大地深处之物」"],
+  ["新たな時代へ その11", "七部 最終章　四話　新たなる勇者をクリアする", "迈向新时代·第 11 项", "通关第七部最终章第四话「新的勇者」"],
 ]) {
   campaignMissionRow.createTitle({ name });
   campaignMissionRow.createCondition({ description });
@@ -2933,6 +2948,33 @@ for (const [name, description, title, condition] of [
   assert.equal(titleField.updateText(false), title);
   assert.equal(conditionField.updateText(false), condition);
 }
+assert.equal(ns.api.transform("【お試しCQ1】シギラリア"), "【试看CQ1】封印木");
+assert.equal(ns.api.transform("【お試しCQ1】ブロス"), "【试看CQ1】布洛丝");
+assert.equal(ns.api.transform("【お試しCQ1】ナンテン"), "【试看CQ1】南天竹");
+assert.equal(ns.api.transform("【お試しCQ1】アサガオ"), "【试看CQ1】牵牛花");
+assert.equal(ns.api.transform("第七部 最終任務　勇者たちの胎動"), "第七部 最终任务　勇者们的胎动");
+assert.equal(ns.api.transform("メインストーリー第7部 最終任務"), "主线故事第7部　最终任务");
+assert.equal(ns.api.transform("特殊極限任務　超極指定殲滅戦"), "特殊极限任务　超极指定歼灭战");
+assert.equal(ns.api.transform("VS超極指定害虫ヴァロアミルベ"), "挑战超极指定害虫瓦罗亚米尔贝");
+assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ハシリドコロ"], "东莨菪");
+assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["愛のギフト"], "爱的礼物");
+assert.equal(ns.api.transform("ハシリドコロ"), "ハシリドコロ");
+assert.equal(ns.api.transform("7日継続ログインボーナスですわ。"), "这是连续登录7天的奖励哦。");
+assert.equal(ns.api.getItemTranslation("聖夜のマグカップ2026"), "圣夜马克杯2026");
+assert.equal(ns.api.getItemTranslation(" 4コマ劇場スキンパック<br/>第45弾"), " 4格剧场皮肤礼包<br/>第45弹");
+assert.equal(ns.api.getItemTranslation("4コマ劇場スキンパック第45弾"), "4格剧场皮肤礼包第45弹");
+assert.equal(ns.api.getItemTranslation("GAMES15周年記念パック"), "GAMES15周年纪念礼包");
+assert.equal(
+  ns.api.transform("GAMES15周年記念パックを5000DMMポイントで購入できます！2026年12月27日23:59まで利用できます。"),
+  "GAMES15周年纪念礼包可用 5000 DMM 点数购买！可使用至 2026 年 12 月 27 日 23:59。"
+);
+assert.equal(ns.api.transform("華霊石増量キャンペーンD"), "华灵石增量活动D");
+assert.equal(
+  ns.api.transform("華霊石(有償)10000個＋華霊石(無償)10000個セット。※華霊石(有償)の有効期間は購入後180日間です。この華霊石増量キャンペーンは2026年12月21日メンテナンスまで利用できます。"),
+  "华灵石（付费）10000个＋华灵石（免费）10000个套装。※华灵石（付费）的有效期为购买后180天。本次华灵石增量活动可使用至2026年12月21日维护前。"
+);
+assert.equal(ns.api.getItemTranslation("復刻ミストレコラボ記念！<br/>庭園テーマセットパック"), undefined);
+assert.equal(ns.api.getItemTranslation("復刻ナズナ特別スキンパック<br/>「ミストトレインガールズ」"), undefined);
 for (const retired of [
   "シハツクリサリスを捕獲",
   "「花の世界の向こうから」に出現するボスを5体討伐",
@@ -3069,6 +3111,9 @@ class ArchiveCardParameter {
     this._rightText = this._message.slice(signature);
     this._message = this._message.slice(0, signature);
   }
+  setChristmasParameter(card) {
+    return this.setValentineParameter(card);
+  }
 }
 class ArchiveCardScene {
   setText(field) { field.style.lineHeight = 26; }
@@ -3115,6 +3160,15 @@ archiveText.updateText();
 assert.equal(ns.getMeta(archiveText).rendered.output, archiveParameter._message);
 assert.equal(archiveText.drawnStyle.fontFamily, ns.api.chineseFont);
 archiveParameter.setValentineParameter({messageType:1, message:"未収録のカード<br>署名"});
+assert.equal(Object.keys(folders.archive.json["archive-christmas-cards.json"].scopedEntries.archiveCard).length, 497);
+const [xmasCardSource, xmasCardTarget] = Object.entries(folders.archive.json["archive-christmas-cards.json"].scopedEntries.archiveCard)
+  .find(([source]) => source.includes("%user%"));
+archiveParameter.setChristmasParameter(Object.freeze({messageType:1, message:xmasCardSource}));
+const renderedXmas = xmasCardTarget.replace("%user%", () => archiveUser.UserName).split("<br>");
+assert.equal(archiveParameter._message, renderedXmas.slice(0, -1).join("\n"));
+assert.equal(archiveParameter._rightText, "\n" + renderedXmas.at(-1));
+archiveParameter.setChristmasParameter({messageType:1, message:"未収録のクリスマスカード<br>未収録キャラ"});
+assert.equal(archiveParameter._message, "未収録のクリスマスカード");
 archiveText.text = archiveParameter._message;
 archiveScene.setText(archiveText);
 archiveText.updateText();
