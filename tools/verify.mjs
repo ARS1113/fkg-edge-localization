@@ -412,7 +412,7 @@ for (const chapter of ["序章", ...Array.from({length: 10}, (_, index) => `第$
   assert.equal(catalog.ui.missions.rewards[source], target);
   assert.equal(catalog.ui.materialEntries[source], target);
 }
-assert.equal(catalog.ui.normalizedBlocklist.length,25);
+assert.equal(catalog.ui.normalizedBlocklist.length,24);
 const legacy = background.buildStoryRules(folders).find(rule=>rule.action.type==="redirect");
 const baseUrlFilter = legacy.condition.urlFilter.slice(0,-1);
 rules = [
