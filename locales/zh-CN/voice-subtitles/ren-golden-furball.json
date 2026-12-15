@@ -62,9 +62,9 @@
       "source": "Google AI Studio Gemini 3.5 Transcribe · 160057002-fkg_mypageignore.mp3（与 160057001 同源音频） + 原音复核"
     },
     "c/160057002/fkg_loginbonus": {
-      "ja": "あ、あにゃ！今日の支給品は、僕だよー！な、なんちゃってー。えへへへへ。",
-      "zhCN": "哥、哥哥！今天的补给是我哦～！开、开玩笑啦。嘿嘿嘿嘿。",
-      "source": "角色 JSON loginBonusEntries · characters/ren-golden-furball.json"
+      "ja": "は、はにゃ……！今日の支給品は、僕だよー！な、なんちゃってー。えへへへへ。",
+      "zhCN": "哈、哈喵……！今天的补给是我哦～！开、开玩笑啦。嘿嘿嘿嘿。",
+      "source": "角色 JSON loginBonusEntries + 原音复核 · characters/ren-golden-furball.json"
     },
     "c/160057002/fkg_costume_001": {
       "ja": "はにゃにゃ……毛玉になっちゃった……。こんなんじゃもう、お兄ちゃんに抱っこされ放題だよ……！……ちらっ。ちらちらっ……ちら～……",
