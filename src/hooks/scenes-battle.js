@@ -93,6 +93,28 @@
       .replace(/^回 \(防御時超反撃\+([0-9]+)回\)$/u, "次（防御时超反击 +$1 次）");
   }
 
+  function battleEnemyName(name, raid) {
+    const leveled = ns.api.translateStageEnemy(name, raid);
+    if (leveled !== name) return leveled;
+    if (raid) return ns.api.translateRaidBossName(name);
+    const output = battleEntry("stageEnemy", name) ?? battleEntry("insectBookName", name);
+    return output && ns.api.sameTags(name, output) && ns.api.numbers(name) === ns.api.numbers(output) ?
+      output : name;
+  }
+
+  function battleAllyName(name, master) {
+    const catalog = ns.state.catalog;
+    if (!catalog) return name;
+    const id = Number(master?.MasterCharacterID?.value);
+    const profile = ns.api.getCharacterProfile(master) ??
+      (id && catalog.characters.find(item => item.masterCharacterIds?.includes(id)));
+    if (id && !profile) return name;
+    if (profile && !profile.names.includes(name) && profile.baseName !== name) return name;
+    const output = profile?.entries?.[name] ?? catalog.character.nameLabels.get(ns.api.compact(name.normalize("NFKC")));
+    return output && ns.api.sameTags(name, output) && ns.api.numbers(name) === ns.api.numbers(output) ?
+      output : name;
+  }
+
   function installBattleText(game) {
     const battle = game?.scenedata?.SceneBattle;
     const raidBattle = () => typeof game?.scenes?.SceneRaidBossBattle === "function" &&
@@ -107,12 +129,12 @@
       });
     const infoPanel = battle?.BattleCharacterInfoPanel;
     for (const method of ["onLoadCompleteLayout", "setName"]) {
-      ns.patchProto(infoPanel, method, "raid-battle:boss-name", (original) => function (...args) {
+      ns.patchProto(infoPanel, method, "battle:enemy-name", (original) => function (...args) {
         const result = original.apply(this, args);
         const enemyAttribute = infoPanel.WEAK_ATTRIBUTE_NODE_PREFIX;
-        if (raidBattle() && enemyAttribute && this._attributeName?.startsWith(enemyAttribute)) {
+        if (enemyAttribute && this._attributeName?.startsWith(enemyAttribute)) {
           const field = this._layout?.getText(game.consts?.components?.battle_charinfo?.NameText);
-          ns.api.markScopedText(field, ns.api.translateRaidBossName, [180, 43, true]);
+          ns.api.markScopedText(field, source => battleEnemyName(source, raidBattle()), [180, 43, true]);
         }
         return result;
       });
@@ -137,27 +159,35 @@
         return result;
       });
 
-    const bossSuffix = / \[ボス\](?= HP:[0-9]+(?:\.[0-9]+)?%$|$)/u;
+    // Both tabs draw two spaces for the attribute icon. Only the stats tab appends HP.
+    const heading = /^(  )([^<>\r\n]+?)( \[ボス\])?( HP:[0-9]+(?:\.[0-9]+)?%)?$/u;
     for (const [type, method] of [
       [battle?.StatusBattleDialog, "clickStatusButton"],
       [battle?.StatusEffectBattleDialog, "clickStatusEffectButton"],
     ]) {
-      ns.patchProto(type, method, "battle-status:boss-heading", (original) => function (...args) {
+      ns.patchProto(type, method, "battle-status:heading", (original) => function (...args) {
         const result = original.apply(this, args);
+        const targets = this._dialogItem?._targetList ?? this.sceneBattle?.getBattleObjList?.() ?? [];
+        const Enemy = game.scenedata?.SceneStage?.Enemy;
+        let index = 0;
         for (const field of this._dialogItem?.children ?? []) {
-          if (typeof field.text !== "string") continue;
-          if (/^ {2}[^ <\r\n]/u.test(field.text) && field.style && field.pivot) {
-            ns.ensureMeta(field).preserveLeadingSpace = true;
-            field.dirty = true;
-          }
-          if (bossSuffix.test(field.text)) {
-            ns.api.markScopedText(field, source => {
-              const suffix = bossSuffix.exec(source);
-              if (!suffix) return source;
-              const heading = ns.api.translateStageEnemy(source.slice(0, suffix.index), raidBattle());
-              return heading + " [首领]" + source.slice(suffix.index + suffix[0].length);
-            });
-          }
+          if (!field.style || typeof field.text !== "string") continue;
+          const match = heading.exec(field.text);
+          if (!match || Boolean(match[4]) !== (method === "clickStatusButton")) continue;
+          const [, indent, name, boss, hp = ""] = match;
+          const target = targets[index];
+          if (targets.length && target?.GetName?.() !== name) continue;
+          index++;
+          const enemy = boss || (typeof Enemy === "function" && target instanceof Enemy) ||
+            target?.parameter?.BossName === name || (!target && battleEnemyName(name, raidBattle()) !== name);
+          const master = target?.parameter?.Master;
+          const originalText = field.text;
+          ns.ensureMeta(field).preserveLeadingSpace = true;
+          ns.api.markScopedText(field, source => {
+            if (source !== originalText) return source;
+            const label = enemy ? battleEnemyName(name, raidBattle()) : battleAllyName(name, master);
+            return indent + label + (boss ? " [首领]" : "") + hp;
+          });
         }
         return result;
       });

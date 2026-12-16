@@ -2840,6 +2840,58 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   }
 }
 
+{
+  class Enemy {
+    constructor(name) { this.parameter = {BossName:name}; }
+    GetName() { return this.parameter.BossName; }
+  }
+  const ally = (name, value) => ({ GetName: () => name, parameter: { Master: { MasterCharacterID: {value} } } });
+  const targets = [
+    ally("ジュズダマ",103501), ally("ヒャクニチソウ",100841), ally("ヒャクニチソウ",100842),
+    ally("スターグラス",120047), ally("カカリア",999999), ally("ジュズダマ",999999),
+    new Enemy("突ンボ"), new Enemy("ジュズダマ"), new Enemy("終焉の門番"),
+  ];
+  const rows = hp => targets.map((target,i) => new PixiText("  " + target.GetName() +
+    (i === 8 ? " [ボス]" : "") + hp));
+  class Stats {
+    sceneBattle = {getBattleObjList: () => targets};
+    clickStatusButton() { this._dialogItem = { children: rows(" HP:100.00%") }; }
+  }
+  class Effects {
+    clickStatusEffectButton() { this._dialogItem = { _targetList: targets, children: rows("") }; }
+  }
+  class Panel {
+    static WEAK_ATTRIBUTE_NODE_PREFIX = "weak";
+    _attributeName = "weak1";
+    field = new PixiText("突ンボ");
+    _layout = {getText: () => this.field};
+    onLoadCompleteLayout() {}
+    setName(name) { this.field.text = name; }
+  }
+  class Raid {}
+  const scenes = {SceneRaidBossBattle:Raid, SceneIndex:{Instance:{}}};
+  ns.api.installBattleText({scenes, scenedata:{SceneStage:{Enemy}, SceneBattle:{
+    StatusBattleDialog:Stats, StatusEffectBattleDialog:Effects, BattleCharacterInfoPanel:Panel,
+  }}});
+  const translated = field => ns.getMeta(field).scope.translate(field.text);
+  const stats = new Stats(), effects = new Effects();
+  stats.clickStatusButton();
+  effects.clickStatusEffectButton();
+  for (const [pane,hp] of [[stats," HP:100.00%"],[effects,""]]) {
+    assert.deepEqual(pane._dialogItem.children.map(translated),
+      ["薏苡","百日菊","百日菊","白鹭莞","カカリア","ジュズダマ","突刺蜻蜓","ジュズダマ","终焉守门人 [首领]"]
+        .map(name => "  " + name + hp));
+  }
+  const panel = new Panel();
+  panel.onLoadCompleteLayout();
+  assert.equal(translated(panel.field),"突刺蜻蜓");
+  panel.setName("Lv.80  終焉の門番");
+  assert.equal(translated(panel.field),"Lv.80  终焉守门人");
+  scenes.SceneIndex.Instance.CurrentScene = new Raid();
+  panel.setName("ナイドルーガー");
+  assert.equal(translated(panel.field),"奈德·卢加");
+}
+
 const presentSamples = [
   ["世界探索で発見！", "在世界探索中发现！"],
   ["「シハツクリサリス」討伐戦　参加報酬", "「始发之蛹」讨伐战参与奖励"],

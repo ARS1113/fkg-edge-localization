@@ -121,7 +121,7 @@ const text = () => panel()?.children[0].text;
 const source = (id, voiceId) => game.resourcemanager.ResourceURL.hash("assets/voice/c/" + id + "/" + voiceId + ".mp3") + "?v=3";
 const normal = source(120053, "fkg_mypagetalk001");
 const magical = source(120069, "fkg_mypagetalk001");
-const long = "long subtitle ".repeat(16);
+const long = "long subtitle ".repeat(20);
 const dictionary = {
   "c/120053/fkg_mypagetalk001": long,
   "c/120069/fkg_mypagetalk001": "magical sample",
@@ -213,7 +213,7 @@ sound.emit("end", 2);
 sound.emit("playerror", 2);
 advance(200);
 assert.equal(text(), long);
-assert(panel().frame[3] > 105 && panel().frame[3] <= 155);
+assert(panel().frame[3] > 105 && panel().frame[3] <= 200);
 assert.equal(panel().x + panel().frame[0], 188);
 assert.equal(panel().y + panel().frame[3] / 2, 478 + 105 / 2);
 assert.equal(panel().children[0].style.align, "left");
