@@ -2964,6 +2964,41 @@ for (const [source, expected] of [
   assert.equal(ns.api.getItemTranslation(source), expected);
   assert.equal(ns.api.transform(source, undefined, false, false, "original"), source);
 }
+// Exchange deadlines include both server-provided labels and calculated reset times.
+for (const [source, expected] of [
+  ["交換期限:2026/12/31 23:59:59まで", "兑换期限：2026/12/31 23:59:59 截止"],
+  ["交換期限:12/31 23:59まで", "兑换期限：12/31 23:59 截止"],
+  ["交換期限:1/5メンテナンスまで", "兑换期限：截至 1/5 维护前"],
+  ["交換期限:2026/1/5メンテナンスまで", "兑换期限：截至 2026/1/5 维护前"],
+  ["交換期限： 2027/2/9 08:01:03まで", "兑换期限：2027/2/9 08:01:03 截止"],
+  ["交換期限:無期限", "兑换期限：无期限"],
+  ["交換期限:2026/12/31 23:59", "兑换期限：2026/12/31 23:59"],
+]) {
+  assert.equal(ns.api.transform(source), expected, source);
+  assert.equal(ns.api.transform(source, undefined, false, false, "original"), source);
+}
+// Check the separate exchange description for each localized appointment item.
+for (const [id, name] of [
+  [3428,"ほっぺちゃん"], [3429,"アルカ"], [4004,"アネモネ"], [4020,"ジュズダマ(パラレルメサイア)"],
+  [4079,"オシロイバナ"], [4080,"ヒガンバナ"], [4082,"サンカクサボテン"],
+  [4113,"パディントン"], [4135,"シギラリア(水着)"],
+]) {
+  const label = ns.api.getItemTranslation(name + "団長補佐任命権");
+  assert.match(label, /^团长辅佐任命权（.+）$/u, String(id));
+  const detail = "団長補佐変更で「" + name + "」が解放されます。";
+  const expected = "解锁团长辅佐「" + label.slice("团长辅佐任命权（".length, -1) + "」。";
+  assert.equal(showExchangeDetail(name + "団長補佐任命権", detail).output, expected, String(id));
+  const unknown = showExchangeDetail("未収録の道具", detail);
+  assert.equal(unknown.output, exchangeField.text, String(id));
+  assert.equal(unknown.local, false, String(id));
+  assert.equal(ns.api.transform(detail), expected, String(id));
+  assert.equal(ns.api.transform(detail.replace("が解放", "が\n解放")), expected, String(id));
+  assert.equal(ns.api.transform(detail, undefined, false, false, "original"), detail);
+}
+for (const name of ["シギラリア", "ヒャクニチソウ(パラレルメサイア)", "未収録"]) {
+  const detail = "団長補佐変更で「" + name + "」が解放されます。";
+  assert.equal(ns.api.transform(detail), detail);
+}
 class CampaignMissionRow {
   _container = { children: [] };
   createTitle({ name }) { this._container.children.push(new PixiText(name, textStyle())); }
