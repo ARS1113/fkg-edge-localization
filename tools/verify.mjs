@@ -25,6 +25,7 @@ const revisedStories = new Map([
   ["locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin", { size: 4236, sha256: "ffb3e4b5ed85e1831a277843238a9bbac95c1e3f79661b618d418d192f22c1f6" }],
   ["locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin", { size: 2739, sha256: "0f33048501c4e6a1bb5f44645b14012593ceb1e11f92a3a5df8d082e11f2524b" }],
   ["locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin", { size: 4192, sha256: "52d4c5e8b0d1cc8296485ca2dfac8fc4a269c0bdec99af2525732ec9f62fc72e" }],
+  ["locales/zh-CN/character story/148dc779a65f269349b3f1212955a79e.bin", { size: 3975, sha256: "4b661ad546b4b5c910328ffae6536af55065c2ae76f5313d41371c90a196fecf" }],
   ["locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin", { size: 522, sha256: "d45ee2e6e1ec441e0c0d5c97ddc9f813d743d7156e2f0a618924365f078a0061" }],
   ["locales/zh-CN/character story/19125556e246869c626f563f98750533.bin", { size: 2856, sha256: "120a23223e4b2d5271abf197ebb2ce99b1fa85265cf7f004c4d4d5af795799bd" }],
   ["locales/zh-CN/character story/1be5bf50b294fe1a19d7c8834b618967.bin", { size: 3176, sha256: "fee330e02819cd67847b44369158bd7ea7d5b151d51edc195ead6ff0c9537a5d" }],
@@ -32,32 +33,40 @@ const revisedStories = new Map([
   ["locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin", { size: 3633, sha256: "26bbe5626a33c3ce764b429dbc9d85a0178074d3cdc99687843354c7872c98ef" }],
   ["locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin", { size: 2607, sha256: "588c966cb936d5a44f4a0508d007f0fc0b224107eb3643b47931980bd14f5931" }],
   ["locales/zh-CN/character story/228cfd917dd9a44e6481743181404f9d.bin", { size: 3304, sha256: "dcc56dba472d6ff6797e65d5d466f894ea6a8087a9ec9a584aed0e4cab674a59" }],
-  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4506, sha256: "347a8bf0f13b92601dc42c9aebd171df4b54b8d670b52edaa81fb18fc9bea083" }],
+  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4507, sha256: "efc03ed4db86e0f6c7239f3addbdd70041dbcc4f5ee268f64ea98f01d672bd27" }],
   ["locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin", { size: 5011, sha256: "73d32253394ae547cfaa0f859c5699f65b583f010105735996c4814dd765b886" }],
   ["locales/zh-CN/character story/2b4717c65d831ad2db7b3beb2367ace1.bin", { size: 3945, sha256: "e4c19cd44727bd7880f7ef3498d958a911ee148ea9b56925aa68b208fd6a2d44" }],
   ["locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin", { size: 4278, sha256: "ffb80e856403b03362283d7048c37d66f7c28cdb18294f223c2673050707c332" }],
   ["locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin", { size: 3322, sha256: "5ca64060551f59bd3197745bcb535be982491d1a414a70c49f00db37cee05df6" }],
   ["locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
   ["locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin", { size: 2708, sha256: "d95cf332803b92a90054aae30897329cc3381aa56ce5e5d6d1f3d9771dc9e2ca" }],
+  ["locales/zh-CN/character story/34d30cd7245cc2a80d2998014c22c975.bin", { size: 3883, sha256: "23c4f26ac9a4edba8cd7e2ae5996817489463083d18b353045bf79bf0485858f" }],
   ["locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin", { size: 2454, sha256: "faa03c2aa01e0dd0cf6cc3ab95dcfe035851d3acebbdc2295f0e60b6e653c01e" }],
   ["locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin", { size: 2411, sha256: "b15882f36a11c618137163ab4090aa90ee872811d0bd8be45d008608a0dfa904" }],
+  ["locales/zh-CN/character story/39a8d8972ce188614311d9ee85e5d37d.bin", { size: 4389, sha256: "9fe5fce912c65e4fd42be273dc805cef473fe9dc419be2e76df3c0a522f4fc8e" }],
   ["locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
-  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4748, sha256: "0336926503dfcb710395a8333ee00065b480013b210c55c80a37e080edf66303" }],
+  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4749, sha256: "7bf487c11de2a621783cb11a3242ee18dacabc270b42e9469b1fcc18b8afce4f" }],
   ["locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin", { size: 2235, sha256: "772df4bcde94a3aa8f49fef8311f4ad9ed374f3abd433e7bd9fbcb6de05c92cb" }],
   ["locales/zh-CN/character story/40ec4be3ee7385be029420e0dcc8f900.bin", { size: 4148, sha256: "9714173b810e05ba6462365e40314f69f1975f0fe122b53eed7019a3288a1f76" }],
+  ["locales/zh-CN/character story/430b158819b981e4378f1f14795ea072.bin", { size: 3913, sha256: "42a808fe3156f9caa599510a7bc50ffed58eeecd20cc5391027c7e6173a9b020" }],
   ["locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin", { size: 2742, sha256: "14c5ca3f632217a4dbb64e90e7b107c277e56a6d7baa4de11bcf14346dbb310c" }],
   ["locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin", { size: 4536, sha256: "250e9f1695181ecbf6600b46a2a7ff09d2848e6ff99dd100bf06f8560f5c2771" }],
+  ["locales/zh-CN/character story/520512fa55c42a2b66129082dac1ce07.bin", { size: 2030, sha256: "0813dd88ac80e1eb355911828880fb0f5ed4eb64c870a28f35b2b4495d629fa8" }],
   ["locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin", { size: 4408, sha256: "56f7b2ee55610e63afee24f3f8ac6e7356fa5d94b163467f585dda9784b546a7" }],
   ["locales/zh-CN/character story/53d7d59cbf35156fa897d1c211e4f4e2.bin", { size: 3171, sha256: "a0581dccadcc77b994b6dcf3d0f49d43681bc84acd600095811572c890e2f0cc" }],
   ["locales/zh-CN/character story/553f55bf192e64024b98fe14f0280a32.bin", { size: 2335, sha256: "1084bc75db7b46fd4e7b19afdeeafde578d4d474a6ba4f15ec9eebe43d4c5b45" }],
   ["locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin", { size: 2574, sha256: "39548cf2c9ea4181c2e16192df18d811fdbd629efabbd7aab37d8b6aec47974c" }],
   ["locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin", { size: 2677, sha256: "bcf5710c3a74ab5cde4bcc3f066bdebdb22ee5581a1716b36ba96380790ca17d" }],
   ["locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin", { size: 4990, sha256: "6f6d3c3680d22acf3bfd3a0a8df88f967562305670613919f73450d4946a0779" }],
+  ["locales/zh-CN/character story/5e47fa0214e8b604f5b8f3fbac361cae.bin", { size: 3597, sha256: "7566b03b99b491de81620d26d493bdcabbd1917d6bb3919ac2c47943647df03b" }],
   ["locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin", { size: 3572, sha256: "d6febad331df508d6ece7314a61fa00bfb183fd20db7f3af8eab6774039e5e32" }],
   ["locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin", { size: 3855, sha256: "c3cad5da63faddff597f7fc075c5ce9e13e9496f1cc62a6261ace981e3d06c6f" }],
   ["locales/zh-CN/character story/63f3ff112156474a4eab53858a9cd1ab.bin", { size: 3826, sha256: "501b42122f1d5b57a087bff73921f857106dd034091000d176a8328747418aab" }],
   ["locales/zh-CN/character story/64a7d84fd3f8f40e5861547a7ba1456c.bin", { size: 2566, sha256: "3a2f65fb484664cc3bc5b9f2e8455636ac12112daa89c42effca69222de96570" }],
   ["locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin", { size: 2572, sha256: "5361cf65b093268197a39cac824580a57346456086a6095ea9f3f3b6bd2a8a94" }],
+  ["locales/zh-CN/character story/6df451010836ab2d589943b80cca1e95.bin", { size: 3481, sha256: "a0454fa0c522ca57caa637e8d63d6609e8da6f2d5ccfdb9f66d85024536810e4" }],
+  ["locales/zh-CN/character story/6ed67ada01e072babd7e9f6e168d0a2e.bin", { size: 1832, sha256: "57bb24ac565eb8a3052c4b0ae9b75e3c7453d2a9479892f279ac76a68def69d1" }],
+  ["locales/zh-CN/character story/6fb9fee86b9f86358cf153010cc666cd.bin", { size: 4047, sha256: "4521ece5c84ad5860025f1ad312461614654335aa1ddc522a9a5955505cd6b86" }],
   ["locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin", { size: 2703, sha256: "c3cdb1ff76e5efec923d601c216d3611fa5b49d2ffd184e98e161995a115a8a2" }],
   ["locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin", { size: 4188, sha256: "5a233e316b37e021683a8e99ddb1fe22e66d2d8075917c86d7b5113a8f6e5fd5" }],
   ["locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin", { size: 4359, sha256: "3b0da66a69ec0bcfc4d2244bb7ba16327599e85831d28b4e0b8e7d9c7fc0a88b" }],
@@ -73,6 +82,7 @@ const revisedStories = new Map([
   ["locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin", { size: 3724, sha256: "3534adcfe93e020bf0ec36a4e390b8f7c6da9fb12effac08d604cc5cbbe68c99" }],
   ["locales/zh-CN/character story/95452a58ec8e7af04e42a36a267de2a9.bin", { size: 1531, sha256: "ddd66d9c027d605d9b78fa74aa21ba4bcfb5d1aba3e6a9be0b664c8bc7e8a9b0" }],
   ["locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin", { size: 4527, sha256: "721690c5f365155b0cac2d4d83a2df28b6c532a5aaa25417b4e6c8124d74911a" }],
+  ["locales/zh-CN/character story/9afe69a11ce83a6dce592762bef7d5c8.bin", { size: 1793, sha256: "4f95220995dc2fcaa7dda16fa483cdcc9a74d57b0ba57f6b06693148d0bfec9f" }],
   ["locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin", { size: 2681, sha256: "01a8243a2edd366e4c03e68c32965f3ca68710b9b9ac245d038bace12fc71cc7" }],
   ["locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin", { size: 3869, sha256: "9047ba3ef422caf5d84b45bb25fa334a7c5e95d9fed719a2f2dfa4268a426ee1" }],
   ["locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin", { size: 2189, sha256: "830c8b5b8ddf904d28fd8417de0086bd16cd17b0a3ae258e6b8ae2a499146029" }],
@@ -81,21 +91,29 @@ const revisedStories = new Map([
   ["locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin", { size: 2252, sha256: "0fbf8b4bf4c5e35bcbcebf00f1b0eb2b03674d607639790dec9716ad4a6865cc" }],
   ["locales/zh-CN/character story/aca79063a01f323afce695a27c8bf434.bin", { size: 3050, sha256: "09704d254d1c3c1654fa06ffbf186cdbadf158aa966c949e761b74c466dcc127" }],
   ["locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin", { size: 4003, sha256: "1291ac36b16b44f1013a9ce00462af8fbb23b9e4a1cd2128ef6e7c381b011325" }],
+  ["locales/zh-CN/character story/ad0f097e575b10cb6610ebfc4add9d9f.bin", { size: 4012, sha256: "d62b7217caa348c1fec95f895aa13dcc36e42d67efdf66d916ec20ba5118c498" }],
+  ["locales/zh-CN/character story/b41daa32a0090148f9de80d8197cd0c0.bin", { size: 2720, sha256: "2faaee8a9a32fbe8b08e0ec941611e13c1a832a169b915a62f199e1d028c48cd" }],
   ["locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin", { size: 2308, sha256: "a6982fff03a5a62bcbda33fba3ca6713816573512ed419b8d2b316db28a3cb58" }],
+  ["locales/zh-CN/character story/b7fb43d3b6aeb345625f66fc66f3a4f0.bin", { size: 2506, sha256: "857e8e0be28b6285e7001b6093258589bf2f1b153737c94ac62551b39339c7a7" }],
   ["locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin", { size: 4307, sha256: "fb0399fb728ffc4b772302d53a37315dccb86741e23ab5b5d85704b863505599" }],
   ["locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin", { size: 4074, sha256: "fd0c590c8df83ad60237ccd58c0f23e30b47e4308b72d1fd4ac2fb374b95b823" }],
   ["locales/zh-CN/character story/c3f2bb2f8a2320391f70722acc2aa747.bin", { size: 2453, sha256: "5276dcc8d80ab115ffd0038b40d909609b549d0dedd28fb5bc9d9b4b7a1ae454" }],
   ["locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin", { size: 4005, sha256: "2b1ddab2703a8a76572ef1871a225581c9b4030de645f05b4565384b761b2565" }],
   ["locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin", { size: 3922, sha256: "9801243da044be98abfaf9843c365a7a2247a74c8cc0ab733b6b9512f826682b" }],
+  ["locales/zh-CN/character story/d984951af56d0c5e071b00171e003b5e.bin", { size: 2565, sha256: "3450520ba8d8536942422532ccdf47ece3ebc0dbe64eb59c6f8a1f9bbedcfad7" }],
   ["locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin", { size: 2931, sha256: "3bb30190d269183e44bd37257f24af321ce36edf8c5a863fd2458b4a5ac6f0e5" }],
   ["locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin", { size: 2185, sha256: "d6261ee00d6ceba6e6079598c904415f42cc2f50d09bf373b5268bfc0d6b4e63" }],
+  ["locales/zh-CN/character story/ded9bf661a685048cc852721c93187aa.bin", { size: 498, sha256: "0da37c78bb665197e95ccf9e026ecbabd349d41c65f0b197a28df45eed2a8c7e" }],
   ["locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin", { size: 2685, sha256: "9b3256051f6528f139d138ee5c57f0b0ff0c511a231ea18ba02f2c4647245b97" }],
   ["locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin", { size: 2459, sha256: "6c4333c9ed9ce4ec44381eba3cb4e4ea891d78833fafa80849c853b47733d29d" }],
-  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4690, sha256: "d6b8a9d6d61844cf500e52960bf025ee0ceefdc14f873c9a9f1ac423f0d70672" }],
+  ["locales/zh-CN/character story/e655728c116475f48347aceaa8f230d2.bin", { size: 2641, sha256: "8f761e5e84fd403ef5d1525e43752bf98d2afb34cf3fd5ec68ff54f138a7dbaa" }],
+  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4690, sha256: "95574ebdca99670bea00d0feda5c81f3b3962d858f14cb4589b4568bf8d63f8c" }],
   ["locales/zh-CN/character story/eab3536d24bd18bf1beb450bab50f004.bin", { size: 2413, sha256: "0a3d8c435877ff115a05aedf09541f4c6afcef074590932ea7d231218ece9d82" }],
-  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3881, sha256: "f8da022a0c5e0dadc2341e61342b725dfada8d033d9f2fb711b1abd3c55505fe" }],
+  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3880, sha256: "bdaaf19f062e717b5b1bab7eab7fdfe933c183c05b285be4eb5094995ff3cc60" }],
   ["locales/zh-CN/character story/ed2a88d018a3ddf4e21a592579659f95.bin", { size: 4792, sha256: "992b09babc09630543cbdc84fb837e6eb86d5f149cbb004a464517daa1f8712c" }],
   ["locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
+  ["locales/zh-CN/character story/f9557ce539f42cefa9e0dc8bfca41c2e.bin", { size: 3166, sha256: "b4a6b1c296c277c82f60f765d8344e74503b747d190f9b870dfb0d0e4056ecc3" }],
+  ["locales/zh-CN/character story/fa2bf7d857837dc94c2e65c1852c2c8f.bin", { size: 2040, sha256: "dd52fc0a868a0cc2d5b4334fa731103a4d5a06b7c7261373c06470f0b5f4fa22" }],
   ["locales/zh-CN/character story/fcb6b73f8e23d1763b8a41845dcfd3fe.bin", { size: 3709, sha256: "d714765cc99d5b9ca29fdc58dfc3766376d3460a6cb2573bf1c259ac3727509f" }],
   ["locales/zh-CN/character story/fd3beb8d2f2e2aa2eac2ddc88940ceff.bin", { size: 2088, sha256: "567943cab3525e629f10f3b70b46672688eb00bfc0942333aaf353b20ecc4bf9" }]
 ]);
@@ -391,6 +409,76 @@ const secondTierProfiles = [...kukoProfiles, ...hennaProfiles, ...inushoumaProfi
   ...viburnumProfiles, ...angelicaProfiles, ...verbenaProfiles];
 const thirdTierProfiles = [];
 for (const [name, personId, versions] of [
+  ["ロイヤルプリンセス",14,[[111903,111904,411903,411904],[111923,111924,411923]]],
+  ["ノヴァーリス",15,[[111905,111906,411905,411906],[111911,111912,411911]]],
+  ["アジサイ",19,[[120203,120204,420203,420204],[120205,120206,420205,420206]]],
+  ["ヒマワリ",4,[[120801,120802,420801,420802],[120853,120854,420853,420854]]],
+  ["アカバナスイレン",22,[[121303,121304,421303,421304],[121311,121312,421311,421312]]],
+  ["カサブランカ",34,[[122701,122702,422701,422702],[122733,122734,422733]]],
+  ["ヤマユリ",54,[[122703,122704,422703,422704],[122739,122740,422739]]],
+  ["スズラン",56,[[131401,131402,431401,431402],[131403,131404,431403]]],
+  ["スミレ",57,[[131501,131502,431501,431502],[131509,131510,431509,431510]]],
+  ["バラ",63,[[131905,131906,431905,431906],[131945,131946,431945]]],
+  ["アマリリス",2,[[132001,132002,432001,432002],[132013,132014,432013,432014]]],
+  ["ヒノキ",38,[[132101,132102,432101,432102],[132103,132104,432103]]],
+  ["シロツメクサ",11,[[142201,142202,442201,442202],[142411,142412,442411]]],
+  ["キンモクセイ",31,[[142401,142402,442401,442402],[143305,143306,443305]]],
+  ["ヘリコニア",12,[[150605,150606,450605,450606],[152701,152702,452701,452702]]],
+  ["レッドチューリップ",62,[[152705,152706,452705,452706],[152727,152728,452727]]],
+  ["イエローチューリップ",45,[[152707,152708,452707,452708],[152729,152730,452729]]],
+  ["パープルチューリップ",46,[[152709,152710,452709,452710],[152733,152734,452733]]],
+  ["ホワイトチューリップ",47,[[152711,152712,452711,452712],[152731,152732,452731]]],
+  ["レシュノルティア",73,[[113001,113002,413001,413002],[113101,113102,413101]]],
+  ["ヒメユリ",74,[[122707,122708,422707,422708],[122737,122738,422737,422738]]],
+  ["モモ",76,[[131911,131912,431911,431912],[131947,131948,431947]]],
+  ["キルタンサス",78,[[132003,132004,432003,432004],[132009,132010,432009]]],
+  ["ハナミズキ",84,[[153201,153202,453201],[153203,153204,453203,453204]]],
+  ["オトギリソウ",93,[[143801,143802,443801,443802],[143803,143804,443803,443804]]],
+  ["サザンクロス",95,[[133001,133002,433001,433002],[133003,133004,433003,433004]]],
+  ["チェリーセージ",96,[[111103,111104,411103,411104],[111109,111110,411109,411110]]],
+  ["ハナショウブ",98,[[140401,140402,440401,440402],[140403,140404,440403,440404]]],
+  ["イオノシジウム",101,[[112809,112810,412809],[112815,112816,412815,412816]]],
+  ["オオオニバス",109,[[121305,121306,421305],[121307,121308,421307]]],
+  ["ナイトフロックス",307,[[154401,154402,454401,454402],[154407,154408,454407,454408]]],
+  ["キンギョソウ",114,[[134101,134102,434101,434102],[134103,134104,434103,434104]]],
+  ["ハリエンジュ",116,[[132405,132406,432405,432406],[132417,132418,432417]]],
+  ["ススキ",118,[[143501,143502,443501,443502],[143503,143504,443503]]],
+  ["ウサギノオ",119,[[133501,133502,433501],[133503,133504,433503,433504]]],
+  ["ルナリア",120,[[150201,150202,450201,450202],[150205,150206,450205,450206]]],
+  ["ローレンティア",122,[[140701,140702,440701,440702],[140703,140704,440703,440704]]],
+  ["ゲウム",524,[[151915,151916,451915,451916]]],
+  ["コットン",703,[[110101,110102,410101]]],
+  ["ツバキ",50,[[111701,111702,411701,411702],[111703,111704,411703,411704]]],
+  ["ホワイトパンジー",13,[[111501,111502,411501,411502],[111507,111508,411507]]],
+  ["イエローパンジー",17,[[111503,111504,411503,411504],[111509,111510,411509]]],
+  ["リコ", 772, [[170005,170006,470005], [170009,170010,470009], [170015,170016,470015]]],
+  ["シルキト", 783, [[170003,170004,470003], [170013,170014,470013]]],
+  ["サクラソウ", 805, [[150901,150902,450901,450902], [150903,150904,450903]]],
+  ["ハシリドコロ", 810, [[165615,165616,465615,465616], [165619,165620,465619], [165621,165622,465621]]],
+  ["ブルーベリー", 674, [[154211,154212,454211,454212], [154213,154214,454213]]],
+  ["マンチニール", 683, [[166001,166002,466001,466002], [166003,166004,466003]]],
+  ["オーニソガラム", 688, [[166709,166710,466709], [166711,166712,466711]]],
+  ["イオノプシジウム", 725, [[110307,110308,410307,410308], [110309,110310,410309]]],
+  ["リーガルリリー", 615, [[152723,152724,452723], [152737,152738,452737]]],
+  ["ヒマ", 629, [[146001,146002,446001], [146003,146004,446003]]],
+  ["アーティチョーク", 653, [[110825,110826,410825,410826], [110839,110840,410839]]],
+  ["ムスカリ", 669, [[136705,136706,436705], [136707,136708,436707]]],
+  ["カヤナ", 494, [[144901,144902,444901], [144903,144904,444903]]],
+  ["オレンジ", 532, [[133005,133006,433005], [133007,133008,433007]]],
+  ["アザミ", 546, [[130811,130812,430811], [130819,130820,430819]]],
+  ["バジル", 573, [[161103,161104,461103], [161117,161118,461117,461118]]],
+  ["サワギキョウ", 375, [[160703,160704,460703,460704], [160705,160706,460705]]],
+  ["ウェルウィッチア", 378, [[120003,120004,420003,420004], [190003,190004,490003]]],
+  ["スターチス", 386, [[160019,160020,460019,460020], [160041,160042,460041]]],
+  ["ディアスキア", 421, [[144407,144408,444407,444408], [144413,144414,444413]]],
+  ["イベリス", 190, [[130303,130304,430303], [130305,130306,430305,430306]]],
+  ["ラークスパー", 322, [[152905,152906,452905,452906], [152911,152912,452911,452912]]],
+  ["アズキ", 362, [[142409,142410,442409,442410], [142413,142414,442413]]],
+  ["ヒツジグサ", 370, [[161301,161302,461301], [161303,161304,461303]]],
+  ["センニチコウ", 30, [[141901,141902,441901,441902], [142209,142210,442209,442210]]],
+  ["ヤマブキ", 91, [[161901,161902,461901], [141911,141912,441911]]],
+  ["サクランボ", 92, [[131915,131916,431915], [131931,131932,431931,431932]]],
+  ["ディプラデニア", 108, [[125001,125002,425001,425002], [125009,125010,425009,425010]]],
   ["レッドジンジャー", 67, [[121201,121202,421201], [121211,121212,421211]]],
   ["オトメユリ", 55, [[122705,122706,422705,422706], [122735,122736,422735]]],
   ["イチゴ", 7, [[131901,131902,431901,431902], [131955,131956,431955]]],
@@ -424,18 +512,61 @@ for (const [name, personId, versions] of [
 ]) {
   const profiles = catalog.characters.filter(p => p.baseName === name);
   thirdTierProfiles.push(...profiles);
-  assert.equal(profiles.length, versions.length + (name === "サカキ" ? 2 : name === "ポトス" ? 4 : Number(["ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス"].includes(name))));
+  assert.equal(profiles.length, versions.length + (["ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
   for (const ids of versions) {
     const profile = profiles.find(p => p.masterCharacterIds.includes(ids[0]));
     assert.deepEqual([...profile.masterCharacterIds], ids);
     assert.ok(Object.keys(profile.bonusStageEntries).length);
     const keys = ["c/" + ids[0] + "/fkg_loginbonus"];
-    if (ids === versions[0] && ![440, 565, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
+    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
     assert.deepEqual(Object.keys(profile.loginBonusVoiceEntries).sort(), keys);
     assert.deepEqual(Object.values(profile.loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
   }
 }
 for (const [ids, base, dress, label] of [
+  [[111903001],111903,"4コマ劇場","4格剧场"],
+  [[111905001],111905,"4コマ劇場","4格剧场"],
+  [[120203001],120203,"4コマ劇場","4格剧场"],
+  [[120801001],120801,"4コマ劇場","4格剧场"],
+  [[121303001],121303,"4コマ劇場","4格剧场"],
+  [[122701001],122701,"4コマ劇場","4格剧场"],
+  [[122703001],122703,"4コマ劇場","4格剧场"],
+  [[131401001],131401,"4コマ劇場","4格剧场"],
+  [[131501001],131501,"4コマ劇場","4格剧场"],
+  [[131905001],131905,"4コマ劇場","4格剧场"],
+  [[132001001],132001,"4コマ劇場","4格剧场"],
+  [[132101001],132101,"ウェディングドレス","婚纱"],
+  [[132101002],132101,"4コマ劇場","4格剧场"],
+  [[142201001],142201,"4コマ劇場","4格剧场"],
+  [[142401001],142401,"4コマ劇場","4格剧场"],
+  [[152701001],152701,"4コマ劇場","4格剧场"],
+  [[152705001],152705,"4コマ劇場","4格剧场"],
+  [[152707001],152707,"4コマ劇場","4格剧场"],
+  [[152709001],152709,"4コマ劇場","4格剧场"],
+  [[152711001],152711,"4コマ劇場","4格剧场"],
+  [[113001001],113001,"4コマ劇場","4格剧场"],
+  [[131911001],131911,"4コマ劇場","4格剧场"],
+  [[132003001],132003,"4コマ劇場","4格剧场"],
+  [[153201001],153201,"4コマ劇場","4格剧场"],
+  [[133001001],133001,"4コマ劇場","4格剧场"],
+  [[111103001],111103,"4コマ劇場","4格剧场"],
+  [[110101000],110101,"別バージョン","其他版本"],
+  [[111701001],111701,"4コマ劇場","4格剧场"],
+  [[111501000],111501,"バナナ","香蕉"],
+  [[111501001],111501,"4コマ劇場","4格剧场"],
+  [[111503000],111503,"バナナ","香蕉"],
+  [[111503001],111503,"4コマ劇場","4格剧场"],
+  [[170005000], 170005, "別バージョン", "其他版本"],
+  [[166709001], 166709, "4コマ劇場", "4格剧场"],
+  [[110307001], 110307, "4コマ劇場", "4格剧场"],
+  [[144901000], 144901, "別バージョン", "其他版本"],
+  [[144902000], 144901, "別バージョン", "其他版本"],
+  [[161117001], 161117, "クリスマス　セクシー", "圣诞　性感"],
+  [[141901001], 141901, "4コマ劇場", "4格剧场"],
+  [[161901001], 161901, "4コマ劇場", "4格剧场"],
+  [[131915001], 131915, "4コマ劇場", "4格剧场"],
+  [[131931000], 131931, "別バージョン", "其他版本"],
+  [[125001001], 125001, "ウェディングドレス", "婚纱"],
   [[121201001], 121201, "4コマ劇場", "4格剧场"],
   [[122705001], 122705, "4コマ劇場", "4格剧场"],
   [[131901001], 131901, "4コマ劇場", "4格剧场"],
@@ -459,11 +590,13 @@ for (const [ids, base, dress, label] of [
   assert.deepEqual([...skin.masterCharacterIds], ids);
   assert.equal(skin.skinNames[dress], label);
   assert.deepEqual(skin.bonusStageEntries, original.bonusStageEntries);
-  assert.equal(skin.loginBonusReview[0].association, [153411000, 121706000, 421705000].includes(id) ? "client-resolved-audio" : "assumed-base-fallback");
+  assert.equal(skin.loginBonusReview[0].association, [110101000, 170005000, 144901000, 144902000, 153411000, 121706000, 421705000, 131931000].includes(id) ? "client-resolved-audio" : "assumed-base-fallback");
   assert.equal(skin.loginBonusVoiceEntries["c/" + base + "/fkg_loginbonus"], original.loginBonusVoiceEntries["c/" + base + "/fkg_loginbonus"]);
   assert.equal(Object.keys(skin.loginBonusVoiceEntries).length, 1);
   assert.equal(skin.loginBonusEntries, undefined);
 }
+const ricoStar = thirdTierProfiles.find(p => p.masterCharacterIds.includes(170009));
+for (const name of ["反転せしラディエル", "終焉を謡うカセクション", "星骸のアナセリス"]) assert.ok(ricoStar.entries[name]);
 const lotusSkin = thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703000));
 assert.equal(lotusSkin.loginBonusReview[0].association, "client-resolved-audio");
 assert.deepEqual(lotusSkin.loginBonusVoiceEntries, thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703)).loginBonusVoiceEntries);
@@ -663,7 +796,7 @@ assert.equal(ns.state.fontReady,true);
 for (const [id, owner, name, item, translatedItem] of [
   [103501001,"ジュズダマ","薏苡","ジュズダマ(4コマ劇場)","薏苡(4格剧场)"],
   [145101001,"ヘリオトロープ","天芥菜","ヘリオトロープ(4コマ劇場)","天芥菜(4格剧场)"],
-  [142001001,"ネリネ","尼润花","ネリネ　4コマ劇場","尼润花　4格剧场"],
+  [142001001,"ネリネ","娜丽花","ネリネ　4コマ劇場","娜丽花　4格剧场"],
   [144405001,"ステラ","百可花","ステラ(4コマ劇場)","百可花(4格剧场)"],
   [150029001,"ゴジアオイ","午时葵","ゴジアオイ　4コマ劇場","午时葵　4格剧场"],
   [140901003,"シクラメン","仙客来","シクラメン(4コマ劇場)","仙客来(4格剧场)"],
@@ -863,6 +996,18 @@ for (const suffix of ["技花", "装花"]) {
   assert.equal(ns.api.getItemTranslation("プルモナリアの" + suffix), "肺草的" + suffix);
 }
 assert.equal(ns.api.getItemTranslation("プルモナリアの封印石"), "肺草封印石");
+for (const suffix of ["技花", "装花"]) {
+  assert.equal(ns.api.getItemTranslation("カヤナの" + suffix), "爵床的" + suffix);
+  assert.equal(ns.api.getItemTranslation("ディアスキアの" + suffix), "双距花的" + suffix);
+  assert.equal(ns.api.getItemTranslation("ラークスパー(ハロウィン)の" + suffix), "飞燕草(万圣节)的" + suffix);
+}
+assert.equal(ns.api.getItemTranslation("センニチコウ(4コマ劇場)"), "千日红(4格剧场)");
+assert.equal(ns.api.getItemTranslation("ヤマブキ　4コマ劇場スキン"), "棣棠花　4格剧场皮肤");
+assert.equal(ns.api.getItemTranslation("サクランボ(4コマ劇場)"), "樱桃(4格剧场)");
+assert.equal(ns.api.getItemTranslation("ディプラデニア ウェディングドレススキン"), "飘香藤 婚纱皮肤");
+assert.equal(ns.api.getItemTranslation("ディプラデニアの技花"), "飘香藤的技花");
+assert.equal(ns.api.getItemTranslation("ディプラデニアの装花"), "飘香藤的装花");
+assert.equal(ns.api.getItemTranslation("ディプラデニアの封印石"), "飘香藤封印石");
 assert.equal(ns.api.getItemTranslation("レッドジンジャー(4コマ劇場)"), "红姜花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("オトメユリ(4コマ劇場)"), "少女百合(4格剧场)");
 assert.equal(ns.api.getItemTranslation("イチゴ(4コマ劇場)"), "草莓(4格剧场)");
@@ -872,6 +1017,8 @@ assert.equal(ns.api.getItemTranslation("バニーカクタス(4コマ劇場)"), 
 assert.equal(ns.api.getItemTranslation("ヒスイカズラ　4コマ劇場スキン"), "翡翠葛　4格剧场皮肤");
 assert.equal(ns.api.getItemTranslation("ネコヤナギ　4コマ劇場"), "细柱柳　4格剧场");
 assert.equal(ns.api.getItemTranslation("ポトス「バニー」スキン常設パック"), "绿萝「兔女郎」皮肤常驻礼包");
+assert.equal(ns.api.getItemTranslation("オーニソガラム(4コマ劇場)"), "白花虎眼万年青(4格剧场)");
+assert.equal(ns.api.getItemTranslation("イオノプシジウム(4コマ劇場)"), "钻石花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("ゴデチア(4コマ劇場)"), "别春花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("グロリオサ　4コマ劇場"), "嘉兰　4格剧场");
 for (const skin of [...viburnumProfiles, ...verbenaProfiles].filter(p => p.skinNames)) {
@@ -1560,6 +1707,14 @@ assert.equal(ns.api.transform("お正月大入りシート2"), "新春豪华奖�
 assert.equal(ns.api.transform("獲得した累計「未収録投票券7」:"), "累计获得「未収録投票券7」：");
 assert.equal(ns.api.transform("※獲得したトークン3は所持数に追加されます\n※トークン3の払い戻し数には、\n供託されたトークン3の未使用分も含まれます"),
   "※获得的「トークン3」将计入持有量。\n※返还的「トークン3」包含预存的「トークン3」中尚未使用的部分。");
+assert.equal(ns.api.transform("ゲームコインの1戦あたりの賭け数を選択してください"),
+  "请选择「游戏币」每1局的押注数量");
+assert.equal(ns.api.transform("トークン3の1戦あたりの賭け数を選択してください"),
+  "请选择「トークン3」每1局的押注数量");
+assert.equal(ns.api.transform("※挑戦するには、1戦あたりの賭け数に対して、\n　最大勝負回数(51戦)の供託(預け金)が必要になります。\n　例）賭け数100を選択した場合、×51戦で「5,100個」のゲームコインが必要\n※1度でも負けた場合、賭けたゲームコインは全て消失しますが、\n　預けたゲームコインのうち、使用していない分は終了時に返却されます"),
+  "※挑战时，需按每1局的押注数量，\n　预存最大对战次数(51局)的保证金(预存金)。\n　例）选择押注数100时，×51局需「5,100个」游戏币\n※只要落败1次，已押注的游戏币都将全部失去，\n　但预存的游戏币中未使用的部分将在结束时返还");
+assert.equal(ns.api.transform("※挑戦するには、1戦あたりの賭け数に対して、\n　最大勝負回数(51戦)の供託(預け金)が必要になります。\n　例）賭け数100を選択した場合、×51戦で「5,100個」のトークン3が必要\n※1度でも負けた場合、賭けたトークン3は全て消失しますが、\n　預けたトークン3のうち、使用していない分は終了時に返却されます"),
+  "※挑战时，需按每1局的押注数量，\n　预存最大对战次数(51局)的保证金(预存金)。\n　例）选择押注数100时，×51局需「5,100个」トークン3\n※只要落败1次，已押注的トークン3都将全部失去，\n　但预存的トークン3中未使用的部分将在结束时返还");
 assert.equal(ns.api.transform("WINボーナス！"), "获胜奖励！");
 assert.equal(context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT(
   "華霊石を 15 獲得しました<br/>未知の道具を 1,200 獲得しました<br/>", "未知の形式<br/>"),
@@ -2846,15 +3001,29 @@ class StatusEffectDetails {
     this.rendered=StringUtil.convertHtml(this.message, {fontFamily:"migmix1M"});
   }
 }
-ns.api.installBattleText({scenedata:{SceneBattle:{StatusEffectDialogItem:StatusEffectRow,StatusEffectDetailDialog:StatusEffectDetails}}});
+class KnightEffectRow {
+  createHtmlText(source) { return StringUtil.convertHtml(source, {fontFamily:"migmix1M"}); }
+}
+ns.api.installBattleText({scenedata:{SceneKnight:{KnightStatusEffectPopUpItem:KnightEffectRow},SceneBattle:{StatusEffectDialogItem:StatusEffectRow,StatusEffectDetailDialog:StatusEffectDetails}}});
 const row=new StatusEffectRow(), detail=new StatusEffectDetails();
 assert.match(row.createHtmlText("<font color='#FF5050'>害虫毒</font>").text, /害虫毒/u);
 assert.match(row.createHtmlText("<font color='#FF5050'>毒</font>").text, /中毒/u);
 assert.equal(row.createHtmlText("残りターン 12").text,"剩余回合 12");
 const triggerSource="<font color='#e3e4e3'><font color='#00B0F0'>枷の綻び</font>：デーツがスキルを発動した際、デーツは【枷の綻び】を獲得する</font>";
 const trigger=row.createHtmlText(triggerSource);
-assert.match(trigger.text,/枷锁裂痕.*デーツ发动技能/u);
+assert.match(trigger.text,/枷锁裂痕.*椰枣发动技能/u);
 assert.equal(trigger.styles.default.fontFamily,ns.api.chineseFont);
+const knightEffect = new KnightEffectRow();
+for (const [source, expected] of Object.entries(ns.state.catalog.ui.scopedEntries.battleStatusTrigger)) {
+  const color = source.startsWith("【魅了】") ? "#FF5050" : "#00B0F0";
+  const html = "<font color='#e3e4e3'>" + source.replace(/^【(.*?)】/u, "<font color='" + color + "'>$1</font>") + "</font>";
+  const rendered = knightEffect.createHtmlText(html).text.replace(/<[^>]*>/gu, "");
+  assert.equal(rendered, expected.replace(/^【(.*?)】/u, "$1"));
+  assert.doesNotMatch(rendered, /[ぁ-ヿ]/u);
+}
+for (const [jp, zh] of [["攻撃","攻击"],["回復","回复"],["守護","守护"]]) {
+  assert.ok(row.createHtmlText("<font color='#00B0F0'>愛のギフト：" + jp + "</font>").text.includes("爱的礼物：" + zh));
+}
 const statusSource="<font color='#FF5050'>毒</font>";
 assert(!StringUtil.convertHtml(statusSource,{}).text.includes("中毒"));
 const statusDetailCatalog=ns.state.catalog.ui.scopedEntries.battleStatusDetail;
@@ -3177,7 +3346,8 @@ assert.equal(ns.api.transform("特殊極限任務　超極指定殲滅戦"), "�
 assert.equal(ns.api.transform("VS超極指定害虫ヴァロアミルベ"), "挑战超极指定害虫瓦罗亚米尔贝");
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ハシリドコロ"], "东莨菪");
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["愛のギフト"], "爱的礼物");
-assert.equal(ns.api.transform("ハシリドコロ"), "ハシリドコロ");
+assert.equal(ns.api.transform("ハシリドコロ"), "东莨菪");
+assert.equal(catalog.ui.entries["ハシリドコロ"], undefined);
 assert.equal(ns.api.transform("7日継続ログインボーナスですわ。"), "这是连续登录7天的奖励哦。");
 assert.equal(ns.api.getItemTranslation("聖夜のマグカップ2026"), "圣夜马克杯2026");
 assert.equal(ns.api.getItemTranslation(" 4コマ劇場スキンパック<br/>第45弾"), " 4格剧场皮肤礼包<br/>第45弹");
