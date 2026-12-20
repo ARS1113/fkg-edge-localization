@@ -51,11 +51,11 @@
     const known = candidates.find((text) => !ns.api.japanese.test(text));
     if (known) {
       const output = known.trim();
-      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+      return { output, localized: output !== value };
     }
     if (candidates[0] !== undefined) {
       const output = candidates[0].trim();
-      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+      return { output, localized: output !== value };
     }
     return ns.api.transformDetailed(value, false);
   }

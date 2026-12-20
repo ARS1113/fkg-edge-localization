@@ -32,6 +32,7 @@
     "LOGIN_BONUS_CONTINUE_SCOOP": "{0}团长！\n您已经登录{1}天了吗？谢谢您！\n请收下连续登录奖励♪",
     "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": "{0}团长！\n这是下次的奖励，明天也请来哦♪",
     "LOGIN_BONUS_CONTINUE_TENRAI": "{0}，来啦！\n连续登录{1}天，奖励！厉害！",
+    "MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT": "本月剩余{0}次\n\n\n\n\n\n华灵石持有量<font color='#ff0000'> {1} </font> → <font color='#ff0000'> {2} </font>",
     "MONTHLY_LOGIN_BONUS_SUM": "累计登录天数 {0}/{1}",
     "WORLD_MAINTENANCE_WARNING": "{0}后开始维护。\n维护开始后撤退或通关，数据将无法保存。\n确定继续吗？",
     "WORLD_DUNGEON_CHALLENGESTAGE_CHALLENGES_MASSEGE": "通关次数限制\n\n还可挑战{0}次。",
@@ -63,6 +64,7 @@
     "ELECTION_HELP_POPUP_MESSAGE_2026": "【「{0}」特典】\n・推出其他版本的角色：{1}\n・推出可解锁全部能力槽的专用装备：第1名\n・推出团长辅佐：第1名、第2名",
     "ELECTION_POSSIBLE_LIMIT_DATE": "※投票截止于{0}维护前。",
     "RESTRICTIONS_COUNTRY_ERROR": "队伍中含有不属于「{0}」的角色，\n请重新编队。",
+    "RESTRICTIONS_COUNTRY_STAGE_TEXT": "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}所属</FONT><FONT COLOR=\"#ffffff\">的花骑士</FONT><FONT COLOR=\"#ff4040\" >攻击力提升</FONT>\n<FONT COLOR=\"#ffffff\">可获得与己方编队内人数相同的</FONT><FONT COLOR=\"#40ff40\" >羁绊水晶</FONT><FONT COLOR=\"#ffffff\">！</FONT>",
     "CONCEPT_STAGE_PARTY_NUM_OVER_TEXT": "只有前{0}支队伍会出击。\n确定继续吗？",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": "「{0}」的比赛即将开始。\n要前往查看比赛结果吗？",
     "EVENT_PAGE_GOTO_OPEN_STAGE_MESSAGE": "已新增{0}。\n要前往关卡吗？",
@@ -119,10 +121,12 @@
     "LOVEMETER_ITEM_MOUSEOVER_TEXT": "爱之计量条EXP提升\n{0}",
     "CHARGE_MONEY_AMOUNT": "华灵石持有量　华灵石（付费）{0} → {1}　华灵石（免费）{2} → {3}",
     "EXCHANGE_MESSAGE_EXCHANGE_BATCH_COMPLETE": "已兑换{0} {1}个",
+    "USER_RESTORE_PAYMENT_ITEM_BUY": "购买付费华灵石{0}个的处理未正常结束，\n已补发您购买的付费华灵石{1}个。",
+    "USER_RESTORE_PAYMENT_ITEM_FREE": "购买免费华灵石{0}个的处理未正常结束，\n已补发您购买的免费华灵石{1}个。",
     "USER_RESTORE_PAYMENT_ITEM_BUY_AND_FREE": "购买付费华灵石{0}个和免费华灵石{1}个的处理未正常结束，\n已补发您购买的付费华灵石{2}个和免费华灵石{3}个。",
     "MIZWOLUM_PARTY_CONFIRM_NOTES": "・水蠕虫战斗使用世界花的加护发起挑战。\n・世界花的加护相当于水蠕虫战斗中的HP槽。\n・世界花的加护分配给每一位花骑士。\n　花骑士受到伤害时，槽值会减少。\n・通关时受到的伤害会继承至下一次挑战的关卡。\n・世界花的加护槽降至0时，队伍全灭。\n・挑战关卡时若遇到网络错误、设备电量耗尽或切换应用等中断，\n　将从中断时正在挑战的关卡重新开始。",
-    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要用「{0}」<font color='#ff0000'> {1} </font>个进行强化合成吗？<br><br><br><br><br><br>{2} 持有量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
-    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要用「{0}」<font color='#ff0000'> {1} </font>个进行强化合成吗？<br><br><br><br><br>{2} 持有量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
     "KNIGHT_EVOLUTION_ANNOUNCE_SOZAI_SELECT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"LEFT\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>可在常设任务的「进化·开花副本」中获得！",
     "KNIGHT_FLOWERING_ANNOUNCE_SOZAI_SELECT2": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"LEFT\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>各国花瓣可用生命结晶兑换！",
     "WHALE_DEFENCE_SKILL_ELEMENT_DESCRIPTION": "发动防御时，按 Lv(1～3) 选出 {0} 属性角色(1～3 名)，\n以入选角色的防御力提高本次防御的伤害减免率。\n编入的 {1} 属性角色越多，Lv(2～3) 的发动概率越高。",
@@ -147,10 +151,10 @@
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BETTOTAL_REWARD": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>累计投注<font color='#12e5e8'> {0} </font>可获得<br><font color='#fbd817'> {1} </font><font color='#ffffff'></font><br></P></TEXTFORMAT>",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_TOTALBET_REWARD_MESSAGE": "恭喜！\n今天的累计投注已达到参与奖门槛。\n下列道具已发放，\n请到礼物箱查收。",
     "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_NO_BET": "投注时间已截止，\n本次未能投注。",
-    "DESIGNATED_NUM_TURNING_CARD_TEXT": "要消耗 {1} 个「{0}」，\n翻开 {2} 张卡片吗？\n{3} 持有量 {4} → {5}",
+    "DESIGNATED_NUM_TURNING_CARD_TEXT": "消耗{0}{1}个\n翻开{2}张卡片吗？\n{3}持有量 {4} → {5}",
     "EVENT_FRAM_NOTICE_DIALOG_TEXT": "还没设置农田吗？\n如果尚未扩建农田等设施，\n<font COLOR=\"#FF0000\">可能无法领取活动奖励</font>。\n快用普劳农场硬币扩建农田吧！",
     "BREED_UPPER_TEXT": "活动期间收集「{0}」和\n「{1}」，培育娜艾吧！\n※每个成长等级都有达成奖励。\n※每喂食 1 次，消耗{2}。",
-    "GIVE_REMEDIATION_FOOD_TEXT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"0\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要消耗「{0}」{1}，\n促进{2}成长吗？\n\n\n\n\n\n{3} 持有量 {4} → {5}</P></TEXTFORMAT>",
+    "GIVE_REMEDIATION_FOOD_TEXT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"0\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" TOPMARGIN=\"5\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}\n提升{2}的成长状态吗？\n\n\n\n\n\n{3}持有量 {4} → {5}</P></TEXTFORMAT>",
     "BONUS_SHEET_OPEN_TEXT": "已追加额外奖励页{0}。\n要前往额外奖励页{1}吗？",
     "BONUS2_SHEET_OPEN_TEXT": "已追加新春豪华奖励页{0}。\n要前往新春豪华奖励页{1}吗？",
     "KNIGHT_VICE_HEAD_LIMIT_MESSAGE": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\"><br>副团长设置人数已达{0}名上限<br><font color='#ff0000'>※如需更换副团长，请先解除当前<br>已设置的副团长</font></P></TEXTFORMAT>",
@@ -160,11 +164,27 @@
     "NAME_ENTRY_LENGTH_ANNOUNCE": "（全角{0}字以内）",
     "KNIGHT_COMMON_SELECT_COUNT": "已选 {0}/{1}",
     "TAP_CLOSE": "点击关闭",
-    "SHOP_POSSESSIONS_CONFIRMATION_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0}<font color='#ff0000'> {1} </font>个，<br>要扩充{2}吗？<br><br>容量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
-    "SHOP_POSSESSIONS_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\">要消耗{0} {1} 个，扩充{2} {3} 格吗？<br><br>{4} {5} → {6}<br>{7} 持有量 {8} → {9}</P></TEXTFORMAT>",
+    "SHOP_POSSESSIONS_CONFIRMATION_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0}<font color='#ff0000'> {1} </font>个<br>要扩充{2}吗？<br><br>容量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "SHOP_POSSESSIONS_DIALOG": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\">要消耗{0}{1}个扩充{2} {3} 格吗？<br><br>{4} {5} → {6}<br>{7}持有量 {8} → {9}</P></TEXTFORMAT>",
     "GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE": "付费{0} 持有量 {1} → {2}\n免费{3} 持有量 {4} → {5}",
     "GARDEN_SHOP_REQUIRE_POINT": "所需{0}：{1}",
-    "GARDEN_SHOP_POSSESSION_POINT": "{0}持有量：{1}"
+    "GARDEN_SHOP_POSSESSION_POINT": "{0}持有量：{1}",
+    "USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY": "消耗 {0} 个华灵石，恢复 {1} 点体力",
+    "USE_STAMINA_RECOVER_ITEM_HALF_ITEM": "消耗 {0} 个体力回复蜜，恢复 {1} 点体力",
+    "SHOP_BREAKDOWN_MESSAGE": "（付费 {0}个+免费 {1}个）",
+    "EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION": "{0}或其+1～+10\n任选一种需要{1}个",
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100": "进化合成专用，\n{0}、★4以上需要",
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20": "进化合成专用，\n{0}、★5以下需要",
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5": "进化合成专用，\n{0}、★3以下需要",
+    "EXCHANGE_FORMAT_NEED_ITEM": "所需数量:{0}",
+    "EXCHANGE_FORMAT_TIME_LIMIT": "兑换期限:{0}",
+    "EXCHANGE_FORMAT_POSSESSION_POINT": "持有 {0}:{1}",
+    "ITEM_AMOUNT": "持有量　{0}",
+    "SUGOROKU_ITEM_COST": "1次消耗 {0}",
+    "NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT": "荠菜扭蛋连续抽出{0}，\n特此送上「{1}」！\n使用{2}继续前进吧！",
+    "BREED_GARDEN_ITEM_TEXT": "预计于{0}维护结束后发放。",
+    "BOX_GACHA_REWARD_CAUTION_TEXT": "※关闭内容预览后，将设定为奖池{0}",
+    "TURN_ITEM_NUM_TEXT": "{0}个"
   },
   "sourceTemplates": {
     "{0} -> <font color='#ff0000'>{1}</font>": "{0} → <font color='#ff0000'>{1}</font>",
@@ -173,7 +193,8 @@
     "この宝箱で獲得できる報酬をすべて獲得しました。\n次の宝箱に移動してガチャを引きますか？\nラインナップ {0} → {1}": "已获得本宝箱的全部奖励。\n要前往下一个宝箱继续抽取吗？\n奖池 {0} → {1}",
     "やり直し：{0} {1}": "重做：{0} {1}",
     "取り消し：{0} {1}": "撤销：{0} {1}",
-    "操作：{0} {1}": "操作：{0} {1}"
+    "操作：{0} {1}": "操作：{0} {1}",
+    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": "パディポン连续抽出{0}，\n特此送上「{1}」！\n使用{2}继续前进吧！"
   },
   "placeholderEntries": {
     "テキストを入力": "输入文本",
@@ -286,16 +307,14 @@
     "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": {
       "ではオキタエール(金)、オキタエール(銅)×2を獲得できます": "可获得装备强化灵（金）及装备强化灵（铜）×2"
     },
+    "EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE": {
+      "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} <font color='#FF0000'>{1}</font>\n要召唤{3}吗？\n{0}　持有量 {2} → <font color='#FF0000'>{4}</font></FONT></P></TEXTFORMAT>"
+    },
     "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": {
-      "このレイドボスはかなりの強敵です!!": "这个突袭首领非常强大！",
-      "消費して": "消耗后，",
-      "を召喚しますか？": "，要召唤吗？",
-      "所持数": "持有量"
+      "template": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\"LETTERSPACING=\"0\" KERNING=\"0\"><font color='#FF0000'>这个突袭首领非常强大！</font></FONT></P></TEXTFORMAT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\"LETTERSPACING=\"0\" KERNING=\"0\"><font color='#392622'>消耗{0} {1}\n要召唤{3}吗？\n{0}　持有量 {2} → {4}</font></FONT></P></TEXTFORMAT>"
     },
     "EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE": {
-      "消費して": "消耗后，",
-      "を召喚しますか？": "，要召唤吗？",
-      "所持数": "持有量"
+      "template": "消耗{0} {1}\n要召唤{3}吗？\n{0}　持有量 {2} → {4}"
     },
     "SUMMON_BOSS_PUNITIVE_REWARDEVENT_ITEM": {
       "討伐報酬のアイテムを獲得しました": "已获得讨伐奖励道具",
@@ -307,9 +326,20 @@
       "討伐報酬をプレゼントボックスよりお受け取りください": "请到礼物箱领取讨伐奖励。"
     },
     "NUMBER_CHANGE_RAID_POINT_SELECT_DIALOG": {
-      "レイドポイントを「": "突袭点数「",
-      "消費して": "消耗后",
-      "「宵闇の眷属」に挑戦しますか？": "要挑战「暮暗眷属」吗？"
+      "レイドポイントを「": "消耗突袭点数「",
+      "」消費して": "」",
+      "「宵闇の眷属」に挑戦しますか？": "要挑战「暮暗眷属」吗？",
+      "レイドポイント ": "突袭点数 ",
+      " -> ": " → ",
+      "※1度の消費は6までとなります": "※1次最多消耗6点",
+      "※ポイント消費分の倍率の報酬を獲得することができます": "※可获得与消耗点数相应倍率的奖励",
+      "※消費ポイントによって攻撃倍率は影響はしません": "※消耗点数不影响攻击倍率"
+    },
+    "MISSION_FINISH_MESSAGE_FRIEND": {
+      "』の達成": "』已完成",
+      "おめでとうございます": "恭喜",
+      "戦友数の上限が1枠追加されました": "战友人数上限已增加1个",
+      "その他の報酬はプレゼントボックスよりお受け取りください": "其他奖励请前往礼物箱领取"
     },
     "BOX_GACHA_NOTICE_MESSAGE_75": {
       "※イベントガチャのラインナップは、通常BOXが10種、": "※活动扭蛋包含 10 种普通奖池，",
@@ -329,58 +359,77 @@
       "が": ""
     }
   },
-  "literalSlots": {
-    "FRIEND_REQUEST_ERROR_TARGET_MAX": [
-      0
-    ],
-    "FRIEND_REQUEST_ERROR_FRIEND": [
-      0
-    ],
-    "FRIEND_REQUEST_ERROR_REQUESTED": [
-      0
-    ],
-    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": [
-      0
-    ],
-    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": [
-      0
-    ],
-    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": [
-      0
-    ],
-    "LOGIN_BONUS_CONTINUE": [
-      0
-    ],
-    "NEXT_LOGIN_BONUS_CONTINUE": [
-      0
-    ],
-    "LOGIN_BONUS_CONTINUE_SCOOP": [
-      0
-    ],
-    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": [
-      0
-    ],
-    "LOGIN_BONUS_CONTINUE_TENRAI": [
-      0
-    ],
-    "SUPPORT_BY_HELP_USER": [
-      0
-    ],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": [
-      0
-    ],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": [
-      1
-    ],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": [
-      0
-    ],
-    "GIGANTIC_PEST_LOG_JOIN_LINE_1": [
-      0
-    ],
-    "GIGANTIC_PEST_LOG_NUM_LINE_1": [
-      0
-    ]
+  "contextualTemplates": [
+    "EXCHANGE_FORMAT_COUNT",
+    "BREED_NEXT_LEVEL_REWARD_COUNT"
+  ],
+  "templateArguments": {
+    "FRIEND_REQUEST_ERROR_TARGET_MAX": ["literal"],
+    "FRIEND_REQUEST_ERROR_FRIEND": ["literal"],
+    "FRIEND_REQUEST_ERROR_REQUESTED": ["literal"],
+    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
+    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
+    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
+    "LOGIN_BONUS_CONTINUE": ["literal", "count"],
+    "NEXT_LOGIN_BONUS_CONTINUE": ["literal"],
+    "LOGIN_BONUS_CONTINUE_SCOOP": ["literal", "count"],
+    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": ["literal"],
+    "LOGIN_BONUS_CONTINUE_TENRAI": ["literal", "count"],
+    "SUPPORT_BY_HELP_USER": ["literal"],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": ["literal"],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": ["fixed", "literal", "price", "name", "count", "count"],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": ["literal", "price", "fixed"],
+    "RESTRICTIONS_COUNTRY_STAGE_TEXT": ["literal", "fixed:country"],
+    "RAID_WITHDRAWAL_MESSAGE": ["count", "name:boss"],
+    "RAID_WITHDRAWAL_SUCCESS_MESSAGE": ["count", "name:boss"],
+    "WHALE_CRUISER_DEVELOP_DIALOG": ["name:cruiser", "name:item", "count", "count"],
+    "WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG": ["name:cruiser"],
+    "GIFT_LIMIT_OVER_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
+    "GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
+    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
+    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
+    "GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION": ["name:item", "count"],
+    "GARDEN_SHOP_LAYER_INFORMATION": ["name:gardenTerm"],
+    "GARDEN_SHOP_CONFIRM_MESSAGE": ["name:garden"],
+    "GARDEN_SHOP_COMPLETE_MESSAGE": ["name:garden"],
+    "GARDEN_SHOP_SEED_SHORTAGE_ERROR": ["name:gardenTerm"],
+    "GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR": ["name:gardenTerm"],
+    "GARDEN_SHOP_REQUIRE_POINT": ["name:gardenTerm", "price"],
+    "GARDEN_SHOP_POSSESSION_POINT": ["name:gardenTerm", "count"],
+    "GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE": ["name:gardenTerm", "count", "count"],
+    "GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE": ["name:gardenTerm", "count", "count", "name:gardenTerm", "count", "count"],
+    "EXCHANGE_MESSAGE_LACK_OF_MATERIAL": ["name:gardenTerm"],
+    "USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY": ["count", "count"],
+    "USE_STAMINA_RECOVER_ITEM_HALF_ITEM": ["count", "count"],
+    "SHOP_BREAKDOWN_MESSAGE": ["count", "count"],
+    "EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION": ["name:item", "count"],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100": ["fixed"],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20": ["fixed"],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5": ["fixed"],
+    "EXCHANGE_FORMAT_NEED_ITEM": ["price"],
+    "EXCHANGE_FORMAT_COUNT": ["count"],
+    "EXCHANGE_FORMAT_TIME_LIMIT": ["fixed:deadline"],
+    "EXCHANGE_FORMAT_POSSESSION_POINT": ["name:item", "count"],
+    "BREED_NEXT_LEVEL_REWARD_COUNT": ["count"],
+    "ITEM_AMOUNT": ["count"],
+    "SUGOROKU_ITEM_COST": ["count"],
+    "NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT": ["count", "name:item", "name:item"],
+    "BREED_GARDEN_ITEM_TEXT": ["fixed"],
+    "BOX_GACHA_REWARD_CAUTION_TEXT": ["count"],
+    "TURN_ITEM_NUM_TEXT": ["count"],
+    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": ["count", "name:item", "name:item"],
+    "ENCOUNT_RAID_BOSS": ["count", "name:boss", "count", "count", "fixed:duration"],
+    "EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE": ["name:item", "count", "count", "name:boss"],
+    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": ["name:item", "count", "count", "name:boss"],
+    "EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE": ["name:item", "count", "count", "name:boss"],
+    "MISSION_FINISH_MESSAGE_FRIEND": ["name:mission"],
+    "WIN_SUMMON_BOSS_GIVING_ITEM": ["name:boss", "count", "count"],
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": ["rich:sugorokuList", "rich:sugorokuList"],
+    "BOX_GACHA_NOTICE_MESSAGE_75": ["name"],
+    "GIGANTIC_PEST_LOG_JOIN_LINE_1": ["literal"],
+    "GIGANTIC_PEST_LOG_NUM_LINE_1": ["literal"],
+    "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": ["literal"],
+    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": ["literal"]
   },
   "templateArgEntries": {
     "斬": "斩",
@@ -389,6 +438,11 @@
     "魔": "魔",
     "無": "无",
     "無属性": "无属性",
+    "斬属性": "斩属性",
+    "打属性": "打属性",
+    "突属性": "突属性",
+    "魔属性": "魔属性",
+    "無期限": "无期限",
     "ノーマル": "普通",
     "ハード": "困难",
     "キャラクター所持枠": "角色容量",
@@ -417,24 +471,20 @@
     "ガチャ種": "扭蛋种子",
     "庭園メダル": "庭园勋章"
   },
-  "dynamicArgumentSlots": {
-    "ENCOUNT_RAID_BOSS": [
-      1,
-      4
-    ],
-    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": [
-      3
-    ],
-    "WIN_SUMMON_BOSS_GIVING_ITEM": [
-      0
-    ],
-    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [
-      0,
-      1
-    ],
-    "BOX_GACHA_NOTICE_MESSAGE_75": [
-      0
-    ]
+  "itemDialogTemplates": {
+    "STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE": "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售{0}<font color='#ff0000'> {1} </font>个吗？<br><br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font><br>出售金币　 {5}</P></TEXTFORMAT>",
+    "STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售{0}<font color='#ff0000'> {1} </font>个吗？<br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
+    "GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}个<br>精炼{2} {3}个吗？<br><br><br><br><br><br><br>{4}持有量 {5} → {6}</P></TEXTFORMAT>",
+    "GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE_HTML5": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}个<br>精炼{2} {3}个吗？<br><br><br><br><br><br>{4}持有量 {5} → {6}</P></TEXTFORMAT>",
+    "GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE_CONFIRM": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定精炼{0} {1}个吗？<br>{2}持有量 {3} → {4}</P></TEXTFORMAT>",
+    "GIFT_REFINE_COMPLETE_DIALOG_MESSAGE": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已精炼{0} {1}个</P></TEXTFORMAT>",
+    "EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">使用{0} {1}个，精炼{2} {3}个吗？<br>用于精炼{4}的装备将会消失<br>{5}<br><font size=\"14\">※1次大量精炼时，完成可能需要较长时间    </font><br><br><br><br><br>{6}持有量 {7} → {8}</P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_CONFIRM2": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}<br>兑换{2} {3} 吗？<br><br><br><br>{4}持有量 {5} → {6}</P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_CONFIRM_CHARGE_MONEY": "<FONT SIZE=\"18\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"18\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}<br>兑换{2} {3} 吗？<br><br><br><br><br><br>{4}持有量 {5} → {6}</P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_BATCH": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}，兑换以下道具吗？<br>{2}持有量 {3} → {4}</P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_CONFIRM_SET_ITEM_FAIRY": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗{0} {1}<br>兑换{2} {3} 吗？<FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\"><br>※娜艾迎接券(副团长)、(庭园)各发放1张</FONT><br><br><br>{4}持有量 {5} → {6}</FONT></P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换{0} {1}<br>请前往礼物箱领取</P></TEXTFORMAT>",
+    "EXCHANGE_MESSAGE_EXCHANGE_COMPLETE_SET_ITEM_FAIRY": "<FONT SIZE=\"10\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换{0} {1}<br><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\">※{2}的(副团长)、(庭园)各发放了1个<br></FONT>请前往礼物箱领取</FONT></P></TEXTFORMAT>"
   },
   "scopedEntries": {
     "insectBook": {
@@ -484,7 +534,7 @@
     ],
     [
       "^(<FONT SIZE=\"20\">(?:<br>)*</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">)「([^<>\\n]+?)」を「(<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >(-?[\\d,]+)</FONT>)」消費して<br>([^<>\\n]+?)を召喚しますか？((?:<br>)+(?:</TEXTFORMAT><TEXTFORMAT[^<>]+>　<br></TEXTFORMAT><TEXTFORMAT[^<>]+>)?)「\\2」所持数 (-?[\\d,]+) -> (<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >(-?[\\d,]+)</FONT>)([\\s\\S]*)$",
-      "$1消耗 $3 个「$2」，<br>召唤「$5」吗？$6「$2」持有量 $7 → $8$10",
+      "$1消耗「$2」「$3」<br>召唤$5吗？$6「$2」持有量 $7 → $8$10",
       [
         1,
         3,
@@ -497,6 +547,13 @@
     [
       "^おめでとうございます！\\nラブメーターランクが(\\d+)になったことで\\n特別な専用装備がプレゼントBOXに贈られました。\\n\\n<font color='#FF0000'>※再度、報酬を受け取ることはできません</font>$",
       "恭喜！\n爱之计量条等级达到$1，\n已将特别专用装备发至礼物箱。\n\n<font color='#FF0000'>※无法再次领取此奖励</font>",
+      [
+        1
+      ]
+    ],
+    [
+      "^補充する累積日数を選択してください\\n(本月剩余[\\d,]+次\\n+华灵石持有量<font color='#ff0000'> -?[\\d,]+ </font> → <font color='#ff0000'> -?[\\d,]+ </font>)$",
+      "请选择要补签的累计天数\n$1",
       [
         1
       ]

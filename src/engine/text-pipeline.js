@@ -43,47 +43,221 @@
       ns.state.catalog.flowerMemory.normalizedText.get(ns.api.compact(source.normalize("NFKC")));
   }
 
+  const worldFlowerPowerNations = {
+    "雪原の力": "ウィンターローズ",
+    "常夏の力": "バナナオーシャン",
+    "知徳の力": "ブロッサムヒル",
+    "風谷の力": "ベルガモットバレー",
+    "深い森の力": "リリィウッド",
+    "湖畔の力": "ロータスレイク",
+  };
+
   function translateEquipmentPower(value, getKnown, translate, character) {
     const lines = value.split(/\r?\n/u);
     const index = lines.findIndex((line) => /^\s*\[自身\]攻撃属性追加：/u.test(line));
     if (index < 0) return undefined;
-    const match = /^(\s*)(\[自身\]攻撃属性追加：(\S+))((?:  (?:HP|攻撃力|防御力|攻|防):[+]\d+%)*)$/u.exec(lines[index]);
-    if (!match) return undefined;
-    const [, indent, title, power, stats] = match;
-    const header = getKnown(title);
-    if (!header) return undefined;
+    // Only accept exact source-verified structures from ConstWorldFlowerPower / KnightAbilityPopUp.
+    const match = /^([ \u3000]*)(\[自身\]攻撃属性追加：(\S+?))((?:  HP:\+\d+%)?  (?:攻撃力:\+\d+%  防御力:\+\d+%|攻:\+\d+%  防:\+\d+%))?$/u.exec(lines[index]);
+    if (!match) return value;
+    const [, indent, title, power, stats = ""] = match;
+    const nation = worldFlowerPowerNations[power];
+    const header = nation && getKnown(title);
+    if (!header) return value;
 
     const condition = lines[index + 1];
-    const active = condition && getKnown(power + "\n" + condition.trim())?.split("\n")[1];
-    const restricted = condition?.trim().endsWith(`[${power}]が発動する`) && getKnown(condition.trim());
     const localizeStats = (text) => text.replace(/攻撃力|防御力/gu, (stat) => getKnown(stat) ?? stat);
-    if (active && /^HP[+]\d+%  攻撃力[+]\d+%  防御力[+]\d+%$/u.test(lines[index + 2] ?? "")) {
+
+    // Format 1: Character detail equipment effect block (3 lines, no inline stats).
+    if (!stats && (indent === "" || indent === " ") &&
+        condition?.trim() === `${nation}所属の花騎士が装備した時、` &&
+        /^HP\+\d+%  攻撃力\+\d+%  防御力\+\d+%$/u.test(lines[index + 2] ?? "") &&
+        lines.slice(index + 3).every((line) => !line.trim())) {
+      const active = getKnown(power + "\n" + condition.trim())?.split("\n")[1];
+      if (!active) return value;
       lines[index] = indent + header;
       lines[index + 1] = active;
       lines[index + 2] = localizeStats(lines[index + 2]);
-    } else {
-      if (stats && !restricted) return undefined;
-      const remainder = lines.slice(index + 2).join("\n");
-      const note = /^(\s*)(セット効果を持つ装備[^\n]*\n[^\n]*\nその効果はそのセット効果の条件を満たす装備者のみが受ける。)/u.exec(remainder);
-      const tail = note ? remainder.slice(note[0].length) : remainder;
-      const key = ns.api.normalize(tail);
-      // The full native description includes the owning character, even when
-      // the power and battle lines are shared by equipment outside the catalog.
-      if (key && ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) &&
-          !Object.hasOwn(character.entries, key)) return value;
-      const inset = indent === "   " ? "\u2002\u2002\u2002" : indent;
-      lines[index] = inset + header + localizeStats(stats);
-      if (restricted) {
-        lines[index + 1] = restricted;
-        const translatedTail = translate(tail);
-        const translatedNote = note ? note[1] + (getKnown(note[2]) ?? note[2]) : "";
-        const separator = note && translatedTail && !translatedTail.startsWith("\n") ? "\n" : "";
-        lines.splice(index + 2, lines.length, translatedNote + separator + translatedTail);
-      }
-      if (index > 0) lines.splice(0, index, translate(lines.slice(0, index).join("\n")));
+      const output = lines.join("\n");
+      return ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ? output : value;
     }
+
+    // Format 2: Private equipment popup standalone header ("\u3000 [自身]攻撃属性追加：...").
+    if (!stats && (indent === "" || indent === "\u3000 " || indent === "   ") &&
+        index === 0 && lines.slice(1).every((line) => !line.trim())) {
+      const inset = indent === "   " ? "\u2002\u2002\u2002" : indent;
+      lines[0] = inset + header;
+      const output = lines.join("\n");
+      return ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ? output : value;
+    }
+
+    // Format 3: WORLD_FLOWER_POWER_CONDITIONS_AND_EQUIPSTATUS_TEXT (optional head/tail MasterEquipDescription).
+    const expectedCondition = `[${nation}]の花騎士が装備したときのみ[${power}]が発動する`;
+    if ((indent !== "" && indent !== "   ") || !stats || condition?.trim() !== expectedCondition) return value;
+    const restricted = getKnown(expectedCondition);
+    if (!restricted) return value;
+
+    const isProtectedBlock = (block) => {
+      const key = ns.api.normalize(block);
+      if (!key) return false;
+      if (getItemTranslation(key) ?? getFlowerMemoryText(key) ?? translateEnchantAbility(key)) return false;
+      if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) &&
+          !Object.hasOwn(character.entries, key)) return true;
+      return /※[^\n]*(?:のみ装備可|には装備できません)/u.test(key) &&
+        !Object.hasOwn(character.entries, key) &&
+        translateEquipmentDescription(key, getKnown) === undefined;
+    };
+    const head = index > 0 ? lines.slice(0, index).join("\n") : "";
+    const hasTrailing = lines.length > index + 2;
+    const remainder = hasTrailing ? lines.slice(index + 2).join("\n") : "";
+    const note = /^(\s*)(セット効果を持つ装備[^\n]*\n[^\n]*\nその効果はそのセット効果の条件を満たす装備者のみが受ける。)/u.exec(remainder);
+    const tail = note ? remainder.slice(note[0].length) : remainder;
+    // The full native description includes the owning character, even when
+    // the power and battle lines are shared by equipment outside the catalog.
+    if (isProtectedBlock(head) || isProtectedBlock(tail)) return value;
+
+    const inset = indent === "   " ? "\u2002\u2002\u2002" : indent;
+    lines[index] = inset + header + localizeStats(stats);
+    lines[index + 1] = restricted;
+    if (hasTrailing) {
+      const translatedTail = translate(tail);
+      const translatedNote = note ? note[1] + (getKnown(note[2]) ?? note[2]) : "";
+      const separator = note && translatedTail && !translatedTail.startsWith("\n") ? "\n" : "";
+      lines.splice(index + 2, lines.length, translatedNote + separator + translatedTail);
+    }
+    if (index > 0) lines.splice(0, index, translate(head));
+
     const output = lines.join("\n");
-    return ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ? output : undefined;
+    return ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ? output : value;
+  }
+
+  function translateEquipmentEffectLine(rawLine) {
+    const line = rawLine.trim();
+    if (!line) return undefined;
+    const hasBattlePrefix = line.startsWith("戦闘中、");
+    const prefix = hasBattlePrefix ? "战斗中，" : "";
+    const body = (hasBattlePrefix ? line.slice(4) : line).replace(/パーティー/gu, "パーティ");
+    let m;
+    if ((m = /^自身の属性と同じパーティメンバーの攻撃力と防御力が(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}与自身同属性的队伍成员攻击力和防御力提升${m[1]}%`;
+    }
+    if ((m = /^自身の属性と同じパーティメンバーの攻撃力が(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}与自身同属性的队伍成员攻击力提升${m[1]}%`;
+    }
+    if ((m = /^自身の攻撃力と防御力が(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}自身攻击力和防御力提升${m[1]}%`;
+    }
+    if ((m = /^自身がボスに対して与えるダメージが(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}自身对首领造成的伤害提升${m[1]}%`;
+    }
+    if ((m = /^自身のスキルダメージが(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}自身技能伤害提升${m[1]}%`;
+    }
+    if ((m = /^自身の攻撃力に、防御力の(\d+)%を追加する$/u.exec(body))) {
+      return `${prefix}将自身防御力的${m[1]}%加到攻击力上`;
+    }
+    if ((m = /^自身の被回復量を(\d+)%上昇し、最大HPの(\d+)%までHPを維持可能$/u.exec(body))) {
+      return `${prefix}自身受回复量+${m[1]}%，HP可维持至最大HP的${m[2]}%`;
+    }
+    if ((m = /^自身が被攻撃次ターン中、自身のスキル発動率:(\d+(?:\.\d+)?)倍$/u.exec(body))) {
+      return `${prefix}自身受到攻击后的下一回合，自身技能发动率:${m[1]}倍`;
+    }
+    if ((m = /^自身の弱点属性の敵に対するダメージが(\d+)%上昇$/u.exec(body))) {
+      return `${prefix}自身对弱点属性敌人造成的伤害提升${m[1]}%`;
+    }
+    return undefined;
+  }
+
+  function translateEquipmentRestrictionClause(rawClause) {
+    const clause = rawClause.trim();
+    if (!clause.startsWith("※")) return undefined;
+    if (clause === "※装備合成の素材として選択不可") return "※不可作为装备合成材料";
+    if (clause === "※防御力アップアビリティの効果も影響する") return "※计入防御力提升能力的效果";
+    const { nameLabels, baseNameLabels } = ns.state.catalog.character;
+    const resolveBase = (name) => {
+      const key = ns.api.compact(name.normalize("NFKC"));
+      return baseNameLabels?.get(key) ?? nameLabels.get(key);
+    };
+    const resolveOwner = (name) => {
+      const key = ns.api.compact(name.normalize("NFKC"));
+      const single = nameLabels.get(key) ?? baseNameLabels?.get(key);
+      if (single) return single;
+      if (name.includes("、")) {
+        const parts = name.split("、").map((part) => part.trim());
+        if (parts.every(Boolean)) {
+          const resolved = parts.map((part) => {
+            const k = ns.api.compact(part.normalize("NFKC"));
+            return nameLabels.get(k) ?? baseNameLabels?.get(k);
+          });
+          if (resolved.every(Boolean)) return resolved.join("、");
+        }
+      }
+      return undefined;
+    };
+    let m;
+    if ((m = /^※全ての衣装の(.+?)(?:に)?のみ装備可$/u.exec(clause))) {
+      const target = resolveBase(m[1]);
+      return target ? `※${target}的各服装版本均可装备` : undefined;
+    }
+    if ((m = /^※異なる衣装の(.+?)には装備できません$/u.exec(clause))) {
+      const target = resolveBase(m[1]);
+      return target ? `※其他版本的${target}无法装备` : undefined;
+    }
+    if ((m = /^※(.+?)(?:に)?のみ装備可$/u.exec(clause))) {
+      const target = resolveOwner(m[1]);
+      return target ? `※仅${target}可装备` : undefined;
+    }
+    return undefined;
+  }
+
+  function translateEquipmentDescription(source, getKnown) {
+    if (!ns.state.catalog || typeof source !== "string" || !source.trim()) return undefined;
+    if (!source.includes("※")) {
+      const lines = source.split(/\r?\n/u);
+      let translatedAny = false;
+      const out = [];
+      for (const line of lines) {
+        if (!line.trim()) {
+          out.push(line);
+          continue;
+        }
+        const local = translateEquipmentEffectLine(line);
+        if (!local) return undefined;
+        translatedAny = true;
+        out.push(local);
+      }
+      if (!translatedAny) return undefined;
+      const output = out.join("\n");
+      return ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : undefined;
+    }
+    if (!/※.*(?:装備可|装備できません|装備合成の素材として選択不可|防御力アップアビリティの効果も影響する)/u.test(source)) {
+      return undefined;
+    }
+    const noteIndex = source.indexOf("※");
+    const effectPart = source.slice(0, noteIndex).trimEnd();
+    const notePart = source.slice(noteIndex);
+    const clauses = notePart.split(/(?=※)/u);
+    const translatedClauses = [];
+    for (const clause of clauses) {
+      const local = translateEquipmentRestrictionClause(clause);
+      if (!local) return undefined;
+      translatedClauses.push(local);
+    }
+    let translatedEffect = "";
+    if (effectPart) {
+      const effectLines = effectPart.split(/\r?\n/u);
+      const outLines = [];
+      for (const line of effectLines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const local = translateEquipmentEffectLine(trimmed) ?? translateEnchantAbility(trimmed) ??
+          getKnown?.(trimmed);
+        if (typeof local !== "string" || !local.trim()) return undefined;
+        outLines.push(local);
+      }
+      translatedEffect = outLines.join("\n");
+    }
+    const output = translatedEffect ? `${translatedEffect}\n${translatedClauses.join("\n")}` : translatedClauses.join("\n");
+    return ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output) ? output : undefined;
   }
 
   function getGachaEntry(source) {
@@ -194,7 +368,15 @@
     if (ns.api.battleSkillDescriptions.has(source) && !ns.api.characterText.has(source)) return undefined;
     const exact = ns.state.catalog.ui.scopedEntries?.battleSkill?.[source];
     if (exact !== undefined) return exact;
-    return translatePattern(ns.api.normalize(value), ns.state.catalog.ui.compiledBattleSkillPatterns);
+    const patterned = translatePattern(source, ns.state.catalog.ui.compiledBattleSkillPatterns);
+    if (patterned !== undefined) return patterned;
+    const character = ns.state.catalog.character;
+    const custom = Object.hasOwn(character.entries, source) ? character.entries[source] :
+      character.normalizedEntries.get(ns.api.compact(source.normalize("NFKC")));
+    if (typeof custom === "string" && ns.api.sameTags(source, custom) && ns.api.numbers(source) === ns.api.numbers(custom)) {
+      return custom;
+    }
+    return undefined;
   }
 
   function translateBattleSkillField(value, field) {
@@ -203,9 +385,16 @@
     const source = ns.api.normalize(value);
     const level = /^(.*?)\s*(Lv\.?\s*\d+(?:\s*[/／]\s*\d+\s*発動率\s*\d+(?:\.\d+)?[%％])?)$/u.exec(source);
     const name = level ? level[1] : source;
-    if (ns.api.otherEntityText.has(name) && !ns.api.characterText.has(name)) return undefined;
-    const title = ns.state.catalog.ui.battleSkills?.names[name] ?? ns.state.catalog.character.entries[name];
+    const whaleTitle = ns.api.whaleSkillNames?.has(name) ? ns.state.catalog.ui.entries[name] : undefined;
+    if (!whaleTitle && ns.api.otherEntityText.has(name) && !ns.api.characterText.has(name)) return undefined;
+    let title = whaleTitle ?? ns.state.catalog.ui.battleSkills?.names[name] ?? ns.state.catalog.character.entries[name];
     if (typeof title !== "string" || !ns.api.sameTags(name, title) || ns.api.numbers(name) !== ns.api.numbers(title)) return undefined;
+    // Keep English skill lettering verbatim. A combined label can still
+    // localize the activation rate without changing the skill's spelling.
+    if (/[A-Za-z]/u.test(name) && /^[A-Za-z0-9\s.!！?？,’'&-]+$/u.test(name)) {
+      if (!level) return value;
+      title = name;
+    }
     if (!level) return title;
     const status = translatePattern(level[2], ns.state.catalog.ui.compiledPatterns) ?? level[2].replace(/^Lv\.?\s*/u, "Lv.");
     return title + " " + status;
@@ -278,14 +467,11 @@
     return prefix ? prefix + remaining + notice : undefined;
   }
 
-  const hanzi = /\p{Script=Han}/u;
-
-  const isChineseDisplay = (value) => typeof value === "string" && hanzi.test(value) && !ns.api.japanese.test(value);
-
   function transformDetailed(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
     const unchanged = { output: value, localized: false };
-    const matched = (output) => ({ output, localized: output !== value || isChineseDisplay(output) });
+    const matched = (output) => ({ output, localized: output !== value });
     if (!ns.state.catalog || gachaMode === "original" || typeof value !== "string") return unchanged;
+    if (ns.api.isTemplateOutput(value)) return unchanged;
     const source = ns.api.normalize(value);
     // Layouts measure repeated kana before assigning the real label and its center anchor.
     if (/^あ+$/u.test(source)) return unchanged;
@@ -327,6 +513,7 @@
       if (name && ns.api.numbers(ratedMemory[2]) === ns.api.numbers(name)) return matched(replaceBody(ratedMemory[1] + name));
     }
     if (ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source) && !Object.hasOwn(character.entries, source)) return unchanged;
+    if (ns.api.battleSkillDescriptions.has(source) && !ns.api.characterText.has(source)) return unchanged;
     const getKnown = (key) => ns.state.catalog.ui.staticTextTemplates?.[key] ?? ns.api.characterNames.get(key) ??
       (Object.hasOwn(character.entries, key) ? character.entries[key] :
       ns.state.catalog.character.normalizedEntries.get(ns.api.compact(key.normalize('NFKC'))) ??
@@ -346,6 +533,9 @@
     if (typeof direct === "string" && ns.api.sameTags(source, direct)) {
       return matched(replaceBody(direct));
     }
+    const equipmentDescription = translateEquipmentDescription(source, getKnown);
+    if (equipmentDescription !== undefined) return matched(replaceBody(equipmentDescription));
+    if (/※[^\n]*(?:のみ装備可|には装備できません)/u.test(source)) return unchanged;
     if (!ns.api.tags(source).length) {
       const plainAbility = ns.api.translateRichText(source);
       if (plainAbility !== source) return matched(replaceBody(plainAbility));
@@ -375,11 +565,12 @@
       }
     }
 
+    const battleSkill = ns.state.entityReady ? translatePattern(source, ns.state.catalog.ui.compiledBattleSkillPatterns) : undefined;
+    if (battleSkill !== undefined) return matched(replaceBody(battleSkill));
     const patterned = translatePattern(source, ns.state.catalog.ui.compiledPatterns);
     if (patterned !== undefined) return matched(withSourceSpacing(patterned));
     const stat = statLine.exec(source);
     if (stat) return matched(replaceBody((entries[stat[1]] ?? stat[1]) + stat[2]));
-    if (ns.api.battleSkillDescriptions.has(source) && !ns.api.characterText.has(source)) return unchanged;
 
     const condition = /^条件[ :：]+(.+)$/su.exec(source);
     if (condition) {
@@ -416,32 +607,44 @@
       )));
     }
 
-    const spans = value.split(/(<\/?[A-Za-z][^<>]*>|\r?\n)/u);
-    let matchedSpan = false;
-    const split = spans.map((span, index) => {
-      if (index % 2 || !span.trim()) return span;
-      const normalized = ns.api.normalize(span);
-      const item = getItemTranslation(normalized) ?? getFlowerMemoryText(normalized) ??
-        translateEnchantAbility(normalized) ?? translateExchangeDescription(normalized);
-      if (!item && ns.api.otherEntityText.has(normalized) && !ns.api.characterText.has(normalized) &&
-          !Object.hasOwn(character.entries, normalized)) return span;
-      const result = item ?? getKnown(normalized);
-      if (typeof result === "string" && ns.api.sameTags(span, result) && ns.api.numbers(span) === ns.api.numbers(result)) {
-        const replaced = span.replace(normalized, () => result);
-        if (replaced !== span || isChineseDisplay(result)) matchedSpan = true;
-        return replaced;
-      }
-      return span;
-    }).join("");
+    const translateLines = (segment) => {
+      if (ns.api.isTemplateOutput(segment)) return segment;
+      const spans = segment.split(/(<\/?[A-Za-z][^<>]*>|\r?\n)/u);
+      return spans.map((span, index) => {
+        if (index % 2 || !span.trim()) return span;
+        const normalized = ns.api.normalize(span);
+        const item = getItemTranslation(normalized) ?? getFlowerMemoryText(normalized) ??
+          translateEnchantAbility(normalized) ?? translateExchangeDescription(normalized);
+        if (!item && ns.api.otherEntityText.has(normalized) && !ns.api.characterText.has(normalized) &&
+            !Object.hasOwn(character.entries, normalized)) return span;
+        const result = item ?? getKnown(normalized);
+        if (typeof result === "string" && ns.api.sameTags(span, result) && ns.api.numbers(span) === ns.api.numbers(result)) {
+          return span.replace(normalized, () => result);
+        }
+        return span;
+      }).join("");
+    };
+    const split = /\r?\n\r?\n/u.test(value)
+      ? value.split(/(\r?\n\r?\n)/u).map((part, index) => {
+        if (index % 2 || !part.trim()) return part;
+        if (ns.api.isTemplateOutput(part)) return part;
+        const normalized = ns.api.normalize(part);
+        const block = getKnown(normalized);
+        if (typeof block === "string" && ns.api.sameTags(part, block) && ns.api.numbers(part) === ns.api.numbers(block)) {
+          return part.replace(normalized, () => block);
+        }
+        return translateLines(part);
+      }).join("")
+      : translateLines(value);
 
-    return { output: split, localized: split !== value || matchedSpan };
+    return { output: split, localized: split !== value };
   }
 
   function transform(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
     return transformDetailed(value, _context, profile, garden, gachaMode).output;
   }
-  Object.assign(ns.api, { isChineseDisplay, getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
+  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
     translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy,
-    translateBattleSkillDescription, translateBattleSkillField,
+    translateBattleSkillDescription, translateBattleSkillField, translateEquipmentDescription,
     translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });
 })();

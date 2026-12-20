@@ -172,43 +172,43 @@
     });
   }
 
+  function restoreSkillName(field) {
+    if (!field) return;
+    const meta = ns.getMeta(field);
+    const saved = meta.nativeSkillName;
+    if (!saved) return;
+    field.style.fontSize = saved.size;
+    field.y = saved.y;
+    if (field.scale) field.scale.x = saved.scale;
+    delete meta.nativeSkillName;
+  }
+
   function resizeSkillName(game, field, baseY) {
     const style = field?.style;
     const source = field?.text;
     if (!style || typeof source !== "string" || !Number.isFinite(baseY)) return;
-
     const meta = ns.ensureMeta(field);
-    // Preview controllers share a title field and can read its already adjusted Y as their baseline.
     meta.skillNameBaseY ??= baseY;
-    const skill = meta.skill ??= { bounds: [150, 24, true], title: true };
+    const skill = meta.skill ??= { bounds: [150, 24, true], title: true, nativeName: true };
     const output = ns.state.fontReady && ns.state.gachaTextMode(field) !== "original" ?
       ns.api.translateBattleSkillField(source, skill) : undefined;
-    const localized = output !== undefined && output !== source;
-    const length = Math.ceil(game.util.Util.GetCharLengthHalfCharacter(localized ? output : source) / 2);
-    const baseSize = 15;
-    const minSize = 11;
-    let size = baseSize - Math.max(0, length - 10);
-    if (meta.skillNameScale !== undefined) {
-      field.scale.x = meta.skillNameScale;
-      delete meta.skillNameScale;
+    if (output === undefined || output === source) return;
+
+    meta.nativeSkillName = { size: style.fontSize, y: field.y, scale: field.scale?.x };
+    const length = Math.ceil(game.util.Util.GetCharLengthHalfCharacter(output) / 2);
+    const size = Math.max(11, 15 - Math.max(0, length - 10));
+    const fitStyle = ns.api.useChineseFont(style.clone());
+    fitStyle.fontSize = size;
+    const width = skill.availableWidth?.() ?? skill.bounds[0];
+    const metrics = window.PIXI?.TextMetrics;
+    if (metrics?.measureText) {
+      const measure = () => metrics.measureText(output, fitStyle, false).maxLineWidth;
+      while (fitStyle.fontSize > 11 && measure() > width) fitStyle.fontSize--;
+      const measured = measure();
+      if (field.scale && measured > width) field.scale.x *= width / measured;
     }
-    if (localized) {
-      size = Math.max(minSize, size);
-      const fitStyle = ns.api.useChineseFont(style.clone());
-      fitStyle.fontSize = size;
-      const [width] = skill.bounds;
-      const maxLineWidth = ns.api.withOriginalFontMetrics(style, fitStyle, () => {
-        ns.api.fitTextInBounds(output, fitStyle, skill.bounds, minSize);
-        return window.PIXI?.TextMetrics?.measureText(output, fitStyle, false).maxLineWidth;
-      });
-      size = fitStyle.fontSize;
-      if (field.scale && maxLineWidth > width - 2) {
-        meta.skillNameScale = field.scale.x;
-        field.scale.x *= (width - 2) / maxLineWidth;
-      }
-    }
-    style.fontSize = size;
-    field.y = meta.skillNameBaseY + baseSize - size;
+    style.fontSize = fitStyle.fontSize;
+    field.y = meta.skillNameBaseY + 15 - fitStyle.fontSize;
   }
 
   function installSkillNameLayout(game) {
@@ -216,6 +216,16 @@
     const knight = game.scenedata?.SceneKnight;
     const components = game.consts?.components;
     ns.patchProto(knight?.KnightDetail, "setResizeSkillName", "skill-name:detail", (original) => function (name, ...args) {
+      if (name === components?.knight_detail_ref?.SkillsName) {
+        const field = this.getText(name);
+        restoreSkillName(field);
+        // A new preview controller can inherit an already resized title from the previous one.
+        const base = field && ns.getMeta(field).skillNameBaseY;
+        if (this._skillNamePositionY === -1 && Number.isFinite(base)) {
+          field.y = base;
+          field.style.fontSize = 15;
+        }
+      }
       const result = original.call(this, name, ...args);
       if (name === components?.knight_detail_ref?.SkillsName) {
         resizeSkillName(game, this.getText(name), this._skillNamePositionY);
@@ -223,7 +233,7 @@
       return result;
     });
     ns.patchProto(knight?.KnightSkillPopUp, "setText", "skill-name:popup", (original) => function (name, ...args) {
-      // The popup's original method sizes the old name, then assigns the new one.
+      if (name === components?.knight_skill_mouse_over?.SkillsName) restoreSkillName(this._layouter?.getText(name));
       const result = original.call(this, name, ...args);
       if (name === components?.knight_skill_mouse_over?.SkillsName) {
         resizeSkillName(game, this._layouter?.getText(name), this._skillNamePositionY);
@@ -381,8 +391,11 @@
     ns.patchSetter(panel?.prototype, "skillName", "battle-skill-title", (original) => function (value) {
       const field = this._textNode;
       if (field && this._panel?.height > 0 && !ns.getMeta(field).skill) {
-        const width = panel.SKILL_PANEL_DEFAULT_SIZE - panel.TEXT_WIDTH_ADJUSTMENT;
-        ns.ensureMeta(field).skill = { bounds: [width, this._panel.height, true] };
+        ns.ensureMeta(field).skill = {
+          nativeName: true,
+          bounds: [panel.SKILL_PANEL_DEFAULT_SIZE - panel.TEXT_WIDTH_ADJUSTMENT, this._panel.height, true],
+          availableWidth: () => this._panel.width - panel.TEXT_WIDTH_ADJUSTMENT,
+        };
       }
       return original.call(this, value);
     });
@@ -499,6 +512,20 @@
             setEquipmentItem(field, item);
             setEquipmentItem(panel?.getText(previewFields.EquipName), item);
             const result = original.apply(this, args);
+            // Native slice(0, indexOf("※")) drops the final character when
+            // there is no footnote. Restore only a known, translatable field.
+            const full = item?.MasterEquipDescription;
+            if (field && full?.trim() && !full.includes("※") &&
+                ns.state.entityReady && !ns.api.untranslatedExclusiveEquipment(item) &&
+                ns.api.transform(full) !== full) {
+              const truncated = full.slice(0, -1);
+              const wfpMatch = /\r?\n[ \u3000]*\[自身\]攻撃属性追加：/u.exec(field.text);
+              const head = wfpMatch ? field.text.slice(0, wfpMatch.index) : field.text;
+              const tail = wfpMatch ? field.text.slice(wfpMatch.index) : "";
+              if (head === truncated || (head && ns.api.compact(head) === ns.api.compact(truncated))) {
+                field.text = full + tail;
+              }
+            }
             if (meta && after && item?.WorldFlowerPowerType > 0) {
               meta.equipmentPowerIcon = field.children?.[0];
               field.dirty = true;

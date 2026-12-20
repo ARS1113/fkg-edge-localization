@@ -45,11 +45,13 @@
       ns.api.sameTags(source, output) ? output : source;
   }
 
-  function translateWorldRewardText(source) {
+  function translateWorldRewardText(source, allowUiEntry = false) {
     const key = ns.api.normalize(source);
     if (!key) return source;
-    const { character } = ns.state.catalog;
-    const output = ns.api.getItemTranslation(key) ?? character.entries[key] ?? ns.api.getFlowerMemoryText(key);
+    const { character, ui } = ns.state.catalog;
+    const output = ns.api.getItemTranslation(key) ?? character.entries[key] ??
+      ns.api.getFlowerMemoryText(key) ?? ns.api.translateEquipmentDescription(key) ??
+      (allowUiEntry && Object.hasOwn(ui.entries, key) ? ui.entries[key] : undefined);
     return source.replace(key, () => safePopupTranslation(key, output));
   }
 
@@ -72,12 +74,79 @@
     const title = translateWorldRewardText(name);
     const description = reward[isResult ? 2 : 3];
     // A shared description is not enough to identify an otherwise untranslated item.
-    const body = title === name ? description : translateWorldRewardText(description);
+    const body = title === name ? description : translateWorldRewardText(description, true);
     if (isResult) return title === name && body === description ? source : title + "\n" + body;
     return ns.api.template("worldSearchOwnedReward", title, reward[2], body);
   }
 
+  // World and pack popups already have translators. Override only protected equipment.
+  function bindItemPopup(game, target, method, key, owner, getId, mode) {
+    ns.patchMethod(target, method, key, original => function (...args) {
+      const popup = owner(this);
+      const id = Number(getId(this, ...args));
+      const item = Number.isSafeInteger(id) && id > 0 && game.masterdata?.MasterData?.Instance?.MasterItemList?.Get?.(id);
+      if (!popup || !item?.strName || !ns.state.entityReady) return original.apply(this, args);
+      const keep = ns.api.untranslatedExclusiveEquipment(item);
+      if (!keep && mode !== "mini") return original.apply(this, args);
+      const translations = ns.api.rewardPopupTranslations;
+      const previous = translations.get(popup);
+      translations.set(popup, source => {
+        if (!mode) return source;
+        const name = item.strName;
+        if (!source.startsWith(name)) return keep ? source : previous?.(source);
+        const match = /^  所持数:([\d,]+)\n([\s\S]*)$/u.exec(source.slice(name.length));
+        if (!match) return keep ? source : previous?.(source);
+        const title = keep ? name :
+          safePopupTranslation(name, ns.api.getItemTranslation(name) ?? ns.api.transform(name));
+        const body = title === name ? match[2] : safePopupTranslation(match[2], ns.api.transform(match[2]));
+        return ns.api.template("worldSearchOwnedReward", title, match[1], body);
+      });
+      try {
+        return original.apply(this, args);
+      } finally {
+        if (previous) translations.set(popup, previous);
+        else translations.delete(popup);
+      }
+    });
+  }
+
   function installPopups(game) {
+    // The present box passes only a name and description to setContent.
+    // Keep the row ID for this dispatch only, even when a listener throws.
+    ns.patchProto(game?.scenes?.ScenePresentBox, "onLayouterComplete", "present-popup:owner", original =>
+      function (...args) {
+        const result = original.apply(this, args);
+        const scene = this;
+        ns.patchMethod(this._listView?.eventIconMouseOver, "dispatch", "present-popup:dispatch", dispatch =>
+          function (event, ...rest) {
+            const popup = scene._itemPopup;
+            if (!popup) return dispatch.call(this, event, ...rest);
+            const meta = ns.ensureMeta(popup);
+            const previous = meta.presentItemId;
+            meta.presentItemId = event?.valueAny?.listParameter?.iconTextureMasterItemID;
+            try {
+              return dispatch.call(this, event, ...rest);
+            } finally {
+              meta.presentItemId = previous;
+            }
+          });
+        return result;
+      });
+    const popupOf = scene => scene.itemPopup;
+    bindItemPopup(game, game?.display?.ItemMiniPopup?.prototype, "onMouseOverEvent",
+      "item-popup:owner", popupOf, (_, event) => event?.currentTarget?.name, "mini");
+    bindItemPopup(game, game?.scenes?.SceneDialogWorldSearchResult?.prototype, "onMouseOverEvent",
+      "world-result:owner", popupOf, (scene, event) =>
+        scene.itemIconList?.[Number.parseInt(event?.currentTarget?.name)]?.loadedMasterItemId);
+    bindItemPopup(game, game?.scenes?.SceneDialogItempackDetails?.prototype, "displayItemPopup",
+      "itempack:owner", popupOf, (_, event, itemId) => itemId);
+    ns.patchProto(game?.scenes?.SceneWorldSearchDialog, "setPopupEvent", "world-popup:owner", original =>
+      function (...args) {
+        const result = original.apply(this, args);
+        bindItemPopup(game, this.itemList?.eventIconMouseOver, "dispatch", "world-popup:dispatch",
+          () => this.itemPopup, (_, event) => event?.valueAny?.displayObject?.loadedMasterItemId, "owned");
+        return result;
+      });
     const type = game?.scenedata?.CommonMiniPopup;
     ns.patchMethod(type, "create", "popup-owner", (original) => function (parent, ...args) {
       const popup = original.call(this, parent, ...args);
@@ -96,18 +165,22 @@
       const exactTemplate = ns.api.isTemplateOutput(source);
       const template = exactTemplate || ns.api.hasTemplateOutput(source);
       let output = exactTemplate ? source : active ? active(source) : meta.popupTranslator?.(source);
+      if (meta.ownerLayout != null && meta.ownerLayout === game.consts?.layouts?.present_box &&
+          ns.api.exclusivePresentSources.has(source)) {
+        // Identical text can belong to both a translated and an unknown owner.
+        const item = meta.presentItemId == null ? undefined :
+          game.masterdata?.MasterData?.Instance?.MasterItemList?.Get?.(meta.presentItemId);
+        if (!item || ns.api.presentItemSource(item) !== source || ns.api.untranslatedExclusiveEquipment(item)) {
+          output = source;
+        }
+      }
       if (output === undefined && worldLayouts.has(meta.ownerLayout)) {
         output = translateWorldSearchPopup(source, meta.ownerLayout === game.consts.layouts.dialog_world_search_result);
       }
       const richResult = output === undefined ? ns.api.translateRichSourceDetailed(source) : undefined;
       output ??= richResult.output;
-      const normalizedSource = ns.api.normalize(source);
-      const identicalLocalized = output === source && ns.api.isChineseDisplay(output) &&
-        (Boolean(richResult?.localized) ||
-          (meta.popupTranslator && Object.hasOwn(ns.state.catalog.ui.leaderCard?.titles ?? {}, normalizedSource)) ||
-          (active && ns.api.getItemTranslation(normalizedSource) === normalizedSource));
       const localized = ns.state.fontReady && ns.state.gachaTextMode(this) !== "original" &&
-        (template || Boolean(richResult?.localized) || identicalLocalized ||
+        (template || Boolean(richResult?.localized) ||
           (output !== source && ns.api.numbers(output) === ns.api.numbers(source) && ns.api.sameTags(source, output)));
       const label = ns.ensureMeta(field);
       if (label.localizedPopup !== (localized || undefined)) field.dirty = true;

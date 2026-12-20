@@ -85,12 +85,6 @@
         }
         return ns.api.isExplicitCharacterText(source) ? ns.api.transform(source) : source;
       },
-      isLocalized(source, output) {
-        if (!ns.api.isChineseDisplay(output)) return false;
-        const name = ns.api.normalize(source);
-        return Boolean(ns.api.getItemTranslation(name)) ||
-          (ns.api.isExplicitCharacterText(source) && ns.api.transformDetailed(source).localized);
-      },
     };
     const prepareDetailTitle = (detail, material) => {
       const field = detail.getText(nameField);

@@ -146,6 +146,27 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
     for (const [name,template] of Object.entries(data.systemTemplates ?? {})) {
       if (typeof template !== "string" || !template.trim()) errors.push("模板无效 " + relative + " " + name);
     }
+    if (file === "text-templates.json") {
+      const validArgTypes = new Set([
+        "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission",
+        "literal", "fixed", "fixed:country", "fixed:duration", "fixed:deadline", "count", "price", "rich", "rich:sugorokuList",
+      ]);
+      for (const [source, target] of Object.entries(data.sourceTemplates ?? {})) {
+        if (placeholders(source) !== placeholders(target) || markup(source) !== markup(target) || numbers(source) !== numbers(target)) {
+          errors.push("sourceTemplates 槽位、固定数字或标签不匹配 " + JSON.stringify(source).slice(0, 60));
+        }
+      }
+      for (const [key, argTypes] of Object.entries(data.templateArguments ?? {})) {
+        const knownKey = Object.hasOwn(data.textTemplates ?? {}, key) ||
+          Object.hasOwn(data.itemDialogTemplates ?? {}, key) ||
+          Object.hasOwn(data.sourceTemplates ?? {}, key) ||
+          Object.hasOwn(data.dynamicTemplates ?? {}, key);
+        if (!knownKey) errors.push("templateArguments 指向未知模板 " + key);
+        if (!Array.isArray(argTypes) || !argTypes.length || argTypes.some(t => !validArgTypes.has(t))) {
+          errors.push("templateArguments 包含未知参数类型 " + key);
+        }
+      }
+    }
   }
 }
 

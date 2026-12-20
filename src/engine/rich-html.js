@@ -120,7 +120,188 @@
     return label;
   }
 
-  function installRichItemMessages(util) {
+  // Keep the native message for dialog layout and quantity changes. Translate
+  // the slots before rendering: a product name can itself contain the particle を.
+  // The cache is a fast path only; misses deterministically re-parse from the same
+  // itemDialogTemplates source of truth so cache eviction never degrades output.
+  const exchangeMessages = new Map();
+  const itemDialogMatchers = new Map();
+
+  function renderItemDialog(format, args, text, ui) {
+    const { target, productSlot, names } = format;
+    return target.replace(/\{(\d+)\}/gu, (slot, index) => {
+      const value = args[index];
+      if (!value || typeof value !== "string") return value ?? slot;
+      if (index === "5" && value === text.EQUIPMENT_REFINE_EXCHANGE_WARNING_MATERIAL) {
+        return ui.htmlEntries?.[value] ?? value;
+      }
+      // Item, material and currency names occupy even slots. Quantities, markup
+      // and the two trailing balances always stay literal.
+      if (names.includes(+index)) {
+        const brPrefix = /^((?:<br\s*\/?>)+)([^<>\r\n]+)$/iu.exec(value);
+        const lead = brPrefix ? brPrefix[1] : "";
+        const rawName = brPrefix ? brPrefix[2] : value;
+        if (!/[<>\r\n]/u.test(rawName)) {
+          const translated = +index === productSlot
+            ? ns.api.getItemTranslation(rawName) ?? ns.api.transform(rawName)
+            : ui.templateArgEntries?.[rawName] ?? ns.api.getItemTranslation(rawName) ?? ns.api.transform(rawName);
+          return lead + translated;
+        }
+      }
+      return value;
+    });
+  }
+
+  function compileItemDialogMatcher(key, jpSource, format, text, ui) {
+    const normJp = ns.api.normalize(jpSource);
+    const normTarget = ns.api.normalize(format.target);
+    const slots = [];
+    let brPlaceholder = null;
+    let srcForCompile = normJp;
+    let tgtForCompile = normTarget;
+    if (format.productSlot === 2) {
+      const brMatch = /(?:<br>){3,}/u.exec(normJp);
+      if (brMatch && normTarget.includes(brMatch[0])) {
+        brPlaceholder = "__FKG_BR_RUN__";
+        srcForCompile = normJp.replace(brMatch[0], brPlaceholder);
+        tgtForCompile = normTarget.replace(brMatch[0], brPlaceholder);
+      }
+    }
+    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/[ \u3000]+/gu, "[ \\u3000]+");
+    let pattern = "^";
+    let last = 0;
+    const tokenRe = /\{(\d+)\}|__FKG_BR_RUN__/gu;
+    let m;
+    while ((m = tokenRe.exec(srcForCompile)) !== null) {
+      pattern += escapeRe(srcForCompile.slice(last, m.index));
+      if (m[0] === "__FKG_BR_RUN__") {
+        slots.push({ kind: "br" });
+        pattern += "((?:<br>){1,9})";
+      } else {
+        const idx = Number(m[1]);
+        slots.push({ kind: "slot", index: idx });
+        if (key === "EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE" && idx === 5) {
+          pattern += "((?:<font\\b[^>]*>[^<>]*<\\/font>)?)";
+        } else if (format.names.includes(idx)) {
+          pattern += "((?:<br\\s*\\/?>)*[^<>\\r\\n]+?)";
+        } else {
+          pattern += "((?:<font\\b[^>]*>[ \\u3000]*-?[0-9０-９,，.\\s]+[ \\u3000]*<\\/font>|[ \\u3000]*-?[0-9０-９,，.]+))";
+        }
+      }
+      last = m.index + m[0].length;
+    }
+    pattern += escapeRe(srcForCompile.slice(last)) + "$";
+    const regex = new RegExp(pattern, "u");
+    return (source) => {
+      const match = regex.exec(source);
+      if (!match) return undefined;
+      const args = [];
+      let brRun = "";
+      for (let i = 0; i < slots.length; i++) {
+        const item = slots[i];
+        if (item.kind === "br") brRun = match[i + 1] ?? "";
+        else args[item.index] = match[i + 1] ?? "";
+      }
+      const activeFormat = brPlaceholder
+        ? { ...format, target: tgtForCompile.replace(brPlaceholder, () => brRun) }
+        : format;
+      const localized = renderItemDialog(activeFormat, args, text, ui);
+      return ns.api.sameTags(source, localized) && ns.api.numbers(source) === ns.api.numbers(localized)
+        ? localized : undefined;
+    };
+  }
+
+  function translateItemDialogFallback(key) {
+    for (const matcher of itemDialogMatchers.values()) {
+      const result = matcher(key);
+      if (result !== undefined) return result;
+    }
+    return undefined;
+  }
+  // These reissue goods omit the costume in the shop. Never infer it from
+  // the short name alone, or change the ExchangeData used for transactions.
+  let exchangeAlias;
+  function installExchangeAliases(game) {
+    const exchange = game?.scenedata?.SceneExchange?.Exchange;
+    for (const [type, method, row] of [
+      [exchange, "setNormalExchangeDialog", (_, args) => args[1]],
+      [exchange, "confirmationDialog", (_, args) => args[0]?.[0]],
+      [game?.scenes?.SceneNumberChangeDialogItemExchange, "updateMessage", dialog => dialog._exchangeData],
+    ]) {
+      ns.patchProto(type, method, "exchange:alias", original => function (...args) {
+        const data = row(this, args);
+        const flower = data?.exchangeItemId === 234201 ? "技花" : data?.exchangeItemId === 234202 ? "装花" : undefined;
+        const master = flower && data.exchangeItemMasterData?.strName;
+        const previous = exchangeAlias;
+        exchangeAlias = flower && data.name === "ツツジの" + flower && master === "ツツジ(新人)の" + flower ?
+          { name: data.name, master } : undefined;
+        try {
+          return original.apply(this, args);
+        } finally {
+          exchangeAlias = previous;
+        }
+      });
+    }
+  }
+
+  function installExchangeMessages(util, text) {
+    const ui = ns.state.catalog?.ui;
+    if (!text || !ui) return;
+    ns.patchMethod(util, "substitute", "exchange-message", original => {
+      const formats = new Map();
+      for (const [key, target] of Object.entries(ui.itemDialogTemplates ?? {})) {
+        const source = text[key];
+        if (!source || !ns.api.sameTags(source, target) || ns.api.numbers(source) !== ns.api.numbers(target)) continue;
+        const productSlot = key.startsWith("EXCHANGE_MESSAGE_CONFIRM") ? 2 :
+          key.startsWith("EXCHANGE_MESSAGE_EXCHANGE_COMPLETE") ? 0 : undefined;
+        const names = key === "EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE" ? [0, 2, 4, 6] :
+          productSlot === 2 || key === "GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE" ||
+          key === "GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE_HTML5" ? [0, 2, 4] : [0, 2];
+        const register = (jp, cn) => {
+          const entry = { target: cn, productSlot, names };
+          formats.set(jp, entry);
+          itemDialogMatchers.set(`${key}\u0000${ns.api.normalize(jp)}`, compileItemDialogMatcher(key, jp, entry, text, ui));
+        };
+        register(source, target);
+        if (productSlot === 2) {
+          const short = source.replace("<br />", "");
+          const translated = target.replace("<br />", "");
+          register(short, translated);
+          if (key === "EXCHANGE_MESSAGE_CONFIRM2") {
+            register(short.replace("<br><br><br>", ""), translated.replace("<br><br><br>", ""));
+          }
+        }
+      }
+      return function (source, ...args) {
+        const format = typeof source === "string" && formats.get(source.trimStart());
+        if (!format || ns.state.gachaTextMode() === "original") return original.call(this, source, ...args);
+        const { productSlot } = format;
+        if (productSlot !== undefined && exchangeAlias && args[productSlot] === exchangeAlias.name && ns.state.fontReady &&
+            ns.api.transform(exchangeAlias.master) !== exchangeAlias.master) {
+          // Give the display cache a distinct key even for identical short names.
+          args[productSlot] = exchangeAlias.master;
+        }
+        const message = original.call(this, source, ...args);
+        if (typeof message !== "string") return message;
+        const localized = renderItemDialog(format, args, text, ui);
+        if (ns.api.sameTags(message, localized) && ns.api.numbers(message) === ns.api.numbers(localized)) {
+          // PC also removes the initial line break after substitution.
+          const key1 = ns.api.normalize(message);
+          const key2 = ns.api.normalize(message.replace("<br />", ""));
+          exchangeMessages.delete(key1);
+          exchangeMessages.set(key1, localized);
+          exchangeMessages.delete(key2);
+          exchangeMessages.set(key2, localized.replace("<br />", ""));
+          while (exchangeMessages.size > 32) exchangeMessages.delete(exchangeMessages.keys().next().value);
+        }
+        return message;
+      };
+    });
+  }
+
+  function installRichItemMessages(util, text, game) {
+    installExchangeAliases(game);
+    installExchangeMessages(util, text);
     ns.patchMethod(util, "makeHTMLTextColor", "rich-highlight", (original) => function (source, pattern, ...args) {
       const active = ns.state.activeSkill;
       if (!active || !ns.state.catalog || ns.state.gachaTextMode() === 'original' || typeof source !== 'string') return original.call(this, source, pattern, ...args);
@@ -134,7 +315,7 @@
       const output = ns.api.translateBattleSkillDescription(source) ?? (active.whale ? ns.api.translateWhaleText(source) : source);
       if (output === source) return original.call(this, source, pattern, ...args);
       active.output = output;
-      return original.call(this, output, /[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?(?:[％%]|倍)?|敌方单体|敌方全体|单体|全体|最大|每回合|[倍名个次]/gu, ...args);
+      return original.call(this, output, /[+＋]?[0-9０-９]+(?:[.．][0-9０-９]+)?(?:[％%]|[倍名个次])?|敌方单体|敌方全体|单体|全体|最大|每回合/gu, ...args);
     });
     ns.patchMethod(util, "convertHtml", "rich-html", (original) => function (source, style, ...args) {
       const mode = ns.state.gachaTextMode();
@@ -158,18 +339,12 @@
       const output = mode === "original" ? source :
         archive ?? battle ?? reward?.output ?? gachaOutput ?? (skill ? source : richResult.output);
       const localized = battle !== undefined || output !== source || Boolean(skill) ||
-        Boolean(richResult?.localized) || (gachaOutput !== undefined && ns.api.isChineseDisplay(gachaOutput)) ||
+        Boolean(richResult?.localized) ||
         ns.api.hasTemplateOutput(source) || reward?.localized === true;
       const fitted = skill && style?.clone ? ns.api.useChineseFont(style.clone()) : style;
       if (skill && fitted !== style) ns.api.fitTextInBounds(skill, fitted, active.bounds, 8);
       const rich = original.call(this, output, fitted, ...args);
       if (mode !== 'original' && localized && rich?.styles && ns.state.fontReady !== false) {
-        if (output !== source && typeof source === "string" &&
-            source.startsWith('<FONT SIZE="20"></FONT><TEXTFORMAT ') &&
-            source.includes("個 売却しますか？<br><br><br><br><br>")) {
-          // Noto's taller empty lines push the PC material balance into the separate gold rows.
-          rich.text = rich.text.replace(/\n{5}(?!\n)/u, "\n\n\n");
-        }
         const originalStyle = rich.styles.default;
         for (const [key, tagStyle] of Object.entries(rich.styles)) {
           if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
@@ -193,7 +368,16 @@
 
   function translateRichItemMessage(source) {
     if (!ns.state.catalog || typeof source !== "string" || !source.includes("<")) return undefined;
-    return ns.api.translatePattern(ns.api.normalize(source), ns.state.catalog.ui.compiledItemRichPatterns) ?? ns.api.translateGardenConfirmation(source);
+    const key = ns.api.normalize(source);
+    const cached = exchangeMessages.get(key);
+    if (cached !== undefined) {
+      exchangeMessages.delete(key);
+      exchangeMessages.set(key, cached);
+      return cached;
+    }
+    return translateItemDialogFallback(key) ??
+      ns.api.translatePattern(key, ns.state.catalog.ui.compiledItemRichPatterns) ??
+      ns.api.translateGardenConfirmation(source);
   }
 
   function translateRichSourceDetailed(source) {
@@ -205,7 +389,7 @@
     const rich = ns.state.catalog.ui.htmlEntries?.[clean] ?? ns.api.translatePattern(clean, ns.state.catalog.ui.compiledHtmlPatterns) ??
       translateRichItemMessage(source);
     if (typeof rich === "string" && ns.api.numbers(source) === ns.api.numbers(rich) && ns.api.sameTags(source, rich)) {
-      return { output: rich, localized: rich !== source || ns.api.isChineseDisplay(ns.api.stripTags(rich)) };
+      return { output: rich, localized: rich !== source };
     }
     if (ns.api.tags(source).length || ns.api.isTemplateOutput(source)) return unchanged;
     return ns.api.transformDetailed(source, false);

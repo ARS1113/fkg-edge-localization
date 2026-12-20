@@ -198,6 +198,7 @@
       const skill = !literal && scene === undefined && typeof source === "string" ?
         ns.api.translateBattleSkillField(source, skillField) : undefined;
       if ((gachaMode === "original") ||
+          (skillField?.nativeName && (skill === undefined || skill === source)) ||
           (meta.skill && !ns.state.entityReady)
           || (meta.equipmentItem && ns.api.untranslatedExclusiveEquipment(meta.equipmentItem))
           || (meta.entity === 'character' && !ns.api.isExplicitCharacterText(source)) || (literal && !whaleBounds && !meta.localizedPopup)) {
@@ -250,9 +251,12 @@
       } else if (scope) {
         output = fittedOutput ?? scope.translate(source);
         matchedLocal = output !== source || Boolean(scope.isLocalized?.(source, output));
+      } else if (meta.menuCaption === source) {
+        output = source;
+        matchedLocal = true;
       } else if (skill !== undefined) {
         output = skill;
-        matchedLocal = output !== source || ns.api.isChineseDisplay(output);
+        matchedLocal = output !== source;
       } else if (skin !== undefined) {
         output = skin;
         matchedLocal = output !== source;
@@ -278,13 +282,18 @@
       const convertedFont = scene === undefined && !literal &&
         ((rich && this.textStyles?.default?.fontFamily === ns.api.chineseFont) ||
           ns.api.usesConvertedFont(style, source) || meta.convertedRichText === source);
-      const local = ns.state.fontReady !== false && (convertedFont || template || matchedLocal || output !== source || scene === true || (meta.statTitle !== undefined) || meta.localizedPopup === true ||
-        (!literal && source.trimStart().startsWith("防御力") && ns.api.statLine.test(ns.api.normalize(source))));
+      const local = ns.state.fontReady !== false && (convertedFont || template || matchedLocal ||
+        output !== source || scene === true || meta.localizedPopup === true);
       if (previous?.output !== output || previous?.local !== local || previous?.style !== style ||
           previous?.styleId !== styleId) this.dirty = true;
       meta.rendered = { source, output, local, revision: ns.state.revision, gachaMode, fontReady: ns.state.fontReady, style, styleId };
 
-      if ((!local && !whaleBounds && skin !== source) || !style?.clone || ns.state.fontReady === false) {
+      if (meta.titleScale && this.scale) {
+        this.scale.x = meta.titleScale[0];
+        this.scale.y = meta.titleScale[1];
+        delete meta.titleScale;
+      }
+      if (!local || !style?.clone || ns.state.fontReady === false) {
         delete meta.padding;
         setLeadingSpaceOffset(this, meta);
         const indentStyle = rich && this.textStyles?.battleIndent;
@@ -293,11 +302,6 @@
           return ns.api.withOriginalFontMetrics(new window.PIXI.TextStyle(indentStyle), style, () => original.apply(this, args));
         }
         return original.apply(this, args);
-      }
-      if (meta.titleScale && this.scale) {
-        this.scale.x = meta.titleScale[0];
-        this.scale.y = meta.titleScale[1];
-        delete meta.titleScale;
       }
       if (meta.clampedTitle && output !== source && this._width > 0 && this.scale) {
         // PIXI keeps an assigned width when the texture changes, stretching the new glyphs.
@@ -311,10 +315,6 @@
         chineseStyle.lineHeight = scope.fontSize + 3;
       }
       if (scene === undefined && !rich && !fitted) ns.api.restoreMenuWrap(source, output, style, chineseStyle);
-      if (skill !== undefined && !skillField.description && !skillField.title && bounds[2]) {
-        chineseStyle.textBaseline = "alphabetic";
-        chineseStyle.lineHeight = 0;
-      }
       const descriptionWidth = meta.confirmationWrapWidth ?? meta.wrapWidth;
       if (descriptionWidth !== undefined) {
         chineseStyle.wordWrap = true;
@@ -330,7 +330,18 @@
           return line.replace(/^(.*?)(?: {2}(?=HP:\+)|(?=发动\[)|(?=攻击力和防御力提升))/u, "$1\n");
         }).join("\n");
       }
-      if (bounds && !rich) {
+      if (skillField?.nativeName && metrics?.measureText) {
+        // Native layout already sized this field. Only intervene on a measured collision.
+        const width = skillField.availableWidth?.() ?? skillField.bounds[0];
+        const minimum = whaleBounds ? 1 : 8;
+        if (!skillField.title && width > 0) {
+          while (chineseStyle.fontSize > minimum) {
+            const measured = metrics.measureText(output, chineseStyle, false);
+            if ((measured.width ?? measured.maxLineWidth) <= width) break;
+            chineseStyle.fontSize--;
+          }
+        }
+      } else if (bounds && !rich) {
         const minimumSize = scope?.minFontSize ?? (skillField?.title ? 11 : whaleBounds ? 8 : 12);
         ns.api.withOriginalFontMetrics(style, chineseStyle, () => ns.api.fitTextInBounds(output, chineseStyle, bounds, minimumSize));
       }
@@ -357,8 +368,13 @@
       if (rich && typeof this.getDropShadowPadding === "function") {
         // Rich text sizes its canvas from shadow padding even without shadows.
         meta.padding = { rich: minimum };
+      } else if (style.trim) {
+        // SkillNamePanel centers the visible glyphs using a (0.5, 0.5) anchor.
+        delete meta.padding;
+        chineseStyle.trim = true;
+        chineseStyle.padding = Math.max(Number(style.padding) || 0, minimum);
       } else {
-        const originalPadding = style.trim ? 0 : Number(style.padding) || 0;
+        const originalPadding = Number(style.padding) || 0;
         chineseStyle.trim = false;
         chineseStyle.padding = Math.max(originalPadding, minimum);
         meta.padding = {

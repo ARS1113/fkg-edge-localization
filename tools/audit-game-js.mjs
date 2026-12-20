@@ -10,6 +10,7 @@ if (!sourcePath) {
 const bytes = readFileSync(sourcePath);
 const js = bytes.toString("utf8");
 const locales = JSON.parse(readFileSync(fileURLToPath(new URL("../locales/zh-CN/ui and others/text-templates.json",import.meta.url)),"utf8"));
+Object.assign(locales.textTemplates, locales.itemDialogTemplates);
 const rootMatch = /([\w$]+)\[['"]RESULT_LVUP['"]\]\s*=\s*function/u.exec(js);
 if (!rootMatch) throw new Error("未找到 root.TEXT 中的 RESULT_LVUP");
 const table = rootMatch[1];
@@ -54,25 +55,115 @@ const summon = new RegExp(escape(table) + "\\['NUMBER_CHANGE_STAGE_OPEN_SUMMMON_
   "(" + stringPattern + ")\\+[^;]*?\\['MAX_USE_ITEM_AMOUNT_TO_OPEN_SUMMON_DUNGEON'\\]\\+(" + stringPattern + ");").exec(js);
 if (amount && summon) literals.set("NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_CAUTION_MESSAGE",
   decode(summon[1]) + Number(amount[1]) + decode(summon[2]));
+const KNOWN_ARG_TYPES = new Set([
+  "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission",
+  "literal",
+  "fixed", "fixed:country", "fixed:duration", "fixed:deadline",
+  "count",
+  "price",
+  "rich", "rich:sugorokuList",
+]);
 const markup = value => (value.match(/<\/?[A-Za-z][^<>]*>/gu) ?? []).join("\n");
+const slotCounts = value => {
+  const counts = new Map();
+  for (const match of value.match(/\{\d+\}/gu) ?? []) counts.set(match, (counts.get(match) ?? 0) + 1);
+  return counts;
+};
+const compareSlots = (source, target) => {
+  const src = slotCounts(source), dst = slotCounts(target);
+  const issues = [];
+  for (const key of src.keys()) if (!dst.has(key)) { issues.push("缺槽"); break; }
+  for (const key of dst.keys()) if (!src.has(key)) { issues.push("多槽"); break; }
+  for (const [key, count] of src) if (dst.has(key) && dst.get(key) !== count) { issues.push("重复次数"); break; }
+  return issues;
+};
 const slots = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
 const numbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>|\{\d+\}/gu,"").normalize("NFKC").match(/\d+(?:[.,]\d+)*/gu) ?? []).join("|");
-const incompatible = Object.entries(locales.textTemplates).flatMap(([name,target]) => {
+const incompatible = [];
+const allStatic = Object.entries(locales.textTemplates);
+for (const [name,target] of allStatic) {
   const source = literals.get(name);
-  if (source === undefined) return [[name,"缺少原文"]];
-  const problems = [markup(source) !== markup(target) && "HTML",slots(source) !== slots(target) && "占位符",numbers(source) !== numbers(target) && "数值"].filter(Boolean);
-  return problems.length ? [[name,problems.join("、")]] : [];
-});
+  if (source === undefined) { incompatible.push([name,"缺少原文"]); continue; }
+  const problems = [
+    markup(source) !== markup(target) && "标签",
+    ...compareSlots(source, target),
+    numbers(source) !== numbers(target) && "固定数字",
+  ].filter(Boolean);
+  if (problems.length) incompatible.push([name,problems.join("、")]);
+}
+for (const [source, target] of Object.entries(locales.sourceTemplates ?? {})) {
+  const problems = [
+    markup(source) !== markup(target) && "标签",
+    ...compareSlots(source, target),
+    numbers(source) !== numbers(target) && "固定数字",
+  ].filter(Boolean);
+  if (problems.length) incompatible.push(["sourceTemplates:" + source.slice(0, 32), problems.join("、")]);
+}
+for (const [name, spec] of Object.entries(locales.dynamicTemplates ?? {})) {
+  if (!functions.has(name)) { incompatible.push([name, "缺少动态函数"]); continue; }
+  if (spec && typeof spec.template === "string") {
+    if (!spec.template.trim()) incompatible.push([name, "空模板"]);
+  } else if (spec && typeof spec === "object") {
+    for (const [src, dst] of Object.entries(spec)) {
+      const problems = [
+        markup(src) !== markup(dst) && "标签",
+        numbers(src) !== numbers(dst) && "固定数字",
+      ].filter(Boolean);
+      if (problems.length) incompatible.push([name + ":" + src.slice(0, 20), problems.join("、")]);
+    }
+  } else {
+    incompatible.push([name, "动态模板格式无效"]);
+  }
+}
+const contextual = new Set(locales.contextualTemplates ?? []);
+const staticBySource = new Map();
+for (const [name, target] of Object.entries(locales.textTemplates)) {
+  const source = literals.get(name);
+  if (typeof source !== "string") continue;
+  if (!staticBySource.has(source)) staticBySource.set(source, []);
+  staticBySource.get(source).push([name, target]);
+}
+for (const [source, list] of staticBySource) {
+  if (list.length < 2) continue;
+  const targets = new Set(list.map(([, target]) => target));
+  if (targets.size > 1) {
+    for (const [name] of list) {
+      if (!contextual.has(name)) incompatible.push([name, "同文多义缺少上下文声明"]);
+    }
+  }
+}
+for (const [key, argTypes] of Object.entries(locales.templateArguments ?? {})) {
+  const isStatic = Object.hasOwn(locales.textTemplates, key);
+  const isSource = Object.hasOwn(locales.sourceTemplates ?? {}, key);
+  const isDynamic = Object.hasOwn(locales.dynamicTemplates ?? {}, key);
+  if (!isStatic && !isSource && !isDynamic) { incompatible.push([key, "未知模板参数声明"]); continue; }
+  if (!Array.isArray(argTypes) || !argTypes.length) { incompatible.push([key, "参数类型列表无效"]); continue; }
+  const unknown = argTypes.filter(type => !KNOWN_ARG_TYPES.has(type));
+  if (unknown.length) incompatible.push([key, "未知参数类型:" + unknown.join(",")]);
+  if (isStatic || isSource) {
+    const source = isStatic ? literals.get(key) : key;
+    if (typeof source === "string") {
+      const indices = [...slotCounts(source).keys()].map(s => Number(s.slice(1, -1)));
+      const maxIndex = indices.length ? Math.max(...indices) : -1;
+      if (argTypes.length !== maxIndex + 1) incompatible.push([key, "参数槽数量不匹配"]);
+    }
+  }
+}
 const withoutStatic = [...literals].filter(([name,value]) => (markup(value) || slots(value)) && !Object.hasOwn(locales.textTemplates,name)).map(([name])=>name);
 const withoutDynamic = [...functions].filter(name=>!Object.hasOwn(locales.dynamicTemplates,name));
-const interfaces = Object.fromEntries(["convertHtml","makeHTMLTextColor","CommonMiniPopup","OneLineMessageListParameter",
-  "FilterDialogFactory","SortDialogFactory","createInputForm","SetMasterData","setLoginMasterData"].map(name =>
+const interfaces = Object.fromEntries(["convertHtml","makeHTMLTextColor","CommonMiniPopup","ItemMiniPopup","OneLineMessageListParameter",
+  "FilterDialogFactory","SortDialogFactory","createInputForm","SetMasterData","setLoginMasterData",
+  "SceneEquipmentEvolutionDialog","SceneNumberChangeDialogItemExchange","setNormalExchangeDialog","MasterEquipExclusiveValue",
+  "exchangeNumberOfTimesLimitedString","BreedLayer"].map(name =>
   [name,(js.match(new RegExp("\\['" + name + "'\\]","gu")) ?? []).length]));
 console.log(JSON.stringify({
   sha256:createHash("sha256").update(bytes).digest("hex"),
   bytes:bytes.length, staticTextKeys:literals.size, textFunctions:functions.size,
-  supportedStatic:Object.keys(locales.textTemplates).length - incompatible.length,
+  supportedStatic:Object.keys(locales.textTemplates).length - incompatible.filter(([k]) => Object.hasOwn(locales.textTemplates, k)).length,
+  supportedSource:Object.keys(locales.sourceTemplates ?? {}).length,
   supportedDynamic:Object.keys(locales.dynamicTemplates).filter(name=>functions.has(name)).length,
+  typedTemplates:Object.keys(locales.templateArguments ?? {}).length,
+  contextualTemplates:contextual.size,
   staticHtmlOrTemplateKeysWithoutOverride:withoutStatic.length, dynamicKeysWithoutOverride:withoutDynamic.length,
   incompatible, interfaces,
 },null,2));

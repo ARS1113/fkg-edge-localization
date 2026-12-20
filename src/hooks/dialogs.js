@@ -828,13 +828,18 @@
       if (label?.getChildByName?.("fkg-exchange-confirmation-text")) return;
       const keepNativeRows = [
         scenes?.SceneNumberChangeDialogStageOpen,
+        scenes?.SceneDialogNumberChangeRefineNormal,
+        scenes?.SceneNumberChangeDialogCharaStorageSell,
+        scenes?.SceneNumberChangeDialogEquipmentMaterialSale,
+        scenes?.SceneDialogNumberChangeRaidPoint,
         scenes?.SceneDialogSynthesisMaterialSelect,
         scenes?.SceneDialogEquipmentSynthesisMaterialSelect,
         scenes?.SceneDialogFlowerMemorySynthesisMaterialSelect,
       ].some((type) => type && dialog instanceof type);
-      if (label?.textStyles && keepNativeRows) {
-        // Keep the native 24px row advance, including the space for the quantity controls.
-        ns.ensureMeta(label).confirmationLineHeight = 24;
+      const equipmentRefine = scenes?.SceneDialogNumberChangeRefineKizuna && dialog instanceof scenes.SceneDialogNumberChangeRefineKizuna;
+      if (label?.textStyles && (keepNativeRows || equipmentRefine)) {
+        // Equipment refining uses smaller text above the quantity input and +8 checkbox.
+        ns.ensureMeta(label).confirmationLineHeight = equipmentRefine ? 18 : 24;
         label.dirty = true;
       }
       if (frame && label && ns.api.fitConfirmationText(label,
@@ -942,13 +947,7 @@
       const iconSize = this.constructor?.ITEM_ICON_SIZE || 94;
       if (isInsect) {
         ns.api.markScopedText(field,
-          (source) => ns.state.catalog?.ui.scopedEntries?.insectBookName?.[source] ?? ns.api.transform(source),
-          undefined, undefined, undefined,
-          (source, output) => {
-            const entries = ns.state.catalog?.ui.scopedEntries?.insectBookName;
-            return entries && Object.hasOwn(entries, source) ?
-              ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
-          });
+          (source) => ns.state.catalog?.ui.scopedEntries?.insectBookName?.[source] ?? ns.api.transform(source));
       }
       field.scale?.set?.(1, 1);
       field.updateText?.(false);

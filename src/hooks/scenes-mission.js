@@ -28,7 +28,7 @@
       ns.state.catalog.character.nameLabels.get(key) ?? ns.state.catalog.character.normalizedEntries.get(key) ??
       (requireItemEntry ? undefined : ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key));
     if (typeof output === "string" && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output)) {
-      return { output, localized: output !== source || ns.api.isChineseDisplay(output) };
+      return { output, localized: output !== source };
     }
     return unchanged;
   }

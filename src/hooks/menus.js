@@ -37,13 +37,23 @@
     return measured.height;
   }
 
+  function localizeCaption(field, width) {
+    // Keep native metrics and the original TextStyle for the layout pass.
+    const style = ns.api.useChineseFont(field.style.clone());
+    if (width > 0) fitMenuText(field.text, style, width);
+    if (style.fontSize !== field.style.fontSize) field.style.fontSize = style.fontSize;
+    ns.ensureMeta(field).menuCaption = field.text;
+    field.dirty = true;
+  }
+
   function menuCaption(textUtil, label, size = textUtil.sortButtonSize) {
-    const style = styleMenuText(textUtil.getDefalutTextStyle(18));
+    const style = textUtil.getDefalutTextStyle(18);
     style.stroke = 0x000002;
     style.strokeThickness = 2;
-    fitMenuText(label, style, size.x - 12);
+
     const caption = new window.PIXI.Text(label, style);
     textUtil.textCentering(caption, size);
+    localizeCaption(caption, size.x);
     return caption;
   }
 
@@ -58,7 +68,15 @@
       dialog.addSortButton = function (texture, id, row, text) {
         const label = text ? labels.sortLabels?.[text.text] :
           labels.sort?.[sortIds?.[id]] ?? labels.sortTextures?.[texture];
-        if (typeof label !== "string") return addButton.call(this, texture, id, row, text);
+        if (typeof label !== "string" || label === text?.text) {
+          if (text && label === text.text) ns.api.protectText(text);
+          return addButton.call(this, texture, id, row, text);
+        }
+        if (text) {
+          text.text = label;
+          localizeCaption(text, textUtil.sortButtonSize.x);
+          return addButton.call(this, texture, id, row, text);
+        }
         return addButton.call(this, "sort/sort_off.png", id, row, menuCaption(textUtil, label));
       };
     });
@@ -71,7 +89,8 @@
         const result = addTitle.call(this, texture, group, typeof label === "string" ? label : text);
         if (typeof label === "string") {
           const title = this._filterContainer[group]?.children.find((child) => child instanceof pixi.Text);
-          if (title) styleMenuText(title.style);
+          if (title && label === text) ns.api.protectText(title);
+          else if (title) localizeCaption(title);
         }
         return result;
       };
@@ -85,18 +104,19 @@
         const result = addButton.call(this, imageLabel ? skin[1] + "off.png" : texture, group, row, id, column, label);
         const button = this._filterButtonLists[group][row].at(-1);
         const captions = button.nowLayer.children.filter((child) => child instanceof pixi.Text);
-        const center = this.FILTER_BUTTON_H / 2;
-        const heights = captions.map((caption) => {
-          styleMenuText(caption.style);
-          caption.y = center;
-          // The game places each caption halfway across its usable button area.
-          return fitMenuText(caption.text, caption.style, caption.x * 2 - 16);
-        });
-        if (captions.length === 2) {
+        for (const caption of captions) {
+          if (label === message) ns.api.protectText(caption);
+          else localizeCaption(caption, caption.x * 2);
+        }
+        if (label !== message && captions.length === 2) {
           const [first, second] = captions;
-          const gap = 2;
-          first.y -= (heights[1] + gap) / 2;
-          second.y += (heights[0] + gap) / 2;
+          const top = first.style.fontSize / 2;
+          const bottom = second.style.fontSize / 2;
+          if (second.y - first.y < top + bottom || first.y < top || second.y + bottom > this.FILTER_BUTTON_H) {
+            const center = this.FILTER_BUTTON_H / 2;
+            first.y = center - bottom - 1;
+            second.y = center + top + 1;
+          }
         }
         return result;
       };
@@ -122,8 +142,8 @@
       const label = labels.entries?.[text] ?? ns.state.catalog?.ui.entries[text];
       if (typeof label !== "string") return create.call(this, text, size);
       const caption = create.call(this, label, size ?? textUtil.sortButtonSize);
-      styleMenuText(caption.style);
-      fitMenuText(label, caption.style, (size ?? textUtil.sortButtonSize).x - 12);
+      if (label === text) ns.api.protectText(caption);
+      else localizeCaption(caption, (size ?? textUtil.sortButtonSize).x);
       return caption;
     };
     ns.markPatched(friend, "installGeneralMenus");

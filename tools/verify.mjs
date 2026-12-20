@@ -1256,6 +1256,13 @@ const templateFixture = {
     + "{0}を{1}消費して{2}を {3} 増加しますか？<br><br>{4} {5} -> {6}<br>{7}所持数 {8} -> {9}</P></TEXTFORMAT>",
   STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE: '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont
     + "{0}を" + red + " {1} </font>個 合成に使用しますか？<br><br><br><br><br><br> {2} 所持数 　{3} -> " + red + "{4}</font></P></TEXTFORMAT>",
+  STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE_HTML5: '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont
+    + "{0}を" + red + " {1} </font>個 売却しますか？<br><br><br><br><br> {2} 所持数 　{3} -> " + red + "{4}</font></P></TEXTFORMAT>",
+  EQUIPMENT_REFINE_EXCHANGE_WARNING_MATERIAL: red + "※+8以上の装備が含まれています</font>",
+  EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE: layoutPrefix + plainFont.replace('SIZE="20"', 'SIZE="16"')
+    + "{0}を {1} 使用して、{2}を {3} 精製しますか？<br>{4}に精製した装備はうしなわれます<br>{5}"
+    + '<br><font size="14">※1度に大量の精製を行うと、完了まで時間がかかる場合があります    </font>'
+    + "<br><br><br><br><br>{6}所持数 {7} -> {8}</P></TEXTFORMAT>",
   GARDEN_SHOP_LAYER_INFORMATION: "購入する{0}を選択してください",
   GARDEN_SHOP_CONFIRM_MESSAGE: "{0}を購入しますか？",
   GARDEN_SHOP_COMPLETE_MESSAGE: "{0}の購入が完了しました",
@@ -1398,8 +1405,8 @@ for (const [name, displayedName, count, owned] of [
   ["未収録素材", "未収録素材", 99, 12000],
 ]) {
   const dialog = StringUtil.convertHtml(saleMessage(name, count, owned), textStyle());
-  assert.equal(dialog.text, `确定出售「${displayedName}」<style_0> ${count} </style_0> 个吗？\n\n\n ` +
-    `${displayedName}持有数量 ${owned} → <style_1>${owned - count}</style_1>`);
+  assert.equal(dialog.text, `确定出售${displayedName}<style_0> ${count} </style_0>个吗？\n\n\n\n\n ` +
+    `${displayedName} 持有量　${owned} → <style_1>${owned - count}</style_1>`);
   assert.equal(dialog.styles.default.fontFamily, ns.api.chineseFont);
   assert.equal(dialog.styles.style_0.fill, "#ff0000");
   assert.equal(dialog.styles.style_1.fill, "#ff0000");
@@ -1491,7 +1498,7 @@ assert.equal(context.root.TEXT.FRIEND_REQUEST_ERROR_REQUESTED(exactUserValue),"�
 
 const substitute = (id, ...args) => StringUtil.substitute(templateFixture[id], ...args);
 assert.equal(substitute("DESIGNATED_NUM_TURNING_CARD_TEXT", "ゲームコイン", 100, 2, "ゲームコイン", "2,000", "1,900"),
-  "要消耗 100 个「游戏币」，\n翻开 2 张卡片吗？\n游戏币 持有量 2,000 → 1,900");
+  "消耗游戏币100个\n翻开2张卡片吗？\n游戏币持有量 2,000 → 1,900");
 for (const [duration, localized] of [["02時間00分00秒", "02小时00分00秒"], ["00時間07分09秒", "00小时07分09秒"]]) {
   assert.equal(templateFixture.ENCOUNT_RAID_BOSS(90, "シハツクリサリス", "2,237,236", "2,237,236", duration),
     `Lv 90 始发之蛹\nHP 2,237,236 / 2,237,236\n距离突袭首领逃走还剩 ${localized}\n现在前往讨伐突袭首领吗？`);
@@ -1541,18 +1548,18 @@ assert.equal(ns.api.translateWhaleText("クジラ艇の防御力が10%、防御�
 assert.equal(ns.api.translateWhaleText("※他アビリティとの組み合わせで軽減率は最大+20%まで上昇"),
   "※与其他能力叠加时，减伤率增幅上限为+20%。");
 const stored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9);
-assert.match(stored, /要用「华灵石」/u);
+assert.match(stored, /要使用华灵石/u);
 assert.equal((stored.match(/<br>/gu) ?? []).length, 6);
 const protectedItem = "スゴウデ庭師への依頼状";
 ns.api.otherEntityText.add(protectedItem);
-assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", protectedItem, 1, protectedItem, 10, 9), /「スゴウデ庭師への依頼状」/u);
+assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", protectedItem, 1, protectedItem, 10, 9), /要使用スゴウデ庭師への依頼状</u);
 ns.api.otherEntityText.delete(protectedItem);
 ns.api.otherEntityText.add(flowerGem);
 assert.match(StringUtil.substitute(" " + templateFixture.SHOP_POSSESSIONS_DIALOG,
   flowerGem, red + "3</font>", "装備所持枠", 5, "装備所持枠", 200, 205, flowerGem, 19, 16), /要消耗华灵石/u);
 ns.api.otherEntityText.delete(flowerGem);
 ns.api.untranslatedSkinText.add(ns.api.skinTextKey(flowerGem));
-assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /「華霊石」/u);
+assert.match(substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", flowerGem, 1, flowerGem, 10, 9), /要使用華霊石</u);
 ns.api.untranslatedSkinText.delete(ns.api.skinTextKey(flowerGem));
 assert.deepEqual(
   [...ns.api.splitRichMessageRows("<default> 　\n要消耗华灵石 </default><style_0>100</style_0><default> 个</default>")],
@@ -1568,8 +1575,8 @@ assert.equal(ns.api.isTemplateOutput(bet), true);
 assert.equal(StringUtil.convertHtml(bet, textStyle()).styles.default.fontFamily, ns.api.chineseFont);
 const capacity = StringUtil.substitute(" " + templateFixture.SHOP_POSSESSIONS_DIALOG,
   flowerGem, wanted, "装備所持枠", 5, "装備所持枠", 200, 205, flowerGem, 19, 16);
-assert.match(capacity, /^ <FONT.*要消耗华灵石 .*扩充装备容量 5 格/u);
-assert.match(capacity, /装备容量 200 → 205<br>华灵石 持有量 19 → 16/u);
+assert.match(capacity, /^ <FONT.*要消耗华灵石.*扩充装备容量 5 格/u);
+assert.match(capacity, /装备容量 200 → 205<br>华灵石持有量 19 → 16/u);
 
 // Favorability dialogs: gift item args, concatenated date-scene notice, love-meter reward, and voice reward list.
 const giftItems = ["咲花のハート", "誓いのハート", "誓いの指輪", "誓いの指輪(祝福)"];
@@ -1744,14 +1751,14 @@ const summonRaid = (item, cost, owned) => templateFixture.EVENT_PAGE_CONFIRM_SUM
 ns.api.otherEntityText.add(raidTicket);
 const raidSource = summonRaid(raidTicket, 35, 117);
 const raidMessage = StringUtil.convertHtml(raidSource, textStyle());
-assert.equal(ns.api.stripTags(raidMessage.text), "消耗大型害虫通缉令 × 35，\n要召唤突袭首领吗？\n大型害虫通缉令 持有量 117 → 82");
+assert.equal(ns.api.stripTags(raidMessage.text), "消耗大型害虫通缉令 35\n要召唤突袭首领吗？\n大型害虫通缉令　持有量 117 → 82");
 assert.equal(raidMessage.styles.default.fontFamily, ns.api.chineseFont);
 assert.equal(raidMessage.styles.style_0.fill, "#FF0000");
 assert.equal(raidMessage.styles.style_1.fill, "#FF0000");
 ns.api.otherEntityText.delete(raidTicket);
 const unknownRaidItem = "未収録の素材";
 assert.equal(ns.api.stripTags(ns.api.translateRichSource(summonRaid(unknownRaidItem, 40, 12))),
-  "消耗未収録の素材 × 40，\n要召唤突袭首领吗？\n未収録の素材 持有量 12 → -28");
+  "消耗未収録の素材 40\n要召唤突袭首领吗？\n未収録の素材　持有量 12 → -28");
 
 const box = templateFixture.BOX_GACHA_NOTICE_MESSAGE_75(gardener);
 assert.match(box, /10 种普通奖池.*1 种可无限重置/u);
@@ -1778,11 +1785,11 @@ const redCount = '<FONT SIZE="20" LETTERSPACING="0" KERNING="0"  COLOR="#ff0000"
 const summon = '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont + "「華霊石」を「" + redCount + "4</FONT>」消費して<br>"
   + "進化・開花を召喚しますか？<br><br><br><br>「華霊石」所持数 10 -> " + redCount + "6</FONT><br><br>" + goldSuffix;
 const localSummon = ns.api.translateRichSource(summon);
-assert(localSummon.includes("消耗 " + redCount + "4</FONT> 个「华灵石」，<br>召唤「"));
+assert(localSummon.includes("消耗「华灵石」「" + redCount + "4</FONT>」<br>召唤"));
 assert(localSummon.includes("「华灵石」持有量 10 → " + redCount + "6</FONT>"));
 assert(ns.api.sameTags(summon, localSummon));
 const noMaterial = "選択できる素材がありません\n<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>";
-assert.match(ns.api.translateRichSource(noMaterial), /^没有可选素材。\n<font color='0xFF0000'>原因：连 1 个可选素材都没有。/u);
+assert.match(ns.api.translateRichSource(noMaterial), /^没有可选素材\n<font color='0xFF0000'>原因：连 1 个可选素材都没有/u);
 assert.equal(
   ns.api.translateRichSource("選択できる素材がありません\n<font color='0xFF0000'>原因：これ以上レベルが上がりません</font>"),
   "没有材料可供选择\n<font color='0xFF0000'>原因：等级已达上限</font>"
@@ -1804,7 +1811,7 @@ const refine = layoutPrefix + plainFont.replace('SIZE="20"', 'SIZE="16"')
   + '<br><font size="14">※1度に大量の精製を行うと、完了まで時間がかかる場合があります    </font>'
   + "<br><br><br><br><br>華霊石所持数 12 -> " + red + "8</font></P></TEXTFORMAT>";
 const localizedRefine = ns.api.translateRichSource(refine);
-assert.match(localizedRefine, /<font color='#ff0000'>※所选素材中含有强化至 \+8 或更高的装备。<\/font>/u);
+assert.match(localizedRefine, /<font color='#ff0000'>※所选素材中含有强化至 \+8 或更高的装备<\/font>/u);
 assert(ns.api.sameTags(refine, localizedRefine));
 
 const master = new MasterData();
@@ -1815,6 +1822,37 @@ assert.equal(ns.state.skinReady,false);
 master.setLoginMasterData();
 assert.equal(ns.state.skinReady,true);
 assert.equal(ns.api.translateBattleSkillDescription("無効化"),"无效化");
+
+// The same item should not acquire a different name in the reward tooltip.
+for (const [jp, cn] of [["しゃけ", "鲑鱼"], ["豚さん", "小猪"], ["花騎士の円卓", "花骑士圆桌"]]) {
+  assert.equal(ns.api.getItemTranslation(jp), cn);
+  assert.equal(ns.api.translateGameRewardName(context.root, jp), cn);
+  assert.equal(ns.api.transform(jp, false, false, false, "original"), jp);
+}
+{
+  const field = { nativeName: true };
+  assert.equal(ns.api.translateBattleSkillField("Trance Stigma", field), "Trance Stigma");
+  assert.equal(ns.api.translateBattleSkillField("Open the Wildcard！ Lv.5/5 発動率30%", field),
+    "Open the Wildcard！ Lv.5/5 发动率 30%");
+  const originalSkills = data.MasterBattleSkillDataList;
+  const originalCharacters = data.MasterCharacterList;
+  const whale = { MasterCharacterID: { value: 700000 }, Nickname: "斬撃型クジラ艇", BattleSkillID: 3000 };
+  const other = { MasterCharacterID: { value: 999998 }, Nickname: "未収録", BattleSkillID: 9988 };
+  try {
+    data.MasterBattleSkillDataList = { Get: () => ({ strName: "クジラスラッシュ" }) };
+    data.MasterCharacterList = { DataList: [whale] };
+    ns.api.refreshMasterData(context.root);
+    assert.equal(ns.api.translateBattleSkillField("クジラスラッシュ", field), "鲸刃斩");
+    assert.equal(ns.api.transform("クジラスラッシュ"), "クジラスラッシュ");
+    data.MasterCharacterList = { DataList: [whale, other] };
+    ns.api.refreshMasterData(context.root);
+    assert.equal(ns.api.translateBattleSkillField("クジラスラッシュ", field), undefined);
+  } finally {
+    data.MasterCharacterList = originalCharacters;
+    data.MasterBattleSkillDataList = originalSkills;
+    ns.api.refreshMasterData(context.root);
+  }
+}
 
 function nativeHalfWidthLength(text) {
   return [...text].reduce((length, char) => {
@@ -1873,6 +1911,10 @@ const skillGame = {
     components:{knight_detail_ref:components,knight_skill_mouse_over:components},
   },
 };
+const nativeDetailResize = KnightDetail.prototype.setResizeSkillName;
+const nativePopupSet = KnightSkillPopUp.prototype.setText;
+const referenceDetail = new KnightDetail();
+const referencePopup = new KnightSkillPopUp();
 ns.api.installLayouter(skillGame);
 ns.api.installBattleSkillText(skillGame);
 const detail = new KnightDetail();
@@ -1883,10 +1925,14 @@ for (const [source,expected,size] of [
   ["氷術・ネレイスドルフィン","冰术·海仙女之海豚",15],
   ["テスト用の長い技名",extraLongLocal,11],
   ["オータムナイトアート","秋夜艺术",15],
-  ["未翻訳のとても長いテスト用技名","未翻訳のとても長いテスト用技名",10],
+  ["未翻訳のとても長いテスト用技名","未翻訳のとても長いテスト用技名"],
+  ["DUGS！","DUGS！"],
   ["テスト用の長い技名",extraLongLocal,11],
   ["氷術・ネレイスドルフィン","冰术·海仙女之海豚",15],
 ]) {
+  referenceDetail.layouter.title.text = source;
+  nativeDetailResize.call(referenceDetail, "SkillsName");
+  nativePopupSet.call(referencePopup, "SkillsName", source);
   detail.getText("SkillsName").text = source;
   detail.setResizeSkillName("SkillsName");
   popup.setText("SkillsName",source);
@@ -1895,6 +1941,13 @@ for (const [source,expected,size] of [
     const rate = layout.getText("SkillsRate");
     assert.equal(title.updateText(false),expected);
     assert.equal(title.text,source);
+    if (source === expected) {
+      const native = layout === detail.layouter ? referenceDetail.layouter.title : referencePopup._layouter.title;
+      assert.deepEqual([title.style.fontSize, title.y, title.scale.x], [native.style.fontSize, native.y, native.scale.x]);
+      assert.equal(title.drawnStyle.fontFamily, native.style.fontFamily);
+      assert.equal(title.drawnStyle.fontSize, native.style.fontSize);
+      continue;
+    }
     assert.equal(title.style.fontSize,size);
     assert.equal(title.drawnStyle.fontSize,size);
     assert.equal(title.y,6+15-size);
@@ -1932,6 +1985,48 @@ for (const [source,expected,size] of [
     for (let i = 0; i < 6; i++) assert.deepEqual(preview(source), initial);
     assert.deepEqual(preview("オータムナイトアート"), ["秋夜艺术", 15, shared.rate.y, 1]);
     assert.deepEqual(preview(source), initial);
+  }
+}
+// The battle panel expands after its setter. A translated title must use the current width.
+{
+  class TestPanel {
+    static SKILL_PANEL_DEFAULT_SIZE = 420;
+    static TEXT_WIDTH_ADJUSTMENT = 40;
+    _panel = { width: 420, height: 36 };
+    _textNode = new PixiText("", { ...textStyle(), fontSize: 28, lineHeight: 36, textBaseline: "middle", trim: true });
+    set skillName(value) { this._textNode.text = value; }
+  }
+  ns.api.installBattleSkillText({ scenedata: { SceneBattle: { SkillNamePanel: TestPanel } } });
+  const panel = new TestPanel();
+  const field = panel._textNode;
+  panel.skillName = "テスト用の長い技名";
+  panel._panel.width = 540;
+  assert.equal(field.updateText(false), extraLongLocal);
+  assert.equal(field.drawnStyle.fontSize, 28);
+  assert.equal(field.drawnStyle.trim, true);
+  assert.equal(field.drawnStyle.lineHeight, 36);
+  assert.equal(field.drawnStyle.textBaseline, "middle");
+  panel._panel.width = 420;
+  field.updateText(false);
+  assert(metric.measureText(extraLongLocal, field.drawnStyle).maxLineWidth <= 380);
+  for (const name of ["DUGS！", "未収録のスキル"]) {
+    panel.skillName = name;
+    assert.equal(field.updateText(false), name);
+    assert.equal(field.drawnStyle, field.style);
+  }
+  for (const whale of [false, true]) {
+    const label = new PixiText("テスト用の長い技名", { ...textStyle(), fontSize: 14, lineHeight: 18, textBaseline: "middle" });
+    const bounds = [whale ? 112 : 590, 21, true];
+    const meta = ns.ensureMeta(label);
+    meta.skill = { nativeName: true, bounds };
+    if (whale) meta.whaleBounds = bounds;
+    assert.equal(label.updateText(false), extraLongLocal);
+    assert.equal(label.drawnStyle.lineHeight, 18);
+    assert.equal(label.drawnStyle.textBaseline, "middle");
+    assert(metric.measureText(extraLongLocal, label.drawnStyle).maxLineWidth <= bounds[0]);
+    label.text = "DUGS！";
+    label.updateText(false);
+    assert.equal(label.drawnStyle, label.style);
   }
 }
 delete ns.state.catalog.character.entries["テスト用の長い技名"];
@@ -2350,18 +2445,70 @@ const worldResult=CommonMiniPopup.create({_layoutName:"dialog_world_search_resul
 const worldDiamond="最高級ダイアモンド";
 const worldGiftDescription="キャラクターに贈ることで「好感度」を上昇することができます";
 const worldUnknownEquip="未収録の探索装備";
+const worldItems = new Map([
+  [1, { strName: worldDiamond, Description: worldGiftDescription }],
+  [2, { strName: worldUnknownEquip, Description: worldGiftDescription }],
+  [3, { strName: "献身的な愛の耳飾り", Description: "※ヘリオトロープのみ装備可" }],
+  [4, { strName: worldDiamond, Description: worldGiftDescription, MasterEquipExclusiveValue: [999991] }],
+]);
+class SearchPreview {
+  itemPopup = worldPreview;
+  itemList = { eventIconMouseOver: { dispatch: e => this.itemPopup.setContent(e.source) } };
+  setPopupEvent() {}
+}
+class SearchResult {
+  itemPopup = worldResult;
+  itemIconList = [];
+  onMouseOverEvent(e) { this.itemPopup.setContent(e.source); }
+}
+class PackDetail {
+  itemPopup = new CommonMiniPopup();
+  displayItemPopup(e) { this.itemPopup.setContent(e.source); }
+}
+ns.api.installPopups({
+  scenes: { SceneWorldSearchDialog: SearchPreview, SceneDialogWorldSearchResult: SearchResult,
+    SceneDialogItempackDetails: PackDetail },
+  masterdata: { MasterData: { Instance: { MasterItemList: { Get: id => worldItems.get(id) } } } },
+});
+const previewScene = new SearchPreview(), resultScene = new SearchResult(), packScene = new PackDetail();
+previewScene.setPopupEvent();
+const previewReward = (source, id) => previewScene.itemList.eventIconMouseOver.dispatch({
+  source, valueAny: { displayObject: { loadedMasterItemId: id } },
+});
+const resultReward = (source, id) => {
+  resultScene.itemIconList[0] = { loadedMasterItemId: id };
+  resultScene.onMouseOverEvent({ source, currentTarget: { name: "0" } });
+};
 for (const [popup, source, expected] of [
-  [worldPreview, worldDiamond+"  所持数:1913\n"+worldGiftDescription, "顶级钻石　持有量：1913\n赠送给角色可提升好感度。"],
-  [worldPreview, worldUnknownEquip+"  所持数:1,913\n"+worldGiftDescription, worldUnknownEquip+"　持有量：1,913\n"+worldGiftDescription],
+  [worldPreview, worldDiamond+"  所持数:1913\n"+worldGiftDescription, "顶级钻石  持有量:1913\n赠送给角色可提升好感度。"],
+  [worldPreview, worldUnknownEquip+"  所持数:1,913\n"+worldGiftDescription, worldUnknownEquip+"  持有量:1,913\n"+worldGiftDescription],
   [worldResult, worldDiamond+"\n"+worldGiftDescription, "顶级钻石\n赠送给角色可提升好感度。"],
   [worldResult, worldUnknownEquip+"\n"+worldGiftDescription, worldUnknownEquip+"\n"+worldGiftDescription],
   [worldPreview, "未収録の花騎士\n探索力：12,345 (国家ボーナス +6,789) ", "未収録の花騎士\n探索力：12,345（国家加成 +6,789）"],
   [worldResult, "献身的な愛の耳飾り\n※ヘリオトロープのみ装備可", "奉献之爱的耳饰\n※仅天芥菜可装备"],
   [mini, worldDiamond+"  所持数:1913\n"+worldGiftDescription, worldDiamond+"  所持数:1913\n赠送给角色可提升好感度。"],
 ]) {
-  popup.setContent(source);
+  const id = source.startsWith(worldDiamond) ? 1 : source.startsWith(worldUnknownEquip) ? 2 : 3;
+  if (popup === worldResult) resultReward(source, id);
+  else if (popup === worldPreview && source.includes("所持数")) previewReward(source, id);
+  else popup.setContent(source);
   assert.equal(popup.content.updateText(false),expected);
 }
+const diamondSource = worldDiamond + "\n" + worldGiftDescription;
+for (const id of [4, undefined, 2, 1, 4]) {
+  resultReward(diamondSource, id);
+  packScene.displayItemPopup({ source: diamondSource }, id);
+  for (const popup of [worldResult, packScene.itemPopup]) {
+    assert.equal(popup.content.updateText(false), id !== 4 ? "顶级钻石\n赠送给角色可提升好感度。" : diamondSource);
+  }
+}
+const ownedDiamond = worldDiamond + "  所持数:1\n" + worldGiftDescription;
+previewReward(ownedDiamond, 4);
+assert.equal(worldPreview.content.updateText(false), worldDiamond + "  持有量:1\n" + worldGiftDescription);
+worldPreview.setContent(ownedDiamond);
+assert.equal(worldPreview.content.updateText(false), "顶级钻石  持有量:1\n赠送给角色可提升好感度。");
+worldPreview.setContent("古代バナナ遺跡(霊獣 命、覚醒竜)");
+assert.equal(worldPreview.content.updateText(false), "古代香蕉遗迹（灵兽 命之安瓿、觉醒龙）");
 const [worldCharacterName, worldCharacterTranslation] = ns.state.catalog.character.nameLabels.entries().next().value;
 worldPreview.setContent(worldCharacterName+"\n探索力：12,345");
 assert.equal(worldPreview.content.updateText(false),worldCharacterTranslation+"\n探索力：12,345");
@@ -2936,6 +3083,52 @@ plainFairy.renderNow();
 assert.equal(plainFairy.minHeight,0);
 assert.equal(plainFairy.$textField.style.textBaseline,"alphabetic");
 
+
+// The game consumes the Japanese source for layout even after substitution.
+{
+  const text = {
+    EXCHANGE_MESSAGE_CONFIRM2: "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>",
+    EXCHANGE_MESSAGE_CONFIRM_CHARGE_MONEY: "<FONT SIZE=\"18\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"18\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>",
+    EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2: "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}交換しました<br>プレゼントボックスよりお受け取りください</P></TEXTFORMAT>",
+  };
+  const util = { substitute: (source, ...args) => source.replace(/\{(\d+)\}/gu, (_, i) => args[i]) };
+  ns.api.installRichItemMessages(util, text);
+  const count = n => red + n + "</font>";
+  for (const [jp, cn] of [
+    ["スタミナ50%回復蜜×4", "体力 50% 回复蜜×4"],
+    ["かちかちの毛玉×200", "坚硬的毛球×200"],
+    ["誓いを貴方と", "与你立誓"],
+    ["ヒャクニチソウ(不在の友を思う水着)", "百日菊(思念远友的泳装)"],
+    ["未登録を含む商品×27", "未登録を含む商品×27"],
+  ]) {
+    for (const template of [text.EXCHANGE_MESSAGE_CONFIRM2, " " + text.EXCHANGE_MESSAGE_CONFIRM_CHARGE_MONEY.replace("<br />", "")]) {
+      const native = util.substitute(template, "華霊石", count(200), jp, count(2), "華霊石", "300", count(100));
+      assert.ok(native.includes(jp + "を "));
+      const out = ns.api.translateRichSource(native.replace("<br />", ""));
+      assert.ok(out.includes("兑换" + cn + " " + count(2) + " 吗？"), out);
+      assert.ok(out.includes("持有量 300 → " + count(100)));
+      assert.ok(ns.api.sameTags(native.replace("<br />", ""), out));
+    }
+    const finish = util.substitute(text.EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2, jp, count(2));
+    assert.ok(ns.api.translateRichSource(finish).includes("已兑换" + cn + " " + count(2)));
+  }
+}
+
+// A dialog must still render from its argument slots without the old HTML patterns.
+{
+  const rules = catalog.ui.compiledItemRichPatterns;
+  const text = { GIFT_REFINE_COMPLETE_DIALOG_MESSAGE: "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を {1} 精製しました</P></TEXTFORMAT>" };
+  const util = { substitute: (source, ...args) => source.replace(/\{(\d+)\}/gu, (_, i) => args[i]) };
+  try {
+    catalog.ui.compiledItemRichPatterns = [];
+    ns.api.installRichItemMessages(util, text);
+    const native = util.substitute(text.GIFT_REFINE_COMPLETE_DIALOG_MESSAGE, "誓いを貴方と", "3");
+    assert.ok(native.includes("誓いを貴方とを 3 精製しました"));
+    assert.ok(ns.api.translateRichItemMessage(native).includes("已精炼与你立誓 3个"));
+  } finally {
+    catalog.ui.compiledItemRichPatterns = rules;
+  }
+}
 
 const swanFixture = {
   EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_REWARD_COMPLETE: "おめでとうございます！\nBETしたスワンボートが当たりました\n『{0}』を獲得しました！\n獲得した『{1}』を\nアイテムに交換しましょう！",
@@ -3646,15 +3839,45 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(ns.api.otherEntityText.has("指輪オキタエール(金)"), false);
     assert.equal(ns.api.otherEntityText.has("未収録素材"), true);
     assert.equal(ns.api.otherEntityText.has("未収録専用装備"), true);
+    for (const owners of [undefined, [], [NaN], ["", null, 0, -1, Infinity, 1.5]]) {
+      assert.equal(ns.api.untranslatedExclusiveEquipment({ MasterEquipExclusiveValue: owners }), false);
+    }
+    for (const owners of [[999999], [NaN, "999999"], [999999, 0, NaN]]) {
+      assert.equal(ns.api.untranslatedExclusiveEquipment({ MasterEquipExclusiveValue: owners }), true);
+    }
+    class EvolutionPreview {
+      setBase() {
+        const text = this._baseEquip.thisMasterItemData.MasterEquipDescription;
+        this.field.text = text.slice(0, text.indexOf("※"));
+      }
+    }
+    ns.api.installEquipmentStatusPanel({
+      consts: { components: { equip_evolution_item: { EquipText: "text", EquipName: "name" } } },
+      scenes: { SceneEquipmentEvolutionDialog: EvolutionPreview },
+    });
+    const preview = new EvolutionPreview();
+    preview.field = new PixiText("");
+    preview._beforeFlame = { getText: key => key === "text" ? preview.field : undefined };
+    const knownEffect = "[自身]スキルダメージ上昇：25%";
+    for (const [description, owner, expected] of [
+      [knownEffect, NaN, knownEffect],
+      [knownEffect, 999999, knownEffect.slice(0, -1)],
+      ["未登録効果", NaN, "未登録効"],
+      [knownEffect + "※注記", NaN, knownEffect],
+    ]) {
+      preview._baseEquip = { thisMasterItemData: { MasterEquipDescription: description, MasterEquipExclusiveValue: [owner] } };
+      preview.setBase();
+      assert.equal(preview.field.text, expected);
+    }
 
     const ampouleStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "霊獣 命のアンプルゥ・上", 1, "霊獣 命のアンプルゥ・上", 602, 601);
-    assert.match(ampouleStored, /要用「灵兽 命之安瓿·上」/u);
-    assert.match(ampouleStored, /灵兽 命之安瓿·上 持有量 602 → <font color='#ff0000'>601<\/font>/u);
+    assert.match(ampouleStored, /要使用灵兽 命之安瓿·上/u);
+    assert.match(ampouleStored, /灵兽 命之安瓿·上 持有量　602 → <font color='#ff0000'>601<\/font>/u);
     const equipMatStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "指輪オキタエール(金)", 2, "指輪オキタエール(金)", 10, 8);
-    assert.match(equipMatStored, /要用「戒指强化灵（金）」/u);
-    assert.match(equipMatStored, /戒指强化灵（金） 持有量 10 → <font color='#ff0000'>8<\/font>/u);
+    assert.match(equipMatStored, /要使用戒指强化灵（金）/u);
+    assert.match(equipMatStored, /戒指强化灵（金） 持有量　10 → <font color='#ff0000'>8<\/font>/u);
     const uncuratedStored = substitute("STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE", "未収録素材", 1, "未収録素材", 5, 4);
-    assert.match(uncuratedStored, /要用「未収録素材」/u);
+    assert.match(uncuratedStored, /要使用未収録素材/u);
 
     // SceneDialogSynthesisMaterialSelect: curated character translates Name1 + 「dressName」, uncurated keeps both original, and SkillLevel aligns with EquipmentSlot.
     class SynthMaterialDialog {
@@ -3700,11 +3923,11 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   unrelatedPlayer.updateText(false);
   assert.equal(unrelatedPlayer.drawnStyle.fontFamily, "migmix1M");
 
-  // Identical-spelling Chinese catalog entries use Noto Sans SC, while kana/dummy entries stay in original font.
+  // Unchanged catalog entries, kana and placeholders retain the original style.
   for (const sameChinese of ["属性", "打属性", "好感度", "特殊回避", "月光石", "追悼", "浴衣", "忘我幽谷"]) {
     const field = new PixiText(sameChinese);
     assert.equal(field.updateText(false), sameChinese);
-    assert.equal(field.drawnStyle.fontFamily, ns.api.chineseFont, sameChinese);
+    assert.equal(field.drawnStyle, field.style, sameChinese);
   }
   for (const nonChinese of ["あいうえおかきくけこ", "を", "あ行", "？？？", "未収録の説明"]) {
     const field = new PixiText(nonChinese);
@@ -3712,11 +3935,11 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(field.drawnStyle.fontFamily, "migmix1M", nonChinese);
   }
 
-  // AutoCenteringText uses Noto Sans SC for concatenated templates and identical-spelling entries.
+  // AutoCenteringText only switches fonts for translated templates.
   for (const sample of [seedShortage, "属性"]) {
     const autoField = new AutoCenteringText(sample);
     autoField.autoFitFontSize();
-    assert.equal(autoField.layoutFont, ns.api.chineseFont, sample);
+    assert.equal(autoField.layoutFont, sample === seedShortage ? ns.api.chineseFont : "migmix1M", sample);
   }
 
   // Shared style passed to convertHtml for multiple plain texts keeps Noto Sans SC for both.
@@ -3730,7 +3953,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(fieldA.drawnStyle.fontFamily, ns.api.chineseFont);
   assert.equal(fieldB.drawnStyle.fontFamily, ns.api.chineseFont);
 
-  // Battle stat identical-spelling entries ("特殊回避", "打属性") get Noto Sans SC.
+  // Battle stat identical-spelling entries ("特殊回避", "打属性") retain native fonts.
   class BattleStatIdentical {
     addAbilityText(_target, _id, _isBuff, _icon, label, prefix, suffix, _calc, attribute) {
       return StringUtil.convertHtml("   <font color='#00B0F0'>" + attribute + "</font>" + label +
@@ -3739,27 +3962,27 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   }
   ns.api.installBattleText({ scenedata: { SceneBattle: { StatusBattleDialogItem: BattleStatIdentical } } });
   const identicalStat = new BattleStatIdentical().addAbilityText({}, 1, true, 2, "特殊回避", "+", "", null, "打属性");
-  assert.equal(identicalStat.styles.default.fontFamily, ns.api.chineseFont);
-  assert.equal(identicalStat.styles.style_0.fontFamily, ns.api.chineseFont);
+  assert.equal(identicalStat.styles.default.fontFamily, "migmix1M");
+  assert.equal(identicalStat.styles.style_0.fontFamily, "migmix1M");
 
-  // Whale cruiser identical-spelling entries ("打属性", "第1章") report localized.
-  assert.equal(ns.api.translateWhaleTextDetailed("打属性").localized, true);
-  assert.equal(ns.api.translateWhaleTextDetailed("第1章").localized, true);
+  // Whale cruiser identical-spelling entries ("打属性", "第1章") remain native.
+  assert.equal(ns.api.translateWhaleTextDetailed("打属性").localized, false);
+  assert.equal(ns.api.translateWhaleTextDetailed("第1章").localized, false);
   assert.equal(ns.api.translateWhaleTextDetailed("未収録の説明").localized, false);
 
-  // World map identical-spelling location ("白百合街道") gets Noto Sans SC.
+  // World map identical-spelling location ("白百合街道") retains native fonts.
   const whiteLily = new MapLayer().addCenterAlignedText("白百合街道");
   whiteLily.updateText(false);
-  assert.equal(whiteLily.drawnStyle.fontFamily, ns.api.chineseFont);
+  assert.equal(whiteLily.drawnStyle.fontFamily, "migmix1M");
 
-  // Claim-all identical-spelling material reward ("月光石 × 10") gets Noto Sans SC.
+  // Claim-all identical-spelling material reward ("月光石 × 10") retains native fonts.
   data.MasterItemList.DataList.push({ strName: "月光石", ItemCategoryID: 7 });
   const identicalClaim = new ClaimAllDialog(["月光石 × 10"]);
   identicalClaim.initialList();
-  assert.equal(identicalClaim.list.rows[0].create(true).label.textStyles.default.fontFamily, ns.api.chineseFont);
+  assert.equal(identicalClaim.list.rows[0].create(true).label.textStyles.default.fontFamily, "migmix1M");
   data.MasterItemList.DataList.pop();
 
-  // PlayLogWindow with dynamic template output gets Noto Sans SC.
+  // PlayLogWindow with translated template output uses the Chinese font.
   const goldLog = templateFixture.STAGE_LOG_ADD_GOLD(50);
   const logField = new PixiText(goldLog + "\n");
   ns.api.markScopedText(logField, (text) => text.split("\n").map(ns.api.translateRichSource).join("\n"),
@@ -3767,20 +3990,585 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   logField.updateText(false);
   assert.equal(logField.drawnStyle.fontFamily, ns.api.chineseFont);
 
-  // CommonMiniPopup and DOM dialogs apply Noto Sans SC for concatenated templates and identical-spelling entries.
+  // CommonMiniPopup and DOM dialogs distinguish translated templates from unchanged entries.
   mini.setContent(seedShortage);
   mini.content.updateText(false);
   assert.equal(mini.content.drawnStyle.fontFamily, ns.api.chineseFont);
   mini.setContent("属性");
   mini.content.updateText(false);
-  assert.equal(mini.content.drawnStyle.fontFamily, ns.api.chineseFont);
+  assert.equal(mini.content.drawnStyle.fontFamily, "migmix1M");
 
   domDialog._overlayElement = null;
   domDialog.open(seedShortage, callback);
   assert.equal(domDialog._overlayElement.querySelector().style.fontFamily, ns.api.chineseFont);
-  assert.equal(modal.createInfotmationElement("url", "属性", callback).querySelector().style.fontFamily, ns.api.chineseFont);
+  assert.notEqual(modal.createInfotmationElement("url", "属性", callback).querySelector().style.fontFamily, ns.api.chineseFont);
   captionInput.setInputText(0, 0, 80, 20, callback, "無効化", "属性");
-  assert.equal(captionInput.spanElement.style.fontFamily, ns.api.chineseFont);
+  assert.notEqual(captionInput.spanElement.style.fontFamily, ns.api.chineseFont);
+}
+
+// Phase 3: ItemMiniPopup hover context, exclusive equipment protection, and scoped Tsutsuji aliases.
+{
+  const itemsById = new Map([
+    [2, { iMasterItemID: 2, strName: "華霊石", Description: "ガチャやスタミナ回復などで使用するアイテムです", ItemCategoryID: { description: "" } }],
+    [109937, { iMasterItemID: 109937, strName: "指輪オキタエール(銅)", Description: "未収録の強化説明", ItemCategoryID: { description: "" } }],
+    [234201, { iMasterItemID: 234201, strName: "ツツジ(新人)の技花", Description: "", ItemCategoryID: { description: "" } }],
+    [234202, { iMasterItemID: 234202, strName: "ツツジ(新人)の装花", Description: "", ItemCategoryID: { description: "" } }],
+    [360871, { iMasterItemID: 360871, strName: "無言の愛の耳飾り", Description: "", ItemCategoryID: { description: "キャラクターに装備できます" }, MasterEquipExclusiveValue: [999991] }],
+    [391728, { iMasterItemID: 391728, strName: "卒業証書の指輪", Description: "", ItemCategoryID: { description: "キャラクターに装備できます" }, MasterEquipExclusiveValue: [Number.NaN] }],
+    [999992, { iMasterItemID: 999992, strName: "未収録アイテム", Description: "キャラクターに装備できます", ItemCategoryID: { description: "" } }],
+  ]);
+  class MiniPopupFixture {
+    constructor() {
+      this._isLayoutComplete = true;
+      this._defaultHeight = 50;
+      this.content = new PixiText("");
+      this.window = { width: 100, height: 50 };
+    }
+    setContent(source) {
+      this.content.text = source;
+      this.content.updateText(false);
+      return source;
+    }
+  }
+  class ItemMiniPopupFixture {
+    constructor() {
+      this.itemPopup = new MiniPopupFixture();
+    }
+    onMouseOverEvent(event) {
+      const item = itemsById.get(Number(event?.currentTarget?.name));
+      if (!item) return;
+      const desc = item.Description || item.ItemCategoryID.description;
+      this.itemPopup.setContent(item.strName + "  所持数:" + (event.count ?? 0) + "\n" + desc);
+    }
+  }
+  class PresentBoxFixture {
+    onLayouterComplete() {
+      this._itemPopup = new MiniPopupFixture();
+      ns.ensureMeta(this._itemPopup).ownerLayout = "present_box";
+      this._listView = { eventIconMouseOver: { dispatch: event => this._itemPopup.setContent(event.source) } };
+    }
+  }
+  ns.api.installPopups({
+    scenes: { ScenePresentBox: PresentBoxFixture },
+    display: { ItemMiniPopup: ItemMiniPopupFixture },
+    scenedata: { CommonMiniPopup: MiniPopupFixture },
+    masterdata: { MasterData: { Instance: { MasterItemList: { Get: id => itemsById.get(id) } } } },
+    consts: { layouts: { present_box: "present_box" } },
+  });
+  const box = new PresentBoxFixture();
+  box.onLayouterComplete();
+  const source = ns.api.presentItemSource(itemsById.get(391728));
+  const show = id => box._listView.eventIconMouseOver.dispatch({
+    source, valueAny: { listParameter: { iconTextureMasterItemID: id } },
+  });
+  itemsById.set(999990, { ...itemsById.get(391728), MasterEquipExclusiveValue: [999991] });
+  ns.api.exclusivePresentSources.add(source);
+  try {
+    assert.equal(show(999990), source);
+    assert.equal(show(391728), "毕业证书戒指\n角色可装备。");
+    assert.equal(show(2), source);
+    assert.equal(box._itemPopup.setContent(source), source);
+    assert.equal(ns.getMeta(box._itemPopup).presentItemId, undefined);
+  } finally {
+    ns.api.exclusivePresentSources.delete(source);
+  }
+  const hover = new ItemMiniPopupFixture();
+  hover.onMouseOverEvent({ currentTarget: { name: "2" }, count: "13,800" });
+  assert.equal(hover.itemPopup.content.text, "华灵石  持有量:13,800\n用于扭蛋、体力恢复等。");
+  assert.equal(hover.itemPopup.content.drawnStyle.fontFamily, ns.api.chineseFont);
+  assert.equal(ns.api.rewardPopupTranslations.get(hover.itemPopup), undefined);
+
+  hover.onMouseOverEvent({ currentTarget: { name: "109937" }, count: "5" });
+  assert.equal(hover.itemPopup.content.text, "戒指强化灵（铜）  持有量:5\n未収録の強化説明");
+
+  hover.onMouseOverEvent({ currentTarget: { name: "391728" }, count: "0" });
+  assert.equal(hover.itemPopup.content.text, "毕业证书戒指  持有量:0\n角色可装备。");
+
+  // Untranslated exclusive equipment keeps both its original name and shared description.
+  hover.onMouseOverEvent({ currentTarget: { name: "360871" }, count: "1" });
+  assert.equal(hover.itemPopup.content.text, "無言の愛の耳飾り  持有量:1\nキャラクターに装備できます");
+
+  // Untranslated item also keeps its original name and shared description.
+  hover.onMouseOverEvent({ currentTarget: { name: "999992" }, count: "2" });
+  assert.equal(hover.itemPopup.content.text, "未収録アイテム  持有量:2\nキャラクターに装備できます");
+
+  // Switching back to a plain untranslated string restores the native font.
+  hover.itemPopup.setContent("未収録の単体テキスト");
+  assert.equal(hover.itemPopup.content.text, "未収録の単体テキスト");
+  assert.equal(hover.itemPopup.content.drawnStyle.fontFamily, "migmix1M");
+
+  // Scoped Tsutsuji reissue aliases only apply to confirmed IDs + master names.
+  const aliasText = {
+    EXCHANGE_MESSAGE_CONFIRM2: "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>",
+    EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2: "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}交換しました<br>プレゼントボックスよりお受け取りください</P></TEXTFORMAT>",
+  };
+  const aliasUtil = { substitute: (source, ...args) => source.replace(/\{(\d+)\}/gu, (_, i) => args[i]) };
+  class ExchangeFixture {
+    setNormalExchangeDialog(_dialog, data) {
+      return aliasUtil.substitute(aliasText.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + "10</font>", data.name, red + "1</font>", "華霊石", "20", red + "10</font>");
+    }
+    confirmationDialog(list) {
+      return aliasUtil.substitute(aliasText.EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2, list[0].name, red + "1</font>");
+    }
+  }
+  class QuantityDialogFixture {
+    constructor(data) { this._exchangeData = data; }
+    updateMessage(qty) {
+      return aliasUtil.substitute(aliasText.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + (10 * qty) + "</font>", this._exchangeData.name, red + qty + "</font>", "華霊石", "50", red + (50 - 10 * qty) + "</font>");
+    }
+  }
+  ns.api.installRichItemMessages(aliasUtil, aliasText, {
+    scenedata: { SceneExchange: { Exchange: ExchangeFixture } },
+    scenes: { SceneNumberChangeDialogItemExchange: QuantityDialogFixture },
+  });
+  const ex = new ExchangeFixture();
+  for (const [itemId, shortName, masterName, expectedCn] of [
+    [234201, "ツツジの技花", "ツツジ(新人)の技花", "杜鹃(新人)的技花"],
+    [234202, "ツツジの装花", "ツツジ(新人)の装花", "杜鹃(新人)的装花"],
+  ]) {
+    const row = { exchangeItemId: itemId, name: shortName, exchangeItemMasterData: { strName: masterName } };
+    const confirmNative = ex.setNormalExchangeDialog({}, row);
+    assert.equal(row.name, shortName);
+    assert.ok(ns.api.translateRichSource(confirmNative).includes("兑换" + expectedCn + " " + red + "1</font> 吗？"));
+    const qtyNative = new QuantityDialogFixture(row).updateMessage(3);
+    assert.ok(ns.api.translateRichSource(qtyNative).includes("兑换" + expectedCn + " " + red + "3</font> 吗？"));
+    const completeNative = ex.confirmationDialog([row]);
+    assert.ok(ns.api.translateRichSource(completeNative).includes("已兑换" + expectedCn + " " + red + "1</font>"));
+  }
+  // Same short name with a different ID or master name must NOT be mapped to (新人);
+  // it resolves to regular Tsutsuji ("杜鹃的技花"), never "杜鹃(新人)的技花".
+  for (const badRow of [
+    { exchangeItemId: 999201, name: "ツツジの技花", exchangeItemMasterData: { strName: "ツツジの技花" } },
+    { exchangeItemId: 234201, name: "ツツジの技花", exchangeItemMasterData: { strName: "ツツジ(クリスマス)の技花" } },
+  ]) {
+    const badConfirm = ex.setNormalExchangeDialog({}, badRow);
+    assert.ok(ns.api.translateRichSource(badConfirm).includes("兑换杜鹃的技花 "));
+    assert.ok(!ns.api.translateRichSource(badConfirm).includes("新人"));
+    const badComplete = ex.confirmationDialog([badRow]);
+    assert.ok(ns.api.translateRichSource(badComplete).includes("已兑换杜鹃的技花 "));
+    assert.ok(!ns.api.translateRichSource(badComplete).includes("新人"));
+  }
+  // Unlocalized character with ツツジ in name remains original.
+  assert.equal(ns.api.transform("シズ(ドウダンツツジ)の技花"), "シズ(ドウダンツツジ)の技花");
+  assert.equal(ns.api.transform("シズ(ドウダンツツジ)の装花"), "シズ(ドウダンツツジ)の装花");
+}
+
+// Phase 5 & 6: dynamic template parameter protection boundary, duplicate-source fallback,
+// rich colors, repeated/empty parameters, and newly covered live templates.
+{
+  const p5Text = {
+    EXCHANGE_FORMAT_COUNT: "あと{0}回",
+    BREED_NEXT_LEVEL_REWARD_COUNT: "あと{0}回",
+    USER_RETRY_ITEMPACK_PAYMENT_ITEM: "　{0}の購入処理が\n正常に終了していなかったため\n{0}の購入を反映しました",
+    USER_RESTORE_PAYMENT_ITEM_BUY: "華霊石（有償）{0}個の購入処理が\n正常に終了していなかったため\n華霊石（有償）{1}個の購入を反映しました",
+    USER_RESTORE_PAYMENT_ITEM_FREE: "華霊石（無償）{0}個の購入処理が\n正常に終了していなかったため\n華霊石（無償）{1}個の購入を反映しました",
+    MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT: "今月あと{0}回\n\n\n\n\n\n華霊石所持数<font color='#ff0000'> {1} </font> -> <font color='#ff0000'> {2} </font>",
+    RESTRICTIONS_COUNTRY_STAGE_TEXT: "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}所属</FONT><FONT COLOR=\"#ffffff\">の花騎士は</FONT><FONT COLOR=\"#ff4040\" >攻撃力UP</FONT>\n<FONT COLOR=\"#ffffff\">自分の編成内の人数分の</FONT><FONT COLOR=\"#40ff40\" >絆水晶</FONT><FONT COLOR=\"#ffffff\">獲得！</FONT>",
+    NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT: stage => "※" + stage + "では強化霊マニュ100才、強化霊マニュ20才×2を獲得できます<br>",
+    NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT: stage => "※" + stage + "ではオキタエール(金)、オキタエール(銅)×2を獲得できます<br>",
+    MISSION_FINISH_MESSAGE_FRIEND: name => "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\">『" + name + "』の達成<br>おめでとうございます<br><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >戦友数の上限が1枠追加されました<br /></FONT>その他の報酬はプレゼントボックスよりお受け取りください</FONT></P></TEXTFORMAT>",
+    EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE: (item, cost, owned, target) => item + "を" + cost + "消費して\n" + target + "を召喚しますか？\n" + item + "　所持数 " + owned + " -> " + (owned - cost),
+    EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE: (item, cost, owned, target) =>
+      "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\"LETTERSPACING=\"0\" KERNING=\"0\"><font color='#FF0000'>このレイドボスはかなりの強敵です!!</font></FONT></P></TEXTFORMAT>"
+      + "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\"LETTERSPACING=\"0\" KERNING=\"0\"><font color='#392622'>"
+      + item + "を" + cost + "消費して\n" + target + "を召喚しますか？\n" + item + "　所持数 " + owned + " -> " + (owned - cost)
+      + "</font></FONT></P></TEXTFORMAT>",
+    NUMBER_CHANGE_RAID_POINT_SELECT_DIALOG: (have, use) => "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">レイドポイントを「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + use + "</FONT>」消費して<br>「宵闇の眷属」に挑戦しますか？<TEXTFORMAT LEADING=\"-9\"><br><br><br><br><br></font><TEXTFORMAT LEADING=\"12\">レイドポイント " + have + " -> <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + (have - use) + "</FONT><TEXTFORMAT LEADING=\"2\"><br><br>※1度の消費は6までとなります<br><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >※ポイント消費分の倍率の報酬を獲得することができます<br>※消費ポイントによって攻撃倍率は影響はしません</FONT></P></TEXTFORMAT>",
+    USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY: "華霊石を {0} 個消費してスタミナを {1} 回復します",
+    USE_STAMINA_RECOVER_ITEM_HALF_ITEM: "スタミナ回復蜜を {0} 個消費してスタミナを {1} 回復します",
+    SHOP_BREAKDOWN_MESSAGE: "（有償 {0}個+無償 {1}個）",
+    EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION: "{0},+1～+10の\nいずれかが{1}個必要です",
+    EQUIPMENT_REFINE_SIDE_MATERIAL_WARNING: "※精製が可能な装備品\n・LV1\n・ロックされていない\n・装備されていない",
+    CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100: "進化合成専用、\n{0}、★4以上で必要",
+    CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20: "進化合成専用、\n{0}、★5以下で必要",
+    CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5: "進化合成専用、\n{0}、★3以下で必要",
+    EXCHANGE_FORMAT_NEED_ITEM: "必要数:{0}",
+    EXCHANGE_FORMAT_TIME_LIMIT: "交換期限:{0}",
+    EXCHANGE_FORMAT_POSSESSION_POINT: "所持 {0}:{1}",
+    ITEM_AMOUNT: "所持数　{0}",
+    SUGOROKU_ITEM_COST: "1回 {0}消費",
+    NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT: "ナズポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！",
+    BREED_GARDEN_ITEM_TEXT: "{0}メンテナンス終了後に配布予定です。",
+    BOX_GACHA_REWARD_CAUTION_TEXT: "※内容確認画面を閉じた際にはラインナップ{0}が設定されます",
+    TURN_ITEM_NUM_TEXT: "{0}個",
+    LOGIN_BONUS_CONTINUE: "{0}団長様！\n{1}日継続ログインボーナスです♪",
+    KNIGHT_PARTY_AUTO_EDIT_MESSAGE: "{0}を変更しました\n総合力 {1}⇒{2}",
+  };
+  const p5Util = { substitute: (source, ...args) => source.replace(/\{(\d+)\}/gu, (_, i) => args[i] ?? "") };
+  function MockExchangeData(limit, used) { this._exchangeLimitCount = limit; this._exchangedCount = used; }
+  Object.defineProperty(MockExchangeData.prototype, "exchangeNumberOfTimesLimitedString", {
+    configurable: true,
+    enumerable: true,
+    get() { return p5Util.substitute(p5Text.EXCHANGE_FORMAT_COUNT, String(this._exchangeLimitCount - this._exchangedCount)); },
+  });
+  function MockBreedLayer() { this.last = ""; }
+  MockBreedLayer.prototype.update = function (n) { this.last = p5Util.substitute(p5Text.BREED_NEXT_LEVEL_REWARD_COUNT, String(n)); return this.last; };
+  ns.api.installTextTemplates({
+    TEXT: p5Text,
+    util: { StringUtil: p5Util },
+    scenedata: {
+      SceneExchange: { ExchangeData: MockExchangeData },
+      SceneEventPage: { BreedLayer: MockBreedLayer },
+    },
+  });
+
+  // Stage 10: isolated literal slot prevents string "1"/"2" from colliding with fixed 100才/20才×2.
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT(1), "※1可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT(2), "※2可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT("初級"), "※初級可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT("1"), "※1可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT("2"), "※2可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT(""), "※可获得强化灵玛纽100岁、强化灵玛纽20岁×2<br>");
+  assert.equal(p5Text.NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT("2"), "※2可获得装备强化灵（金）及装备强化灵（铜）×2<br>");
+
+  // Stage 10: duplicate-source "あと{0}回" requires explicit context; no-context stays original.
+  const countRaw = p5Util.substitute(p5Text.EXCHANGE_FORMAT_COUNT, "3");
+  assert.equal(countRaw, "あと3回");
+  assert.equal(ns.api.transform(countRaw), "剩余 3 次");
+  assert.equal(new MockExchangeData(5, 2).exchangeNumberOfTimesLimitedString, "还可兑换3次");
+  assert.equal(new MockBreedLayer().update(5), "还需5次");
+
+  // Stage 10: migrated 16 standard templates, typed arguments, protection & edge cases.
+  assert.equal(p5Util.substitute(p5Text.USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY, "   1", " 100"), "消耗    1 个华灵石，恢复  100 点体力");
+  assert.equal(p5Util.substitute(p5Text.USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY, "   0", "   0"), "消耗    0 个华灵石，恢复    0 点体力");
+  assert.equal(p5Util.substitute(p5Text.USE_STAMINA_RECOVER_ITEM_HALF_ITEM, "  2", " 120"), "消耗   2 个体力回复蜜，恢复  120 点体力");
+  assert.equal(p5Util.substitute(p5Text.SHOP_BREAKDOWN_MESSAGE, "500", "250"), "（付费 500个+免费 250个）");
+  assert.equal(p5Util.substitute(p5Text.SHOP_BREAKDOWN_MESSAGE, 0, 0), "（付费 0个+免费 0个）");
+  const eqSide = p5Util.substitute(p5Text.EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION, "力の指輪", "5");
+  assert.equal(eqSide, "力量戒指或其+1～+10\n任选一种需要5个");
+  assert.equal(ns.api.transform(eqSide), eqSide);
+  const eqSideWithWarn = ns.api.transform(eqSide + "\n\n" + p5Text.EQUIPMENT_REFINE_SIDE_MATERIAL_WARNING);
+  assert.equal(eqSideWithWarn, "力量戒指或其+1～+10\n任选一种需要5个\n\n※可精炼的装备需满足：\n・Lv.1\n・未锁定\n・未装备");
+  const uncuratedEquip = "未収録の専用耳飾り";
+  ns.api.otherEntityText.add(uncuratedEquip);
+  assert.equal(p5Util.substitute(p5Text.EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION, uncuratedEquip, "3"), "未収録の専用耳飾り或其+1～+10\n任选一种需要3个");
+  ns.api.otherEntityText.delete(uncuratedEquip);
+  assert.equal(p5Util.substitute(p5Text.CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100, "斬属性"), "进化合成专用，\n斩属性、★4以上需要");
+  assert.equal(p5Util.substitute(p5Text.CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20, "打属性"), "进化合成专用，\n打属性、★5以下需要");
+  assert.equal(p5Util.substitute(p5Text.CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5, "魔属性"), "进化合成专用，\n魔属性、★3以下需要");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_NEED_ITEM, "100"), "所需数量:100");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "無期限"), "兑换期限:无期限");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "2026/12/31 23:59:59まで"), "兑换期限:2026/12/31 23:59:59截止");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "12/31メンテナンスまで"), "兑换期限:截至12/31维护前");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, ""), "兑换期限:");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_POSSESSION_POINT, "生命の結晶", "1234"), "持有 生命结晶:1234");
+  assert.equal(p5Util.substitute(p5Text.ITEM_AMOUNT, "99"), "持有量　99");
+  assert.equal(p5Util.substitute(p5Text.ITEM_AMOUNT, 0), "持有量　0");
+  assert.equal(p5Util.substitute(p5Text.ITEM_AMOUNT, ""), "持有量　");
+  assert.equal(p5Util.substitute(p5Text.ITEM_AMOUNT, null), "持有量　null");
+  assert.equal(p5Util.substitute(p5Text.SUGOROKU_ITEM_COST, "20"), "1次消耗 20");
+  assert.equal(p5Util.substitute(p5Text.NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT, "1", "精霊の毛玉", "精霊の毛玉"), "荠菜扭蛋连续抽出1，\n特此送上「精灵毛球」！\n使用精灵毛球继续前进吧！");
+  assert.equal(p5Util.substitute(p5Text.NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT.replace("ナズポン", "パディポン"), "1", "精霊の毛玉", "精霊の毛玉"), "パディポン连续抽出1，\n特此送上「精灵毛球」！\n使用精灵毛球继续前进吧！");
+  assert.equal(p5Util.substitute(p5Text.BREED_GARDEN_ITEM_TEXT, "5/11"), "预计于5/11维护结束后发放。");
+  assert.equal(p5Util.substitute(p5Text.BOX_GACHA_REWARD_CAUTION_TEXT, "3"), "※关闭内容预览后，将设定为奖池3");
+  assert.equal(p5Util.substitute(p5Text.TURN_ITEM_NUM_TEXT, "50"), "50个");
+  assert.equal(p5Util.substitute("未知のテンプレート{0}", "華霊石"), "未知のテンプレート華霊石");
+  assert.equal(p5Util.substitute(p5Text.LOGIN_BONUS_CONTINUE, "団長{0}$&$1華霊石", "7"), "団長{0}$&$1華霊石团长！\n这是连续登录7天的奖励♪");
+  assert.equal(p5Util.substitute(p5Text.KNIGHT_PARTY_AUTO_EDIT_MESSAGE, "華霊石{1}$&隊", "10000", "20000"), "已更改華霊石{1}$&隊\n综合战力 10000⇒20000");
+
+  // Repeated parameter + empty parameter safety.
+  assert.equal(p5Util.substitute(p5Text.USER_RETRY_ITEMPACK_PAYMENT_ITEM, "初心者パック"), "购买新手礼包的处理未正常结束，\n已补发您购买的新手礼包。");
+  assert.equal(p5Util.substitute(p5Text.USER_RETRY_ITEMPACK_PAYMENT_ITEM, ""), "购买的处理未正常结束，\n已补发您购买的。");
+
+  // Newly covered live static templates.
+  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_BUY, "30", "30"), "购买付费华灵石30个的处理未正常结束，\n已补发您购买的付费华灵石30个。");
+  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_FREE, "10", "10"), "购买免费华灵石10个的处理未正常结束，\n已补发您购买的免费华灵石10个。");
+  const monthlyCount = p5Util.substitute(p5Text.MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT, "3", "100", "80");
+  assert.equal(monthlyCount, "本月剩余3次\n\n\n\n\n\n华灵石持有量<font color='#ff0000'> 100 </font> → <font color='#ff0000'> 80 </font>");
+  assert.ok(ns.api.sameTags(monthlyCount, p5Text.MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT));
+  const monthlyCombined = ns.api.translateRichSource("補充する累積日数を選択してください\r\n" + monthlyCount);
+  assert.ok(monthlyCombined.startsWith("请选择要补签的累计天数\n本月剩余3次"), monthlyCombined);
+  assert.ok(monthlyCombined.includes("<font color='#ff0000'> 100 </font> → <font color='#ff0000'> 80 </font>"), monthlyCombined);
+
+  const countryStage = p5Util.substitute(p5Text.RESTRICTIONS_COUNTRY_STAGE_TEXT, "ff6699", "ブロッサムヒル");
+  assert.equal(countryStage, "<FONT SIZE=\"18\" COLOR=\"#ff6699\" >茂盛之丘所属</FONT><FONT COLOR=\"#ffffff\">的花骑士</FONT><FONT COLOR=\"#ff4040\" >攻击力提升</FONT>\n<FONT COLOR=\"#ffffff\">可获得与己方编队内人数相同的</FONT><FONT COLOR=\"#40ff40\" >羁绊水晶</FONT><FONT COLOR=\"#ffffff\">！</FONT>");
+  assert.ok(ns.api.sameTags(countryStage, p5Text.RESTRICTIONS_COUNTRY_STAGE_TEXT.replace("{0}", "ff6699")));
+
+  // Newly covered & completed live dynamic templates.
+  const friendFinish = p5Text.MISSION_FINISH_MESSAGE_FRIEND("未収録ミッション");
+  assert.ok(friendFinish.includes("『未収録ミッション』已完成<br>恭喜<br>"), friendFinish);
+  assert.ok(friendFinish.includes("COLOR=\"#ff0000\" >战友人数上限已增加1个<br /></FONT>其他奖励请前往礼物箱领取"), friendFinish);
+  const friendFinishEmpty = p5Text.MISSION_FINISH_MESSAGE_FRIEND("");
+  assert.ok(friendFinishEmpty.includes("『』已完成<br>恭喜"), friendFinishEmpty);
+
+  const encounterConfirm = p5Text.EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE("華霊石", 2, 100, "レイドボス");
+  assert.equal(encounterConfirm, "消耗华灵石 2\n要召唤突袭首领吗？\n华灵石　持有量 100 → 98");
+  const highRankConfirm = p5Text.EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE("華霊石", 2, 100, "レイドボス");
+  assert.ok(highRankConfirm.includes("这个突袭首领非常强大！"), highRankConfirm);
+  assert.ok(highRankConfirm.includes("消耗华灵石 2\n要召唤突袭首领吗？\n华灵石　持有量 100 → 98"), highRankConfirm);
+
+  const raidPoint = p5Text.NUMBER_CHANGE_RAID_POINT_SELECT_DIALOG(6, 4);
+  assert.ok(raidPoint.includes("消耗突袭点数「<FONT"), raidPoint);
+  assert.ok(raidPoint.includes("突袭点数 6 → <FONT"), raidPoint);
+  assert.ok(raidPoint.includes("※1次最多消耗6点<br>"), raidPoint);
+  assert.ok(raidPoint.includes("※可获得与消耗点数相应倍率的奖励<br>※消耗点数不影响攻击倍率"), raidPoint);
+
+  // Combined MOVIE_WARNING entry.
+  const movieWarning = "ムービーを再生しますか？\n通信環境によっては読み込みに時間がかかる場合があります。\n※データ量があるため、Wi-Fi接続時に再生されることを推奨します";
+  assert.equal(ns.api.transform(movieWarning), "要播放影片吗？\n加载时间因网络环境而异。\n※数据量较大，建议连接 Wi-Fi 后播放。");
+
+  // Stage 11: World Flower Power formula strictness, trailing newline preservation, and head/tail entity protection.
+  assert.equal(
+    ns.api.transform("[自身]攻撃属性追加：知徳の力  攻:+0%  防:+0%\n[ブロッサムヒル]の花騎士が装備したときのみ[知徳の力]が発動する"),
+    "[自身]追加攻击属性：知德之力  攻:+0%  防:+0%\n仅由[茂盛之丘]的花骑士装备时发动[知德之力]"
+  );
+  assert.equal(
+    ns.api.transform("   [自身]攻撃属性追加：雪原の力  HP:+2%  攻撃力:+2%  防御力:+3%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n"),
+    "\u2002\u2002\u2002[自身]追加攻击属性：雪原之力  HP:+2%  攻击力:+2%  防御力:+3%\n仅由[冬之蔷薇]的花骑士装备时发动[雪原之力]\n"
+  );
+  assert.equal(
+    ns.api.transform("[自身]攻撃属性追加：風谷の力\nベルガモットバレー所属の花騎士が装備した時、\nHP+20%  攻撃力+5%  防御力+10%\n"),
+    "[自身]追加攻击属性：风谷之力\n由香柠檬谷的花骑士装备时，\nHP+20%  攻击力+5%  防御力+10%\n"
+  );
+  assert.equal(ns.api.transform("\u3000 [自身]攻撃属性追加：深い森の力"), "\u3000 [自身]追加攻击属性：深林之力");
+  const uncuratedEquipDesc = "戦闘中、自身の属性と同じパーティメンバーの攻撃力と防御力が2%上昇\n※未収録花騎士のみ装備可";
+  ns.api.otherEntityText.add(uncuratedEquipDesc);
+  const wfpBlock = "   [自身]攻撃属性追加：常夏の力  HP:+20%  攻撃力:+5%  防御力:+10%\n[バナナオーシャン]の花騎士が装備したときのみ[常夏の力]が発動する\n";
+  assert.equal(ns.api.transform(wfpBlock + uncuratedEquipDesc), wfpBlock + uncuratedEquipDesc);
+  assert.equal(ns.api.transform(uncuratedEquipDesc + "\n" + wfpBlock), uncuratedEquipDesc + "\n" + wfpBlock);
+  ns.api.otherEntityText.delete(uncuratedEquipDesc);
+  const ordinaryEnchantDesc = "[自身]ターン経過に応じ、攻撃力上昇:10%(10ターンで最大)";
+  ns.api.otherEntityText.add(ordinaryEnchantDesc);
+  const ordinaryWfpInput = "   [自身]攻撃属性追加：深い森の力  攻撃力:+1%  防御力:+1%\n[リリィウッド]の花騎士が装備したときのみ[深い森の力]が発動する\n" + ordinaryEnchantDesc;
+  const ordinaryWfpOut = ns.api.transform(ordinaryWfpInput);
+  assert.ok(ordinaryWfpOut.startsWith("\u2002\u2002\u2002[自身]追加攻击属性：深林之力  攻击力:+1%  防御力:+1%\n仅由[百合树]的花骑士装备时发动[深林之力]\n"), ordinaryWfpOut);
+  assert.ok(!ordinaryWfpOut.includes("ターン経過に応じ"), ordinaryWfpOut);
+  ns.api.otherEntityText.delete(ordinaryEnchantDesc);
+  for (const invalidPower of [
+    "   [自身]攻撃属性追加：雪原の力  魔力:+5%  防御力:+10%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n",
+    "   [自身]攻撃属性追加：雪原の力  防:+5%  攻:+10%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n",
+    "   [自身]攻撃属性追加：雪原の力  HP:+5%  HP:+10%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n",
+    "   [自身]攻撃属性追加：雪原の力  攻:+5%  防:+10%\n[リリィウッド]の花騎士が装備したときのみ[雪原の力]が発動する\n",
+    "   [自身]攻撃属性追加：未知の力  攻:+1%  防:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[未知の力]が発動する\n",
+    "イベント案内：[自身]攻撃属性追加：雪原の力  攻:+1%  防:+1%\n※詳細はヘルプをご確認ください",
+    "   [自身]攻撃属性追加：雪原の力  攻:+1%  防:+1%\n通常説明文テスト",
+    "[自身]攻撃属性追加：風谷の力\nリリィウッド所属の花騎士が装備した時、\nHP+20%  攻撃力+5%  防御力+10%\n",
+  ]) {
+    assert.equal(ns.api.transform(invalidPower), invalidPower);
+  }
+
+  // Stage 12A: Unified exclusive equipment effects, ※ restrictions, ownership protection, and truncation restoration.
+  assert.equal(
+    ns.api.translateEquipmentDescription("戦闘中、自身の属性と同じパーティメンバーの攻撃力と防御力が2%上昇※オナモミのみ装備可※異なる衣装のオナモミには装備できません※装備合成の素材として選択不可"),
+    "战斗中，与自身同属性的队伍成员攻击力和防御力提升2%\n※仅苍耳可装备\n※其他版本的苍耳无法装备\n※不可作为装备合成材料"
+  );
+  assert.equal(
+    ns.api.translateEquipmentDescription("戦闘中、自身の属性と同じパーティーメンバーの攻撃力と防御力が2%上昇\n※アブラナ(式典の礼装)のみ装備可\n※異なる衣装のアブラナには装備できません\n※装備合成の素材として選択不可"),
+    "战斗中，与自身同属性的队伍成员攻击力和防御力提升2%\n※仅油菜(典礼礼服)可装备\n※其他版本的油菜无法装备\n※不可作为装备合成材料"
+  );
+  assert.equal(
+    ns.api.translateEquipmentDescription("※全ての衣装のアプリコットのみ装備可※装備合成の素材として選択不可"),
+    "※杏的各服装版本均可装备\n※不可作为装备合成材料"
+  );
+  assert.equal(
+    ns.api.translateEquipmentDescription("※アルカのみ装備可　※異なる衣装のアルカには装備できません　※装備合成の素材として選択不可"),
+    "※仅阿尔卡可装备\n※其他版本的阿尔卡无法装备\n※不可作为装备合成材料"
+  );
+  assert.equal(
+    ns.api.translateEquipmentDescription("戦闘中、自身の攻撃力に、防御力の7%を追加する ※防御力アップアビリティの効果も影響する※全ての衣装のカトレアにのみ装備可※装備合成の素材として選択不可"),
+    "战斗中，将自身防御力的7%加到攻击力上\n※计入防御力提升能力的效果\n※卡特兰的各服装版本均可装备\n※不可作为装备合成材料"
+  );
+  assert.equal(
+    ns.api.translateEquipmentDescription("※ネリネ、ウメのみ装備可※装備合成の素材として選択不可"),
+    "※仅娜丽花、梅花可装备\n※不可作为装备合成材料"
+  );
+  // Untranslated exclusive equipment must NEVER half-translate (even without otherEntityText).
+  for (const untranslated of [
+    "戦闘中、自身の属性と同じパーティメンバーの攻撃力と防御力が2%上昇\n※未収録花騎士のみ装備可\n※装備合成の素材として選択不可",
+    "※ネリネ、未収録花騎士のみ装備可※装備合成の素材として選択不可",
+    "※全ての衣装の未収録花騎士にのみ装備可※装備合成の素材として選択不可",
+    "戦闘中、自身の攻撃力と防御力が5%上昇※ウメのみ装備可※未知の注記テスト",
+  ]) {
+    assert.equal(ns.api.translateEquipmentDescription(untranslated), undefined);
+    assert.equal(ns.api.transform(untranslated), untranslated);
+  }
+  // Ordinary event ring 欲と渇望の指輪 (392166 / 1392166) name & descriptions.
+  assert.equal(ns.api.transform("欲と渇望の指輪"), "欲望与渴求戒指");
+  assert.equal(
+    ns.api.transform("[自身]吸収付与:20%(1回のスキル発動で最大HPの半分まで回復可能)"),
+    "［自身］赋予 20% 吸收（1 次技能发动最多恢复最大 HP 的一半）"
+  );
+  assert.equal(
+    ns.api.transform("[5人]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)"),
+    "［5 人］赋予 25% 吸收（1 次技能发动最多恢复最大 HP 的一半）"
+  );
+  // Evolution preview truncation restoration for wrapped descriptions & WFP-appended setAfterEquipment.
+  {
+    class EvolutionAfterPreview {
+      setBase() {}
+      setAfterEquipment() {
+        const after = context.root.masterdata.MasterData.Instance.MasterItemList.GetEquipItemData(this._baseEquip.thisMasterItemData.EvolveEquipmentId);
+        const text = after.MasterEquipDescription;
+        // Simulate calcWordWrap inserting a line break inside the truncated description plus WFP suffix.
+        const cut = text.slice(0, text.indexOf("※"));
+        this.afterField.text = cut.slice(0, 12) + "\n" + cut.slice(12) + (after.WorldFlowerPowerType > 0 ? "\n" + wfpBlock : "");
+      }
+    }
+    ns.api.installEquipmentStatusPanel({
+      consts: { components: { equip_evolution_item: { EquipText: "text", EquipName: "name" } } },
+      scenes: { SceneEquipmentEvolutionDialog: EvolutionAfterPreview },
+      masterdata: context.root.masterdata,
+    });
+    const fullRing = "[5人]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)";
+    const origItems = context.root.masterdata.MasterData.Instance.MasterItemList;
+    try {
+      const mockItems = {
+        ...origItems,
+        GetEquipItemData: (id) => id === 510442 ? {
+          MasterEquipDescription: fullRing,
+          MasterEquipExclusiveValue: [NaN],
+          WorldFlowerPowerType: 2,
+        } : {
+          MasterEquipDescription: fullRing,
+          MasterEquipExclusiveValue: [999999],
+          WorldFlowerPowerType: 2,
+        },
+      };
+      context.root.masterdata.MasterData.Instance.MasterItemList = mockItems;
+      const p = new EvolutionAfterPreview();
+      p.afterField = new PixiText("");
+      p._afterFlame = { getText: key => key === "text" ? p.afterField : undefined };
+      p._baseEquip = { thisMasterItemData: { EvolveEquipmentId: 510442 } };
+      p.setAfterEquipment();
+      assert.equal(p.afterField.text, fullRing + "\n" + wfpBlock);
+      // Untranslated exclusive equipment must NOT be restored.
+      p._baseEquip = { thisMasterItemData: { EvolveEquipmentId: 999999 } };
+      p.setAfterEquipment();
+      assert.ok(!p.afterField.text.startsWith(fullRing), p.afterField.text);
+    } finally {
+      context.root.masterdata.MasterData.Instance.MasterItemList = origItems;
+    }
+  }
+  // MasterData ownership protection: untranslated exclusive item whose name contains a curated substring ("ベル") stays protected.
+  {
+    const origItems = context.root.masterdata.MasterData.Instance.MasterItemList;
+    const bellTrapDesc = "戦闘中、自身の属性と同じパーティメンバーの攻撃力と防御力が2%上昇※サンダーソニアのみ装備可※異なる衣装のサンダーソニアには装備できません※装備合成の素材として選択不可";
+    const bellTrapSplit = bellTrapDesc.replace(/※/gu, "\n※");
+    try {
+      context.root.masterdata.MasterData.Instance.MasterItemList = {
+        ...origItems,
+        DataList: [
+          ...(origItems.DataList ?? []),
+          { iMasterItemID: 380074, strName: "福音のベル", Description: "", MasterEquipDescription: bellTrapDesc, MasterEquipExclusiveValue: [999181] },
+        ],
+      };
+      ns.api.refreshMasterData(context.root);
+      assert.equal(ns.api.transform(bellTrapDesc), bellTrapDesc);
+      assert.equal(ns.api.transform(bellTrapSplit), bellTrapSplit);
+    } finally {
+      context.root.masterdata.MasterData.Instance.MasterItemList = origItems;
+      ns.api.refreshMasterData(context.root);
+    }
+  }
+
+  // Stage 12B: Unified battle skill templates (description(false/true), integer & decimal multipliers, compound, custom strExplanation, continuous green highlight, untranslated protection).
+  for (const [jp, expected] of [
+    ["敵単体に3倍のダメージを与える", "对敌方单体造成3倍伤害"],
+    ["敵単体に2.4倍のダメージを与える", "对敌方单体造成2.4倍伤害"],
+    ["敵単体に2.5倍のダメージを与え、HPを吸収する", "对敌方单体造成2.5倍伤害，并吸收HP"],
+    ["敵単体に3.2倍のダメージを与え、HPを大吸収する", "对敌方单体造成3.2倍伤害，并吸收大量HP"],
+    ["敵全体に2.8倍のダメージを与える", "对敌方全体造成2.8倍伤害"],
+    ["敵に3回1.8倍のダメージを与える", "对敌方发动3次攻击，每次造成1.8倍伤害"],
+    ["敵2体に3.8倍のダメージを与える", "对2名敌人造成3.8倍伤害"],
+    ["現在好感度に応じ敵単体に3.6～4.3倍のダメージを与える", "根据当前好感度，对敌方单体造成3.6～4.3倍伤害"],
+    ["敵に2回1.4倍のダメージを与えた後、敵全体に2.2倍のダメージを与える", "对敌方发动2次攻击，每次造成1.4倍伤害，随后对敌方全体造成2.2倍伤害"],
+    ["敵全体に、敵が残り1体の場合4.7倍、2体の場合2.8倍、3体の場合2.2倍のダメージを与える", "对敌方全体造成伤害，剩余1名敌人时为4.7倍、2名时为2.8倍、3名时为2.2倍"],
+    ["敵単体に4.3倍のダメージを与える。※このスキルは敵の防御力を無視する", "对敌方单体造成4.3倍伤害。 ※此技能无视敌方防御力"],
+    ["敵全体に2.8倍のダメージを与える ※このスキルは敵の回避を無効化する", "对敌方全体造成2.8倍伤害 ※此技能使敌方回避无效化"],
+    ["敵単体に4.2倍のダメージを与え、味方の体力を少量回復する（PTの総HPの25%分まで回復可能）", "对敌方单体造成4.2倍伤害，并为己方少量回复HP（最多回复队伍总HP的25%）"],
+    ["敵全体に2.8倍のダメージを与える　※変身中は『アステル・オブ・アイテル』となり、敵全体に3.4倍のダメージを与える", "对敌方全体造成2.8倍伤害\n※变身期间变为『以太之星』，对敌方全体造成3.4倍伤害"],
+  ]) {
+    assert.equal(ns.api.translateBattleSkillDescription(jp), expected);
+  }
+  // Continuous green highlighting in makeHTMLTextColor for standard & compound battle skills.
+  {
+    const prevActive = ns.state.activeSkill;
+    ns.state.activeSkill = { bounds: [590, 20, true], whale: false };
+    try {
+      const singleHtml = context.root.util.StringUtil.makeHTMLTextColor("敵単体に2.4倍のダメージを与える", /[0-9]+/gu, 16);
+      assert.ok(singleHtml.includes(">敌方单体<") && singleHtml.includes(">2.4倍<"), singleHtml);
+      const multiHtml = context.root.util.StringUtil.makeHTMLTextColor("敵に3回1.8倍のダメージを与える", /[0-9]+/gu, 16);
+      assert.ok(multiHtml.includes(">3次<") && multiHtml.includes(">1.8倍<") && !multiHtml.includes("每<"), multiHtml);
+      const remainHtml = context.root.util.StringUtil.makeHTMLTextColor("敵2体に、敵が残り1体の場合4.7倍、2体の場合2.8倍、3体の場合2.2倍のダメージを与える", /[0-9]+/gu, 16);
+      assert.ok(remainHtml.includes(">2名<") && remainHtml.includes(">1名<") && remainHtml.includes(">4.7倍<"), remainHtml);
+    } finally {
+      ns.state.activeSkill = prevActive;
+    }
+  }
+  // Untranslated character battle skills must stay Japanese in BOTH translateBattleSkillDescription and transform.
+  {
+    const uncuratedSkill = "敵に3回1.13倍のダメージを与える";
+    ns.api.battleSkillDescriptions.add(uncuratedSkill);
+    try {
+      assert.equal(ns.api.translateBattleSkillDescription(uncuratedSkill), undefined);
+      assert.equal(ns.api.transform(uncuratedSkill), uncuratedSkill);
+    } finally {
+      ns.api.battleSkillDescriptions.delete(uncuratedSkill);
+    }
+  }
+  // Raw {1} template placeholder is NOT matched by battleSkills.patterns; scopedEntries.battleSkill stays scoped.
+  assert.equal(ns.api.translatePattern("敵単体に{1}倍のダメージを与える", ns.state.catalog.ui.compiledBattleSkillPatterns), undefined);
+  assert.equal(ns.api.translateBattleSkillDescription("無効化"), "无效化");
+
+  // Stage 13B defense-in-depth: WFP + untranslated restriction stays untouched even without otherEntityText.
+  assert.equal(ns.api.transform(wfpBlock + uncuratedEquipDesc), wfpBlock + uncuratedEquipDesc);
+  assert.equal(ns.api.transform(uncuratedEquipDesc + "\n" + wfpBlock), uncuratedEquipDesc + "\n" + wfpBlock);
+}
+
+// Stage 15: cache-eviction / stale-message redraw parity + world-search vs pack description consistency.
+{
+  const s15Text = {
+    STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE_HTML5: '<FONT SIZE="20"></FONT>' + layoutPrefix + plainFont
+      + "{0}を" + red + " {1} </font>個 売却しますか？<br><br><br><br><br> {2} 所持数 　{3} -> " + red + "{4}</font></P></TEXTFORMAT>",
+    GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE_HTML5: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + plainFont
+      + "{0}を {1} 使用して<br>{2}を {3} 精製しますか？<br><br><br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>",
+    EQUIPMENT_REFINE_EXCHANGE_WARNING_MATERIAL: red + "※+8以上の装備が含まれています</font>",
+    EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE: layoutPrefix + plainFont.replace('SIZE="20"', 'SIZE="16"')
+      + "{0}を {1} 使用して、{2}を {3} 精製しますか？<br>{4}に精製した装備はうしなわれます<br>{5}"
+      + '<br><font size="14">※1度に大量の精製を行うと、完了まで時間がかかる場合があります    </font>'
+      + "<br><br><br><br><br>{6}所持数 {7} -> {8}</P></TEXTFORMAT>",
+    EXCHANGE_MESSAGE_CONFIRM2: '<FONT SIZE="20">　<br /></FONT>' + layoutPrefix + plainFont
+      + "{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>",
+    EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2: '<FONT SIZE="20">　<br /></FONT><TEXTFORMAT LEFTMARGIN="5" RIGHTMARGIN="5" LEADING="4" EMBEDFONTS="0">'
+      + '<FONT SIZE="20" LETTERSPACING="0" KERNING="0" EMBEDFONTS="0">{0}を{1}交換しました<br>プレゼントボックスよりお受け取りください</P></TEXTFORMAT>',
+  };
+  const s15Util = { substitute: (s, ...a) => s.replace(/\{(\d+)\}/gu, (_, i) => a[i]) };
+  ns.api.installRichItemMessages(s15Util, s15Text);
+  const cases = [
+    s15Util.substitute(s15Text.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + "200</font>", "ヒャクニチソウ(不在の友を思う水着)", red + "2</font>", "華霊石", "300", red + "100</font>"),
+    s15Util.substitute(s15Text.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + "200</font>", "オモイデ種×100個", red + "2</font>", "華霊石", "300", red + "100</font>"),
+    s15Util.substitute(s15Text.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + "200</font>", "未収録の友を思うテスト装備", red + "2</font>", "華霊石", "300", red + "100</font>"),
+    s15Util.substitute(s15Text.EXCHANGE_MESSAGE_EXCHANGE_COMPLETE2, "ヒャクニチソウ(不在の友を思う水着)", red + "2</font>"),
+    s15Util.substitute(s15Text.STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE_HTML5, "首飾りオキタエール(銀)", "1", "首飾りオキタエール(銀)", "346", "345"),
+    s15Util.substitute(s15Text.GIFT_REFINE_EXCHANGE_DIALOG_MESSAGE_HTML5, "首飾りオキタエール(銀)", red + "5</font>", "ヒャクニチソウ(不在の友を思う水着)", red + "1</font>", "首飾りオキタエール(銀)", "17", red + "12</font>"),
+    s15Util.substitute(s15Text.EQUIPMENT_REFINE_EXCHANGE_DIALOG_MESSAGE, "盾の首飾り", red + "4</font>", "華霊石", red + "1</font>", "華霊石", s15Text.EQUIPMENT_REFINE_EXCHANGE_WARNING_MATERIAL, "盾の首飾り", "12", red + "8</font>"),
+  ];
+  const initial = cases.map(msg => ns.api.translateRichSource(msg));
+  // Flood the 32-entry cache with 40 distinct messages to guarantee complete eviction.
+  for (let i = 0; i < 40; i++) {
+    s15Util.substitute(s15Text.EXCHANGE_MESSAGE_CONFIRM2, "華霊石", red + (i + 1) + "</font>", "華霊石", red + (i + 1) + "</font>", "華霊石", "999", red + (998 - i) + "</font>");
+  }
+  cases.forEach((msg, idx) => {
+    const redrawn = ns.api.translateRichSource(msg);
+    assert.equal(redrawn, initial[idx], `stale redraw mismatch at case ${idx}`);
+  });
+  assert.ok(initial[0].includes("兑换百日菊(思念远友的泳装) " + red + "2</font> 吗？"));
+  assert.ok(initial[1].includes("兑换回忆种子×100 个 " + red + "2</font> 吗？"));
+  assert.ok(initial[2].includes("兑换未収録の友を思うテスト装備 " + red + "2</font> 吗？"));
+  assert.ok(initial[3].includes("已兑换百日菊(思念远友的泳装) " + red + "2</font>"));
+
+  // World search result vs pack description consistency (604616/604761) while preserving untranslated items.
+  for (const [src, exp] of [
+    ["しゃけ\n庭園の模様替えをすることができます", "鲑鱼\n可重新布置庭园"],
+    ["豚さん\n庭園の模様替えをすることができます", "小猪\n可重新布置庭园"],
+  ]) {
+    worldResult.setContent(src);
+    packScene.itemPopup.setContent(src);
+    assert.equal(worldResult.content.updateText(false), exp);
+    assert.equal(packScene.itemPopup.content.updateText(false), exp);
+  }
+  worldResult.setContent("未収録の庭具テスト\n庭園の模様替えをすることができます");
+  assert.equal(worldResult.content.updateText(false), "未収録の庭具テスト\n庭園の模様替えをすることができます");
 }
 
 console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

@@ -2,16 +2,33 @@
   "use strict";
   const ns = window.__FKG_L10N__;
   const translatedEquipmentBooks = new Set();
+  const whaleSkillNames = new Set();
+  const exclusivePresentSources = new Set();
+
+  function presentItemSource(item) {
+    return item.strName + "\n" + (item.Description || item.ItemCategoryID?.description || "");
+  }
   let characterProfiles = new WeakMap();
 
   function getCharacterProfile(master) {
     return master && typeof master === "object" ? characterProfiles.get(master) : undefined;
   }
 
+  // The PC master parser maps a blank owner field to [NaN]. Only positive
+  // book IDs identify owners. Shared equipment needs just one localized owner.
+  function equipmentOwnership(item) {
+    let status = "ordinary";
+    for (const value of item?.MasterEquipExclusiveValue ?? []) {
+      const id = Number(value);
+      if (!Number.isSafeInteger(id) || id <= 0) continue;
+      if (translatedEquipmentBooks.has(id)) return "localized";
+      status = "exclusive";
+    }
+    return status;
+  }
+
   function untranslatedExclusiveEquipment(item) {
-    const owners = item?.MasterEquipExclusiveValue;
-    return ns.state.entityReady && owners?.length > 0 &&
-      !owners.some((id) => translatedEquipmentBooks.has(Number(id)));
+    return ns.state.entityReady && equipmentOwnership(item) === "exclusive";
   }
 
   function collectCharacterText(game) {
@@ -51,6 +68,19 @@
     const skillIds = (character) => [character.BattleSkillID, character.BattleSkillID2, character.BattleSkillID3];
     const relatedSkillIds = new Set([...related.keys()].flatMap((character) =>
       skillIds(character).map(Number)).filter((id) => id > 0));
+    // The five main whales also appear in MasterCharacterList. Resolve their
+    // skills by owner and reject titles shared with any non-whale character.
+    whaleSkillNames.clear();
+    const otherSkillNames = new Set();
+    for (const character of characters) {
+      const id = Number(character.MasterCharacterID?.value);
+      const mainWhale = id >= 700000 && id <= 700004 && character.Nickname?.endsWith("型クジラ艇");
+      for (const skillId of skillIds(character)) {
+        const name = get(data.MasterBattleSkillDataList, skillId)?.strName;
+        if (name) (mainWhale ? whaleSkillNames : otherSkillNames).add(ns.api.normalize(name));
+      }
+    }
+    for (const name of otherSkillNames) whaleSkillNames.delete(name);
     const isCuratedMaterial = (value) => {
       if (typeof value !== "string") return false;
       const key = ns.api.normalize(value);
@@ -115,17 +145,20 @@
       }
     }
     translatedEquipmentBooks.clear();
+    exclusivePresentSources.clear();
     for (const character of related.keys()) {
       if (character.MasterCharacterBookID > 0) translatedEquipmentBooks.add(Number(character.MasterCharacterBookID));
     }
     for (const item of data.MasterItemList?.DataList ?? []) {
-      const exclusive = item.MasterEquipExclusiveValue?.some((id) => translatedEquipmentBooks.has(Number(id)));
-      if (!exclusive && !ns.state.catalog.character.names.some((name) => item.Description?.includes(name) || item.strName?.includes(name))) {
-        const curatedName = !item.MasterEquipExclusiveValue?.length && isCuratedItemName(item.strName);
+      const ownership = equipmentOwnership(item);
+      if (ownership === "exclusive" && item.strName) exclusivePresentSources.add(presentItemSource(item));
+      if (ownership === "exclusive" ||
+          (ownership === "ordinary" && !ns.state.catalog.character.names.some((name) => item.Description?.includes(name) || item.strName?.includes(name)))) {
+        const curatedName = ownership === "ordinary" && isCuratedItemName(item.strName);
         for (const value of [curatedName ? undefined : item.strName, item.Description, item.MasterEquipDescription]) {
           if (typeof value === "string" && value.trim()) ns.api.otherEntityText.add(ns.api.normalize(value));
         }
-        if (item.MasterEquipExclusiveValue?.length && item.MasterEquipDescription) {
+        if (ownership === "exclusive" && item.MasterEquipDescription) {
           ns.api.otherEntityText.add(ns.api.normalize(item.MasterEquipDescription.replace(/※/gu, "\n※")));
         }
         continue;
@@ -133,6 +166,9 @@
       add(item.strName);
       add(item.Description);
       add(item.MasterEquipDescription);
+      if (ownership === "localized" && item.MasterEquipDescription?.includes("※")) {
+        add(item.MasterEquipDescription.replace(/※/gu, "\n※"));
+      }
     }
     const catalog = ns.state.catalog;
     const help = new Map();
@@ -242,5 +278,5 @@
   }
 
   Object.assign(ns.api, { isExplicitCharacterText, getCharacterProfile, skinTextKey, keepSkinText, isSkinPackTitle, installMasterData, refreshMasterData,
-    untranslatedExclusiveEquipment });
+    untranslatedExclusiveEquipment, whaleSkillNames, exclusivePresentSources, presentItemSource });
 })();

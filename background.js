@@ -92,7 +92,7 @@ function buildCatalog(folders) {
   ui.whalePatterns = rowsOf(files["whale-cruiser.json"]?.whalePatterns, "whalePatterns");
   ui.normalizedBlocklist = files['locale-policies.json']?.normalizedBlocklist ?? [];
   const templates = files["text-templates.json"];
-  for (const field of ["sourceTemplates", "dynamicTemplates", "dynamicArgumentSlots", "literalSlots", "templateArgEntries"]) ui[field] = templates?.[field];
+  for (const field of ["itemDialogTemplates", "sourceTemplates", "dynamicTemplates", "templateArguments", "contextualTemplates", "dynamicArgumentSlots", "literalSlots", "templateArgEntries"]) ui[field] = templates?.[field];
   const missions = files["missions.json"];
   ui.missions = { entries: Object.fromEntries(entriesOf(missions?.missionEntries)),
     rewards: Object.fromEntries(entriesOf(missions?.missionRewardEntries)),

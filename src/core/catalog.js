@@ -64,7 +64,7 @@
           ui.enchant.sortedPrefixes = Object.keys(ui.enchant.prefixes).sort((a, b) => b.length - a.length);
         }
         const character = { entries: Object.create(null), normalizedEntries: new Map(), nameLabels: new Map(),
-          keywords: Object.create(null), names: [], skinNames: new Map() };
+          baseNameLabels: new Map(), keywords: Object.create(null), names: [], skinNames: new Map() };
         const abilities = new Map();
         const addUnambiguous = (map, key, value) => {
           if (!map.has(key)) map.set(key, value);
@@ -117,6 +117,20 @@
           for (const row of Array.isArray(profile.abilities) ? profile.abilities : []) {
             if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
             addUnambiguous(abilities, ns.api.abilityKey(row[0]), [row[1], row[2]]);
+          }
+        }
+        for (const profile of characters) {
+          if (typeof profile.baseName === "string" && profile.baseName && !profile.variant && typeof profile.displayName === "string") {
+            addUnambiguous(character.baseNameLabels, ns.api.compact(profile.baseName.normalize("NFKC")), profile.displayName);
+          }
+        }
+        for (const profile of characters) {
+          if (typeof profile.baseName === "string" && profile.baseName && typeof profile.displayName === "string") {
+            const baseKey = ns.api.compact(profile.baseName.normalize("NFKC"));
+            if (!character.baseNameLabels.has(baseKey)) {
+              const baseDisplay = profile.displayName.replace(/\([^()]+\)$/u, "").trim();
+              if (baseDisplay) addUnambiguous(character.baseNameLabels, baseKey, baseDisplay);
+            }
           }
         }
         for (const [key, value] of exact) if (value !== undefined) character.entries[key] = value;
@@ -196,6 +210,18 @@
     return false;
   }
 
+  const templateContextStack = [];
+
+  function withTemplateContext(contextId, fn) {
+    if (!contextId) return fn();
+    templateContextStack.push(contextId);
+    try {
+      return fn();
+    } finally {
+      templateContextStack.pop();
+    }
+  }
+
   function translateTemplateArg(value, lookup) {
     if (typeof value !== "string" || !value.trim()) return value;
     const { ui, character } = ns.state.catalog;
@@ -228,75 +254,204 @@
     const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
     const fixedNumbers = value => numbers(value.replace(/\{\d+\}/gu, ""));
     const bySource = new Map();
+    const byContext = new Map();
     const cruiserName = key => ui.whaleEntries?.[key] ?? ui.entries[key];
     const gardenItem = key => ui.gardenItemEntries[key] ??
       ui.normalizedGardenEntries.get(ns.api.compact(key.normalize("NFKC"))) ?? ns.api.getItemTranslation(key);
     const gardenTerm = key => gardenItem(key) ?? ui.entries[key];
-    const templateArguments = new Map([
-      [text.RAID_WITHDRAWAL_MESSAGE, [undefined, ns.api.translateRaidBossName]],
-      [text.RAID_WITHDRAWAL_SUCCESS_MESSAGE, [undefined, ns.api.translateRaidBossName]],
-      [text.WHALE_CRUISER_DEVELOP_DIALOG, [cruiserName, ns.api.getItemTranslation]],
-      [text.WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG, [cruiserName]],
-      [text.GIFT_LIMIT_OVER_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
-      [text.GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
-      [text.GIFT_MARRIAGE_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
-      [text.GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG, [ns.api.getItemTranslation, ns.api.getItemTranslation]],
-      [text.GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION, [ns.api.getItemTranslation]],
-      [text.GARDEN_SHOP_LAYER_INFORMATION, [gardenTerm]],
-      [text.GARDEN_SHOP_CONFIRM_MESSAGE, [gardenItem]],
-      [text.GARDEN_SHOP_COMPLETE_MESSAGE, [gardenItem]],
-      [text.GARDEN_SHOP_SEED_SHORTAGE_ERROR, [gardenTerm]],
-      [text.GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR, [gardenTerm]],
-      [text.GARDEN_SHOP_REQUIRE_POINT, [gardenTerm]],
-      [text.GARDEN_SHOP_POSSESSION_POINT, [gardenTerm]],
-      [text.GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE, [gardenTerm]],
-      [text.GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE, [gardenTerm, undefined, undefined, gardenTerm]],
-    ]);
+    const translateBossOrLabel = value => {
+      const boss = ns.api.translateRaidBossName(value);
+      return boss !== value ? boss : value === "レイドボス" ? (ui.entries[value] ?? value) : value;
+    };
+    const translateDeadline = (value) => {
+      const key = normalize(value);
+      if (!key) return value;
+      if (key === "無期限") return "无期限";
+      const maint = /^((?:\d{4}\/)?\d{1,2}\/\d{1,2})\s*メンテナンスまで$/u.exec(key);
+      if (maint) return "截至" + maint[1] + "维护前";
+      const until = /^(\d{4}\/\d{1,2}\/\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\s*まで$/u.exec(key);
+      if (until) return until[1] + "截止";
+      return ui.templateArgEntries?.[key] ?? value;
+    };
+    const resolveTemplateArg = (value, type) => {
+      if (type === "literal" || type === "count" || type === "price") return value;
+      if (typeof value !== "string" || !value.trim()) return value;
+      switch (type) {
+        case "fixed": {
+          const key = normalize(value);
+          const target = ui.templateArgEntries?.[key];
+          return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
+            ? value.replace(key, () => target) : value;
+        }
+        case "fixed:country": {
+          const key = normalize(value);
+          const target = ui.entries?.[key];
+          return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
+            ? value.replace(key, () => target) : value;
+        }
+        case "fixed:duration":
+          return ns.api.translateDuration(value);
+        case "fixed:deadline":
+          return translateDeadline(value);
+        case "name:item": {
+          const key = normalize(value);
+          if (!key || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(key))) return value;
+          const character = ns.state.catalog.character;
+          const curated = ui.templateArgEntries?.[key] ?? ns.api.getItemTranslation(key);
+          if (typeof curated === "string" && numbers(key) === numbers(curated) && sameTags(key, curated)) {
+            return value.replace(key, () => curated);
+          }
+          if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) &&
+              !Object.hasOwn(character.entries, key)) return value;
+          const target = character.entries[key] ?? ui.entries[key];
+          return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
+            ? value.replace(key, () => target) : value;
+        }
+        case "name:boss":
+          return translateBossOrLabel(value);
+        case "name:cruiser":
+          return translateTemplateArg(value, cruiserName);
+        case "name:garden":
+          return translateTemplateArg(value, gardenItem);
+        case "name:gardenTerm":
+          return translateTemplateArg(value, gardenTerm);
+        case "name:mission":
+          return ns.api.getMissionEntry?.(value) ?? value;
+        case "rich": {
+          const exact = ui.htmlEntries?.[value];
+          if (typeof exact === "string" && numbers(value) === numbers(exact) && sameTags(value, exact)) return exact;
+          return translateTemplateArg(value);
+        }
+        case "rich:sugorokuList":
+          return value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line);
+        case "name":
+        case undefined:
+          return translateTemplateArg(value);
+        default:
+          return value;
+      }
+    };
+    const argSpecs = ui.templateArguments ?? {};
+    const legacyLiteralMap = ui.literalSlots ?? {};
+    const getArgTypes = (id, source, defaultAllLiteral = false) => {
+      if (Array.isArray(argSpecs[id])) return argSpecs[id];
+      const legacy = legacyLiteralMap[id];
+      if (Array.isArray(legacy) && legacy.length) {
+        const types = [];
+        for (const idx of legacy) types[idx] = "literal";
+        return types;
+      }
+      if (defaultAllLiteral && typeof source === "string") {
+        const types = [];
+        for (const slot of source.match(/\{\d+\}/gu) ?? []) types[Number(slot.slice(1, -1))] = "literal";
+        return types;
+      }
+      return [];
+    };
     const templates = Object.entries(ui.textTemplates ?? {}).map(([id, target]) =>
-      [text[id], target, ui.literalSlots?.[id] ?? []]);
+      [id, text[id], target, getArgTypes(id, text[id], false)]);
     for (const [source, target] of Object.entries(ui.sourceTemplates ?? {})) {
-      // Inline scene templates can carry labels or user-provided text.
-      templates.push([source, target, [...new Set((source.match(/\{\d+\}/gu) ?? []).map(slot => Number(slot.slice(1, -1))))]]);
+      // Inline scene templates default to literal unless explicitly typed in templateArguments.
+      templates.push([source, source, target, getArgTypes(source, source, true)]);
     }
-    for (const [source, target, literalSlots] of templates) {
+    const sameArgTypes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+    for (const [id, source, target, argTypes] of templates) {
       if (typeof source !== "string" || placeholders(source) !== placeholders(target) ||
           fixedNumbers(source) !== fixedNumbers(target) || !sameTags(source, target)) continue;
-      if (!bySource.has(source)) bySource.set(source, { target, literalSlots });
+      const entry = { id, source, target, argTypes };
+      byContext.set(id, entry);
+      if (!bySource.has(source)) bySource.set(source, entry);
       else {
-        const entry = bySource.get(source);
-        if (entry?.target === target) entry.literalSlots = [...new Set([...entry.literalSlots, ...literalSlots])];
-        else bySource.set(source, undefined);
+        const existing = bySource.get(source);
+        if (existing?.target === target) {
+          if (!sameArgTypes(existing.argTypes, argTypes)) {
+            const len = Math.max(existing.argTypes.length, argTypes.length);
+            const merged = [];
+            for (let i = 0; i < len; i++) {
+              const left = existing.argTypes[i];
+              const right = argTypes[i];
+              merged[i] = left === "literal" || right === "literal" ? "literal" : (left ?? right);
+            }
+            existing.argTypes = merged;
+          }
+        } else {
+          // Ambiguous duplicate source requires an explicit caller context.
+          bySource.set(source, undefined);
+        }
       }
     }
+    const exchangeProto = game?.scenedata?.SceneExchange?.ExchangeData?.prototype;
+    const exchangeDesc = exchangeProto && Object.getOwnPropertyDescriptor(exchangeProto, "exchangeNumberOfTimesLimitedString");
+    if (exchangeDesc?.get && !exchangeDesc.get.__fkgContextPatched) {
+      const originalGet = exchangeDesc.get;
+      const wrappedGet = function () { return withTemplateContext("EXCHANGE_FORMAT_COUNT", () => originalGet.call(this)); };
+      wrappedGet.__fkgContextPatched = true;
+      Object.defineProperty(exchangeProto, "exchangeNumberOfTimesLimitedString", { ...exchangeDesc, get: wrappedGet });
+    }
+    ns.patchMethod(game?.scenedata?.SceneEventPage?.BreedLayer?.prototype, "update", "breed-template-context", (original) => function (...args) {
+      return withTemplateContext("BREED_NEXT_LEVEL_REWARD_COUNT", () => original.apply(this, args));
+    });
     ns.patchMethod(game?.util?.StringUtil, "substitute", "text-template", (original) => function (source, ...args) {
       if (typeof source !== "string" || ns.state.gachaTextMode() === "original") {
         return original.call(this, source, ...args);
       }
       const key = bySource.has(source) ? source : source.trimStart();
-      const entry = bySource.get(key);
+      let entry = bySource.get(key);
+      if (!entry && templateContextStack.length) {
+        const activeId = templateContextStack[templateContextStack.length - 1];
+        const ctxEntry = byContext.get(activeId);
+        if (ctxEntry && (ctxEntry.source === source || ctxEntry.source === key)) entry = ctxEntry;
+      }
       if (!entry) return original.call(this, source, ...args);
-      const lookups = templateArguments.get(key);
-      const values = args.map((arg, index) => entry.literalSlots.includes(index) ? arg : translateTemplateArg(arg, lookups?.[index]));
+      const values = args.map((arg, index) => resolveTemplateArg(arg, entry.argTypes[index]));
       // Substitute in one pass so a literal name containing $ or {n} stays intact.
       const output = entry.target.replace(/\{(\d+)\}/gu, (slot, index) =>
         Number(index) < values.length ? values[index] : slot);
       return rememberTemplate(source.slice(0, source.length - key.length) + output, /\p{Script=Han}/u.test(entry.target));
     });
-    const dynamicArgumentTranslation = {
-      ENCOUNT_RAID_BOSS: { 1: ns.api.translateRaidBossName, 4: ns.api.translateDuration },
-      EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE: { 3: ns.api.translateRaidBossName },
-      WIN_SUMMON_BOSS_GIVING_ITEM: { 0: ns.api.translateRaidBossName },
-    };
-    for (const [id, phrases] of Object.entries(ui.dynamicTemplates ?? {})) {
+    for (const [id, spec] of Object.entries(ui.dynamicTemplates ?? {})) {
+      if (!spec || typeof spec !== "object") continue;
+      const argTypes = Array.isArray(argSpecs[id]) ? argSpecs[id] : undefined;
+      if (typeof spec.template === "string") {
+        const hasChinese = /\p{Script=Han}/u.test(spec.template);
+        ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
+          if (ns.state.gachaTextMode() === "original") return original.apply(this, args);
+          const source = original.apply(this, args);
+          if (typeof source !== "string") return source;
+          const values = args.map((arg, index) => resolveTemplateArg(arg, argTypes?.[index]));
+          if (spec.template.includes("{4}") && values.length === 4 &&
+              args[1] !== "" && args[2] !== "" && args[1] != null && args[2] != null &&
+              Number.isFinite(Number(args[1])) && Number.isFinite(Number(args[2]))) {
+            values.push(String(Number(args[2]) - Number(args[1])));
+          }
+          const output = spec.template.replace(/\{(\d+)\}/gu, (slot, index) =>
+            Number(index) < values.length ? values[index] : slot);
+          return output !== source && numbers(source) === numbers(output) && sameTags(source, output) ?
+            rememberTemplate(output, hasChinese) : source;
+        });
+        continue;
+      }
+      const phrases = spec;
       const keys = Object.keys(phrases).sort((a, b) => b.length - a.length);
       if (!keys.length) continue;
       const escape = value => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
       const pattern = new RegExp(keys.map(escape).join("|"), "gu");
-      const localizedSlots = ui.dynamicArgumentSlots?.[id] ?? [];
-      const isolatedSlots = new Set([...(ui.literalSlots?.[id] ?? []), ...localizedSlots]);
-      let translateArg = translateTemplateArg;
-      if (id === "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT") {
-        translateArg = value => value.replace(/[^<>\r\n]+<br\/>/gu, line => ns.api.translatePattern(line, ui.compiledHtmlPatterns) ?? line);
+      const isolatedSlots = new Set();
+      const localizedSlots = new Set();
+      if (argTypes) {
+        argTypes.forEach((type, index) => {
+          if (type === "literal") isolatedSlots.add(index);
+          else if (type && type !== "count" && type !== "price") {
+            isolatedSlots.add(index);
+            localizedSlots.add(index);
+          }
+        });
+      } else {
+        for (const index of ui.literalSlots?.[id] ?? []) isolatedSlots.add(index);
+        for (const index of ui.dynamicArgumentSlots?.[id] ?? []) {
+          isolatedSlots.add(index);
+          localizedSlots.add(index);
+        }
       }
       const hasChineseReplacement = Object.values(phrases).some((value) => /\p{Script=Han}/u.test(value));
       ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
@@ -306,8 +461,8 @@
           if (typeof arg !== "string" || !arg || !isolatedSlots.has(index)) return arg;
           // Mask these interpolated names before replacing fixed sentence fragments.
           const token = "\uE000" + index + "\uE001";
-          const localize = dynamicArgumentTranslation[id]?.[index] ?? translateArg;
-          markers.set(token, [arg, localizedSlots.includes(index) ? localize(arg) : arg]);
+          const localized = localizedSlots.has(index) ? resolveTemplateArg(arg, argTypes?.[index] ?? "name") : arg;
+          markers.set(token, [arg, localized]);
           return token;
         });
         const masked = original.apply(this, renderArgs);
@@ -349,5 +504,5 @@
     return map.get(dressName) ?? map.get(ns.api.compact(dressName.normalize("NFKC")));
   }
 
-  Object.assign(ns.api, { installCatalog, installTextTemplates, rememberTemplate, isTemplateOutput, hasTemplateOutput, template, translateCharacterSkinName });
+  Object.assign(ns.api, { installCatalog, installTextTemplates, withTemplateContext, rememberTemplate, isTemplateOutput, hasTemplateOutput, template, translateCharacterSkinName });
 })();

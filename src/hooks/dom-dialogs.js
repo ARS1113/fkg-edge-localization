@@ -9,7 +9,7 @@
     const output = ui.staticTextTemplates?.[source] ?? ui.entries[source];
     if (typeof output === "string" && ns.api.sameTags(source, output) &&
         ns.api.numbers(source) === ns.api.numbers(output)) {
-      return { output, localized: output !== value || ns.api.isChineseDisplay(output) };
+      return { output, localized: output !== value };
     }
     return { output: value, localized: ns.api.hasTemplateOutput(value) };
   }

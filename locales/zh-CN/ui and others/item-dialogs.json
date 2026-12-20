@@ -4,13 +4,9 @@
     "支給品": "配发道具",
     "報酬を受け取りました": "已领取奖励。",
     "※個数に上限があるアイテムです": "※此道具有持有上限。",
-    "{0}が累計到達数 {1}に到達しました\nおめでとうございます！\n報酬はプレゼントボックスからお受け取りください": "「{0}」的累计收集量已达 {1}。\n恭喜！请前往礼物箱领取奖励。",
     "{0}{1}個の購入処理が\n正常に終了していなかったため\n{2}{3}個の購入を反映しました": "此前购买 {0} {1} 个未正常完成，\n已补记 {2} {3} 个的购买结果。",
     "{0}{1}枚の購入処理が\n正常に終了していなかったため\n{2}{3}枚の購入を反映しました": "此前购买 {0} {1} 枚未正常完成，\n已补记 {2} {3} 枚的购买结果。",
     "{0}の購入処理が\n正常に終了していなかったため\n{0}の購入を反映しました": "此前购买「{0}」未正常完成，\n已补记「{0}」的购买结果。",
-    "華霊石（有償）{0}個の購入処理が\n正常に終了していなかったため\n華霊石（有償）{1}個の購入を反映しました": "此前购买 {0} 个付费华灵石未正常完成，\n已补记 {1} 个付费华灵石的购买结果。",
-    "華霊石（無償）{0}個の購入処理が\n正常に終了していなかったため\n華霊石（無償）{1}個の購入を反映しました": "此前购买 {0} 个免费华灵石未正常完成，\n已补记 {1} 个免费华灵石的购买结果。",
-    "華霊石（有償）{0}個と華霊石（無償）{1}個の購入処理が\n正常に終了していなかったため\n華霊石（有償）{2}個と華霊石（無償）{3}個の購入を反映しました": "此前购买 {0} 个付费华灵石及 {1} 个免费华灵石未正常完成，\n已补记 {2} 个付费华灵石及 {3} 个免费华灵石的购买结果。",
     "打": "打",
     "突": "突",
     "魔": "魔",
@@ -19,53 +15,14 @@
     "（　　有償 {0}個+無償最大 {1}個）": "（付费 {0} 个＋免费最多 {1} 个）",
     "所持数の上限を超えているキャラ素材アイテムがあります\n合成、売却、精製を行って所持数を少なくしてください\n※素材アイテムは1アイテムあたり100000個まで所持できます": "有角色素材超过持有上限。\n请通过合成、出售或精炼减少持有数量。\n※每 1 种素材最多可持有 100000 个。",
     "所持数の上限を超えている装備素材アイテムがあります\n合成、売却、精製を行って所持数を少なくしてください\n※素材アイテムは1アイテムあたり100000個まで所持できます": "有装备素材超过持有上限。\n请通过合成、出售或精炼减少持有数量。\n※每 1 种素材最多可持有 100000 个。",
-    "※内容確認画面を閉じた際にはラインナップ{0}が設定されます": "※关闭内容预览后，将设定奖池 {0}。",
-    "出撃するおすすめの属性は{0}属性になります\nクジラ艇の編成の属性と異なりますが、\n出撃しますか？": "推荐以{0}属性出击。\n当前鲸鱼艇编队的属性与推荐属性不同，\n确定出击吗？",
-    "進化合成専用、\n{0}、★4以上で必要": "进化合成专用，\n{0}角色★4及以上时需要此素材。",
-    "進化合成専用、\n{0}、★5以下で必要": "进化合成专用，\n{0}角色★5及以下时需要此素材。",
-    "進化合成専用、\n{0}、★3以下で必要": "进化合成专用，\n{0}角色★3及以下时需要此素材。",
-    "所持数　{0}": "持有数量 {0}",
-    "華霊石を {0} 個消費してスタミナを {1} 回復します": "消耗 {0} 个华灵石，恢复 {1} 点体力。",
-    "スタミナ回復蜜を {0} 個消費してスタミナを {1} 回復します": "消耗 {0} 个体力回复蜜，恢复 {1} 点体力。",
-    "華霊石所持数　華霊石(有償){0} -> {1}　華霊石(無償){2} -> {3}": "华灵石持有数量　付费 {0} → {1}　免费 {2} → {3}",
     "華霊石所持数　華霊石(無償){0} -> {1}　華霊石(有償){2} -> {3}": "华灵石持有数量　免费 {0} → {1}　付费 {2} → {3}",
-    "必要数:{0}": "所需数量：{0}",
-    "あと{0}枚獲得で\n次の報酬を獲得": "再获得 {0} 张\n即可领取下一项奖励。",
-    "おめでとうございます！\nBETしたスワンボートが当たりました\n『{0}』を獲得しました！\n獲得した『{1}』を\nアイテムに交換しましょう！": "恭喜！你投注的天鹅艇赢了。\n获得了「{0}」！\n用获得的「{1}」去兑换道具吧！",
-    "{0}個": "{0} 个",
-    "{0}回まで": "最多 {0} 次",
     "※アイテムは{0}、キャンペーンは{1}に\n　配布、適用されます。": "※道具将于 {0} 发放，活动将于 {1} 生效。",
     "※アイテム報酬は{0}メンテナンス終了後に、プレゼントボックスへ送られます\n※キャンペーンは{1}メンテナンス終了後から{2}メンテナンス開始前の期間で適用されます": "※道具奖励将于 {0} 维护结束后发至礼物箱。\n※活动自 {1} 维护结束起生效，至 {2} 维护开始前结束。",
     "討伐数 {0}体": "讨伐数量 {0} 只",
     "全体クリアポイント数：{0}ポイント": "全体通关积分：{0} 点",
-    "1回 {0}消費": "每 1 次消耗 {0}",
-    "目玉報酬まであと{0}マス": "距离焦点奖励还差 {0} 格",
-    "ナズポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": "荠菜扭蛋连续抽出 {0}，\n特此送上「{1}」！\n用 {2} 继续向前走吧！",
-    "残り{0}回": "剩余 {0} 次",
-    "{0}メンテナンス終了後に配布予定です。": "预计在 {0} 维护结束后发放。",
     "◆「{0}」について\n  スタミナを消費せずに出撃することができます。\n  未所持の害虫が100％で入手でき、\n  大サイズ・小サイズが確定で出現するアイテムです。\n  未所持害虫がいない場合は、\n  採集ポイント内で出現する害虫からランダムで選択されます。\n\n丈夫な網は以下のステージで獲得できます。\n  ・1日1回限定 チャレンジダンジョン\n  ・害虫図鑑の完成度報酬\n  ・1日7回丈夫な網ステージ（イベント後半にステージが追加されます）": "◆关于「{0}」\n  使用后出击无需消耗体力。\n  获得未持有害虫的概率为 100%，\n  并且必定出现大号或小号个体。\n  若该采集点已没有未持有的害虫，\n  将从该采集点可能出现的害虫中随机获得。\n\n坚固的捕虫网可在下列关卡或奖励中获得。\n  ・每 1 天限 1 次的挑战副本\n  ・害虫图鉴完成度奖励\n  ・每 1 天限 7 次的坚固捕虫网关卡（活动后半程追加）",
-    "無限城HP回復蜜を {0} 個消費して\n以下の花騎士のHPを100%回復します": "消耗 {0} 个无限城 HP 回复蜜，\n为下列花骑士回复 100% HP。",
-    "ラブメーターEXPが\n{0}上昇する": "爱之计量条经验\n提升 {0}。",
-    "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を<font color='#ff0000'> {1} </font>個 売却しますか？<br><br><br><br><br><br> {2} 所持数 　{3} -> <font color='#ff0000'>{4}</font><br>売却ゴールド　 {5}</P></TEXTFORMAT>": "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售「{0}」<font color='#ff0000'> {1} </font> 个吗？<br><br><br><br><br><br> {2}持有数量 {3} → <font color='#ff0000'>{4}</font><br>出售所得金币 {5}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を<font color='#ff0000'> {1} </font>個 売却しますか？<br><br><br><br><br> {2} 所持数 　{3} -> <font color='#ff0000'>{4}</font></P></TEXTFORMAT>": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售「{0}」<font color='#ff0000'> {1} </font> 个吗？<br><br><br><br><br> {2}持有数量 {3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を {1} 使用して<br>{2}を {3} 精製しますか？<br><br><br><br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，<br>精炼「{2}」{3} 个吗？<br><br><br><br><br><br><br>{4}持有数量 {5} → {6}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を {1} 使用して<br>{2}を {3} 精製しますか？<br><br><br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，<br>精炼「{2}」{3} 个吗？<br><br><br><br><br><br>{4}持有数量 {5} → {6}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">本当に{0}を {1} 精製しますか？<br>{2}所持数 {3} -> {4}</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定精炼「{0}」{1} 个吗？<br>{2}持有数量 {3} → {4}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を {1} 精製しました</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已精炼「{0}」{1} 个。</P></TEXTFORMAT>",
-    "{0},+1～+10の\nいずれかが{1}個必要です": "「{0}」或其+1～+10版本，任选一种，需要{1}个。",
-    "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を {1} 使用して、{2}を {3} 精製しますか？<br>{4}に精製した装備はうしなわれます<br>{5}<br><font size=\"14\">※1度に大量の精製を行うと、完了まで時間がかかる場合があります    </font><br><br><br><br><br>{6}所持数 {7} -> {8}</P></TEXTFORMAT>": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定消耗「{0}」{1} 个，精炼「{2}」{3} 个吗？<br>用于精炼「{4}」的装备将被消耗。<br>{5}<br><font size=\"14\">※每 1 次大量精炼时，完成可能需要较长时间。    </font><br><br><br><br><br>{6}持有数量 {7} → {8}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，<br>兑换「{2}」{3} 个吗？<br><br><br><br>{4}持有数量 {5} → {6}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"18\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"18\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<br><br><br><br><br><br>{4}所持数 {5} -> {6}</P></TEXTFORMAT>": "<FONT SIZE=\"18\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"18\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，<br>兑换「{2}」{3} 个吗？<br><br><br><br><br><br>{4}持有数量 {5} → {6}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して<br>{2}を {3} 交換しますか？<FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\"><br>※ナーエお迎えチケットは (副団長)、(庭園)の1つずつ配布されます</FONT><br><br><br>{4}所持数 {5} -> {6}</FONT></P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，<br>兑换「{2}」{3} 个吗？<FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\"><br>※娜艾迎接券（副团长）与（庭园）将各发放 1 张。</FONT><br><br><br>{4}持有数量 {5} → {6}</FONT></P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}消費して、以下のアイテム交換しますか？<br>{2}所持数 {3} -> {4}</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」{1} 个，兑换以下道具吗？<br>{2}持有数量 {3} → {4}</P></TEXTFORMAT>",
-    "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}交換しました<br>プレゼントボックスよりお受け取りください</P></TEXTFORMAT>": "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换「{0}」{1} 个。<br>请前往礼物箱领取。</P></TEXTFORMAT>",
     "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">付费华灵石 {0} → {1}<br>免费华灵石 {2} → {3}</P></TEXTFORMAT>",
-    "所持 {0}:{1}": "持有 {0}：{1}",
     "交換制限:{0}": "兑换限制：{0}",
-    "交換期限:{0}": "兑换期限：{0}",
-    "{0}を{1}交換しました": "已兑换「{0}」{1} 个。",
-    "<FONT SIZE=\"10\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}を{1}交換しました<br><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\">※{2}は (副団長)、(庭園)の1つずつ配布されました<br></FONT>プレゼントボックスよりお受け取りください</FONT></P></TEXTFORMAT>": "<FONT SIZE=\"10\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换「{0}」{1} 个。<br><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\">※「{2}」的（副团长）与（庭园）版本已各发放 1 个。<br></FONT>请前往礼物箱领取。</FONT></P></TEXTFORMAT>",
-    "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>合計<font color='#12e5e8'> {0} </font>BETで<br><font color='#fbd817'> {1} </font><font color='#ffffff'>をGET</font><br></P></TEXTFORMAT>": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>累计投注<font color='#12e5e8'> {0} </font> 即可获得<br><font color='#fbd817'> {1} </font><font color='#ffffff'></font><br></P></TEXTFORMAT>",
     "・アイテムパック購入では、\n　価格に相当する華霊石(有償)に、\n 　おまけ(無償)がセットで含まれています\n・華霊石(有償)の払い戻しはできません\n・華霊石(有償)の利用期限は購入日から180日間です\n・利用期限が切れた華霊石(有償)は消失します\n・購入日の古い華霊石(有償)から優先して消費され、\n　全ての華霊石(有償)を消費した後に、\n　華霊石(無償)が消費されます\n・おまけ(無償)には別段の定めがない場合、利用期限はありません\n・おまけ(無償)として付与されるもののうち、利用期限が設定されているものは、\n　期限が終了すると、使用ができなくなる場合があります\n・Google Play版で購入した華霊石(有償)は、\n　Google Play版以外の環境では使用できません": "・道具礼包含与价格等值的付费华灵石及免费赠品。\n・付费华灵石无法退款，自购买日起有效期为 180 天，到期后消失。\n・优先消耗购买时间较早的付费华灵石，全部用完后再消耗免费华灵石。\n・除另有说明外，免费赠品没有有效期。设有有效期的赠品到期后可能无法使用。\n・通过 Google Play 版购买的付费华灵石只能在该版本使用。",
     "・アイテムパック購入では、\n　価格に相当する華霊石(有償)に、\n　おまけ(無償)がセットで含まれています\n・華霊石(有償)の払い戻しはできません\n・華霊石(無償)から優先して消費され、\n　全ての華霊石(無償)を消費した後に、\n　華霊石(有償)が消費されます\n・おまけ(無償)には別段の定めがない場合、利用期限はありません\n・おまけ(無償)として付与されるもののうち、利用期限が設定されているものは、\n　期限が終了すると、使用ができなくなる場合があります\n・iOS版で購入した華霊石(有償)は、\n　iOS版以外の環境では使用できません": "・道具礼包含与价格等值的付费华灵石及免费赠品。\n・付费华灵石无法退款。\n・优先消耗免费华灵石，全部用完后再消耗付费华灵石。\n・除另有说明外，免费赠品没有有效期。设有有效期的赠品到期后可能无法使用。\n・通过 iOS 版购买的付费华灵石只能在该版本使用。",
     "素材アイテム": "素材道具"
@@ -80,68 +37,12 @@
       "◆关于「$1」\n  使用后出击无需消耗体力。\n  获得未持有害虫的概率为 100%，\n  并且必定出现大号或小号个体。\n  若该采集点已没有未持有的害虫，\n  将从该采集点可能出现的害虫中随机获得。\n\n坚固的捕虫网可在下列关卡或奖励中获得。\n  ・每 1 天限 1 次的挑战副本\n  ・害虫图鉴完成度奖励\n  ・每 1 天限 7 次的坚固捕虫网关卡（活动后半程追加）"
     ],
     [
-      "^おめでとうございます！[ \\u3000]*\\n[ \\u3000]*BETしたスワンボートが当たりました[ \\u3000]*\\n[ \\u3000]*『([\\s\\S]{1,160}?)』を獲得しました！[ \\u3000]*\\n[ \\u3000]*獲得した『([\\s\\S]{1,160}?)』を[ \\u3000]*\\n[ \\u3000]*アイテムに交換しましょう！$",
-      "恭喜！你投注的天鹅艇赢了。\n获得了「$1」！\n用获得的「$2」去兑换道具吧！"
-    ],
-    [
-      "^華霊石（有償）([\\s\\S]{1,160}?)個と華霊石（無償）([\\s\\S]{1,160}?)個の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*華霊石（有償）([\\s\\S]{1,160}?)個と華霊石（無償）([\\s\\S]{1,160}?)個の購入を反映しました$",
-      "此前购买 $1 个付费华灵石及 $2 个免费华灵石未正常完成，\n已补记 $3 个付费华灵石及 $4 个免费华灵石的购买结果。"
-    ],
-    [
-      "^華霊石所持数[ \\u3000]*華霊石\\(有償\\)([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*華霊石\\(無償\\)([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)$",
-      "华灵石持有数量　付费 $1 → $2　免费 $3 → $4"
-    ],
-    [
       "^華霊石所持数[ \\u3000]*華霊石\\(無償\\)([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*華霊石\\(有償\\)([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)$",
       "华灵石持有数量　免费 $1 → $2　付费 $3 → $4"
     ],
     [
       "^※アイテム報酬は([\\s\\S]{1,160}?)メンテナンス終了後に、プレゼントボックスへ送られます[ \\u3000]*\\n[ \\u3000]*※キャンペーンは([\\s\\S]{1,160}?)メンテナンス終了後から([\\s\\S]{1,160}?)メンテナンス開始前の期間で適用されます$",
       "※道具奖励将于 $1 维护结束后发至礼物箱。\n※活动自 $2 维护结束起生效，至 $3 维护开始前结束。"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)([\\s\\S]{1,160}?)個の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)([\\s\\S]{1,160}?)個の購入を反映しました$",
-      "此前购买 $1 $2 个未正常完成，\n已补记 $3 $4 个的购买结果。"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)([\\s\\S]{1,160}?)枚の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)([\\s\\S]{1,160}?)枚の購入を反映しました$",
-      "此前购买 $1 $2 枚未正常完成，\n已补记 $3 $4 枚的购买结果。"
-    ],
-    [
-      "^ナズポンから([\\s\\S]{1,160}?)が連続で排出されたので、[ \\u3000]*\\n[ \\u3000]*「([\\s\\S]{1,160}?)」をお送りいたします！[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)を使ってマスを進めましょう！$",
-      "荠菜扭蛋连续抽出 $1，\n特此送上「$2」！\n用 $3 继续向前走吧！"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)が累計到達数[ \\u3000]*([\\s\\S]{1,160}?)に到達しました[ \\u3000]*\\n[ \\u3000]*おめでとうございます！[ \\u3000]*\\n[ \\u3000]*報酬はプレゼントボックスからお受け取りください$",
-      "「$1」的累计收集量已达 $2。\n恭喜！请前往礼物箱领取奖励。"
-    ],
-    [
-      "^華霊石（有償）([\\s\\S]{1,160}?)個の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*華霊石（有償）([\\s\\S]{1,160}?)個の購入を反映しました$",
-      "此前购买 $1 个付费华灵石未正常完成，\n已补记 $2 个付费华灵石的购买结果。"
-    ],
-    [
-      "^華霊石（無償）([\\s\\S]{1,160}?)個の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*華霊石（無償）([\\s\\S]{1,160}?)個の購入を反映しました$",
-      "此前购买 $1 个免费华灵石未正常完成，\n已补记 $2 个免费华灵石的购买结果。"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)の購入処理が[ \\u3000]*\\n[ \\u3000]*正常に終了していなかったため[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)の購入を反映しました$",
-      "此前购买「$1」未正常完成，\n已补记「$1」的购买结果。"
-    ],
-    [
-      "^出撃するおすすめの属性は([\\s\\S]{1,160}?)属性になります[ \\u3000]*\\n[ \\u3000]*クジラ艇の編成の属性と異なりますが、[ \\u3000]*\\n[ \\u3000]*出撃しますか？$",
-      "推荐以$1属性出击。\n当前鲸鱼艇编队的属性与推荐属性不同，\n确定出击吗？"
-    ],
-    [
-      "^スタミナ回復蜜を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*個消費してスタミナを[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*回復します$",
-      "消耗 $1 个体力回复蜜，恢复 $2 点体力。"
-    ],
-    [
-      "^華霊石を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*個消費してスタミナを[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*回復します$",
-      "消耗 $1 个华灵石，恢复 $2 点体力。"
-    ],
-    [
-      "^無限城HP回復蜜を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*個消費して[ \\u3000]*\\n[ \\u3000]*以下の花騎士のHPを100%回復します$",
-      "消耗 $1 个无限城 HP 回复蜜，\n为下列花骑士回复 100% HP。"
     ],
     [
       "^※アイテムは([\\s\\S]{1,160}?)、キャンペーンは([\\s\\S]{1,160}?)に[ \\u3000]*\\n[ \\u3000]*配布、適用されます。$",
@@ -152,48 +53,12 @@
       "（付费 $1 个＋免费最多 $2 个）"
     ],
     [
-      "^([\\s\\S]{1,160}?),\\+1～\\+10の[ \\u3000]*\\n[ \\u3000]*いずれかが([\\s\\S]{1,160}?)個必要です$",
-      "需要 $2 个「$1」或其 +1～+10 版本。"
-    ],
-    [
       "^（[ \\u3000]*有償[ \\u3000]*([\\s\\S]{1,160}?)個\\+無償[ \\u3000]*([\\s\\S]{1,160}?)個）$",
       "（付费 $1 个＋免费 $2 个）"
     ],
     [
-      "^進化合成専用、[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)、★4以上で必要$",
-      "进化合成专用，\n★4 及以上$1角色需要此素材。"
-    ],
-    [
-      "^進化合成専用、[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)、★5以下で必要$",
-      "进化合成专用，\n★5 及以下$1角色需要此素材。"
-    ],
-    [
-      "^進化合成専用、[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)、★3以下で必要$",
-      "进化合成专用，\n★3 及以下$1角色需要此素材。"
-    ],
-    [
-      "^ラブメーターEXPが[ \\u3000]*\\n[ \\u3000]*([\\s\\S]{1,160}?)上昇する$",
-      "爱之计量条经验\n提升 $1。"
-    ],
-    [
-      "^あと([\\s\\S]{1,160}?)枚獲得で[ \\u3000]*\\n[ \\u3000]*次の報酬を獲得$",
-      "再获得 $1 张\n即可领取下一项奖励。"
-    ],
-    [
       "^所持[ \\u3000]*([\\s\\S]{1,160}?):([\\s\\S]{1,160}?)$",
       "持有 $1：$2"
-    ],
-    [
-      "^※内容確認画面を閉じた際にはラインナップ([\\s\\S]{1,160}?)が設定されます$",
-      "※关闭内容预览后，将设定奖池 $1。"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)交換しました$",
-      "已兑换「$1」$2 个。"
-    ],
-    [
-      "^([\\s\\S]{1,160}?)メンテナンス終了後に配布予定です。$",
-      "预计在 $1 维护结束后发放。"
     ],
     [
       "^全体クリアポイント数：([\\s\\S]{1,160}?)ポイント$",
@@ -204,16 +69,8 @@
       "讨伐数量 $1 只"
     ],
     [
-      "^1回[ \\u3000]*([\\s\\S]{1,160}?)消費$",
-      "每 1 次消耗 $1"
-    ],
-    [
       "^所持数[ \\u3000]*([\\s\\S]{1,160}?)$",
       "持有数量 $1"
-    ],
-    [
-      "^目玉報酬まであと([\\s\\S]{1,160}?)マス$",
-      "距离焦点奖励还差 $1 格"
     ],
     [
       "^交換制限:([\\s\\S]{1,160}?)$",
@@ -237,17 +94,6 @@
     ]
   ],
   "itemRichPatterns": [
-    [
-      "^(<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">)([^<>\\n]+?)を (<font color='#FF0000'>\\d+</font>) 消費して\\n(レイドボス)を召喚しますか？\\n\\2　所持数 (\\d+) -> (<font color='#FF0000'>-?\\d+</font>)(</FONT></P></TEXTFORMAT>)$",
-      "$1消耗$2 × $3，\n要召唤$4吗？\n$2 持有量 $5 → $6$7",
-      [
-        1,
-        3,
-        5,
-        6,
-        7
-      ]
-    ],
     [
       "^([^<>\\n]+?)<font color='#ff0000'>([0-9０-９,，]+)</font>を消費して、ブーストを([0-9０-９,，]+)時間行いますか？\\n\\1所持数 ([0-9０-９,，]+) -> <font color='#ff0000'>([0-9０-９,，]+)</font>\\n最大([0-9０-９,，]+)時間まで$",
       "要消耗$1 <font color='#ff0000'>$2</font> 个，加速 $3 小时吗？\n$1 持有量 $4 → <font color='#ff0000'>$5</font>\n最多 $6 小时"
@@ -284,79 +130,8 @@
       "要给娜艾<font color='0xFF0000'>$1</font>金币吗？"
     ],
     [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を<font[ \\u3000]*color='#ff0000'>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*</font>個[ \\u3000]*売却しますか？<br><br><br><br><br><br>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*<font[ \\u3000]*color='#ff0000'>([\\s\\S]{1,160}?)</font><br>売却ゴールド[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售「$1」<font color='#ff0000'> $2 </font> 个吗？<br><br><br><br><br><br> $3持有数量 $4 → <font color='#ff0000'>$5</font><br>出售所得金币 $6</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\"></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を<font[ \\u3000]*color='#ff0000'>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*</font>個[ \\u3000]*売却しますか？<br><br><br><br><br>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*<font[ \\u3000]*color='#ff0000'>([\\s\\S]{1,160}?)</font></P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售「$1」<font color='#ff0000'> $2 </font> 个吗？<br><br><br><br><br> $3持有数量 $4 → <font color='#ff0000'>$5</font></P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*使用して<br>([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*精製しますか？<br><br><br><br><br><br><br>([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「$1」$2 个，<br>精炼「$3」$4 个吗？<br><br><br><br><br><br><br>$5持有数量 $6 → $7</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*使用して<br>([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*精製しますか？<br><br><br><br><br><br>([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「$1」$2 个，<br>精炼「$3」$4 个吗？<br><br><br><br><br><br>$5持有数量 $6 → $7</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"4\"[ \\u3000]*EMBEDFONTS=\"0\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">本当に([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*精製しますか？<br>([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定精炼「$1」$2 个吗？<br>$3持有数量 $4 → $5</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"4\"[ \\u3000]*EMBEDFONTS=\"0\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*精製しました</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已精炼「$1」$2 个。</P></TEXTFORMAT>"
-    ],
-    [
-      "^<TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"16\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*使用して、([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*精製しますか？<br>([\\s\\S]{1,160}?)に精製した装備はうしなわれます<br>([\\s\\S]{0,160}?)<br><font[ \\u3000]*size=\"14\">※1度に大量の精製を行うと、完了まで時間がかかる場合があります[ \\u3000]*</font><br><br><br><br><br>([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"16\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定消耗「$1」$2 个，精炼「$3」$4 个吗？<br>用于精炼「$5」的装备将被消耗。<br>$6<br><font size=\"14\">※每 1 次大量精炼时，完成可能需要较长时间。    </font><br><br><br><br><br>$7持有数量 $8 → $9</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*(<br[ \\u3000]*/>)?</FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)消費して<br>([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*交換しますか？((?:<br>){1,9})([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　$1</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗 $2 × $3<br>兑换 $4 × $5？$6$7 持有量 $8 → $9</P></TEXTFORMAT>",
-      [
-        1,
-        6
-      ]
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"18\">[ \\u3000]*(<br[ \\u3000]*/>)?</FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"18\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)消費して<br>([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*交換しますか？((?:<br>){1,9})([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"18\">　$1</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"18\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗 $2 × $3<br>兑换 $4 × $5？$6$7 持有量 $8 → $9</P></TEXTFORMAT>",
-      [
-        1,
-        6
-      ]
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*(<br[ \\u3000]*/>)?</FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)消費して<br>([\\s\\S]{1,160}?)を[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*交換しますか？<FONT[ \\u3000]*SIZE=\"15\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\"[ \\u3000]*COLOR=\"#FF0000\"><br>※ナーエお迎えチケットは[ \\u3000]*\\(副団長\\)、\\(庭園\\)の1つずつ配布されます</FONT>((?:<br>){1,9})([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</FONT></P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　$1</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗 $2 × $3<br>兑换 $4 × $5？<FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\"><br>※副团长用和庭园用的娜艾迎接券各发放 1 张。</FONT>$6$7 持有量 $8 → $9</FONT></P></TEXTFORMAT>",
-      [
-        1,
-        6
-      ]
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*(<br[ \\u3000]*/>)?</FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)消費して、以下のアイテム交換しますか？<br>([\\s\\S]{1,160}?)所持数[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　$1</FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗 $2 × $3，兑换以下道具？<br>$4 持有量 $5 → $6</P></TEXTFORMAT>",
-      [
-        1
-      ]
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"20\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"4\"[ \\u3000]*EMBEDFONTS=\"0\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)交換しました<br>プレゼントボックスよりお受け取りください</P></TEXTFORMAT>$",
-      "<FONT SIZE=\"20\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换「$1」$2 个。<br>请前往礼物箱领取。</P></TEXTFORMAT>"
-    ],
-    [
       "^<FONT[ \\u3000]*SIZE=\"14\"><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*EMBEDFONTS=\"0\"><P[ \\u3000]*ALIGN=\"CENTER\"><FONT[ \\u3000]*SIZE=\"14\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">華霊石\\(有償\\)[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)<br>華霊石\\(無償\\)[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*->[ \\u3000]*([\\s\\S]{1,160}?)</P></TEXTFORMAT>$",
       "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">付费华灵石 $1 → $2<br>免费华灵石 $3 → $4</P></TEXTFORMAT>"
-    ],
-    [
-      "^<FONT[ \\u3000]*SIZE=\"10\">[ \\u3000]*<br[ \\u3000]*/></FONT><TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"4\"[ \\u3000]*EMBEDFONTS=\"0\"><FONT[ \\u3000]*SIZE=\"20\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\">([\\s\\S]{1,160}?)を([\\s\\S]{1,160}?)交換しました<br><FONT[ \\u3000]*SIZE=\"15\"[ \\u3000]*LETTERSPACING=\"0\"[ \\u3000]*KERNING=\"0\"[ \\u3000]*EMBEDFONTS=\"0\"[ \\u3000]*COLOR=\"#FF0000\">※([\\s\\S]{1,160}?)は[ \\u3000]*\\(副団長\\)、\\(庭園\\)の1つずつ配布されました<br></FONT>プレゼントボックスよりお受け取りください</FONT></P></TEXTFORMAT>$",
-      "<FONT SIZE=\"10\">　<br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"4\" EMBEDFONTS=\"0\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">已兑换「$1」$2 个。<br><FONT SIZE=\"15\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\" COLOR=\"#FF0000\">※「$3」的（副团长）与（庭园）版本已各发放 1 个。<br></FONT>请前往礼物箱领取。</FONT></P></TEXTFORMAT>"
-    ],
-    [
-      "^<TEXTFORMAT[ \\u3000]*LEFTMARGIN=\"5\"[ \\u3000]*RIGHTMARGIN=\"5\"[ \\u3000]*LEADING=\"-2\"[ \\u3000]*><P[ \\u3000]*ALIGN=\"LEFT\"><FONT[ \\u3000]*SIZE=\"11\"><font[ \\u3000]*color='#ffffff'></font>合計<font[ \\u3000]*color='#12e5e8'>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*</font>BETで<br><font[ \\u3000]*color='#fbd817'>[ \\u3000]*([\\s\\S]{1,160}?)[ \\u3000]*</font><font[ \\u3000]*color='#ffffff'>をGET</font><br></P></TEXTFORMAT>$",
-      "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" ><P ALIGN=\"LEFT\"><FONT SIZE=\"11\"><font color='#ffffff'></font>累计投注<font color='#12e5e8'> $1 </font> 即可获得<br><font color='#fbd817'> $2 </font><font color='#ffffff'></font><br></P></TEXTFORMAT>"
     ],
     [
       "^華霊石もしくはフラワーチケットを消費してスキンを解放しますか？\\n解放には合計でフラワーチケット(<font color='0xff0000'>[\\d,]+</font>)個分必要になります。\\n\\(華霊石は(<font color='0xff0000'>[\\d,]+</font>)でフラワーチケット(<font color='0xff0000'>[\\d,]+</font>)として計算します\\)$",
@@ -401,10 +176,10 @@
     ]
   ],
   "htmlEntries": {
-    "選択できる素材がありません\n<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>": "没有可选素材。\n<font color='0xFF0000'>原因：连 1 个可选素材都没有。</font>",
+    "選択できる素材がありません\n<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>": "没有可选素材\n<font color='0xFF0000'>原因：连 1 个可选素材都没有</font>",
     "選択できる素材がありません\n<font color='0xFF0000'>原因：これ以上レベルが上がりません</font>": "没有材料可供选择\n<font color='0xFF0000'>原因：等级已达上限</font>",
     "選択できる素材がありません\n<font color='0xFF0000'>原因：対象のステータス上昇が限界に達しています</font>": "没有材料可供选择\n<font color='0xFF0000'>原因：该属性的提升量已达上限</font>",
-    "<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>": "<font color='0xFF0000'>原因：连 1 个可选素材都没有。</font>",
-    "<font color='#ff0000'>※+8以上の装備が含まれています</font>": "<font color='#ff0000'>※所选素材中含有强化至 +8 或更高的装备。</font>"
+    "<font color='0xFF0000'>原因：選択できる素材が1つもありません</font>": "<font color='0xFF0000'>原因：连 1 个可选素材都没有</font>",
+    "<font color='#ff0000'>※+8以上の装備が含まれています</font>": "<font color='#ff0000'>※所选素材中含有强化至 +8 或更高的装备</font>"
   }
 }

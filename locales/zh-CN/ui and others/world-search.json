@@ -45,7 +45,7 @@
     }
   },
   "systemTemplates": {
-    "worldSearchOwnedReward": "{0}　持有量：{1}\n{2}"
+    "worldSearchOwnedReward": "{0}  持有量:{1}\n{2}"
   },
   "entries": {
     "COMPLETE!!": "已达标",

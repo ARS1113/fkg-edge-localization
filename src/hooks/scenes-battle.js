@@ -204,10 +204,6 @@
         if (output !== input) {
           args[index] = output;
           translated = true;
-        } else if (ns.api.isChineseDisplay(output) &&
-            (battleEntry("battleStat", input) !== undefined ||
-              (index !== 8 && Object.hasOwn(ns.state.catalog.ui.entries, input)))) {
-          translated = true;
         }
       }
       return translated ? withBattleRich(source => source, () => original.apply(this, args), true) : original.apply(this, args);
@@ -220,8 +216,7 @@
         const field = names?.[key] && layout?.getText(names[key]);
         const width = field?.style?.wordWrapWidth;
         if (width > 0) ns.api.markScopedText(field, source =>
-          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true], undefined, undefined,
-          (source, output) => ns.api.isChineseDisplay(output) && battleEntry("battleAutoResult", ns.api.normalize(source)) !== undefined);
+          battleEntry("battleAutoResult", ns.api.normalize(source)) ?? source, [width, 44, true]);
       }
       return result;
     });
@@ -230,8 +225,7 @@
       for (const field of this._texts ?? []) {
         const width = field.style?.wordWrapWidth;
         if (width > 0) ns.api.markScopedText(field, source =>
-          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74], undefined, undefined,
-          (source, output) => ns.api.isChineseDisplay(output) && battleEntry("battleStageAbility", ns.api.normalize(source)) !== undefined);
+          battleEntry("battleStageAbility", ns.api.normalize(source)) ?? source, [width, 74]);
       }
       return result;
     });

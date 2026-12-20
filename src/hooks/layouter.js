@@ -209,6 +209,7 @@
         register(layout, field, {
           bounds,
           skill: { bounds, description: /description$/iu.test(field),
+            nativeName: /name(?:text)?$/iu.test(field),
             title: field === "SkillsName" && (layout === "knight_detail_ref" || layout === "knight_skill_mouse_over") },
           ...(layout.startsWith("whale_") && { whaleBounds: bounds }),
         });
@@ -227,11 +228,6 @@
         const output = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
         return output ? source.replace(key, () => output) : ns.api.transform(source);
       },
-      isLocalized: (source, output) => {
-        const key = ns.api.normalize(source);
-        const scoped = ns.state.catalog?.ui.scopedEntries?.stageHint?.[key];
-        return scoped !== undefined ? ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
-      },
     };
     for (const [layout, bounds] of [["dialog_stage_clear_hint", [550, 40, true]], ["event_karakuri_confirmation", [240, 40]]]) {
       for (const field of ["abilityName1", "abilityName2", "abilityName3"]) register(layout, field, { bounds, scope: stageHint });
@@ -246,11 +242,6 @@
         register(layout, field, { scope: {
           minFontSize: layout === "garden_insect_popup" ? 8 : undefined,
           translate: (source) => ns.state.catalog?.ui.scopedEntries?.[key]?.[source] ?? ns.api.transform(source),
-          isLocalized: (source, output) => {
-            const entries = ns.state.catalog?.ui.scopedEntries?.[key];
-            return entries && Object.hasOwn(entries, source) ?
-              ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
-          },
         } });
       }
     }
@@ -259,12 +250,6 @@
         const key = ns.api.normalize(source);
         const output = ns.state.catalog?.ui.entries[key];
         return output ? source.replace(key, () => output) : ns.api.transform(source);
-      },
-      isLocalized: (source, output) => {
-        const key = ns.api.normalize(source);
-        const entries = ns.state.catalog?.ui.entries;
-        return entries && Object.hasOwn(entries, key) ?
-          ns.api.isChineseDisplay(output) : ns.api.transformDetailed(source).localized;
       },
     };
     register("workroom_glossary_list", "titleText", { scope: glossaryTitle });
@@ -302,7 +287,16 @@
         }
         if (spec && ns.getMeta(field).layoutSpec !== spec) {
           if (spec.literal) ns.api.protectText(field);
-          Object.assign(ns.ensureMeta(field), spec, { layoutSpec: spec });
+          const meta = Object.assign(ns.ensureMeta(field), spec, { layoutSpec: spec });
+          if (spec.skill?.nativeName && (spec.skill.title || spec.whaleBounds)) {
+            const entries = Object.values(type._layoutJSON?.[layout] ?? {});
+            const label = entries.find(entry => entry.name === key);
+            const rate = entries.find(entry => entry.name === (spec.skill.title ? "SkillsRate" : "skillRate"));
+            if (rate?.x > label?.x) {
+              const width = rate.x - label.x;
+              meta.skill = { ...spec.skill, availableWidth: () => width };
+            }
+          }
           field.dirty = true;
         }
         return field;
@@ -358,7 +352,7 @@
       const entries = ns.state.catalog?.ui.entries;
       if (!entries || !Object.hasOwn(entries, source)) return label;
       const output = entries[source];
-      if ((output === source && !ns.api.isChineseDisplay(output)) ||
+      if (output === source ||
           !ns.api.sameTags(source, output) || ns.api.numbers(source) !== ns.api.numbers(output)) return label;
       ns.api.markScopedText(label, value => value.replace(source, () => output), undefined, undefined, undefined, () => true);
       if (area?.width > 0 && ns.state.fontReady) ns.api.fitRenderedRichText(label, [area.width, Infinity]);

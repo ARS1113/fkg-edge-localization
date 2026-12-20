@@ -33,8 +33,7 @@
       const character = typeof name === "string" && name && name !== "[キャラ名]" ? localCharacter(name) : undefined;
       const output = titleText(this.name, character);
       if (typeof output !== "string") return native;
-      const translated = output !== native ||
-        (ns.api.isChineseDisplay(output) && Object.hasOwn(translations.titles, ns.api.normalize(this.name ?? "")));
+      const translated = output !== native;
       return translated ? ns.api.rememberTemplate(output) : output;
     });
 
