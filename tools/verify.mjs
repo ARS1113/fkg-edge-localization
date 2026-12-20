@@ -4225,7 +4225,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   const countRaw = p5Util.substitute(p5Text.EXCHANGE_FORMAT_COUNT, "3");
   assert.equal(countRaw, "あと3回");
   assert.equal(ns.api.transform(countRaw), "剩余 3 次");
-  assert.equal(new MockExchangeData(5, 2).exchangeNumberOfTimesLimitedString, "还可兑换3次");
+  assert.equal(new MockExchangeData(5, 2).exchangeNumberOfTimesLimitedString, "剩余3次");
   assert.equal(new MockBreedLayer().update(5), "还需5次");
 
   // Stage 10: migrated 16 standard templates, typed arguments, protection & edge cases.
@@ -4569,6 +4569,17 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   }
   worldResult.setContent("未収録の庭具テスト\n庭園の模様替えをすることができます");
   assert.equal(worldResult.content.updateText(false), "未収録の庭具テスト\n庭園の模様替えをすることができます");
+
+  // Aquarium cruiser skill names in whale_cruiser_organize_list_item resolve via whaleEntries;
+  // pure English DARTS・SHOOT stays verbatim and non-whale scope remains protected.
+  const whaleSkillField = { nativeName: true, whale: true };
+  assert.equal(ns.api.translateBattleSkillField("マンタ=レイ", whaleSkillField), "蝠鲼射线");
+  assert.equal(ns.api.translateBattleSkillField("カジキャノン", whaleSkillField), "旗鱼炮");
+  assert.equal(ns.api.translateBattleSkillField("ロブ・スターキャノン", whaleSkillField), "龙虾星炮");
+  assert.equal(ns.api.translateBattleSkillField("アンコウラッシュ", whaleSkillField), "鮟鱇突袭");
+  assert.equal(ns.api.translateBattleSkillField("DARTS・SHOOT", whaleSkillField), undefined);
+  assert.equal(ns.api.translateWhaleText("DARTS・SHOOT"), "DARTS・SHOOT");
+  assert.equal(ns.api.translateBattleSkillField("マンタ=レイ", { nativeName: true }), undefined);
 }
 
 console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");

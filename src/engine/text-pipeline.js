@@ -385,13 +385,15 @@
     const source = ns.api.normalize(value);
     const level = /^(.*?)\s*(Lv\.?\s*\d+(?:\s*[/／]\s*\d+\s*発動率\s*\d+(?:\.\d+)?[%％])?)$/u.exec(source);
     const name = level ? level[1] : source;
-    const whaleTitle = ns.api.whaleSkillNames?.has(name) ? ns.state.catalog.ui.entries[name] : undefined;
+    const whaleTitle = (field.whale || ns.api.whaleSkillNames?.has(name))
+      ? (ns.state.catalog.ui.whaleEntries?.[name] ?? ns.state.catalog.ui.entries[name])
+      : undefined;
     if (!whaleTitle && ns.api.otherEntityText.has(name) && !ns.api.characterText.has(name)) return undefined;
     let title = whaleTitle ?? ns.state.catalog.ui.battleSkills?.names[name] ?? ns.state.catalog.character.entries[name];
     if (typeof title !== "string" || !ns.api.sameTags(name, title) || ns.api.numbers(name) !== ns.api.numbers(title)) return undefined;
     // Keep English skill lettering verbatim. A combined label can still
     // localize the activation rate without changing the skill's spelling.
-    if (/[A-Za-z]/u.test(name) && /^[A-Za-z0-9\s.!！?？,’'&-]+$/u.test(name)) {
+    if (/[A-Za-z]/u.test(name) && /^[A-Za-z0-9\s.!！?？,’'&・-]+$/u.test(name)) {
       if (!level) return value;
       title = name;
     }

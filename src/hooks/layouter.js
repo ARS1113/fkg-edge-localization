@@ -210,7 +210,8 @@
           bounds,
           skill: { bounds, description: /description$/iu.test(field),
             nativeName: /name(?:text)?$/iu.test(field),
-            title: field === "SkillsName" && (layout === "knight_detail_ref" || layout === "knight_skill_mouse_over") },
+            title: field === "SkillsName" && (layout === "knight_detail_ref" || layout === "knight_skill_mouse_over"),
+            whale: layout.startsWith("whale_") },
           ...(layout.startsWith("whale_") && { whaleBounds: bounds }),
         });
       }
