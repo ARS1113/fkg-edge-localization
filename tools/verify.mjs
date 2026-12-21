@@ -283,7 +283,7 @@ const angelicaProfiles = catalog.characters.filter(({ baseName }) => baseName ==
 const verbenaProfiles = catalog.characters.filter(({ baseName }) => baseName === "クマツヅラ");
 const inushoumaProfiles = catalog.characters.filter(({ baseName }) => baseName === "イヌショウマ");
 for (const [profiles, versions, skins, ids, loginLines] of [
-  [manryouProfiles, 3, 2, 12, 4],
+  [manryouProfiles, 4, 2, 15, 6],
   [snowdropProfiles, 5, 2, 17, 6],
   [lavenderProfiles, 5, 1, 17, 6],
   [serruriaProfiles, 5, 2, 18, 6],
@@ -321,7 +321,7 @@ for (const [profiles, versions, skins, ids, loginLines] of [
   [apricotProfiles, 4, 1, 14, 5],
   [tsutsujiProfiles, 4, 2, 16, 5],
   [shuumeigikuProfiles, 4, 1, 13, 5],
-  [plumeriaProfiles, 3, 1, 12, 4],
+  [plumeriaProfiles, 4, 1, 15, 6],
   [enishidaProfiles, 3, 0, 9, 4],
   [ganraikouProfiles, 3, 1, 10, 4],
   [stargrassProfiles, 3, 3, 12, 3],
@@ -446,6 +446,20 @@ for (const [name, personId, versions] of [
   ["ウサギノオ",119,[[133501,133502,433501],[133503,133504,433503,433504]]],
   ["ルナリア",120,[[150201,150202,450201,450202],[150205,150206,450205,450206]]],
   ["ローレンティア",122,[[140701,140702,440701,440702],[140703,140704,440703,440704]]],
+  ["ペポ",132,[[124003,124004,424003],[124005,124006,424005]]],
+  ["エキナセア",135,[[140809,140810,440809,440810],[140825,140826,440825,440826]]],
+  ["サンダーソニア",141,[[122709,122710,422709,422710],[122723,122724,422723]]],
+  ["ポインセチア",143,[[116001,116002,416001,416002],[116007,116008,416007,416008]]],
+  ["ホーリー",145,[[116201,116202,416201,416202],[116203,116204,416203,416204]]],
+  ["センリョウ",146,[[126501,126502,426501,426502],[126503,126504,426503]]],
+  ["ユリ",152,[[122711,122712,422711,422712],[122729,122730,422729]]],
+  ["アカシア",155,[[132403,132404,432403],[132415,132416,432415]]],
+  ["ベロニカ",159,[[144401,144402,444401,444402],[144425,144426,444425]]],
+  ["シャムサクララン",279,[[157301,157302,457301],[157303,157304,457303,457304]]],
+  ["ラナンキュラス",161,[[132907,132908,432907,432908],[132933,132934,432933]]],
+  ["ヒメシャラ",162,[[121701,121702,421701,421702],[121703,121704,421703]]],
+  ["ベルゲニア",163,[[117601,117602,417601,417602],[117603,117604,417603,417604]]],
+  ["ローズマリー",170,[[111105,111106,411105,411106],[111113,111114,411113,411114]]],
   ["ゲウム",524,[[151915,151916,451915,451916]]],
   ["コットン",703,[[110101,110102,410101]]],
   ["ツバキ",50,[[111701,111702,411701,411702],[111703,111704,411703,411704]]],
@@ -512,13 +526,13 @@ for (const [name, personId, versions] of [
 ]) {
   const profiles = catalog.characters.filter(p => p.baseName === name);
   thirdTierProfiles.push(...profiles);
-  assert.equal(profiles.length, versions.length + (["ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
+  assert.equal(profiles.length, versions.length + (["ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["ベロニカ", "ユリ", "サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
   for (const ids of versions) {
     const profile = profiles.find(p => p.masterCharacterIds.includes(ids[0]));
     assert.deepEqual([...profile.masterCharacterIds], ids);
     assert.ok(Object.keys(profile.bonusStageEntries).length);
     const keys = ["c/" + ids[0] + "/fkg_loginbonus"];
-    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
+    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
     assert.deepEqual(Object.keys(profile.loginBonusVoiceEntries).sort(), keys);
     assert.deepEqual(Object.values(profile.loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
   }
@@ -550,6 +564,8 @@ for (const [ids, base, dress, label] of [
   [[153201001],153201,"4コマ劇場","4格剧场"],
   [[133001001],133001,"4コマ劇場","4格剧场"],
   [[111103001],111103,"4コマ劇場","4格剧场"],
+  [[122711001],122711,"4コマ劇場","4格剧场"],
+  [[144425001],144425,"クリスマス　セクシー","圣诞　性感"],
   [[110101000],110101,"別バージョン","其他版本"],
   [[111701001],111701,"4コマ劇場","4格剧场"],
   [[111501000],111501,"バナナ","香蕉"],
@@ -600,7 +616,27 @@ for (const name of ["反転せしラディエル", "終焉を謡うカセクシ�
 const lotusSkin = thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703000));
 assert.equal(lotusSkin.loginBonusReview[0].association, "client-resolved-audio");
 assert.deepEqual(lotusSkin.loginBonusVoiceEntries, thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703)).loginBonusVoiceEntries);
-assert.equal(catalog.characters.length,105 + additionalFourPanelCount + firstTierProfiles.length + secondTierProfiles.length + thirdTierProfiles.length);
+const newYearProfiles = [
+  ["蒲苇",[143507,143508,443507,443508],"フレイムランペイジ","烈焰狂袭"],
+  ["蒲苇(新春)",[143509,143510,443509],"メェルシュトローム","咩咩大漩涡"],
+  ["鸡蛋花(新春)",[125013,125014,425013],"ジャッジメント・フォール","裁决之陨"],
+  ["阿尔卡(初梦)",[170017,170018,470017],"初夢のオリジオン","初梦的起源"],
+  ["娜丽花(新春)",[142019,142020,442019],"氷術・ハッピーフィンイヤー","冰术·新年鱼快"],
+  ["朱砂根(祝颂花神衣)",[126407,126408,426407],"瑞祥・万代の寿ぎ","瑞祥·万世祝颂"],
+].map(([displayName, ids, skill, translated]) => {
+  const profiles = catalog.characters.filter(p => p.masterCharacterIds?.some(id => ids.includes(id)));
+  assert.equal(profiles.length, 1, displayName);
+  const [profile] = profiles;
+  assert.deepEqual(Array.from(profile.masterCharacterIds), ids);
+  assert.equal(profile.displayName, displayName);
+  assert.equal(profile.entries[skill], translated);
+  assert.ok(Object.keys(profile.bonusStageEntries).length);
+  return profile;
+});
+// Manryou and Plumeria are already included in the first two tiers.
+const additionalNewYearProfiles = newYearProfiles.filter(p => !firstTierProfiles.includes(p) && !secondTierProfiles.includes(p));
+assert.equal(additionalNewYearProfiles.length, 4);
+assert.equal(catalog.characters.length,105 + additionalNewYearProfiles.length + additionalFourPanelCount + firstTierProfiles.length + secondTierProfiles.length + thirdTierProfiles.length);
 const outerKnightNames = new Set(["ナイドホグル", "ミズウォルム", "フラスベルグ"]);
 const outerKnightProfiles = catalog.characters.filter(({ baseName }) => outerKnightNames.has(baseName));
 assert.equal(outerKnightProfiles.length, 9);
@@ -614,9 +650,9 @@ assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ほっぺちゃ
 const worldFlowerNames = new Set(["ブロス", "ウィン", "ベル", "サン", "リリ", "レン", "アマル", "アルカ"]);
 const worldFlowerProfiles = catalog.characters.filter(({ baseName }) => worldFlowerNames.has(baseName));
 const worldFlowerSkins = worldFlowerProfiles.filter(({ skinNames }) => skinNames);
-assert.equal(worldFlowerProfiles.length - worldFlowerSkins.length,16);
+assert.equal(worldFlowerProfiles.length - worldFlowerSkins.length,17);
 assert.equal(worldFlowerSkins.length,25);
-assert.equal(new Set(worldFlowerProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size,74);
+assert.equal(new Set(worldFlowerProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size,77);
 assert.deepEqual(Array.from(worldFlowerSkins.find(({ variant }) => variant === "彼シャツ").masterCharacterIds),[130049002,130049003]);
 assert.deepEqual(Array.from(worldFlowerSkins.filter(({ variant }) => variant === "別バージョン")
   .flatMap(({ masterCharacterIds }) => Array.from(masterCharacterIds))).sort(),[190001000,190002000]);
@@ -680,7 +716,18 @@ for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/ext
   host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
   assert(!redirected(url),url);
 }
-assert.equal(folders["main and event story"].length,24);
+assert.equal(folders["main and event story"].length,33);
+const nerineNewYearQuest = "618f82c6d7947a47e282de77852c8661.bin";
+assert(folders["character story"].includes(nerineNewYearQuest));
+assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[nerineNewYearQuest], ["assets/event/story/" + nerineNewYearQuest]);
+const newYearStories = folders["story-meta"].json["story-new-year-2027.json"].storySpeakers.files;
+assert.equal(new Set(newYearStories).size, 9);
+for (const file of newYearStories) {
+  assert(folders["main and event story"].includes(file), file);
+  assert.equal(catalog.storySpeakers[file]["パンパスグラス"], "蒲苇");
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file], ["assets/event/story/" + file]);
+  assert(!redirected(host + "assets/event/story/" + file + ".bak"));
+}
 for (const file of [
   "0b3fe5e66626ffb29068d97e9d3a2fa5.bin",
   "5e8758a1d8a7f9ffc2e06d905b5b2636.bin",
@@ -724,6 +771,68 @@ for (const [file, path] of firstGetPaths) {
   }
   assert(!redirected(host+path+"/extra"),path);
 }
+const hanamomoByDir = {
+  dscene: ["a479b2eb76fd2b19b24d2dbe1834e20d.bin", "2cd40175745b9b0626133b8040419142.bin", "7791db7031f59233f7aba8227f8248cc.bin", "1f737805b92a193d927bedc655d7c244.bin", "da9d2cdd0811d94be5732da6042b2b6d.bin"],
+  hscene_r18: ["031efdff8be39070d5e559a02547bfe1.bin", "44a2302e60a010f75ee1b73047a16734.bin", "e4149e285ee989ab8d75009066af8565.bin", "c64f6153030255752b5aac9d848e4c05.bin", "d5bd8460bcbb70eda074cd94490ab201.bin", "e65850e9bd7baab4daf041027ebcd776.bin", "7d05e89a68f13351063de92311f6cd43.bin", "bf01a7a3cf1bbdfa73972222d5ff58d3.bin", "cdd593690fd1357ed7abbd10b4cf66a4.bin"],
+  ks: ["2e5555dc45ca52351246aff952d063f0.bin"],
+  story: ["0b0f1ed991ef80d53f2e702abe500ee3.bin", "e511509da4305ceb05ebf43d173a75dc.bin", "faa27fe55ed22f9118efd27f29266bb9.bin", "02a5720e19bfddd6f8496dda63079f17.bin", "a910cf7fa390eab37e5a268583d62cf8.bin", "bbaf268ff4cf6bc96550507d7b6f11b4.bin", "e33d79a1ef38687837c0ba01d79c05d0.bin", "b56350b3cf88acb4bbcf2d96a1f9b0a6.bin", "26e51946f8d4c923a5117eaea52f7611.bin", "dcdad9de1523c03d1dfab4064a651061.bin", "6c82f74842a6c2191feb6e5c40c836e0.bin", "9f3935ec61297aaa78135d27b286aeae.bin", "e6ec993aa1e8d9010ee681adad032f96.bin", "2443ac132f35c4223d0a493e6fa76927.bin", "846901059c7c39a994d47d2521552c55.bin", "eac8d449bfc255fa23d7cbf4109fd446.bin", "cb45ac3aa0a107d2938c71a0c04efaea.bin", "37bb7e18e5be15f774d63b699c4f9a9e.bin", "fb1c013d9231bebef59de574d1ee5c06.bin", "baa9490ff8899d21913738f298ff926e.bin", "df46bc571204266eccbeff98a289234d.bin", "14e458c9b470d8f3a940f20b78852cfc.bin", "04053d3d4005fe75e2d3aa161090b687.bin", "1593a97df71d8c3ea9f0220d2e1965aa.bin"],
+};
+assert.equal(Object.values(hanamomoByDir).flat().length,39);
+for (const [dir,files] of Object.entries(hanamomoByDir)) for (const file of files) {
+  const path = "assets/event/"+dir+"/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  const wrongDir = dir === "story" ? "dscene" : "story";
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
+assert(!redirected(host+"assets/event/dscene/00000000000000000000000000000000.bin"));
+const inushoumaByDir = {
+  dscene: ["fc60c94d2706c5ede479bc692cc0b774.bin", "c99978ef56ea511a5eeb261e085a84b4.bin"],
+  hscene_r18: ["65df25756580be5cc4c5156ec42c2b80.bin", "87dc141839ca9d6ac5df2a3cfe53b8a8.bin"],
+  story: ["2144b12ba3fef0bea4345fadc129023e.bin", "f411c7b5bd07008f1c7d57c8856fe166.bin", "9189891ab3cb269bf13b8f4ed1cb82ea.bin", "ac247210d12997dac4c1939294231635.bin", "7926c007369cee5efd8a28d920f06564.bin", "2de7476b7f45148bc28458131f094bc3.bin"],
+};
+assert.equal(Object.values(inushoumaByDir).flat().length,10);
+for (const [dir,files] of Object.entries(inushoumaByDir)) for (const file of files) {
+  const path = "assets/event/"+dir+"/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  const wrongDir = dir === "story" ? "dscene" : "story";
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
+assert(!redirected(host+"assets/event/dscene/00000000000000000000000000000001.bin"));
+const nerineNewYearByDir = {
+  new: ["12b73d314734538ecd32671e08071cfa.bin"],
+  story: ["0c425c7f39037916b6589f90bbf8bfc2.bin", "ad6d4a7853f5afb8e471861ddd2ebc48.bin", "618f82c6d7947a47e282de77852c8661.bin"],
+  dscene: ["3dc004e47e5f1a6f7a674200dc1af37f.bin"],
+  hscene_r18: ["c08ef84c7a0e4c6d06211e156e1829d8.bin"],
+};
+assert.equal(Object.values(nerineNewYearByDir).flat().length,6);
+for (const [dir,files] of Object.entries(nerineNewYearByDir)) for (const file of files) {
+  const path = "assets/event/"+dir+"/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  const wrongDir = dir === "story" ? "dscene" : "story";
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
+assert(!redirected(host+"assets/event/new/00000000000000000000000000000001.bin"));
 const added = "1234567890abcdef1234567890abcdef.bin";
 const additional = {...folders,"character story":[...folders["character story"],added]};
 const previous = rules;
@@ -1068,7 +1177,7 @@ for (const suffix of ["技花", "装花"]) {
   assert.equal(ns.api.getItemTranslation("ラベンダーの" + suffix), "薰衣草的" + suffix);
   assert.equal(ns.api.getItemTranslation("セルリア(きぐるみ)の" + suffix), "新娘花(玩偶服)的" + suffix);
 }
-for (const { abilities = [], skinNames = {}, baseName } of [...worldFlowerProfiles, ...outerKnightProfiles, ...firstTierProfiles, ...secondTierProfiles, ...thirdTierProfiles]) {
+for (const { abilities = [], skinNames = {}, baseName } of [...new Set([...additionalNewYearProfiles, ...worldFlowerProfiles]), ...outerKnightProfiles, ...firstTierProfiles, ...secondTierProfiles, ...thirdTierProfiles]) {
   for (const [source, translation] of abilities) {
     assert.equal(ns.api.translateRichText(source, undefined, true),translation,source);
     assert.equal(ns.api.numbers(source),ns.api.numbers(translation),source);
@@ -1473,6 +1582,13 @@ for (const [reward,localized] of [
   assert.equal(label.drawnStyle.fontFamily,ns.api.chineseFont);
   assert.equal(dialog.message,original);
   assert.equal(ns.state.activeRichReward,undefined);
+}
+{
+  const message = "『カケナガァシグモを捕獲』の達成\nおめでとうございます\n報酬はプレゼントボックスよりお受け取りください\n一部アイテムは直接追加されました";
+  const { dialog } = rewardDialog(message);
+  assert.equal(dialog.onLayouterComplete().updateText(false),
+    "「捕获温泉卵蜘蛛」已完成\n恭喜！\n请到礼物箱领取奖励。\n部分道具已直接发放。");
+  assert.equal(dialog.message, message);
 }
 const taggedReward = "『試験任務』\nのクリア報酬として\n華霊石を<font color='#ff0000'>1000</font>個獲得しました\nプレゼントボックスよりお受け取りください";
 const taggedLabel = rewardDialog(taggedReward).dialog.onLayouterComplete();
@@ -2100,10 +2216,26 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   const audioClips = new Set();
   let active = 0;
   let pending = 0;
+  const newYearLoginIds = [143507, 143509, 125013, 170017, 142019, 126407];
+  for (const [index, profile] of newYearProfiles.entries()) {
+    const key = "c/" + newYearLoginIds[index] + "/fkg_loginbonus";
+    const [review] = profile.loginBonusReview;
+    assert.equal(review.audioResource, key);
+    assert.deepEqual(review.characterOrSkinIds, profile.masterCharacterIds);
+    assert.ok(resources.get(key));
+    for (const id of profile.masterCharacterIds) {
+      assert.equal(renderLogin(id), resources.get(key));
+      assert.equal(renderLogin(id, "event.mp3", true), variant);
+    }
+  }
+  assert.notEqual(renderLogin(143507), renderLogin(143509));
+  assert.equal(renderLogin(143507, "143509", true), resources.get("c/143509/fkg_loginbonus"));
+  assert.equal(renderLogin(143509, "142019", true), variant);
+  loginPrefs.loginBonusCharacter = false;
   for (const { masterCharacterIds, loginBonusReview, loginBonusEntries } of worldFlowerProfiles) {
     assert.ok(loginBonusReview?.length);
     for (const row of loginBonusReview) {
-      audioClips.add(row.clip);
+      audioClips.add((row.batch ?? "world-flower") + ":" + row.clip);
       const [source, expected] = row.candidate ? [row.candidate.ja, row.candidate.zhCN] :
         Object.entries(loginBonusEntries ?? {})[0] ?? [];
       assert.ok(source && expected && expected.split("\n").length <= 4);
@@ -2124,8 +2256,8 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
       }
     }
   }
-  assert.equal(audioClips.size,23);
-  assert.equal(active,35);
+  assert.equal(audioClips.size,24);
+  assert.equal(active,38);
   assert.equal(pending,7);
 }
 const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
@@ -2332,6 +2464,13 @@ const missions=ns.state.catalog.ui.missions.rewards;
 missions.set(ns.api.compact(rawReward),longReward);
 data.MasterItemList.DataList.push({strName:rawReward,ItemCategoryID:7});
 rewardGame.net={constant:{Common:{ITEM_CATEGORY_ID_CHARACTER:1,ITEM_CATEGORY_ID_EQUIPMENT:2}}};
+{
+  const eventRewards = new ClaimAllDialog(["バウンティマネー × 150", "大物害虫の手配書 × 25",
+    "スキップチケット × 3", "強化精霊召喚キー × 10", "スキップチケット × 5", "水影の秘石の欠片 × 6"]);
+  eventRewards.initialList();
+  assert.deepEqual(eventRewards.list.rows.map(row => row.text), ["赏金 × 150", "大型害虫通缉令 × 25",
+    "扫荡券 × 3", "强化精灵召唤钥匙 × 10", "扫荡券 × 5", "水影秘石碎片 × 6"]);
+}
 const directReward="----以下はプレゼントボックスに含まれません----";
 const batchDialog=new ClaimAllDialog([directReward,rawReward+" × 1000","未収録の交換品 × 1"]);
 batchDialog.initialList();
@@ -3398,6 +3537,12 @@ const presentSamples = [
   ["デイリー探訪　達成報酬", "每日任务巡礼 达成奖励"],
   ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
   ["「毎月7日or27日はナズナの日！虹の昇華石ステージ」の勲章3 獲得報酬", "「每月 7 日或 27 日是荠菜之日！虹之升华石关卡」勋章 3 获得奖励"],
+  ["カケナガァシグモを捕獲　達成報酬", "捕获温泉卵蜘蛛 达成奖励"],
+  ["緊急共闘作戦　その1　達成報酬", "紧急协同作战 第1部分的达成奖励"],
+  ["緊急共闘作戦　その2　達成報酬", "紧急协同作战 第2部分的达成奖励"],
+  ["緊急共闘作戦　その3　達成報酬", "紧急协同作战 第3部分的达成奖励"],
+  ["EXダンジョン・世界花の力EXステージをクリア　達成報酬", "通关 EX 副本「世界花之力 EX」 达成奖励"],
+  ["「ゆったりゆっくり年越しの湯」の勲章3 獲得報酬", "「悠闲自在的跨年温泉」勋章 3 获得奖励"],
   ["「サンタは夜更かしがお好き」の勲章3 獲得報酬", "「圣诞老人爱熬夜」勋章 3 获得奖励"],
   ["クリスマスキャンペーン！　ログインボーナス 7日目", "圣诞节庆典！登录奖励 第7天"],
   ["マンスリーCPクエスト（前半）4/5 達成報酬", "月度活动任务（前半）4/5 达成奖励"],
@@ -3418,7 +3563,36 @@ for (const [source, expected] of presentSamples) {
   assert.equal(ns.api.numbers(source), ns.api.numbers(expected), source);
   assert.equal(ns.api.sameTags(source, expected), true, source);
 }
+for (const profile of newYearProfiles) {
+  const name = profile.names[0];
+  assert.equal(ns.api.transform(name), profile.displayName);
+  assert.equal(ns.api.transform("★6" + name), "★6" + profile.displayName);
+  for (const [source, target] of profile.abilities) {
+    const styles = {};
+    const html = source.replace(/【([^】]+)】/gu, (_, keyword) => {
+      const index = Object.keys(profile.keywords).indexOf(keyword);
+      assert.ok(index >= 0, keyword);
+      const tag = "id" + index;
+      styles[tag] = {};
+      return "<" + tag + ">" + keyword + "</" + tag + ">";
+    });
+    const rendered = ns.api.translateRichText(html, styles);
+    assert.equal(rendered.replace(/<[^>]*>/gu, ""), target.replace(/[【】]/gu, ""));
+    for (const tag of Object.keys(styles)) assert.ok(rendered.includes("<" + tag + ">"), source);
+  }
+}
+assert.equal(ns.api.transform("ススキ"), "芒草");
+assert.equal(ns.api.transform("アシ"), "アシ");
+assert.equal(ns.api.transform("パンパスグラス(未収録衣装)"), "パンパスグラス(未収録衣装)");
+assert.equal(ns.api.transform("光輝と雄大な槍"), "光辉与壮阔之枪");
+assert.equal(ns.api.transform("新春と光輝な杖"), "新春与光辉之杖");
+assert.equal(ns.api.transform("新春と幸せなな扇子"), "新春与幸福之折扇");
+assert.equal(ns.api.transform("万華祭の贈り物"), "万华祭的礼物");
+assert.equal(ns.api.transform("パンパスグラスの新年"), "蒲苇的新年");
 const stageCases = [
+  ["キャラ紹介：ネリネ", "角色介绍：娜丽花"],
+  ["キャラ紹介：パンパスグラス", "角色介绍：蒲苇"],
+  ["キャラ紹介：プルメリア", "角色介绍：鸡蛋花"],
   ["月曜極限任務　選ばれし者の試練", "周一极限任务　天选者的试炼"],
   ["火曜極限任務　選ばれし者の試練", "周二极限任务　天选者的试炼"],
   ["木曜極限任務 選ばれし者の試練", "周四极限任务　天选者的试炼"],
@@ -3436,6 +3610,18 @@ const stageCases = [
   ["黄金の世界花『ザフラ・アルアマル』", "黄金世界花「扎夫拉·阿马尔」"],
   ["Lv.250  オヨゲナイモムシ", "Lv.250  旱鸭子幼虫"],
   ["LV??　カラクリメガロマックス", "LV??　机关巨无霸"],
+  ["緊急任務　ゆったりゆっくり年越しの湯", "紧急任务　悠闲自在的跨年温泉"],
+  ["仕事納まらず！？", "年底还收不了工！？"],
+  ["いざ桃源郷！", "出发，去桃源乡！"],
+  ["【お試しCQ1】プルメリア", "【试看CQ1】鸡蛋花"],
+  ["【お試しCQ1】パンパスグラス", "【试看CQ1】蒲苇"],
+  ["【お試しCQ1】ネリネ", "【试看CQ1】娜丽花"],
+  ["ゆったりゆっくり年越しの湯", "悠闲自在的跨年温泉"],
+  ["緊急任務　ゆったりゆっくり年越しの湯(年末年始)", "紧急任务　悠闲自在的跨年温泉(年末年初)"],
+  ["アルカの年越し", "阿尔卡的跨年夜"],
+  ["人世一夜の大晦日", "人世一夜的除夕"],
+  ["イソガシ年始のご挨拶", "忙碌幼虫来拜年"],
+  ["Lv.80  カケナガァシグモ", "Lv.80  温泉卵蜘蛛"],
   ["緊急任務　サンタは夜更かしがお好き", "紧急任务　圣诞老人爱熬夜"],
   ["聖夜の1日5回 アンプルゥ・上 ダンジョン", "圣夜 1 天 5 次 安瓿·上副本"],
   ["1日5回 アンプルゥ・上 ダンジョン", "1 天 5 次 安瓿·上副本"],
@@ -3475,7 +3661,7 @@ for (const [source, expected] of [
 for (const [id, name] of [
   [3428,"ほっぺちゃん"], [3429,"アルカ"], [4004,"アネモネ"], [4020,"ジュズダマ(パラレルメサイア)"],
   [4079,"オシロイバナ"], [4080,"ヒガンバナ"], [4082,"サンカクサボテン"],
-  [4113,"パディントン"], [4135,"シギラリア(水着)"],
+  [4113,"パディントン"], [4135,"シギラリア(水着)"], [4145,"ハシリドコロ(愛のギフト)"],
 ]) {
   const label = ns.api.getItemTranslation(name + "団長補佐任命権");
   assert.match(label, /^团长辅佐任命权（.+）$/u, String(id));
@@ -3514,9 +3700,12 @@ for (const [name, description, title, condition] of [
   assert.equal(conditionField.updateText(false), `活动期间${condition}`);
 }
 for (const [name, description, title, condition] of [
-  ["プレゼントクバリモスを捕獲", "「サンタは夜更かしがお好き」に\n出現するボスを5体討伐", "捕获派礼物蛾", "讨伐「圣诞老人爱熬夜」中的 5 只首领"],
-  ["緊急任務要請　その3", "「サンタは夜更かしがお好き」\nステージを3回クリアする", "紧急任务委托·第 3 项", "通关「圣诞老人爱熬夜」关卡 3 次"],
-  ["EXダンジョン・世界花の力EXステージをクリア", "「サンタは夜更かしがお好き」\n世界花の力EXステージを1回クリア", "通关 EX 副本「世界花之力 EX」", "通关「圣诞老人爱熬夜」的世界花之力 EX 关卡 1 次"],
+  ["カケナガァシグモを捕獲", "「ゆったりゆっくり年越しの湯」に\n出現するボスを5体討伐", "捕获温泉卵蜘蛛", "讨伐「悠闲自在的跨年温泉」中的 5 只首领"],
+  ["緊急共闘作戦　その1", "「ゆったりゆっくり年越しの湯」で\n出現するレイドボスと1回戦闘する", "紧急协同作战·第 1 项", "与「悠闲自在的跨年温泉」中的突袭首领交战 1 次"],
+  ["緊急共闘作戦　その2", "「ゆったりゆっくり年越しの湯」で\n出現するレイドボスと3回戦闘する", "紧急协同作战·第 2 项", "与「悠闲自在的跨年温泉」中的突袭首领交战 3 次"],
+  ["緊急共闘作戦　その3", "「ゆったりゆっくり年越しの湯」で\n出現するレイドボスと5回戦闘する", "紧急协同作战·第 3 项", "与「悠闲自在的跨年温泉」中的突袭首领交战 5 次"],
+  ["EXダンジョン・世界花の力EXステージをクリア", "「ゆったりゆっくり年越しの湯」\n世界花の力EXステージを1回クリア", "通关 EX 副本「世界花之力 EX」", "通关「悠闲自在的跨年温泉」的世界花之力 EX 关卡 1 次"],
+  ["未収録の任務", "「別のイベント」で出現するレイドボスと3回戦闘する", "未収録の任務", "「別のイベント」で出現するレイドボスと3回戦闘する"],
   ["マンスリーCPクエスト（前半）4/5", "キャンペーン中に探索を24回プレイする", "月度活动任务（前半）4/5", "活动期间进行 24 次探索"],
   ["マンスリーCPクエスト（後半）1/5", "キャンペーン中に討伐に10回出撃してクリアする", "月度活动任务（后半）1/5", "活动期间完成 10 次讨伐"],
   ["マンスリーCPクエスト（後半）5/5", "キャンペーン中に討伐に50回出撃してクリアする", "月度活动任务（后半）5/5", "活动期间完成 50 次讨伐"],
@@ -3545,6 +3734,113 @@ assert.equal(ns.api.transform("7日継続ログインボーナスですわ。"),
 assert.equal(ns.api.getItemTranslation("聖夜のマグカップ2026"), "圣夜马克杯2026");
 assert.equal(ns.api.getItemTranslation(" 4コマ劇場スキンパック<br/>第45弾"), " 4格剧场皮肤礼包<br/>第45弹");
 assert.equal(ns.api.getItemTranslation("4コマ劇場スキンパック第45弾"), "4格剧场皮肤礼包第45弹");
+// Phase 4.1: 2027 New Year holdable tickets & vouchers (4148, 4149, 4169, 4178, 4183) + live ticket pool 6650.
+for (const [source, expected] of [
+  ["年明けCP★6キャラ1体確定11連ガチャチケット2027", "新年活动★6角色必出1名11连扭蛋券2027"],
+  ["★6交換チケット(年末年始カムバック2027)", "★6 兑换券(年末年初回归2027)"],
+  ["新春キャラ交換チケット2027", "新春角色兑换券2027"],
+  ["★6キャラ選択券(新春2027)", "★6 角色自选券(新春2027)"],
+  ["『いねむり姫の冒険』応援キャンペーンガチャチケット", "『瞌睡公主的冒险』应援活动扭蛋券"],
+]) {
+  assert.equal(ns.api.getItemTranslation(source), expected, source);
+  assert.equal(ns.api.transform(source), expected, source);
+  assert.equal(ns.api.transform(source, undefined, false, false, "original"), source, source);
+}
+assert.equal(ns.api.transform("『いねむり姫の冒険』応援CPガチャチケット", undefined, false, false, "local"), "『瞌睡公主的冒险』应援活动扭蛋券");
+assert.equal(ns.api.transform("『いねむり姫の冒険』応援CPガチャチケット", undefined, false, false, "original"), "『いねむり姫の冒険』応援CPガチャチケット");
+// Phase 4.2: Protected gacha pool items (4150-4168, 4170-4177 including both 梅/竹/松 sets by ID, 4179) stay original Japanese.
+for (const [id, name] of [
+  [4150, "パンパスグラス(新春)/プルメリア(新春)出現率アップガチャ"],
+  [4151, "パンパスグラス(新春)/プルメリア(新春)ステップアップガチャ①"],
+  [4152, "パンパスグラス(新春)/プルメリア(新春)ステップアップガチャ②"],
+  [4153, "パンパスグラス(新春)/プルメリア(新春)ステップアップガチャ③"],
+  [4154, "パンパスグラス(新春)/プルメリア(新春)ステップアップガチャ④"],
+  [4155, "【有償限定】復刻特別キャラピックアップガチャ ネムノキ(夢想の小悪魔)"],
+  [4156, "年末年始！5種のスペシャル交換チケットセットガチャ"],
+  [4157, "【有償限定】特別キャラピックアップガチャ アルカ(初夢)"],
+  [4158, "ネリネ(新春)出現率アップガチャ"],
+  [4159, "ネリネ(新春)ステップアップガチャ①"],
+  [4160, "ネリネ(新春)ステップアップガチャ②"],
+  [4161, "ネリネ(新春)ステップアップガチャ③"],
+  [4162, "ネリネ(新春)ステップアップガチャ④"],
+  [4163, "マンリョウ(寿ぎの花神衣)出現率アップガチャ"],
+  [4164, "マンリョウ(寿ぎの花神衣)ステップアップガチャ①"],
+  [4165, "マンリョウ(寿ぎの花神衣)ステップアップガチャ②"],
+  [4166, "マンリョウ(寿ぎの花神衣)ステップアップガチャ③"],
+  [4167, "マンリョウ(寿ぎの花神衣)ステップアップガチャ④"],
+  [4168, "新春衣装 特別ピックアップガチャ"],
+  [4170, "謹賀新年！福袋ガチャ2027大"],
+  [4171, "謹賀新年！福袋ガチャ2027小"],
+  [4172, "新・毎月7日と27日はナズナの日！レコメンドガチャ！梅"],
+  [4173, "新・毎月7日と27日はナズナの日！レコメンドガチャ！竹"],
+  [4174, "新・毎月7日と27日はナズナの日！レコメンドガチャ！松"],
+  [4175, "新・毎月7日と27日はナズナの日！レコメンドガチャ！梅"],
+  [4176, "新・毎月7日と27日はナズナの日！レコメンドガチャ！竹"],
+  [4177, "新・毎月7日と27日はナズナの日！レコメンドガチャ！松"],
+  [4179, "謹賀新年！有償限定キャラ福袋ガチャ2027"],
+]) {
+  assert.equal(ns.api.getItemTranslation(name), undefined, `${id}:${name}`);
+  assert.equal(ns.api.transform(name), name, `${id}:${name}`);
+}
+// Phase 4.2: Pack 710475 (4koma skin pack #46) and Nazuna Day packs (710476-710479) + 2027/1/5 stone bonus descriptions.
+assert.ok(catalog.ui.skinShop.packIds.includes(710475));
+for (const [source, expected] of [
+  [" 4コマ劇場スキンパック<br/>第46弾", " 4格剧场皮肤礼包<br/>第46弹"],
+  [" 4コマ劇場スキンパック\n第46弾", " 4格剧场皮肤礼包\n第46弹"],
+  ["4コマ劇場スキンパック<br/>第46弾", "4格剧场皮肤礼包<br/>第46弹"],
+  ["4コマ劇場スキンパック\n第46弾", "4格剧场皮肤礼包\n第46弹"],
+  ["4コマ劇場スキンパック第46弾", "4格剧场皮肤礼包第46弹"],
+  ["イオノシジウム(4コマ劇場)", "小文心兰(4格剧场)"],
+  ["カタバミ(4コマ劇場)", "酢浆草(4格剧场)"],
+  ["毎月7日と27日は<br/>ナズナの日！パック", "每月7日与27日<br/>荠菜之日！礼包"],
+  ["毎月7日と27日は\nナズナの日！パック", "每月7日与27日\n荠菜之日！礼包"],
+  ["毎月7日と27日はナズナの日！パック", "每月7日与27日荠菜之日！礼包"],
+  ["毎月7日と27日は<br/>ナズナの日！スペシャルパック", "每月7日与27日<br/>荠菜之日！特别礼包"],
+  ["毎月7日と27日は\nナズナの日！スペシャルパック", "每月7日与27日\n荠菜之日！特别礼包"],
+  ["毎月7日と27日はナズナの日！スペシャルパック", "每月7日与27日荠菜之日！特别礼包"],
+]) {
+  assert.equal(ns.api.getItemTranslation(source), expected, source);
+}
+assert.equal(ns.api.getItemTranslation("カンナ(4コマ劇場)"), undefined);
+assert.equal(ns.api.transform("2027/1/5メンテまで"), "2027/1/5 维护前");
+assert.equal(
+  ns.api.transform("このアイテムパックは2027年1月5日メンテナンス前まで利用できます。"),
+  "本礼包可使用至 2027 年 1 月 5 日维护前。"
+);
+assert.equal(
+  ns.api.transform("毎月7日と27日はナズナの日！おすすめパックを1000DMMポイントで購入できます！このアイテムパックは本日中まで利用できます。 "),
+  "每月 7 日与 27 日是荠菜之日！推荐礼包可用 1000 DMM 点数购买！本礼包仅限当日使用。 "
+);
+assert.equal(
+  ns.api.transform("毎月7日と27日はナズナの日！おすすめパックを3000DMMポイントで購入できます！このアイテムパックは本日中まで利用できます。 "),
+  "每月 7 日与 27 日是荠菜之日！推荐礼包可用 3000 DMM 点数购买！本礼包仅限当日使用。 "
+);
+assert.equal(
+  ns.api.transform("毎月7日と27日はナズナの日！おすすめパックを1,000DMMポイントで購入できます！このアイテムパックは本日中まで利用できます。"),
+  "每月 7 日与 27 日是荠菜之日！推荐礼包可用 1,000 DMM 点数购买！本礼包仅限当日使用。"
+);
+assert.equal(ns.api.transform("このアイテムパックは本日中まで利用できます。"), "本礼包仅限当日使用。");
+assert.equal(
+  ns.api.transform("華霊石(有償)3000個＋華霊石(無償)3000個セット。※華霊石(有償)の有効期間は購入後180日間です。この華霊石増量キャンペーンは2027年1月5日メンテナンスまで利用できます。"),
+  "华灵石（付费）3000个＋华灵石（免费）3000个套装。※华灵石（付费）的有效期为购买后180天。本次华灵石增量活动可使用至2027年1月5日维护前。"
+);
+// Phase 5: Home recovery label, Navigator 27 (1003 day counts & no raw placeholder), Comeback / New Year movie prompts, and Garden English BGM retention.
+assert.equal(ns.api.transform("回復まで"), "距恢复");
+for (const days of ["1", "7", "30", "100", "３６５"]) {
+  assert.equal(ns.api.transform(`${days}日継続ログインボーナスですわ。`), `这是连续登录${days}天的奖励哦。`);
+}
+assert.equal(ns.api.transform("{1}日継続ログインボーナスですわ。"), "{1}日継続ログインボーナスですわ。");
+assert.equal(ns.api.getItemTranslation("カノコソウ(メイド)団長補佐任命権"), undefined);
+assert.equal(ns.api.transform("プッシュでスキップ"), "点击跳过");
+assert.equal(ns.api.translatePresentSource("カムバックログインボーナス"), "回归登录奖励");
+assert.equal(
+  ns.api.transform("ムービーを再生しますか？\n通信環境によっては読み込みに時間がかかる場合があります。\n※データ量があるため、Wi-Fi接続時に再生されることを推奨します"),
+  "要播放影片吗？\n加载时间因网络环境而异。\n※数据量较大，建议连接 Wi-Fi 后播放。"
+);
+assert.equal(ns.api.transform("ムービーをスキップしますか？"), "是否要跳过影片？");
+for (const bgm of ["Ancient Messiah", "ephemeral", "Will of the Planet", "The Never-ending Stage", "Parallel Messiah"]) {
+  assert.equal(ns.api.transform(bgm, undefined, false, true), bgm);
+}
 assert.equal(ns.api.getItemTranslation("GAMES15周年記念パック"), "GAMES15周年纪念礼包");
 assert.equal(
   ns.api.transform("GAMES15周年記念パックを5000DMMポイントで購入できます！2026年12月27日23:59まで利用できます。"),
@@ -3558,6 +3854,9 @@ assert.equal(
 assert.equal(ns.api.getItemTranslation("復刻ミストレコラボ記念！<br/>庭園テーマセットパック"), undefined);
 assert.equal(ns.api.getItemTranslation("復刻ナズナ特別スキンパック<br/>「ミストトレインガールズ」"), undefined);
 for (const retired of [
+  "「サンタは夜更かしがお好き」に出現するボスを5体討伐",
+  "「サンタは夜更かしがお好き」ステージを3回クリアする",
+  "「サンタは夜更かしがお好き」世界花の力EXステージを1回クリア",
   "シハツクリサリスを捕獲",
   "「花の世界の向こうから」に出現するボスを5体討伐",
   "「花の世界の向こうから」で出現するレイドボスと3回戦闘する",

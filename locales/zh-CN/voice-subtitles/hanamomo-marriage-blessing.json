@@ -1,0 +1,245 @@
+{
+  "characterVersion": "花桃［永远的誓（祝福）］",
+  "voices": {
+    "f/77/fkg_000077_introduction001_forever": {
+      "ja": "結婚したからには、あたしも立派なレディですわ！お嫁さんを子ども扱いなんてしたら許しませんことよ、団長さま！",
+      "zhCN": "既然结了婚，我就是位真正的淑女啦！团长大人，您要是还把自己的新娘当小孩子看，我可饶不了您哦！",
+      "source": "角色基础JSON（结婚台词）复用 + 原音核对"
+    },
+    "f/77/fkg_000077_battlestart001_forever": {
+      "ja": "お嫁さんを舐めないでくださいませ。",
+      "zhCN": "请不要小瞧您的新娘哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_battlestart001_forever.mp3"
+    },
+    "f/77/fkg_000077_battlestart002_forever": {
+      "ja": "伴侶を得た私に敵などいませんわ。",
+      "zhCN": "得到了伴侣的我，世上已经没有敌手了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_battlestart002_forever.mp3"
+    },
+    "f/77/fkg_000077_ptselect001_forever": {
+      "ja": "戦場でも家庭でも旦那様のお役に立って見せますわ。",
+      "zhCN": "无论是战场还是家里，我都会证明自己能帮上老公大人的忙哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_ptselect001_forever.mp3"
+    },
+    "f/77/fkg_000077_ptselect002_forever": {
+      "ja": "心配などいりません。夫なら堂々と見送ってくださいませ。",
+      "zhCN": "无需担心！身为丈夫，就请您堂堂正正地目送我出发吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_ptselect002_forever.mp3"
+    },
+    "f/77/fkg_000077_equipchange001_forever": {
+      "ja": "旦那様の愛が私を無敵のお嫁さんにするのですわ。",
+      "zhCN": "老公大人的爱，会让我成为无敌的新娘哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_equipchange001_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk001_forever": {
+      "ja": "団長様。買い物の時に抱っこするのはおやめください。夫婦じゃなくて親子に見られてしまいますわ。",
+      "zhCN": "团长大人，买东西的时候请不要抱着我。那样会被人当成父女，而不是夫妻的呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk001_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk002_forever": {
+      "ja": "恋愛経験豊富な私ですが結婚についてはえ?初恋で結婚したんだろって。ああ。妻をいじめないでくださいませ。",
+      "zhCN": "虽然我恋爱经验丰富，不过说到结婚嘛……咦？您说「你是初恋就结婚的吧」？啊，请不要欺负自己的妻子呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk002_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk003_forever": {
+      "ja": "ああ。早く大きくなりたいですわ。この調子じゃあいつまで経っても町の人たちに奥さん扱いしてもらえませんもの。",
+      "zhCN": "啊啊，真想快点长大呀。照这样下去，不管过多久，镇上的人都不会把我当成夫人呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk003_forever.mp3"
+    },
+    "f/77/fkg_000077_mypageignore_forever": {
+      "ja": "我慢しなきゃためなのに。旦那様。寂しいですわ。早くお帰りになってくださいませ。",
+      "zhCN": "明明应该忍耐下来的……老公大人，我好寂寞呀。请您快点回来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypageignore_forever.mp3"
+    },
+    "f/77/fkg_000077_loginbonus_forever": {
+      "ja": "あなたのお嫁さんが、ご褒美をいただいてまいりましたわ！もちろん、傷つけてなどおりません！妻として当然の務めですわ！",
+      "zhCN": "您的新娘把奖励领回来啦！\n当然，连一道划痕都没留下哦！\n这可是做妻子应尽的本分！",
+      "source": "角色基础JSON（loginBonusEntries）复用"
+    },
+    "f/77/fkg_000077_generalvoice001_forever": {
+      "ja": "この調子であなたの愛をもっともっと注いでくださいませ。",
+      "zhCN": "就这样，把您的爱再多、再多地倾注给我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_generalvoice001_forever.mp3"
+    },
+    "f/77/fkg_000077_generalvoice002_forever": {
+      "ja": "意地悪な旦那様にはお仕置きですの。",
+      "zhCN": "坏心眼的老公大人，是要受惩罚的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_generalvoice002_forever.mp3"
+    },
+    "f/77/fkg_000077_generalvoice003_forever": {
+      "ja": "なぐさめてくれるまでふんですの。",
+      "zhCN": "在您哄我之前……人家就一直「哼」着呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_generalvoice003_forever.mp3"
+    },
+    "f/77/fkg_000077_generalvoice004_forever": {
+      "ja": "私の旦那様呼んでみただけですの。",
+      "zhCN": "我的老公大人……我只是想试着叫叫看而已呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_generalvoice004_forever.mp3"
+    },
+    "f/77/fkg_000077_freegachaplay_forever": {
+      "ja": "妹が増えるのは嬉しいですけどそろそろ別のものが欲しいですわ。分かりますわよね、旦那様。私はあなたの奥さんですの。",
+      "zhCN": "妹妹变多虽然让我很开心，但差不多也该想要点别的东西了呢。您明白的吧，老公大人？我可是您的夫人呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_freegachaplay_forever.mp3"
+    },
+    "f/77/fkg_000077_staminamax_forever": {
+      "ja": "スタミナ全回復完了ですわ。お嫁さんとしてあなたのスケジュールは把握済みですの。さあ出撃とまいりましょう。",
+      "zhCN": "体力已经全部恢复完毕了呢。身为新娘，您的日程表我早已掌握了哦。来吧，我们出击吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_staminamax_forever.mp3"
+    },
+    "f/77/fkg_000077_bootmypagetalk001_forever": {
+      "ja": "ごご飯もお風呂もまだですの。ごめんなさいですの。え私を食べるつもりだったから大丈夫てええええ",
+      "zhCN": "饭、饭和洗澡都还没准备好呢……对不起呢……！咦？您说原本就打算吃掉我，所以没关系……诶、诶……诶诶诶诶！？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_bootmypagetalk001_forever.mp3"
+    },
+    "f/77/fkg_000077_bootmypagetalk002_forever": {
+      "ja": "今日こそは言わせていただきますわ。私をお膝に乗せるのはやめてくださいませ。妻の務めを果たせなくなってしまいますわ。",
+      "zhCN": "今天我一定要说清楚了哦。请不要再把我抱到膝盖上了。那样的话，我就没法履行妻子的职责了呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_bootmypagetalk002_forever.mp3"
+    },
+    "f/77/fkg_000077_bootmypagetalk003_forever": {
+      "ja": "今日のスケジュールはこちらですの。休憩時間も夫婦の時間もきちんと用意してありますわ。",
+      "zhCN": "今天的日程安排在这里呢。休息时间和夫妻时间，我都好好准备好了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_bootmypagetalk003_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk004_forever": {
+      "ja": "上の棚に届きませんわ。生理整頓はお嫁さんのお仕事ですのに。抱っこしちゃダメですわ、団長様。",
+      "zhCN": "够不到上面的架子呢。明明整理收纳是新娘的工作……可不许抱我哦，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk004_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk005_forever": {
+      "ja": "抱っこに加え頭をなでるのはやめてくださいませ。嬉しいのと悔しいので頭の中がぐちゃぐちゃになってしまいますわ。",
+      "zhCN": "抱我也就算了，请别再摸我的头了呀。又开心又不甘心，脑子里都乱成一团了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk005_forever.mp3"
+    },
+    "f/77/fkg_000077_mypagetalk006_forever": {
+      "ja": "妻になったからには旦那様に徹底的に甘えるのが夫婦の作法?もちろん知っておりましたわ。知らないはずがありませんの。",
+      "zhCN": "既然成了妻子，就要彻彻底底地向老公大人撒娇，这才是夫妻的礼仪？我当然早就知道了哦，怎么可能不知道呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_mypagetalk006_forever.mp3"
+    },
+    "f/77/fkg_000077_teien001_forever": {
+      "ja": "団長様はすごいですわ。お庭から伝わってきますの。",
+      "zhCN": "团长大人真厉害呢。从庭院里就能感受得到哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_teien001_forever.mp3"
+    },
+    "f/77/fkg_000077_teien002_forever": {
+      "ja": "ここを私たちの愛の巣しますわ。",
+      "zhCN": "我要把这里打造成我们的爱巢哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_teien002_forever.mp3"
+    },
+    "f/77/fkg_000077_teien003_forever": {
+      "ja": "別にお庭に嫉妬なんかしてませんわ。本当ですの。",
+      "zhCN": "我才没有嫉妒庭院什么的呢。是真的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_teien003_forever.mp3"
+    },
+    "f/77/fkg_000077_tanabata001_forever": {
+      "ja": "愛にも色々あるんだって分かるようになりましたの。お仕事を忘れるくらいに愛してしまうというのはとっても素敵だと思いますわ。",
+      "zhCN": "我渐渐明白了，原来爱也有各种各样的形式呢。能爱到连工作都忘记，我觉得那真是太美好了呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_tanabata001_forever.mp3"
+    },
+    "f/77/fkg_000077_tanabata002_forever": {
+      "ja": "早く成長して団長様の愛をちゃんと受け止められますように。これが今の私のお願い事ですわ。",
+      "zhCN": "希望我能快点成长，好好接住团长大人的爱。这就是我现在的心愿呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_tanabata002_forever.mp3"
+    },
+    "f/77/fkg_000077_summer001_forever": {
+      "ja": "アイスコーヒーは苦いですけど団長様のキスはとっても甘いですわ。つまり口移しなら私でもコーヒーを飲めると思いますの。",
+      "zhCN": "冰咖啡虽然很苦，但团长大人的吻却甜滋滋的呢。也就是说，如果用嘴喂的话，我想连我也能喝下咖啡了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_summer001_forever.mp3"
+    },
+    "f/77/fkg_000077_summer002_forever": {
+      "ja": "ふむふむ。なるほど。なかなかセクシーですわね。団長様今年の水着はバナナオーシャン風で行こうと思いますわ。",
+      "zhCN": "嗯嗯，原来如此，相当性感呢。团长大人，今年的泳装我打算选香蕉海洋风格的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_summer002_forever.mp3"
+    },
+    "f/77/fkg_000077_tsukimi001_forever": {
+      "ja": "夜更かしはお肌の天敵ですがお月見は例外ですの。愛し合う夫婦はいつでも一緒。あなたを置いてベッドに行くなんてありえませんわ。",
+      "zhCN": "虽然熬夜是肌肤的天敌，但赏月是例外呢。相爱的夫妻随时都要在一起。丢下您自己先去睡觉，这种事怎么可能呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_tsukimi001_forever.mp3"
+    },
+    "f/77/fkg_000077_tsukimi002_forever": {
+      "ja": "私の特製お団子ですわ。あなたのためにお餅つきを頑張りましたの。さあお口を開けてくださいませ。あーん。",
+      "zhCN": "这是我特制的团子哦。为了您，我可是努力捣了年糕呢。来，请张开嘴巴吧。啊——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_tsukimi002_forever.mp3"
+    },
+    "f/77/fkg_000077_autumn001_forever": {
+      "ja": "あなたと一緒だと何を食べても美味しさ倍増ですわ。これはつまり愛着こそが最強の調味料だということですわね。",
+      "zhCN": "只要和您在一起，无论吃什么都会美味倍增呢。也就是说，爱情才是最强的调味料呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_autumn001_forever.mp3"
+    },
+    "f/77/fkg_000077_autumn002_forever": {
+      "ja": "乾燥肌には注意してくださいませ。特に唇ですわ。ガサガサになってるとキスをする時に気になって仕方ありませんの。",
+      "zhCN": "请一定要注意皮肤干燥哦，尤其是嘴唇。要是变得干巴巴的，接吻的时候会令人在意得不行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_autumn002_forever.mp3"
+    },
+    "f/77/fkg_000077_halloween001_forever": {
+      "ja": "今年こそ露出多めの仮装ってどうして止めるんですの。妻の肌を他の人に見せたくない。なら仕方ありませんわね。",
+      "zhCN": "今年我可要穿露肤度高一点的变装……您为什么要拦着我呢？不想让别人看到妻子的肌肤？那也是没办法的事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_halloween001_forever.mp3"
+    },
+    "f/77/fkg_000077_halloween002_forever": {
+      "ja": "私もいつか子供に衣装を作ってあげたいですわ。もちろん親子お揃いできっととっても幸せだと思いますの。",
+      "zhCN": "我也想有一天亲手给孩子做装扮的衣服呢。当然是亲子同款的，我想那样一定会非常幸福哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_halloween002_forever.mp3"
+    },
+    "f/77/fkg_000077_winter001_forever": {
+      "ja": "旦那様を温めるのも妻の大切なお仕事ですの。さあ抱っこでも何でもしてくださいませ。あなたが寒いのですしこれはもう仕方ないですの。",
+      "zhCN": "温暖老公大人也是妻子的重要工作呢。来吧，不管是要抱抱还是别的什么，都请随意吧。毕竟您很冷嘛，这也是没办法的事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_winter001_forever.mp3"
+    },
+    "f/77/fkg_000077_winter002_forever": {
+      "ja": "旦那様の愛さえあれば寒いのなんてへっちゃら。今のはノロケノロケですわよ。団長様。",
+      "zhCN": "只要有老公大人的爱，区区寒冷才不算什么……阿嚏！刚才那个不算！不算数哦，团长大人！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_winter002_forever.mp3"
+    },
+    "f/77/fkg_000077_holychristmas001_forever": {
+      "ja": "団長様には私の成長をプレゼントいたしますわ。立派なお嫁さんになっていく私をぜひ楽しみにしててくださいませ。",
+      "zhCN": "我就把「我的成长」作为礼物送给团长大人吧。请一定好好期待我一步步变成出色新娘的样子哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_holychristmas001_forever.mp3"
+    },
+    "f/77/fkg_000077_holychristmas002_forever": {
+      "ja": "せっかくのクリスマスなのですし、頑張るのはお休みして、いっぱいいっぱい甘えたいですの。許してくださいますか?旦那様。",
+      "zhCN": "难得是圣诞节，我想先把努力放一边，尽情地向您撒撒娇呢。您会允许吗？老公大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_holychristmas002_forever.mp3"
+    },
+    "f/77/fkg_000077_newyear001_forever": {
+      "ja": "いつかは団長様とおとそをたしなみたいですわ。旦那様にお酌していただければ絶対に美味しく飲めると思いますの。",
+      "zhCN": "真希望有一天能和团长大人一起品尝屠苏酒呢。如果是老公大人为我斟酒的话，我想一定能喝得津津有味哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_newyear001_forever.mp3"
+    },
+    "f/77/fkg_000077_newyear002_forever": {
+      "ja": "おなかいっぱいですわ。でももっと食べないと大きくなれません。団長様。次は磯部焼きでもいいでしょうか?",
+      "zhCN": "吃得好饱呢。不过，不再多吃一点就长不大了。团长大人，下一个可以吃海苔烤年糕吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_newyear002_forever.mp3"
+    },
+    "f/77/fkg_000077_valentine001_forever": {
+      "ja": "チョコレート好きのお嫁さんとして一生懸命作りましたの。さあ受け取ってくださいませ。私の最高傑作ですわ。",
+      "zhCN": "身为热爱巧克力的新娘，我可是拼尽全力做的呢。来，请收下吧。这可是我的最高杰作哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_valentine001_forever.mp3"
+    },
+    "f/77/fkg_000077_valentine002_forever": {
+      "ja": "いろんなところでいろんな方々が愛をささやき合って私たちも負けてはいられませんの。団長様たいたいたいたい好きですわ。",
+      "zhCN": "到处都有好多人在互诉爱意……我们也不能输给他们呢。团长大人，我最、最、最、最喜欢您了哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_valentine002_forever.mp3"
+    },
+    "f/77/fkg_000077_whiteday001_forever": {
+      "ja": "お返しはチョコですの。常識よりお嫁さんの好みを優先したって嬉しいです。団長様。",
+      "zhCN": "回礼是巧克力呢？您说比起常识，更优先照顾新娘的喜好……我好开心，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_whiteday001_forever.mp3"
+    },
+    "f/77/fkg_000077_whiteday002_forever": {
+      "ja": "早く大きくなって団長様にふさわしいお返しをしたいですわ。毎日たっぷりと注いでいただくばかりではあまりにも不公平ですの。",
+      "zhCN": "真想快点长大，给团长大人送上配得上您的回礼呢。每天光让您对我倾注这么多，未免也太不公平了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_whiteday002_forever.mp3"
+    },
+    "f/77/fkg_000077_spring001_forever": {
+      "ja": "この時期は街で結婚式を見るたびにいつかは私もと憧れていましたわ。でも今は逆。私が憧れてもらう立場ですの。",
+      "zhCN": "每到这个时节，在街上看到婚礼时，我总憧憬着「什么时候我也能这样呢」。但现在反过来了，轮到我成为被人憧憬的那一方了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_spring001_forever.mp3"
+    },
+    "f/77/fkg_000077_spring002_forever": {
+      "ja": "公園に可愛い赤ちゃんがいっぱいでしたの。とっても可愛かったですわ。私もいつか赤ちゃんが欲しいです。団長様。",
+      "zhCN": "公园里有好多可爱的小宝宝呢，真的特别特别可爱哦。我也想有一天能有自己的小宝宝呢，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f77-fkg_000077_spring002_forever.mp3"
+    }
+  }
+}

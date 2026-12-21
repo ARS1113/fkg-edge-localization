@@ -1,0 +1,235 @@
+{
+  "characterVersion": "合欢(式典的礼装)",
+  "voices": {
+    "c/162421/fkg_holychristmas001": {
+      "ja": "メリークリスマス。団長殿。こんな風に心穏やかに聖夜を祝うことができるなんて嬉しいです。さあパーティーに参りましょう。エスコートしてくださいますか。",
+      "zhCN": "圣诞快乐，团长大人。能像这样心平气和地庆祝平安夜，真是太开心了。来，我们去参加派对吧。能请您护送我吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_holychristmas001.mp3"
+    },
+    "c/162421/fkg_gachaget": {
+      "ja": "団長殿、見てください。素敵なドレスでしょう？これを着ていると、今までより一層、気が引き締まる思いです。団長殿のために、力を尽くしますからね",
+      "zhCN": "团长大人，请看。这身礼服很漂亮吧？穿上它之后，感觉整个人比以往更加振作认真了。为了团长大人，我会竭尽全力的。",
+      "source": "初入手/换装剧情（new_162421）复用"
+    },
+    "c/162421/fkg_battlestart001": {
+      "ja": "穢れをすすぎ清めましょう。",
+      "zhCN": "来洗净这污秽吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_battlestart001.mp3"
+    },
+    "c/162421/fkg_generalvoice001": {
+      "ja": "こんなことあるんですね。",
+      "zhCN": "竟然会有这种事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_generalvoice001.mp3"
+    },
+    "c/162421/fkg_normalattack001": {
+      "ja": "眠りの際",
+      "zhCN": "睡吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_normalattack001.mp3"
+    },
+    "c/162421/fkg_generalvoice003": {
+      "ja": "悲しいです。",
+      "zhCN": "我很难过。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_generalvoice003.mp3"
+    },
+    "c/162421/fkg_skillattack001": {
+      "ja": "終わらせましょう。",
+      "zhCN": "就此结束吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_skillattack001.mp3"
+    },
+    "c/162421/fkg_generalvoice002": {
+      "ja": "水をかけてあげましょうか。",
+      "zhCN": "要不要给您泼点水呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_generalvoice002.mp3"
+    },
+    "c/162421/fkg_damage001": {
+      "ja": "深くを取りました。",
+      "zhCN": "是我失策了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_damage001.mp3"
+    },
+    "c/162421/fkg_damagetrap001": {
+      "ja": "油断しました。",
+      "zhCN": "我大意了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_damagetrap001.mp3"
+    },
+    "c/162421/fkg_dead001": {
+      "ja": "ここで膝をつくわけには",
+      "zhCN": "我不能在这里屈膝……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_dead001.mp3"
+    },
+    "c/162421/fkg_generalvoice004": {
+      "ja": "ふふふっ",
+      "zhCN": "呵呵呵。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_generalvoice004.mp3"
+    },
+    "c/162421/fkg_victory001": {
+      "ja": "もう負けないと誓いましたから。",
+      "zhCN": "因为我发过誓，不会再输了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_victory001.mp3"
+    },
+    "c/162421/fkg_bootmypagetalk001": {
+      "ja": "待っていましたよ。団長殿。さあ眠り姫に目覚めのキスをなんて冗談ですよ。",
+      "zhCN": "我一直在等您哦，团长大人。来，给睡美人献上唤醒之吻吧……开玩笑的啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_bootmypagetalk001.mp3"
+    },
+    "c/162421/fkg_existence001": {
+      "ja": "まだまだです。",
+      "zhCN": "还差得远呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_existence001.mp3"
+    },
+    "c/162421/fkg_bootmypagetalk002": {
+      "ja": "あちょ、ちょっと待ってください。このドレス着るのがちょっと大変でうう、見ちゃダメです。",
+      "zhCN": "啊，等、等一下。这身礼服穿起来有点费劲……唔，不许看啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_bootmypagetalk002.mp3"
+    },
+    "c/162421/fkg_defeat001": {
+      "ja": "永遠の眠りを",
+      "zhCN": "永恒的沉眠……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_defeat001.mp3"
+    },
+    "c/162421/fkg_bootmypagetalk003": {
+      "ja": "お帰りなさい。団長殿。昨夜は良い夢を見られましたか。",
+      "zhCN": "欢迎回来，团长大人。昨晚有做个好梦吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_bootmypagetalk003.mp3"
+    },
+    "c/162421/fkg_finddoor001": {
+      "ja": "あぁ、やっぱり抜け道がありました。こういうところには何か隠されているものなのです。さあ、参りましょうか。",
+      "zhCN": "啊，果然有条捷径。这种地方总会藏着点什么。来，我们走吧。",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/162421/fkg_findout001": {
+      "ja": "何か良さそうなものがありますね。頑張っている団長殿へのご褒美というところでしょうか。",
+      "zhCN": "好像有什么不错的东西呢。大概是给一直这么努力的团长大人的奖励吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_findout001.mp3"
+    },
+    "c/162421/fkg_enjoyment001": {
+      "ja": "あら団長殿顔が赤くありませんか。熱でもあるのでしょうか。そ、そうですか。このドレスがそれほど気に入ってもらえたなら嬉しいです。",
+      "zhCN": "哎呀，团长大人，您的脸是不是有些红？是发烧了吗？这、这样啊。您要是这么喜欢这身礼服，我就太开心了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_enjoyment001.mp3"
+    },
+    "c/162421/fkg_ptselect001": {
+      "ja": "力を尽くします。",
+      "zhCN": "我会竭尽全力的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_ptselect001.mp3"
+    },
+    "c/162421/fkg_equipchange001": {
+      "ja": "服装に合わせてということでしょうか。",
+      "zhCN": "是说要搭配这身服装吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_equipchange001.mp3"
+    },
+    "c/162421/fkg_enjoyment002": {
+      "ja": "美しく着飾ることは女王にとって責務の1つでした。皆の心を引きつけ振るい立たせるために今はそういう責務は負っていませんが気になる人に少しでも見栄えの良い姿を見せたいという思いはありますね。",
+      "zhCN": "精心盛装打扮，曾是女王的职责之一——为了吸引并振奋大家的心。虽然如今我已不再背负那样的职责，但还是希望能把尽可能好看的模样，展现给在意的人看呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_enjoyment002.mp3"
+    },
+    "c/162421/fkg_charalevelup001": {
+      "ja": "さらなる力の高まりを感じます。",
+      "zhCN": "我感受到力量正在进一步增强。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_charalevelup001.mp3"
+    },
+    "c/162421/fkg_evolut001": {
+      "ja": "私の中にまだこれほどの力が眠っていたことに自分でも驚いています。",
+      "zhCN": "连我自己都很惊讶，体内居然还沉睡着如此强大的力量。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_evolut001.mp3"
+    },
+    "c/162421/fkg_mypagetalk001": {
+      "ja": "今の時代はこういうデザインが主流なんですね。このドレスを初めて見た時はびっくりしてしまいました。",
+      "zhCN": "原来现在的时代流行这种设计呀。第一次看到这身礼服的时候，我都吓了一跳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_mypagetalk001.mp3"
+    },
+    "c/162421/fkg_enjoyment003": {
+      "ja": "このドレスを初めて目にした瞬間脳裏に浮かんだのは団長殿のお顔でした。私がこれを着たらなんと言ってくださるだろうと期待以上のお言葉をいただきましたよ。おかげで私の心はより強く団長殿に縛られてしまいました。",
+      "zhCN": "第一次见到这身礼服的瞬间，脑海中浮现的就是团长大人的脸庞。我一直在想，要是我穿上它，您会怎么说呢……结果您说的话比我期待的还要动听。多亏如此，我的心被团长大人束缚得更紧了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_enjoyment003.mp3"
+    },
+    "c/162421/fkg_mypagetalk002": {
+      "ja": "平和な式典の経験は実はそこまで多くないのです。しばらくは平民として暮らしていましたし女王に体感してからは害虫との戦いが主な仕事でしたから私の経験した式典のほとんどは国民や兵士フラワーナイトたちの士気高揚のためのものでしたね。",
+      "zhCN": "其实我参加和平典礼的经验并不算多。有一阵子我一直以平民的身份生活，加冕为女王之后，主要的职责又是与害虫战斗，所以我经历过的典礼，大半都是为了鼓舞国民、士兵和花骑士们的士气呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_mypagetalk002.mp3"
+    },
+    "c/162421/fkg_mypagetalk003": {
+      "ja": "こんなに綺麗なドレスずっと着ていたい気持ちはありますがさすがに寝間着にするのはやめておきましょう。シワになってしまったら大変ですものね。",
+      "zhCN": "虽然我真想一直穿着这么漂亮的礼服，但拿来当睡衣还是算了吧。要是弄皱了可就糟了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_mypagetalk003.mp3"
+    },
+    "c/162421/fkg_mypageignore": {
+      "ja": "団長との。あら。居眠りですか。どんな夢をご覧なのでしょう。どうか良い夢を。",
+      "zhCN": "团长大人？哎呀，是在打瞌睡吗？您在做什么梦呢？愿您做个好梦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_mypageignore.mp3"
+    },
+    "c/162421/fkg_present001": {
+      "ja": "どうもご丁寧に。このご恩は任務での働きでお返しいたします。",
+      "zhCN": "多谢您的心意。这份恩情，我会在任务中用行动报答您的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_present001.mp3"
+    },
+    "c/162421/fkg_present002": {
+      "ja": "素敵な贈り物。そしてそれを選んでくれたのがあなただということがなおのこと嬉しいです。",
+      "zhCN": "多棒的礼物啊。而且挑选这份礼物的人是您，就更让我开心了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_present002.mp3"
+    },
+    "c/162421/fkg_stagestart001": {
+      "ja": "私が水先案内を務めます。",
+      "zhCN": "由我来担任领航人吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_stagestart001.mp3"
+    },
+    "c/162421/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_title001.mp3"
+    },
+    "c/162421/fkg_loginbonus": {
+      "ja": "今日もお仕事を頑張っている団長殿に、私からご褒美です。ん？ ご褒美なら、もう、もらった？ どういう意味ですか？",
+      "zhCN": "团长大人今天工作也很努力，这是我给您的奖励。\n嗯？奖励已经……领到了？您是什么意思呢？",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用"
+    },
+    "c/162421/fkg_newyear001": {
+      "ja": "あけましておめでとうございます。団長との。一緒に初詣に行きませんか。そのためにちょっとおめかししてきたんですよ。",
+      "zhCN": "新年快乐，团长大人。要不要一起去新年参拜呢？为此我还特意稍微打扮了一下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_newyear001.mp3"
+    },
+    "c/162421/fkg_valentine001": {
+      "ja": "好きな人にチョコレートを送る。そんな風習が定着する平和な世界になったこと喜ばしく思います。",
+      "zhCN": "送巧克力给喜欢的人。世界和平到让这样的习俗得以扎根，我感到由衷欣喜。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_valentine001.mp3"
+    },
+    "c/162421/fkg_whiteday001": {
+      "ja": "団長との。今日は何人のフラワーナイトにお返しをしたのですか。焼きもちではありませんよ。団長とのが人気者なのは私にとっても嬉しいことですから。",
+      "zhCN": "团长大人，今天您给几位花骑士送了回礼呢？我可不是在吃醋哦。团长大人这么受欢迎，对我来说也是件开心的事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_whiteday001.mp3"
+    },
+    "c/162421/fkg_spring001": {
+      "ja": "この時期はいいですね。様々な植物が芽吹き花々が咲き誇る。なんとなく未来への希望を感じさせる季節です。",
+      "zhCN": "这个时节真好呢。各种植物抽芽生长，百花盛放。总让人不由得感受到对未来的希望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_spring001.mp3"
+    },
+    "c/162421/fkg_tanabata001": {
+      "ja": "星の皮で隔てられた恋人たち。せめて夢の中で会えれば心が慰められるでしょうか。",
+      "zhCN": "被星河隔开的恋人们。倘若至少能在梦中相见，心灵也能得到些许慰藉吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_tanabata001.mp3"
+    },
+    "c/162421/fkg_summer001": {
+      "ja": "海へ行きたい。分かりました。害虫討伐ですね。すぐに準備を。え。違う。",
+      "zhCN": "想去海边？明白了，是讨伐害虫对吧。我马上准备。哎，不是吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_summer001.mp3"
+    },
+    "c/162421/fkg_tsukimi001": {
+      "ja": "あ。団長との。見てください。月見団子を分けてもらったんです。一緒に食べましょう。",
+      "zhCN": "啊，团长大人，您看。别人分了我一些赏月团子，我们一起吃吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_tsukimi001.mp3"
+    },
+    "c/162421/fkg_autumn001": {
+      "ja": "スポーツの秋と言いますし少し運動しましょうか。あ、いいえ。決して焼き芋を食べ過ぎたりはしてませんよ。ドレスが着られなくなるのが心配ということもありませんからね。",
+      "zhCN": "常说秋天适合运动，我们要不要稍微活动一下呢？啊、不，我绝对没有烤红薯吃太多哦，也完全不是担心这身礼服会穿不下呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_autumn001.mp3"
+    },
+    "c/162421/fkg_halloween001": {
+      "ja": "団長との。私と一緒にハロウィンのパレードに参加しませんか。仮装の方は私にお任せください。いろいろと用意してますからね。",
+      "zhCN": "团长大人，要不要和我一起参加万圣节游行呢？变装的事就交给我吧，我准备了好多种呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_halloween001.mp3"
+    },
+    "c/162421/fkg_winter001": {
+      "ja": "団長との風など引いていませんか。最近朝晩冷えますから。あなただけの体ではないのですから健康には気を使わなくてはいけませんよ。",
+      "zhCN": "团长大人，没有感冒吧？最近早晚都挺冷的。您的身体可不只是您一个人的，一定要注意健康才行哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162421-fkg_winter001.mp3"
+    }
+  }
+}

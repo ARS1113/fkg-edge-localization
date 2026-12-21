@@ -46,8 +46,8 @@
   },
   "characterQuest": {
     "sort": {
-      "GET_DESC": "入手时间（最新）",
-      "GET_ASC": "入手时间（最早）",
+      "GET_DESC": "入手时间（最早）",
+      "GET_ASC": "入手时间（最新）",
       "RARE_ASC": "稀有度（升序）",
       "RARE_DESC": "稀有度（降序）",
       "CLEAR_ASC": "未全部通关优先",

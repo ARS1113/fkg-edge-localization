@@ -1,0 +1,235 @@
+{
+  "characterVersion": "合欢(太阳的七贤人)",
+  "voices": {
+    "c/162417/fkg_holychristmas001": {
+      "ja": "団長殿。セントラルロータスへ向かいましょう。そこでクリスマスパーティーを開催するそうです。ハス殿と羊草殿もいらっしゃるようですしきっと夢のような楽しい時間を過ごせますよ。",
+      "zhCN": "团长大人，我们去中央莲座吧。听说那里要举办圣诞派对。莲花阁下和子午莲阁下似乎也会来，一定能度过一段如梦般愉快的时光哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_holychristmas001.mp3"
+    },
+    "c/162417/fkg_gachaget": {
+      "ja": "水鏡の後継者として、太陽の七賢人が一席を拝受いたしました。あの人の願いを叶えるなら、私は今以上目立つべきではない……けれど『私たちの悲劇』を乗り越えるために、私は、新たな道を自ら切り開いていくことに決めました",
+      "zhCN": "作为水镜的继承者，我已领受太阳七贤人中的一席。若要实现那个人的愿望，我本不该比现在更加引人注目……但为了跨越「我们的悲剧」，我决定亲手开辟一条全新的道路。",
+      "source": "初入手/换装剧情（new_162417）复用"
+    },
+    "c/162417/fkg_battlestart001": {
+      "ja": "今こそ悲劇に終止符を。",
+      "zhCN": "此刻正是为悲剧画上句号之时。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_battlestart001.mp3"
+    },
+    "c/162417/fkg_generalvoice001": {
+      "ja": "なんだか心が温かくなりますね。",
+      "zhCN": "总觉得心里暖暖的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_generalvoice001.mp3"
+    },
+    "c/162417/fkg_normalattack001": {
+      "ja": "水よ、光よ。",
+      "zhCN": "水啊，光啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_normalattack001.mp3"
+    },
+    "c/162417/fkg_generalvoice003": {
+      "ja": "時代の移り変わりを少し寂しく感じることもありますね。",
+      "zhCN": "有时也会对时代的更替感到些许寂寞呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_generalvoice003.mp3"
+    },
+    "c/162417/fkg_skillattack001": {
+      "ja": "翠教法人。",
+      "zhCN": "水镜法阵！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_skillattack001.mp3"
+    },
+    "c/162417/fkg_generalvoice002": {
+      "ja": "怒りは冷静に流し次へ進むことを考えましょう。",
+      "zhCN": "将怒意冷静地随流放下，想想下一步该如何前行吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_generalvoice002.mp3"
+    },
+    "c/162417/fkg_damage001": {
+      "ja": "この程度。",
+      "zhCN": "不过如此。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_damage001.mp3"
+    },
+    "c/162417/fkg_damagetrap001": {
+      "ja": "負傷者は支援します。",
+      "zhCN": "我会支援负伤者。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_damagetrap001.mp3"
+    },
+    "c/162417/fkg_dead001": {
+      "ja": "サポートに専念します。",
+      "zhCN": "我就专心做支援了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_dead001.mp3"
+    },
+    "c/162417/fkg_generalvoice004": {
+      "ja": "こんな時間がずっと続けばいいのですが。",
+      "zhCN": "真希望这样的时光能一直持续下去呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_generalvoice004.mp3"
+    },
+    "c/162417/fkg_victory001": {
+      "ja": "未来への道が開けましたね。",
+      "zhCN": "通往未来的道路已经打开了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_victory001.mp3"
+    },
+    "c/162417/fkg_bootmypagetalk001": {
+      "ja": "団長殿。お帰りなさい。今日もあなたの姿を見られてほっとしています。",
+      "zhCN": "团长大人，欢迎回来。今天也能看到您的身影，我松了一口气。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_bootmypagetalk001.mp3"
+    },
+    "c/162417/fkg_existence001": {
+      "ja": "まだ倒れないのですね。",
+      "zhCN": "还没有倒下呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_existence001.mp3"
+    },
+    "c/162417/fkg_bootmypagetalk002": {
+      "ja": "失礼しました。団長殿。気づいてはいたのですが瞑想の途中でしたので。さてこれから何をしましょうか。",
+      "zhCN": "失礼了，团长大人。我其实已经察觉到您了，只是当时正在冥想。那么，接下来要做些什么呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_bootmypagetalk002.mp3"
+    },
+    "c/162417/fkg_defeat001": {
+      "ja": "流れに逆らうことなどできないのです。",
+      "zhCN": "终究无法违逆水流啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_defeat001.mp3"
+    },
+    "c/162417/fkg_bootmypagetalk003": {
+      "ja": "修行に専念すると公言しているからでしょうか。普段よりも人と会う時間が少なくなってしまい寂しさを感じます。ですから団長殿がこうして会いに来てくださると本当に嬉しいのです。",
+      "zhCN": "大概是因为我公开说过要专心修行吧，平时和人见面的时间变少了，心里有些寂寞。所以团长大人能像这样来看我，我真的非常开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_bootmypagetalk003.mp3"
+    },
+    "c/162417/fkg_finddoor001": {
+      "ja": "隠された道……団長殿、油断せずに進みましょう。",
+      "zhCN": "隐藏的道路……团长大人，我们小心往前走吧。",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/162417/fkg_findout001": {
+      "ja": "良いものでしょうか。慎重に判断しましょう。",
+      "zhCN": "会是好东西吗？慎重判断一下吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_findout001.mp3"
+    },
+    "c/162417/fkg_enjoyment001": {
+      "ja": "あ、すみません。溜息などついて。後継者としての修行が想定以上に困難でなかなか思うようには進まないのです。私も修羅場はそれなりに経験してきたつもりでしたが",
+      "zhCN": "啊，抱歉，竟然叹了口气。作为继承者的修行比想象中更加困难，总是没法顺利推进。我原本还以为自己也算经历过不少严峻场面了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_enjoyment001.mp3"
+    },
+    "c/162417/fkg_ptselect001": {
+      "ja": "賢人の力で皆さんを支えます。",
+      "zhCN": "我会用贤人的力量支撑大家。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_ptselect001.mp3"
+    },
+    "c/162417/fkg_equipchange001": {
+      "ja": "使われるのではなく使えるようにしたいですね。",
+      "zhCN": "我希望自己不是被它驱使，而是能够驾驭它呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_equipchange001.mp3"
+    },
+    "c/162417/fkg_enjoyment002": {
+      "ja": "なるほど。これはこうでこう。やった。やりました。見ていましたか、団長殿。少しずつですが成果が出るようになってきましたよ。",
+      "zhCN": "原来如此，这个是这样，再这样……成功了！我成功了！团长大人，您看见了吗？虽然还是一点一点的，但终于开始见成效了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_enjoyment002.mp3"
+    },
+    "c/162417/fkg_charalevelup001": {
+      "ja": "私が強くなるほど皆さんも強くすることができます。",
+      "zhCN": "我变得越强，就越能让大家也变得更强。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_charalevelup001.mp3"
+    },
+    "c/162417/fkg_evolut001": {
+      "ja": "力の制御が1番の課題ですね。ふとすると流れに飲み込まれて沈んでしまいそうです。しかし裏を返せばそれだけ強大な力ということ。必ずや使いこなして見せましょう。",
+      "zhCN": "控制力量是最大的课题呢。稍不留神，就好像会被水流吞没沉下去一样。不过反过来说，这也意味着这份力量如此强大。我一定会完全掌握它的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_evolut001.mp3"
+    },
+    "c/162417/fkg_mypagetalk001": {
+      "ja": "修行用の衣装でいると視線感と間違われることもあります。精神統一し祈りを捧げるという意味では同質ですね。私もまだまだ修行が必要です。",
+      "zhCN": "穿着修行用的服装时，有时会被误认成司圣官。不过从集中精神、献上祈祷这个意义上来说，确实是相通的呢。我也还需要继续精进。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_mypagetalk001.mp3"
+    },
+    "c/162417/fkg_enjoyment003": {
+      "ja": "三日月の賢人の本質は誰かを支えることにあります。私はあの人のそんな生き方を尊敬し憧れていました。そして今はそれを理解し私自身で実践したいと思います。団長殿をフラワーナイトの皆さんを支える賢人に必ずなって見せます。",
+      "zhCN": "水镜贤人的本质，在于支撑他人。我一直尊敬并憧憬着那个人那样的活法。而现在，我想理解它，并由自己亲身实践。我一定会成为能够支撑团长大人与各位花骑士的贤人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_enjoyment003.mp3"
+    },
+    "c/162417/fkg_mypagetalk002": {
+      "ja": "修行中の身ですからはしゃぐのは控えるべきですが湧き上がる喜びを無理に抑えるのもいかがなものかと悩むのです。団長殿はどう思われますか。私はもっと落ち着いて振る舞った方が良いのでしょうか。",
+      "zhCN": "身为修行之人，本该克制自己不要过于兴奋，可又觉得强行压抑涌上心头的喜悦似乎也不太好，实在让人烦恼。团长大人怎么看呢？我应该表现得更沉稳一些吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_mypagetalk002.mp3"
+    },
+    "c/162417/fkg_mypagetalk003": {
+      "ja": "大きな力には責任が伴う拝聴に値する警句です。私たちはかつて大きな戦いを挑み挫折を味わいました。ええ。挫折です。絶望ではありません。まだ立ち上がれるのです。幸運にも命が続いたこの時代で今度こそ責任を全うします。",
+      "zhCN": "强大的力量伴随着责任。这是句值得聆听的警句。我们过去曾挑战过一场巨大的战斗，并尝到了挫折。是的，只是挫折，并非绝望。我们依然能够重新站起来。在这个幸运得以延续生命的时代里，这一次，我定会履行好自己的责任。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_mypagetalk003.mp3"
+    },
+    "c/162417/fkg_mypageignore": {
+      "ja": "お疲れですか、団長殿。少しの間休んでください。私がここで見守っていますから。川のせせらぎなども演出できますよ。",
+      "zhCN": "累了吗，团长大人？请稍微休息一会儿吧，我会在这里守着您的。还可以给您弄出溪水潺潺的声音哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_mypageignore.mp3"
+    },
+    "c/162417/fkg_present001": {
+      "ja": "嬉しいです。こうして私も誰かに支えられているのですね。",
+      "zhCN": "好开心。原来我也是这样被某人支撑着的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_present001.mp3"
+    },
+    "c/162417/fkg_present002": {
+      "ja": "贈り物ありがとうございます。こうしてあなたからの思いを受け取ることができるなんて。今度はぜひ私からも",
+      "zhCN": "谢谢您的礼物。没想到能像这样收到来自您的心意……下次请务必也让我……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_present002.mp3"
+    },
+    "c/162417/fkg_stagestart001": {
+      "ja": "私が支えます。進みましょう。",
+      "zhCN": "由我来支撑。我们前进吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_stagestart001.mp3"
+    },
+    "c/162417/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_title001.mp3"
+    },
+    "c/162417/fkg_loginbonus": {
+      "ja": "支援物資が到着したようです。それと、ネライダの方々から、修行中の仕送りも。ふふっ。団長殿、今日も一緒に、未来への一歩を踏み出しましょうね。",
+      "zhCN": "支援物资似乎已经到了，还有涅莱达的各位\n在修行期间送来的接济。呵呵。\n团长大人，今天也一起朝未来迈出一步吧。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用"
+    },
+    "c/162417/fkg_newyear001": {
+      "ja": "新しい年平和と共に歩み出せますように。さてお祈りはこのくらいにして行事を楽しみましょう。餅つき、お参り、たこあげ、かき染めいろいろありますよ。私がサポートしますので何でもおっしゃってください。",
+      "zhCN": "愿新的一年能与和平同行。好了，祈祷就先到这里，我们来享受节日的活动吧。捣年糕、新年参拜、放风筝、新春试笔，有各种各样的活动呢。我会全力协助的，有什么需要尽管告诉我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_newyear001.mp3"
+    },
+    "c/162417/fkg_valentine001": {
+      "ja": "団長殿、ハッピーバレンタイン。今年はホットチョコレートを用意してみました。ゆっくり落ち着いてご賞味あれ。こうすれば一緒にいられますね。",
+      "zhCN": "团长大人，情人节快乐。今年我试着准备了热巧克力。请慢慢地、静下心来品尝吧。这样一来，我们就能待在一起了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_valentine001.mp3"
+    },
+    "c/162417/fkg_whiteday001": {
+      "ja": "団長殿それはホットココアですか。バレンタインのお返しですね。あまりにも自然に出されたので一瞬反応が遅れてしまいました。作詞ですね、団長殿。ええとても嬉しいです。",
+      "zhCN": "团长大人，那是热可可吗？……啊，是情人节的回礼呢。因为您拿出来得太自然，我一瞬间没反应过来。您真是个策士呢，团长大人。……嗯，我非常开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_whiteday001.mp3"
+    },
+    "c/162417/fkg_spring001": {
+      "ja": "麗の方々からピクニックに誘われています。慎重に機会を伺っていたようですので団長殿も一緒に出席しませんか。見晴らしの良い高原で釣りなども予定しているようですよ。",
+      "zhCN": "涅莱达的各位邀请我去野餐呢。她们似乎一直都在慎重地寻找合适的机会，团长大人要不要也一起参加呢？好像还计划在视野开阔的湖畔钓鱼什么的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_spring001.mp3"
+    },
+    "c/162417/fkg_tanabata001": {
+      "ja": "団長殿は短冊に何と書いたのですか。その願い私にサポートさせてください。あなたと共にあなたの夢を叶えるそれが私の願いでもあるのです。",
+      "zhCN": "团长大人在许愿签上写了什么呢？那个愿望，请让我来协助您实现吧。与您一同实现您的梦想，那也是我的愿望。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_tanabata001.mp3"
+    },
+    "c/162417/fkg_summer001": {
+      "ja": "シューティングスター殿は飛ぶのも走るのも泳ぐのも得意なのですね。ですが私も水泳は得意とするところです。人魚姫勝負してみませんか。",
+      "zhCN": "流星阁下无论是飞、跑还是游泳都很擅长呢。不过游泳也是我的拿手好戏。要不要比一趟试试呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_summer001.mp3"
+    },
+    "c/162417/fkg_tsukimi001": {
+      "ja": "ナスなどのもう人数分の月見団子を作ってしまったのですか。ふむあなたの補佐官としての能力はこうして意識的に観察するとすさまじいものがありますね。とても勉強になります。",
+      "zhCN": "荠菜阁下，您已经把所有人的赏月团子都做好了吗？唔，像这样有意地观察下来，您作为辅佐官的能力真是令人惊叹呢。让我学到了很多。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_tsukimi001.mp3"
+    },
+    "c/162417/fkg_autumn001": {
+      "ja": "五条葵殿は焚き火を好まないのですか。ふむ焼き芋の美味しさを知らないなんて秋を損しています。私がそばで火消し係を務めますので一緒にいかがでしょう。んただなら食べるもちろんご馳走させてください。",
+      "zhCN": "午时葵阁下不喜欢篝火吗？唔，不知道烤红薯的美味，那可太辜负秋天了。我会在旁边担任灭火员，一起试试怎么样？……嗯？免费的话就吃？……嗯，当然！请务必让我请客吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_autumn001.mp3"
+    },
+    "c/162417/fkg_halloween001": {
+      "ja": "ああ観覧車殿の仮装すごいですね。硬くて大きなボディでありながら素材の軽量化もよく考えられていてえ変形まですごいですよ、団長殿。見てください。ほら、ほら。",
+      "zhCN": "哇……雁来红阁下的装扮好厉害啊。明明有着坚硬又庞大的机身，却也很用心考虑了材料的轻量化……咦，居然还能变形！？太、太厉害了，团长大人！您快看！快看、快看！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_halloween001.mp3"
+    },
+    "c/162417/fkg_winter001": {
+      "ja": "しぎなりや殿ありがとうございます。この肉まん皮の食感がしっかりもちもちしていて中の具材の味付けとも相性抜群ですね。は、がぞ、またはしゃいでしまいました。",
+      "zhCN": "封印木阁下，谢谢您。这个肉包，外皮口感扎实又软糯劲道，和里面馅料的调味简直是绝配呢。唔，好烫……呼、呼……啊……我又兴奋过头了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162417-fkg_winter001.mp3"
+    }
+  }
+}

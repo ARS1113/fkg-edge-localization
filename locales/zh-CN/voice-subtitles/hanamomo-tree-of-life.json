@@ -1,0 +1,285 @@
+{
+  "characterVersion": "花桃(生命树的祝福)",
+  "voices": {
+    "c/131953/fkg_holychristmas001": {
+      "ja": "大切な人と愛を育む夜。それがクリスマス。団長様は誰と過ごすのかもう決めていますの?え?あ。あたし?あ、も、もちろん大丈夫ですわ。よろしくお願いいたします。",
+      "zhCN": "与重要之人培养爱意的夜晚，那就是圣诞节。团长大人已经决定好要和谁一起度过了吗？诶？啊、我吗？啊，当、当然没问题！那就请多关照了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_holychristmas001.mp3"
+    },
+    "c/131953/fkg_gachaget": {
+      "ja": "ごきげんよう、団長様。どうですか?あたしのこの可憐な姿は。愛の力でこんなに魅力的になれましたわ。",
+      "zhCN": "呵呵，贵安，团长大人。怎么样，我这副娇俏动人的模样？靠着爱的力量，我变得这么有魅力了呢——！",
+      "source": "初入手剧情（new_131953）复用"
+    },
+    "c/131953/fkg_battlestart001": {
+      "ja": "あたしの真の力をご覧に入れますわ。",
+      "zhCN": "就让您见识见识我真正的力量吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_battlestart001.mp3"
+    },
+    "c/131953/fkg_generalvoice001": {
+      "ja": "きゃははっ！",
+      "zhCN": "呀哈哈！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_generalvoice001.mp3"
+    },
+    "c/131953/fkg_normalattack001": {
+      "ja": "どう?",
+      "zhCN": "怎么样？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_normalattack001.mp3"
+    },
+    "c/131953/fkg_generalvoice003": {
+      "ja": "なんでですの?",
+      "zhCN": "为什么呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_generalvoice003.mp3"
+    },
+    "c/131953/fkg_skillattack001": {
+      "ja": "ここですわね。",
+      "zhCN": "就是这里呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_skillattack001.mp3"
+    },
+    "c/131953/fkg_skillattack003": {
+      "ja": "これがレディの力。",
+      "zhCN": "这就是淑女的力量！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_skillattack003.mp3"
+    },
+    "c/131953/fkg_generalvoice002": {
+      "ja": "おお。",
+      "zhCN": "哦哦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_generalvoice002.mp3"
+    },
+    "c/131953/fkg_damage001": {
+      "ja": "にゃあ。",
+      "zhCN": "呀啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_damage001.mp3"
+    },
+    "c/131953/fkg_damagetrap001": {
+      "ja": "ふにゃ。",
+      "zhCN": "呼喵！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_damagetrap001.mp3"
+    },
+    "c/131953/fkg_dead001": {
+      "ja": "姉様。",
+      "zhCN": "呜……姐姐大人……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_dead001.mp3"
+    },
+    "c/131953/fkg_generalvoice004": {
+      "ja": "うふふっ",
+      "zhCN": "唔呵呵。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_generalvoice004.mp3"
+    },
+    "c/131953/fkg_victory001": {
+      "ja": "あたしの実力はこんなものではありませんのよ。",
+      "zhCN": "我的实力可不止这种程度哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_victory001.mp3"
+    },
+    "c/131953/fkg_bootmypagetalk001": {
+      "ja": "団長様、もしかして元気がないんじゃありませんか?あたしの笑顔を見て元気を取り戻すといいですわ。",
+      "zhCN": "团长大人，您是不是有点没精神呀？看着我的笑容恢复精神吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_bootmypagetalk001.mp3"
+    },
+    "c/131953/fkg_existence001": {
+      "ja": "こんな日もありますわ。",
+      "zhCN": "偶尔也会有这样的日子呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_existence001.mp3"
+    },
+    "c/131953/fkg_bootmypagetalk002": {
+      "ja": "今日もあたしと一緒に愛の力で世界を救いますわよ。さあ、団長様、早く行きましょう。",
+      "zhCN": "今天也要和我一起用爱的力量拯救世界哦。来吧，团长大人，我们快走吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_bootmypagetalk002.mp3"
+    },
+    "c/131953/fkg_defeat001": {
+      "ja": "さすがあたしですわね。",
+      "zhCN": "真不愧是我呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_defeat001.mp3"
+    },
+    "c/131953/fkg_bootmypagetalk003": {
+      "ja": "さすが団長様、約束の時間通りですわね。今日もしっかり働きましょう。",
+      "zhCN": "不愧是团长大人，真是准时守约呢。今天也要好好工作哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_bootmypagetalk003.mp3"
+    },
+    "c/131953/fkg_finddoor001": {
+      "ja": "団長様、たまには遠回りなんてどうですか?こういうのも大人の余裕ってやつですわよね。決まりましたわ。",
+      "zhCN": "团长大人，偶尔绕个远路如何？这就是所谓的大人特有的从容吧！……呵呵，刚才这句说得真漂亮！",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/131953/fkg_findout001": {
+      "ja": "あたしがしっかりエスコートしてあげますわ。",
+      "zhCN": "就由我好好引领您吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_findout001.mp3"
+    },
+    "c/131953/fkg_enjoyment001": {
+      "ja": "皆様のおかげでこの素敵な衣装を着ることができましたわ。やっぱり愛って偉大ですわね。もちろん団長様からの愛もしっかり受け取ってますわ。",
+      "zhCN": "多亏了大家，我才能穿上这身漂亮的衣服。果然爱真是伟大呢。当然，团长大人给我的爱我也好好收到啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment001.mp3"
+    },
+    "c/131953/fkg_ptselect001": {
+      "ja": "大人のレディの力が必要ですのね。",
+      "zhCN": "需要成熟淑女的力量了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_ptselect001.mp3"
+    },
+    "c/131953/fkg_equipchange001": {
+      "ja": "これで頑張れますわね。",
+      "zhCN": "这样就能好好加油了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_equipchange001.mp3"
+    },
+    "c/131953/fkg_enjoyment002": {
+      "ja": "団長様、そんなにこっちを見つめてどうしたんですの?ま、まさかあたしのことを?う、まだ心の準備が整っていませんわ。",
+      "zhCN": "团长大人，您一直这么盯着我看是怎么了？难、难道说您对我……？我、我还没做好心理准备呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment002.mp3"
+    },
+    "c/131953/fkg_charalevelup001": {
+      "ja": "あたしの魅力は天井知らずですわ。",
+      "zhCN": "我的魅力可是永无止境的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_charalevelup001.mp3"
+    },
+    "c/131953/fkg_evolut001": {
+      "ja": "あたしの愛の力がさらに強まりましたわ。これでもっともっと団長様のお役に立って見せますの。楽しみにしていてくださいませ。",
+      "zhCN": "我的爱的力量变得更加强大了。这样就能更多更多地帮上团长大人的忙啦。还请您拭目以待哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_evolut001.mp3"
+    },
+    "c/131953/fkg_flowering001": {
+      "ja": "団長様からもらった愛があればもう絶対に負けませんわ。今度はあたしが団長様や皆様にあたしの愛を与える番です。",
+      "zhCN": "只要有团长大人给予我的爱，我就绝对不会输了。这次轮到我把自己的爱献给团长大人和大家了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_flowering001.mp3"
+    },
+    "c/131953/fkg_mypagetalk001": {
+      "ja": "これは大切な服ですから、大事に着ないといけませんわよね。転ばないようにしないと。あ、ご飯とかもこぼさないように。",
+      "zhCN": "这可是很珍贵的衣服，得好好爱惜地穿才行呢。可不能摔倒了。啊，吃饭的时候也不能洒到上面。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk001.mp3"
+    },
+    "c/131953/fkg_enjoyment003": {
+      "ja": "あたしという存在が隣にいるんですもの。愛の力が足りないなんて言わせませんわ。でも、本当に足りなかったらもうもうお姉様を呼びます。",
+      "zhCN": "有我陪伴在您身边呢，可不许说什么爱的力量不够哦。不过，要是真的不够的话……我就把桃姐姐叫来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment003.mp3"
+    },
+    "c/131953/fkg_mypagetalk002": {
+      "ja": "この衣装、姉様にも似合ってるって褒められたんですの。天にも登る心地ですわ。",
+      "zhCN": "这身装扮，连姐姐大人都夸我穿着很合适呢。感觉开心得都要飘上天了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk002.mp3"
+    },
+    "c/131953/fkg_mypagetalk003": {
+      "ja": "これからはより一層美容に気を付けないといけませんね。油断すると一気に恐ろしいですわ。",
+      "zhCN": "今后得更加注意美容才行呢。要是掉以轻心，一下子就会……真是太可怕了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk003.mp3"
+    },
+    "c/131953/fkg_mypageignore": {
+      "ja": "そういえば、新しくできたカフェにまだ行ってませんわね。でも1人だと勇気が。団長様暇かしら。誘ってみるのもありですわね。",
+      "zhCN": "说起来，我还没去过新开的那家咖啡馆呢。可是只有一个人去又鼓不起勇气……团长大人现在有空吗？试着约一下也挺不错的呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypageignore.mp3"
+    },
+    "c/131953/fkg_present001": {
+      "ja": "あら、レディーにプレゼントなんてとてもいい心がけですわ。さすが団長様です。",
+      "zhCN": "哎呀，懂得给淑女送礼物，真是非常有心呢。不愧是团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_present001.mp3"
+    },
+    "c/131953/fkg_present002": {
+      "ja": "あたしの好みをしっかり熟知してますわ。団長様の愛がなせる技ですのね。いただきますわ。",
+      "zhCN": "您对我的喜好真是了如指掌呢。这都是出于团长大人的爱才能办到的吧。那我就不客气地收下啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_present002.mp3"
+    },
+    "c/131953/fkg_stagestart001": {
+      "ja": "あたしが皆様を引っ張りますわ。",
+      "zhCN": "就由我来带领大家吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_stagestart001.mp3"
+    },
+    "c/131953/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_title001.mp3"
+    },
+    "c/131953/fkg_loginbonus": {
+      "ja": "ごきげんよう。団長様にこちらを差し上げますわ。今日も一緒に頑張りましょう。",
+      "zhCN": "贵安！团长大人，这个送给您！\n今天也一起加油吧！",
+      "source": "角色基础JSON（loginBonusEntries）复用"
+    },
+    "c/131953/fkg_mypagetalk004": {
+      "ja": "この服を着ていると少しだけ姉様に近づけたような気がしますわ。気がするだけでまだ全然叶いませんけど。でもいつかきっと追いついて見せます。",
+      "zhCN": "穿着这身衣服，总觉得自己稍微离姐姐大人近了一点呢。虽然也只是觉得而已，还完全比不上她。不过总有一天，我一定会追上她的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk004.mp3"
+    },
+    "c/131953/fkg_mypagetalk005": {
+      "ja": "団長様、この衣装いかがですか。ありがとうございます。団長様は本当にレディーを褒めるのがお上手ですわね。何度聞いても飽きませんわ。",
+      "zhCN": "团长大人，您觉得这身装扮怎么样？谢谢您。团长大人真是擅长夸奖淑女呢。无论听多少次都不会腻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk005.mp3"
+    },
+    "c/131953/fkg_mypagetalk006": {
+      "ja": "もっともっとレディーとして洗練された振る舞いを心掛けなくちゃ。精進あるのみですわ。",
+      "zhCN": "作为淑女，我得更加注重优雅得体的举止才行。唯有不断精进呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_mypagetalk006.mp3"
+    },
+    "c/131953/fkg_enjoyment004": {
+      "ja": "団長様も少しおしゃれしてみませんか。それであたしと並んでデートとかしてみたり。想像したらなんだか頬が熱くなってきてしまいましたわ。",
+      "zhCN": "团长大人要不要也稍微打扮一下呢？然后和我并肩去约个会什么的……光是在脑海里想象一下，脸颊就不自觉地发烫起来了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment004.mp3"
+    },
+    "c/131953/fkg_enjoyment005": {
+      "ja": "団長様、あたしのことちゃんと見ていてくださいね。いつまでも未熟なままではありませんのよ。",
+      "zhCN": "团长大人，请您一定要好好看着我哦。我可不会永远都那么不成熟的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment005.mp3"
+    },
+    "c/131953/fkg_enjoyment006": {
+      "ja": "あたし1人の力では生命樹の祝福を授かることはできなかったでしょう。きっと団長様がいっぱい愛を注いでくださったからです。本当に感謝していますわ。",
+      "zhCN": "单靠我自己的力量，恐怕是无法获得生命树的祝福的。一定是多亏了团长大人倾注了满满的爱意吧。真的非常感谢您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_enjoyment006.mp3"
+    },
+    "c/131953/fkg_present003": {
+      "ja": "あたしとってもとっても頑張りましたもの。そのご褒美というわけですわね。",
+      "zhCN": "毕竟人家非常非常努力了嘛，这是给我的奖励对吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_present003.mp3"
+    },
+    "c/131953/fkg_present004": {
+      "ja": "まあ、素敵なプレゼント。団長様のお気持ちしかと受け取りましたわ。これが真実の愛ですのね。",
+      "zhCN": "哎呀，真是漂亮的礼物。团长大人的心意我好好收到啦。这就是真正的爱吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_present004.mp3"
+    },
+    "c/131953/fkg_newyear001": {
+      "ja": "新しい1年が始まりますわね。一体どんなドキドキがあたしたちを待っているのか。楽しみですわ。",
+      "zhCN": "新的一年就要开始了呢。究竟会有怎样令人心跳加速的事情在等着我们呢？真是令人期待呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_newyear001.mp3"
+    },
+    "c/131953/fkg_valentine001": {
+      "ja": "団長様にとっておきのチョコレートをプレゼントですわ。姉様にも手伝ってもらって美味しく作れたんですのよ。隠し味はもちろんあたしの愛ですわ。",
+      "zhCN": "我要把珍藏的巧克力送给团长大人当礼物哦。这还是请姐姐大人帮忙一起做出来的，特别好吃呢。秘密调味料当然是我的爱啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_valentine001.mp3"
+    },
+    "c/131953/fkg_whiteday001": {
+      "ja": "団長様からチョコレートのお返し。とっても嬉しいですわ。なんだか心がポカポカしてこれが愛の温かさですのね。",
+      "zhCN": "团长大人送来的巧克力回礼……我真的好开心。总觉得心里暖洋洋的，这就是爱的温度吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_whiteday001.mp3"
+    },
+    "c/131953/fkg_spring001": {
+      "ja": "春。それは新しい恋がスタートを切る季節。それだけでもう胸が高まりますわ。団長様もそうですわよね。",
+      "zhCN": "春天，那是新的恋情拉开序幕的季节。光想到这点就让人心潮澎湃呢。团长大人也是这么想的吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_spring001.mp3"
+    },
+    "c/131953/fkg_tanabata001": {
+      "ja": "このロマンティックな星空の下で恋花に花を咲かせますわ。さあさあ団長様からスタートですわよ。え。あたし。あたしはそのあ、ありすぎてどれから話したものやら。",
+      "zhCN": "在这浪漫的星空下，我们来畅聊恋爱话题吧。来呀来呀，从团长大人开始哦。诶？我吗？我嘛，那个……实、实在太多了，不知道该从哪一个说起好呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_tanabata001.mp3"
+    },
+    "c/131953/fkg_summer001": {
+      "ja": "夏は刺激的な恋が乙女たちを待ち受けていますわ。楽しみですわね。団長様ともっと親しく。恥ずかしいですわ。",
+      "zhCN": "夏天会有刺激的恋情等待着少女们哦。唔呵呵，真令人期待呢。能和团长大人变得更亲密……呀啊，好害羞呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_summer001.mp3"
+    },
+    "c/131953/fkg_tsukimi001": {
+      "ja": "今日は姉様と一緒にお月見ですの。今からとっても楽しみ。団長様も一緒に着てくださいませんか。楽しいお月見になること間違いなしですの。",
+      "zhCN": "今天要和姐姐大人一起赏月呢。现在就开始超级期待啦。啊，团长大人要不要也一起来呢？一定会是一次超级开心的赏月哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_tsukimi001.mp3"
+    },
+    "c/131953/fkg_autumn001": {
+      "ja": "あ、団長様。今お時間よろしいでしょうか。芸術の秋。絵画はレディーのたしなみと聞いて挑戦しようと思っていたところなんですの。よければあたしの絵のモデルになってくださいませんか。",
+      "zhCN": "啊，团长大人。您现在有空吗？现在正是艺术之秋，我听说绘画是淑女应有的修养，正打算挑战一下呢。如果不介意的话，您能来当我的绘画模特吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_autumn001.mp3"
+    },
+    "c/131953/fkg_halloween001": {
+      "ja": "トリックオアトリート。お菓子をくれないと悪戯しますわ。あ、別にお菓子がどうしても欲しいとかそういう子供っぽい理由ではありませんわ。",
+      "zhCN": "不给糖就捣蛋！不给糖果的话我就要恶作剧咯。啊，我可不是因为非要吃到糖果才这么说的，才没有那么小孩子气呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_halloween001.mp3"
+    },
+    "c/131953/fkg_winter001": {
+      "ja": "団長様の愛があれば冬の寒さなんてどうということもありませんわ。あの団長様こういう時はこうぎゅっとしてくれても構いませんのよ。",
+      "zhCN": "只要有团长大人的爱，冬天的寒冷根本算不了什么呢。那个，团长大人……这种时候，您也可以像这样紧紧抱住我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 131953-fkg_winter001.mp3"
+    }
+  }
+}

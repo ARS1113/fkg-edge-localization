@@ -1,0 +1,235 @@
+{
+  "characterVersion": "合欢(梦想泳装)",
+  "voices": {
+    "c/162413/fkg_holychristmas001": {
+      "ja": "メリークリスマス。いつも皆さんのために頑張ってる団長殿には私がサンタとなってプレゼントを差し上げますね。どうか今夜をお楽しみに。",
+      "zhCN": "圣诞快乐。一直以来为了大家辛苦奔波的团长大人，今晚就由我来扮演圣诞老人，给您送上礼物吧。还请期待今晚哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_holychristmas001.mp3"
+    },
+    "c/162413/fkg_gachaget": {
+      "ja": "まさかこのような機会に恵まれるとは……。波と潮風に誘われて、私、海にやってまいりました。嬉しさのあまり少々はしゃいでしまうかと思いますが、どうかそこはご容赦ください、団長殿……♪",
+      "zhCN": "真没想到竟能有这样的机会……在海浪与海风的邀约下，我来到海边了。或许会因太过欣喜而有些兴奋过头，还请您多多包涵，团长大人……♪",
+      "source": "初入手/换装剧情（new_162413）复用"
+    },
+    "c/162413/fkg_battlestart001": {
+      "ja": "バカンスのお邪魔虫ですね。",
+      "zhCN": "真是打扰假期的害虫呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_battlestart001.mp3"
+    },
+    "c/162413/fkg_generalvoice001": {
+      "ja": "嬉しいです。",
+      "zhCN": "我好开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_generalvoice001.mp3"
+    },
+    "c/162413/fkg_normalattack001": {
+      "ja": "うん。",
+      "zhCN": "嘿！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_normalattack001.mp3"
+    },
+    "c/162413/fkg_generalvoice003": {
+      "ja": "涙は見せません。",
+      "zhCN": "我不会流泪的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_generalvoice003.mp3"
+    },
+    "c/162413/fkg_skillattack001": {
+      "ja": "水辺では負けません。",
+      "zhCN": "在水边，我是不会输的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_skillattack001.mp3"
+    },
+    "c/162413/fkg_generalvoice002": {
+      "ja": "いけませんよ。",
+      "zhCN": "不可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_generalvoice002.mp3"
+    },
+    "c/162413/fkg_damage001": {
+      "ja": "ひゃっ！",
+      "zhCN": "呀！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_damage001.mp3"
+    },
+    "c/162413/fkg_damagetrap001": {
+      "ja": "油断したようです。",
+      "zhCN": "好像是我大意了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_damagetrap001.mp3"
+    },
+    "c/162413/fkg_dead001": {
+      "ja": "少し休んでいますね。",
+      "zhCN": "我稍微休息一下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_dead001.mp3"
+    },
+    "c/162413/fkg_generalvoice004": {
+      "ja": "楽しいですね、団長殿。",
+      "zhCN": "真开心呢，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_generalvoice004.mp3"
+    },
+    "c/162413/fkg_victory001": {
+      "ja": "さてバカンスの続きと参りましょう。",
+      "zhCN": "那么，让我们继续度假吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_victory001.mp3"
+    },
+    "c/162413/fkg_bootmypagetalk001": {
+      "ja": "団長殿本日は何をいたしましょう。海に行ってからというものの少々浮かれていましたが任務はしっかりとこなさなければなりませんので",
+      "zhCN": "团长大人，今天我们要做些什么呢？自从去过海边后，我虽然有些心浮气躁，但任务还是必须好好完成的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_bootmypagetalk001.mp3"
+    },
+    "c/162413/fkg_existence001": {
+      "ja": "敵もなかなかやるようですね。",
+      "zhCN": "敌人似乎也挺有本事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_existence001.mp3"
+    },
+    "c/162413/fkg_bootmypagetalk002": {
+      "ja": "団長殿、団長殿見てください。私ちょっと日焼けしましてこことここの肌の色がすみません。さすがにはしたなかったですね。",
+      "zhCN": "团长大人，团长大人，您快看。我好像晒黑了一点，这里和这里的肤色……抱歉，确实有些有失体统了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_bootmypagetalk002.mp3"
+    },
+    "c/162413/fkg_defeat001": {
+      "ja": "さようなら。",
+      "zhCN": "再见了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_defeat001.mp3"
+    },
+    "c/162413/fkg_bootmypagetalk003": {
+      "ja": "胸のときめき正に今の私にぴったりな花言葉です。波の音を思うだけでこんなにも胸が高鳴るのですから",
+      "zhCN": "「心动」——这正是非常适合此刻我的花语呢。光是想起海浪的声音，心就会这样怦怦直跳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_bootmypagetalk003.mp3"
+    },
+    "c/162413/fkg_finddoor001": {
+      "ja": "団長殿、波のはざまに何かある模様です。せっかくですし、私と少し、海辺の冒険と参りましょうか……♪",
+      "zhCN": "团长大人，波浪间似乎有什么。难得遇上了，要和我一起去海边冒个险吗……♪",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/162413/fkg_findout001": {
+      "ja": "メッセージボトルでしょうか。",
+      "zhCN": "这是漂流瓶吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_findout001.mp3"
+    },
+    "c/162413/fkg_enjoyment001": {
+      "ja": "強い日差しはパラソルで遮るものだと聞きました。確かに団長殿の真っ赤になった肌を見るに太陽の浴びすぎはお肌に良くない様子です。私が少し冷やして差し上げましょうか。",
+      "zhCN": "听说强烈的阳光要用遮阳伞挡住。看着团长大人晒得通红的皮肤，晒太多太阳果然对肌肤不好呢。要我帮您稍微降降温吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_enjoyment001.mp3"
+    },
+    "c/162413/fkg_ptselect001": {
+      "ja": "お誘いいただき光栄です。",
+      "zhCN": "承蒙相邀，不胜荣幸。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_ptselect001.mp3"
+    },
+    "c/162413/fkg_equipchange001": {
+      "ja": "お着替え完了です。",
+      "zhCN": "换装完毕。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_equipchange001.mp3"
+    },
+    "c/162413/fkg_enjoyment002": {
+      "ja": "砂遊びに釣りに泳ぎに水遊び。団長殿次は何をしましょうか。私楽しくて仕方がないのです。このような機会をくださった団長殿に感謝しませんと。",
+      "zhCN": "玩沙、钓鱼、游泳还有玩水……团长大人，接下来要做什么呢？我实在太开心了。得好好感谢赐予我这个机会的团长大人呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_enjoyment002.mp3"
+    },
+    "c/162413/fkg_charalevelup001": {
+      "ja": "やりましたね、団長殿。",
+      "zhCN": "成功了呢，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_charalevelup001.mp3"
+    },
+    "c/162413/fkg_evolut001": {
+      "ja": "水遊びにも記述の向上があるものなのですね。でしたらもっともっと楽しみましょう。",
+      "zhCN": "原来玩水也能提升技艺呢。既然如此，我们就更尽兴地玩吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_evolut001.mp3"
+    },
+    "c/162413/fkg_mypagetalk001": {
+      "ja": "はあ。私少し眠っていたのでしょうか。きっと団長殿がそばにいてくれたおかげですね。海での記憶が今も鮮やかに残っているのでしょう。夢の中でまであなたと仲睦まじく海を楽しんでいましたから。",
+      "zhCN": "呼……我刚才稍微睡着了吗？一定是托团长大人陪在身边的福呢。海边的记忆至今仍历历在目，连在梦里都在和您亲密融洽地享受着大海呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_mypagetalk001.mp3"
+    },
+    "c/162413/fkg_enjoyment003": {
+      "ja": "もし世界から害虫が消えることがあれば人々は今よりももっと海も森も世界の全てを安心して楽しめるのですよね。そのためにも今は英気を養うとしましょう。",
+      "zhCN": "如果害虫能从这个世界上消失，人们就能比现在更安心地享受大海、森林和世界的一切了吧。为了那一天的到来，现在就让我们好好养精蓄锐吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_enjoyment003.mp3"
+    },
+    "c/162413/fkg_mypagetalk002": {
+      "ja": "私が水を操ると海の生き物たちが楽しそうにはしゃぎ回るのがわかるのです。飛び跳ねたりくるくると回ったりまるでお友達がたくさんできたかのようでした。",
+      "zhCN": "我操控水的时候，能感受到海里的生物们也在开心地嬉闹着。又是蹦跳又是转圈圈，仿佛一下子交到了好多朋友一样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_mypagetalk002.mp3"
+    },
+    "c/162413/fkg_mypagetalk003": {
+      "ja": "時は巡ろうとも人は変わらぬもの。とはいえ現代風の水着というのは馴染みがなくて狙いだの面々にも相談して決めたのですが何かおかしなところなどはないでしょうか。",
+      "zhCN": "即便时光流转，人心亦不会改变。话虽如此，现代风格的泳装我还是不太熟悉，也和涅莱达的各位商量着才定下来的……有没有什么奇怪的地方呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_mypagetalk003.mp3"
+    },
+    "c/162413/fkg_mypageignore": {
+      "ja": "お魚さんたちは本当に泳ぎがお上手なのですね。私にも皆さんには内緒で少し教えてくださいな。こっそり練習して驚かせてみたいのです。",
+      "zhCN": "小鱼们游得可真好呢。能不能瞒着大家也稍微教教我呀？我想偷偷练习一下，吓大家一跳呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_mypageignore.mp3"
+    },
+    "c/162413/fkg_present001": {
+      "ja": "もうこれを私にありがとうございます。団長殿。海に一緒に遊びに行った思い出としましょうか。",
+      "zhCN": "呀，这个是要给我的吗？谢谢您，团长大人。就当成我们一起去海边玩的纪念吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_present001.mp3"
+    },
+    "c/162413/fkg_present002": {
+      "ja": "わあ。団長殿。すごいです。長く一緒にいるとはいえ私の好みを分かってくださるなんて。やっぱり嬉しいとついはしゃいでしまいますね。",
+      "zhCN": "哇，团长大人，好厉害！虽说我们在一起很久了，没想到您居然这么了解我的喜好。果然一开心起来，就会忍不住兴奋过头呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_present002.mp3"
+    },
+    "c/162413/fkg_stagestart001": {
+      "ja": "どこまで泳げるでしょうか。",
+      "zhCN": "能游到多远呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_stagestart001.mp3"
+    },
+    "c/162413/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_title001.mp3"
+    },
+    "c/162413/fkg_loginbonus": {
+      "ja": "時を隔てようと、勤勉さは美徳の一つです。本日のあなたの頑張りに、私から贈り物をいたしましょう。",
+      "zhCN": "无论相隔多少岁月，勤勉始终是一种美德。\n您今天也这么努力，就让我送您一份礼物吧。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用"
+    },
+    "c/162413/fkg_newyear001": {
+      "ja": "新年からこの格好もしかして艦中水泳でも開催するのでしょうか。団長殿がお望みなら私は付き合いますよ。ただ風など引かないかそれだけが少し心配です。",
+      "zhCN": "新年一开始就穿成这样……难道是要办冬泳大会吗？如果团长大人希望的话，我会奉陪的哦。只是会不会感冒，我就有点担心这一点。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_newyear001.mp3"
+    },
+    "c/162413/fkg_valentine001": {
+      "ja": "団長殿。今年のチョコレートは2人の海の思い出を元にイルカと人手の形を模してみたのですがいかがでしょう。隠し味に海で取れた塩を少々入れてこちらもやはり海仕様なのですよ。",
+      "zhCN": "团长大人，今年的巧克力是我以我们二人在海边的回忆为灵感，做成了海豚和海星的形状，您觉得如何？还悄悄加了一点海里取的盐提味，这也同样是海洋特别款哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_valentine001.mp3"
+    },
+    "c/162413/fkg_whiteday001": {
+      "ja": "今日は朝からずっと落ち着かない気分だったのです。もちろん団長殿が忘れるなどとは思っておりません。ただとにかく期待で胸がドキドキしてしまって",
+      "zhCN": "今天从早上开始，我就一直心神不宁的。当然，我并没有觉得团长大人会忘掉。只是满心期待，胸口一直怦怦直跳……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_whiteday001.mp3"
+    },
+    "c/162413/fkg_spring001": {
+      "ja": "すみません。団長殿。窓際で春の陽射しを楽しんでいたら気持ちよくなってしまってついうたたねしてしまいました。団長殿もあまり根を詰め過ぎずたまには休憩してくださいね。",
+      "zhCN": "抱歉，团长大人。在窗边晒着春日的阳光，觉得太舒服了，不小心打起瞌睡来了。团长大人也别太拼命了，偶尔也要休息一下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_spring001.mp3"
+    },
+    "c/162413/fkg_tanabata001": {
+      "ja": "先ほどまで短冊に願い事をしたためていたのです。今度海に行く時は皆さんともご一緒できますようにとその時は海辺でお泊まりなんていうのも楽しいかもしれませんね。",
+      "zhCN": "刚才我一直在许愿签上写愿望呢。写的是希望下次去海边时，也能和大家一起去。到时候在海边过夜，说不定也很开心呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_tanabata001.mp3"
+    },
+    "c/162413/fkg_summer001": {
+      "ja": "美しい砂浜で水遊びというのも良いですがリゾート地の水辺で花火を楽しむというのも楽しいかもしれません。どうでしょう。今宵はそのような夢を2人で見てみませんか。",
+      "zhCN": "在美丽的沙滩上玩水固然不错，不过在度假胜地的水边欣赏烟花，或许也很惬意呢。您觉得如何？今晚要不要和我一起做这样的梦呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_summer001.mp3"
+    },
+    "c/162413/fkg_tsukimi001": {
+      "ja": "月にも海はあるのでしょうか。もしあるのなら暑い日にはうさぎさんたちも海水浴を楽しんだりするのかもしれません。きっと可愛らしいでしょうね。",
+      "zhCN": "月亮上也有海吗？如果有的话，天气热的时候，小兔子们说不定也会享受海水浴呢。那画面肯定很可爱吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_tsukimi001.mp3"
+    },
+    "c/162413/fkg_autumn001": {
+      "ja": "すみません。団長殿。さすがに少し寒くなってきましたね。そろそろ休憩にして暖かい紅茶でも入れましょうか。お砂糖とミルクをたっぷり入れたらきっと心まで温まりますよ。",
+      "zhCN": "抱歉，团长大人。果然还是有点凉了呢。差不多该休息一下，泡杯热红茶吧？多加些糖和牛奶，肯定连心都能暖起来哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_autumn001.mp3"
+    },
+    "c/162413/fkg_halloween001": {
+      "ja": "団長殿は今年はどんな仮装をするのですか。もし決まってないのでしたら私とペアで仮装しませんか。お揃いでハロウィンパレードに参加しましょう。",
+      "zhCN": "团长大人今年打算做什么装扮呢？要是还没定下来的话，要不要和我搭配成一套装扮？我们穿成一对去参加万圣节游行吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_halloween001.mp3"
+    },
+    "c/162413/fkg_winter001": {
+      "ja": "夏の海も素敵でしたがもし機会があるのなら次は団長殿と白銀の世界にお出かけしてみたいです。夢の中でなら今夜にでも行けるのですが久しぶりにお邪魔しても良いですか。",
+      "zhCN": "夏日的海边虽然很美，但如果还有机会，下次我想和团长大人一起去银装素裹的世界看看。要是在梦里的话，今晚就能去呢……久违地去打扰您的梦境，可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162413-fkg_winter001.mp3"
+    }
+  }
+}

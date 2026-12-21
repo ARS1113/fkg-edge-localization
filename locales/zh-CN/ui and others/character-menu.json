@@ -1,7 +1,7 @@
 {
   "sort": {
-    "GET_DESC": "入手时间（最新）",
-    "GET_ASC": "入手时间（最早）",
+    "GET_DESC": "入手时间（最早）",
+    "GET_ASC": "入手时间（最新）",
     "POSSESSION_ASC": "持有数量（升序）",
     "POSSESSION_DESC": "持有数量（降序）",
     "RARE_ASC": "稀有度（升序）",

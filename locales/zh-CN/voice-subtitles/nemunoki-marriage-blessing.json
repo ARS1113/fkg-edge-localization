@@ -1,0 +1,245 @@
+{
+  "characterVersion": "合欢［永远的誓（祝福）］",
+  "voices": {
+    "f/483/fkg_000483_introduction001_forever": {
+      "ja": "私は変化を受け入れます。幸せな変化であればなおのことです。これより先は夫婦として、末永くよろしくお願いします。",
+      "zhCN": "我愿接受变化。若是幸福的变化，自然更好。从今往后，我们便是夫妻了。余生还请多多关照。",
+      "source": "角色基础JSON（结婚台词）复用 + 原音核对"
+    },
+    "f/483/fkg_000483_battlestart001_forever": {
+      "ja": "未来のために消えなさい。",
+      "zhCN": "为了未来，消失吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_battlestart001_forever.mp3"
+    },
+    "f/483/fkg_000483_battlestart002_forever": {
+      "ja": "永遠の誓いが永久なる力となるのです。",
+      "zhCN": "永恒的誓言，将化作永久的力量。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_battlestart002_forever.mp3"
+    },
+    "f/483/fkg_000483_ptselect001_forever": {
+      "ja": "いってらっしゃいのちゅうです。忘れちゃ嫌ですよ。",
+      "zhCN": "这是「路上小心」的亲亲，可不许忘哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_ptselect001_forever.mp3"
+    },
+    "f/483/fkg_000483_ptselect002_forever": {
+      "ja": "受け承りました。勝ってきますね。あなた",
+      "zhCN": "遵命。我会赢回来的哦，亲、爱、的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_ptselect002_forever.mp3"
+    },
+    "f/483/fkg_000483_equipchange001_forever": {
+      "ja": "顔がにやけちゃいます。",
+      "zhCN": "嘴角都忍不住上扬了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_equipchange001_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk001_forever": {
+      "ja": "新婚旅行は夢の中でというのは便利ですがやはり寂しくはあります。いつか現実でもできるように一緒に頑張りましょう。",
+      "zhCN": "虽然在梦里度蜜月很方便，但果然还是有些寂寞呢。希望有朝一日也能在现实里实现，我们一起加油吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk001_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk002_forever": {
+      "ja": "不妊は承知で言いますが結婚とは1000年経っても廃れないものなのですね。なんだか感心してしまいました。",
+      "zhCN": "明知这么说有点煞风景，但婚姻这东西，即便过了千年也不会过时呢。不知怎的，真让人佩服。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk002_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk003_forever": {
+      "ja": "今更悔んでもせんないことではありますがそれでも思わずにはいられません。父にも私の花嫁姿を見て欲しかったです。",
+      "zhCN": "虽说如今再懊悔也于事无补，可我还是忍不住去想……真希望父亲也能看到我穿婚纱的样子啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk003_forever.mp3"
+    },
+    "f/483/fkg_000483_mypageignore_forever": {
+      "ja": "疲れた時は私を頼ってください。遠慮は無用です。私たちは夫婦であり何よりも家族なのですからね。",
+      "zhCN": "累了的时候请尽管依赖我，不必客气。我们既是夫妻，更是最重要的家人呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypageignore_forever.mp3"
+    },
+    "f/483/fkg_000483_loginbonus_forever": {
+      "ja": "今日のお小遣いです。無駄遣いなんてしたら、私が、めっ、てしちゃいますからね。えへっ",
+      "zhCN": "这是今天的零花钱。要是乱花，\n我可要训您了哦。嘿嘿。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用"
+    },
+    "f/483/fkg_000483_generalvoice001_forever": {
+      "ja": "愛しています。団長殿。",
+      "zhCN": "我爱你，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_generalvoice001_forever.mp3"
+    },
+    "f/483/fkg_000483_generalvoice002_forever": {
+      "ja": "そうですか。ではとびっきりの悪夢を見せてあげましょう。",
+      "zhCN": "这样啊，那我就让您做一场最特别的噩梦吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_generalvoice002_forever.mp3"
+    },
+    "f/483/fkg_000483_generalvoice003_forever": {
+      "ja": "ふうこれがジェネレーションギャップなんですね。",
+      "zhCN": "呼……这就是所谓的代沟啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_generalvoice003_forever.mp3"
+    },
+    "f/483/fkg_000483_generalvoice004_forever": {
+      "ja": "もっともっと私をはしゃがせてくださいな。",
+      "zhCN": "再让我多开心雀跃一点嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_generalvoice004_forever.mp3"
+    },
+    "f/483/fkg_000483_freegachaplay_forever": {
+      "ja": "新しい方を呼べるようです。どんな方が来るのでしょうね。私としては食べ物に詳しい方だと嬉しいです。",
+      "zhCN": "似乎可以邀请新伙伴了。会是怎样的人呢？对我来说，如果来的是懂美食的人，那就太开心了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_freegachaplay_forever.mp3"
+    },
+    "f/483/fkg_000483_staminamax_forever": {
+      "ja": "スタミナが全回復完了。2人の時間が終わってしまいました。少し寂しいです。後でたくさんかまってくださいね。",
+      "zhCN": "体力已经完全恢复了。二人时光就此结束了，有点寂寞呢。待会儿要多多陪我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_staminamax_forever.mp3"
+    },
+    "f/483/fkg_000483_bootmypagetalk001_forever": {
+      "ja": "な、団長殿、団長殿。今日は外食に行きましょう。夫婦限定のコースを出してるお店がありました。2人で行ってみたいです。",
+      "zhCN": "团、团长大人，团长大人！今天我们去外面吃吧。有家店推出了夫妻限定套餐，我想和你两个人一起去试试！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_bootmypagetalk001_forever.mp3"
+    },
+    "f/483/fkg_000483_bootmypagetalk002_forever": {
+      "ja": "今日はお寝坊さんですね。私の方が先に起きてしまいました。寝顔可愛かったですよ。旦那様。",
+      "zhCN": "今天真是小赖床鬼呢，我比您先醒了哦。睡颜真可爱呢，夫君。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_bootmypagetalk002_forever.mp3"
+    },
+    "f/483/fkg_000483_bootmypagetalk003_forever": {
+      "ja": "団長殿、おはようございます。あら寝癖がついてますね。少ししゃがんでください。私が濡らして差し上げます。",
+      "zhCN": "团长大人，早上好。哎呀，头发翘起来了呢。稍微蹲下来一点，我帮您弄湿吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_bootmypagetalk003_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk004_forever": {
+      "ja": "夫であるあなたと歩む道それこそが私が歩みたいと望む唯一無二の道です。末永くお願いしますね。旦那様",
+      "zhCN": "与身为丈夫的你一同走过的路，正是我渴望走下去的独一无二的道路。往后余生，也请多多关照呢，夫君。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk004_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk005_forever": {
+      "ja": "結婚したからというわけではありませんが水仕事は私にお任せください。そうした方が効率的だと思います。",
+      "zhCN": "倒也不是因为结婚了才这么说，但沾水的家务就交给我吧。我觉得那样更有效率。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk005_forever.mp3"
+    },
+    "f/483/fkg_000483_mypagetalk006_forever": {
+      "ja": "私の家族になってくれてありがとうございます。父はもはやなく子も残さずに眠りについた私にとってこれ以上の幸せはありません。",
+      "zhCN": "谢谢你愿意成为我的家人。对于父亲已不在人世、也没能留下子嗣便陷入沉睡的我来说，再没有比这更幸福的事了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_mypagetalk006_forever.mp3"
+    },
+    "f/483/fkg_000483_teien001_forever": {
+      "ja": "や、やっぱりお料理セットなんかもあるんでしょうか。",
+      "zhCN": "果、果然连厨具套装之类的也有卖吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_teien001_forever.mp3"
+    },
+    "f/483/fkg_000483_teien002_forever": {
+      "ja": "素晴らしいコレクションです。ご苦労お察しいたします。",
+      "zhCN": "真是了不起的收藏，我能体会您付出的辛劳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_teien002_forever.mp3"
+    },
+    "f/483/fkg_000483_teien003_forever": {
+      "ja": "水を引きたい時は私にお声かけくださいね。",
+      "zhCN": "想引水的时候，请尽管跟我说哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_teien003_forever.mp3"
+    },
+    "f/483/fkg_000483_tanabata001_forever": {
+      "ja": "私はもはや姫でも女王でもなく自分で道を選ぶと決意もしています。故あなたと離れることはありません。魂にかけて誓って見せましょう。",
+      "zhCN": "我已不再是公主，也不再是女王，并已决心亲手选择自己的道路。因此，我绝不会离开你。愿以灵魂为誓，为你证明。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_tanabata001_forever.mp3"
+    },
+    "f/483/fkg_000483_tanabata002_forever": {
+      "ja": "雨が降らなくて良かったです。星空が見えなくなってしまいますしそれにどうしてもあの時の敗北を思い出してしまいますから。",
+      "zhCN": "没下雨真是太好了。不然不仅看不到星空，而且……我总会忍不住想起那次战败。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_tanabata002_forever.mp3"
+    },
+    "f/483/fkg_000483_summer001_forever": {
+      "ja": "街の方でカラフルなアイスが話題になっているようです。2人で食べに行きましょう。デートのついででも構いません。",
+      "zhCN": "城里似乎正在流行五彩缤纷的冰淇淋呢。我们两个人一起去吃吧，顺便当约会也可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_summer001_forever.mp3"
+    },
+    "f/483/fkg_000483_summer002_forever": {
+      "ja": "暑くなると食欲が出ないとと申しますが私は大丈夫みたいです。きっとそれだけこの時代の食に魅了されているのでしょうね。",
+      "zhCN": "虽说天热了容易没胃口，但我似乎没问题呢。一定是因为我太被这个时代的美食所吸引了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_summer002_forever.mp3"
+    },
+    "f/483/fkg_000483_tsukimi001_forever": {
+      "ja": "夜風が冷たくなってきました。団長殿もっとこちらへ。遠慮は無用です。旦那様を温めるのは妻の務めなのですよ。",
+      "zhCN": "夜风变凉了呢。团长大人，再靠过来一点，不必客气。温暖夫君是身为妻子的本分哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_tsukimi001_forever.mp3"
+    },
+    "f/483/fkg_000483_tsukimi002_forever": {
+      "ja": "街で論争になっていたのを聞いたせいか少し迷ってしまいます。団長殿月見そばの君ってどう食べるのが正解なんでしょう。",
+      "zhCN": "或许是听说了城里正在争论这件事，我也有点拿不准了。团长大人，赏月荞麦面里的蛋黄，究竟怎么吃才对呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_tsukimi002_forever.mp3"
+    },
+    "f/483/fkg_000483_autumn001_forever": {
+      "ja": "この日のために評判の食べ物屋さんをリストアップしておきました。団長殿、ふうふ水いらずで食欲の秋を堪能しましょう。",
+      "zhCN": "为了今天，我把口碑好的餐馆都列成清单了。团长大人，我们就享受夫妻二人世界，尽情品尝这「食欲之秋」吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_autumn001_forever.mp3"
+    },
+    "f/483/fkg_000483_autumn002_forever": {
+      "ja": "団長殿と美味しいものを食べるために毒キノコの見分け方を勉強しようと思います。よければ詳しい方を紹介してください。",
+      "zhCN": "为了能和团长大人一起吃好吃的东西，我打算学着分辨毒蘑菇。可以的话，请介绍一位擅长此道的人给我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_autumn002_forever.mp3"
+    },
+    "f/483/fkg_000483_halloween001_forever": {
+      "ja": "と団長殿の手作りお菓子とっても美味しい。感動しました。叶うことならこれから一生私のために作ってほしいぐらいです。",
+      "zhCN": "团、团长大人亲手做的点心，真是太好吃了！我都感动了……如果可以的话，简直想让你这辈子都一直做给我吃呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_halloween001_forever.mp3"
+    },
+    "f/483/fkg_000483_halloween002_forever": {
+      "ja": "可愛い仮装も良いですが実年齢を考えれば多少はツヤっぽい仮装にも挑戦してみたいところです。団長殿リクエストなどはありますか。",
+      "zhCN": "可爱的变装固然不错，但考虑到实际年龄，我也想挑战一下多少有些妩媚的装扮呢。团长大人有什么想看的吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_halloween002_forever.mp3"
+    },
+    "f/483/fkg_000483_winter001_forever": {
+      "ja": "団長殿が作ってくれたお鍋は美味しいです。旦那様が鍋奉行で幸せ。あれ使い方間違ってるのですか。",
+      "zhCN": "团长大人做的火锅真好吃。夫君是「火锅总管」，我好幸福呀。咦，这个词我用错了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_winter001_forever.mp3"
+    },
+    "f/483/fkg_000483_winter002_forever": {
+      "ja": "寒い中で食べる肉まんも美味しいですがあなたのカレーまんもなかなかあの一口頂いてもよろしいですか。",
+      "zhCN": "在寒风里吃肉包固然美味，但你的咖喱包看起来也不错……那个，能分我一口吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_winter002_forever.mp3"
+    },
+    "f/483/fkg_000483_holychristmas001_forever": {
+      "ja": "夫婦のクリスマスなのです。堅苦しいことは抜きにしましょう。お行儀も関係ありません。というわけでお膝失礼しますね。団長殿。",
+      "zhCN": "这是属于夫妻二人的圣诞节，就别那么拘谨了吧，礼数什么的也不必管了。那么，我就借一下您的膝盖咯，团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_holychristmas001_forever.mp3"
+    },
+    "f/483/fkg_000483_holychristmas002_forever": {
+      "ja": "団長殿お耳をこちらへプレゼントとしてあなたを癒して差し上げます。さあ旦那様好きなだけ甘えてくださいな。",
+      "zhCN": "团长大人，把耳朵凑过来吧。作为礼物，我来为您好好疗愈一番。来吧，夫君，尽管撒娇好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_holychristmas002_forever.mp3"
+    },
+    "f/483/fkg_000483_newyear001_forever": {
+      "ja": "もう何もわかりません。お雑煮種類が多すぎです。具も違いますしおつゆも違います。一体どれが正しいのですか。",
+      "zhCN": "我已经完全搞不明白了……年糕汤的种类也太多了吧。配料不一样，汤底也不一样，究竟哪一种才是正宗的呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_newyear001_forever.mp3"
+    },
+    "f/483/fkg_000483_newyear002_forever": {
+      "ja": "今年も一緒に頑張りましょう。ええ2人で一緒にです。旦那様だけを頑張らせるなんてありえません。",
+      "zhCN": "今年也一起加油吧。是的，我们两个人一起。哪有让夫君一个人努力的道理呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_newyear002_forever.mp3"
+    },
+    "f/483/fkg_000483_valentine001_forever": {
+      "ja": "この日のために夢の中で何度も練習しました。夫婦になって初めてのチョコなんです。おかしなものなんて絶対に渡せません。",
+      "zhCN": "为了这一天，我在梦里练习了好多遍。毕竟这是成为夫妻后的第一份巧克力，绝不能送出奇怪的东西啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_valentine001_forever.mp3"
+    },
+    "f/483/fkg_000483_valentine002_forever": {
+      "ja": "せっかくのバレンタインですしあなたお口をあんしてください。夫婦なんですものこういう渡し方でもいいですよね。",
+      "zhCN": "难得是情人节，来，把嘴张开说「啊——」。反正我们已经是夫妻了，用这种方式送给你也没关系吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_valentine002_forever.mp3"
+    },
+    "f/483/fkg_000483_whiteday001_forever": {
+      "ja": "はい。お返しありがとうございます。とっても楽しみにしてました。私に何を渡そうかって寝言で悩んでるのを聞いちゃいましたから。",
+      "zhCN": "好的，谢谢你的回礼。我一直都非常期待呢……因为我听到你在说梦话，纠结该送我什么好嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_whiteday001_forever.mp3"
+    },
+    "f/483/fkg_000483_whiteday002_forever": {
+      "ja": "焼いても美味しいなんてマシュマロは素敵すぎます。私感動してあ、あらら。またはしゃぎすぎてしまいました。",
+      "zhCN": "烤过之后也很好吃，棉花糖真是太棒了！我感动得……啊、哎呀呀，我又兴奋过头了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_whiteday002_forever.mp3"
+    },
+    "f/483/fkg_000483_spring001_forever": {
+      "ja": "新入生は可愛いですね。見ていて微笑ましいです。なんて我ながら落ち着きすぎでしょうか。結婚したせいかもしれませんね。",
+      "zhCN": "新生们真可爱呢，看着就让人忍不住微笑。这么说……我自己是不是太沉稳了点？大概是因为结婚了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_spring001_forever.mp3"
+    },
+    "f/483/fkg_000483_spring002_forever": {
+      "ja": "改めて見ると現代の結婚式というのは大変なものなのですね。とても豪華で盛大です。土地柄なのでしょうが驚いてしまいました。",
+      "zhCN": "重新仔细一看，现代的婚礼真是件不得了的大事呢。既豪华又隆重。或许是当地习俗吧，着实吓了我一跳。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f483-fkg_000483_spring002_forever.mp3"
+    }
+  }
+}

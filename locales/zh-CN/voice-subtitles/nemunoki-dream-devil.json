@@ -1,0 +1,235 @@
+{
+  "characterVersion": "合欢(梦想小恶魔)",
+  "voices": {
+    "c/162419/fkg_holychristmas001": {
+      "ja": "悪魔がサンタに扮してはきっと人々も興ざめでしょう。ですのでクリスマスは大人しく部屋で過ごすとします。今の私はこの通り悪い子ですが団長殿ならきっとプレゼントをくださるでしょうから。",
+      "zhCN": "要是恶魔扮成圣诞老人，大家肯定会扫兴的吧。所以圣诞节我就乖乖待在房间里过了。虽然现在的我就像这样是个坏孩子，但团长大人肯定还是会送我礼物的吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_holychristmas001.mp3"
+    },
+    "c/162419/fkg_gachaget": {
+      "ja": "ふふ……団長殿、驚きましたか？私、少し悪い子になってみることにしました。イタズラにイジワル、つまみ食いや夜更かしも……小悪魔らしく、団長殿のこともからかってあげますね♪",
+      "zhCN": "呵呵……团长大人，吓到了吗？我决定试着稍微当一回坏孩子。恶作剧、捉弄人，还有偷吃和熬夜……我会像个小恶魔一样，也来戏弄一下团长大人呢♪",
+      "source": "初入手/换装剧情（new_162419）复用"
+    },
+    "c/162419/fkg_battlestart001": {
+      "ja": "行きますよ。",
+      "zhCN": "要上了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_battlestart001.mp3"
+    },
+    "c/162419/fkg_generalvoice001": {
+      "ja": "うふっ、うふふっ",
+      "zhCN": "呵呵，呵呵呵。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_generalvoice001.mp3"
+    },
+    "c/162419/fkg_normalattack001": {
+      "ja": "それ。",
+      "zhCN": "接招。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_normalattack001.mp3"
+    },
+    "c/162419/fkg_generalvoice003": {
+      "ja": "泣いてなどいません。",
+      "zhCN": "我并没有哭。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_generalvoice003.mp3"
+    },
+    "c/162419/fkg_skillattack001": {
+      "ja": "悪い子ですので",
+      "zhCN": "毕竟我是坏孩子。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_skillattack001.mp3"
+    },
+    "c/162419/fkg_generalvoice002": {
+      "ja": "私を怒らせないでください。",
+      "zhCN": "请不要惹我生气。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_generalvoice002.mp3"
+    },
+    "c/162419/fkg_damage001": {
+      "ja": "あらあら。",
+      "zhCN": "哎呀哎呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_damage001.mp3"
+    },
+    "c/162419/fkg_damagetrap001": {
+      "ja": "私としたことが",
+      "zhCN": "真不像我……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_damagetrap001.mp3"
+    },
+    "c/162419/fkg_dead001": {
+      "ja": "少しだけ休息を",
+      "zhCN": "让我稍微休息一下……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_dead001.mp3"
+    },
+    "c/162419/fkg_generalvoice004": {
+      "ja": "胸がいっぱいです。",
+      "zhCN": "心里满满的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_generalvoice004.mp3"
+    },
+    "c/162419/fkg_victory001": {
+      "ja": "これにて終了です。",
+      "zhCN": "到此结束了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_victory001.mp3"
+    },
+    "c/162419/fkg_bootmypagetalk001": {
+      "ja": "私が今日考えた1日1役は団長殿の執務室に子猫を連れてくることです。きっとなでずにはいられなくなるはずですよ。",
+      "zhCN": "我今天想好的每日一恶，就是把小猫带到团长大人的办公室里。您一定会忍不住去摸它的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_bootmypagetalk001.mp3"
+    },
+    "c/162419/fkg_existence001": {
+      "ja": "渋いのですね。",
+      "zhCN": "真是顽强呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_existence001.mp3"
+    },
+    "c/162419/fkg_bootmypagetalk002": {
+      "ja": "悪魔は人に悪事を勧めると聞きました。では小悪魔は小さな悪事を進めれば良いのでしょうか。",
+      "zhCN": "我听说恶魔会怂恿人做坏事。那小恶魔的话，只要怂恿人做点小坏事就行了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_bootmypagetalk002.mp3"
+    },
+    "c/162419/fkg_defeat001": {
+      "ja": "決まりました。",
+      "zhCN": "得手了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_defeat001.mp3"
+    },
+    "c/162419/fkg_bootmypagetalk003": {
+      "ja": "団長殿今日はお仕事をサボりましょう。サボる前に全てを終わらせればきっと迷惑もかかりません。",
+      "zhCN": "团长大人，今天我们翘班吧。只要在翘班前把工作全部做完，肯定就不会给大家添麻烦了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_bootmypagetalk003.mp3"
+    },
+    "c/162419/fkg_finddoor001": {
+      "ja": "隠し通路が見つかったようですので、団長殿からどうぞ。……罠など、仕掛けていませんよ？",
+      "zhCN": "看来找到了隐藏通道，团长大人请先走。……我可没设什么陷阱哦？",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/162419/fkg_findout001": {
+      "ja": "ううん。悪い子だとこういう時は独り占めするべきなのでしょうか。",
+      "zhCN": "唔……要是坏孩子的话，这种时候是不是应该独占呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_findout001.mp3"
+    },
+    "c/162419/fkg_enjoyment001": {
+      "ja": "はあ。悪い子になるのも簡単にはいきませんね。頑張って挑戦していますがもし私のせいで誰かの心を傷つけてしまうかもしれないと思うと小悪魔って難しいです。",
+      "zhCN": "唉……想要当坏孩子也不是件容易的事呢。虽然我一直在努力尝试，可一想到万一因为自己伤到别人的心……小恶魔可真难当啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_enjoyment001.mp3"
+    },
+    "c/162419/fkg_ptselect001": {
+      "ja": "お任せください。",
+      "zhCN": "请交给我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_ptselect001.mp3"
+    },
+    "c/162419/fkg_equipchange001": {
+      "ja": "ふむふむ。なるほど。",
+      "zhCN": "嗯嗯，原来如此。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_equipchange001.mp3"
+    },
+    "c/162419/fkg_enjoyment002": {
+      "ja": "今日は団長殿の休憩の邪魔をしにきました。お昼寝がしたくてもずっと私の話を聞いてもらいます。でもどうしてもというのならソファで膝枕をしてあげます。目を閉じながら聞いても構いませんよ。",
+      "zhCN": "今天我是来打扰团长大人休息的。就算您想睡午觉，也要一直听我说话才行。不过要是您实在困得不行，我可以在沙发上给您膝枕哦。闭着眼睛听也没关系呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_enjoyment002.mp3"
+    },
+    "c/162419/fkg_charalevelup001": {
+      "ja": "やりました。",
+      "zhCN": "做到了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_charalevelup001.mp3"
+    },
+    "c/162419/fkg_evolut001": {
+      "ja": "どうでしょう。小悪魔っぷりに磨きがかかったでしょうか。これからも精神誠意悪いことして頑張りたいと思います。",
+      "zhCN": "怎么样，我的小恶魔气质是不是更有长进了呢？今后我也会诚心诚意地努力做坏事的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_evolut001.mp3"
+    },
+    "c/162419/fkg_mypagetalk001": {
+      "ja": "悪い子悪い子になるためにはううん。団長殿の夢にこっそりお邪魔して怖い夢を見せるとかで良いのでしょうか。",
+      "zhCN": "坏孩子……想要当坏孩子的话……唔……偷偷潜入团长大人的梦里，让您做个可怕的梦之类的，这样可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_mypagetalk001.mp3"
+    },
+    "c/162419/fkg_enjoyment003": {
+      "ja": "今夜は一緒に夜更かしをしませんか。ランプの明かりを頼りに枕元で絵物語を読むのです。でも1つだけお願いが私が途中で眠そうにしていたら起こしてほしいのです。約束ですよ。",
+      "zhCN": "今晚要不要一起熬夜呢？就借着油灯的光亮在枕边读绘本故事。不过我只有一个请求——要是我中途犯困了，请一定要叫醒我。说好了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_enjoyment003.mp3"
+    },
+    "c/162419/fkg_mypagetalk002": {
+      "ja": "団長殿教えてください。夜中に1人こっそり起きてお菓子を食べる程度では悪いことは呼べないのでしょうか。はあ。私はまだまだこのよそういにふさわしくないようですね。",
+      "zhCN": "团长大人，请告诉我。只是半夜一个人偷偷起来吃点心这种程度，还算不上坏事吗？唉……看来我还远远配不上这身打扮呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_mypagetalk002.mp3"
+    },
+    "c/162419/fkg_mypagetalk003": {
+      "ja": "悪魔のような行動はまだまださっぱりできませんがそれでも私はこの羽と尻尾は気に入っています。団長殿はどう思いますか。",
+      "zhCN": "虽然恶魔那样的举动我还是完全做不来，但我依然很喜欢这对翅膀和尾巴。团长大人觉得怎么样呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_mypagetalk003.mp3"
+    },
+    "c/162419/fkg_mypageignore": {
+      "ja": "団長殿。また忙しくしてるみたいですね。私を放っておいて本当に悪い子になってしまっても知りませんからね。",
+      "zhCN": "团长大人，您好像又在忙了呢。要是把我晾在一边，我真的变成坏孩子了，我可不管哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_mypageignore.mp3"
+    },
+    "c/162419/fkg_present001": {
+      "ja": "よろしければもう1ついただけませんか?嘘ですよ。強欲なのも悪いことの1つなのでしょう。",
+      "zhCN": "如果可以的话，能再给我一个吗？开玩笑的啦。贪婪应该也算是坏事之一吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_present001.mp3"
+    },
+    "c/162419/fkg_present002": {
+      "ja": "団長殿は相変わらず私を喜ばせるのがお上手ですね。でもこれでは嬉しすぎて元の私に戻ってしまいます。",
+      "zhCN": "团长大人还是那么擅长哄我开心呢。不过这样下去，我开心得都要变回原来的自己了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_present002.mp3"
+    },
+    "c/162419/fkg_stagestart001": {
+      "ja": "行けない寄り道しちゃいますか?",
+      "zhCN": "要不要偷偷绕个远路呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_stagestart001.mp3"
+    },
+    "c/162419/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_title001.mp3"
+    },
+    "c/162419/fkg_loginbonus": {
+      "ja": "今日もお務めご苦労様です。紅茶を用意しましたので、一緒にどうぞ。えへへっ。お砂糖10個入りの、特別製です。",
+      "zhCN": "今天当值也辛苦您了。我备了红茶，一起喝吧。\n嘿嘿，这是加了10颗糖的特制红茶哦。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用"
+    },
+    "c/162419/fkg_newyear001": {
+      "ja": "明けましておめでとうございます。団長殿初夢はもう見ましたか?もしまだなら私がとっておきの夢を見せてあげましょう。今の私は小悪魔ですので",
+      "zhCN": "新年快乐。团长大人，您已经做过新年初梦了吗？如果还没做的话，就由我来给您看个特别的梦吧。毕竟现在的我是个小恶魔呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_newyear001.mp3"
+    },
+    "c/162419/fkg_valentine001": {
+      "ja": "私が渡したチョコはもう召し上がってくださいましたか?実は今年のチョコには秘密のお薬を混ぜてあるのです。食べると体がカッと熱くなってなんてただ健康になる隠し味が入っているだけですよ。",
+      "zhCN": "我送您的巧克力，您已经吃了吗？其实今年的巧克力里，我拌进了一种秘密药剂哦。吃下去之后身体就会骤然发烫……骗您的啦，只是加了点能让身体健康的隐藏配料而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_valentine001.mp3"
+    },
+    "c/162419/fkg_whiteday001": {
+      "ja": "団長殿悪い子の私がお返しをねだりにきましたよ。待ってるだけのいい子の私は今ここにはいません。観念して早く渡してくださいね。",
+      "zhCN": "团长大人，坏孩子的我来讨要回礼咯。那个只会乖乖等待的好孩子现在可不在这里。您就认命，快点交出来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_whiteday001.mp3"
+    },
+    "c/162419/fkg_spring001": {
+      "ja": "悪戯な春風が吹いているようですね。私も風にならって少しだけ皆さんを困らせてみましょうか?心配はしないでください。ほんの少しはしゃぐだけですから。",
+      "zhCN": "好像吹起了调皮的春风呢。我也学着春风，稍微让大家困扰一下吧？不用担心，我只是稍微玩闹一下而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_spring001.mp3"
+    },
+    "c/162419/fkg_tanabata001": {
+      "ja": "私が織姫ならきっと夢の中で彦星に会いに行ってしまうと思うのです。天の川に流れ星の橋をかけて愛しい人の元へ夢の中ならどんな願いも叶えられますから。",
+      "zhCN": "如果我是织女的话，一定会去梦里见牛郎的。在银河上架起流星之桥，奔向心爱的人身边……只要在梦里，什么样的心愿都能实现呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_tanabata001.mp3"
+    },
+    "c/162419/fkg_summer001": {
+      "ja": "悪魔の中にはヌマといって夢の中に現れる存在もいるそうです。もしかしたら悩ましい夏の夜団長殿の夢にもやってくるかもしれませんね。",
+      "zhCN": "听说恶魔中有一种叫做梦魔的存在，会出现在梦境之中。说不定在闷热难眠的夏夜，也会造访团长大人的梦中呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_summer001.mp3"
+    },
+    "c/162419/fkg_tsukimi001": {
+      "ja": "団長殿ついに私は成し遂げました。そうお月見団子のつまみ食いです。これは絶対に悪いことに違いありません。断じて味見などではありませんよ。",
+      "zhCN": "团长大人，我终于干成了。没错，就是偷吃赏月团子。这绝对是件坏事无疑，绝不是什么尝味道哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_tsukimi001.mp3"
+    },
+    "c/162419/fkg_autumn001": {
+      "ja": "すみません、団長殿。昨夜は夜遅くまで星を見ていたせいで寝不足で星空は今も昔も変化することなく輝いている。そのことに少し長く浸っていたのです。",
+      "zhCN": "抱歉，团长大人。昨晚看星星看到很晚，所以有点没睡够……星空无论今昔都一成不变地闪耀着，我稍微沉浸在这份感慨里太久了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_autumn001.mp3"
+    },
+    "c/162419/fkg_halloween001": {
+      "ja": "そういえばこの格好ハロウィンにもぴったりではありませんか?今年はたくさんトリックオアトリートをしてお菓子をいっぱいもらっちゃいましょう。",
+      "zhCN": "说起来，我这身打扮不是也很适合万圣节吗？今年就多多去喊「不给糖就捣蛋」，讨好多好多点心吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_halloween001.mp3"
+    },
+    "c/162419/fkg_winter001": {
+      "ja": "さすがにこの季節は冷えますね。ほらこんなに手が冷たくなってこのまま団長殿の隣で団を取りましょうか?",
+      "zhCN": "到了这个季节果然很冷呢。您看，手都变得这么凉了……就这样在团长大人身边取取暖吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 162419-fkg_winter001.mp3"
+    }
+  }
+}
