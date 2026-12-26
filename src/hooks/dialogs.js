@@ -7,7 +7,13 @@
     const black = /<font color='#000000'>([^<]*)<\/font>/iu.exec(source)?.[1];
     if (!black || !/^(?:[^\n]+を購入しますか？|要购买[^\n]+吗？|购买「[^\n]+」？)\n/u.test(black) ||
         !/(?:所持数 |持有量 )[\d,]+ (?:->|→) -?[\d,]+/u.test(source)) return undefined;
-    const name = (key) => ns.state.catalog.ui.gardenItemEntries[key] ?? ns.api.getItemTranslation(key) ?? ns.state.catalog.character.entries[key] ?? ns.state.catalog.ui.entries[key] ?? key;
+    const name = (key) => ns.api.untranslatedSkinText.has(ns.api.skinTextKey(key)) ? key :
+      (ns.api.resolveEntityName(key, {
+        kinds: ["garden", "item", "character", "ui"],
+        gardenFirst: true,
+        characterMode: "exactEntry",
+        skipSkinBlock: true,
+      }) ?? key);
     return source.replace(/(<font color='#(?:000000|ff0000)'>)([^<]*)(<\/font>)/giu, (_, start, body, end) =>
       start + body.split("\n").map((line) => {
         const purchase = /^(.+)を購入しますか？$/u.exec(line);
@@ -681,20 +687,16 @@
     return match ? "f/" + Number(match[1]) + "/" + match[2] : null;
   }
 
-  function loginVoiceTranslation(profiles, profile, key) {
-    if (key) {
-      // Blessing audio is shared across outfits. A numeric override can also
-      // reference another outfit, never a different speaker.
-      const results = new Set();
-      for (const other of profiles) {
-        if (other.baseName !== profile.baseName) continue;
-        const line = other.loginBonusVoiceEntries?.[key];
-        if (line) results.add(line);
-      }
-      return results.size === 1 ? results.values().next().value : undefined;
+  function loginVoiceTranslation(profile, key) {
+    const voices = ns.state.catalog.loginVoices.get(profile.baseName);
+    if (key) return voices?.get(key);
+    const normal = Object.keys(profile.loginBonusVoiceEntries ?? {}).filter(k => k.startsWith("c/"));
+    const ref = profile.loginBonusVoiceRef;
+    if (ref !== undefined) {
+      if (normal.length || typeof ref !== "string" || !/^c\/[1-9]\d*\/fkg_loginbonus$/u.test(ref)) return;
+      return voices?.get(ref);
     }
-    const normal = Object.entries(profile.loginBonusVoiceEntries ?? {}).filter(([k]) => k.startsWith("c/"));
-    return normal.length === 1 ? normal[0][1] : undefined;
+    return normal.length === 1 ? voices?.get(normal[0]) : undefined;
   }
 
   function installConfirmationTextBounds(game) {
@@ -704,30 +706,36 @@
     const loginSpeakers = new WeakMap();
     const loginLineKey = source => source.normalize("NFKC").replace(/[\s、。,.!?…〜~♪「」]/gu, "");
 
+    function clearLoginBalloonScope(balloon) {
+      if (!balloon) return;
+      loginSpeakers.delete(balloon);
+      if (balloon.text) {
+        ns.clearMeta(balloon.text, "scope");
+        balloon.text.dirty = true;
+      }
+    }
+
     function scopeLoginBalloon(balloon) {
       const binding = loginSpeakers.get(balloon);
       if (!binding || !balloon.text?.style) return;
-      const { id, voiceId, serif, voiceKey } = binding;
+      const { skinId, voiceId, serif, voiceKey } = binding;
       ns.api.markScopedText(balloon.text, source => {
-        if (!source || voiceKey === null) return source;
-        const profiles = ns.state.catalog?.characters;
-        const profile = profiles?.find(p => p.masterCharacterIds?.includes(id));
-        if (!profile) return source;
-        const key = loginLineKey(source);
-        // The game can reuse the balloon for a subsequent system notice.
-        if (!key || (serif && key !== serif)) return source;
-        const entries = profile.loginBonusEntries ?? {};
-        if (serif) {
-          const speaker = voiceId === id ? profile :
-            profiles.find(p => p.baseName === profile.baseName && p.masterCharacterIds?.includes(voiceId));
-          if (!speaker) return source;
-          const line = loginVoiceTranslation(profiles, speaker, voiceKey);
-          if (line) return line;
+        if (!source) return source;
+        // When the same balloon is later reused for a navigator or system notice
+        // (e.g. next-week stamp sheet), hand off to regular UI translation.
+        if (loginSpeakers.get(balloon) !== binding || (serif && loginLineKey(source) !== serif)) {
+          return ns.api.transform(source);
         }
-        if (voiceKey) return source;
-        if (Object.hasOwn(entries, source)) return entries[source];
-        const matches = Object.entries(entries).filter(([ja]) => loginLineKey(ja) === key);
-        return matches.length === 1 ? matches[0][1] : source;
+        // The live text identifies this balloon, never a translation in the review data.
+        if (!serif || voiceKey === null) return source;
+        const profiles = ns.state.catalog?.characters;
+        const speaker = profiles?.find(p => p.masterCharacterIds?.includes(voiceId));
+        if (!speaker) return source;
+        if (skinId > 0 && skinId !== voiceId) {
+          const skin = profiles.find(p => p.masterCharacterIds?.includes(skinId));
+          if (skin && skin.baseName !== speaker.baseName) return source;
+        }
+        return loginVoiceTranslation(speaker, voiceKey) ?? source;
       });
     }
 
@@ -735,19 +743,27 @@
       (original) => function (...args) {
         const result = original.apply(this, args);
         const data = this._loginBonusCharacterData;
-        const id = Number(data?._data?.characterSkinId || data?.characterId);
-        if (this._talkBalloon && id > 0) {
+        // LoginBonusCharacterData already resolves a missing characterId to the skin ID.
+        const voiceId = Number(data?.characterId);
+        if (this._talkBalloon) {
+          clearLoginBalloonScope(this._talkBalloon);
+          if (!Number.isSafeInteger(voiceId) || voiceId <= 0) return result;
           const raw = data.serifText ?? data._data?.serifText;
           const override = data.overrideLoginVoice ?? data._data?.overrideLoginVoice;
           const deputy = game.util?.LocalSaveData?.Instance?.loginBonusCharacter;
           loginSpeakers.set(this._talkBalloon, {
-            id, voiceId: Number(data.characterId || id),
+            skinId: Number(data._data?.characterSkinId), voiceId,
             serif: typeof raw === "string" ? loginLineKey(util?.conversionString?.(raw) ?? raw) : "",
             voiceKey: loginVoiceKey(override, deputy),
           });
           scopeLoginBalloon(this._talkBalloon);
         }
         return result;
+      });
+    ns.patchProto(game?.scenedata?.SceneLoginBonus?.TalkBalloonMessageChangeTask, "onInitialize", "login-bonus:balloon-change",
+      (original) => function (...args) {
+        clearLoginBalloonScope(this._balloon);
+        return original.apply(this, args);
       });
     ns.patchProto(game?.ui?.layout?.TalkBalloon, "onLoadCompleteLayoute", "login-bonus:balloon",
       (original) => function (...args) {

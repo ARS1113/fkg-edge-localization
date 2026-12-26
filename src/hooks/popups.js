@@ -60,8 +60,7 @@
     const power = /^([^\r\n]+)\r?\n探索力[:：]([\d,]+)(?: \(国家ボーナス \+([\d,]+)\))?[ \u3000]*$/u.exec(source);
     if (power && !isResult) {
       const [, name, total, bonus] = power;
-      const { character } = ns.state.catalog;
-      const label = character.nameLabels.get(ns.api.compact(name.normalize("NFKC")));
+      const label = ns.api.resolveCharacterName(name, { mode: "exactLabel" });
       const title = safePopupTranslation(name, label);
       return bonus === undefined ? ns.api.template("worldSearchPower", title, total) :
         ns.api.template("worldSearchPowerBonus", title, total, bonus);

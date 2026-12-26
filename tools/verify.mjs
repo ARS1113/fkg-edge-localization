@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
+import { storyMetaFiles } from "./story-speakers.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name,root),"utf8").replace(/^\uFEFF/u,"");
@@ -12,7 +13,8 @@ const folders = Object.fromEntries([
   ["garden","garden"],["archive","archive"],["story-meta","story-meta"],["flower-memory","flower-memory"],
   ["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"],
 ].map(([key,dir]) => [
-  key,{json:Object.fromEntries(readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json")).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
+  key,{json:Object.fromEntries((key === "story-meta" ? storyMetaFiles(new URL(catalogRoot+dir+"/",root)) :
+    readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json"))).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
 ]));
 for (const dir of ["character story","main and event story"]) {
   folders[dir] = readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".bin"));
@@ -20,105 +22,270 @@ for (const dir of ["character story","main and event story"]) {
 const baseline = parse("tools/baseline-inventory.json");
 // Migrated stories revised for approved terminology (forest name, 执务室, 弗拉斯贝格 & roster character names).
 const revisedStories = new Map([
-  ["locales/zh-CN/character story/05753d8ff1bc6fe27cffb7efc15a7157.bin", { size: 4010, sha256: "fa5b55399add9abd1b71ccce4e1cab687bf4041c2ab1aa9d4b039e018bd6f618" }],
-  ["locales/zh-CN/character story/0977d08a5b2aa6e82d7e80e0a0008b9e.bin", { size: 3770, sha256: "7a41a673f87313c3d7a2964c2bb68625a16eb792f526db1e73af126b33e0ffa7" }],
-  ["locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin", { size: 4236, sha256: "ffb3e4b5ed85e1831a277843238a9bbac95c1e3f79661b618d418d192f22c1f6" }],
-  ["locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin", { size: 2739, sha256: "0f33048501c4e6a1bb5f44645b14012593ceb1e11f92a3a5df8d082e11f2524b" }],
-  ["locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin", { size: 4192, sha256: "52d4c5e8b0d1cc8296485ca2dfac8fc4a269c0bdec99af2525732ec9f62fc72e" }],
-  ["locales/zh-CN/character story/148dc779a65f269349b3f1212955a79e.bin", { size: 3975, sha256: "4b661ad546b4b5c910328ffae6536af55065c2ae76f5313d41371c90a196fecf" }],
-  ["locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin", { size: 522, sha256: "d45ee2e6e1ec441e0c0d5c97ddc9f813d743d7156e2f0a618924365f078a0061" }],
-  ["locales/zh-CN/character story/19125556e246869c626f563f98750533.bin", { size: 2856, sha256: "120a23223e4b2d5271abf197ebb2ce99b1fa85265cf7f004c4d4d5af795799bd" }],
-  ["locales/zh-CN/character story/1be5bf50b294fe1a19d7c8834b618967.bin", { size: 3176, sha256: "fee330e02819cd67847b44369158bd7ea7d5b151d51edc195ead6ff0c9537a5d" }],
-  ["locales/zh-CN/character story/212894f7b0b4f8b4c636322ccb8e91f5.bin", { size: 2199, sha256: "e32370102e6a330fe7c59ad512b1c1dea994b962355251aaabecc5397ce361e7" }],
-  ["locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin", { size: 3633, sha256: "26bbe5626a33c3ce764b429dbc9d85a0178074d3cdc99687843354c7872c98ef" }],
-  ["locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin", { size: 2607, sha256: "588c966cb936d5a44f4a0508d007f0fc0b224107eb3643b47931980bd14f5931" }],
-  ["locales/zh-CN/character story/228cfd917dd9a44e6481743181404f9d.bin", { size: 3304, sha256: "dcc56dba472d6ff6797e65d5d466f894ea6a8087a9ec9a584aed0e4cab674a59" }],
-  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4507, sha256: "efc03ed4db86e0f6c7239f3addbdd70041dbcc4f5ee268f64ea98f01d672bd27" }],
-  ["locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin", { size: 5011, sha256: "73d32253394ae547cfaa0f859c5699f65b583f010105735996c4814dd765b886" }],
-  ["locales/zh-CN/character story/2b4717c65d831ad2db7b3beb2367ace1.bin", { size: 3945, sha256: "e4c19cd44727bd7880f7ef3498d958a911ee148ea9b56925aa68b208fd6a2d44" }],
-  ["locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin", { size: 4278, sha256: "ffb80e856403b03362283d7048c37d66f7c28cdb18294f223c2673050707c332" }],
-  ["locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin", { size: 3322, sha256: "5ca64060551f59bd3197745bcb535be982491d1a414a70c49f00db37cee05df6" }],
-  ["locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
-  ["locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin", { size: 2708, sha256: "d95cf332803b92a90054aae30897329cc3381aa56ce5e5d6d1f3d9771dc9e2ca" }],
-  ["locales/zh-CN/character story/34d30cd7245cc2a80d2998014c22c975.bin", { size: 3883, sha256: "23c4f26ac9a4edba8cd7e2ae5996817489463083d18b353045bf79bf0485858f" }],
-  ["locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin", { size: 2454, sha256: "faa03c2aa01e0dd0cf6cc3ab95dcfe035851d3acebbdc2295f0e60b6e653c01e" }],
-  ["locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin", { size: 2411, sha256: "b15882f36a11c618137163ab4090aa90ee872811d0bd8be45d008608a0dfa904" }],
-  ["locales/zh-CN/character story/39a8d8972ce188614311d9ee85e5d37d.bin", { size: 4389, sha256: "9fe5fce912c65e4fd42be273dc805cef473fe9dc419be2e76df3c0a522f4fc8e" }],
-  ["locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
-  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4749, sha256: "7bf487c11de2a621783cb11a3242ee18dacabc270b42e9469b1fcc18b8afce4f" }],
-  ["locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin", { size: 2235, sha256: "772df4bcde94a3aa8f49fef8311f4ad9ed374f3abd433e7bd9fbcb6de05c92cb" }],
-  ["locales/zh-CN/character story/40ec4be3ee7385be029420e0dcc8f900.bin", { size: 4148, sha256: "9714173b810e05ba6462365e40314f69f1975f0fe122b53eed7019a3288a1f76" }],
-  ["locales/zh-CN/character story/430b158819b981e4378f1f14795ea072.bin", { size: 3913, sha256: "42a808fe3156f9caa599510a7bc50ffed58eeecd20cc5391027c7e6173a9b020" }],
-  ["locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin", { size: 2742, sha256: "14c5ca3f632217a4dbb64e90e7b107c277e56a6d7baa4de11bcf14346dbb310c" }],
-  ["locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin", { size: 4536, sha256: "250e9f1695181ecbf6600b46a2a7ff09d2848e6ff99dd100bf06f8560f5c2771" }],
-  ["locales/zh-CN/character story/520512fa55c42a2b66129082dac1ce07.bin", { size: 2030, sha256: "0813dd88ac80e1eb355911828880fb0f5ed4eb64c870a28f35b2b4495d629fa8" }],
-  ["locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin", { size: 4408, sha256: "56f7b2ee55610e63afee24f3f8ac6e7356fa5d94b163467f585dda9784b546a7" }],
-  ["locales/zh-CN/character story/53d7d59cbf35156fa897d1c211e4f4e2.bin", { size: 3171, sha256: "a0581dccadcc77b994b6dcf3d0f49d43681bc84acd600095811572c890e2f0cc" }],
-  ["locales/zh-CN/character story/553f55bf192e64024b98fe14f0280a32.bin", { size: 2335, sha256: "1084bc75db7b46fd4e7b19afdeeafde578d4d474a6ba4f15ec9eebe43d4c5b45" }],
-  ["locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin", { size: 2574, sha256: "39548cf2c9ea4181c2e16192df18d811fdbd629efabbd7aab37d8b6aec47974c" }],
-  ["locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin", { size: 2677, sha256: "bcf5710c3a74ab5cde4bcc3f066bdebdb22ee5581a1716b36ba96380790ca17d" }],
-  ["locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin", { size: 4990, sha256: "6f6d3c3680d22acf3bfd3a0a8df88f967562305670613919f73450d4946a0779" }],
-  ["locales/zh-CN/character story/5e47fa0214e8b604f5b8f3fbac361cae.bin", { size: 3597, sha256: "7566b03b99b491de81620d26d493bdcabbd1917d6bb3919ac2c47943647df03b" }],
-  ["locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin", { size: 3572, sha256: "d6febad331df508d6ece7314a61fa00bfb183fd20db7f3af8eab6774039e5e32" }],
-  ["locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin", { size: 3855, sha256: "c3cad5da63faddff597f7fc075c5ce9e13e9496f1cc62a6261ace981e3d06c6f" }],
-  ["locales/zh-CN/character story/63f3ff112156474a4eab53858a9cd1ab.bin", { size: 3826, sha256: "501b42122f1d5b57a087bff73921f857106dd034091000d176a8328747418aab" }],
-  ["locales/zh-CN/character story/64a7d84fd3f8f40e5861547a7ba1456c.bin", { size: 2566, sha256: "3a2f65fb484664cc3bc5b9f2e8455636ac12112daa89c42effca69222de96570" }],
-  ["locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin", { size: 2572, sha256: "5361cf65b093268197a39cac824580a57346456086a6095ea9f3f3b6bd2a8a94" }],
-  ["locales/zh-CN/character story/6df451010836ab2d589943b80cca1e95.bin", { size: 3481, sha256: "a0454fa0c522ca57caa637e8d63d6609e8da6f2d5ccfdb9f66d85024536810e4" }],
-  ["locales/zh-CN/character story/6ed67ada01e072babd7e9f6e168d0a2e.bin", { size: 1832, sha256: "57bb24ac565eb8a3052c4b0ae9b75e3c7453d2a9479892f279ac76a68def69d1" }],
-  ["locales/zh-CN/character story/6fb9fee86b9f86358cf153010cc666cd.bin", { size: 4047, sha256: "4521ece5c84ad5860025f1ad312461614654335aa1ddc522a9a5955505cd6b86" }],
-  ["locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin", { size: 2703, sha256: "c3cdb1ff76e5efec923d601c216d3611fa5b49d2ffd184e98e161995a115a8a2" }],
-  ["locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin", { size: 4188, sha256: "5a233e316b37e021683a8e99ddb1fe22e66d2d8075917c86d7b5113a8f6e5fd5" }],
-  ["locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin", { size: 4359, sha256: "3b0da66a69ec0bcfc4d2244bb7ba16327599e85831d28b4e0b8e7d9c7fc0a88b" }],
-  ["locales/zh-CN/character story/80ab4bd6c00a2d45ea5090195a1aacf2.bin", { size: 5925, sha256: "f7e1571755d30a419fc1eb323865d71f881e677d0f1836b4d164a631c38bd5f8" }],
-  ["locales/zh-CN/character story/816024d9542c4a17c5096f0c0fd5ebf8.bin", { size: 2531, sha256: "120548f9261e5829441b348f21e650fb0852b90b2d65fcca6cb1ad939d590406" }],
-  ["locales/zh-CN/character story/81fe043bbc89af1c2a4a823bc3ba7c7b.bin", { size: 4003, sha256: "852bdefdd10259c4d66706bc5c968ad1dcffd031a85248b2363f4a89134ba710" }],
-  ["locales/zh-CN/character story/8419dc87023622d02d5e0987999adba7.bin", { size: 1853, sha256: "9c7fc33a7aa5e684fe0b93953155cc2f6be60323d6a88f7e5bd1c897efeb292f" }],
-  ["locales/zh-CN/character story/867e42cdf9f5c12f34b42fac03e3d99c.bin", { size: 2830, sha256: "84b1104d268b6e157bba49fc55789a7cd1eaa734907d1b9239608d852b0e262c" }],
-  ["locales/zh-CN/character story/87a4e2e1101ca914f15b767a52464f80.bin", { size: 3507, sha256: "915e47498586dd85ccca5f19b4bca0c859a5526fdf23c0af6bddb287e3e3cf6c" }],
-  ["locales/zh-CN/character story/8d43e216d64ca046dd1fa9bd7a33ce91.bin", { size: 1612, sha256: "ebc9d3770c4bd57502bfa5841d88d91b78c4efb009e18392856376c0bdfdc2ae" }],
-  ["locales/zh-CN/character story/8e163f6452d6b2d11b610a20780f09b3.bin", { size: 2650, sha256: "7e4c6df24950f731ee8a5e15b8a6aca12d533f6ecb711db852eee80069674948" }],
-  ["locales/zh-CN/character story/9079b46480d07ef98a4e01392801772c.bin", { size: 2531, sha256: "dd3be1272bea1d873f369ddfe445f088647786db6a4821940b458debcd95a4a1" }],
-  ["locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin", { size: 3724, sha256: "3534adcfe93e020bf0ec36a4e390b8f7c6da9fb12effac08d604cc5cbbe68c99" }],
-  ["locales/zh-CN/character story/95452a58ec8e7af04e42a36a267de2a9.bin", { size: 1531, sha256: "ddd66d9c027d605d9b78fa74aa21ba4bcfb5d1aba3e6a9be0b664c8bc7e8a9b0" }],
-  ["locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin", { size: 4527, sha256: "721690c5f365155b0cac2d4d83a2df28b6c532a5aaa25417b4e6c8124d74911a" }],
-  ["locales/zh-CN/character story/9afe69a11ce83a6dce592762bef7d5c8.bin", { size: 1793, sha256: "4f95220995dc2fcaa7dda16fa483cdcc9a74d57b0ba57f6b06693148d0bfec9f" }],
-  ["locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin", { size: 2681, sha256: "01a8243a2edd366e4c03e68c32965f3ca68710b9b9ac245d038bace12fc71cc7" }],
-  ["locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin", { size: 3869, sha256: "9047ba3ef422caf5d84b45bb25fa334a7c5e95d9fed719a2f2dfa4268a426ee1" }],
-  ["locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin", { size: 2189, sha256: "830c8b5b8ddf904d28fd8417de0086bd16cd17b0a3ae258e6b8ae2a499146029" }],
-  ["locales/zh-CN/character story/a30277c9383935a26a80ac920233e562.bin", { size: 2265, sha256: "1140466658821fb2655cbd14359f318d042cfe3cbd7d87bdbe0f7f416c6be7e2" }],
-  ["locales/zh-CN/character story/a9e4da2995b0b3937ec295aa8cf15b9e.bin", { size: 3084, sha256: "25da67515cb56cfe37e0701344b36269bf3c3d5cdd6d23ab8d27649220941abf" }],
-  ["locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin", { size: 2252, sha256: "0fbf8b4bf4c5e35bcbcebf00f1b0eb2b03674d607639790dec9716ad4a6865cc" }],
-  ["locales/zh-CN/character story/aca79063a01f323afce695a27c8bf434.bin", { size: 3050, sha256: "09704d254d1c3c1654fa06ffbf186cdbadf158aa966c949e761b74c466dcc127" }],
-  ["locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin", { size: 4003, sha256: "1291ac36b16b44f1013a9ce00462af8fbb23b9e4a1cd2128ef6e7c381b011325" }],
-  ["locales/zh-CN/character story/ad0f097e575b10cb6610ebfc4add9d9f.bin", { size: 4012, sha256: "d62b7217caa348c1fec95f895aa13dcc36e42d67efdf66d916ec20ba5118c498" }],
-  ["locales/zh-CN/character story/b41daa32a0090148f9de80d8197cd0c0.bin", { size: 2720, sha256: "2faaee8a9a32fbe8b08e0ec941611e13c1a832a169b915a62f199e1d028c48cd" }],
-  ["locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin", { size: 2308, sha256: "a6982fff03a5a62bcbda33fba3ca6713816573512ed419b8d2b316db28a3cb58" }],
-  ["locales/zh-CN/character story/b7fb43d3b6aeb345625f66fc66f3a4f0.bin", { size: 2506, sha256: "857e8e0be28b6285e7001b6093258589bf2f1b153737c94ac62551b39339c7a7" }],
-  ["locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin", { size: 4307, sha256: "fb0399fb728ffc4b772302d53a37315dccb86741e23ab5b5d85704b863505599" }],
-  ["locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin", { size: 4074, sha256: "fd0c590c8df83ad60237ccd58c0f23e30b47e4308b72d1fd4ac2fb374b95b823" }],
-  ["locales/zh-CN/character story/c3f2bb2f8a2320391f70722acc2aa747.bin", { size: 2453, sha256: "5276dcc8d80ab115ffd0038b40d909609b549d0dedd28fb5bc9d9b4b7a1ae454" }],
-  ["locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin", { size: 4005, sha256: "2b1ddab2703a8a76572ef1871a225581c9b4030de645f05b4565384b761b2565" }],
-  ["locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin", { size: 3922, sha256: "9801243da044be98abfaf9843c365a7a2247a74c8cc0ab733b6b9512f826682b" }],
-  ["locales/zh-CN/character story/d984951af56d0c5e071b00171e003b5e.bin", { size: 2565, sha256: "3450520ba8d8536942422532ccdf47ece3ebc0dbe64eb59c6f8a1f9bbedcfad7" }],
-  ["locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin", { size: 2931, sha256: "3bb30190d269183e44bd37257f24af321ce36edf8c5a863fd2458b4a5ac6f0e5" }],
-  ["locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin", { size: 2185, sha256: "d6261ee00d6ceba6e6079598c904415f42cc2f50d09bf373b5268bfc0d6b4e63" }],
-  ["locales/zh-CN/character story/ded9bf661a685048cc852721c93187aa.bin", { size: 498, sha256: "0da37c78bb665197e95ccf9e026ecbabd349d41c65f0b197a28df45eed2a8c7e" }],
-  ["locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin", { size: 2685, sha256: "9b3256051f6528f139d138ee5c57f0b0ff0c511a231ea18ba02f2c4647245b97" }],
-  ["locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin", { size: 2459, sha256: "6c4333c9ed9ce4ec44381eba3cb4e4ea891d78833fafa80849c853b47733d29d" }],
-  ["locales/zh-CN/character story/e655728c116475f48347aceaa8f230d2.bin", { size: 2641, sha256: "8f761e5e84fd403ef5d1525e43752bf98d2afb34cf3fd5ec68ff54f138a7dbaa" }],
-  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4690, sha256: "95574ebdca99670bea00d0feda5c81f3b3962d858f14cb4589b4568bf8d63f8c" }],
-  ["locales/zh-CN/character story/eab3536d24bd18bf1beb450bab50f004.bin", { size: 2413, sha256: "0a3d8c435877ff115a05aedf09541f4c6afcef074590932ea7d231218ece9d82" }],
-  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3880, sha256: "bdaaf19f062e717b5b1bab7eab7fdfe933c183c05b285be4eb5094995ff3cc60" }],
-  ["locales/zh-CN/character story/ed2a88d018a3ddf4e21a592579659f95.bin", { size: 4792, sha256: "992b09babc09630543cbdc84fb837e6eb86d5f149cbb004a464517daa1f8712c" }],
-  ["locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin", { size: 4167, sha256: "3ab4a312775cdceacffed2ec5691b4e35c7d537ea00c98d68a77d67b7428f7d5" }],
-  ["locales/zh-CN/character story/f9557ce539f42cefa9e0dc8bfca41c2e.bin", { size: 3166, sha256: "b4a6b1c296c277c82f60f765d8344e74503b747d190f9b870dfb0d0e4056ecc3" }],
-  ["locales/zh-CN/character story/fa2bf7d857837dc94c2e65c1852c2c8f.bin", { size: 2040, sha256: "dd52fc0a868a0cc2d5b4334fa731103a4d5a06b7c7261373c06470f0b5f4fa22" }],
-  ["locales/zh-CN/character story/fcb6b73f8e23d1763b8a41845dcfd3fe.bin", { size: 3709, sha256: "d714765cc99d5b9ca29fdc58dfc3766376d3460a6cb2573bf1c259ac3727509f" }],
-  ["locales/zh-CN/character story/fd3beb8d2f2e2aa2eac2ddc88940ceff.bin", { size: 2088, sha256: "567943cab3525e629f10f3b70b46672688eb00bfc0942333aaf353b20ecc4bf9" }]
+  ["locales/zh-CN/character story/02618cefe7ac76374f6d0fcbcb5bcf4c.bin", { size: 3022, sha256: "bf4d2f2653b287db9b495c0587b806fba619a91de2d7587c636fe119048c6026" }],
+  ["locales/zh-CN/character story/04c9132089005ef9c3b472be5acc608b.bin", { size: 3927, sha256: "59c56ad35abbb648e92c09da3e716e9a1039cda9174cc3f490db4291bc2603c9" }],
+  ["locales/zh-CN/character story/05753d8ff1bc6fe27cffb7efc15a7157.bin", { size: 4026, sha256: "c9abbf526fcb962b37625fc82c7f44ae011dca50c339395d0ddfefc304e331a6" }],
+  ["locales/zh-CN/character story/05e80843ff051a544752c4a7a9ca3b87.bin", { size: 3714, sha256: "4b6395a9f27f25c30e5b4a91ad43034304d2ce635e7c37d82b76b355c0779336" }],
+  ["locales/zh-CN/character story/0789466255377a368b66171bc5114316.bin", { size: 4278, sha256: "918edba0433677decd67e68588c8fca69f94e46f2a381ce33793e4bee261b726" }],
+  ["locales/zh-CN/character story/0977d08a5b2aa6e82d7e80e0a0008b9e.bin", { size: 3776, sha256: "4cdfda9e7ca9ef40f5b78050ec35d4d9222863efe9465988767b142e3cf68e96" }],
+  ["locales/zh-CN/character story/0a0812fe860feea2b375b67c8de6fefe.bin", { size: 3819, sha256: "323152a976c902b31fb9e133340b3a013fcd7b1c0d6e4b724ee0d0c650db333d" }],
+  ["locales/zh-CN/character story/0d979a70344c54302fe0e19f61cfee24.bin", { size: 2771, sha256: "f876b1c75dc4c128489ac81402b50c8728e5a6e09b9ee78ab85e10bdbcb029d8" }],
+  ["locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin", { size: 4242, sha256: "544be0882e8c5f8342206506952cbe06f8c11cc4d862ccfe9c2aa95110d8d284" }],
+  ["locales/zh-CN/character story/0e633d46c891dc75e130c42476efc093.bin", { size: 2308, sha256: "bfd84cb1fc1e5f61f08d69c4ee6b2b063fceebfb767f764ec1f47c62f6e1e92c" }],
+  ["locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin", { size: 2746, sha256: "fb420911034ac686bb89c5b93854a447cdff9efe3de99edbfc57f62bf00d5bf2" }],
+  ["locales/zh-CN/character story/1255a2c45d19949b040e2b685b13a5a5.bin", { size: 2259, sha256: "f9e6d13ab6cf5b21b0ab034e61c573ca3659447ebb13bbbdaffefa11db783492" }],
+  ["locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin", { size: 4221, sha256: "e5abb823326ffb7d1788d48d4d5e8c5b8747c7bebc9b9489e7f552f9a401a6b5" }],
+  ["locales/zh-CN/character story/13f29ffd91bbde9a2f825db7e10ab49a.bin", { size: 3263, sha256: "32db435cd283feaf0545206a746067993ba654566563c37ed40b2d1b6d6d2827" }],
+  ["locales/zh-CN/character story/148dc779a65f269349b3f1212955a79e.bin", { size: 3982, sha256: "7a519efb708a6544f828e96482c9d0eef815eec23fb5c63fafd194d06ff3b343" }],
+  ["locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin", { size: 529, sha256: "96bda3f07d72d23f111c8cceba61b878e054f730834d2e61365f54a0a8539f00" }],
+  ["locales/zh-CN/character story/17e13bb3f750a1ddaa1e73543977a455.bin", { size: 2734, sha256: "ee793dcc61aea4f2ee2384e7d4ef04f8996c95467ba56987ce38905cc3b8db54" }],
+  ["locales/zh-CN/character story/17f14356be1a8a8c74a5dbf496289529.bin", { size: 2695, sha256: "364fe6c5a4316aebe13c628475f69f26ad2a365adf6e64160111101781af8f9d" }],
+  ["locales/zh-CN/character story/1802b19dbd5dfe77ce8143b7f15821ff.bin", { size: 1395, sha256: "867ec479fa1d4bc39f4d7b61b2f68283c67f414bc19809c927fa051812015a69" }],
+  ["locales/zh-CN/character story/18be03b1d9835dab15966f608060869d.bin", { size: 2557, sha256: "f82c4614bb223aef3ddd88a8cd990097450bf5d3df595127dbe6e14aac76aefc" }],
+  ["locales/zh-CN/character story/19125556e246869c626f563f98750533.bin", { size: 2871, sha256: "d76454e61d679b48582ac91c02e89e7f1fa84e887aa4466c004cf5da3182cd3b" }],
+  ["locales/zh-CN/character story/1b24be4d76dd2574f73e90c637c31d47.bin", { size: 2909, sha256: "767e2109db24cbbbda8f7b676bcc83f31423236e15731cb59c208b8cd21a81c7" }],
+  ["locales/zh-CN/character story/1be5bf50b294fe1a19d7c8834b618967.bin", { size: 3198, sha256: "0818a9abd0e81bd1601422060d93645d585f4ff543675f0a78b8832579cffadf" }],
+  ["locales/zh-CN/character story/1c6e69533b4304e88897716472d0b8a8.bin", { size: 2508, sha256: "f3ba42969b175c68a538205fcf9e7f37a88f922080b1f247149dba04c989d1e8" }],
+  ["locales/zh-CN/character story/1f9ce15e1b01b44a1c1545be2308f91f.bin", { size: 3731, sha256: "bf1508e7dd5025e12903e994bd2c072bce348b5d70d6a9e443a642c64adb0308" }],
+  ["locales/zh-CN/character story/202e60e169450dd426c18d777280fb33.bin", { size: 3317, sha256: "0a0e57a5b809452b79a3d60409bbb3fc89f0321ba6948602009a13d639dcc01d" }],
+  ["locales/zh-CN/character story/212894f7b0b4f8b4c636322ccb8e91f5.bin", { size: 2211, sha256: "91497b7b29c2cdbe8167c341da18876dfa42b4c502f1507ffb07beb423ba2646" }],
+  ["locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin", { size: 3640, sha256: "c34ea72c203c0710c8e45b31a58aec6c18daa278323213a17967bd73a3925096" }],
+  ["locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin", { size: 2610, sha256: "390b1fdb740a60b8d6d44a0bc3430329ae7f6ea110fb7c3e0bc99133c9771c35" }],
+  ["locales/zh-CN/character story/228cfd917dd9a44e6481743181404f9d.bin", { size: 3334, sha256: "c36f8575293862a7f3f64b8aa89fb3f9a0f30420c1040b8d5d5b2c5b20269a44" }],
+  ["locales/zh-CN/character story/22961b6e5fc2e974d1451b9f33e4412c.bin", { size: 3915, sha256: "8c41b6c97660400ddf12a6305d84ecd42a1f9b0a9f53c6a231cfdaf19c6e6834" }],
+  ["locales/zh-CN/character story/229da2bc1b3898354962f2b7abbd8fb7.bin", { size: 4334, sha256: "78724ba777945d5b6f4dd5041aea6ae6491e602a948a4b2bc64a45e054f89fe9" }],
+  ["locales/zh-CN/character story/23cf4cbc74e6b52275a7b0a9f84ac786.bin", { size: 3396, sha256: "ddb81219ca45349e7b680f884da7c86e7223ed7070129ef9e558e1550dd01a11" }],
+  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4505, sha256: "5b84733019f51a2b590decb6b26601bb44f02c0b8a04c190c8734230a53b7695" }],
+  ["locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin", { size: 5029, sha256: "14579eef86f24a6d1827cdf64230f1ea14840552b909c916b363b8eb64256a31" }],
+  ["locales/zh-CN/character story/28bf71d61c655d9d3c7a28e753d0dc0c.bin", { size: 2500, sha256: "89ee25900be40a1816cea6a29b85718d94ec3b0e536647956a9b959e632cf314" }],
+  ["locales/zh-CN/character story/29872b2f583e278cf2f3f4015fd0fc78.bin", { size: 3045, sha256: "8282a59a59d7094870378daf4cd1b7af7c3d17a94f3fde67d5c3e9fe3a055449" }],
+  ["locales/zh-CN/character story/2a60e01b1d9344a5c7cb9b0748c20b68.bin", { size: 1035, sha256: "5f85dd3e64a583bf302d5901c2db0ab9386751ef9a9966356d076894825d0756" }],
+  ["locales/zh-CN/character story/2b4717c65d831ad2db7b3beb2367ace1.bin", { size: 3965, sha256: "f86be4948709a75fdd4a747d1f6b68acbb686d4886e95b4eb9848b399b65e6d7" }],
+  ["locales/zh-CN/character story/2bebd1c15c3513e21199be275d6cb2a4.bin", { size: 1035, sha256: "f71734fbea7746db32bd50ebe3cd542237c24568b9407850053fc04a30692244" }],
+  ["locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin", { size: 4291, sha256: "3650efa30649e258e56e3b7b518365f02b3ab33603a6e2bcee58abc547dececa" }],
+  ["locales/zh-CN/character story/2c1386d40ec60105b2586cab63ca696a.bin", { size: 536, sha256: "579bde6dade258767ee67a994cf4bd88808f328fd27e132404cbf0f7fc397151" }],
+  ["locales/zh-CN/character story/2cbf8265c57197ef0a0c1dbc8ee36dc5.bin", { size: 2850, sha256: "e88b508d4d35d33bafe7780b586ce812a63346419fa42e0c4018ed169ec2de1b" }],
+  ["locales/zh-CN/character story/2d32923aa2b9affbb6448e257e567068.bin", { size: 4260, sha256: "e43d84521655051cfe53c68b5de44cdb169f194e9690d0c0d1d853ba48eb7917" }],
+  ["locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin", { size: 3327, sha256: "39803ae329fcfe7fa4714b1491be7c8453b8a37cc14be1905d8b36d4f9a23779" }],
+  ["locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
+  ["locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin", { size: 2729, sha256: "3002e9c376b92137d9d20f4741540548334149387b7763ae84ddad2538007933" }],
+  ["locales/zh-CN/character story/3371db79a28ecbde06190cc728a0c514.bin", { size: 2959, sha256: "4134ad14f8e8d1cb413d007492ff88b9fd1142c65862d2310e91dafe0d6b3745" }],
+  ["locales/zh-CN/character story/34b15ddf12207edc866de598cbdabacd.bin", { size: 3445, sha256: "9a437ea6377acce20f4887bebe42078ecdbb2c49d3f1039c464889aac3f086a8" }],
+  ["locales/zh-CN/character story/34d30cd7245cc2a80d2998014c22c975.bin", { size: 3886, sha256: "3ab56af08f55b0642e9f9abdcddcfcafbd5361cadbaac3c83bbe71cbfd881218" }],
+  ["locales/zh-CN/character story/35b057a1e42f9cb22342ad9c15b802cb.bin", { size: 3649, sha256: "62e861d5c7d672a93ee1141f56b67d286f41dae2171ec94a56c08759b0a60e00" }],
+  ["locales/zh-CN/character story/386f9acd4a149ab933de5e7e5fe0a849.bin", { size: 3451, sha256: "dce7946727f5ae3014bb8e03ee7de3b49a4ae09fdebf0ac2f0d78722d60d8ca7" }],
+  ["locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin", { size: 2463, sha256: "a9aed0d265cec7e4fd72bc2bf7ea03ee51b9104a57e2df7540b34036941bd094" }],
+  ["locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin", { size: 2416, sha256: "aa2ea4cd81422acf56644c138ce314a17d4592ae164aeceac5dcc4d872d17234" }],
+  ["locales/zh-CN/character story/3900a60495bc112ff89f0797337eda3f.bin", { size: 3316, sha256: "6eb1ce9797cd25ecbb55b475ef93f7d2fa508a3bb4d4e8097138170ecbb2d1d6" }],
+  ["locales/zh-CN/character story/39a8d8972ce188614311d9ee85e5d37d.bin", { size: 4386, sha256: "8fdf4efc197c827b655ddee9291cff526173886b6265afd74e4927a8fa0e55ba" }],
+  ["locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
+  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4750, sha256: "1322418d797b570a8b60545b5a23895e9febec80ae787fdb7c195dea48ea0d33" }],
+  ["locales/zh-CN/character story/3a9d1c2f93aa9d2e68b3c3b74a374b9b.bin", { size: 3198, sha256: "9e364b7507b3727c4c137faed3687e31ffab31112169971afb8ba94ca00ee39f" }],
+  ["locales/zh-CN/character story/3a9fd78d4fde77e7affab208eb5b8103.bin", { size: 4195, sha256: "f3438bfa0cdd0b69acb7883aa4898cde7a3181dd106811592c6128cf317fac86" }],
+  ["locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin", { size: 2254, sha256: "44b6c88a78142eb5bdee3ea5fab7ad36981607f6b2b11cc2671b3bc46b0bf850" }],
+  ["locales/zh-CN/character story/3e1208ac8026e11e7f5dcf414259c7b8.bin", { size: 3804, sha256: "155f89da6172e59f4af97828b1828ca0d3f10365df76cddcb2cc1d6ff691ed68" }],
+  ["locales/zh-CN/character story/3fb81a0b2d6ae7ccb6f5fda3ee29d9f3.bin", { size: 2382, sha256: "58024c41877ea51f1d117e51aebd9d77aa4d35060aff575dafec4c2e8a9efaf2" }],
+  ["locales/zh-CN/character story/40ec4be3ee7385be029420e0dcc8f900.bin", { size: 4177, sha256: "eb5a054d6e00dee4bb7baa4283e83aa5dc9e2195a380dee874d800e677d9325f" }],
+  ["locales/zh-CN/character story/41de130e0f78dca680de4fd1c1d7e646.bin", { size: 4220, sha256: "e425afa83bc656cdeb49980224104da64b6da3d115f249231eb1a5c9223da206" }],
+  ["locales/zh-CN/character story/430b158819b981e4378f1f14795ea072.bin", { size: 3917, sha256: "05512c9d433c1ef423035024d5f760f2341bb31135ca4c8a8376b1dd32dd8e2c" }],
+  ["locales/zh-CN/character story/4337ca7032c3b33e5cd56302e6f25200.bin", { size: 2990, sha256: "c17734fdf61cf688f44fefbddf41f587aeaa92036cb8f968b322f938afedca46" }],
+  ["locales/zh-CN/character story/434fd5e5627979971271bb892c834912.bin", { size: 1037, sha256: "d15e002c0be5f8e1019ecfece0781300682b56dd298b376ef05768bb0ee1e499" }],
+  ["locales/zh-CN/character story/4544e448b7ddd12b0fcddf458819257e.bin", { size: 3717, sha256: "168bb1b8088c5cc245a29e57985872d79a69b535de01ad1e9c1168bbc98c611f" }],
+  ["locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin", { size: 2776, sha256: "35d1c023bf40b6c5dd6b515492a6898a701d9436fb46090f75352f808aa77f86" }],
+  ["locales/zh-CN/character story/4cba85f3fca500250371fe72bf597d0d.bin", { size: 2817, sha256: "5bede44e2072f1971e0123aec68b181ee82af4d124f3a31a8939e3cf4cfa0e89" }],
+  ["locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin", { size: 4551, sha256: "b646be6847b47fabc1c14ca38d1084b47fab6aa045f62b8e2ad22ed1268afb7a" }],
+  ["locales/zh-CN/character story/4fa9936f571741b47a54d3a89ee913c3.bin", { size: 4771, sha256: "d5dffeb3cf510c84291aab39a9c7bf487fcbc0805bc2c3021f35de63b4e92abb" }],
+  ["locales/zh-CN/character story/520512fa55c42a2b66129082dac1ce07.bin", { size: 2033, sha256: "28ec30b42b9d0c1100bd1de156fea4f0ddb83093ae5b6cbff4e04acc76b89b70" }],
+  ["locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin", { size: 4435, sha256: "1b00a25798c629a0eb2c38cc5b861cd5b6cc1cbf278d5da1ee88cc26dae283b3" }],
+  ["locales/zh-CN/character story/53d7d59cbf35156fa897d1c211e4f4e2.bin", { size: 3195, sha256: "c045fd416cc17d9e08d9f3cff90dfcea75c3e37be19ced11ded74645ecb71875" }],
+  ["locales/zh-CN/character story/5439dfef58b7eb4e3f9d23b3909cb9bf.bin", { size: 2594, sha256: "048f8f8d0812d79db4068d3b6e4ad3be2edf7d3ec6e8811436c2051571e397a6" }],
+  ["locales/zh-CN/character story/553f55bf192e64024b98fe14f0280a32.bin", { size: 2344, sha256: "ac8a4c18e6e632745d7665bb6fec61f7d91a8f8f3c334fd8006827df6cf57ee7" }],
+  ["locales/zh-CN/character story/56c9a6f89d0b5df99d58dd2425020aab.bin", { size: 2504, sha256: "c5225d988464174e66ee2163530953beef650a298615f6943965468694889649" }],
+  ["locales/zh-CN/character story/571cd16565d790f2c61c7b57499d8e2b.bin", { size: 2505, sha256: "0e5a0a78ff2897d9deeef4e01431bea11062aaf08d81319475813f610c5e58d2" }],
+  ["locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin", { size: 2596, sha256: "286ab62e3d96595ed587792c93f84e43064c10245461c34b3bf725e5067f404a" }],
+  ["locales/zh-CN/character story/596befbd055559ec7c9facaf07765501.bin", { size: 1826, sha256: "71916b77089e1434d2d6dfc48edc5d389b9dd7f23e8ff8dc02de102043551725" }],
+  ["locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin", { size: 2683, sha256: "77c8282e93d91207a7f3a3b1e3179934b1a831d984128e86149880ab7f62d535" }],
+  ["locales/zh-CN/character story/5aaca14739575844d23f8191a72bfc5d.bin", { size: 4065, sha256: "1c6bdc5dcec30ee8db07625af1ef32a8f1ef88b839b2c557140e58df3efd8a1e" }],
+  ["locales/zh-CN/character story/5b87cabf9ba25f9e8e327c289acad153.bin", { size: 2666, sha256: "0cf9f75e58109e3f79f532e9bc46644242072eb07fc3603b7f999569971797f6" }],
+  ["locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin", { size: 5006, sha256: "6ac960515c5eee823ac5a741cceca2a6771f7ebc9a6e335e8f6f0aa7ba794b5f" }],
+  ["locales/zh-CN/character story/5e47fa0214e8b604f5b8f3fbac361cae.bin", { size: 3604, sha256: "71d6999ac663fe96ef968baa42893f8eda6122c1832ca2bc094fa2f5da636870" }],
+  ["locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin", { size: 3579, sha256: "1502ce08ca8a123416e2bfe23438ac5f83de15af133b0a90ebb06d39621cb8cb" }],
+  ["locales/zh-CN/character story/5fac1a8ab061ad1a4d99598ec5234f36.bin", { size: 2946, sha256: "8cdd80c5059c2fbb5f9a001fec00af510d738662972efac820f98d46efbc8200" }],
+  ["locales/zh-CN/character story/62308e7a2ee2256f348943e981ec812b.bin", { size: 3875, sha256: "a418d4c583371a9046f40914f78bd70e6ee4d6a2d92c80098220cb94b9ddaec6" }],
+  ["locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin", { size: 3868, sha256: "806f64f42521190cbb2b365c042e92a28d4ad2260acc328b3249fa2d0375dd9f" }],
+  ["locales/zh-CN/character story/63f3ff112156474a4eab53858a9cd1ab.bin", { size: 3851, sha256: "d4d2b48fae27f59acefa8892531de12065ca5466443930d6ade17bcc80030b89" }],
+  ["locales/zh-CN/character story/64a7d84fd3f8f40e5861547a7ba1456c.bin", { size: 2578, sha256: "f3bc37dd035b50df4798f6f49f0bf88b7065deec992bb8f876e984f5c9da6cf3" }],
+  ["locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin", { size: 2576, sha256: "1b453d340e7fcc889859a1685584a27fff057dba74d03cd3e1fdcbd9ae45680f" }],
+  ["locales/zh-CN/character story/687adb4f238fbb1b17b9cef7ffb04ca9.bin", { size: 4025, sha256: "d0666d7637d925d11ed1af8153b66bb2032aa4ae25d6db4ee8b749ec3e3d6c98" }],
+  ["locales/zh-CN/character story/69d736c8e8231065aa6f0edc3cc23e3f.bin", { size: 2815, sha256: "c5f5b01c43238bf0514f83ff2f9cb90da00f6f44cea9abfb78cb8fbfd4c792cb" }],
+  ["locales/zh-CN/character story/6a859bf8c445a5599627f12e12cb5f43.bin", { size: 2568, sha256: "3c1b078ce18e8f0e9d31d269ec3fb5839d9eb48326f746f58d02733433af4996" }],
+  ["locales/zh-CN/character story/6a9a706d63bae042d3d82db9adc29059.bin", { size: 3206, sha256: "27aa597cd8f46b6610360c4552e8622a5e12a7b98417f68f2d1ab73dd81010df" }],
+  ["locales/zh-CN/character story/6b2e7b148f75475b3488b9e6b7a05e22.bin", { size: 4087, sha256: "fb575097e0cb5ffad98669d42434e0b2e599c197c6d5a909a32f031243d34126" }],
+  ["locales/zh-CN/character story/6b4cdec69cd07649619a294b53d85805.bin", { size: 1400, sha256: "7b6993ad8b2820d179e611a0ed9ade808c680b4248e73840451c99e1793e3cfc" }],
+  ["locales/zh-CN/character story/6d4d900a6aba6cef8ba6d7fc02cf85df.bin", { size: 4215, sha256: "489d58017a5b582332fdda445ebf9d92c538c7f62905d3c5c972e01933d988ad" }],
+  ["locales/zh-CN/character story/6df451010836ab2d589943b80cca1e95.bin", { size: 3481, sha256: "b4affa7d5946211bb34895d169e1628d7f963297ec4618bf640d4cc83db77dd4" }],
+  ["locales/zh-CN/character story/6e69555b327cabf755b34470ca9ddb98.bin", { size: 3996, sha256: "8de312517fdc20feb292d608c0d08661ad72d42332924ead3c40cb674b8e76dc" }],
+  ["locales/zh-CN/character story/6ed67ada01e072babd7e9f6e168d0a2e.bin", { size: 1836, sha256: "ca32532f879801e6ce61da41faea6bae80bc4b0e7493d8529a37266b381d0f23" }],
+  ["locales/zh-CN/character story/6f02d9720c28f2e25fe3c54d0f5654b8.bin", { size: 508, sha256: "d4df42c43c0260b7f8f6bfea0bd229019e3dbbb108d851362b1c8dfb1076d8af" }],
+  ["locales/zh-CN/character story/6fb9fee86b9f86358cf153010cc666cd.bin", { size: 4043, sha256: "9587a044a2a5df793cc4af716b93a595cbd4298a36efe683e857fde8ab4a396f" }],
+  ["locales/zh-CN/character story/70edb07d8c4248dc64046be9c2b93325.bin", { size: 3304, sha256: "d182ca9fce3dfcfc74c4efdcccf7b2e5c82ace5aab943279c9d1f747550baf21" }],
+  ["locales/zh-CN/character story/71fc8b4a14f926cc5fad5a7c7ff6aeaf.bin", { size: 3482, sha256: "f84df2ae186f92ce928b5e95194a74182f008454fc02c4bb727a845b08090be5" }],
+  ["locales/zh-CN/character story/76160e105b16c8d029192dfeb75764ca.bin", { size: 3065, sha256: "1f2295cf8796de445b9e1064b3cd81543d89f36d7e690b2705b19556793ccae6" }],
+  ["locales/zh-CN/character story/763a21492a8132ce3e5658a6d467bacf.bin", { size: 3684, sha256: "db6fa1f902ca51388b6fe496e655178a22668cec00b22b9b5f57978f3762dc84" }],
+  ["locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin", { size: 2730, sha256: "3a79005f704fffbf370f64e47dba4b2b6cff3a990dee4988bdab70d719951ebb" }],
+  ["locales/zh-CN/character story/77b642c9b9a1b1d179dc02fdb9ae2279.bin", { size: 4578, sha256: "ad16f73b92cde1b44f213c3bc846a7bfc66a99059027e6b66958883ec3d29dd8" }],
+  ["locales/zh-CN/character story/7a8ccbad613fd67c1964be908dc1d6b2.bin", { size: 4568, sha256: "fa85d531fef8e35f9ae67fbd5cba31dd7a862556d92cc7889a07876b1d3394fa" }],
+  ["locales/zh-CN/character story/7aea2841e5f522b64c773448088eb759.bin", { size: 2435, sha256: "c2c6ffe3c097fe9c6d678e5b4e6acd3224ea151c2f301fda780000360e89782c" }],
+  ["locales/zh-CN/character story/7b4d2b5e90e3ead334bb62bdd4ac2719.bin", { size: 4176, sha256: "ef620d4d423cc8049b1b745fd5f5d5e9ef8cb168ab47f2edb874aa7674a084dd" }],
+  ["locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin", { size: 4206, sha256: "34d0ea2fff6ed30129d06caff30b08b514d7d68557e6a5daded16a5702081f37" }],
+  ["locales/zh-CN/character story/7d7219a3420b0a5e5e2dfbcdd2763f2e.bin", { size: 4310, sha256: "bb4360074a795bc125aa0e08536295edf0456b54303266f1522df6fc816e2239" }],
+  ["locales/zh-CN/character story/7e1a2c3d87a201cf20179fccefa3a981.bin", { size: 2856, sha256: "02c22e28ed27496bb9e217a6a1dbcc7054c9f38acbf06dde7a82acb1a40c59f3" }],
+  ["locales/zh-CN/character story/7f1765b934c7d9907e4d4a7f6e34d33a.bin", { size: 4911, sha256: "fd8875d51b48517d1b23980db33d50571fc3a20a15150bc0801f7723d4bf92c8" }],
+  ["locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin", { size: 4387, sha256: "074a84e6bf9d1022f6270a21ed2f88a79429d579dd2eeb7c38f573660e3139ae" }],
+  ["locales/zh-CN/character story/80ab4bd6c00a2d45ea5090195a1aacf2.bin", { size: 5941, sha256: "cc914f4032c9e9ba8d80e0e1972aea882e6e3e3e2c836eca580c536f54479209" }],
+  ["locales/zh-CN/character story/816024d9542c4a17c5096f0c0fd5ebf8.bin", { size: 2556, sha256: "d56c521e2c8821de9efa9c3e3910e6bbc7e17365dda31585d677b16612af1665" }],
+  ["locales/zh-CN/character story/81fe043bbc89af1c2a4a823bc3ba7c7b.bin", { size: 4025, sha256: "e31b86ef7405f458769182f92bffaf3f482fed8e28f5f698564297c4bb2edc47" }],
+  ["locales/zh-CN/character story/8281908975623032bf8465933e562836.bin", { size: 2635, sha256: "f9fd39246d2137bea6f74e25d471e1901ad7c41036bec33ef71a8bfcde513260" }],
+  ["locales/zh-CN/character story/828216e3ac829b79d6655cd222687ccf.bin", { size: 531, sha256: "bc45b8a393f144d53d32b0372ab356502e88056bbf4d46b40a786e6d7c0ac834" }],
+  ["locales/zh-CN/character story/8419dc87023622d02d5e0987999adba7.bin", { size: 1881, sha256: "f0cbf0e1abc41cbac2dac2de991dc01354093e0ce4108380485234954c47127a" }],
+  ["locales/zh-CN/character story/867e42cdf9f5c12f34b42fac03e3d99c.bin", { size: 2835, sha256: "c54d5b94664663033963016bc13d99893999d7b93d85050e62d32eb1ca12f470" }],
+  ["locales/zh-CN/character story/87357a59b095f20e045a56c382d2b687.bin", { size: 5189, sha256: "17e2c066644291299d08335fbf25a5801aaf835c2275f1dbfe5a743e19302476" }],
+  ["locales/zh-CN/character story/87a4e2e1101ca914f15b767a52464f80.bin", { size: 3534, sha256: "a3f64c86d43c92186110bd7a620cb4dd76c82236e45b8bbf813693023af8e631" }],
+  ["locales/zh-CN/character story/87d573a21a97e9cb81ff8c897647195d.bin", { size: 3522, sha256: "8ff1ab4890660db79578a24c9fc7d7bb88891a24987ae1d781f277b0a254bc8a" }],
+  ["locales/zh-CN/character story/8b6795ac607f720e371a325db9acb0c9.bin", { size: 2379, sha256: "19a86f28a3429da7076c4349a06e609417381bc36fa07755b92c2da40e95f0fb" }],
+  ["locales/zh-CN/character story/8d43e216d64ca046dd1fa9bd7a33ce91.bin", { size: 1626, sha256: "066f7f13cbfd932324aa5d8e973cf1363756c37e33ee0c403674317167095682" }],
+  ["locales/zh-CN/character story/8e163f6452d6b2d11b610a20780f09b3.bin", { size: 2674, sha256: "1f13b504a5d6e310fad70aefa5af90ea1a8b51abc0791a8b8ec5de77f56646f8" }],
+  ["locales/zh-CN/character story/8eee36dab4e692e7131c9a1acf7feb43.bin", { size: 2871, sha256: "c434318b2aa2431f989c7e3e872afaa0599220780e0914e83de91eed2d987f2e" }],
+  ["locales/zh-CN/character story/9057d0a541690730481cc7fa855d63c5.bin", { size: 1399, sha256: "bb0aac9ed25a8fb25c6c91fdba807b0990d70fd09f4a284c2a634e01754c09b0" }],
+  ["locales/zh-CN/character story/9079b46480d07ef98a4e01392801772c.bin", { size: 2566, sha256: "7d75e9ce232a1f82bca11d53f76353582d5a2452adbadd6c6c0d2caae37fd620" }],
+  ["locales/zh-CN/character story/91a6a6fc6da069138109974bc800931c.bin", { size: 1399, sha256: "bb0aac9ed25a8fb25c6c91fdba807b0990d70fd09f4a284c2a634e01754c09b0" }],
+  ["locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin", { size: 3749, sha256: "3736ed93fcb217836baba327b83b154babe872f88d06feabbcd5b38138730a05" }],
+  ["locales/zh-CN/character story/93a81323d32db9931baa266ac4adfdc5.bin", { size: 2974, sha256: "e97baff8ce3526837b40ba02953809990ea72edb4a6457263a9f4c8f1729804b" }],
+  ["locales/zh-CN/character story/94c316e7e147c9b51dcb115f6f0aa602.bin", { size: 2859, sha256: "e827b435f33613e3a6346d03f0b6507cdb6bca07521a30abf559a53feaec5858" }],
+  ["locales/zh-CN/character story/95452a58ec8e7af04e42a36a267de2a9.bin", { size: 1554, sha256: "86311e250d7995ed1779d791e7d99c85c1f9456771fef5141e5a82e62b4e6b43" }],
+  ["locales/zh-CN/character story/95f2adb2e557c92939663ca863fac780.bin", { size: 2305, sha256: "f81f3242289c45c71bd0295825f11f57de91cb4e95837403f43287f4d0c0d808" }],
+  ["locales/zh-CN/character story/97c64a02ed07a04553d24392a639cab9.bin", { size: 3845, sha256: "58f697ba29d8ef6acbadfcf2e9bb32d8db041cddf71e3326ac90cde68fe54ae6" }],
+  ["locales/zh-CN/character story/98dbea870200c34143c727e0f011541d.bin", { size: 3451, sha256: "d97c22ed04e28d9800b3112a5aa46b38d746f99131d3510aca85c38867d9ba56" }],
+  ["locales/zh-CN/character story/9a4048a7babde5552f30ea4a1b4a873e.bin", { size: 4054, sha256: "ece7e5f8fe6957707df657b40bdab64ee85e97a1d86c61536d42088de241359a" }],
+  ["locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin", { size: 4545, sha256: "f349d322fe7fb6c3eb03f45d02e6cb6256c3595c3f201cb682b5db4e78597407" }],
+  ["locales/zh-CN/character story/9afe69a11ce83a6dce592762bef7d5c8.bin", { size: 1801, sha256: "41a8622d4fe2b5450b6a1412eb290055c37c5d13abee4c4d4f089c75ca6b3ff6" }],
+  ["locales/zh-CN/character story/9b352dd4368751e9599c7346ad50bf2d.bin", { size: 1396, sha256: "fc26a2dfc0f7fbf18dabe19c480e0288262244405d394eb8df2db338aca97da3" }],
+  ["locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin", { size: 2710, sha256: "027584caced15456e2f7b033ba4d9ef19768e13d88f4ed79fa70571647cc6a14" }],
+  ["locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin", { size: 3884, sha256: "44152ea02769b8aa89df5d470a08517a4a545f223d84bcb7f48a48d699d2759f" }],
+  ["locales/zh-CN/character story/9c0e65e54e3d403c8469847c3e85838f.bin", { size: 1399, sha256: "1f18d67c04af0470ea74c5fede3e9dd9315554ac4e8bbdadba2eaab665f95169" }],
+  ["locales/zh-CN/character story/9d6b05881f7b02093aaa40c6798450f0.bin", { size: 3535, sha256: "e3de3f9c8fc8ef95d1247c7fd3a9d3c5396eeb0ff32601d8e428ee8e0c95a7cd" }],
+  ["locales/zh-CN/character story/9e494404e05492b7267f591f9065eee3.bin", { size: 2841, sha256: "f119007f48a2bcc2d4a50e4a92be3fc0a84afb0c082c85cd0e7be873c9cf7f81" }],
+  ["locales/zh-CN/character story/9fa3e1c3ef5ace89dc05315b1338ac11.bin", { size: 2555, sha256: "93b1e94d9616672e9ba48b8bc5a8d0412f198090647518f7713d5becd68b617d" }],
+  ["locales/zh-CN/character story/a00f85d278f4fb6481ec6757e09f5935.bin", { size: 2640, sha256: "458f30299273c7cce356f054472e3b13fa8cd90d5b0a5cba76f20b43f2d299bf" }],
+  ["locales/zh-CN/character story/a056439dcf8d746a2b00fa69e2ac9f28.bin", { size: 2849, sha256: "7f6553b75a8674fe84a4d33bfab26a924828fed1458d098e029facee1473a461" }],
+  ["locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin", { size: 2207, sha256: "a79db84e56d33db3574f48c5f74104e03b355c5562a28ffc52e613b9cb8a016c" }],
+  ["locales/zh-CN/character story/a0dda265b78176164743c0730f11ad53.bin", { size: 5371, sha256: "93c9e6fbd4e22dc70bd275d4e568559e0f9f093b2fa1061ae94d80b89bb51c47" }],
+  ["locales/zh-CN/character story/a30277c9383935a26a80ac920233e562.bin", { size: 2288, sha256: "652e43120cc1a039e4f9dffb45726aa5d27bd5e867b922bfef4dcd3ee7521857" }],
+  ["locales/zh-CN/character story/a54cc1f34833f3ca20ecca8d05788b9a.bin", { size: 2039, sha256: "06f7a192f24d5ea0fc776a2cf4ddd020b21763f6faa1e822392ac5fdb742dd92" }],
+  ["locales/zh-CN/character story/a67e11434a54e86feaba6ff5cbd56a17.bin", { size: 3839, sha256: "c27795f7f9256446cee11cdf0a718d8cffa731275c8efcd1521c8a3ac142ef7a" }],
+  ["locales/zh-CN/character story/a84ea94097723811948a9ee730108c5b.bin", { size: 550, sha256: "035395bd4dc132da4b940b80e168e68476ad83e7387ec1d7e67876f00bb0bc37" }],
+  ["locales/zh-CN/character story/a9e4da2995b0b3937ec295aa8cf15b9e.bin", { size: 3106, sha256: "b0948a21aaa70fdfb17a363257e7decdadc7239db9aae6ba9c1a0afd7e6e6bc4" }],
+  ["locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin", { size: 2253, sha256: "7666273f355be0048132e4a4b8cdd3dcdcac3ba3c064ec2ddb320a45a468d356" }],
+  ["locales/zh-CN/character story/ab89005d6558660889de226c67420c87.bin", { size: 3938, sha256: "59aba212dbaf8888871c0b69386edb93d91c0c18a8cf171fd99610a672ca4130" }],
+  ["locales/zh-CN/character story/ac0a8950615dbb629766ce26e19bf176.bin", { size: 4495, sha256: "a9ffc0d3e84f4f03a60a1b8df30d753eaef268dbf421bc6fb1a61a851adf2ca0" }],
+  ["locales/zh-CN/character story/aca79063a01f323afce695a27c8bf434.bin", { size: 3073, sha256: "f4f4222dcc84572ee69e2d374ad78ee111911dd597a93f559dddc6a6bab77d84" }],
+  ["locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin", { size: 4009, sha256: "1a37267056301446fa1890e93d60fc9c4c4bed7c0f4295982efabf6bcbf56ad6" }],
+  ["locales/zh-CN/character story/ad0f097e575b10cb6610ebfc4add9d9f.bin", { size: 4019, sha256: "3dbcf9193c4fa786eb021cb872ba161cf21714f328cad2221cfc33394c870786" }],
+  ["locales/zh-CN/character story/b18ae1fe0a629f049498118539f7f537.bin", { size: 3834, sha256: "142ae29ad31e3851370af1226c1d58b84d85e25bf561a9da64e3942e87a8211d" }],
+  ["locales/zh-CN/character story/b2e18f249f5cba1bc3e55a20b1731a03.bin", { size: 3186, sha256: "8ac70e4054b8e42560640135d1c2c207e9cbb7b58924b8b8ab75a5c208ea3926" }],
+  ["locales/zh-CN/character story/b41daa32a0090148f9de80d8197cd0c0.bin", { size: 2723, sha256: "d261728787ce7c20365ec1645d4bee2be096b9d48f07d3b9c66d03e43dc24497" }],
+  ["locales/zh-CN/character story/b47a69e4db574082d745d6e5f52c91a9.bin", { size: 2691, sha256: "6e849593a6cf8c45e3e8ec7cf87279d64d0b63c66752822c46f711dc0f6a1957" }],
+  ["locales/zh-CN/character story/b564166ff51d29797dc792dcb5a852d9.bin", { size: 3441, sha256: "15d2bb69470ba34a7d96f15f4c81f59e07e10a468b88678f8b6e65ea7adac475" }],
+  ["locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin", { size: 2320, sha256: "423c5af319203a6da6a0dce1ddeef2cdebb10601596ee8771e88d1a85b3d41fd" }],
+  ["locales/zh-CN/character story/b61783764cc25620ae9defda81269e8e.bin", { size: 4171, sha256: "0aa93a6826e120cb09485d9b4d106584ebe08bd57a8a3e153dc841f43914541d" }],
+  ["locales/zh-CN/character story/b70ebec93a53b811d40362fe2f24f095.bin", { size: 5692, sha256: "dff1b4b4ee7f769d0fd33b1a2fa02a401fdcee63f5a3cff0bdf2efc84537ac80" }],
+  ["locales/zh-CN/character story/b7fb43d3b6aeb345625f66fc66f3a4f0.bin", { size: 2509, sha256: "70d326eefb9a402b7956f241d3895f69fafdd1526b3e0e515d799ca6d457859d" }],
+  ["locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin", { size: 4339, sha256: "873d511e17886a5b8c4c26fb326571842e004b6c33974d4016c5f8d7720501cf" }],
+  ["locales/zh-CN/character story/b9c5aad2ee105a15278c52c7cfca9841.bin", { size: 2977, sha256: "a5e2c6119340cbad141749a972e6b3cab65da274ebd434bf578149dfe59c18ca" }],
+  ["locales/zh-CN/character story/bc47f338dc85900ed484280645ca7b35.bin", { size: 4733, sha256: "3ff126348e5b8e649399e6b0b4a5780ae1c208ffc04a03950b972db547635f78" }],
+  ["locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin", { size: 4088, sha256: "5f39ff90cf11209eb703480b8626ab7413709c403cf59d20a7cff7c9fceecf47" }],
+  ["locales/zh-CN/character story/bfcf4bd16f83bf14f7ca2d94cf7bf589.bin", { size: 1398, sha256: "c9533480ad8c40b4b37fa6afeda4f5ae3e9f9d76167946c869d43348e8c49de5" }],
+  ["locales/zh-CN/character story/bff1f66130afb14d7eac662f879b2584.bin", { size: 3887, sha256: "818ff98a73e355545bc8607cdda4b9811c4a3bd8995496e71aa24cb2f699de5d" }],
+  ["locales/zh-CN/character story/c2e5340d7ab19ed626ade3ffc354c8fe.bin", { size: 2751, sha256: "1e52fc62bc3e1656770049ad6c16d6d0e0dee0ac2101ec249eae5633295cb264" }],
+  ["locales/zh-CN/character story/c3f2bb2f8a2320391f70722acc2aa747.bin", { size: 2477, sha256: "4a3e5919fe358e18928d3a2ff8f5167f1b9a12a8929d4154afe774da78e4b662" }],
+  ["locales/zh-CN/character story/c5667936c1226d5cad2cf03b4f8bc270.bin", { size: 3522, sha256: "95ebca987835deeff69b6e8783bc85d6f0dcb542908288ebeaf01da6ced496ae" }],
+  ["locales/zh-CN/character story/c63911cdef64072652b0ad43d9f3366b.bin", { size: 2821, sha256: "33e4c6736680bd76d1637be9d33c7605a4af55b3c81c5af8b894f3582d7b9c54" }],
+  ["locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin", { size: 4019, sha256: "f6e55c251faf7a2f15c7207a8574caef48eb098f9702fd053864f8397f71a694" }],
+  ["locales/zh-CN/character story/c7c42b70c23b9ac2739f65ca4e65fbb8.bin", { size: 4021, sha256: "9bb053e54896010ad542a3bc92ebd415512ad927ff8b0956f1a9d41bc3d7498f" }],
+  ["locales/zh-CN/character story/c83a220b1cad79c6ea3fce824421e723.bin", { size: 3582, sha256: "3224d1605f6b9f4d2d5cc9d8c74d1bae18e099773964279b598d0aeba5f333a4" }],
+  ["locales/zh-CN/character story/c99cea5ac2087dda1a2e1a5211c304c8.bin", { size: 2143, sha256: "c47f971a8f7d1c1311c3092b14a9c149e102f65afda248f191aced6e91209550" }],
+  ["locales/zh-CN/character story/c9c7a20ce1cf9a6afeeefff8b09422b4.bin", { size: 2501, sha256: "097e301a3a9dab4a84e8c6bace8083571a011c152f939643c0277ca238b45e71" }],
+  ["locales/zh-CN/character story/cd8ef30784ea63e7dd13cc8f3562af54.bin", { size: 3179, sha256: "9dc6e6ba8c101b4b8996d2a41651f0dc48431ae155d48a77350470dbdda6c57f" }],
+  ["locales/zh-CN/character story/cf0b0a08a0be0226d2ed56816d8053a0.bin", { size: 2885, sha256: "dc7625e907200358abc360c5f0c3454ce756a96562db89967a0d172aa4e9b80d" }],
+  ["locales/zh-CN/character story/cf7de4d469a93421b57d5bc8fe9238f4.bin", { size: 4078, sha256: "c068448a5a6733aa602c238ea1cd044569be0b6ba902b40ada2109eead840080" }],
+  ["locales/zh-CN/character story/d13e7c42647f25a4d9a693a7a4375368.bin", { size: 3338, sha256: "969fb27c3d3400014f6f95e0ed9f01d1f155fed8d7f86e9c57787607f1f18a77" }],
+  ["locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin", { size: 3924, sha256: "993a264426712808162ada1e8dba8c106aa4c9b7f998fdbae7fca47316e10370" }],
+  ["locales/zh-CN/character story/d2307e8b0d9f6e82af1ab7e84518bbd1.bin", { size: 3336, sha256: "6da7da42d83037e506a15c5780e1a1d7c9168bf5aab2dadb5d3ea898bb7336ff" }],
+  ["locales/zh-CN/character story/d3ad1ffcbeb68129970222d4114f1a94.bin", { size: 1099, sha256: "ef00f71f555db02318b1d845f3925c7dc6ea949b729c35ce8968e056cae5ec37" }],
+  ["locales/zh-CN/character story/d3d7b83cc8a7104867e495b2fbf4bbd7.bin", { size: 5187, sha256: "ebf7dd823dbafff89567f749ec6a4b239cb1a986abcf31f775a79517a92a1077" }],
+  ["locales/zh-CN/character story/d533ed26f02dbad1a411f9d58046950a.bin", { size: 3018, sha256: "55218419020899de3f2d58006a5d050754ab95aa1de7d595fc55c8b241e96338" }],
+  ["locales/zh-CN/character story/d7394e40f007aab40288f4a1c6f432c4.bin", { size: 1101, sha256: "1d0431a0f952ae9239ca303ae56363a7d84dcc8b557e88f0290e5a0c98308a9e" }],
+  ["locales/zh-CN/character story/d94da78c62511cc39d2360fe855b024e.bin", { size: 3498, sha256: "a31095d0ac9268961a34f33e73c9596d2b93b83f011030c44670fcc8a6f64591" }],
+  ["locales/zh-CN/character story/d984951af56d0c5e071b00171e003b5e.bin", { size: 2562, sha256: "03d8c6eaeac4a96dd1d56db94c55711977a86034686da14a86b94bdff8d4d970" }],
+  ["locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin", { size: 2938, sha256: "b61220fb3e29fcbed4fe659186f5b474c8f4f79780f28e7eb1884c46769bb4fa" }],
+  ["locales/zh-CN/character story/db807e41e4da4cbb579e41305ea707eb.bin", { size: 1099, sha256: "0e6949ff1d352ae70090ce2d13d6cd8c63ce72eeadba58eda89d5aa9aaa51b34" }],
+  ["locales/zh-CN/character story/dbf8137c5ef77978d6c6f12d5d43264f.bin", { size: 3262, sha256: "8f21aaf6de81323ae423d26d2c3927a741210d273b7bb42fd07e0ed8139bfbf2" }],
+  ["locales/zh-CN/character story/dcc4e95ef9cd39ee255a8a1ca5597191.bin", { size: 3610, sha256: "17e0f58783e9153d6d9f7553c7096063b93dcd0df647f4412bbd9a6a69fda4ba" }],
+  ["locales/zh-CN/character story/de46f69d2edacf50e31ed9e12cd36116.bin", { size: 1343, sha256: "25f777c600d7659f600f0762b25c7aef072c88d7df28825523f0202dddfb99c9" }],
+  ["locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin", { size: 2199, sha256: "411cb6373109de8cbf7584515a05ef179ccae944a0a40c1a14e57f9914eed378" }],
+  ["locales/zh-CN/character story/ded9bf661a685048cc852721c93187aa.bin", { size: 506, sha256: "a60752c8fa7d6d9e5ab487eed03c01b4842c67c9d5200c553a3f9d74f6c2fc60" }],
+  ["locales/zh-CN/character story/df4bd836ddd39ab67454572cf1011067.bin", { size: 4877, sha256: "f0cf3321a0d7f5512c207be42208ab78e1fb9bfc3eb64b02c6a518eca8182cd3" }],
+  ["locales/zh-CN/character story/e1e09d66cd03bc798471f8572676e7e5.bin", { size: 3965, sha256: "279f33c8c0dd9fa4a0ea29a2753b43719f2a54e2d9e1c71520e9d8035d2bd786" }],
+  ["locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin", { size: 2700, sha256: "e2f17c9630172d60e9c5968c3ae4b84295277518f3877a1b7ec41fcc8c49e964" }],
+  ["locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin", { size: 2462, sha256: "f2e760d43770ea4a5167cd4281f6f616dd016b512c4c5fdbc58f4f1fb9a8d2be" }],
+  ["locales/zh-CN/character story/e3027bcfc0439618c38ccf17842122b5.bin", { size: 1731, sha256: "98eb337aced5d02f25c48ad6a6674a77a0c0c9d3712043c853e088ec3afeb8e1" }],
+  ["locales/zh-CN/character story/e626bf5bd06458eec63b14c151724932.bin", { size: 2223, sha256: "df17743ee5bb5814f2de1b7d69e1b3c5997c3e44bdfeee8922eb62c0c1008941" }],
+  ["locales/zh-CN/character story/e655728c116475f48347aceaa8f230d2.bin", { size: 2639, sha256: "bece1a346072d5107f9837aa3a3317458c015c02e498c51eacf9dd51ee1078f7" }],
+  ["locales/zh-CN/character story/e7d5884f361c6c3f7506d67283ee7d2f.bin", { size: 4132, sha256: "7993f5288081fee07d45488f22dceaa9a1bb3e04d936cc162a50f1ceea18240f" }],
+  ["locales/zh-CN/character story/e8540cd2f1edbbc57b260b1d5124407b.bin", { size: 2784, sha256: "5ba3afb25c4a0544c116838035dcae471f09103e0e9ef1596712d79476f5747e" }],
+  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4695, sha256: "1208219e2effc7d8c38694483dd35c2305b805a4a3fcf32d0684935de11af99c" }],
+  ["locales/zh-CN/character story/eab3536d24bd18bf1beb450bab50f004.bin", { size: 2418, sha256: "daed8ac1e8b37206c0e45b4ac4f7e797ca0653a255965a29ce62b3759fb33c4c" }],
+  ["locales/zh-CN/character story/ebe10023384ee90e28be2e2ae93a637c.bin", { size: 4172, sha256: "cc2b4e4c131240e6ccae833c51c0bdd259bc0e764f57de48c7454f13fac50c8d" }],
+  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3878, sha256: "d64443fdad317777446f9feddfb30adb294e3e762213f7b355e643bea4e0a8dc" }],
+  ["locales/zh-CN/character story/ed2a88d018a3ddf4e21a592579659f95.bin", { size: 4806, sha256: "c0c4e2459b81cc7e7c1247c5221ff678e0ac391e4aaf66e866178b20ec7565b0" }],
+  ["locales/zh-CN/character story/eec4e0bc4a99541618bc33b4d3c19085.bin", { size: 3050, sha256: "bf1c06e62e72d8db72907c5979933b067196d518d82cea4542c08e188857f1f9" }],
+  ["locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
+  ["locales/zh-CN/character story/f71239af0848a0cb96fd50113b06955c.bin", { size: 3871, sha256: "239f1392490548d6e609cbf3ec754c4541e72d9e7168adc66f9625716fc7f020" }],
+  ["locales/zh-CN/character story/f8475c6cbd61aa7e99003c744cd060af.bin", { size: 2049, sha256: "2b043f474b22aea490cc46b29ceebadeeeeff241cb84fa2f673abefe75d0bfe3" }],
+  ["locales/zh-CN/character story/f873074dd20d3c24a82c1f181f1def67.bin", { size: 4235, sha256: "062e7b1e5ccd80b07e8ad854c95ad048a85e62e5e65c61c56d554737662c6fcc" }],
+  ["locales/zh-CN/character story/f9557ce539f42cefa9e0dc8bfca41c2e.bin", { size: 3173, sha256: "c393dc76e484faab84a923c482910b81a32acbcf3cecf52d7a7137ff02074fc1" }],
+  ["locales/zh-CN/character story/fa2bf7d857837dc94c2e65c1852c2c8f.bin", { size: 2038, sha256: "5ed626e9585cfc058607a4f08239cf73ae15efa1c9f1feaf55cd5e0bf486b2be" }],
+  ["locales/zh-CN/character story/fac87bbd9f7830d24a2e51f9bc89a580.bin", { size: 2642, sha256: "02954f6104495f557f6b7f294262ee48ee3ede8d1689b88b3cf9253911d03b11" }],
+  ["locales/zh-CN/character story/fcb6b73f8e23d1763b8a41845dcfd3fe.bin", { size: 3719, sha256: "5a230fe635bc52a6814a987692543110354681b4315e56d393d67ce6a778fa4a" }],
+  ["locales/zh-CN/character story/fd3beb8d2f2e2aa2eac2ddc88940ceff.bin", { size: 2099, sha256: "cb926c32eeca15e98621c3b3550d8c27e772dd3b29f87e225885484c7247a496" }],
+  ["locales/zh-CN/character story/fd55374fa9ce8e8e5acc9bda476633e2.bin", { size: 3963, sha256: "5a2efee4e9fa820ef89e37f4f5f6d6d6581db3bf70eff3c7cdc2d66ca00b3d44" }]
 ]);
+const storyIndex = folders["story-meta"].json["story-paths.json"].storyPaths;
+const personalRoot = "assets/event/story/";
+const personalFile = id => createHash("md5").update("story_"+String(id).padStart(6,"0")).digest("hex")+".bin";
+const sharedPersonalStories = [[5825,90087],[4465,4466,9217],[5823,90090]];
+const personalTargets = new Map();
+for (const [file,paths] of Object.entries(storyIndex)) {
+  if (!folders["character story"].includes(file)) continue;
+  for (const path of paths) {
+    if (path.startsWith(personalRoot)) personalTargets.set(path,file);
+  }
+}
+for (const [base,...aliases] of sharedPersonalStories) {
+  const target = personalFile(base);
+  assert(folders["character story"].includes(target),target);
+  for (const id of [base,...aliases]) {
+    const remote = personalFile(id);
+    assert.equal(personalTargets.get(personalRoot+remote),target,String(id));
+    if (id !== base) assert(!folders["character story"].includes(remote),remote);
+  }
+}
+// Preserve each original inventory entry and its own approved hash after deduplication.
 for (const file of baseline.files.filter(file=>file.path.endsWith(".bin"))) {
-  const bytes = readFileSync(new URL(file.path,root));
+  const target = file.path.startsWith(catalogRoot+"character story/")
+    ? personalTargets.get(personalRoot+file.path.split("/").at(-1)) : undefined;
+  const localPath = target ? catalogRoot+"character story/"+target : file.path;
+  const bytes = readFileSync(new URL(localPath,root));
   const expected = revisedStories.get(file.path) ?? file;
   assert.equal(bytes.length,expected.size,file.path);
   assert.equal(createHash("sha256").update(bytes).digest("hex"),expected.sha256,file.path);
@@ -139,8 +306,69 @@ const dnr = {
 };
 const warnings = [];
 const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
+background.importScripts = filename => {
+  assert.equal(filename,"story-paths.js");
+  vm.runInContext(read(filename),background,{filename});
+};
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
 const catalog = background.buildCatalog(folders);
+{
+  // Exercise the extension's paginated DirectoryEntry API, including repeated basenames.
+  const reader = vm.createContext({window:{},console});
+  reader.window.parent = reader.window;
+  vm.runInContext(read("catalog-reader.js"),reader,{filename:"catalog-reader.js"});
+  const directory = (name,children) => ({name,isDirectory:true,createReader() {
+    let offset = 0;
+    return {readEntries(resolve) { resolve(children.slice(offset,offset+=2)); }};
+  }});
+  const file = (name,value) => ({name,isFile:true,file(resolve) {
+    resolve({text:async()=>JSON.stringify(value)});
+  }});
+  const categories = ["character","main","side","event","collab"];
+  const tree = directory("story-meta",[
+    file("story-paths.json",{storyPaths:{}}),
+    directory("speakers",categories.map(type=>directory(type,[
+      directory("batch",[file("01.json",{type})]),
+    ]))),
+    directory("ignored",[file("01.json",{})]),
+  ]);
+  const result = await reader.readFolder({getDirectory(path,options,resolve){resolve(tree);}},"story-meta");
+  assert.equal(Object.keys(result.json).length,6);
+  for (const type of categories) assert.equal(result.json["speakers/"+type+"/batch/01.json"].type,type);
+}
+const speakerNames = file => catalog.storySpeakerGroups.find(group=>group.files.includes(file)).names;
+{
+  // Exercise multi-group character speaker files (storySpeakerGroups), strict isolation,
+  // and rejection of mixed storySpeakers + storySpeakerGroups in one file.
+  const binA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bin";
+  const binB = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bin";
+  const binMixed = "cccccccccccccccccccccccccccccccc.bin";
+  const multiCatalog = background.buildCatalog({
+    ...folders,
+    "story-meta": {
+      json: {
+        ...folders["story-meta"].json,
+        "speakers/character/14.json": {
+          storySpeakerGroups: {
+            "corbett-before-reveal": { files: [binA], names: { "コルベット": "珂尔贝特", "村人": "村民A" } },
+            "corbett-after-reveal": { files: [binB], names: { "カナダオダマキ": "加拿大耧斗菜", "村人": "村民B" } },
+          },
+        },
+        "speakers/character/99.json": {
+          storySpeakers: { files: [binMixed], names: { "テスト": "错误混用" } },
+          storySpeakerGroups: { mixed: { files: [binMixed], names: { "テスト": "错误混用" } } },
+        },
+      },
+    },
+  });
+  const groupA = multiCatalog.storySpeakerGroups.find(g => g.files.includes(binA));
+  const groupB = multiCatalog.storySpeakerGroups.find(g => g.files.includes(binB));
+  assert.deepEqual({ ...groupA.names }, { "コルベット": "珂尔贝特", "村人": "村民A" });
+  assert.deepEqual({ ...groupB.names }, { "カナダオダマキ": "加拿大耧斗菜", "村人": "村民B" });
+  assert.equal(groupA.names["カナダオダマキ"], undefined);
+  assert.equal(groupB.names["コルベット"], undefined);
+  assert.equal(multiCatalog.storySpeakerGroups.find(g => g.files.includes(binMixed)), undefined);
+}
 for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
   for (const [key, line] of Object.entries(voices)) assert.equal(catalog.voiceSubtitles[key], line.zhCN);
 }
@@ -157,6 +385,12 @@ assert.equal(nemunokiProfiles.filter(({ skinNames }) => skinNames).length, 7);
 assert.equal(new Set(nemunokiProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 40);
 const ancientKnightNames = new Set(["タケ", "ヒャクニチソウ", "スイカズラ", "コルベット"]);
 const ancientKnightProfiles = catalog.characters.filter(({ baseName }) => ancientKnightNames.has(baseName));
+const corbettProfiles = ancientKnightProfiles.filter(p => p.baseName === "コルベット");
+assert.deepEqual(Array.from(corbettProfiles, p => p.displayName).sort(), ["珂尔贝特", "珂尔贝特(泳装)", "珂尔贝特(万圣节)", "珂尔贝特(平行弥赛亚)"].sort());
+assert.equal(corbettProfiles.find(p => !p.variant).entries["拘束解除・黄金剣コルベット"], "解除拘束·黄金剑珂尔贝特");
+for (const [ja, zh] of [["槍", "枪"], ["斧", "斧"]]) {
+  assert.equal(catalog.ui.entries["拘束解除・想装アクレギア-" + ja], "解除拘束·想装阿奎莱吉亚-" + zh);
+}
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => !skinNames).length, 17);
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => skinNames).length, 2);
 assert.equal(new Set(ancientKnightProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 53);
@@ -283,7 +517,7 @@ const angelicaProfiles = catalog.characters.filter(({ baseName }) => baseName ==
 const verbenaProfiles = catalog.characters.filter(({ baseName }) => baseName === "クマツヅラ");
 const inushoumaProfiles = catalog.characters.filter(({ baseName }) => baseName === "イヌショウマ");
 for (const [profiles, versions, skins, ids, loginLines] of [
-  [manryouProfiles, 4, 2, 15, 6],
+  [manryouProfiles, 4, 2, 15, 5],
   [snowdropProfiles, 5, 2, 17, 6],
   [lavenderProfiles, 5, 1, 17, 6],
   [serruriaProfiles, 5, 2, 18, 6],
@@ -321,7 +555,7 @@ for (const [profiles, versions, skins, ids, loginLines] of [
   [apricotProfiles, 4, 1, 14, 5],
   [tsutsujiProfiles, 4, 2, 16, 5],
   [shuumeigikuProfiles, 4, 1, 13, 5],
-  [plumeriaProfiles, 4, 1, 15, 6],
+  [plumeriaProfiles, 4, 1, 15, 5],
   [enishidaProfiles, 3, 0, 9, 4],
   [ganraikouProfiles, 3, 1, 10, 4],
   [stargrassProfiles, 3, 3, 12, 3],
@@ -453,6 +687,25 @@ for (const [name, personId, versions] of [
   ["ホーリー",145,[[116201,116202,416201,416202],[116203,116204,416203,416204]]],
   ["センリョウ",146,[[126501,126502,426501,426502],[126503,126504,426503]]],
   ["ユリ",152,[[122711,122712,422711,422712],[122729,122730,422729]]],
+  ["エルダーフラワー",277,[[148601,148602,448601,448602],[158601,158602,458601]]],
+  ["カカリア",283,[[110811,110812,410811,410812],[110833,110834,410833,410834]]],
+  ["ルドベキア",287,[[120811,120812,420811,420812],[120815,120816,420815,420816]]],
+  ["ニリンソウ",289,[[112905,112906,412905,412906],[112909,112910,412909,412910]]],
+  ["フェンネル",303,[[169601,169602,469601,469602],[169609,169610,469609]]],
+  ["セリ",246,[[129601,129602,429601,429602],[129603,129604,429603,429604]]],
+  ["ゴギョウ",248,[[140823,140824,440823],[140837,140838,440837]]],
+  ["ハコベラ",249,[[131805,131806,431805,431806],[131813,131814,431813]]],
+  ["プロテア",251,[[159501,159502,459501,459502],[156401,156402,456401]]],
+  ["キリンソウ",253,[[158101,158102,458101],[158103,158104,458103]]],
+  ["オニユリ",255,[[142703,142704,442703,442704],[142705,142706,442705,442706]]],
+  ["カカオ",257,[[127201,127202,427201],[127203,127204,427203,427204]]],
+  ["ヘザー",174,[[124201,124202,424201,424202],[114207,114208,414207]]],
+  ["アロエ",183,[[117001,117002,417001,417002],[117005,117006,417005,417006]]],
+  ["イカリソウ",207,[[157801,157802,457801,457802],[156603,156604,456603,456604]]],
+  ["ウキツリボク",215,[[140101,140102,440101,440102],[140103,140104,440103]]],
+  ["シャボンソウ",229,[[131803,131804,431803],[131811,131812,431811,431812]]],
+  ["ミカン",238,[[153001,153002,453001,453002],[153005,153006,453005]]],
+  ["ワタチョロギ",240,[[141105,141106,441105,441106],[141113,141114,441113,441114]]],
   ["アカシア",155,[[132403,132404,432403],[132415,132416,432415]]],
   ["ベロニカ",159,[[144401,144402,444401,444402],[144425,144426,444425]]],
   ["シャムサクララン",279,[[157301,157302,457301],[157303,157304,457303,457304]]],
@@ -526,15 +779,45 @@ for (const [name, personId, versions] of [
 ]) {
   const profiles = catalog.characters.filter(p => p.baseName === name);
   thirdTierProfiles.push(...profiles);
-  assert.equal(profiles.length, versions.length + (["ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["ベロニカ", "ユリ", "サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
+  assert.equal(profiles.length, versions.length + (["エルダーフラワー", "ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["カカリア", "フェンネル", "キリンソウ", "ベロニカ", "ユリ", "サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
   for (const ids of versions) {
     const profile = profiles.find(p => p.masterCharacterIds.includes(ids[0]));
     assert.deepEqual([...profile.masterCharacterIds], ids);
     assert.ok(Object.keys(profile.bonusStageEntries).length);
     const keys = ["c/" + ids[0] + "/fkg_loginbonus"];
-    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
+    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 238, 240, 246, 248, 249, 251, 253, 255, 257, 283, 287, 289, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
     assert.deepEqual(Object.keys(profile.loginBonusVoiceEntries).sort(), keys);
     assert.deepEqual(Object.values(profile.loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
+  }
+}
+// Verified against GetVerSkin: no skin text table and no designated version.
+// Only these skins inherit the wearer's door line. Identical wording alone is insufficient.
+const sharedDoorSkinIds = new Set([
+  100001001, 100841002, 103501001, 110017001, 110017002, 110017003, 110021002, 110021003, 110307001,
+  110401001, 110407001, 110811001, 111103001, 111501000, 111501001, 111503000, 111503001, 111505000, 111505002,
+  111701001, 111901001, 111903001, 111905001, 112001001, 112001002, 112601001, 112601002, 112801001,
+  112801002, 112801003, 112801004, 112803001, 112805001, 112807002, 112807003, 112807004, 112901001,
+  113001001, 113501001, 114705001, 116003002, 116003003, 119501002, 120029001, 120043002, 120047001,
+  120047002, 120047003, 120203001, 120801001, 120805001, 120805002, 120839001, 120851001, 121001001,
+  121201001, 121203001, 121301001, 121301002, 121301003, 121301004, 121301005, 121301006, 121303001,
+  122405001, 122701001, 122703001, 122705001, 122711001, 122717001, 123901001, 123901002, 124307001,
+  126401002, 130015001, 130049002, 130049003, 130049005, 130301001, 130501001, 131401001, 131501001,
+  131901001, 131905001, 131907001, 131909001, 131911001, 131913001, 131915001, 131917001, 132001001,
+  132003001, 132005001, 132015001, 132101001, 132101002, 132901005, 132901006, 132901007, 133001001,
+  134203001, 134203002, 134203003, 136905001, 136905002, 140063001, 140801001, 140807001, 140901002,
+  140901003, 140909001, 141001001, 141003001, 141101001, 141103001, 141301001, 141701001, 141901001,
+  142001001, 142003001, 142201001, 142205001, 142401001, 142501001, 142503001, 142911001, 144405001,
+  144425001, 145101001, 145601001, 150029001, 150601001, 150809002, 150809003, 150809004, 152001001,
+  152701001, 152703001, 152705001, 152707001, 152709001, 152711001, 152801001, 153201001, 153405001,
+  153405002, 153405003, 153405004, 153601001, 154301003, 154301004, 154301005, 154901001, 155503001,
+  155511001, 160015001, 160803002, 160805001, 160805002, 160805003, 160829001, 161117001, 161901001,
+  162401004, 162401005, 162401006, 166709001, 169607001, 180001001,
+]);
+for (const skin of catalog.characters.filter(p => p.skinNames)) {
+  if (skin.masterCharacterIds.every(id => sharedDoorSkinIds.has(id))) {
+    assert.equal(skin.bonusStageEntries, undefined, skin.displayName);
+  } else {
+    assert.ok(Object.keys(skin.bonusStageEntries ?? {}).length, skin.displayName);
   }
 }
 for (const [ids, base, dress, label] of [
@@ -598,6 +881,11 @@ for (const [ids, base, dress, label] of [
   [[153405001, 153405002], 153405, "スコップちゃん", "小铲子"],
   [[153405003], 153405, "バニー", "兔女郎"],
   [[153405004], 153405, "スコップ THE ゴールデン", "黄金小铲子"],
+  [[158601000], 158601, "別バージョン", "其他版本"],
+  [[158602000], 158601, "別バージョン", "其他版本"],
+  [[110811001], 110811, "4コマ劇場", "4格剧场"],
+  [[169601001], 169601, "クリスマス", "圣诞"],
+  [[158103000], 158103, "別バージョン", "其他版本"],
   [[153411000], 153411, "別バージョン", "其他版本"],
 ]) {
   const id = ids[0];
@@ -605,17 +893,20 @@ for (const [ids, base, dress, label] of [
   const original = thirdTierProfiles.find(p => p.masterCharacterIds.includes(base));
   assert.deepEqual([...skin.masterCharacterIds], ids);
   assert.equal(skin.skinNames[dress], label);
-  assert.deepEqual(skin.bonusStageEntries, original.bonusStageEntries);
-  assert.equal(skin.loginBonusReview[0].association, [110101000, 170005000, 144901000, 144902000, 153411000, 121706000, 421705000, 131931000].includes(id) ? "client-resolved-audio" : "assumed-base-fallback");
-  assert.equal(skin.loginBonusVoiceEntries["c/" + base + "/fkg_loginbonus"], original.loginBonusVoiceEntries["c/" + base + "/fkg_loginbonus"]);
-  assert.equal(Object.keys(skin.loginBonusVoiceEntries).length, 1);
+  if (id === 169601001) {
+    const [line] = Object.keys(original.bonusStageEntries);
+    assert.equal(skin.bonusStageEntries[line + "。"], original.bonusStageEntries[line]);
+  } else if (!sharedDoorSkinIds.has(id)) assert.deepEqual(skin.bonusStageEntries, original.bonusStageEntries);
+  assert.equal(skin.loginBonusReview[0].association, [110101000, 170005000, 144901000, 144902000, 153411000, 158103000, 158601000, 158602000, 121706000, 421705000, 131931000].includes(id) ? "client-resolved-audio" : "assumed-base-fallback");
+  assert.equal(skin.loginBonusVoiceRef, "c/" + base + "/fkg_loginbonus");
+  assert.ok(original.loginBonusVoiceEntries[skin.loginBonusVoiceRef]);
   assert.equal(skin.loginBonusEntries, undefined);
 }
 const ricoStar = thirdTierProfiles.find(p => p.masterCharacterIds.includes(170009));
 for (const name of ["反転せしラディエル", "終焉を謡うカセクション", "星骸のアナセリス"]) assert.ok(ricoStar.entries[name]);
 const lotusSkin = thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703000));
 assert.equal(lotusSkin.loginBonusReview[0].association, "client-resolved-audio");
-assert.deepEqual(lotusSkin.loginBonusVoiceEntries, thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703)).loginBonusVoiceEntries);
+assert.equal(lotusSkin.loginBonusVoiceRef, "c/169703/fkg_loginbonus");
 const newYearProfiles = [
   ["蒲苇",[143507,143508,443507,443508],"フレイムランペイジ","烈焰狂袭"],
   ["蒲苇(新春)",[143509,143510,443509],"メェルシュトローム","咩咩大漩涡"],
@@ -661,7 +952,7 @@ assert.equal(catalog.ui.scopedEntries.battleSkill["無効化"],"无效化");
 assert.equal(catalog.ui.entries["余剰回復率"], "溢出回复率");
 assert.equal(catalog.ui.scopedEntries.battleStat["余剰回復率"], "溢出回复率");
 assert.equal(catalog.ui.scopedEntries.battleSkill["迎撃"], "迎击");
-assert.equal(catalog.ui.entries["ガッツ"], "毅力");
+assert.equal(catalog.ui.keywordCharacterEntries["ガッツ"], "毅力");
 assert.equal(catalog.ui.scopedEntries.battleStat["特殊回避"], "特殊回避");
 assert.equal(catalog.generalMenus.filterLabels["交換所"], "交换所");
 assert.equal(catalog.ui.entries["好感度・咲実装"], "好感度·咲上线");
@@ -687,10 +978,10 @@ rules = [
   {...legacy,id:legacy.id+1,condition:{...legacy.condition,urlFilter:baseUrlFilter+"?"}},
 ];
 const redirectRules = () => rules.filter(rule=>rule.action.type==="redirect");
-const storyFileCount = folders["character story"].length + folders["main and event story"].length;
-assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:storyFileCount,regex:0});
-assert.equal(redirectRules().length,storyFileCount);
-assert.equal(rules.length,storyFileCount+1);
+const storyPathCount = Object.values(storyIndex).flat().length;
+assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:storyPathCount,regex:0});
+assert.equal(redirectRules().length,storyPathCount);
+assert.equal(rules.length,storyPathCount+1);
 assert.equal(rules.filter(rule=>rule.action.type==="allow"&&rule.condition.regexFilter).length,1);
 assert(!redirectRules().some(rule=>rule.condition.regexFilter || !rule.condition.urlFilter.endsWith("^")));
 await background.updateStoryRedirects(folders);
@@ -720,11 +1011,11 @@ assert.equal(folders["main and event story"].length,33);
 const nerineNewYearQuest = "618f82c6d7947a47e282de77852c8661.bin";
 assert(folders["character story"].includes(nerineNewYearQuest));
 assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[nerineNewYearQuest], ["assets/event/story/" + nerineNewYearQuest]);
-const newYearStories = folders["story-meta"].json["story-new-year-2027.json"].storySpeakers.files;
+const newYearStories = folders["story-meta"].json["speakers/event/2027/new-year.json"].storySpeakers.files;
 assert.equal(new Set(newYearStories).size, 9);
 for (const file of newYearStories) {
   assert(folders["main and event story"].includes(file), file);
-  assert.equal(catalog.storySpeakers[file]["パンパスグラス"], "蒲苇");
+  assert.equal(speakerNames(file)["パンパスグラス"], "蒲苇");
   assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file], ["assets/event/story/" + file]);
   assert(!redirected(host + "assets/event/story/" + file + ".bak"));
 }
@@ -740,8 +1031,8 @@ for (const file of [
 ]) {
   assert(folders["main and event story"].includes(file),file);
 }
-assert.equal(catalog.storySpeakers["5e8758a1d8a7f9ffc2e06d905b5b2636.bin"]["コルベット"],"加拿大耧斗菜");
-assert.equal(catalog.storySpeakers["816b820e159518b033b8982cf7fd58a1.bin"]["ヒルガオ"],"柔毛打碗花");
+assert.equal(speakerNames("5e8758a1d8a7f9ffc2e06d905b5b2636.bin")["コルベット"],"珂尔贝特");
+assert.equal(speakerNames("816b820e159518b033b8982cf7fd58a1.bin")["ヒルガオ"],"柔毛打碗花");
 for (const file of folders["main and event story"]) {
   const path = "assets/event/story/"+file;
   const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
@@ -752,17 +1043,51 @@ for (const file of folders["main and event story"]) {
       "/locales/zh-CN/main%20and%20event%20story/"+file);
   }
 }
-const frostStory = folders["story-meta"].json["story-frost-little-thorn.json"];
+const frostStory = folders["story-meta"].json["speakers/side/frost-little-thorn.json"];
 assert.equal(frostStory.storySpeakers.files.length,6);
 for (const file of frostStory.storySpeakers.files) {
   assert(folders["main and event story"].includes(file),file);
   assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],["assets/event/story/"+file]);
-  assert.equal(catalog.storySpeakers[file]["ウィン"],"Win");
-  assert.equal(catalog.storySpeakers[file]["ヒーちゃん"],"小希");
+  assert.equal(speakerNames(file)["ウィン"],"Win");
+  assert.equal(speakerNames(file)["ヒーちゃん"],"小希");
 }
-const firstGetPaths = Object.entries(folders["story-meta"].json["story-paths.json"].storyPaths)
+for (const [file,paths] of Object.entries(storyIndex)) {
+  const folder = folders["character story"].includes(file) ? "character story" : "main and event story";
+  for (const path of paths) {
+    assert.equal(redirected(host+path)?.action.redirect.extensionPath,
+      "/locales/zh-CN/"+encodeURIComponent(folder)+"/"+file,path);
+  }
+}
+for (const [path,file] of personalTargets) {
+  const url = host+path;
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(url+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,path);
+  }
+  for (const suffix of ["/extra",".bak","%2Fextra"]) assert(!redirected(url+suffix),path+suffix);
+  assert(!redirected(host+path.replace(personalRoot,"assets/event/new/")),path);
+}
+const firstGetPaths = Object.entries(storyIndex)
   .flatMap(([file, paths]) => paths.filter(path => path.startsWith("assets/event/new/")).map(path => [file, path]));
-assert(firstGetPaths.length > 0);
+const firstGetFile = id => createHash("md5").update("new_"+id).digest("hex")+".bin";
+const sharedFirstGets = [
+  [132923,132924,432923], [132917,132918,432917,432918], [132915,132916,432915],
+  [132921,132922,432921], [132911,132912,432911], [132901,132902], [131919,131920,431919],
+  [131913,131914], [145103,145104], [145101,145102], [168305,168306,468305], [168301,168302],
+  [160817,160818,460817], [160803,160804], [165609,165610,465609], [165601,165602,465601],
+  [162403,162404,462403], [162401,162402,462401], [142009,142010,442009], [142007,142008],
+  [142001,142002], [155201,155202], [151909,151910], [151903,151904], [144409,144410,444409],
+  [144405,144406], [112907,112908], [112901,112902], [160013,160014],
+];
+for (const [base,...aliases] of sharedFirstGets) {
+  const file = firstGetFile(base);
+  for (const id of aliases) {
+    const alias = firstGetFile(id);
+    assert(storyIndex[file].includes("assets/event/new/"+alias),String(id));
+    assert(!folders["character story"].includes(alias),String(id));
+  }
+}
+assert(firstGetPaths.length >= 141);
 for (const [file, path] of firstGetPaths) {
   assert(folders["character story"].includes(file),file);
   for (const suffix of ["","?v=sample"]) {
@@ -833,7 +1158,124 @@ for (const [dir,files] of Object.entries(nerineNewYearByDir)) for (const file of
     host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
 }
 assert(!redirected(host+"assets/event/new/00000000000000000000000000000001.bin"));
+const quartetPersonalTitles = [
+  ["kuko.json","良薬口に苦し","良药苦口"],
+  ["kuko.json","過去と現在","过去与现在"],
+  ["kuko.json","クコと鬼ごっこ","和枸杞玩捉人游戏"],
+  ["kuko.json","大きくなる……拒否？","长大……拒绝？"],
+  ["kuko.json","才華祭の贈り物","才华祭的礼物"],
+  ["kuko-christmas.json","準備、万端？","准备，万全？"],
+  ["kuko-christmas.json","いざクリスマス","圣诞节，出发"],
+  ["kuko-christmas.json","クコ、開眼","枸杞，开眼"],
+  ["kuko-christmas.json","変わるけれど変わらないもの","变与不变"],
+  ["kuko-christmas.json","才華祭の贈り物","才华祭的礼物"],
+  ["kuko-seven-flower-knight.json","売り切れゴメン","售完即止"],
+  ["kuko-seven-flower-knight.json","幻の白い薬草","传说中的白色药草"],
+  ["kuko-seven-flower-knight.json","クコの心づかい","枸杞的体贴"],
+  ["kuko-seven-flower-knight.json","忘れじの手触り","难忘的触感"],
+  ["kuko-seven-flower-knight.json","才華祭の贈り物","才华祭的礼物"],
+  ["kuko-easter.json","イースターエッグ？","复活节彩蛋？"],
+  ["kuko-easter.json","イースターエッグを追いかけて","追逐复活节彩蛋"],
+  ["kuko-easter.json","クコと花のイースターエッグ","枸杞与鲜花复活节彩蛋"],
+  ["kuko-easter.json","復活の絆","复苏的羁绊"],
+  ["kuko-easter.json","才華祭の贈り物","才华祭的礼物"],
+  ["henna.json","愛の形を見つけたい","想找到爱的模样"],
+  ["henna.json","愛が売っている！？","竟然有爱出售！？"],
+  ["henna.json","ヘナの愛は遥か輝く","散沫花的爱闪耀到远方"],
+  ["henna.json","背中から降りて","从背上下来"],
+  ["henna-christmas.json","サンタの補佐","圣诞老人的小帮手"],
+  ["henna-christmas.json","今の思い出と過去の思い出","现在的回忆与过去的回忆"],
+  ["henna-christmas.json","ヘナと華やいだ朝","散沫花与绚烂的清晨"],
+  ["henna-christmas.json","クリスマスのワクワク","圣诞节的期待"],
+  ["henna-easter.json","可愛いうさぎの訪れ","可爱的小兔子来访"],
+  ["henna-easter.json","家族愛に心打たれて","为亲情所动"],
+  ["henna-easter.json","ヘナのイースターの行方","散沫花的复活节将何去何从"],
+  ["henna-easter.json","愛の卵を探す日","寻找爱之蛋的日子"],
+  ["ren.json","お喋りできない世界花","不擅交谈的世界花"],
+  ["ren.json","人付き合いの第一歩？","迈出交往的第一步？"],
+  ["ren.json","レンの間違いと学び","莲的错误与收获"],
+  ["ren-swimsuit.json","飛び込めなくて","不敢跳进去"],
+  ["ren-swimsuit.json","湖の世界花、海に挑戦","湖的世界花挑战大海"],
+  ["ren-swimsuit.json","レンなりの近づき方","莲拉近距离的方式"],
+  ["win.json","心配性の世界花","爱操心的世界花"],
+  ["win.json","人の子の姿で","以人类孩子的模样"],
+  ["win.json","ウィン、『初めて』に触れて","Win触碰「第一次」"],
+  ["win.json","心配性な世界花の葛藤","爱操心的世界花的挣扎"],
+  ["win-snowfield-formal-dress.json","新しい服を仕立てに……","去做一身新衣服……"],
+  ["win-snowfield-formal-dress.json","笑顔の影に隠れた寂しさ","笑容背后的寂寞"],
+  ["win-snowfield-formal-dress.json","ウィンは信じ、そして見守る","Win选择相信，也选择守望"],
+  ["win-christmas.json","学ぶべきクリスマスという文化","值得了解的圣诞文化"],
+  ["win-christmas.json","人の子にとってのクリスマスとは","圣诞节对人类孩子意味着什么"],
+  ["win-christmas.json","ウィンが望むクリスマス","Win期待的圣诞节"],
+];
+assert.equal(quartetPersonalTitles.length,48);
+const commonCharEntries = folders.ui.json["character-common.json"].characterEntries;
+for (const [file,ja,zh] of quartetPersonalTitles) assert.equal(folders.characters.json[file].entries?.[ja] ?? commonCharEntries?.[ja],zh,file+": "+ja);
+const quartetUi = folders.ui.json["interface.json"].entries;
+assert.equal(quartetUi["好感度100%"],"好感度 100%");
+assert.equal(quartetUi["好感度・咲100%"],"好感度·咲 100%");
+const quartetByDir = {
+  dscene: ["d68d20522b17eafe95801aaccbc776a5.bin","26d6f05b2c861301decd36fb9490597f.bin","90c087bf83391a82e5b0e5422c3dce9f.bin","22962edf315e83b448546c1c24304f8a.bin","13b74125a9cb8461995fa83af4e594eb.bin","70de34d07cc7553395c92856fe01a0c7.bin","b7358fb1c13608407a80543d80a817ee.bin","0edf66a6096627c634feb2b92d31a3b2.bin","8108e44944ce16fe8539566de119dab6.bin","62c3ae458a752f0df4ee8f9ca195d454.bin","2ed70f72ce8f11f70fc547dd5626230c.bin","a12d8981fc7cf23a4105c5a7820cba99.bin"],
+  hscene_r18: ["406ef7ebff6203650b320a65e63feb0e.bin","6dbb9c7f98890af55a6c17b3b4af1c9e.bin","5b06b9eb4c475eb45e8d67b06ad856c8.bin","a87c4444a6901551056de13fca026c3d.bin","88bf3b0364393c2e5489d4f47110e8a4.bin","9afedfb3f876f501de9632574c070e91.bin","a0ea7578d176baf9c3b7f2042636386f.bin","ec746baca76a8e5f08dab0a4409904e5.bin","cf78f29873b979505e088e3ebc9ba1b2.bin","9fe0d8199b341a3573bb363f84ab95ec.bin","84d191cb8d3baf0076903b8f12d1db7d.bin","cb8a880fa7125b9a6bba9a8076c10171.bin","f41a1e2179d9fdd91f299752d959fce2.bin","052b9e9a6bee40716e85e28971157d36.bin","db9fe0da5ee9d0cc6410050a9abde642.bin","5d03c59e70c8b9d0052a3538b6547c0b.bin","1082dafb42fb118163d30dd97552628a.bin","58a6b0d0dfc91cca439e3c8b24a39cb2.bin","f6a1e7ff83a94b02390e0220a1c4d603.bin","3264ac43fdf58e7acc6767f5c6dc3a56.bin"],
+  ks: ["923ab83c81157f21d48f1f4ad1413d54.bin","61a4b1c1f64418c7e1d10b8228c3b5a6.bin","f35bbf69efb3763a3750bd3c1b169eca.bin"],
+  story: ["ede01c5569af296ddf7095960ccadcf8.bin","b29c550bf6681db9f92a79b85ac1a7a6.bin","3df3c56715992654c6aec0ea840afda5.bin","b13dbd349b4993a199db75c04b9c9012.bin","56a158c34498d8d5f66c46878a422252.bin","ba713b91893db9a8d19f94863397f525.bin","1ff0b1c0a333f05b0fa00028a28093a4.bin","5d5c1e29c57fa747155bb13734940d25.bin","68a38cb71f7c8321d9051290847f8c15.bin","5b3099e366480c03db15561f3fa71948.bin","99f0a5be87b6d11c9a7694ec5172b531.bin","3d2e49d76e13c110ef9cf3e1076bc730.bin","e847808677e6fa243d33984f0a44d140.bin","4413d54f23260ca2f3ad11dd486d13cf.bin","35aa4cd8dc0f3b4b36c63b8691f39941.bin","ff1ed4d9ee492077f957884433083f6a.bin","eb54ae8e01e5f80a704a4efc9ceb0331.bin","eaf1afe3e7043f42171682fefe1512a2.bin","6f1c8599b8721b779876133cb2ff97bb.bin","8e38c6e34ceae4a79f48136cd1f14af9.bin","464e51cfd3de0142e74bd7618a05f3d2.bin","6004470cc04bbd338f6d80df41125c4a.bin","fa7480149384042e2345d125f07bfbaa.bin","87bbe1b0da5266a71369eb6ac05dbd0a.bin","74cc9b75c283419a0d822c2465819ea1.bin","e80b94308fc1103d8f6fb809cffb0174.bin","41ec06351ebbcda458c935bf2fe43c10.bin","84c6d2bf5fd9424a4abd0d45babb7cd4.bin","b41d2d8282eca8198346ce560548188f.bin","3739b34ccdfc5a88ddcaa5141ca55f82.bin","514b5d89362a455c8b1bc3e22ee6444c.bin","6d90eb41e5e23d38802d3288ffe2ea1e.bin","f41eb5fa2b206de2cf1f13d34b4d10c9.bin","f0bf8e00f3b7436cd5ca832945cfc07d.bin","7d679d2557146741e54ae523ef666fc0.bin","9aacf7c98872ad1e3b2d59108c7abc2e.bin","a0bf1dd96327ed8c4ebcd53eb054a85b.bin","072255a47159e5bf2a1b4724dbb9fea8.bin","6a68e6d7aca58ebe243c0267b82acbe4.bin","e65c25ab9c2b1a4da435b92570773ecc.bin","0434a1c55ed909e9addea3021986dc05.bin","933e92e5b3597adf49e02b6f4796e02d.bin","2d245e0df0575359c873b702e4512593.bin","23721fe5d186b09b33478f3be61f3bd0.bin","82111e36907180b709d359ed1edbfc18.bin","45fad5c1dbcd6e63791d4b96753ebae1.bin","2d7e0ebadf0771b5b84a8c6c5313d563.bin","31d632992023d13d29f67bbf87d99a62.bin"],
+};
+assert.equal(Object.values(quartetByDir).flat().length,83);
+for (const [dir,files] of Object.entries(quartetByDir)) for (const file of files) {
+  const path = "assets/event/"+dir+"/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  const wrongDir = dir === "story" ? "dscene" : "story";
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
+const kooniR18Files = ["479c99298791dd1e8dafc52f51fb9ee0.bin","d88b99ca5cecaf28aa97923b1d0f660f.bin","42fa68a16a11ae871f63849063393654.bin","da5c23edba144e0b4cbb0711a8f5245b.bin","9d1b7d599e76a4f75ff52488f8a500f3.bin","45e379fb9b7d8763f0d35725b2378473.bin","5520c89497e2aa04381f5f1dd1ca0ecc.bin"];
+assert.equal(kooniR18Files.length,7);
+for (const file of kooniR18Files) {
+  const path = "assets/event/hscene_r18/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/story/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
 const added = "1234567890abcdef1234567890abcdef.bin";
+const sampleFile = firstGetFile(160803);
+const sampleAlias = firstGetFile(160804);
+const samplePath = "assets/event/new/"+sampleAlias;
+const withPaths = storyPaths => ({...folders,"story-meta":{json:{"story-paths.json":{storyPaths}}}});
+const invalidPaths = paths => withPaths({...storyIndex,[sampleFile]:paths});
+const beforeInvalid = rules;
+for (const [fixture,reason] of [
+  [withPaths(null),/索引/],
+  [invalidPaths([]),/列表无效/],
+  [invalidPaths([samplePath]),/缺少自身/],
+  [invalidPaths(["assets/event/dscene/"+sampleAlias]),/仅初入手和个人剧情/],
+  [invalidPaths([personalRoot+sampleAlias]),/缺少自身/],
+  [invalidPaths([...storyIndex[sampleFile],personalRoot+sampleAlias]),/混用剧情目录/],
+  [invalidPaths([personalRoot+sampleFile,personalRoot+added,samplePath]),/混用剧情目录/],
+  [invalidPaths([personalRoot+sampleFile,"assets/event/story/sub/"+sampleAlias]),/仅初入手和个人剧情/],
+  [withPaths({...storyIndex,[newYearStories[0]]:[...storyIndex[newYearStories[0]],personalRoot+added]}),/仅初入手和个人剧情/],
+  [{...folders,"character story":[...folders["character story"],personalFile(90087)]},/自动匹配冲突/],
+  [invalidPaths([samplePath,samplePath]),/重复剧情路径/],
+  [withPaths({...storyIndex,[added]:["assets/event/new/"+added]}),/缺少本地/],
+  [withPaths({...storyIndex,[firstGetFile(160817)]:[...storyIndex[firstGetFile(160817)],samplePath]}),/重复剧情路径/],
+  [{...folders,"character story":[...folders["character story"],sampleAlias]},/自动匹配冲突/],
+  ...["assets/other/new/"+sampleFile,"assets/event/../"+sampleFile,samplePath+"?v=1",
+    samplePath+"/extra","assets/event/new/abc.bin",null].map(path=>[invalidPaths([...storyIndex[sampleFile],path]),/非法剧情路径/]),
+]) {
+  await assert.rejects(background.updateStoryRedirects(fixture),reason);
+  assert.equal(rules,beforeInvalid);
+}
 const additional = {...folders,"character story":[...folders["character story"],added]};
 const previous = rules;
 failUpdate = true;
@@ -844,13 +1286,13 @@ await background.updateStoryRedirects(additional);
 for (const section of ["","chapter/new/"]) assert(rules.some(rule=>applies(rule,host+"assets/event/"+section+added+"?v=1")));
 await background.updateStoryRedirects(folders);
 assert(!rules.some(rule=>applies(rule,host+"assets/event/"+added)));
-const quotaFolders = {...folders,"character story":Array.from({length:1001},(_,i)=>i.toString(16).padStart(32,"0")+".bin")};
+const quotaFolders = {...folders,"character story":[...folders["character story"],...Array.from({length:1001},(_,i)=>i.toString(16).padStart(32,"0")+".bin")]};
 const beforeQuota = rules;
 await assert.rejects(background.updateStoryRedirects(quotaFolders),/配额不足/);
 assert.equal(rules,beforeQuota);
 
 const thresholdRules = rules;
-const outsideRedirects = Array.from({length:4000-storyFileCount},(_,id)=>({
+const outsideRedirects = Array.from({length:4000-storyPathCount},(_,id)=>({
   id:id+1,priority:1,action:{type:"redirect",redirect:{extensionPath:"/example"}},
   condition:{urlFilter:"|https://example.test/"+id+"|"},
 }));
@@ -894,6 +1336,167 @@ catalog.ui.htmlEntries[richSource] = richTarget;
 ns.state.voiceSubtitles = catalog.voiceSubtitles;
 message("catalog",catalog);
 const firstCatalog = ns.state.catalog;
+{
+  // Inject a character-story mapping only in this fixture. Keep the installed BINs untouched.
+  const originalSpeakers = firstCatalog.storySpeakers;
+  for (const data of Object.values(folders["story-meta"].json)) {
+    const groups = data.storySpeakers ? [data.storySpeakers]
+      : (data.storySpeakerGroups ? Object.values(data.storySpeakerGroups) : []);
+    for (const group of groups) {
+      assert.deepEqual({...originalSpeakers[group.files[0]]},group.names);
+      for (const file of group.files) assert.equal(originalSpeakers[file],originalSpeakers[group.files[0]]);
+    }
+  }
+  const eventFile = "acced474585642d8d150091ef39d95e8.bin";
+  assert.equal(originalSpeakers[eventFile]["ネリネ"],"娜丽花");
+  const juzudamaStory = "05e80843ff051a544752c4a7a9ca3b87.bin";
+  const tetrastigmaStory = "fac87bbd9f7830d24a2e51f9bc89a580.bin";
+  const torikabutoStory = "13069d8f47e7fc77ca203b8da7100bca.bin";
+  const winStory = "0434a1c55ed909e9addea3021986dc05.bin";
+  const goldMedalStory = "5b87cabf9ba25f9e8e327c289acad153.bin";
+  const ringoStory = "02618cefe7ac76374f6d0fcbcb5bcf4c.bin";
+  const nishikigiStory = "772fed319ac4acc778732e912ceeb17e.bin";
+  const gojiaoiStory = "13f29ffd91bbde9a2f825db7e10ab49a.bin";
+  const hanamomoStory = "e33d79a1ef38687837c0ba01d79c05d0.bin";
+  const anemoneStory = "93c86a131173f91b99b92f665d6fa49a.bin";
+  const soramameStory = "19125556e246869c626f563f98750533.bin";
+  const stellaStory = "acc604afb397da41a57fd336d18b616d.bin";
+  const inushoumaStory = "2144b12ba3fef0bea4345fadc129023e.bin";
+  const nerineStory = "fa2bf7d857837dc94c2e65c1852c2c8f.bin";
+  const heliotropeStory = "05753d8ff1bc6fe27cffb7efc15a7157.bin";
+  const kukoStory = "1ff0b1c0a333f05b0fa00028a28093a4.bin";
+  const koonitabirakoStory = "c8d11d033f68014bf97b8556229e82d3.bin";
+  const himekaiuStory = "4fa9936f571741b47a54d3a89ee913c3.bin";
+  const hennaStory = "052b9e9a6bee40716e85e28971157d36.bin";
+  const usagigokeStory = "1675f3233a30922d857191323fd0927f.bin";
+  const renStory = "072255a47159e5bf2a1b4724dbb9fea8.bin";
+  const nemunokiStory = "2991684b913c5fa2b7ff1115317e64f6.bin";
+  assert.equal(originalSpeakers[juzudamaStory]["ジュズダマ"],"薏苡");
+  assert.equal(originalSpeakers[juzudamaStory]["テトラスティグマ"],undefined);
+  assert.equal(originalSpeakers[tetrastigmaStory]["テトラスティグマ"],"崖爬藤");
+  assert.equal(originalSpeakers[tetrastigmaStory]["害虫"],"害虫");
+  assert.equal(originalSpeakers[tetrastigmaStory]["ジュズダマ"],undefined);
+  assert.equal(originalSpeakers[torikabutoStory]["トリカブト"],"乌头");
+  assert.equal(originalSpeakers[torikabutoStory]["元気なお姉さん"],"活泼的大姐姐");
+  assert.equal(originalSpeakers[torikabutoStory]["ウィン"],undefined);
+  assert.equal(originalSpeakers[winStory]["ウィン"],"Win");
+  assert.equal(originalSpeakers[winStory]["元気なお姉さん"],undefined);
+  assert.equal(originalSpeakers[goldMedalStory]["ゴールドメダル"],"金牌万寿菊");
+  assert.equal(originalSpeakers[goldMedalStory]["トリカブト"],undefined);
+  assert.equal(originalSpeakers[ringoStory]["リンゴ"],"苹果");
+  assert.equal(originalSpeakers[ringoStory]["ニシキギ"],undefined);
+  assert.equal(originalSpeakers[nishikigiStory]["ニシキギ"],"卫矛");
+  assert.equal(originalSpeakers[nishikigiStory]["パープルチューリップ"],"紫花郁金香");
+  assert.equal(originalSpeakers[nishikigiStory]["ゴジアオイ"],undefined);
+  assert.equal(originalSpeakers[gojiaoiStory]["ゴジアオイ"],"午时葵");
+  assert.equal(originalSpeakers[gojiaoiStory]["パープルチューリップ"],undefined);
+  assert.equal(originalSpeakers[hanamomoStory]["ハナモモ"],"花桃");
+  assert.equal(originalSpeakers[hanamomoStory]["ベロニカ"],"婆婆纳");
+  assert.equal(originalSpeakers[hanamomoStory]["モモ"],"桃");
+  assert.equal(originalSpeakers[hanamomoStory]["アネモネ"],undefined);
+  assert.equal(originalSpeakers[anemoneStory]["アネモネ"],"银莲花");
+  assert.equal(originalSpeakers[anemoneStory]["モモ"],undefined);
+  assert.equal(originalSpeakers[soramameStory]["ソラマメ"],"蚕豆");
+  assert.equal(originalSpeakers[soramameStory]["ハナモモ"],undefined);
+  assert.equal(originalSpeakers[stellaStory]["ステラ"],"百可花");
+  assert.equal(originalSpeakers[stellaStory]["ステラ　"],"百可花");
+  assert.equal(originalSpeakers[stellaStory]["ステラの声"],"百可花的声音");
+  assert.equal(originalSpeakers[stellaStory]["ユリ"],"百合");
+  assert.equal(originalSpeakers[stellaStory]["イヌショウマ"],undefined);
+  assert.equal(originalSpeakers[inushoumaStory]["イヌショウマ"],"犬升麻");
+  assert.equal(originalSpeakers[inushoumaStory]["ステラ"],undefined);
+  assert.equal(originalSpeakers[nerineStory]["ネリネ"],"娜丽花");
+  assert.equal(originalSpeakers[nerineStory]["害虫"],"害虫");
+  assert.equal(originalSpeakers[nerineStory]["ヘリオトロープ"],undefined);
+  assert.equal(originalSpeakers[heliotropeStory]["ヘリオトロープ"],"天芥菜");
+  assert.equal(originalSpeakers[heliotropeStory]["ネリネ"],undefined);
+  assert.equal(originalSpeakers[kukoStory]["クコ"],"枸杞");
+  assert.equal(originalSpeakers[kukoStory]["ヘナ"],"散沫花");
+  assert.equal(originalSpeakers[kukoStory]["トリトニア"],"观音兰");
+  assert.equal(originalSpeakers[kukoStory]["コオニタビラコ"],undefined);
+  assert.equal(originalSpeakers[koonitabirakoStory]["コオニタビラコ"],"稻槎菜");
+  assert.equal(originalSpeakers[koonitabirakoStory]["ナズナ"],"荠菜");
+  assert.equal(originalSpeakers[koonitabirakoStory]["ゴギョウ"],"鼠曲草");
+  assert.equal(originalSpeakers[koonitabirakoStory]["ヒメカイウ"],undefined);
+  assert.equal(originalSpeakers[himekaiuStory]["ヒメカイウ"],"水芋");
+  assert.equal(originalSpeakers[himekaiuStory]["ミズバショウ"],"水芭蕉");
+  assert.equal(originalSpeakers[himekaiuStory]["クコ"],undefined);
+  assert.equal(originalSpeakers[hennaStory]["ヘナ"],"散沫花");
+  assert.equal(originalSpeakers[hennaStory]["クコ"],undefined);
+  assert.equal(originalSpeakers[usagigokeStory]["ウサギゴケ"],"兔兔苔");
+  assert.equal(originalSpeakers[usagigokeStory]["レン"],undefined);
+  assert.equal(originalSpeakers[renStory]["レン"],"莲");
+  assert.equal(originalSpeakers[renStory]["ネムノキ"],undefined);
+  assert.equal(originalSpeakers[nemunokiStory]["ネムノキ"],"合欢");
+  assert.equal(originalSpeakers[nemunokiStory]["ヘナ"],undefined);
+  class MessageScript {
+    constructor(name) { this._data = Object.freeze({name, message:"正文中的ネリネ"}); }
+  }
+  class ChoiceScriptBase {
+    constructor() { this._choiceButtonList = [{_choiceText:{text:"选项",width:40,x:5}}]; }
+    start() {}
+  }
+  class EventScriptManager {
+    _answerScripts = [];
+    parse(csv,name) {
+      this._scripts = [new MessageScript(name),new ChoiceScriptBase()];
+      this._answerScripts.push(new MessageScript(name));
+      return csv;
+    }
+  }
+  class EventSceneMessageWindow {
+    _name = {};
+    _message = {};
+    startMessage(data) { this._name.text = data.name; this._message.text = data.message; }
+  }
+  class EventSceneLogMessage extends EventSceneMessageWindow {
+    setMessage(data) { this._name.text = data.name; this._message.text = data.message; }
+  }
+  ns.api.installStoryScripts({EventScriptManager,MessageScript,ChoiceScriptBase,EventSceneMessageWindow,EventSceneLogMessage});
+  const manager = new EventScriptManager();
+  const dialog = new EventSceneMessageWindow(), log = new EventSceneLogMessage();
+  const check = (data,expected,local) => {
+    dialog.startMessage(data);
+    log.setMessage(data);
+    for (const field of [dialog,log]) {
+      assert.equal(field._name.text,expected);
+      assert.equal(field._message.text,"正文中的ネリネ");
+      assert.equal(ns.getMeta(field._name).story,local);
+      assert.equal(ns.getMeta(field._message).story,local);
+    }
+  };
+  const play = (url,name,expected,local=true,csvString="csv") => {
+    manager._loader = {csvString,_url:"original",_urlLoader:{resources:{original:{xhr:{responseURL:url}}}}};
+    assert.equal(manager.parse("csv",name),"csv");
+    const [line,choice] = manager._scripts;
+    check(line._data,expected,local);
+    check(manager._answerScripts.at(-1)._data,expected,local);
+    choice.start();
+    assert.equal(ns.getMeta(choice._choiceButtonList[0]._choiceText).story,local);
+    return line._data;
+  };
+  const extension = "chrome-extension://test/locales/zh-CN/";
+  const characterUrl = extension+"character%20story/"+nerineNewYearQuest;
+  firstCatalog.storySpeakers = {...originalSpeakers,[nerineNewYearQuest]:{"ネリネ":"测试称呼"}};
+  try {
+    const first = play(characterUrl,"ネリネ","测试称呼");
+    const branch = manager._answerScripts.at(-1)._data;
+    play(extension+"main%20and%20event%20story/"+eventFile,"ネリネ","娜丽花");
+    check(first,"测试称呼",true);
+    check(branch,"测试称呼",true);
+    play(characterUrl,"ネリネ？","ネリネ？");
+    play(characterUrl,"娜丽花","娜丽花");
+    play(characterUrl,"","");
+    play(host+personalRoot+nerineNewYearQuest,"ネリネ","ネリネ",false);
+    play(characterUrl,"ネリネ","ネリネ",false,"other");
+    play(extension+"other/"+nerineNewYearQuest,"ネリネ","ネリネ",false);
+    firstCatalog.storySpeakers = {};
+    play(characterUrl,"ネリネ","ネリネ");
+    play(characterUrl,"娜丽花","娜丽花");
+  } finally {
+    firstCatalog.storySpeakers = originalSpeakers;
+  }
+}
 assert.equal(firstCatalog.voiceSubtitles, ns.state.voiceSubtitles);
 message("catalog",{ ...catalog, voiceSubtitles: {} });
 assert.equal(ns.state.catalog, firstCatalog);
@@ -999,7 +1602,85 @@ assert.equal(ns.api.getItemTranslation("チシャ「水着　セクシー」\n�
 assert.equal(ns.api.getItemTranslation("復刻チシャ「水着　セクシー」\nスキンパック"), "复刻莴苣「泳装　性感」\n皮肤礼包");
 assert.equal(ns.api.getItemTranslation("チシャ「水着　セクシー」スキンパック"), "莴苣「泳装　性感」皮肤礼包");
 assert.equal(ns.api.getItemTranslation("復刻チシャ「水着　セクシー」スキンパック"), "复刻莴苣「泳装　性感」皮肤礼包");
-assert.deepEqual([...geraniumProfiles].map(p => p.entries["リゼラメル"]).filter(Boolean), ["绯葵叠影", "绯葵叠影"]);
+assert.ok(geraniumProfiles.some(p => !p.skinNames && p.entries["リゼラメル"] === "绯葵叠影"));
+assert.equal(firstCatalog.character.entries["リゼラメル"], "绯葵叠影");
+{
+  // Assistant descriptions have separate plain and rich renderers, even when the strings match.
+  const assistants = [107277271, 109100, 108600, 108601, 108602, 108603, 108604, 108605,
+    108606, 108607, 108800, 108801, 108802, 108803];
+  const profiles = assistants.map(id => catalog.characters.find(p => p.masterCharacterIds.includes(id)));
+  assert.equal(new Set(profiles).size, assistants.length);
+  for (const p of profiles) {
+    assert.equal(p.patterns, undefined, p.displayName);
+    const label = "★6" + p.names[0] + "×2";
+    assert.equal(ns.api.transform(label), "★6 " + p.displayName + "×2");
+  }
+  for (const [source, expected] of [
+    ["騎士団では団長の秘書・補佐を任されている。団長を慕い、献身的にサポートしてくれる。",
+      "在骑士团担任团长的秘书与助理。仰慕团长，尽心尽力地为团长提供协助。"],
+    ["ナーエを育てた団長のもとに訪れ、補佐してくれる。\n戦闘には参加できない。",
+      "会来到养育自己的团长身边，协助团长。\n无法参加战斗。"],
+  ]) {
+    assert.equal(firstCatalog.character.entries[source], expected);
+    assert.equal(firstCatalog.richEntries.get(ns.api.abilityKey(source))?.[0], expected);
+    assert.equal(ns.api.transform(source), expected);
+    assert.equal(ns.api.translateRichText(source, undefined, true), expected);
+  }
+  const stella = folders.characters.json["stella.json"];
+  assert.equal(stella.patterns, undefined);
+  assert.equal(stella.keywords, undefined);
+  const sharedKeywords = folders.skills.json["ability-keywords.json"].keywords;
+  for (const word of ["回避", "無効化", "クリティカル", "ガッツ", "HP保護", "特殊回避", "最大HPに対して"]) {
+    assert.ok(sharedKeywords[word]?.length, word);
+    for (const alias of sharedKeywords[word]) assert.ok(firstCatalog.character.keywords[word].includes(alias), alias);
+  }
+  const skill = "キラッと輝きお星さま☆彡";
+  for (const gap of ["", " ", "　"]) for (const suffix of ["Lv", "Lv."]) for (const n of ["1", "５"]) {
+    assert.equal(ns.api.transform(skill + gap + suffix + gap + n), "闪闪发光的小星星☆彡 Lv." + n);
+  }
+  assert.equal(ns.api.transform("★6ステラ(4コマ劇場)×2"), "★6 百可花(4格剧场)×2");
+  assert.equal(ns.api.transform("☆６ ジュズダマ［新春］×2"), "☆６ 薏苡(新春)×2");
+  assert.equal(ns.api.transform("拘束解除・一陽来復の扇 Lv.５"), "解除束缚·一阳来复之扇 Lv.５");
+}
+{
+  const byId = id => catalog.characters.find(p => p.masterCharacterIds.includes(id));
+  const shared = "心の光を絶やさない。";
+  assert.equal(byId(144405).entries[shared], "不让心里的光熄灭。");
+  assert.equal(byId(144405001).entries[shared], undefined);
+  assert.equal(byId(144405001).entries["ステラ(4コマ劇場)"], "百可花(4格剧场)");
+  assert.equal(ns.api.transformDetailed(shared, false, true).output, "不让心里的光熄灭。");
+  const exclusive = byId(155511001).entries;
+  assert.equal(exclusive["高速回転ラディアカット"], "高速回旋·辉光斩");
+  const prevReadySkill = ns.state.entityReady;
+  ns.state.entityReady = true;
+  try {
+    for (const rate of ["5.4", "5.6"]) {
+      assert.equal(firstCatalog.character.entries[`敵単体に${rate}倍のダメージを与える`], undefined);
+      assert.equal(ns.api.transform(`敵単体に${rate}倍のダメージを与える`), `对敌方单体造成${rate}倍伤害`);
+      assert.equal(ns.api.translateBattleSkillDescription(`敵単体に${rate}倍のダメージを与える`), `对敌方单体造成${rate}倍伤害`);
+    }
+  } finally {
+    ns.state.entityReady = prevReadySkill;
+  }
+}
+// These dedicated skins use their own IDs in the skin table but share the original flower language.
+for (const [baseId, skinIds, source, expected] of [
+  [112807, [112807000], "魔力、成熟した魅力", "魔力、成熟的魅力"],
+  [140901, [140901001, 140901000], "内気、はにかみ", "内向、羞涩"],
+  [154301, [154301000, 154301002, 154301001], "自由な心、無言の愛、他", "自由的心、无言的爱等"],
+  [116003, [116003000], "好奇心、穏やかな生活、他", "好奇心、平静的生活等"],
+  [165601, [165601001], "誠実、過去を水に流す、他", "诚实、让往事随水流去等"],
+]) {
+  const base = catalog.characters.find(p => !p.skinNames && p.masterCharacterIds.includes(baseId));
+  assert.equal(base.entries[source], expected);
+  assert.equal(firstCatalog.character.entries[source], expected);
+  assert.equal(ns.api.transformDetailed(source, false, true).output, expected);
+  for (const id of skinIds) {
+    const skin = catalog.characters.find(p => p.skinNames && p.masterCharacterIds.includes(id));
+    assert.equal(skin.baseName, base.baseName);
+    assert.ok(!Object.hasOwn(skin.entries, source), skin.displayName);
+  }
+}
 assert.equal(ns.api.getItemTranslation("クロユリ(4コマ劇場)"), "黑百合(4格剧场)");
 assert.equal(ns.api.getItemTranslation("クロユリ　4コマ劇場スキン"), "黑百合　4格剧场皮肤");
 assert.equal(chishaProfiles.find(p => p.variant === "水着").entries["マーレヴィア・スラシア"], "沧海·逐浪斩");
@@ -1066,7 +1747,7 @@ assert.equal(ns.api.getItemTranslation("アルテミシア(クリスマス)の�
 for (const id of [125611000, 125612000]) {
   const skin = warunasubiProfiles.find(p => p.masterCharacterIds.includes(id));
   assert.equal(skin.loginBonusReview[0].association, "client-resolved-audio");
-  assert.deepEqual(skin.loginBonusVoiceEntries, warunasubiProfiles.find(p => p.masterCharacterIds.includes(125611)).loginBonusVoiceEntries);
+  assert.equal(skin.loginBonusVoiceRef, "c/125611/fkg_loginbonus");
 }
 assert.equal(ns.api.getItemTranslation("ビバーナムの技花"), "荚蒾的技花");
 assert.equal(ns.api.getItemTranslation("ビバーナムの装花"), "荚蒾的装花");
@@ -1082,7 +1763,7 @@ assert.equal(ns.api.getItemTranslation("クマツヅラ　4コマ劇場スキン
 assert.equal(ns.api.getItemTranslation("クマツヅラ「クリスマス　<br/>セクシー」スキンパック"), "马鞭草「圣诞　<br/>性感」皮肤礼包");
 assert.equal(ns.api.getItemTranslation("クマツヅラ「クリスマス　\nセクシー」スキンパック"), "马鞭草「圣诞　\n性感」皮肤礼包");
 assert.equal(ns.api.getItemTranslation("クマツヅラ「クリスマス　セクシー」スキンパック"), "马鞭草「圣诞　性感」皮肤礼包");
-for (const [ja, zh] of [["ゴデチア", "别春花"], ["コムギ(クリスマス)", "小麦(圣诞节)"], ["レインボーローズ", "彩虹玫瑰"], ["バイカソウ", "梅花草"], ["スキラ", "地中海蓝钟花"]]) {
+for (const [ja, zh] of [["ゴデチア", "别春花"], ["コムギ(クリスマス)", "小麦(圣诞节)"], ["レインボーローズ", "彩虹玫瑰"], ["バイカソウ", "梅花草"], ["スキラ", "绵枣儿"]]) {
   for (const suffix of ["技花", "装花"]) {
     assert.equal(catalog.ui.materialEntries[ja + "の" + suffix], zh + "的" + suffix);
     assert.equal(ns.api.getItemTranslation(ja + "の" + suffix), zh + "的" + suffix);
@@ -1126,7 +1807,7 @@ assert.equal(ns.api.getItemTranslation("バニーカクタス(4コマ劇場)"), 
 assert.equal(ns.api.getItemTranslation("ヒスイカズラ　4コマ劇場スキン"), "翡翠葛　4格剧场皮肤");
 assert.equal(ns.api.getItemTranslation("ネコヤナギ　4コマ劇場"), "细柱柳　4格剧场");
 assert.equal(ns.api.getItemTranslation("ポトス「バニー」スキン常設パック"), "绿萝「兔女郎」皮肤常驻礼包");
-assert.equal(ns.api.getItemTranslation("オーニソガラム(4コマ劇場)"), "白花虎眼万年青(4格剧场)");
+assert.equal(ns.api.getItemTranslation("オーニソガラム(4コマ劇場)"), "圣星花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("イオノプシジウム(4コマ劇場)"), "钻石花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("ゴデチア(4コマ劇場)"), "别春花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("グロリオサ　4コマ劇場"), "嘉兰　4格剧场");
@@ -1212,12 +1893,12 @@ assert.equal(ns.api.transform("天然キノコの指輪"), "野生蘑菇戒指")
 assert.equal(ns.api.transform("雪解と芽吹の指輪(深い森)"), "雪融萌芽戒指（深林）");
 assert.equal(ns.api.transform("ほっぺの絆創膏"), "贴在脸颊上的创可贴");
 assert.equal(ns.api.transform("[自身]100%の確率で迎撃4倍\n[自身]攻撃力上昇：10%"),
-  "［自身］有 100% 的概率发动 4 倍迎击。\n［自身］攻击力提升 10%。");
+  "[自身]以100%概率发动迎击:4倍\n[自身]攻击力提升:10%");
 assert.equal(ns.api.transform("[自身]ターン経過に応じ、攻撃力上昇:5%(10ターンで最大)"),
-  "［自身］攻击力每回合提升 5%，10 回合达到上限。");
+  "[自身]随回合经过，攻击力提升:5%(10回合达到上限)");
 assert.equal(ns.api.transform("舞い散る桜の指輪(深い森)"), "纷飞樱花戒指（深林）");
 assert.equal(ns.api.transform("[自身]100%の確率で迎撃5倍\n[自身]攻撃力上昇:30%"),
-  "［自身］有 100% 的概率发动 5 倍迎击。\n［自身］攻击力提升 30%。");
+  "[自身]以100%概率发动迎击:5倍\n[自身]攻击力提升:30%");
 assert.equal(ns.api.transform("   [自身]攻撃属性追加：雪原の力  攻:+1%  防:+1%\n[ウィンターローズ]の花騎士が装備したときのみ[雪原の力]が発動する\n"),
   "\u2002\u2002\u2002[自身]追加攻击属性：雪原之力  攻:+1%  防:+1%\n仅由[冬之蔷薇]的花骑士装备时发动[雪原之力]\n");
 assert.equal(ns.api.transform("[自身]攻撃属性追加：深い森の力\nリリィウッド所属の花騎士が装備した時、\nHP+0%  攻撃力+2%  防御力+3%\n"),
@@ -2148,10 +2829,25 @@ for (const [source,expected,size] of [
 delete ns.state.catalog.character.entries["テスト用の長い技名"];
 {
   class LoginBonusTaskFixture {
-    createTalkBalloon(source) { this._talkBalloon = { text: new PixiText(source) }; }
+    createTalkBalloon(source) {
+      this._talkBalloon ??= {
+        text: new PixiText(source),
+        set message(value) { this.text.text = value; },
+      };
+    }
+  }
+  class TalkBalloonMessageChangeTaskFixture {
+    constructor(balloon, message) { this._balloon = balloon; this._message = message; }
+    onInitialize() { this._balloon.message = this._message; }
   }
   const loginPrefs = { loginBonusCharacter: false };
-  ns.api.installConfirmationTextBounds({ util: { LocalSaveData: { Instance: loginPrefs } }, scenedata: { SceneLoginBonus: { NormalLoginBonusTask: LoginBonusTaskFixture } } });
+  ns.api.installConfirmationTextBounds({
+    util: { LocalSaveData: { Instance: loginPrefs } },
+    scenedata: { SceneLoginBonus: {
+      NormalLoginBonusTask: LoginBonusTaskFixture,
+      TalkBalloonMessageChangeTask: TalkBalloonMessageChangeTaskFixture,
+    } },
+  });
   // Actual normal-login response: kana and kanji differ from the audio transcript.
   const serifText = "お、なにやらプレゼントが用意されてますよ？\nそれもこれも団長さんがきっといいコだからですね～。\nって、あたしだって体張って頑張ってるんですから、\nもちろんあたしの分もありますよね？";
   const christmasLine = "哦，好像有人备了礼物呢。\n一定是因为团长是个乖孩子吧～\n等等，我也豁出去了，这么卖力，\n当然也有我的份吧？";
@@ -2163,30 +2859,65 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(loginTranslate(serifText.replaceAll("\n", "")), christmasLine);
   assert.equal(loginTranslate(serifText + "別の台詞です。"), serifText + "別の台詞です。");
   const variant = "ゲーム側の異なる表記です。";
-  function renderLogin(id, override = "", deputy = false, source = variant) {
+  function renderLogin(id, override = "", deputy = false, source = variant, skinId = id, serif = source) {
     loginPrefs.loginBonusCharacter = deputy;
     const fixture = new LoginBonusTaskFixture();
-    fixture._loginBonusCharacterData = { characterId: id, _data: { characterId: id, overrideLoginVoice: override, serifText: source } };
+    fixture._loginBonusCharacterData = { characterId: id, _data: { characterId: id, characterSkinId: skinId, overrideLoginVoice: override, serifText: serif } };
     fixture.createTalkBalloon(source);
-    return ns.getMeta(fixture._talkBalloon.text).scope.translate(source);
+    return ns.getMeta(fixture._talkBalloon.text)?.scope?.translate(source) ?? source;
   }
   const resources = new Map();
   const anemoneKeys = new Set();
-  for (const profile of ns.state.catalog.characters) {
+  const { characters: loginProfiles, loginVoices } = ns.state.catalog;
+  const reviewedBlessings = new Map();
+  for (const profile of loginProfiles) {
     const voices = Object.entries(profile.loginBonusVoiceEntries ?? {});
-    assert.ok(voices.filter(([key]) => key.startsWith("c/")).length <= 1);
-    for (const row of profile.loginBonusReview ?? []) {
-      if (!row.candidate || row.association === "client-resolved-audio") {
-        assert.ok(profile.loginBonusVoiceEntries?.[row.audioResource.replace(/\.mp3$/, "")], row.audioResource);
+    for (const source of Object.keys(profile.loginBonusEntries ?? {})) {
+      const id = profile.masterCharacterIds[0];
+      assert.equal(renderLogin(id, "", false, source, id, null), source, profile.displayName);
+    }
+    const ref = profile.loginBonusVoiceRef;
+    assert.ok(voices.filter(([key]) => key.startsWith("c/")).length + Number(ref !== undefined) <= 1);
+    if (ref !== undefined) {
+      assert.ok(profile.skinNames);
+      assert.match(ref, /^c\/[1-9]\d*\/fkg_loginbonus$/u);
+      const definitions = loginProfiles.filter(p => p.baseName === profile.baseName && p.loginBonusVoiceEntries?.[ref]);
+      const translations = new Set(definitions.map(p => p.loginBonusVoiceEntries[ref]));
+      assert.equal(translations.size, 1, ref);
+      const line = definitions[0].loginBonusVoiceEntries[ref];
+      assert.equal(loginVoices.get(profile.baseName)?.get(ref), line);
+      for (const id of profile.masterCharacterIds) {
+        assert.equal(renderLogin(id), line, String(id));
+        assert.equal(renderLogin(id, "fkg_loginbonus.mp3", true), line);
+        assert.equal(renderLogin(id, "event.mp3", true), variant);
       }
     }
+    for (const row of profile.loginBonusReview ?? []) {
+      if (row.association === "candidate-base-fallback") {
+        assert.equal(ref, undefined);
+        for (const id of profile.masterCharacterIds) assert.equal(renderLogin(id), variant);
+      }
+      if (!row.candidate || row.association === "client-resolved-audio") {
+        const key = row.audioResource.replace(/\.mp3$/, "");
+        assert.ok(profile.loginBonusVoiceEntries?.[key] || ref === key, key);
+      }
+      if (profile.skinNames && row.association === "assumed-base-fallback") assert.equal(ref, row.audioResource.replace(/\.mp3$/, ""));
+    }
     for (const [key, line] of voices) {
+      if (profile.skinNames) {
+        assert.ok(!loginProfiles.some(p => !p.skinNames && p.baseName === profile.baseName &&
+          p.loginBonusVoiceEntries?.[key] === line), `Duplicate skin login translation: ${profile.displayName} / ${key}`);
+      }
       const [kind, id, name] = key.split("/");
       assert.match(key, /^(?:c\/[1-9]\d*\/fkg_loginbonus|f\/[1-9]\d*\/fkg_\d{6}_loginbonus_forever)$/);
       if (kind === "f") assert.equal(name, "fkg_" + id.padStart(6, "0") + "_loginbonus_forever");
       assert.ok(line && line.split("\n").length <= 4);
-      assert.ok(Object.values(profile.loginBonusEntries ?? {}).includes(line) ||
-        profile.loginBonusReview?.some(row => row.audioResource === key && row.candidate?.zhCN === line), key);
+      const reviewed = Object.values(profile.loginBonusEntries ?? {}).includes(line) ||
+        profile.loginBonusReview?.some(row => row.audioResource === key && row.candidate?.zhCN === line);
+      if (kind === "f") {
+        const group = JSON.stringify([profile.baseName, key]);
+        reviewedBlessings.set(group, (reviewedBlessings.get(group) ?? 0) + Number(!!reviewed));
+      } else assert.ok(reviewed, key);
       if (resources.has(key)) assert.equal(resources.get(key), line, key);
       resources.set(key, line);
       if (profile.baseName === "アネモネ") anemoneKeys.add(key);
@@ -2196,7 +2927,120 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
       }
     }
   }
+  for (const [group, count] of reviewedBlessings) assert.equal(count, 1, group);
   assert.equal(anemoneKeys.size, 18);
+  assert.equal(loginProfiles.find(p => p.masterCharacterIds?.includes(160043000)).loginBonusVoiceRef, "c/160043/fkg_loginbonus");
+  for (const [skinId, person] of [[103501001,666],[142001001,104],[144405001,388],[112901000,168],[112901001,168],[160043000,439]]) {
+    const number = String(person).padStart(6, "0");
+    const key = `f/${person}/fkg_${number}_loginbonus_forever`;
+    const skin = loginProfiles.find(p => p.masterCharacterIds?.includes(skinId));
+    assert.equal(skin.loginBonusVoiceEntries?.[key], undefined);
+    assert.ok(resources.has(key));
+    assert.equal(renderLogin(skinId, `assets/voice/f/${number}/fkg_${number}_loginbonus_forever.mp3`, true), resources.get(key));
+  }
+  assert.equal(renderLogin(144427, "", false, variant, 144405001), resources.get("c/144427/fkg_loginbonus"));
+  for (const base of [150029,145101,103501,142001,144405,112901]) {
+    const id = base * 1000 + 1;
+    const skin = loginProfiles.find(p => p.masterCharacterIds.includes(id));
+    assert.equal(skin.loginBonusVoiceRef, `c/${base}/fkg_loginbonus`);
+    assert.equal(skin.loginBonusReview[0].association, "assumed-base-fallback");
+    assert.equal(skin.loginBonusEntries, undefined);
+  }
+  assert.equal(renderLogin(144427, "", false, variant, 999999999), resources.get("c/144427/fkg_loginbonus"));
+  assert.equal(renderLogin(999999999), variant);
+  assert.equal(renderLogin(0, "", false, variant, 144405001), variant);
+  assert.equal(renderLogin(999999999, "", false, variant, 144405001), variant);
+  assert.equal(renderLogin(144427, "", false, variant, 165601001), variant);
+  assert.equal(renderLogin(165601, "", false, variant, 165601001), resources.get("c/165601/fkg_loginbonus"));
+  assert.equal(renderLogin(144405, "", false, variant, 144427), resources.get("c/144405/fkg_loginbonus"));
+  const reused = new LoginBonusTaskFixture();
+  reused._loginBonusCharacterData = { characterId: 144427, serifText: variant };
+  reused.createTalkBalloon(variant);
+  const previousBalloon = reused._talkBalloon;
+  const previousTranslate = ns.getMeta(previousBalloon.text).scope.translate;
+  assert.equal(previousTranslate(variant), resources.get("c/144427/fkg_loginbonus"));
+  const nextWeekJa = "次回もお待ちしております";
+  const nextWeekZh = ns.state.catalog.ui.entries[nextWeekJa];
+  assert.ok(nextWeekZh && nextWeekZh !== nextWeekJa);
+  assert.equal(previousTranslate(nextWeekJa), nextWeekZh);
+  reused._loginBonusCharacterData = null;
+  reused.createTalkBalloon(variant);
+  assert.equal(ns.getMeta(previousBalloon.text).scope, undefined);
+  assert.equal(previousTranslate(variant), variant);
+  // Next-week stamp sheet switches the same balloon from character to navigator via TalkBalloonMessageChangeTask.
+  for (const [data, navJa, navZh] of [
+    [{ characterId: 144427, _data: { characterId: 144427, serifText: variant, overrideLoginVoice: "" } }, nextWeekJa, "下次也恭候您的到来"],
+    [{ characterId: 110043, _data: { characterId: 110043, serifText: serifText, overrideLoginVoice: "event.mp3" } }, "次回もお待ちしてます！", "下次也等您来哦！"],
+    [{ characterId: 999999999, _data: { characterId: 999999999, serifText: "", overrideLoginVoice: "" } }, "私は明日もここにいます。", "明天我也会在这里。"],
+  ]) {
+    loginPrefs.loginBonusCharacter = true;
+    const sheetTask = new LoginBonusTaskFixture();
+    sheetTask._loginBonusCharacterData = data;
+    sheetTask.createTalkBalloon(data._data.serifText || variant);
+    assert.ok(ns.getMeta(sheetTask._talkBalloon.text).scope);
+    const changeTask = new TalkBalloonMessageChangeTaskFixture(sheetTask._talkBalloon, navJa);
+    changeTask.onInitialize();
+    assert.equal(ns.getMeta(sheetTask._talkBalloon.text).scope, undefined);
+    assert.equal(sheetTask._talkBalloon.text.updateText(false), navZh);
+  }
+  // Navigator non-help scenes (1001-1004, 3001, 7001-7003) and speaker-consistency checks.
+  for (const [ja, zh] of [
+    ["きゅあ！　おまえ、よくきた。えらい、ほめる。\nげぼく、おくりもの。おまえ、またくる。\nみんな、まってる。こないの、だめ！",
+      "啾呀！你终于来了。很好，夸你。\n仆从送礼物。你还要再来。\n大家都在等。不来可不行！"],
+    ["団長様！おかえりなさい♪ 待ちくたびれてしまいましたよ！\nスコップちゃんが特別なプレゼントをお贈りします！\n毎日ログインしてくださいね♪",
+      "团长大人，欢迎回来♪ 小铲子都等不及啦！\n小铲子准备了特别礼物送给您！\n记得每天登录哦♪"],
+    ["全ミッション達成です！　さすがです、団長どの！\nお疲れさまでした！",
+      "所有任务都完成了！不愧是团长阁下！\n辛苦您了！"],
+    ["団長さん出勤チェック、ヨシ！\n……来るだけでも偉いですよ、本当に。優勝です。\n明日の分もありますから、ちゃんと来てくださいね？",
+      "团长出勤确认，好！\n……光是能来就很了不起了，真的。简直满分。\n明天还有一份，记得来啊？"],
+    ["ステラ団長様\n720日継続ログインボーナスです",
+      "ステラ团长大人\n这是连续登录 720 天的奖励"],
+    ["ステラご主人さま……！\n100日継続ログインボーナス、です……！",
+      "ステラ主人……！\n这是连续登录 100 天的奖励的哦……！"],
+    ["720日継続ログインボーナスみたいですね。",
+      "好像是连续登录 720 天的奖励呢。"],
+    ["おかえりなさい、団長さん。\nしばらくお見かけしなかったので、心配していました。\nジニアも喜びますし、よければ明日もいらしてくださいね。",
+      "欢迎回来，团长。\n好一阵子没见到您，我一直在担心呢。\n吉妮娅也会高兴的，方便的话明天也请过来吧。"],
+  ]) {
+    assert.equal(ns.api.transform(ja), zh);
+  }
+  assert.equal(ns.state.catalog.ui.navigationHelpEntries.get("そんなことを言われても困ります、ジニア。"), "你这么说，我也很为难呀，吉妮娅。");
+  assert.equal(ns.state.catalog.ui.navigationHelpEntries.get("討伐に出撃するマイセットを編成できるってさ！"), "据说可以编组讨伐出击用的预设队伍哦！");
+  assert.equal(ns.state.catalog.ui.navigationHelpEntries.get("討伐に出撃するマイセットを編成できる、です！"), "可以编组讨伐出击用的预设队伍的哦！");
+  loginPrefs.loginBonusCharacter = false;
+  for (const missing of [null, "", "　…"]) {
+    assert.equal(renderLogin(110043, "", false, serifText, 110043, missing), serifText);
+    assert.equal(renderLogin(125003, "125007", true, variant, 125003, missing), variant);
+  }
+  // Exercise invalid catalogs without changing the production fixtures.
+  const savedCatalog = ns.state.catalog;
+  const savedStatus = ns.state.storyRedirectStatus;
+  try {
+    const key = "c/1/fkg_loginbonus";
+    const skin = { baseName:"A", masterCharacterIds:[3], skinNames:{}, loginBonusVoiceRef:key };
+    ns.state.catalog = null;
+    message("catalog", { ui:{entries:{}}, characters:[
+      skin,
+      { baseName:"A", masterCharacterIds:[1], loginBonusVoiceEntries:{[key]:"甲"} },
+      { baseName:"A", masterCharacterIds:[2], loginBonusVoiceEntries:{[key]:"乙"} },
+      { baseName:"B", masterCharacterIds:[4], loginBonusVoiceEntries:{[key]:"丙"} },
+      { baseName:"B", masterCharacterIds:[6], loginBonusVoiceEntries:{"c/4/fkg_loginbonus":"丁"} },
+      { baseName:"A", masterCharacterIds:[5], loginBonusVoiceEntries:{"f/5/fkg_000005_loginbonus_forever":"祝福"} },
+    ] });
+    assert.equal(renderLogin(3), variant); // conflicting definitions
+    assert.equal(renderLogin(3, "1", true), variant);
+    assert.equal(renderLogin(4, "1", true), "丙");
+    for (const ref of ["c/4/fkg_loginbonus", "c/999/fkg_loginbonus", "f/5/fkg_000005_loginbonus_forever"]) {
+      skin.loginBonusVoiceRef = ref;
+      assert.equal(renderLogin(3), variant);
+    }
+    skin.loginBonusEntries = { [variant]:"原文匹配" };
+    assert.equal(renderLogin(3), variant);
+    assert.equal(renderLogin(3, "event.mp3", true), variant);
+  } finally {
+    ns.state.catalog = savedCatalog;
+    ns.state.storyRedirectStatus = savedStatus;
+  }
   assert.ok(anemoneKeys.has("f/79/fkg_000079_loginbonus_forever"));
   const forever = "assets/voice/f/000205/fkg_000205_loginbonus_forever.mp3?1.609.0";
   assert.equal(renderLogin(110043, "", false, serifText.replace("なにやら", "何やら").replace("いいコ", "いい子")), christmasLine);
@@ -2232,19 +3076,21 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(renderLogin(143507, "143509", true), resources.get("c/143509/fkg_loginbonus"));
   assert.equal(renderLogin(143509, "142019", true), variant);
   loginPrefs.loginBonusCharacter = false;
-  for (const { masterCharacterIds, loginBonusReview, loginBonusEntries } of worldFlowerProfiles) {
+  for (const { baseName, masterCharacterIds, loginBonusReview, loginBonusEntries, loginBonusVoiceRef } of worldFlowerProfiles) {
     assert.ok(loginBonusReview?.length);
     for (const row of loginBonusReview) {
       audioClips.add((row.batch ?? "world-flower") + ":" + row.clip);
+      const key = row.audioResource.replace(/\.mp3$/, "");
+      const owner = loginBonusVoiceRef && loginProfiles.find(p => p.baseName === baseName && p.loginBonusVoiceEntries?.[key]);
       const [source, expected] = row.candidate ? [row.candidate.ja, row.candidate.zhCN] :
-        Object.entries(loginBonusEntries ?? {})[0] ?? [];
+        Object.entries(owner?.loginBonusEntries ?? loginBonusEntries ?? {}).find(([, line]) => line === resources.get(key)) ?? [];
       assert.ok(source && expected && expected.split("\n").length <= 4);
       if (row.candidate) assert.equal(loginBonusEntries,undefined);
       for (const id of row.characterOrSkinIds) {
         assert.ok(masterCharacterIds.includes(id) && !reviewedIds.has(id));
         reviewedIds.add(id);
         const task = new LoginBonusTaskFixture();
-        task._loginBonusCharacterData = { characterId: 1, _data: { characterSkinId: id } };
+        task._loginBonusCharacterData = { characterId: id, _data: { characterSkinId: id, serifText: source } };
         task.createTalkBalloon(source);
         const { translate } = ns.getMeta(task._talkBalloon.text).scope;
         const repunctuated = source.replaceAll("。","。\n");
@@ -2260,16 +3106,31 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(active,38);
   assert.equal(pending,7);
 }
+const sharedAbilities = parse(catalogRoot+"skills/ability-shared.json").sharedAbilities;
 const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
-const [thresholdSource,threshold] = originalJuzudama.abilities.find(([key]) => key.includes("30%未満"));
-assert.equal(threshold,"[【5人】] 队伍成员因敌方攻击而使HP未满【30%】时，立即恢复【100%】HP（每场战斗【3次】）。");
+const [thresholdSource,threshold] = [...(originalJuzudama.abilities ?? []), ...sharedAbilities].find(([key]) => key.includes("30%未満を満たした直後、パーティメンバーのHPを100%回復"));
+assert.equal(threshold,"[5人]队伍成员因敌方攻击而使HP未满30%时，立即回复100%HP(战斗中3次)");
 assert.equal(ns.state.catalog.richEntries.get(ns.api.abilityKey(thresholdSource))[0],threshold);
 assert.equal(ns.api.numbers(thresholdSource),ns.api.numbers(threshold));
 const hpTitle = "HPが低いほど";
 assert.equal(new PixiText(hpTitle).updateText(false),"HP越低");
+{
+  const note = "※以下の効果が発動";
+  const translated = "※发动以下效果";
+  for (const [source, expected] of [
+    [note, translated],
+    ["夢が叶い、成就した願い\n" + note, "梦想实现，心愿成真\n" + translated],
+    ["世界花ザフラ・アルアマルの化身の加護\n" + note, "世界花扎夫拉·阿马尔化身的加护\n" + translated],
+  ]) {
+    assert.equal(firstCatalog.character.entries[source], expected);
+    assert.equal(ns.api.transform(source), expected);
+    assert.equal(new PixiText(source).updateText(false), expected);
+    assert.equal(new MultiStyleText(source, { default: textStyle() }).updateText(false), expected);
+  }
+}
 for (const [source,localized] of [
-  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」に応じて上限が変動する","当前HP越低，效果越强。\n※该能力的上限会随溢出回复率变化。"],
-  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」の影響を受けない","当前HP越低，效果越强。\n※该能力不受溢出回复率影响。"],
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」に応じて上限が変動する","当前HP越低，效果越强\n※该能力的上限会随溢出回复率变化"],
+  ["現在HPが低いほど効果が上昇する\n※このアビリティは「余剰回復率」の影響を受けない","当前HP越低，效果越强\n※该能力不受溢出回复率影响"],
 ]) {
   assert.equal(ns.api.transform(source),localized);
   for (const text of [source,source.replace("\n","<br>")]) {
@@ -2355,10 +3216,10 @@ ns.api.installBattleSkillText(partyGame);
 const fmSource="※アビリティによって追加された属性は対象外";
 const equipmentSource="スキルダメージ上昇:35%";
 for (const [type,source,copy] of [
-  [PartyCharacterAbility,"[5人][【参戦】]自身の【HPが低いほど】【スキルダメージ】上昇:最大60%","[5人][参战] 自身HP越低，技能伤害提升越多，最多提升60%。"],
-  [PartyEquipmentAbility,equipmentSource,"技能伤害提升 35%"],
-  [PartyFlowerMemoryAbility,fmSource,"※能力附加的属性不计。"],
-  [PartyFlowerMemoryAbility,"※3体なら4%、2体なら8%、1体なら12%上昇","※3 个敌人时提升 4%，2 个时提升 8%，1 个时提升 12%。"],
+  [PartyCharacterAbility,"[5人][【参戦】]自身の【HPが低いほど】【スキルダメージ】上昇:最大60%","[5人][参战]自身HP越低，技能伤害提升越多，最高提升60%"],
+  [PartyEquipmentAbility,equipmentSource,"技能伤害提升:35%"],
+  [PartyFlowerMemoryAbility,fmSource,"※通过能力追加的属性不计"],
+  [PartyFlowerMemoryAbility,"※3体なら4%、2体なら8%、1体なら12%上昇","※3名敌人时提升4%，2名时提升8%，1名时提升12%"],
 ]) {
   const row=new type();
   row.source=source;
@@ -2401,7 +3262,7 @@ assert.equal(nativePartyWraps,2);
 const setPopup=new EquipSetEffectPopup2v2(equipmentSource);
 setPopup.spriteSheetComplete();
 const setLabel=setPopup._frame.children[0].multiStyleText;
-assert.equal(ns.api.stripTags(setLabel.updateText(false)),"技能伤害提升 35%");
+assert.equal(ns.api.stripTags(setLabel.updateText(false)),"技能伤害提升:35%");
 assert.equal(setLabel.drawnFont,ns.api.chineseFont);
 assert.equal(setLabel.textStyles.default.fontFamily,ns.api.chineseFont);
 assert.equal(setLabel.textStyles.setEffect.fill,"#00FF00");
@@ -2411,7 +3272,7 @@ const powerSetPopup=new EquipSetEffectPopup2v2("　　HPを維持可能:最大HP
   {default:textStyle(),id93:{fill:"#00b0f0"},other:{fill:"#00FF00"}});
 powerSetPopup.spriteSheetComplete();
 const powerSetLabel=powerSetPopup._frame.children[0].multiStyleText;
-assert.equal(powerSetLabel.updateText(false),"　　<id93>HP维持上限</id93>为最大 HP 的 <other>300%</other>");
+assert.equal(powerSetLabel.updateText(false),"　　<id93>HP维持上限</id93>:最大HP的<other>300%</other>");
 assert.equal(powerSetLabel.textStyles.default.fontFamily,ns.api.chineseFont);
 assert.equal(powerSetLabel.textStyles.id93.fill,"#00b0f0");
 assert.equal(powerSetLabel.textStyles.other.fill,"#00FF00");
@@ -3399,7 +4260,7 @@ ns.state.gachaTextMode=gachaMode;
   }
   ns.api.installBattleText({scenedata:{SceneBattle:{StatusBattleDialogItem:BattleStatRow}}, scenes:{SceneDialogAbilityList:StageAbilityList}});
   const record=new BattleStatRow().addAbilityText({},1,true,2,"HP50%以上の敵へのダメージ","+","% (付与属性を含まない)",null,"斬属性");
-  assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5%（不含赋予属性）/u);
+  assert.match(record.text,/斩属性.*对 HP 50% 及以上的敌人造成的伤害.*12\.5% \(不含赋予属性\)/u);
   assert.equal(record.styles.default.fontFamily,ns.api.chineseFont);
   assert(record.text.startsWith("<battleIndent>   </battleIndent>"));
   assert.equal(record.styles.battleIndent.fontFamily,"migmix1M");
@@ -3415,7 +4276,7 @@ ns.state.gachaTextMode=gachaMode;
 }
 
 
-assert.equal(ns.api.transform("討伐をあきらめてダンジョン選択画面に戻りますか？\nスタミナは消費しませんが\n報酬を獲得することもできません\n\n※オート出撃は中断されます"),"要放弃讨伐并返回副本选择界面吗？\n本次不消耗体力，也无法获得奖励。\n\n※自动出击将中断。");
+assert.equal(ns.api.transform("討伐をあきらめてダンジョン選択画面に戻りますか？\nスタミナは消費しませんが\n報酬を獲得することもできません\n\n※オート出撃は中断されます"),"要放弃讨伐并返回副本选择界面吗？\n本次不消耗体力，也无法获得奖励\n\n※自动出击将中断");
 assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダンジョン選択画面にもどります。\nスタミナは消費しませんが、報酬を獲得することもできません。\n\n単体退却で、現在戦闘中の部隊のみ退却し、次の部隊で討伐を継続します。"),"全队撤退会结束讨伐并返回副本选择页。\n此次不消耗体力，也无法获得奖励。\n\n单队撤退只撤回当前队伍，下一队将继续讨伐。");
 {
   const fields={
@@ -3442,6 +4303,52 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   assert.deepEqual([fields.UserStaminaNum.text,fields.UsedStaminaNum.text],["123","117"]);
 }
 
+
+{
+  const wrap = (text, width) => text.match(new RegExp(`.{1,${width}}`, "gu")).join("\n");
+  class BonusMissionCharacter {
+    ONE_PER_LINE_WORDS_COUNT = 18;
+    onDownloadImageSprite(line) {
+      this._message = new PixiText(wrap(line, this.ONE_PER_LINE_WORDS_COUNT));
+    }
+  }
+  ns.api.installBattleText({
+    scenedata: { SceneResult: { BonusMissionCharacter } },
+    util: { StringUtil: { SpecifyNumberOfCharactersNewLine: wrap } },
+  });
+  function checkDoor(voice, skin, speaker) {
+    const [ja, zh] = Object.entries(catalog.characters.find(profile =>
+      profile.masterCharacterIds?.includes(speaker)).bonusStageEntries)[0];
+    const balloon = new BonusMissionCharacter();
+    balloon._voiceCharacterId = voice;
+    balloon._masterCharacteSkinId = skin;
+    balloon.onDownloadImageSprite(ja);
+    const { translate } = ns.getMeta(balloon._message).scope;
+    const source = balloon._message.text;
+    assert.equal(translate(source), wrap(zh, balloon.ONE_PER_LINE_WORDS_COUNT), `door ${voice}/${skin}`);
+    assert.equal(translate(source + "！"), source + "！");
+  }
+  checkDoor(144427, 144405001, 144427); // June Bride wearing the shared four-panel skin
+  checkDoor(144405, 144405001, 144405);
+  checkDoor(144405, 144427, 144427);
+  checkDoor(144421, 144417, 144417);
+  checkDoor(132901, 132901001, 132901001); // Anemone's maid skin has its own line
+  checkDoor(144427, 999999999, 144427);
+  checkDoor(144427, 144427, 144427);
+  checkDoor(169609, 169601001, 169601001);
+  checkDoor(148601, 158601000, 158601000);
+  checkDoor(148601, 158602000, 158602000);
+  checkDoor(169701, 169703000, 169703); // Lotus skin bound to June Bride
+  for (const id of sharedDoorSkinIds) {
+    const skin = catalog.characters.find(p => p.masterCharacterIds?.includes(id));
+    assert.ok(skin?.skinNames && !skin.bonusStageEntries, `shared door skin ${id}`);
+    const wearers = catalog.characters.filter(p => !p.skinNames && p.baseName === skin.baseName);
+    assert.ok(wearers.length, skin.displayName);
+    for (const wearer of wearers) {
+      for (const voice of wearer.masterCharacterIds) checkDoor(voice, id, voice);
+    }
+  }
+}
 
 {
   class BossStatus {
@@ -3555,6 +4462,9 @@ const presentSamples = [
   ["11月27日 臨時メンテナンスのお詫び", "11月27日临时维护补偿"],
   ["デイリーミッション達成報酬", "每日任务奖励"],
   ["ウィークリーミッション 報酬", "每周任务奖励"],
+  ["クコのキャラクエスト達成報酬", "枸杞的角色任务达成奖励"],
+  ["クコ(イースター)のキャラクエスト達成報酬", "枸杞(复活节)的角色任务达成奖励"],
+  ["未収録キャラのキャラクエスト達成報酬", "未収録キャラのキャラクエスト達成報酬"],
   ["  <font color='#ffaabb'>ログインボーナス694日目</font>", "  <font color='#ffaabb'>ログインボーナス694日目</font>"],
   ["このログインボーナスのお知らせ", "このログインボーナスのお知らせ"],
 ];
@@ -3567,10 +4477,11 @@ for (const profile of newYearProfiles) {
   const name = profile.names[0];
   assert.equal(ns.api.transform(name), profile.displayName);
   assert.equal(ns.api.transform("★6" + name), "★6" + profile.displayName);
-  for (const [source, target] of profile.abilities) {
+  const keywordKeys = Object.keys(firstCatalog.character.keywords);
+  for (const [source, target] of profile.abilities ?? []) {
     const styles = {};
     const html = source.replace(/【([^】]+)】/gu, (_, keyword) => {
-      const index = Object.keys(profile.keywords).indexOf(keyword);
+      const index = keywordKeys.indexOf(keyword);
       assert.ok(index >= 0, keyword);
       const tag = "id" + index;
       styles[tag] = {};
@@ -3612,6 +4523,14 @@ const stageCases = [
   ["LV??　カラクリメガロマックス", "LV??　机关巨无霸"],
   ["緊急任務　ゆったりゆっくり年越しの湯", "紧急任务　悠闲自在的跨年温泉"],
   ["仕事納まらず！？", "年底还收不了工！？"],
+  ["第三話　ひつような、かくご", "第三话　必要的觉悟"],
+  ["スタミナ0キャンペーン中！　2/1メンテまで", "体力消耗为 0！截至 2 月 1 日维护前"],
+  ["一話　ふしぎな、てがみ【前編】", "第一话　神秘的来信【前篇】"],
+  ["一話　ふしぎな、てがみ【後編】", "第一话　神秘的来信【后篇】"],
+  ["二話　どきどきの、めんせつ【前編】", "第二话　令人紧张的面试【前篇】"],
+  ["二話　どきどきの、めんせつ【後編】", "第二话　令人紧张的面试【后篇】"],
+  ["三話　ひつような、かくご【前編】", "第三话　必要的觉悟【前篇】"],
+  ["三話　ひつような、かくご【後編】", "第三话　必要的觉悟【后篇】"],
   ["いざ桃源郷！", "出发，去桃源乡！"],
   ["【お試しCQ1】プルメリア", "【试看CQ1】鸡蛋花"],
   ["【お試しCQ1】パンパスグラス", "【试看CQ1】蒲苇"],
@@ -3693,13 +4612,20 @@ for (const [name, description, title, condition] of [
   ["レイドボスと戦おう 4/5", "レイドボスと10回戦闘する", "挑战突袭首领 4/5", "与突袭首领战斗 10 次"],
   ["探索へ行こう 2/5", "探索を12回プレイする", "出发去探索 2/5", "进行 12 次探索"],
 ]) {
-  campaignMissionRow.createTitle({ name: `ミストレコラボ記念！${name}` });
+  campaignMissionRow.createTitle({ name });
   campaignMissionRow.createCondition({ description: `キャンペーン中に${description}` });
   const [titleField, conditionField] = campaignMissionRow._container.children.slice(-2);
-  assert.equal(titleField.updateText(false), `迷雾列车少女联动纪念！${title}`);
+  assert.equal(titleField.updateText(false), title);
   assert.equal(conditionField.updateText(false), `活动期间${condition}`);
 }
 for (const [name, description, title, condition] of [
+  ["いねむり姫の冒険　ひつような、かくご", "いねむり姫の冒険　三話　ひつような、かくごをクリアする", "瞌睡公主的冒险·必要的觉悟", "通关瞌睡公主的冒险第三话「必要的觉悟」"],
+  ["年末年始！1日1回限定討伐へ行こう", "キャンペーン中に討伐に5回出撃してクリアする", "年末年初！1 天限 1 次·出发讨伐", "活动期间完成 5 次讨伐"],
+  ["年末年始！1日1回限定レイドボスと戦おう", "キャンペーン中にレイドボスと2回戦闘する", "年末年初！1 天限 1 次·挑战突袭首领", "活动期间与突袭首领战斗 2 次"],
+  ["年末年始！1日1回限定探索へ行こう", "キャンペーン中に探索を3回プレイする", "年末年初！1 天限 1 次·进行探索", "活动期间进行 3 次探索"],
+  ["『いねむり姫の冒険』応援キャンペーン　その1", "いねむり姫の冒険　一話　ふしぎな、てがみをクリアする", "「瞌睡公主的冒险」应援活动·第1项", "通关瞌睡公主的冒险第一话「神秘的来信」"],
+  ["『いねむり姫の冒険』応援キャンペーン　その2", "いねむり姫の冒険　二話　どきどきの、めんせつをクリアする", "「瞌睡公主的冒险」应援活动·第2项", "通关瞌睡公主的冒险第二话「令人紧张的面试」"],
+  ["『いねむり姫の冒険』応援キャンペーン　その3", "いねむり姫の冒険　三話　ひつような、かくごをクリアする", "「瞌睡公主的冒险」应援活动·第3项", "通关瞌睡公主的冒险第三话「必要的觉悟」"],
   ["カケナガァシグモを捕獲", "「ゆったりゆっくり年越しの湯」に\n出現するボスを5体討伐", "捕获温泉卵蜘蛛", "讨伐「悠闲自在的跨年温泉」中的 5 只首领"],
   ["緊急共闘作戦　その1", "「ゆったりゆっくり年越しの湯」で\n出現するレイドボスと1回戦闘する", "紧急协同作战·第 1 项", "与「悠闲自在的跨年温泉」中的突袭首领交战 1 次"],
   ["緊急共闘作戦　その2", "「ゆったりゆっくり年越しの湯」で\n出現するレイドボスと3回戦闘する", "紧急协同作战·第 2 项", "与「悠闲自在的跨年温泉」中的突袭首领交战 3 次"],
@@ -3857,6 +4783,10 @@ for (const retired of [
   "「サンタは夜更かしがお好き」に出現するボスを5体討伐",
   "「サンタは夜更かしがお好き」ステージを3回クリアする",
   "「サンタは夜更かしがお好き」世界花の力EXステージを1回クリア",
+  "ミストレコラボ記念！討伐へ行こう 6/6",
+  "ミストレコラボ記念！レイドボスと戦おう 4/5",
+  "ミストレコラボ記念！探索へ行こう 2/5",
+  "プレゼントクバリモスを捕獲",
   "シハツクリサリスを捕獲",
   "「花の世界の向こうから」に出現するボスを5体討伐",
   "「花の世界の向こうから」で出現するレイドボスと3回戦闘する",
@@ -4387,6 +5317,20 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   hover.onMouseOverEvent({ currentTarget: { name: "360871" }, count: "1" });
   assert.equal(hover.itemPopup.content.text, "無言の愛の耳飾り  持有量:1\nキャラクターに装備できます");
 
+  // Present box title with quantity suffix: localized exclusive equipment translates,
+  // untranslated exclusive equipment & arbitrary non-item character words stay protected,
+  // and leveled flower memories translate cleanly.
+  ns.api.characterText.add("誠実なイースターの耳飾り");
+  try {
+    assert.equal(ns.api.transform("誠実なイースターの耳飾り x 1"), "真诚复活节的耳饰 x 1");
+    assert.equal(ns.api.transform("無言の愛の耳飾り x 1"), "無言の愛の耳飾り x 1");
+    assert.equal(ns.api.transform("ボク x 1"), "ボク x 1");
+    assert.equal(ns.api.transform("歌声は風に乗って(レベル50 解放段階4) x 1"), "歌声乘风而去（等级50 解放阶段4） x 1");
+    assert.equal(ns.api.transform("未収録メモリー(レベル50 解放段階4) x 1"), "未収録メモリー(レベル50 解放段階4) x 1");
+  } finally {
+    ns.api.characterText.delete("誠実なイースターの耳飾り");
+  }
+
   // Untranslated item also keeps its original name and shared description.
   hover.onMouseOverEvent({ currentTarget: { name: "999992" }, count: "2" });
   assert.equal(hover.itemPopup.content.text, "未収録アイテム  持有量:2\nキャラクターに装備できます");
@@ -4685,11 +5629,11 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(ns.api.transform("欲と渇望の指輪"), "欲望与渴求戒指");
   assert.equal(
     ns.api.transform("[自身]吸収付与:20%(1回のスキル発動で最大HPの半分まで回復可能)"),
-    "［自身］赋予 20% 吸收（1 次技能发动最多恢复最大 HP 的一半）"
+    "[自身]赋予吸收:20%(1次技能发动最多回复最大HP的一半)"
   );
   assert.equal(
     ns.api.transform("[5人]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)"),
-    "［5 人］赋予 25% 吸收（1 次技能发动最多恢复最大 HP 的一半）"
+    "[5人]赋予吸收:25%(1次技能发动最多回复最大HP的一半)"
   );
   // Evolution preview truncation restoration for wrapped descriptions & WFP-appended setAfterEquipment.
   {
@@ -4879,8 +5823,625 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(ns.api.translateBattleSkillField("DARTS・SHOOT", whaleSkillField), undefined);
   assert.equal(ns.api.translateWhaleText("DARTS・SHOOT"), "DARTS・SHOOT");
   assert.equal(ns.api.translateBattleSkillField("マンタ=レイ", { nativeName: true }), undefined);
+
+  // SkinChangeIconBase reparents textArea from _layouter to _base; ensure Nazuna's skinNames resolve
+  // and untranslated characters' skins stay verbatim instead of falling through to global entries.
+  const prevSkinReady = ns.state.skinReady;
+  const prevUntranslatedSkinIds = new Set(ns.api.untranslatedSkinIds);
+  const nazunaOwner = { MasterCharacterID: { value: 107277271 }, Nickname: "団長補佐ナズナ" };
+  const unknownOwner = { MasterCharacterID: { value: 999999991 }, Nickname: "未収録テスト花騎士" };
+  const mockCharMap = new Map([
+    [107277271, nazunaOwner],
+    [999999991, unknownOwner],
+  ]);
+  class MockSkinFrame {
+    constructor(ownerText, skinText, masterSkinData) {
+      this.masterSkinData = masterSkinData;
+      this._ownerField = new PixiText(ownerText);
+      this._skinField = new PixiText(skinText);
+      this._priceField = new PixiText("フラワーチケット×1");
+      this._layout = {
+        getText: (name) => ({ characterNameText: this._ownerField, skinNameText: this._skinField, itemNumText: this._priceField })[name] ?? null,
+        getChildByName: () => null,
+      };
+    }
+    onLoadCompleteLayout() {}
+  }
+  class MockSkinChangeIconBase {
+    constructor(skinId, masterSkinData) {
+      this._skinId = skinId;
+      this._masterSkinData = masterSkinData;
+      this._dressName = masterSkinData.dressName;
+      this._baseSprite = { width: 280 };
+      const children = new Map([["textArea", Object.assign(new PixiText(""), { name: "textArea" })]]);
+      const baseChildren = new Map();
+      this._base = {
+        addChild(child) {
+          children.delete(child.name);
+          baseChildren.set(child.name, child);
+        },
+        getChildByName: (name) => baseChildren.get(name) ?? null,
+      };
+      this._layouter = { getText: (name) => children.get(name) ?? null };
+      this._skinData = {
+        getSkinIds: () => [this._skinId],
+        getSkinCharaData: (id) => (id === this._skinId ? { masterSkinCharacterData: this._masterSkinData } : null),
+      };
+    }
+    onLayouterCompleteAndImageComplete() {
+      const field = this._layouter.getText("textArea");
+      field.text = this._dressName || "通常";
+      this._base.addChild(field);
+    }
+  }
+  const skinMockGame = {
+    consts: {
+      components: {
+        shop_skin_frame_big: { characterNameText: "characterNameText", skinNameText: "skinNameText", itemNumText: "itemNumText" },
+        skin_change_icon_base: { textArea: "textArea" },
+      },
+    },
+    scenedata: {
+      SkinFrame: MockSkinFrame,
+      SceneCharacterDetail: { SkinChangeIconBase: MockSkinChangeIconBase },
+    },
+    masterdata: {
+      MasterData: { Instance: { MasterCharacterList: { Get: (id) => mockCharMap.get(id) } } },
+    },
+  };
+  ns.api.installSkinShop(skinMockGame);
+  ns.state.skinReady = true;
+  ns.api.untranslatedSkinIds.add(999999001);
+  try {
+    for (const [dressName, expected] of [
+      ["ハロウィン2018", "万圣节2018"],
+      ["ハロウィン2019", "万圣节2019"],
+      ["ハロウィン", "万圣节"],
+    ]) {
+      const icon = new MockSkinChangeIconBase(107277271, { ID: 107277271, CharacterID: 107277271, dressName });
+      icon.onLayouterCompleteAndImageComplete();
+      assert.equal(icon._layouter.getText("textArea"), null);
+      assert.equal(icon._base.getChildByName("textArea").updateText(false), expected);
+    }
+    const untranslatedIcon = new MockSkinChangeIconBase(999999001, { ID: 999999001, CharacterID: 999999991, dressName: "ハロウィン" });
+    untranslatedIcon.onLayouterCompleteAndImageComplete();
+    assert.equal(untranslatedIcon._base.getChildByName("textArea").updateText(false), "ハロウィン");
+
+    const nazunaFrame = new MockSkinFrame("ナズナ", "ハロウィン2018", { ID: 107277271, CharacterID: 107277271, dressName: "ハロウィン2018" });
+    nazunaFrame.onLoadCompleteLayout();
+    assert.equal(nazunaFrame._ownerField.updateText(false), "荠菜");
+    assert.equal(nazunaFrame._skinField.updateText(false), "万圣节2018");
+  } finally {
+    ns.state.skinReady = prevSkinReady;
+    ns.api.untranslatedSkinIds.clear();
+    for (const id of prevUntranslatedSkinIds) ns.api.untranslatedSkinIds.add(id);
+  }
+
+  // Stage enemy names with Lv. prefix reuse insectBookName as fallback while keeping stageEnemy priority
+  // and preventing bare insect names from leaking into global transform().
+  assert.equal(Object.hasOwn(catalog.ui.scopedEntries.stageEnemy, "ヨワ虫"), false);
+  assert.equal(ns.api.translateStageEnemy("Lv.80 ヨワ虫"), `Lv.80 ${catalog.ui.scopedEntries.insectBookName["ヨワ虫"]}`);
+  assert.equal(ns.api.transform("Lv.80 ヨワ虫"), `Lv.80 ${catalog.ui.scopedEntries.insectBookName["ヨワ虫"]}`);
+  assert.equal(ns.api.translateStageEnemy("Lv.120 斬トウムシ"), "Lv.120 斩首瓢虫");
+  assert.equal(ns.api.translateStageEnemy("ヨワ虫"), "ヨワ虫");
+
+  // Phase 3: Unified entity resolvers, curation consistency, and dedicated localizedEquipmentNames.
+  {
+    const sameDetail = (actual, expected) => assert.deepEqual({ ...actual }, expected);
+    assert.equal(ns.api.resolveItemName("力の指輪"), "力量戒指");
+    sameDetail(ns.api.resolveItemNameDetailed("力の指輪"), {
+      text: "力量戒指", kind: "item", source: "materialEntries", matched: true,
+    });
+    assert.equal(ns.api.isCuratedMaterial("力の指輪"), true);
+    assert.equal(ns.api.isCuratedItemName("力の指輪"), true);
+    assert.equal(ns.api.isCuratedItemName("未収録のテストアイテム"), false);
+
+    // Untranslated skin text blocks resolveItemName / isCuratedItemName while getItemTranslation preserves verbatim text.
+    const blockedSkin = "テスト未収録スキン衣装";
+    ns.api.untranslatedSkinText.add(ns.api.skinTextKey(blockedSkin));
+    try {
+      assert.equal(ns.api.resolveItemName(blockedSkin), undefined);
+      sameDetail(ns.api.resolveItemNameDetailed(blockedSkin), {
+        text: blockedSkin, kind: "skin", source: "untranslatedSkinText", matched: false, blocked: true,
+      });
+      assert.equal(ns.api.isCuratedItemName(blockedSkin), false);
+      assert.equal(ns.api.getItemTranslation(blockedSkin), blockedSkin);
+    } finally {
+      ns.api.untranslatedSkinText.delete(ns.api.skinTextKey(blockedSkin));
+    }
+
+    // Character name resolver covers exactLabel, base, label+baseFallback, and entry modes.
+    sameDetail(ns.api.resolveCharacterNameDetailed("クコ(イースター)", { mode: "exactLabel" }), {
+      text: "枸杞(复活节)", kind: "character", source: "character.nameLabels", matched: true,
+    });
+    sameDetail(ns.api.resolveCharacterNameDetailed("クコ", { mode: "base" }), {
+      text: "枸杞", kind: "character", source: "character.baseNameLabels", matched: true,
+    });
+    assert.equal(ns.api.resolveCharacterName("クコ(イースター)", { baseFallback: true }), "枸杞(复活节)");
+
+    // Battle skill resolver handles whale skills, shared character skills, allowNone, and otherEntityText protection.
+    sameDetail(ns.api.resolveBattleSkillNameDetailed("フラワーカノン"), {
+      text: "花炮", kind: "battleSkill", source: "character.entries", matched: true,
+    });
+    sameDetail(ns.api.resolveBattleSkillNameDetailed("マンタ=レイ", { whale: true }), {
+      text: "蝠鲼射线", kind: "battleSkill", source: "ui.whaleEntries", matched: true,
+    });
+    sameDetail(ns.api.resolveBattleSkillNameDetailed("なし", { allowNone: true }), {
+      text: "无", kind: "battleSkill", source: "ui.entries", matched: true,
+    });
+    ns.api.otherEntityText.add("未収録キャラ専用スキル");
+    try {
+      assert.equal(ns.api.resolveBattleSkillName("未収録キャラ専用スキル"), undefined);
+    } finally {
+      ns.api.otherEntityText.delete("未収録キャラ専用スキル");
+    }
+
+    // Refresh masterdata with localized exclusive, untranslated exclusive, curated ordinary, and uncurated ordinary equipment.
+    const prevEntityReady = ns.state.entityReady;
+    const prevSkinReadyP3 = ns.state.skinReady;
+    const prevSnapshot = ns.state.masterSnapshot;
+    const prevOther = new Set(ns.api.otherEntityText);
+    const prevCharText = new Set(ns.api.characterText);
+    const prevCharNames = new Map(ns.api.characterNames);
+    const prevEquipNames = new Set(ns.api.localizedEquipmentNames);
+    const prevBattleDesc = new Set(ns.api.battleSkillDescriptions);
+    const prevExclSources = new Set(ns.api.exclusivePresentSources);
+    try {
+      const kukoEasterChar = {
+        MasterCharacterID: { value: 165613 },
+        MasterCharacterBookID: 65613,
+        Nickname: "クコ",
+        dressName: "イースター",
+        Rarity: 6,
+        ItemID: 0,
+        BattleSkillID: 0,
+        BattleSkillID2: 0,
+        BattleSkillID3: 0,
+        getDressNameAndRealityText: () => "★6クコ(イースター)",
+      };
+      const itemsList = [
+        { iMasterItemID: 900001, strName: "誠実なイースターの耳飾り", ItemCategoryID: 2, Description: "", MasterEquipDescription: "", MasterEquipExclusiveValue: [65613] },
+        { iMasterItemID: 900002, strName: "未収録専用装備_P3", ItemCategoryID: 2, Description: "", MasterEquipDescription: "", MasterEquipExclusiveValue: [999998] },
+        { iMasterItemID: 900003, strName: "力の指輪", ItemCategoryID: 2, Description: "", MasterEquipDescription: "", MasterEquipExclusiveValue: [Number.NaN] },
+        { iMasterItemID: 900004, strName: "未収録普通の指輪_P3", ItemCategoryID: 2, Description: "", MasterEquipDescription: "", MasterEquipExclusiveValue: [Number.NaN] },
+      ];
+      const itemMap = new Map(itemsList.map((row) => [row.iMasterItemID, row]));
+      const mockMaster = {
+        MasterCharacterList: { DataList: [kukoEasterChar], Get: (id) => (id === 165613 ? kukoEasterChar : undefined) },
+        MasterCharacterTextResourceList: { Get: () => undefined },
+        MasterBattleSkillDataList: { Get: () => undefined },
+        MasterItemList: { DataList: itemsList, Get: (id) => itemMap.get(id) },
+      };
+      const p3Game = {
+        net: { constant: { Common: { ITEM_CATEGORY_ID_CHARACTER: 1, ITEM_CATEGORY_ID_EQUIPMENT: 2 } } },
+        masterdata: { MasterData: { Instance: mockMaster } },
+      };
+      ns.state.masterSnapshot = undefined;
+      ns.api.refreshMasterData(p3Game);
+
+      assert.equal(ns.api.localizedEquipmentNames.has("誠実なイースターの耳飾り"), true);
+      assert.equal(ns.api.localizedEquipmentNames.has("力の指輪"), true);
+      assert.equal(ns.api.localizedEquipmentNames.has("未収録専用装備_P3"), false);
+      assert.equal(ns.api.localizedEquipmentNames.has("未収録普通の指輪_P3"), false);
+      assert.equal(ns.api.otherEntityText.has("未収録専用装備_P3"), true);
+      assert.equal(ns.api.otherEntityText.has("未収録普通の指輪_P3"), true);
+
+      sameDetail(ns.api.resolveEquipmentNameDetailed("誠実なイースターの耳飾り"), {
+        text: "真诚复活节的耳饰", kind: "equipment", source: "localizedEquipmentNames", matched: true,
+      });
+      sameDetail(ns.api.resolveEquipmentNameDetailed("力の指輪"), {
+        text: "力量戒指", kind: "equipment", source: "materialEntries", matched: true,
+      });
+      assert.equal(ns.api.resolveEquipmentName("未収録専用装備_P3"), undefined);
+      assert.equal(ns.api.resolveEquipmentName("未収録普通の指輪_P3"), undefined);
+
+      // Present box quantity strings and unified resolveEntityNameDetailed agree on localized vs untranslated equipment.
+      assert.equal(ns.api.transform("誠実なイースターの耳飾り x 1"), "真诚复活节的耳饰 x 1");
+      assert.equal(ns.api.transform("力の指輪 x 2"), "力量戒指 x 2");
+      assert.equal(ns.api.transform("未収録専用装備_P3 x 1"), "未収録専用装備_P3 x 1");
+      assert.equal(ns.api.resolveEntityName("誠実なイースターの耳飾り"), "真诚复活节的耳饰");
+      sameDetail(ns.api.resolveEntityNameDetailed("誠実なイースターの耳飾り"), {
+        text: "真诚复活节的耳饰", kind: "equipment", source: "localizedEquipmentNames", matched: true,
+      });
+      assert.equal(ns.api.resolveEntityName("未収録専用装備_P3"), undefined);
+      assert.equal(ns.api.resolveEntityName("閉じる"), undefined);
+      sameDetail(ns.api.resolveEntityNameDetailed("閉じる", { kinds: ["item", "ui"] }), {
+        text: "关闭", kind: "ui", source: "ui.entries", matched: true,
+      });
+    } finally {
+      ns.state.entityReady = prevEntityReady;
+      ns.state.skinReady = prevSkinReadyP3;
+      ns.state.masterSnapshot = prevSnapshot;
+      ns.api.otherEntityText.clear(); for (const v of prevOther) ns.api.otherEntityText.add(v);
+      ns.api.characterText.clear(); for (const v of prevCharText) ns.api.characterText.add(v);
+      ns.api.characterNames.clear(); for (const [k, v] of prevCharNames) ns.api.characterNames.set(k, v);
+      ns.api.localizedEquipmentNames.clear(); for (const v of prevEquipNames) ns.api.localizedEquipmentNames.add(v);
+      ns.api.battleSkillDescriptions.clear(); for (const v of prevBattleDesc) ns.api.battleSkillDescriptions.add(v);
+      ns.api.exclusivePresentSources.clear(); for (const v of prevExclSources) ns.api.exclusivePresentSources.add(v);
+    }
+  }
+
+  // Phase 4: Whitelisted equipment levels, whale intercept & exchange item templates, and character profile auto-expansion.
+  {
+    const sameDetail = (actual, expected) => assert.deepEqual({ ...actual }, expected);
+    // 1. Whitelisted equipment enhancement levels (+1..+10 only)
+    for (let lvl = 1; lvl <= 10; lvl++) {
+      assert.equal(ns.api.transform(`力の指輪+${lvl}`), `力量戒指+${lvl}`);
+      assert.equal(ns.api.isCuratedMaterial(`力の指輪+${lvl}`), true);
+      assert.equal(ns.api.isCuratedItemName(`力の指輪+${lvl}`), true);
+    }
+    assert.equal(ns.api.transform("戦姫の耳飾り＋１０"), "战姬耳饰+10");
+    assert.equal(ns.api.transform("力の指輪+5 x 2"), "力量戒指+5 x 2");
+    assert.equal(ns.api.transform("力の指輪+11"), "力の指輪+11");
+    assert.equal(ns.api.transform("力の指輪+0"), "力の指輪+0");
+    assert.equal(ns.api.transform("未収録の指輪+5"), "未収録の指輪+5");
+    assert.equal(ns.api.isCuratedItemName("力の指輪+11"), false);
+    assert.equal(ns.api.isCuratedItemName("未収録の指輪+5"), false);
+    sameDetail(ns.api.resolveEquipmentNameDetailed("力の指輪+5"), {
+      text: "力量戒指+5", kind: "equipment", source: "equipmentLevelBases", matched: true,
+    });
+
+    // 2. Whale intercept stage templates
+    assert.equal(ns.api.transform("クジラ艇　迎撃任務1"), "鲸鱼艇　迎击任务1");
+    assert.equal(ns.api.transform("クジラ艇　迎撃任務44"), "鲸鱼艇　迎击任务44");
+    assert.equal(ns.api.transform("44-1　迎撃任務44"), "44-1　迎击任务44");
+    assert.equal(ns.api.transform("44-極限　迎撃任務44"), "44-极限　迎击任务44");
+    assert.equal(ns.api.transform("クジラ艇　迎撃任務45"), "鲸鱼艇　迎击任务45");
+
+    // 3. Exchange itemPatterns (explicit ASCII vs curly apostrophe preservation + curation parity)
+    assert.equal(ns.api.transform("★5花騎士の封印石'15"), "★5 花骑士封印石'15");
+    assert.equal(ns.api.transform("★5花騎士の封印石’22"), "★5 花骑士封印石’22");
+    assert.equal(ns.api.isCuratedItemName("★5花騎士の封印石'15"), true);
+    assert.equal(ns.api.isCuratedMaterial("★5花騎士の封印石’22"), true);
+    sameDetail(ns.api.resolveItemNameDetailed("★5花騎士の封印石'15"), {
+      text: "★5 花骑士封印石'15", kind: "item", source: "itemPatterns", matched: true,
+    });
+    assert.equal(
+      ns.api.transform("交換所にて、2022年に「プレミアムガチャ」に追加された★5キャラクターを交換できます。"),
+      "可在交换所兑换 2022 年加入「高级扭蛋」的 ★5 角色。"
+    );
+    assert.equal(ns.api.transform("★6花騎士の封印石(8.5周年)"), "★6 花骑士封印石（8.5周年）");
+    assert.equal(ns.api.transform("スペシャル交換チケット(11.5周年)"), "特别兑换券（11.5周年）");
+    assert.equal(ns.api.transform("スペシャル交換チケット(秋'21)"), "特别兑换券（秋'21）");
+
+    // 4. Character profile auto-expansion (preserves bracket styles, rarity stars, explicit overrides, and skinNames guard)
+    const rawKukoEaster = parse(catalogRoot + "characters/kuko-easter.json");
+    assert.equal(rawKukoEaster.names, undefined);
+    assert.equal(rawKukoEaster.rarity, 6);
+    assert.equal(rawKukoEaster.entries["クコ(イースター)"], undefined);
+    const expandedKuko = firstCatalog.characters.find((p) => p.baseName === "クコ" && p.variant === "イースター");
+    assert.ok(expandedKuko.names.includes("クコ(イースター)"));
+    assert.equal(expandedKuko.entries["クコ(イースター)"], "枸杞(复活节)");
+    assert.equal(expandedKuko.entries["クコ（イースター）"], "枸杞（复活节）");
+    assert.equal(expandedKuko.entries["クコ[イースター]"], "枸杞[复活节]");
+    assert.equal(expandedKuko.entries["クコ［イースター］"], "枸杞［复活节］");
+    assert.equal(expandedKuko.entries["★6クコ（イースター）"], "★6枸杞（复活节）");
+    assert.equal(ns.api.transform("クコ（イースター）"), "枸杞（复活节）");
+    assert.equal(ns.api.transform("クコ［イースター］"), "枸杞［复活节］");
+    assert.equal(ns.api.transform("★6クコ[イースター]"), "★6枸杞[复活节]");
+
+    // Compound alternate skins with skinNames[variant] !== displayName parens keep explicit translations without clobbering.
+    assert.equal(ns.api.transform("エルダーフラワー(別バージョン)"), "接骨木花(其他版本)");
+    assert.equal(ns.api.transform("エルダーフラワー(クリスマス・別バージョン)"), "接骨木花(圣诞节·其他版本)");
+    assert.equal(ns.api.transform("チシャ(水着　セクシー)"), "莴苣(泳装　性感)");
+
+    // Explicit entries always override auto-derived entries in expandCharacterProfile,
+    // and repeated expansion is strictly idempotent.
+    const overrideProbe = ns.api.expandCharacterProfile({
+      baseName: "テスト花",
+      variant: "水着",
+      displayName: "测试花(泳装)",
+      rarity: 6,
+      entries: { "テスト花(水着)": "测试花(自定义)" },
+    });
+    assert.equal(overrideProbe.entries["テスト花(水着)"], "测试花(自定义)");
+    assert.equal(overrideProbe.entries["テスト花［水着］"], "测试花［泳装］");
+    assert.equal(overrideProbe.entries["★6テスト花（水着）"], "★6测试花（泳装）");
+    const beforeIdemNames = [...overrideProbe.names];
+    const beforeIdemEntries = { ...overrideProbe.entries };
+    ns.api.expandCharacterProfile(overrideProbe);
+    assert.deepEqual([...overrideProbe.names], beforeIdemNames);
+    assert.deepEqual({ ...overrideProbe.entries }, beforeIdemEntries);
+  }
+
+  // Phase 5 closure: pre-entityReady multiline skill anti-mix, visible & hidden node redraw on refreshMasterData,
+  // and uncollected-only vs shared battle skill protection.
+  {
+    const multilineSkill = "敵単体に2.2倍のダメージを与え、HPを吸収する\n※スキルの発動回数に応じて、指定のアビリティセットを呼び出す";
+    const multilineExpected = "对敌方单体造成2.2倍伤害，并吸收HP\n※根据技能发动次数，调用指定的能力组合";
+    const singleSkill = "敵単体に2.4倍のダメージを与える";
+    const singleExpected = "对敌方单体造成2.4倍伤害";
+    const uncollectedOnlySkill = "敵単体に9.9倍のダメージを与える";
+    const sharedSkill = "敵全体に1.6倍のダメージを与える";
+    const sharedExpected = "对敌方全体造成1.6倍伤害";
+
+    const prevEntityReady = ns.state.entityReady;
+    const prevSkinReadyP5 = ns.state.skinReady;
+    const prevSnapshot = ns.state.masterSnapshot;
+    const prevOther = new Set(ns.api.otherEntityText);
+    const prevCharText = new Set(ns.api.characterText);
+    const prevCharNames = new Map(ns.api.characterNames);
+    const prevEquipNames = new Set(ns.api.localizedEquipmentNames);
+    const prevBattleDesc = new Set(ns.api.battleSkillDescriptions);
+    const prevExclSources = new Set(ns.api.exclusivePresentSources);
+    const prevGameMain = context.root.GameMain;
+    try {
+      // 1. Pre-entityReady: both single-line and multiline standard battle skills remain pure verbatim Japanese (0 mixing).
+      ns.state.entityReady = false;
+      assert.equal(ns.api.transform(multilineSkill), multilineSkill);
+      assert.equal(ns.api.transform(singleSkill), singleSkill);
+
+      const visibleNode = new PixiText(multilineSkill);
+      visibleNode.visible = true;
+      const hiddenNode = new PixiText(singleSkill);
+      hiddenNode.visible = false;
+      assert.equal(visibleNode.updateText(false), multilineSkill);
+      assert.equal(hiddenNode.updateText(false), singleSkill);
+      visibleNode.dirty = false;
+      hiddenNode.dirty = false;
+
+      // 2. Trigger refreshMasterData with collected, uncollected-only, and shared battle skills.
+      context.root.GameMain = {
+        getSharedInstance: () => ({ _stage: { visible: true, children: [visibleNode, hiddenNode] } }),
+      };
+      const collectedChar = {
+        MasterCharacterID: { value: 165613 },
+        MasterCharacterBookID: 65613,
+        Nickname: "クコ",
+        dressName: "イースター",
+        Rarity: 6,
+        ItemID: 0,
+        BattleSkillID: 910001,
+        BattleSkillID2: 910002,
+        BattleSkillID3: 910003,
+        getDressNameAndRealityText: () => "★6クコ(イースター)",
+      };
+      const uncollectedChar = {
+        MasterCharacterID: { value: 999888 },
+        MasterCharacterBookID: 999888,
+        Nickname: "未収録テスト花騎士P5",
+        dressName: "",
+        Rarity: 6,
+        ItemID: 0,
+        BattleSkillID: 910004,
+        BattleSkillID2: 910003,
+        BattleSkillID3: 0,
+      };
+      const skillMap = new Map([
+        [910001, { strName: "テスト多行技", description: () => multilineSkill }],
+        [910002, { strName: "テスト単体技", description: () => singleSkill }],
+        [910003, { strName: "テスト共有技", description: () => sharedSkill }],
+        [910004, { strName: "未収録専用技", description: () => uncollectedOnlySkill }],
+      ]);
+      const mockMaster = {
+        MasterCharacterList: { DataList: [collectedChar, uncollectedChar], Get: (id) => (id === 165613 ? collectedChar : id === 999888 ? uncollectedChar : undefined) },
+        MasterCharacterTextResourceList: { Get: () => undefined },
+        MasterBattleSkillDataList: { Get: (id) => skillMap.get(id) },
+        MasterItemList: { DataList: [], Get: () => undefined },
+      };
+      ns.state.masterSnapshot = undefined;
+      ns.api.refreshMasterData({ masterdata: { MasterData: { Instance: mockMaster } } });
+      assert.equal(ns.state.entityReady, true);
+
+      // Visible node was invalidated by invalidateVisibleText(); hidden node stayed clean until shown.
+      assert.equal(visibleNode.dirty, true);
+      assert.equal(hiddenNode.dirty, false);
+      assert.equal(visibleNode.updateText(true), multilineExpected);
+
+      // Revealing the previously hidden node triggers revision mismatch -> dirty=true -> localized redraw!
+      hiddenNode.visible = true;
+      assert.equal(hiddenNode.updateText(true), singleExpected);
+      assert.equal(hiddenNode.dirty, true);
+
+      // Uncollected-only skill stays verbatim Japanese; shared collected+uncollected skill translates cleanly.
+      assert.equal(ns.api.transform(uncollectedOnlySkill), uncollectedOnlySkill);
+      assert.equal(ns.api.translateBattleSkillDescription(uncollectedOnlySkill), undefined);
+      assert.equal(ns.api.transform(sharedSkill), sharedExpected);
+      assert.equal(ns.api.translateBattleSkillDescription(sharedSkill), sharedExpected);
+    } finally {
+      context.root.GameMain = prevGameMain;
+      ns.state.entityReady = prevEntityReady;
+      ns.state.skinReady = prevSkinReadyP5;
+      ns.state.masterSnapshot = prevSnapshot;
+      ns.api.otherEntityText.clear(); for (const v of prevOther) ns.api.otherEntityText.add(v);
+      ns.api.characterText.clear(); for (const v of prevCharText) ns.api.characterText.add(v);
+      ns.api.characterNames.clear(); for (const [k, v] of prevCharNames) ns.api.characterNames.set(k, v);
+      ns.api.localizedEquipmentNames.clear(); for (const v of prevEquipNames) ns.api.localizedEquipmentNames.add(v);
+      ns.api.battleSkillDescriptions.clear(); for (const v of prevBattleDesc) ns.api.battleSkillDescriptions.add(v);
+      ns.api.exclusivePresentSources.clear(); for (const v of prevExclSources) ns.api.exclusivePresentSources.add(v);
+    }
+  }
+}
+
+// === D1-a / D1-b: Unified ability highlight span detection, per-line '-' guard, ambiguity & idempotency ===
+{
+  const stylesBoth = { default: textStyle(), id10: { fill: "#55CCFF" }, id11: { fill: "#FFAA00" }, other: { fill: "#00FF00" } };
+  const stylesNoOther = { default: textStyle(), id10: { fill: "#55CCFF" } };
+
+  // 1. Plain stat boost auto-highlights target & pct only when styles.other exists; raw contract unchanged
+  const statJa = "[2人][ボス戦闘時]攻撃力上昇:25%";
+  assert.equal(ns.api.translateRichText(statJa, undefined, true), "[2人][首领战时]攻击力提升:25%");
+  assert.equal(
+    ns.api.translateRichText("[<other>2人</other>][ボス戦闘時]攻撃力上昇:<other>25%</other>", stylesBoth, false),
+    "[<other>2人</other>][首领战时]攻击力提升:<other>25%</other>"
+  );
+  assert.equal(
+    ns.api.translateRichText(statJa, stylesNoOther, false),
+    "[2人][首领战时]攻击力提升:25%"
+  );
+
+  // 2. Per-line '-' skip: hyphen divider skips auto-coloring while sibling lines still auto-highlight
+  const multiRendered = ns.api.renderAbilityRichText(
+    "[5人]攻撃力上昇:25%\n------------<id10>黄金の力の種</id10>------------\n[自身]<id11>回避</id11>率上昇:55%",
+    "[5人]攻击力提升:25%\n------------【黄金之力种子】------------\n[自身]【回避】率提升:55%",
+    stylesBoth
+  );
+  assert.equal(
+    multiRendered,
+    "[<other>5人</other>]攻击力提升:<other>25%</other>\n------------<id10>黄金之力种子</id10>------------\n[<other>自身</other>]<id11>回避</id11>率提升:<other>55%</other>"
+  );
+
+  // 3. Range non-splitting, protected keywords, attribute contextual guard (no false positives)
+  const rangeOut = ns.api.renderAbilityRichText(
+    "[5人]スキル発動率:自身のスキルLvに応じ(1.28～1.36)倍",
+    "[5人]技能发动率根据自身技能等级变为1.28～1.36倍",
+    stylesBoth
+  );
+  assert.match(rangeOut, /<other>1\.28～1\.36倍<\/other>/u);
+  const attrOut = ns.api.renderAbilityRichText(
+    "[自身]テスト",
+    "[自身]按敌人数追加攻击属性:魔，可突破上限、施展魔法、打倒敌人、斩杀目标、突击前方",
+    stylesBoth
+  );
+  assert.equal(
+    attrOut,
+    "[<other>自身</other>]按<other>敌人数</other>追加攻击属性:<other>魔</other>，可突破上限、施展魔法、打倒敌人、斩杀目标、突击前方"
+  );
+
+  // 4. Shared-alias primary/secondary disambiguation & true-tie conservative fallback
+  const disambigOut = ns.api.renderAbilityRichText(
+    "[自身]<id10>回避</id10>と<id11>回避率</id11>",
+    "[自身]【回避】与【回避率】",
+    stylesBoth
+  );
+  assert.equal(disambigOut, "[<other>自身</other>]<id10>回避</id10>与<id11>回避率</id11>");
+  const stylesTieNoOther = { default: textStyle(), id10: { fill: "#55CCFF" }, id11: { fill: "#FFAA00" } };
+  const tieOut = ns.api.renderAbilityRichText(
+    "[自身]<id10>回避</id10>と<id11>回避</id11>",
+    "[自身]【回避】",
+    stylesTieNoOther
+  );
+  assert.equal(tieOut, "[自身]回避");
+
+  // 4b. Game-injected native <idN> keyword recovered even when ZH lacks manual 【】
+  const implicitKwOut = ns.api.renderAbilityRichText(
+    "[<other>自身</other>]<id10>与ダメージ上昇</id10>:<other>50%</other>",
+    "[自身]造成的伤害提升:50%",
+    stylesBoth
+  );
+  assert.equal(implicitKwOut, "[<other>自身</other>]<id10>造成的伤害提升</id10>:<other>50%</other>");
+
+  // 5. Party ability marked text inherits unified auto-highlighting & idempotency
+  const markedParty = ns.api.translatePartyAbilityText(statJa);
+  assert.equal(markedParty, "[【2人】][首领战时]攻击力提升:【25%】");
+  assert.equal(ns.api.renderAbilityMarkedText(statJa, markedParty), markedParty);
+  assert.equal(ns.api.translateRichText(multiRendered, stylesBoth, false), multiRendered);
+}
+
+// Batch 1 (E1 + E2 + E4): single-source keyword descriptions, finite scopedEntryGroups expansion,
+// enchant multi-parameter guard, and battle-status formatting integrity.
+{
+  const cat = ns.state.catalog;
+  // E1: keywordCharacterEntries & keywordDescriptions derive into ui.entries, character.entries, and richEntries (width 474).
+  assert.equal(cat.ui.entries["ガッツ"], "毅力");
+  assert.equal(cat.character.entries["ガッツ"], "毅力");
+  assert.equal(cat.ui.entries["HP保護"], "HP 保护");
+  assert.equal(cat.character.entries["HP保護"], "HP 保护");
+  const allScopeJa = "最大80%まで低下率が重複する";
+  assert.equal(cat.ui.entries[allScopeJa], "减伤幅度可叠加，最高80%");
+  assert.equal(cat.character.entries[allScopeJa], "减伤幅度可叠加，最高80%");
+  assert.deepEqual(Array.from(cat.richEntries.get(ns.api.abilityKey(allScopeJa))), ["减伤幅度可叠加，最高【80%】", 474]);
+  const uiRichOnlyJa = "このアビリティの発生中、アビリティなどで付与された攻撃属性追加の効果をうち消す";
+  assert.equal(cat.ui.entries[uiRichOnlyJa], "此能力生效期间，通过能力等方式追加的攻击属性失效");
+  assert.equal(Object.hasOwn(cat.character.entries, uiRichOnlyJa), false);
+  assert.deepEqual(Array.from(cat.richEntries.get(ns.api.abilityKey(uiRichOnlyJa))), ["此能力生效期间，通过能力等方式追加的攻击属性失效", 474]);
+
+  // E2: equipmentSetEffects finite expansion (16 groups -> 48 entries) & uncollected value protection.
+  const setEffects = cat.ui.scopedEntries.equipmentSetEffects;
+  assert.equal(Object.keys(setEffects).length, 48);
+  assert.equal(setEffects["攻撃力上昇:50%"], "攻击力提升:【50%】");
+  assert.equal(setEffects["確定ガッツ:3回"], "必定毅力:【3次】");
+  assert.equal(setEffects["HPを維持可能:最大HPの300%まで"], "HP维持上限:最大HP的【300%】");
+  assert.equal(Object.hasOwn(setEffects, "攻撃力上昇:999%"), false);
+
+  // E2: translateEnchantAbility compact style + multi-parameter mismatch guard.
+  assert.equal(ns.api.translateEnchantAbility("[5人][参戦]攻撃力上昇:20%"), "[5人][参战]攻击力提升:20%");
+  assert.equal(ns.api.translateEnchantAbility("[自身]HP保護追加:15%"), "[自身]追加HP 保护:15%");
+  assert.equal(ns.api.translateEnchantAbility("[自身]攻撃力上昇:10%と防御力上昇:20%"), undefined);
+
+  // E4: battle-status compact punctuation & placeholder/pipe integrity.
+  assert.equal(
+    cat.ui.scopedEntries.battleStatusDetail["枷が壊れ、魔力が解き放たれた姿。　最大スタック数：{maxStack}||・ターン開始時、自身の最大HPの5%(×{nowStack})を敵から吸収する|・攻撃力2000(×{nowStack})増加|・防御力1000(×{nowStack})減少"],
+    "枷锁破碎，魔力彻底释放。　最大层数：{maxStack}||・回合开始时，从敌方吸收相当于自身最大HP的5%(×{nowStack})|・攻击力提升2000(×{nowStack})|・防御力降低1000(×{nowStack})"
+  );
+  assert.equal(
+    cat.ui.scopedEntries.battleStatusTrigger["【愛のギフト-攻撃】：自身がスキル発動した時、【愛のギフト-回復】に変化する(ターン中1回)\n※それぞれの【愛のギフト】はスタック数を共有する\n※変化するたびスタック数＋1獲得する"],
+    "【爱的礼物-攻击】：自身发动技能时，转变为【爱的礼物-回复】(每回合1次)\n※所有【爱的礼物】共用层数，每次转变时层数+1"
+  );
+
+  // Batch 2 (E3 + E6): flower-memory finite expansion + ※ fragment derivation + uncollected guard + E6 render equivalence.
+  assert.equal(Object.keys(cat.flowerMemory.text).length, 1074);
+  assert.equal(
+    cat.flowerMemory.text["戦闘中、斬属性のパーティメンバーの攻撃力が30%上昇　※アビリティによって追加された属性は対象外"],
+    "战斗中，斩属性队伍成员的攻击力提升30%　※通过能力追加的属性不计"
+  );
+  assert.equal(
+    cat.flowerMemory.text["戦闘中、斬属性のパーティメンバーの攻撃力が30%上昇"],
+    "战斗中，斩属性队伍成员的攻击力提升30%"
+  );
+  assert.equal(
+    cat.flowerMemory.text["※アビリティによって追加された属性は対象外"],
+    "※通过能力追加的属性不计"
+  );
+  assert.equal(
+    Object.hasOwn(cat.flowerMemory.text, "戦闘中、斬属性のパーティメンバーの攻撃力が999%上昇　※アビリティによって追加された属性は対象外"),
+    false
+  );
+  assert.equal(
+    ns.api.translatePartyAbilityText("自身は100%の確率で2回まで戦闘不能にならずHP1で耐える"),
+    "自身有【100%】概率最多【2】次不陷入无法战斗状态，以【1】点HP存活"
+  );
+  // E6: cleaned ability without redundant manual 【】 still produces full auto-highlights in both rich & party renderers.
+  assert.equal(
+    ns.api.renderAbilityMarkedText(thresholdSource, threshold),
+    "[【5人】]队伍成员因敌方攻击而使HP未满【30%】时，立即回复【100%】HP(战斗中【3次】)"
+  );
+
+  // Batch 3 (E5 + E7): sharedAbilityGroups finite expansion + uncollected value protection + cross-domain alignment.
+  assert.equal(cat.richEntries.get(ns.api.abilityKey("[5人]攻撃力上昇:20%"))?.[0], "[5人]攻击力提升:20%");
+  assert.equal(cat.richEntries.get(ns.api.abilityKey("[自身]確定【ガッツ】:3回"))?.[0], "[自身]必定【毅力】:3次");
+  assert.equal(cat.richEntries.get(ns.api.abilityKey("[5人]攻撃力上昇:9999%")), undefined);
+  assert.equal(
+    cat.flowerMemory.text["[自身]100%の確率で迎撃3倍"],
+    cat.richEntries.get(ns.api.abilityKey("[自身]100%の確率で【迎撃】3倍"))?.[0]?.replace(/[【】]/gu, "")
+  );
+  assert.equal(
+    cat.flowerMemory.text["[自身]最大HPの200％までHPを維持可能"],
+    cat.richEntries.get(ns.api.abilityKey("[自身]最大HPの200%まで【HPを維持可能】"))?.[0]?.replace(/[【】]/gu, "")
+  );
+
+  // Closing P1/P2 fixes: normalized keyword index (space-containing keywords) + per-line native <idN> isolation.
+  assert.equal(cat.character.normalizedKeywords.size, 214);
+  assert.equal([...cat.character.normalizedKeywords.values()].filter((v) => v === undefined).length, 0);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("太陽の七賢人　ネムノキ")), ["太阳七贤人　合欢"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("太陽の七賢人ネムノキ")), ["太阳七贤人　合欢"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("常夏の力の種 I")), ["常夏之力种子 I"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("麻痺：エクスキュート・ワルツ")), ["麻痹：处刑圆舞曲"]);
+  const spaceKwStyles = { default: textStyle(), other: { fill: "#00FF00" }, id184: { fill: "#55CCFF" }, id185: { fill: "#55CCFF" }, id128: { fill: "#55CCFF" } };
+  assert.equal(
+    ns.api.translateRichText("--<id184>太陽の七賢人　ネムノキ</id184>変身中--(<id185>再変身不可</id185>)", spaceKwStyles, false),
+    "--<id184>太阳七贤人　合欢</id184>变身期间--(<id185>不可再次变身</id185>)"
+  );
+  assert.equal(
+    ns.api.translateRichText("・1人以上の時、<id128>常夏の力の種 I</id128>", spaceKwStyles, false),
+    "・<other>1人</other>以上时，<id128>常夏之力种子 I</id128>"
+  );
+  // Multi-line isolation: line 1 without <id10> must NEVER borrow <id10> from line 2 (including CRLF).
+  const isoStyles = { default: textStyle(), other: { fill: "#00FF00" }, id10: { fill: "#55CCFF" }, id134: { fill: "#55CCFF" } };
+  const isoJa = "[自身]アビリティ対象者の発動している全ての《スキルダメージ上昇》の効果を「<id134>それぞれ乗算</id134>」に変更する\n[自身]<id10>スキルダメージ</id10>上昇:50%";
+  const isoZh = "[自身]能力对象已发动的所有《【技能伤害】提升》效果改为【分别相乘】\n[自身]【技能伤害】提升:50%";
+  const isoOut = ns.api.renderAbilityRichText(isoJa, isoZh, isoStyles);
+  assert.equal(
+    isoOut,
+    "[<other>自身</other>]能力对象已发动的所有《<other>技能伤害</other>提升》效果改为<id134>分别相乘</id134>\n[<other>自身</other>]<id10>技能伤害</id10>提升:<other>50%</other>"
+  );
+  assert.equal(
+    ns.api.renderAbilityRichText(isoJa.replace("\n", "\r\n"), isoZh.replace("\n", "\r\n"), isoStyles),
+    isoOut
+  );
 }
 
 console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
 
+await import("./verify-story-speakers.mjs");
 await import("./verify-voice-subtitles.mjs");

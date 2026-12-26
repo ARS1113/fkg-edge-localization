@@ -144,15 +144,21 @@
       "battle-result:bonus-stage-dialogue", (original) => function (...args) {
         const result = original.apply(this, args);
         if (this._isNZN) return result;
-        const id = Number(this._masterCharacteSkinId || this._voiceCharacterId);
+        // Shared skins can use the wearer's version-specific line instead of their own.
+        const ids = new Set([Number(this._masterCharacteSkinId), Number(this._voiceCharacterId)]);
         const wrap = game.util?.StringUtil?.SpecifyNumberOfCharactersNewLine;
         const columns = this.ONE_PER_LINE_WORDS_COUNT;
         ns.api.markScopedText(this._message, (source) => {
-          const entries = ns.state.catalog?.characters.find(profile =>
-            profile.masterCharacterIds?.includes(id))?.bonusStageEntries;
-          if (!entries || !wrap || !(columns > 0)) return source;
-          for (const [ja, zh] of Object.entries(entries)) {
-            if (wrap(ja, columns) === source) return ja === zh ? source : wrap(zh, columns);
+          const profiles = ns.state.catalog?.characters;
+          if (!profiles || !wrap || !(columns > 0)) return source;
+          for (const id of ids) {
+            if (!(id > 0)) continue;
+            const entries = profiles.find(profile =>
+              profile.masterCharacterIds?.includes(id))?.bonusStageEntries;
+            if (!entries) continue;
+            for (const [ja, zh] of Object.entries(entries)) {
+              if (wrap(ja, columns) === source) return ja === zh ? source : wrap(zh, columns);
+            }
           }
           return source;
         });

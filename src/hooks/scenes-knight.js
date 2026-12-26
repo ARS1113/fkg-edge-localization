@@ -272,7 +272,7 @@
 
     // Keep the native keyword tag so its color and help link survive localization.
     for (const [, tag, keyword] of label.text.matchAll(/<(id\d+)>([^<>]+)<\/\1>/gu)) {
-      const aliases = ns.state.catalog.character.keywords?.[ns.api.abilityKey(keyword)] ?? [];
+      const aliases = ns.api.resolveKeywordAliases(keyword);
       const word = [keyword === "無効化" ? "无效化" : ns.api.transform(keyword), ...aliases]
         .find(candidate => candidate && translated.includes(candidate));
       if (word) translated = translated.replace(word, () => `<${tag}>${word}</${tag}>`);

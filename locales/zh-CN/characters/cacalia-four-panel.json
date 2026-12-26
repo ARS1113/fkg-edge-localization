@@ -1,0 +1,31 @@
+{
+  "baseName": "カカリア",
+  "variant": "4コマ劇場",
+  "displayName": "绒缨菊(4格剧场)",
+  "rarity": 5,
+  "masterCharacterIds": [
+    110811001
+  ],
+  "skinNames": {
+    "4コマ劇場": "4格剧场"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 3,
+      "characterOrSkinIds": [
+        110811001
+      ],
+      "audioResource": "c/110811/fkg_loginbonus",
+      "association": "assumed-base-fallback",
+      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡"
+    }
+  ],
+  "loginBonusVoiceRef": "c/110811/fkg_loginbonus",
+  "entries": {
+    "4コマ劇場": "4格剧场",
+    "(4コマ劇場)": "(4格剧场)",
+    "（4コマ劇場）": "（4格剧场）",
+    "[4コマ劇場]": "[4格剧场]",
+    "［4コマ劇場］": "［4格剧场］"
+  }
+}

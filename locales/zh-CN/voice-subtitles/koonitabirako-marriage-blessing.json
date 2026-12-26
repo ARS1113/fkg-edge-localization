@@ -1,0 +1,245 @@
+{
+  "characterVersion": "稻槎菜［永远的誓（祝福）］",
+  "voices": {
+    "f/422/fkg_000422_introduction001_forever": {
+      "ja": "団長と結婚したから、わたしは団長とず～っと一緒。……うん、なんか怖い。協調性ってそういうことじゃないと思う。何事も適度に。ちゃんと相談して、ふたりで一緒に考えていこうね。",
+      "zhCN": "既然和团长结婚了，我就要和团长一～直在一起。……嗯，听起来有点吓人。我觉得互相配合可不是这个意思。凡事都要有个度。以后有什么事，咱们都好好商量，两个人一起想办法吧。",
+      "source": "角色基础JSON（结婚台词）复用 + 原音核对"
+    },
+    "f/422/fkg_000422_battlestart001_forever": {
+      "ja": "団長が力をくれる。",
+      "zhCN": "团长给了我力量。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_battlestart001_forever.mp3"
+    },
+    "f/422/fkg_000422_battlestart002_forever": {
+      "ja": "期待に応える。",
+      "zhCN": "我会回应你的期待。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_battlestart002_forever.mp3"
+    },
+    "f/422/fkg_000422_ptselect001_forever": {
+      "ja": "任せてくれるの。嬉しい。ありがとう。",
+      "zhCN": "愿意交给我吗？好开心，谢谢你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_ptselect001_forever.mp3"
+    },
+    "f/422/fkg_000422_ptselect002_forever": {
+      "ja": "任務了解。体をほぐしておかなきゃ。",
+      "zhCN": "了解任务。得先把身体活动开才行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_ptselect002_forever.mp3"
+    },
+    "f/422/fkg_000422_equipchange001_forever": {
+      "ja": "単調を感じる。",
+      "zhCN": "能感受到团长呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_equipchange001_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk001_forever": {
+      "ja": "いろんなことをぬいぐるみに相談してきたけど結婚生活のことを相談するのは旦那さんだけ。一緒に考えていきたいってそう思うから。",
+      "zhCN": "以前不管什么事我都是找玩偶商量的，但婚姻生活的事，我只想和老公商量。因为我想和你一起去思考嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk001_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk002_forever": {
+      "ja": "お祝いしてくれるのはいいけど団長の欠点とか苦手なこととかそういうの教えてくれるのは少し困る。付き合いが1番長いから詳しいのはわかるけど団長のことだからなずなちゃんでも嫉妬しちゃうみたい。",
+      "zhCN": "能收到她的祝福是很好啦，但她告诉我团长的缺点和弱项什么的，让我有点困扰呢。我知道她和你相处最久，所以很了解你，但毕竟是关于团长的事，就算对象是小荠菜，我好像也会吃醋呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk002_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk003_forever": {
+      "ja": "団長も一緒にストレッチしよう。私が補助してあげる。背中にくっついて体重かけてググッてストレッチ。きっと気持ちいいと思うよ。",
+      "zhCN": "团长也一起来做拉伸运动吧。我来帮你辅助。贴在背上把体重压上去，使劲儿一拉。我想一定很舒服哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk003_forever.mp3"
+    },
+    "f/422/fkg_000422_mypageignore_forever": {
+      "ja": "お仕事はお休み。ならギュッてしてそしたら寂しくても我慢できるようになるから抱っこしてギュッていっぱいして欲しい。",
+      "zhCN": "工作休息了吗？那就紧紧抱我一下吧。这样的话，就算觉得寂寞我也能忍住了，所以想要你多抱抱我、紧紧抱住我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypageignore_forever.mp3"
+    },
+    "f/422/fkg_000422_loginbonus_forever": {
+      "ja": "そろそろこういうのが必要かなって思って、選んでみた。団長、合ってる？もし合ってたら、なでなで、してほしいな。",
+      "zhCN": "我想你差不多该用得上这个了，就挑了它。\n团长，我选对了吗？\n要是选对了……能不能摸摸我的头呀？",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "f/422/fkg_000422_generalvoice001_forever": {
+      "ja": "こういうの好き。大好き。",
+      "zhCN": "我喜欢这样。最喜欢了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_generalvoice001_forever.mp3"
+    },
+    "f/422/fkg_000422_generalvoice002_forever": {
+      "ja": "ストレッチで痛くしてあげる。",
+      "zhCN": "我用拉伸弄疼你哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_generalvoice002_forever.mp3"
+    },
+    "f/422/fkg_000422_generalvoice003_forever": {
+      "ja": "なんていうかすごく困る。",
+      "zhCN": "该怎么说呢……真让我困扰。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_generalvoice003_forever.mp3"
+    },
+    "f/422/fkg_000422_generalvoice004_forever": {
+      "ja": "この時間がずっと続けばいいのにな。",
+      "zhCN": "这段时光要是能一直持续下去就好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_generalvoice004_forever.mp3"
+    },
+    "f/422/fkg_000422_freegachaplay_forever": {
+      "ja": "新しい人が呼べるんだって。どんな人が来ても団長が合わせてあげてね。それが騎士団長のお務めだって思うから。",
+      "zhCN": "听说可以召唤新伙伴了呢。不管来的是什么样的人，团长都要配合好人家哦。因为我觉得那就是骑士团长的职责嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_freegachaplay_forever.mp3"
+    },
+    "f/422/fkg_000422_staminamax_forever": {
+      "ja": "スタミナが全回復完了。旦那さんが元気になってくれれば私も嬉しい。お世話しててよかったって思えるんだ。",
+      "zhCN": "体力已经全部恢复完毕了。只要老公变得精神满满，我也很开心。会觉得照顾你真是太好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_staminamax_forever.mp3"
+    },
+    "f/422/fkg_000422_bootmypagetalk001_forever": {
+      "ja": "寝る時も一緒で起きてる時も一緒。結婚してからずっと幸せ。団長選んでくれてありがとう。",
+      "zhCN": "睡觉的时候在一起，醒着的时候也在一起。结婚之后我一直都很幸福。团长，谢谢你选择了我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_bootmypagetalk001_forever.mp3"
+    },
+    "f/422/fkg_000422_bootmypagetalk002_forever": {
+      "ja": "今日のスケジュールはこんな感じ。どうかな。大変そうだったら調整する。遠慮しないで教えてね。",
+      "zhCN": "今天的日程安排大概是这样。觉得怎么样？如果感觉太辛苦的话我就调整一下。别客气，直接告诉我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_bootmypagetalk002_forever.mp3"
+    },
+    "f/422/fkg_000422_bootmypagetalk003_forever": {
+      "ja": "今日も旦那さんのサポート頑張る。して欲しいことがあったらなんでも言って。奥さんに遠慮なんていらないから。",
+      "zhCN": "今天我也会努力支援老公的。有什么想让我做的事，不管什么尽管说。不用对自己的太太客气嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_bootmypagetalk003_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk004_forever": {
+      "ja": "結婚生活は共同作業。大事なのは協調性。お互いに一方通行はよくない。私はそう思うけど団長はどうかな。",
+      "zhCN": "婚姻生活需要共同协作，重要的是互相配合。彼此之间光靠单方面是不行的。我是这么觉得的，团长怎么看呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk004_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk005_forever": {
+      "ja": "旦那さんは私がなずなちゃんみたいな格好したらどう思う。嬉しい。嬉しかったら着てみてもいいかもって思ってるよ。",
+      "zhCN": "老公，如果我打扮成小荠菜那样，你会怎么想？会开心吗？你要是开心的话，我觉得穿穿看也不错哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk005_forever.mp3"
+    },
+    "f/422/fkg_000422_mypagetalk006_forever": {
+      "ja": "胃に優しいお料理は元々好きだったけど結婚したから改めて勉強中。もちろん毎日お疲れの旦那さんのため楽しみにしててね。",
+      "zhCN": "我本来就喜欢养胃的菜肴，结婚后又在重新学习呢。当然是为了每天都辛苦劳累的老公，敬请期待哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_mypagetalk006_forever.mp3"
+    },
+    "f/422/fkg_000422_teien001_forever": {
+      "ja": "素敵なお庭団長と同じ。",
+      "zhCN": "真是个很棒的庭院，和团长一样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_teien001_forever.mp3"
+    },
+    "f/422/fkg_000422_teien002_forever": {
+      "ja": "団長様いつもお疲れ様です。なずなちゃんの真似。",
+      "zhCN": "「团长大人，平时辛苦您了。」……我是在模仿小荠菜呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_teien002_forever.mp3"
+    },
+    "f/422/fkg_000422_teien003_forever": {
+      "ja": "庭いじりしてると寂しいの。忘れられる。",
+      "zhCN": "打理庭院的时候，就能忘记寂寞了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_teien003_forever.mp3"
+    },
+    "f/422/fkg_000422_tanabata001_forever": {
+      "ja": "旦那さんとずっと仲良しでいられますように。私のお願いごと。もちろんお願いするだけじゃないよ。ちゃんと努力もする。お互いに頑張ろうね。",
+      "zhCN": "希望能一直和老公感情融洽。这就是我的愿望。当然，我可不会光许愿哦，也会好好努力的。我们一起加油吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_tanabata001_forever.mp3"
+    },
+    "f/422/fkg_000422_tanabata002_forever": {
+      "ja": "誰かと離ればなれになるのは寂しいけどだからって落ち込むだけっていうのはよくないよ。離れててもできることはあると思うんだ。",
+      "zhCN": "和谁分隔两地虽然很寂寞，但光是为此消沉也是不好的哦。我觉得就算分开了，也还是有能做到的事。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_tanabata002_forever.mp3"
+    },
+    "f/422/fkg_000422_summer001_forever": {
+      "ja": "バナナオーシャンに所属してたこともあるし暑いのには結構慣れてる。大事なのは無理をしないこと。つらかったら言ってね。スケジュールとか調整しておくから。",
+      "zhCN": "我以前也隶属于香蕉海洋，对炎热还是挺习惯的。重要的是不要勉强自己。要是觉得难受就告诉我哦，我会帮你把日程安排什么的调整好的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_summer001_forever.mp3"
+    },
+    "f/422/fkg_000422_summer002_forever": {
+      "ja": "暑いと汗が大変そうだよね。なずなちゃん。胸のとことかお腹の透明なのが肌に張り付いちゃったりとかどうすれば助けてあげられるのかな。団長はどう思う。",
+      "zhCN": "天一热，小荠菜出汗好像挺麻烦的呢。胸口和肚子那块透明的部分会粘在皮肤上什么的，该怎么帮她才好呢？团长怎么看？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_summer002_forever.mp3"
+    },
+    "f/422/fkg_000422_tsukimi001_forever": {
+      "ja": "団長と一緒。抱っこしてもらって一緒にお月見。こういうのすごく幸せ。結婚してから前よりも好きになった。愛してもらってるって伝わってくる。ありがとう団長。大好き。",
+      "zhCN": "和团长在一起。让你抱着一起赏月。像这样真的好幸福。结婚之后，我比以前更喜欢你了。能真切感受到你爱着我呢。谢谢你，团长。最喜欢你了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_tsukimi001_forever.mp3"
+    },
+    "f/422/fkg_000422_tsukimi002_forever": {
+      "ja": "団長お仕事残ってるの。そっか。なら私も手伝うよ。旦那さんを独りぼっちになんてしない。妻として寂しい思いなんてさせたくないの。",
+      "zhCN": "团长，工作还没做完吗？这样啊。那我也来帮忙吧。我才不会丢下老公一个人呢。身为妻子，我不想让你觉得孤单。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_tsukimi002_forever.mp3"
+    },
+    "f/422/fkg_000422_autumn001_forever": {
+      "ja": "今は忙しくて無理だけどいつかは2人きりで旅行に行って見たいな。私がいろんなところを案内してあげる。たくさんの騎士団に所属してたからそういうの詳しいの。楽しみにしててね。",
+      "zhCN": "虽然现在太忙还去不了，但总有一天我想和你两个人一起去旅行看看。我来给你当向导，带你逛遍各地。因为我待过好多骑士团，对这些地方可熟悉了。敬请期待吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_autumn001_forever.mp3"
+    },
+    "f/422/fkg_000422_autumn002_forever": {
+      "ja": "そろそろ寒くなってきたしいつもよりたくさんストレッチしないと。団長も一緒にやろう。痛くなんてしないから奥さんに全部任せてね。",
+      "zhCN": "天气渐渐凉起来了，得多做点拉伸运动才行。团长也一起来做吧。我不会弄疼你的，全都交给太太吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_autumn002_forever.mp3"
+    },
+    "f/422/fkg_000422_halloween001_forever": {
+      "ja": "トリックオアトリート。どっちにするかは団長にお任せ。好きな方でいいよ。旦那さんが好きなものが私の好きなものだから。",
+      "zhCN": "不给糖就捣蛋。要选哪个就交给团长决定吧。你喜欢哪个都可以哦，因为老公喜欢的，就是我喜欢的嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_halloween001_forever.mp3"
+    },
+    "f/422/fkg_000422_halloween002_forever": {
+      "ja": "イベントに参加するのも協調性のうち。仮装してお菓子食べてパレードに出ていっぱい楽しもうね。面倒くさがったりするのはよくない。そんなことをすると後でそれこそ面倒くさいことになっちゃうよ。",
+      "zhCN": "参加活动也是配合精神的一种。换上变装、吃点心、参加游行，一起好好享受吧。嫌麻烦可不好哦，那样的话，事后反而真的会变得麻烦起来呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_halloween002_forever.mp3"
+    },
+    "f/422/fkg_000422_winter001_forever": {
+      "ja": "寒い日が続くし風邪を引いたら無理しないでね。そういうことはちゃんと教えてほしい。じゃないとどうして気づいてあげられなかったんだろうってすごく悲しくなっちゃうから。",
+      "zhCN": "最近一直都很冷，要是感冒了可别勉强自己哦。这种事一定要好好告诉我。不然的话，我会想着「为什么我没能发现呢」，心里会非常难过的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_winter001_forever.mp3"
+    },
+    "f/422/fkg_000422_winter002_forever": {
+      "ja": "ウィンターローズよりは寒くないし雪も少ないけどそれでも雪かきはしなきゃだね。騎士団全部が困るし出撃も大変になる。タイミングを見てちゃんと命令してね。",
+      "zhCN": "虽然没有冬之蔷薇那么冷，雪也少一些，但还是得铲雪呢。不然整个骑士团都会不便，出击也会变得很困难。要看准时机好好下达命令哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_winter002_forever.mp3"
+    },
+    "f/422/fkg_000422_holychristmas001_forever": {
+      "ja": "旦那さんと一緒。夫婦で2人きりのクリスマス。今までで1番嬉しい。すごく幸せ。今日はたくさん甘えさせてね。",
+      "zhCN": "和老公在一起。夫妻两个人独处的圣诞节。这是我至今为止最开心的一次，真的好幸福。今天要让我好好撒个娇哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_holychristmas001_forever.mp3"
+    },
+    "f/422/fkg_000422_holychristmas002_forever": {
+      "ja": "豪華なお料理は胃に優しくないっていうけどだからって食べないのは協調性に欠けると思う。イベントごとは大切。食べて飲んで騒いでしっかりと楽しんでね。",
+      "zhCN": "虽然说豪华大餐对肠胃不太友好，但要是因为这样就不吃，我觉得有点缺乏配合精神了。过节可是很重要的。尽管放开吃喝、热闹一番，好好享受吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_holychristmas002_forever.mp3"
+    },
+    "f/422/fkg_000422_newyear001_forever": {
+      "ja": "年末年始はパーティー続きで胃腸が疲れてる。顔に書いてあるね。すぐにわかった。何か食べやすいもの作るよ。少しだけ待っててね。",
+      "zhCN": "年末年初派对一场接着一场，肠胃都累坏了吧。全都写在脸上了呢，我一眼就看出来了。我去做点好消化的东西，稍等我一下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_newyear001_forever.mp3"
+    },
+    "f/422/fkg_000422_newyear002_forever": {
+      "ja": "他の騎士団に年始のお手紙を出すの。なら私も手伝う。奥さんだしいろいろと知ってるの。だってほらこう見えてもいろんな騎士団に招かれてたからね。",
+      "zhCN": "要给其他骑士团寄新年问候信吗？那我也来帮忙。我可是你的太太，知道好多事呢。毕竟你看，别看我这样，以前可是受邀去过各种各样的骑士团哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_newyear002_forever.mp3"
+    },
+    "f/422/fkg_000422_valentine001_forever": {
+      "ja": "はい。チョコレートをどうぞ。本当はチョコばっかりだと飽きるかなって思ってたな。でもやめた。いつもと違うと逆に疲れちゃうよね。",
+      "zhCN": "来，巧克力给你。其实我本来还想着光送巧克力会不会腻呢，不过还是算了。和平时不一样的话，反而会让人觉得累吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_valentine001_forever.mp3"
+    },
+    "f/422/fkg_000422_valentine002_forever": {
+      "ja": "いろんな騎士団に行ってきたけどどこの国もバレンタインは一緒。チョコと一緒に気持ちを伝える。そのための特別な日。寂しがり屋なのは私だけじゃない。きっとみんなが伝えたいんだよね。",
+      "zhCN": "我去过好多骑士团，不管哪个国家的情人节都是一样的呢。都是借着巧克力来传达心意，就是为了这一天而存在的特别日子。怕寂寞的并不只有我一个人，大家一定都很想传达出去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_valentine002_forever.mp3"
+    },
+    "f/422/fkg_000422_whiteday001_forever": {
+      "ja": "お返し。嬉しい。でももっと嬉しくしてもらいたい。旦那さん食べさせて。抱っこしてぎゅってして私にあーんてしてほしいの。",
+      "zhCN": "是回礼呢，好开心。不过我还想变得更开心一点。老公，喂我吃吧。想让你抱着我、紧紧搂着我，然后对我说「啊——」喂我吃。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_whiteday001_forever.mp3"
+    },
+    "f/422/fkg_000422_whiteday002_forever": {
+      "ja": "伝えて伝えられてだから安心する。一方通行は寂しいだけ。みんながそう思ってそう思うからこういうイベントがある。これも協調性。意識なんてしなくても自然とそうなってるの。",
+      "zhCN": "传达心意，也收到回应，所以才会感到安心。光靠单方面只会让人寂寞。正因为大家都这么想……大家都这么觉得，才会有这样的活动吧。这也是一种互相配合。就算不用刻意去注意，自然而然就会变成这样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_whiteday002_forever.mp3"
+    },
+    "f/422/fkg_000422_spring001_forever": {
+      "ja": "体には気をつけてほしいけどいつもそれだけっていうのもよくないの。お花見ではいっぱいなんで食べてたくさん楽しもうね。そういうのは絶対に必要なんだから。",
+      "zhCN": "虽然我希望你能注意身体，但要是总只顾着这一件事也不太好。赏花的时候就尽情吃吃喝喝、好好玩个痛快吧。这种事可是绝对必要的嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_spring001_forever.mp3"
+    },
+    "f/422/fkg_000422_spring002_forever": {
+      "ja": "雪も消えたしジョギングでもどうかな。冬の間もお互いに訓練はしてたけどやっぱりこういう青空の下を走った方が気持ちいいと思うんだ。",
+      "zhCN": "雪也化了，去慢跑一下怎么样？虽然冬天的时候我们俩也都在训练，但我还是觉得像这样在蓝天下奔跑会更舒服呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · f422-fkg_000422_spring002_forever.mp3"
+    }
+  }
+}

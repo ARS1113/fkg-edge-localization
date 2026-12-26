@@ -274,8 +274,12 @@
       const dressField = layout.getText(fields.skinNameText);
       const owner = ownerField?.text;
       const id = Number(this.masterSkinData?.ID);
+      const knownOwner = typeof owner === "string" && (
+        ns.state.catalog.characters.some(({ baseName }) => baseName === owner) ||
+        ns.state.catalog.character.skinNames?.has(ns.api.skinTextKey(owner))
+      );
       const preserve = (_, source) => !ns.state.skinReady || ns.api.untranslatedSkinIds.has(id) ||
-        !ns.state.catalog.characters.some(({ baseName }) => baseName === owner) ? source : undefined;
+        !knownOwner ? source : undefined;
       setSkinShopText(ownerField, preserve);
       setSkinShopText(dressField, (_, source) => {
         if (preserve(_, source) !== undefined) return source;
@@ -295,7 +299,7 @@
     if (iconBase && iconFields) {
       ns.patchProto(iconBase, "onLayouterCompleteAndImageComplete", "skin-change:text", (original) => function (...args) {
         const result = original.apply(this, args);
-        const field = this._layouter?.getText?.(iconFields.textArea);
+        const field = this._base?.getChildByName?.(iconFields.textArea) ?? this._layouter?.getText?.(iconFields.textArea);
         if (!field || !this._dressName) return result;
         const skinId = this._skinData?.getSkinIds?.()?.[0];
         const masterSkin = skinId !== undefined ? this._skinData?.getSkinCharaData?.(skinId)?.masterSkinCharacterData : undefined;

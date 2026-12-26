@@ -2,8 +2,7 @@
   "use strict";
   const ns = window.__FKG_L10N__;
 
-  const localizedStoryScripts = new WeakSet();
-
+  const localizedChoices = new WeakSet();
   const storyMessageFiles = new WeakMap();
 
   function markStoryText(field, localized) {
@@ -26,22 +25,22 @@
         // The log keeps the same MessageScriptData objects used by the typewriter.
         for (const script of [...this._scripts, ...this._answerScripts.slice(previousAnswers)]) {
           if (script instanceof story.MessageScript && script._data) {
-            localizedStoryScripts.add(script._data);
-            if (location[1].startsWith("main")) storyMessageFiles.set(script._data, location[2]);
+            storyMessageFiles.set(script._data, location[2]);
           }
-          if (script instanceof story.ChoiceScriptBase) localizedStoryScripts.add(script);
+          if (script instanceof story.ChoiceScriptBase) localizedChoices.add(script);
         }
       }
       return result;
     });
 
     const withStoryFields = (original) => function (script, ...args) {
-      const localized = localizedStoryScripts.has(script);
+      const file = storyMessageFiles.get(script);
+      const localized = file !== undefined;
       markStoryText(this._name, localized);
       markStoryText(this._message, localized);
       const result = original.call(this, script, ...args);
       // The script keeps the original name used by the stage commands.
-      const names = ns.state.catalog?.storySpeakers?.[storyMessageFiles.get(script)];
+      const names = localized && ns.state.catalog?.storySpeakers?.[file];
       const name = this._name?.text;
       if (names && Object.hasOwn(names, name)) this._name.text = names[name];
       return result;
@@ -51,7 +50,7 @@
 
     ns.patchProto(story?.ChoiceScriptBase, "start", "story-scripts:start", (original) => function (...args) {
       const result = original.apply(this, args);
-      const localized = localizedStoryScripts.has(this);
+      const localized = localizedChoices.has(this);
       for (const button of this._choiceButtonList ?? []) {
         const field = button._choiceText;
         const width = field.width;

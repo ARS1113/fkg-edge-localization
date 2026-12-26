@@ -1,0 +1,235 @@
+{
+  "characterVersion": "稻槎菜(平行学园)",
+  "voices": {
+    "c/160825/fkg_holychristmas001": {
+      "ja": "先生へのクリスマスプレゼントぬいぐるみなんてどうお。寂しい時に話しかけたりぎゅっとできたり便利だよ。あ。でも先生が寂しい時は私を呼んでほしいかな。",
+      "zhCN": "给老师的圣诞礼物，送玩偶怎么样？寂寞的时候可以跟它说话，也能紧紧抱住，很方便哦。啊，不过老师寂寞的时候，我还是希望你叫我呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_holychristmas001.mp3"
+    },
+    "c/160825/fkg_gachaget": {
+      "ja": "新体操部一年、コオニタビラコだよ。先生のことは、ナズナちゃんから信頼してる先輩だって聞いてる。うん、確かに優しそう……わたしとも仲良くしてくれると嬉しいな。よろしくね、先生",
+      "zhCN": "艺术体操部一年级，我叫稻槎菜。小荠菜跟我说过，老师是她很信赖的前辈呢。嗯，看着确实很温柔……能和我好好相处就太好了。请多指教啦，老师。",
+      "source": "初入手剧情（new_160825）复用"
+    },
+    "c/160825/fkg_battlestart001": {
+      "ja": "団体戦なら任せて。",
+      "zhCN": "团体战的话就交给我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_battlestart001.mp3"
+    },
+    "c/160825/fkg_generalvoice001": {
+      "ja": "えへっ",
+      "zhCN": "诶嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_generalvoice001.mp3"
+    },
+    "c/160825/fkg_normalattack001": {
+      "ja": "は。",
+      "zhCN": "哈！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_normalattack001.mp3"
+    },
+    "c/160825/fkg_generalvoice003": {
+      "ja": "泣きそう。",
+      "zhCN": "快要哭出来了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_generalvoice003.mp3"
+    },
+    "c/160825/fkg_skillattack001": {
+      "ja": "しなやかに。",
+      "zhCN": "柔韧舒展！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_skillattack001.mp3"
+    },
+    "c/160825/fkg_generalvoice002": {
+      "ja": "それは嫌だな。",
+      "zhCN": "那我可不喜欢啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_generalvoice002.mp3"
+    },
+    "c/160825/fkg_damage001": {
+      "ja": "うわ。",
+      "zhCN": "呜哇！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_damage001.mp3"
+    },
+    "c/160825/fkg_damagetrap001": {
+      "ja": "意地悪しないで。",
+      "zhCN": "别欺负人嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_damagetrap001.mp3"
+    },
+    "c/160825/fkg_dead001": {
+      "ja": "みんなは無事でいてね。",
+      "zhCN": "大家一定要平安无事哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_dead001.mp3"
+    },
+    "c/160825/fkg_generalvoice004": {
+      "ja": "うん。いいね。",
+      "zhCN": "嗯，不错呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_generalvoice004.mp3"
+    },
+    "c/160825/fkg_victory001": {
+      "ja": "みんなで勝てたね。",
+      "zhCN": "大家一起赢下来了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_victory001.mp3"
+    },
+    "c/160825/fkg_bootmypagetalk001": {
+      "ja": "123しっと。ストレッチはしっかりしないとね。よかったら先生も一緒にいど。体がすっきりして気持ちいいよ。",
+      "zhCN": "一、二、三、四。拉伸运动必须好好做才行呢。如果可以的话，老师也一起来怎么样？身体会变得清爽舒服哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_bootmypagetalk001.mp3"
+    },
+    "c/160825/fkg_existence001": {
+      "ja": "まだまだ。",
+      "zhCN": "还早着呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_existence001.mp3"
+    },
+    "c/160825/fkg_bootmypagetalk002": {
+      "ja": "先生待ってたよ。いつ来るんだろうってぬいぐるみと話してたところ。私結構寂しがり屋だから1人にしないでね。",
+      "zhCN": "老师，我在等你哦。刚刚还在跟玩偶聊你什么时候会来呢。我其实挺怕寂寞的，别留我一个人哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_bootmypagetalk002.mp3"
+    },
+    "c/160825/fkg_defeat001": {
+      "ja": "うまくいったみたい。",
+      "zhCN": "好像挺顺利的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_defeat001.mp3"
+    },
+    "c/160825/fkg_bootmypagetalk003": {
+      "ja": "あ。先生さっきね部活の仲間と一緒にお出かけしてきたの。それでおいしそうなお菓子を買ってきたから一緒に食べよう。",
+      "zhCN": "啊，老师，我刚才和社团的伙伴们一起出门玩了哦。顺便买了看起来很好吃的点心，咱们一起吃吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_bootmypagetalk003.mp3"
+    },
+    "c/160825/fkg_finddoor001": {
+      "ja": "何か発見したみたい……。みんなと一緒なら怖くない。挑戦、してみたいな……。",
+      "zhCN": "好像发现了什么……和大家一起就不怕。我想……试着挑战一下。",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/160825/fkg_findout001": {
+      "ja": "みんなで迎えに来たよ。",
+      "zhCN": "大家一起来接你了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_findout001.mp3"
+    },
+    "c/160825/fkg_enjoyment001": {
+      "ja": "私ね今までいろんなところを転々としてきたんだ。あ問題児だったわけじゃなくてお父さんがいわゆる鉄筋族だったの。だから全国に友達がいるんだよ。",
+      "zhCN": "我呢，到现在为止辗转去过很多地方。啊，并不是因为我是问题学生啦，而是爸爸算是那种工作需要经常调动的类型。所以我在全国各地都有朋友哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_enjoyment001.mp3"
+    },
+    "c/160825/fkg_ptselect001": {
+      "ja": "一生懸命頑張るね。",
+      "zhCN": "我会拼命加油的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_ptselect001.mp3"
+    },
+    "c/160825/fkg_equipchange001": {
+      "ja": "これがおすすめなの。",
+      "zhCN": "你推荐这个吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_equipchange001.mp3"
+    },
+    "c/160825/fkg_enjoyment002": {
+      "ja": "私は転校するたびすぐに友達ができたけど小さい時はもっともっと内向的だったの。その頃に仲良くしてくれた年下の友達に憧れて少しずつ友達の増やし方とか仲良くする方法とか勉強したんだ。",
+      "zhCN": "虽然我每次转学都能很快交到朋友，但小时候其实要内向得多。那时我很憧憬一位跟我玩得来的年幼朋友，便一点点学习了该怎么多交朋友、怎么和大家搞好关系。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_enjoyment002.mp3"
+    },
+    "c/160825/fkg_charalevelup001": {
+      "ja": "成長期みたい。",
+      "zhCN": "好像到了成长期呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_charalevelup001.mp3"
+    },
+    "c/160825/fkg_evolut001": {
+      "ja": "部活の仲間と大事な先生。みんながいたから私は成長できたよ。もっと綺麗に舞えるようにこれからも見守っててほしいな。",
+      "zhCN": "社团的伙伴，还有重要的老师。多亏有大家在，我才能成长哦。为了能舞得更加优美，今后也请继续守护着我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_evolut001.mp3"
+    },
+    "c/160825/fkg_mypagetalk001": {
+      "ja": "先生はお気に入りのアイテムって持ってたりする。私はぬいぐるみなんだけど寂しい時に話しかけてぎゅってすると心が落ち着くの。あと物真似の練習相手にもなってもらったり。",
+      "zhCN": "老师有没有特别喜欢的物品呢？我的话是玩偶，寂寞的时候跟它说话、紧紧抱住它，心情就会平静下来。而且我还会让它当练习模仿的对象呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_mypagetalk001.mp3"
+    },
+    "c/160825/fkg_enjoyment003": {
+      "ja": "あ。友達から連絡が来た。この子は前の前の前の学園で出会った子。離れてもSNSで繋がっていればいつでも連絡を取れるから安心。一度仲良くなった相手とはずっと仲良しがいいもん。それは先生もだよ。",
+      "zhCN": "啊，朋友发消息来了。这孩子是我在前前前一所学园遇到的。就算分开了，只要还在社交软件上保持联系，随时都能联系上，让人很安心。一旦关系变好了，当然希望能一直要好下去嘛。老师也是哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_enjoyment003.mp3"
+    },
+    "c/160825/fkg_mypagetalk002": {
+      "ja": "のずのちゃんも先生と同じ非常勤の先生なんだよね。小さい頃家が近くてよく遊んでもらったの。昔からとっても優しいんだよ。私のずのちゃんが大好き。",
+      "zhCN": "小荠菜也和老师一样，是兼职老师呢。我小时候家住得近，她经常陪我玩。她从以前开始就特别温柔哦。我最喜欢小荠菜了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_mypagetalk002.mp3"
+    },
+    "c/160825/fkg_mypagetalk003": {
+      "ja": "ん。どうして服の裾を掴むのかって。それは先生に気づいてほしいからだよ。私とお話ししてほしいなて。だめ。",
+      "zhCN": "嗯？问我为什么抓着你的衣摆？那是因为想让老师注意到我呀。想着要是能跟我说说话就好了……不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_mypagetalk003.mp3"
+    },
+    "c/160825/fkg_mypageignore": {
+      "ja": "今のうちに先生のものまねの練習でもしようかな。先生ってどんな話し方してたっけ。ううん。先生のこと考えてたら会いたくなってきちゃった。",
+      "zhCN": "趁现在来练习一下模仿老师好了。老师平时都是怎么说话的来着？唔……一想到老师，就有点想见你了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_mypageignore.mp3"
+    },
+    "c/160825/fkg_present001": {
+      "ja": "プレゼントありがとう。嬉しい。今度お返しするからね。",
+      "zhCN": "谢谢你的礼物，好开心。下次我会回礼的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_present001.mp3"
+    },
+    "c/160825/fkg_present002": {
+      "ja": "どうしてこれを私に。ずっと前から欲しいなって思ってたものだったから驚いたよ。嬉しいな。大切にするね。",
+      "zhCN": "怎么会把这个送给我……？这是我好久以前就一直想要的东西，吓了我一跳呢。好开心啊，我会好好珍惜的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_present002.mp3"
+    },
+    "c/160825/fkg_stagestart001": {
+      "ja": "次はこっちに行くの。",
+      "zhCN": "接下来要去这边吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_stagestart001.mp3"
+    },
+    "c/160825/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_title001.mp3"
+    },
+    "c/160825/fkg_loginbonus": {
+      "ja": "はい、今日の差し入れだよ。先生にはいつもお世話になってるからね。これくらいさせてほしいな。",
+      "zhCN": "喏，这是今天给老师带的东西。\n平时总是承蒙老师照顾，\n这点小事就让我来做吧。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/160825/fkg_newyear001": {
+      "ja": "明けましておめでとう。部活のみんなとお参りしてきたよ。おみくじを引いたら大吉だったの。今年もみんなと楽しく過ごせたら嬉しいな。",
+      "zhCN": "新年快乐。我和社团的大家一起去参拜了哦。抽签抽到了大吉呢。今年也能和大家开开心心地度过就好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_newyear001.mp3"
+    },
+    "c/160825/fkg_valentine001": {
+      "ja": "この時期になるとみんな誰かにチョコをあげたいのかそわそわしてるね。私は部活のみんなに友チョコと先生にもチョコをあげたいな。義理チョコかどうかはもらってからのお楽しみね。",
+      "zhCN": "一到这个时候，大家好像都想着要送谁巧克力，有点坐立不安呢。我想给社团的大家送友情巧克力，也想送老师巧克力。至于是不是义理巧克力，就等收到以后再揭晓吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_valentine001.mp3"
+    },
+    "c/160825/fkg_whiteday001": {
+      "ja": "先生はどんなお返しをくれるんだろうってずっと楽しみにしてたの。ぬいぐるみとも話し合ってたんだよ。お菓子かな。花束かな。何かなって期待してた以上のお返しで嬉しいよ。ありがとう。",
+      "zhCN": "我一直都很期待老师会送什么样的回礼呢，还跟玩偶商量来着。会不会是点心呢，还是花束呢，会是什么呢——结果比我期待的还要棒，好开心。谢谢你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_whiteday001.mp3"
+    },
+    "c/160825/fkg_spring001": {
+      "ja": "いい天気です。今日も1日頑張りましょうね。今のはなずなちゃんのものまね。春の青空みたいな眩しい笑顔で挨拶してくれるから元気が出るやね。",
+      "zhCN": "「天气真好。今天一天也加油吧。」……刚才那个是在模仿小荠菜。她总是带着像春天晴空一样耀眼的笑容打招呼，所以让人很有精神呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_spring001.mp3"
+    },
+    "c/160825/fkg_tanabata001": {
+      "ja": "先生は七夕の短冊にお願いごとを書いた。私はねもう転校しないでずっとこのまま部活のみんなと一緒に新体操を頑張りたいって書いたよ。",
+      "zhCN": "老师在七夕的许愿签上写好愿望了吗？我呢，写的是希望不要再转学了，能一直就这样和社团的大家一起努力练艺术体操。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_tanabata001.mp3"
+    },
+    "c/160825/fkg_summer001": {
+      "ja": "夏休みの間はちょっと寂しいな。部活があればみんなに会えるけど先生にももっと会いたい。先生と一緒に遊びに行く約束とかしちゃったね。",
+      "zhCN": "暑假期间稍微有点寂寞呢。如果有社团活动的话就能见到大家，不过我也想更多地见到老师。和老师约定一起出去玩之类的……不行吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_summer001.mp3"
+    },
+    "c/160825/fkg_tsukimi001": {
+      "ja": "先生とお月見するの楽しみにしてたんだよ。だって月を見ている間ずっと一緒にいられるからうさぎに負けないくらい私も寂しがりなんだ。",
+      "zhCN": "我一直都很期待和老师一起赏月哦。因为赏月的时候就能一直待在一起呀。我怕寂寞的程度，可不输给兔子呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_tsukimi001.mp3"
+    },
+    "c/160825/fkg_autumn001": {
+      "ja": "スポーツの秋だね。先生も運動する時はちゃんとストレッチしないとダメだよ。やり方が分からなかったら私が教えてあげるね。",
+      "zhCN": "到了运动的秋天呢。老师运动的时候也必须好好做拉伸哦。要是不知道怎么做，我可以教你呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_autumn001.mp3"
+    },
+    "c/160825/fkg_halloween001": {
+      "ja": "新体操部のみんなで仮装することになったの。魔女に狼女にミイラにおばけ。私は何の仮装をすると思う。着替えたら先生に最初に見せるね。",
+      "zhCN": "艺术体操部的大家决定一起变装了哦。有魔女、狼女、木乃伊还有幽灵。你猜我会扮成什么？换好衣服以后，第一个给老师看哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_halloween001.mp3"
+    },
+    "c/160825/fkg_winter001": {
+      "ja": "こうさんもいいとお鍋とか食べたくなるよね。先生は何で好き。先生と一緒に食べたいな。私ね誰かと一緒にご飯を食べるのが好きなんだ。",
+      "zhCN": "这么冷的天气，就想吃火锅之类的呢。老师喜欢什么火锅？好想和老师一起吃啊。我呢，很喜欢和别人一起吃饭。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160825-fkg_winter001.mp3"
+    }
+  }
+}

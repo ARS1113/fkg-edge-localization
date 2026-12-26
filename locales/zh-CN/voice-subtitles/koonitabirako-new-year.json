@@ -1,0 +1,550 @@
+{
+  "characterVersion": "稻槎菜(新春)",
+  "voices": {
+    "c/160817/fkg_holychristmas003": {
+      "ja": "クリスマスケーキにたくさんの豪華な料理。普通に食べても美味しいんだろけどやっぱりみんなと一緒に食べるのが一番だよね。大切な人たちと美味しいご飯を食べれてすごく幸せ。",
+      "zhCN": "圣诞蛋糕还有好多丰盛的菜肴。就算平时普通地吃应该也很美味，但果然还是和大家一起吃最棒了呢。能和重要的人一起享用美食，我真的好幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_holychristmas003.mp3"
+    },
+    "c/160817/fkg_holychristmas001": {
+      "ja": "後輩お姉ちゃんからクリスマスプレゼントをもらえたよ。七草乙女団みんなの新しいぬいぐるみ。古いのと合わせて私のお部屋にどんどん仲間が増えていってるんだ。いつかお部屋の中ぬいぐるみでいっぱいにしたいって思ってる。",
+      "zhCN": "我收到鼠曲草姐姐送的圣诞礼物了哦。是七草少女团大家的新玩偶。算上旧的，我房间里的伙伴越来越多了呢。我想总有一天要把房间摆满玩偶。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_holychristmas001.mp3"
+    },
+    "c/160817/fkg_holychristmas002": {
+      "ja": "クリスマスツリーはフラワーナイトのみんなで飾り付けしたの。たくさんのオーナメントで可愛く豪華な見た目になってるよ。これから見に来て、団長。",
+      "zhCN": "圣诞树是花骑士们大家一起装饰的哦。挂了好多饰品，看起来既可爱又华丽呢。现在就来看看吧，团长。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_holychristmas002.mp3"
+    },
+    "c/160817/fkg_gachaget": {
+      "ja": "普段と違う衣装でも、わたしがすることは変わらないよ。団長のサポートは、コオニタビラコにお任せ。いつだって力になるからね",
+      "zhCN": "就算换了和平时不一样的衣服，我要做的事也不会变哦。辅助团长的事，就放心交给稻槎菜吧。无论什么时候，我都会助你一臂之力的。",
+      "source": "初入手剧情（new_160817）复用"
+    },
+    "c/160817/fkg_battlestart001": {
+      "ja": "私たちの連携見せてあげる。",
+      "zhCN": "让你见识下我们的配合。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_battlestart001.mp3"
+    },
+    "c/160817/fkg_generalvoice001": {
+      "ja": "大好きな人と一緒に入れるのはすごく幸せ。",
+      "zhCN": "能和最喜欢的人待在一起，真的好幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_generalvoice001.mp3"
+    },
+    "c/160817/fkg_battlestart002": {
+      "ja": "息を合わせていこう。",
+      "zhCN": "配合好节奏上吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_battlestart002.mp3"
+    },
+    "c/160817/fkg_normalattack001": {
+      "ja": "えい、えい。",
+      "zhCN": "嘿、嘿。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_normalattack001.mp3"
+    },
+    "c/160817/fkg_normalattack002": {
+      "ja": "よっしょ。",
+      "zhCN": "嘿咻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_normalattack002.mp3"
+    },
+    "c/160817/fkg_generalvoice003": {
+      "ja": "1人にしないでね。",
+      "zhCN": "别丢下我一个人哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_generalvoice003.mp3"
+    },
+    "c/160817/fkg_skillattack001": {
+      "ja": "終わらせるぞ。",
+      "zhCN": "这就做个了结。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_skillattack001.mp3"
+    },
+    "c/160817/fkg_skillattack002": {
+      "ja": "定石通りに。",
+      "zhCN": "按定式来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_skillattack002.mp3"
+    },
+    "c/160817/fkg_skillattack003": {
+      "ja": "手加減しません。",
+      "zhCN": "我不会手下留情的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_skillattack003.mp3"
+    },
+    "c/160817/fkg_skillattack004": {
+      "ja": "これでおしまいです。",
+      "zhCN": "这就结束了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_skillattack004.mp3"
+    },
+    "c/160817/fkg_generalvoice002": {
+      "ja": "変なことしたら角生やして怒っちゃうからね。",
+      "zhCN": "要是做奇怪的事，我可是会长出角生气的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_generalvoice002.mp3"
+    },
+    "c/160817/fkg_damage001": {
+      "ja": "あぅっ……",
+      "zhCN": "啊呜……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_damage001.mp3"
+    },
+    "c/160817/fkg_damagetrap001": {
+      "ja": "この衣装汚したくないのに。",
+      "zhCN": "我明明不想弄脏这身衣服的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_damagetrap001.mp3"
+    },
+    "c/160817/fkg_criticaldamage001": {
+      "ja": "まだ平気。",
+      "zhCN": "还不要紧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_criticaldamage001.mp3"
+    },
+    "c/160817/fkg_dead001": {
+      "ja": "みんながまだ戦ってるのに。",
+      "zhCN": "大家明明还在战斗呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_dead001.mp3"
+    },
+    "c/160817/fkg_generalvoice004": {
+      "ja": "みんながいればいつも楽しい。",
+      "zhCN": "只要大家都在，什么时候都很开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_generalvoice004.mp3"
+    },
+    "c/160817/fkg_victory001": {
+      "ja": "しっかりサポートできたかな。",
+      "zhCN": "我有没有好好支援大家呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_victory001.mp3"
+    },
+    "c/160817/fkg_narrowvictory001": {
+      "ja": "みんなと一緒だから乗り越えられたよ。",
+      "zhCN": "多亏和大家在一起，才能挺过来呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_narrowvictory001.mp3"
+    },
+    "c/160817/fkg_bootmypagetalk001": {
+      "ja": "団長お姉ちゃん、おかえり。うん。気づいてると思うけどはこちゃんの真似でお出迎えしてみたよ。",
+      "zhCN": "「团长哥哥，欢迎回来。」嗯，我想你应该也发现了，我是学小繁缕的样子来迎接你的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_bootmypagetalk001.mp3"
+    },
+    "c/160817/fkg_easyvictory001": {
+      "ja": "うん。楽勝。完璧に連携が取れた。",
+      "zhCN": "嗯，轻松取胜。配合得非常完美。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_easyvictory001.mp3"
+    },
+    "c/160817/fkg_existence001": {
+      "ja": "次の仲間に繋げる。",
+      "zhCN": "接力给下一位伙伴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_existence001.mp3"
+    },
+    "c/160817/fkg_existence002": {
+      "ja": "しぶとい害虫。",
+      "zhCN": "真难缠的害虫。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_existence002.mp3"
+    },
+    "c/160817/fkg_bootmypagetalk002": {
+      "ja": "団長が戻ってくるまで後輩お姉ちゃんのぬいぐるみとお話ししてた。いつ頃お顔を見れるかな。ちゃんと帰ってきてくれるかなって相談してたんだ。そうすれば待ってる時間も寂しくないからね。",
+      "zhCN": "在团长回来之前，我一直在跟鼠曲草姐姐送的玩偶说话呢。我和它商量着大概什么时候能见到你、你会不会好好回来。这样等待的时间也不会寂寞了嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_bootmypagetalk002.mp3"
+    },
+    "c/160817/fkg_defeat001": {
+      "ja": "まだ油断しないよ。",
+      "zhCN": "还不能掉以轻心哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_defeat001.mp3"
+    },
+    "c/160817/fkg_defeat002": {
+      "ja": "このまま畳みかけよう。",
+      "zhCN": "趁现在一鼓作气攻上去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_defeat002.mp3"
+    },
+    "c/160817/fkg_bootmypagetalk003": {
+      "ja": "ちょっと待ってて、団長。着物の帯が緩んでるから今締め直しちゃう。このままだと任務中に着崩れしちゃうかもだから。",
+      "zhCN": "稍等一下哦，团长。和服的腰带松了，我现在重新系紧。要是就这么不管，任务途中可能会散开的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_bootmypagetalk003.mp3"
+    },
+    "c/160817/fkg_finddoor001": {
+      "ja": "わたしは団長の指示に合わせて行動する。連戦か撤退か、どっちにしてもしっかりサポートするよ",
+      "zhCN": "我会配合团长的指示行动。无论是接着打还是撤退，我都会好好支援你的。",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/160817/fkg_findout001": {
+      "ja": "見つけられてよかった。",
+      "zhCN": "太好了，找到了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_findout001.mp3"
+    },
+    "c/160817/fkg_enjoyment001": {
+      "ja": "この格好浮いたりしてないよね。団長の意見を聞かせてほしい。それとね着物姿が似合ってるかどうかも聞いてみたいな。",
+      "zhCN": "我这身打扮没有显得格格不入吧？想听听团长的意见。还有呢，我也想问问这身和服适不适合我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment001.mp3"
+    },
+    "c/160817/fkg_ptselect001": {
+      "ja": "団長さんのお役に立ちます。ごきょうお姉ちゃんの真似。",
+      "zhCN": "「我会帮上团长先生的忙的。」我是在模仿鼠曲草姐姐。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_ptselect001.mp3"
+    },
+    "c/160817/fkg_ptselect002": {
+      "ja": "声かけてもらえて嬉しい。任務の前にしっかりとストレッチしておかなきゃ。",
+      "zhCN": "能叫到我好开心。任务之前得好好做一下拉伸运动才行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_ptselect002.mp3"
+    },
+    "c/160817/fkg_equipchange001": {
+      "ja": "この衣装にもばっちりの装備。さすが団長。",
+      "zhCN": "和这身衣服也非常搭的装备呢。不愧是团长。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_equipchange001.mp3"
+    },
+    "c/160817/fkg_enjoyment002": {
+      "ja": "協調性は大事だけど特別な衣装になって団長の目を引けるのは嬉しいんだ。こんな風に考えちゃうのは相手が団長だからだよ。",
+      "zhCN": "虽然协调合拍很重要，但换上特别的衣服能吸引团长的目光，我还是很开心呢。会这么想，是因为对象是团长你呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment002.mp3"
+    },
+    "c/160817/fkg_charalevelup001": {
+      "ja": "成長した分サポートの幅も広がるはず。",
+      "zhCN": "随着我成长起来，能提供的支援应该也会更全面吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_charalevelup001.mp3"
+    },
+    "c/160817/fkg_evolut001": {
+      "ja": "もうもう今のは牛さんの真似。牛さんて角が生えててなんだか強そうだから物真似してみたんだ。どうかな、団長。私ちゃんと強そうに見える。",
+      "zhCN": "哞哞——刚才是在学牛牛哦。牛牛长着角，感觉好像很厉害，所以我就模仿了一下。怎么样，团长？我看起来是不是挺强的？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_evolut001.mp3"
+    },
+    "c/160817/fkg_flowering001": {
+      "ja": "お祝いしてくれてありがとう。私が強くなれるのは団長とフラワーナイトの仲間たちのおかげ。みんながいてくれるから私も頑張ろうって思えるんだ。だから今はもっと仲良くなるために親睦を深めたいな。",
+      "zhCN": "谢谢你为我庆祝。我能够变强，全都是多亏了团长和花骑士伙伴们。正因为有大家在，我才能想着要加油呢。所以现在我想和大家进一步拉近关系、变得更要好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_flowering001.mp3"
+    },
+    "c/160817/fkg_freegachaplay": {
+      "ja": "ぬいぐるみを持ってきたから新しく仲間になるフラワーナイトさんには七草乙女団の物真似で挨拶する。その方がきっと緊張もほぐれると思うから。",
+      "zhCN": "我带了玩偶来，打算用模仿七草少女团大家的方式和新加入的花骑士打招呼。因为我觉得那样一定能帮对方放松紧张的心情。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_freegachaplay.mp3"
+    },
+    "c/160817/fkg_mypagetalk001": {
+      "ja": "七草乙女団のみんなに着物を褒めてもらえたんだよ。この衣装に着替えてよかった。もう一生この服でもいいかも。",
+      "zhCN": "七草少女团的大家都夸我这身和服好看呢。换上这身衣服真是太好了。说不定一辈子都穿这身也不错哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk001.mp3"
+    },
+    "c/160817/fkg_enjoyment003": {
+      "ja": "団長と一緒にいられた分いろんな好みを知ることができた。今の私ならどんな協力でもしてあげられると思う。だからねこれからもずっと団長のサポートをさせてほしいんだ。",
+      "zhCN": "因为一直能和团长在一起，我也了解到了你的各种喜好。我觉得现在的我，无论什么方面都能好好协助你。所以呀，今后也请让我一直支援你吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment003.mp3"
+    },
+    "c/160817/fkg_mypagetalk002": {
+      "ja": "着物姿の時でも簡単なストレッチならできる。ちょっと大変だけどその時はいつも鈴乃ちゃんが付き合ってくれるんだ。",
+      "zhCN": "就算是穿着和服的时候，简单的拉伸运动也是能做的。虽然有点费劲，但那种时候小芜菁总是会陪着我一起呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk002.mp3"
+    },
+    "c/160817/fkg_staminamax": {
+      "ja": "私も団長と一緒に出撃する。サポートの準備も済んでるのに置いていかれたら寂しいもんね。ずっと団長の服の裾を掴んで離れないようにするよ。",
+      "zhCN": "我也要和团长一起出击。我都做好支援的准备了，要是被丢下的话会很寂寞的嘛。我会一直抓着团长的衣摆不松手的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_staminamax.mp3"
+    },
+    "c/160817/fkg_mypagetalk003": {
+      "ja": "芹ちゃんとなずなちゃんいろいろと大きくて羨ましい。ごきょうお姉ちゃんまでにはなれなくてもいつか2人と同じくらい私も大きくなりたいな。",
+      "zhCN": "小水芹和小荠菜各种意义上都挺大的，真让人羡慕。就算长不到鼠曲草姐姐那样，我也希望总有一天能变得和她们俩一样大呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk003.mp3"
+    },
+    "c/160817/fkg_mypageignore": {
+      "ja": "団長どこかに行っちゃった。私もついてけばよかった。",
+      "zhCN": "团长去哪儿了呀？早知道我也跟着一起去了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypageignore.mp3"
+    },
+    "c/160817/fkg_present001": {
+      "ja": "嬉しい。プレゼントありがとう、団長。他のみんなもいっぱいお仕事頑張ってるからご褒美を渡してあげてほしいな。",
+      "zhCN": "好开心。谢谢你的礼物，团长。其他人也都很努力在工作，希望你也能给她们一点奖励哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_present001.mp3"
+    },
+    "c/160817/fkg_present002": {
+      "ja": "私のために用意してくれたプレゼントなんだね。ちゃんと団長の気持ち伝わってくる。私を思って渡してくれたことずっとずっと忘れない。",
+      "zhCN": "这是专门为我准备的礼物呢。我切实感受到团长的心意了。你挂念着我送给我的这份心意，我永远永远都不会忘记。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_present002.mp3"
+    },
+    "c/160817/fkg_stagestart001": {
+      "ja": "進む時も全員一緒に",
+      "zhCN": "前进的时候也要大家一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_stagestart001.mp3"
+    },
+    "c/160817/fkg_stagestart002": {
+      "ja": "独断専行はしないよ。",
+      "zhCN": "我不会擅自行动的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_stagestart002.mp3"
+    },
+    "c/160817/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_title001.mp3"
+    },
+    "c/160817/fkg_loginbonus": {
+      "ja": "団長が毎日頑張ってること知ってるから、わたしも何か役に立ちたかったの。ちょっとしたご褒美として、受け取ってもらえたら嬉しいな。",
+      "zhCN": "我知道团长每天都很努力，\n所以我也想帮上点忙。\n就当是一份小小的奖励，\n你能收下的话，我会很开心的。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/160817/fkg_mypagetalk004": {
+      "ja": "七草乙女団のみんなに褒めてもらえたけど団長にも褒めてほしいな。方法は任せる。どんな方法でも私は嬉しいから。",
+      "zhCN": "虽然七草少女团的大家都夸过我了，但我还是想让团长也夸夸我呢。方式就交给你决定，不管哪种方式我都会很开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk004.mp3"
+    },
+    "c/160817/fkg_mypagetalk005": {
+      "ja": "団長運動不足じゃあ私がストレッチを教えてあげる。大丈夫。痛くないやり方知ってるから。",
+      "zhCN": "团长缺乏运动？那我来教你做拉伸吧。放心，我知道不痛的做法。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk005.mp3"
+    },
+    "c/160817/fkg_mypagetalk006": {
+      "ja": "着物は小さい方が似合うっていうけど私は早く大きくなりたいな。団長も大きい方が好きだよね。",
+      "zhCN": "虽然大家都说和服更适合个子娇小的人，但我还是想快点长大呢。团长也更喜欢大一点的吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_mypagetalk006.mp3"
+    },
+    "c/160817/fkg_enjoyment004": {
+      "ja": "着物を着てる人少しずつ増えてきた。これなら浮いたりしない。みんなと一緒。団長も着物を着てみよう。絶対に似合うと思うの。",
+      "zhCN": "穿和服的人渐渐多起来了。这样就不会显得格格不入了，大家都在一起。团长也来试试穿和服吧，我觉得肯定很适合你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment004.mp3"
+    },
+    "c/160817/fkg_enjoyment005": {
+      "ja": "ペアルックやってみたい。うん。色だけで大丈夫。男物は全然違うし。ああでも黒い着物ってあんまり良くないのかな。",
+      "zhCN": "我想试试穿情侣装。嗯，只要颜色一样就行，毕竟男装款式完全不同嘛。啊，不过黑色的和服是不是不太合适呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment005.mp3"
+    },
+    "c/160817/fkg_enjoyment006": {
+      "ja": "いろいろ誤解されちゃうかもだしお外のペアルックは諦めた。帰宅団だけ。ここでならペアルックでも大丈夫だよね。",
+      "zhCN": "毕竟可能会引起各种误会，在外面穿情侣装还是放弃了。只在骑士团里就好。在这里的话，穿情侣装也没关系吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_enjoyment006.mp3"
+    },
+    "c/160817/fkg_present003": {
+      "ja": "団長はみんなにあげてる。そういうの嬉しい。みんな一緒だと気持ちも一緒になるな。",
+      "zhCN": "团长大家都有送呢。这样的感觉我好喜欢。大家在一起，心意也会连在一起呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_present003.mp3"
+    },
+    "c/160817/fkg_present004": {
+      "ja": "私のことを大事にしてみんなのことも大事にしてる。同じぐらい愛してるって伝わってくる。それは団長だからできること。すごくかっこいいと思う。",
+      "zhCN": "你既珍视我，也同样珍视着大家。能感受到你是同等地爱着大家的。这是只有团长才能做到的事，我觉得好帅气。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_present004.mp3"
+    },
+    "c/160817/fkg_newyear001": {
+      "ja": "五条姉ちゃんと一緒に初詣に行ったら姉妹に間違えられちゃったの。2人とも着物姿だったからだと思うけどすごく嬉しかったな。",
+      "zhCN": "我和鼠曲草姐姐一起去新年参拜的时候，被误认成姐妹了呢。虽然大概是因为我们俩都穿着和服，但还是觉得好开心呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_newyear001.mp3"
+    },
+    "c/160817/fkg_newyear002": {
+      "ja": "新年の挨拶回り私も一緒についていく。1人でゆっくりしてるのは寂しいだけだから団長のそばにいたいな。",
+      "zhCN": "新年拜年我也要跟着你一起去。一个人悠闲待着只会觉得寂寞，所以我想待在团长身边呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_newyear002.mp3"
+    },
+    "c/160817/fkg_valentine001": {
+      "ja": "バレンタインチョコ団長に作ってきた。はい。一口食べてみて。ここにもたくさんチョコを食べると思って甘さは控えめにしてあるよ。",
+      "zhCN": "我给团长做了情人节巧克力哦。来，尝一口看看。想着你应该还会吃好多别的巧克力，所以我特意做得不那么甜呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_valentine001.mp3"
+    },
+    "c/160817/fkg_valentine002": {
+      "ja": "五条姉ちゃんにチョコを渡してきたの。日頃の感謝をいっぱい込めたチョコ。嬉しいって喜んでもらえたんだ。いつも優しくて可愛いぬいぐるみをくれるお礼。ちゃんとできてよかった。",
+      "zhCN": "我刚才给鼠曲草姐姐送了巧克力哦。那里面满满都是平日里的感谢之情。她说很开心、可高兴了呢。谢谢她平时总是那么温柔，还送我可爱的玩偶。能好好道谢真是太好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_valentine002.mp3"
+    },
+    "c/160817/fkg_whiteday001": {
+      "ja": "うん。お返しありがとう。最近ずっとドキドキして落ち着かなかったけど今とっても安心できたよ。",
+      "zhCN": "嗯，谢谢你的回礼。最近心里一直怦怦跳个不停、静不下来，现在总算安心多了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_whiteday001.mp3"
+    },
+    "c/160817/fkg_whiteday002": {
+      "ja": "チョコのお礼には何が欲しいって五条姉ちゃんが聞いてくれたんだ。だから新しいぬいぐるみが欲しいってお願いしたの。そしたらさっき私のぬいぐるみを持ってきてくれたんだよ。ちゃんと着物にもなってたの。私もう一生大事にするよ。",
+      "zhCN": "鼠曲草姐姐问我想要什么作为巧克力的回礼，所以我就拜托说想要一个新的玩偶。结果她刚才真的拿来了一个我的玩偶哦，还好好穿着和服呢。我会一辈子珍惜它的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_whiteday002.mp3"
+    },
+    "c/160817/fkg_spring001": {
+      "ja": "箱ちゃんと一緒に散歩に行ったけど後ろからついていくだけで大変だった。服の裾も掴んでいられないくらいすごく元気に走っちゃうの。",
+      "zhCN": "我跟小繁缕一起去散步了，可光是跟在她后面就已经够费劲的了。她精神头太足、跑得飞快，连衣摆都抓不住呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_spring001.mp3"
+    },
+    "c/160817/fkg_spring002": {
+      "ja": "五条姉ちゃんの子守歌はおすすめ。団長も聞かせてもらったことある。ポカポカ暖かいお天気の中で歌ってもらえたらとっても気持ちいいよ。どんな人でも絶対お昼寝しちゃうと思う。",
+      "zhCN": "我很推荐鼠曲草姐姐的摇篮曲哦。团长以前也听她唱过吗？在暖洋洋的天气里听着她的歌声，真的特别舒服呢。不管是什么样的人，肯定都会忍不住睡午觉的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_spring002.mp3"
+    },
+    "c/160817/fkg_tanabata001": {
+      "ja": "願い事は自分の力で叶えて見せますって鈴代ちゃんが言ってたの。すごく尊敬しちゃった。頑張り屋で努力家な鈴代ちゃんらしいよね。",
+      "zhCN": "小萝卜说「愿望我会靠自己的力量去实现」。我真的好佩服她呢。这很有拼劲十足、又很努力的小萝卜的风格呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tanabata001.mp3"
+    },
+    "c/160817/fkg_tanabata002": {
+      "ja": "団長とこうやってお星様を見れて嬉しい。来年の七夕も再来年の七夕もずっと一緒にお星様を見ていようね。私は団長と離れ離れになったりしないから",
+      "zhCN": "能像这样和团长一起看星星，我好开心。明年的七夕、后年的七夕，也要一直一起看星星哦。我不会和团长分开的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tanabata002.mp3"
+    },
+    "c/160817/fkg_summer001": {
+      "ja": "フラワーナイトのみんなで肝試しをしたの。夜で真っ暗な中2人1組で騎士団の周りを一周したんだ。ちょっと怖かったけど一緒になったセリちゃんがお化けには負けないってとっても心強かったの。そのおかげでなんとか肝試しができたよ。",
+      "zhCN": "花骑士们大家一起去试胆了哦。在漆黑的夜里，两个人一组绕着骑士团走了一圈。虽然有点害怕，但和我一组的小水芹说「我才不会输给幽灵呢」，特别让人安心。多亏了她，我总算是把试胆完成了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_summer001.mp3"
+    },
+    "c/160817/fkg_summer002": {
+      "ja": "暑い日って食欲がなくなっちゃうよね。でもしっかり食べておかないと夏バテしちゃう。団長がお仕事頑張れるようにさっぱりしてスタミナもつけられる料理夏菜ちゃんに用意してもらったから食べてみて。",
+      "zhCN": "天一热就容易没胃口呢。但不吃饱的话可是会苦夏的。为了让团长能好好努力工作，我请小荠菜准备了既清爽又补充体力的菜肴，快尝尝看吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_summer002.mp3"
+    },
+    "c/160817/fkg_tsukimi001": {
+      "ja": "寂しがり屋のうさぎさんもお餅つきを頑張ってる。私も見習わなきゃ。ちょっとくらい寂しくても団長に甘いすぎないようにする。五条姉ちゃんに団長のぬいぐるみをもらえたらきっと我慢できるはず。",
+      "zhCN": "怕寂寞的小兔子也在努力捣年糕呢。我也得向它学习才行。就算有一点点寂寞，也尽量不向团长撒娇太多。如果能从鼠曲草姐姐那里拿到团长的玩偶，我肯定就能忍住了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tsukimi001.mp3"
+    },
+    "c/160817/fkg_tsukimi002": {
+      "ja": "お団子はいっぱい買ってある。お月様への感謝にお供え物をして残りは団長の分だよ。たくさんおかわりできるから一緒にお月見を楽しもうね。",
+      "zhCN": "团子我已经买了好多回来哦。先供奉一些感谢月亮，剩下的全都是团长的份。可以尽情续份，我们一起好好赏月吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tsukimi002.mp3"
+    },
+    "c/160817/fkg_autumn001": {
+      "ja": "ぬいぐるみ作り五条姉ちゃんに教えてもらえるの。芸術の秋だから一緒にいろんなぬいぐるみを作ろうって声をかけてもらえたんだよ。今からとっても楽しみ。",
+      "zhCN": "鼠曲草姐姐说要教我做玩偶呢。她说正值艺术之秋，叫我一起做各种各样的玩偶。我现在就开始好期待了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_autumn001.mp3"
+    },
+    "c/160817/fkg_autumn002": {
+      "ja": "この時期はすぐに暗くなって夜が長い。夜が長いとなんだか寂しくて眠れなくなっちゃうそう。任務中に睡眠不足で足を引っ張ったりしてチームの和を乱さないようにしないと。",
+      "zhCN": "这个时节天黑得很快，夜晚又漫长。夜一长就总觉得有点寂寞，好像要睡不着了呢。我得注意不能在任务中因为睡眠不足拖后腿，破坏队伍的和谐才行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_autumn002.mp3"
+    },
+    "c/160817/fkg_halloween001": {
+      "ja": "ハロウィンパーティーではみんなで団長に悪戯しちゃうよ。鈴代ちゃんが素敵な悪戯をたくさん考えてくれたからパーティーをお楽しみに。",
+      "zhCN": "在万圣节派对上，大家都要捉弄团长哦。小萝卜想了好多超棒的恶作剧，敬请期待派对吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_halloween001.mp3"
+    },
+    "c/160817/fkg_halloween002": {
+      "ja": "ハッピーハロウィン団長。町に行っていっぱいお菓子をもらってきた。はい。これは団長にもおすそわけ。食べちゃってもいいし誰かに声をかけられた時用に持ち歩くのもいいと思うよ。",
+      "zhCN": "万圣节快乐，团长。我去镇上讨了好多糖果回来哦。来，这也分团长一份。直接吃掉也行，留着带在身上以防有人来要糖我觉得也不错哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_halloween002.mp3"
+    },
+    "c/160817/fkg_winter001": {
+      "ja": "これからみんなで雪合戦するの。チームで連携を取るのもサポートするのも私は得意。だから勝てる自信あるんだ。団長もよかったら観戦しにきてね。",
+      "zhCN": "等会儿大家要一起打雪仗哦。无论是团队配合还是提供支援，我都很拿手，所以我有信心能赢。团长要是方便的话，也来观战吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_winter001.mp3"
+    },
+    "c/160817/fkg_winter002": {
+      "ja": "団長冬の間だけでいいから一緒に寝ちゃだめ。寒い日に1人だとなんだかいつもより寂しく感じるんだ。だから朝起きる時にとっても寂しくなっちゃうの。お願い聞いてくれたら五条姉ちゃんの真似して子守歌を歌ってあげる。",
+      "zhCN": "团长，只在冬天这段时间也好，不能和我一起睡吗？天气冷的时候一个人睡，总觉得比平时还要寂寞呢。所以早上醒来的时候就会变得好寂寞。要是你答应我的请求，我就学着鼠曲草姐姐的样子给你唱摇篮曲哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_winter002.mp3"
+    },
+    "c/160817/fkg_tanabata003": {
+      "ja": "折り鶴の七夕飾りたくさん作って飾っておいたよ。鶴の飾りには長生きを願う意味があるからみんながずっと健康で過ごせるようにて。でもちょっと飾りすぎちゃったかな。このままじゃ他のが飾れないかも。",
+      "zhCN": "我折了好多纸鹤做的七夕装饰挂上去了哦。因为纸鹤装饰有祈愿长寿的寓意，希望所有人都能一直健健康康的。不过是不是挂得有点太多了呢？这样下去说不定挂不上别的装饰了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tanabata003.mp3"
+    },
+    "c/160817/fkg_summer003": {
+      "ja": "着物姿だと暑いから普段の学校よりもタオルと冷たい飲み物が手放せないよ。最近はフラワーナイトみんなで協力し合って夏を乗り切るためにおすすめの秘書地がないかも探してるんだ。",
+      "zhCN": "穿和服实在挺热的，比起平时的打扮，毛巾和冷饮更是离不开手了。最近花骑士们大家也在齐心协力，找着有没有推荐的避暑地好一起度过夏天呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_summer003.mp3"
+    },
+    "c/160817/fkg_tsukimi003": {
+      "ja": "前の騎士団にいた頃にお月様には人を興奮させる力があるって教えてもらったの。それって本当。もし団長が興奮しちゃった時は私が力になるから正直に教えてほしいな。",
+      "zhCN": "以前待在别的骑士团时，有人告诉我月亮拥有让人兴奋的力量。那是真的吗？要是团长也变得兴奋起来了，我会帮你的，所以请老实告诉我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tsukimi003.mp3"
+    },
+    "c/160817/fkg_autumn003": {
+      "ja": "着付けの仕方を本で調べておく。覚えておけばみんなが着物を着る時に手伝ってあげられるから読書の秋を使って勉強するんだ。",
+      "zhCN": "我打算在书里查一查和服的穿法。只要记住了，等大家穿和服的时候就能帮忙了，所以我要趁着读书之秋好好学习。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_autumn003.mp3"
+    },
+    "c/160817/fkg_halloween003": {
+      "ja": "トリックオアトリート。団長にいたんお菓子ちょうだい。驚いた。今のは箱ちゃんの真似。可愛くお菓子をねだってみたよ。",
+      "zhCN": "「不给糖就捣蛋。团长哥哥，给我糖果嘛。」吓了一跳吧？刚才我是在模仿小繁缕，试着用可爱的方式要糖果哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_halloween003.mp3"
+    },
+    "c/160817/fkg_winter003": {
+      "ja": "寒さなんかに私は負けないってセリちゃんは冬の辛い任務も頑張ってる。少しでも協力したいから私も一緒に任務についていってるんだ。",
+      "zhCN": "小水芹说着「我才不会输给寒冷呢」，就连冬天辛苦的任务也在努力坚持着。我想哪怕能帮上一点忙也好，所以也陪着她一起去出任务了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_winter003.mp3"
+    },
+    "c/160817/fkg_newyear004": {
+      "ja": "団長。お年玉用意してくれてありがとう。七草乙女団みんなにお揃いのペンダントを買いたいから貯金させてもらうね。お金が貯まるの今から楽しみ。",
+      "zhCN": "团长，谢谢你准备的压岁钱。我想给七草少女团的大家买同款的吊坠，所以就先存起来哦。现在就已经开始期待钱存够的时候了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_newyear004.mp3"
+    },
+    "c/160817/fkg_valentine004": {
+      "ja": "団長に気持ちを伝えるためにチョコ作りを頑張る。不安な気持ちもあるけど頑張りたい気持ちの方が強い。女の子はバレンタインに強くなれるんだと思う。",
+      "zhCN": "为了把心意传达给团长，我要努力做巧克力。虽然心里也有些不安，但想要加油的心情更强烈。我觉得女孩子到了情人节就会变得坚强起来呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_valentine004.mp3"
+    },
+    "c/160817/fkg_whiteday004": {
+      "ja": "みんなの分のお菓子もう買ってあるんだね。これから私に言ってくるそっか。なら私団長が戻ってくるのを待ってる。本当は一緒に行きたいけどみんなのお邪魔虫になりたくないからちゃんと我慢するよ。",
+      "zhCN": "大家的份的点心你都已经买好了呢。接下来是要去送给她们吗？这样啊，那我就等着团长回来。其实我也想一起去，但不想打扰到大家，所以我会乖乖忍住的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_whiteday004.mp3"
+    },
+    "c/160817/fkg_spring004": {
+      "ja": "すずなちゃんが旅行した時に綺麗なお花がたくさん咲いてる場所を見つけたんだって。案内してくれるみたいだから団長も一緒に行こう。お弁当を持って七草乙女団みんなとピクニック。",
+      "zhCN": "小芜菁说她去旅行的时候，发现了一个开满漂亮花朵的地方呢。她好像愿意带我们去，团长也一起去吧。带上便当，和七草少女团的大家一起去野餐！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_spring004.mp3"
+    },
+    "c/160817/fkg_tanabata004": {
+      "ja": "後輩お姉ちゃんが手作りした特製のテルテル坊主があるの。そのテルテル坊主があれば絶対に雨なんて降らない。お空の恋人さんにとって最高のお守りだよね。",
+      "zhCN": "我有鼠曲草姐姐亲手做的特制晴天娃娃哦。只要有那个晴天娃娃在，就绝对不会下雨。对天上的那对恋人来说，这真是再好不过的护身符了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tanabata004.mp3"
+    },
+    "c/160817/fkg_summer004": {
+      "ja": "男の人は薄着で肌をたくさん出してる人に目が向いちゃうの。団長もいっぱい肌が見えてる服の方が好き。もしそうなら私襟元を広げて少しでも団長の好みに合わせるよ。",
+      "zhCN": "男孩子都会忍不住看穿得单薄、露出很多皮肤的人吗？团长也是更喜欢露肤度高一点的衣服吗？要是那样的话，我就把领口拉宽一点，哪怕只有一点点也要迎合团长的喜好哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_summer004.mp3"
+    },
+    "c/160817/fkg_tsukimi004": {
+      "ja": "今夜は綺麗な満月が見えるね、団長。お月見をするのにぴったりなまんまるのお月様。団長とならずっと一緒に見ていれそう。",
+      "zhCN": "今晚能看到好美的满月呢，团长。圆滚滚的月亮，最适合赏月了。只要是和团长一起，我感觉能一直看下去呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tsukimi004.mp3"
+    },
+    "c/160817/fkg_autumn004": {
+      "ja": "運動の秋はすずしろちゃんの特訓に付き合うことになったんだ。もっとフラワーナイトとして実力をつけますよってすごく意気込んでいるの。きっと頑張り過ぎちゃうから運動前と運動後のストレッチは私が念入りにサポートするつもりだよ。",
+      "zhCN": "运动之秋里，我答应陪小萝卜一起特训了。她说「我要作为花骑士变得更有实力」，干劲可足了呢。她肯定会拼得太狠，所以我打算在她运动前后仔细帮她做好拉伸。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_autumn004.mp3"
+    },
+    "c/160817/fkg_halloween004": {
+      "ja": "ハロウィンなんだから団長も仮装しないともったいないと思う。私が団長に似合うとびきり素敵な衣装を選んで見せるよ。",
+      "zhCN": "毕竟是万圣节，团长要是不变装一下我觉得太可惜了。我一定会帮团长挑一套最适合你、特别棒的服装的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_halloween004.mp3"
+    },
+    "c/160817/fkg_winter004": {
+      "ja": "七草乙女団みんなで作った鎌倉に団長を招待するね。定員はいるには少しだけ狭いけどその方がおしるこ饅頭みたいで温かいはず。",
+      "zhCN": "我要邀请团长来七草少女团大家一起搭的雪屋做客哦。要全部人都进去的话稍微有点挤，不过那样就像挤暖暖一样，应该会更暖和吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_winter004.mp3"
+    },
+    "c/160817/fkg_holychristmas004": {
+      "ja": "団長の部屋にあった大きな袋ってみんなへのクリスマスプレゼントだよね。あの届けに行くの。私もお手伝いしたい。サンタさんにとってのとの仲介役としてしっかりサポートして見せる。",
+      "zhCN": "团长房间里的那个大袋子，是准备送给大家的圣诞礼物吧？那个，去送礼物的时候……我也想来帮忙。我要当圣诞老人的驯鹿，好好地支援你！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_holychristmas004.mp3"
+    },
+    "c/160817/fkg_newyear005": {
+      "ja": "みんなと一緒に初日の出を見に行ったよ。山の向こうから登ってくるお日様がとっても綺麗だった。私も七草乙女団のみんなもすごく感動しちゃったんだ。",
+      "zhCN": "我和大家一起去看新年第一次日出了哦。从山那边升起来的太阳特别漂亮。我和七草少女团的大家都感动得不行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_newyear005.mp3"
+    },
+    "c/160817/fkg_valentine005": {
+      "ja": "ハッピーバレンタイン。私をイメージして作ったバレンタインチョコ受け取ってほしいな。見た目が可愛くなるように工夫して頑張ったから気に入ってもらえると嬉しい。",
+      "zhCN": "情人节快乐。我照着自己的印象做了情人节巧克力，希望你能收下呢。为了做得可爱一点我可是花了不少心思，你要是能喜欢我就开心了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_valentine005.mp3"
+    },
+    "c/160817/fkg_whiteday005": {
+      "ja": "バレンタインのお礼は何か物を貰うより団長との思い出がほしい。1日デートしてずっと一緒にいたいの。わがままなお願いかもしれないけどいい。",
+      "zhCN": "情人节的回礼，比起收到什么东西，我更想要和团长一起的回忆。我想和你约会一整天，一直待在一起。虽然这个请求可能有点任性，可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_whiteday005.mp3"
+    },
+    "c/160817/fkg_spring005": {
+      "ja": "新人のフラワーナイトさんと仲良くなったよ。この着物姿で私も学校を卒業したばかりに見えたみたい。同じ新人だって間違われて話しかけてもらったの。それがきっかけで仲良しになれたんだ。",
+      "zhCN": "我和新来的花骑士变得要好了哦。穿着这身和服，我好像也被看成刚从学校毕业的人了呢。对方以为我也是新人就来和我搭话，我们就借着这个契机成了好朋友。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_spring005.mp3"
+    },
+    "c/160817/fkg_tanabata005": {
+      "ja": "大好きな人たちとずっと一緒にいたい。昔から短冊に書くお願いは変わってないよ。団長に七草乙女団のみんなと一緒にいれることが私には一番幸せなことなんだ。",
+      "zhCN": "我想和最喜欢的人一直在一起。从很久以前起，写在许愿签上的愿望就一直没变过哦。能和团长、还有七草少女团的大家待在一起，对我来说就是最幸福的事了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tanabata005.mp3"
+    },
+    "c/160817/fkg_summer005": {
+      "ja": "団長と一緒に夏祭りに行ってみたい。人が大勢いてもはぐれないようにちゃんとお服を掴んでついていくから連れていってほしいな。",
+      "zhCN": "我想和团长一起去逛夏日祭。就算人很多，为了不走散我也会好好抓着你的衣服跟着走的，所以带我去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_summer005.mp3"
+    },
+    "c/160817/fkg_tsukimi005": {
+      "ja": "ずっと団長に伝えたいって思ってたの。団長と見るお月様が一番綺麗だって。うん。ちゃんと言えてよかった。",
+      "zhCN": "我一直都想告诉团长呢——和团长一起看的月亮是最美的。嗯，能好好说出口真是太好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_tsukimi005.mp3"
+    },
+    "c/160817/fkg_autumn005": {
+      "ja": "団長も一緒にご飯食べない。食欲の秋だから後輩お姉ちゃんが料理を作ってくれるって私も他のみんなにも声をかけてくれ。みんな揃うまで団長は後輩お姉ちゃんと待っててほしいな。",
+      "zhCN": "团长也要一起吃饭吗？因为是食欲之秋，鼠曲草姐姐说要做饭给我们吃呢。我这就去叫其他人过来。在人齐之前，团长就和鼠曲草姐姐先等着吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_autumn005.mp3"
+    },
+    "c/160817/fkg_halloween005": {
+      "ja": "子供たちがお菓子を貰いに来るはず。だからみんなでハロウィンにぴったりな飾りを準備しておいたよ。ジャックオーランタンと可愛いお化けの飾りで騎士団に来てくれた子供たちをワクワクドキドキさせるの。",
+      "zhCN": "小孩子们应该会来要糖果吧。所以大家一起提前准备了最适合万圣节的装饰哦。用杰克南瓜灯和可爱的小幽灵装饰，让来骑士团的孩子们既兴奋又期待呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_halloween005.mp3"
+    },
+    "c/160817/fkg_winter005": {
+      "ja": "団長の手赤くなってる。ちょっと貸してみて。私の両手でぎゅってしてすぐに温めるから。ちゃんと治るまではこのままね。",
+      "zhCN": "团长的手都冻红了。伸过来让我握一下。我用双手紧紧包住，很快就能捂热哦。在彻底暖过来之前就这样别动呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_winter005.mp3"
+    },
+    "c/160817/fkg_holychristmas005": {
+      "ja": "今年も1年間お疲れ様、団長。これまで溜まった疲れがほぐれるように疲労回復のストレッチを教えてあげる。その後でマッサージもしてあげるね。団長はじっとしてて大丈夫。全部私に任せてほしいな。",
+      "zhCN": "今年一整年也辛苦了，团长。为了帮你舒缓至今积攒下来的疲劳，我来教你缓解疲劳的拉伸运动吧。之后再帮你按按摩哦。团长只要安安静静待着就好，全都交给我吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160817-fkg_holychristmas005.mp3"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "description": "D0/D1/D2 ability rich-text highlighting boundary fixtures for Edge localization plugin.",
+  "cases": [
+    {
+      "id": "simple-stat-no-manual-brackets",
+      "category": "auto-highlight-basic",
+      "source": "[2人][ボス戦闘時]攻撃力上昇:25%",
+      "nativeTagged": "[<other>2人</other>][ボス戦闘時]攻撃力上昇:<other>25%</other>",
+      "styles": { "default": {}, "other": { "fill": "#00FF00" } },
+      "expectedPlain": "[2人][首领战时]攻击力提升:25%",
+      "expectedKeywordTags": [],
+      "expectedAutoHighlightTokensAfterD1": ["2人", "25%"],
+      "forbiddenAutoTokens": ["首领战时", "攻击力"]
+    },
+    {
+      "id": "keyword-plus-target-and-pct",
+      "category": "keyword-and-auto",
+      "source": "[自身]【クリティカル】ダメージ上昇:100%",
+      "nativeTagged": "[<other>自身</other>]<id10>クリティカル</id10>ダメージ上昇:<other>100%</other>",
+      "styles": { "default": {}, "id10": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedPlain": "[自身]暴击伤害提升:100%",
+      "expectedKeywordTags": [{ "tag": "id10", "text": "暴击" }],
+      "expectedAutoHighlightTokensAfterD1": ["自身", "100%"]
+    },
+    {
+      "id": "protected-keyword-contains-target-substring",
+      "category": "keyword-protection",
+      "source": "[5人]【与ダメージ上昇】:|PTの自身と【同じ国家の数に応じ】最大150%|(1人:50%、2人:60%、3人:80%、4人:100%、5人:150%)",
+      "nativeTagged": "[<other>5人</other>]<id20>与ダメージ上昇</id20>:|PTの<other>自身</other>と<id21>同じ国家の数に応じ</id21>最大<other>150%</other>|(<other>1人</other>:<other>50%</other>、<other>2人</other>:<other>60%</other>、<other>3人</other>:<other>80%</other>、<other>4人</other>:<other>100%</other>、<other>5人</other>:<other>150%</other>)",
+      "styles": { "default": {}, "id20": { "fill": "#55CCFF" }, "id21": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedKeywordTags": [
+        { "tag": "id20", "text": "造成的伤害提升" },
+        { "tag": "id21", "text": "与自身同国家的人数" }
+      ],
+      "mustNotSplitTags": ["id20", "id21"]
+    },
+    {
+      "id": "protected-hp-space-keyword",
+      "category": "keyword-protection",
+      "source": "[5人]【HP保護】追加:50%",
+      "nativeTagged": "[<other>5人</other>]<id30>HP保護</id30>追加:<other>50%</other>",
+      "styles": { "default": {}, "id30": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedPlain": "[5人]追加HP 保护:50%",
+      "expectedKeywordTags": [{ "tag": "id30", "text": "HP 保护" }],
+      "expectedAutoHighlightTokensAfterD1": ["5人", "50%"]
+    },
+    {
+      "id": "numeric-range-multiplier",
+      "category": "range-integrity",
+      "source": "[5人]スキル発動率:自身のスキルLvに応じ(1.28～1.36)倍",
+      "nativeTagged": "[<other>5人</other>]スキル発動率:<other>自身</other>のスキルLvに応じ(<other>1.28～1.36</other>)倍",
+      "styles": { "default": {}, "other": { "fill": "#00FF00" } },
+      "expectedAutoHighlightTokensAfterD1": ["5人", "自身", "1.28～1.36倍"],
+      "mustNotSplitTokens": ["1.28～1.36"]
+    },
+    {
+      "id": "ordinal-turn-and-next-turn",
+      "category": "turn-highlight",
+      "source": "[自身]【回避】率上昇:55%、3ターン目以降40%",
+      "nativeTagged": "[<other>自身</other>]<id40>回避</id40>率上昇:<other>55%</other>、<other>3ターン</other>目以降<other>40%</other>",
+      "styles": { "default": {}, "id40": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedKeywordTags": [{ "tag": "id40", "text": "回避" }],
+      "expectedAutoHighlightTokensAfterD1": ["自身", "55%", "第3回合", "40%"]
+    },
+    {
+      "id": "attribute-contextual-highlight",
+      "category": "attribute-context",
+      "source": "[2人]【攻撃属性追加】:魔",
+      "nativeTagged": "[<other>2人</other>]<id50>攻撃属性追加</id50>:<other>魔</other>",
+      "styles": { "default": {}, "id50": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedPlain": "[2人]追加攻击属性:魔",
+      "expectedKeywordTags": [{ "tag": "id50", "text": "追加攻击属性" }],
+      "expectedAutoHighlightTokensAfterD1": ["2人", "魔"]
+    },
+    {
+      "id": "attribute-target-combo",
+      "category": "attribute-context",
+      "source": "[突属性5人]攻撃力上昇15%",
+      "nativeTagged": "[<other>突属性</other><other>5人</other>]攻撃力上昇<other>15%</other>",
+      "styles": { "default": {}, "other": { "fill": "#00FF00" } },
+      "expectedAutoHighlightTokensAfterD1": ["突属性", "5人", "15%"]
+    },
+    {
+      "id": "multiline-with-hyphen-divider",
+      "category": "hyphen-per-line",
+      "source": "[5人]攻撃力上昇:25%\n------------【黄金の力の種】------------\n[自身]【回避】率上昇:55%、3ターン目以降40%",
+      "nativeTagged": "[<other>5人</other>]攻撃力上昇:<other>25%</other>\n------------<id60>黄金の力の種</id60>------------\n[<other>自身</other>]<id61>回避</id61>率上昇:<other>55%</other>、<other>3ターン</other>目以降<other>40%</other>",
+      "styles": { "default": {}, "id60": { "fill": "#FFCC00" }, "id61": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "skipCatalogLookup": true,
+      "mockZh": "[5人]攻击力提升:25%\n------------【黄金之力种子】------------\n[自身]【回避】率提升:55%，第3回合起为40%",
+      "expectedKeywordTags": [
+        { "tag": "id60", "text": "黄金之力种子" },
+        { "tag": "id61", "text": "回避" }
+      ],
+      "hyphenLineMustKeepPlain": "------------<id60>黄金之力种子</id60>------------",
+      "expectedAutoHighlightTokensAfterD1": ["5人", "25%", "自身", "55%", "第3回合", "40%"]
+    },
+    {
+      "id": "manual-brackets-idempotency",
+      "category": "manual-idempotency",
+      "source": "[5人]確定【ガッツ】:1回",
+      "nativeTagged": "[<other>5人</other>]確定<id70>ガッツ</id70>:<other>1回</other>",
+      "styles": { "default": {}, "id70": { "fill": "#55CCFF" }, "other": { "fill": "#00FF00" } },
+      "expectedPlain": "[5人]必定毅力:1次",
+      "expectedKeywordTags": [{ "tag": "id70", "text": "毅力" }],
+      "expectedAutoHighlightTokensAfterD1": ["5人", "1次"]
+    },
+    {
+      "id": "false-positive-attribute-guard",
+      "category": "false-positive-guard",
+      "source": "[自身]上限解放テスト",
+      "nativeTagged": "[<other>自身</other>]上限解放テスト",
+      "styles": { "default": {}, "other": { "fill": "#00FF00" } },
+      "skipCatalogLookup": true,
+      "mockZh": "[自身]可突破上限、施展魔法、打倒敌人、斩杀目标、突击前方",
+      "forbiddenAutoTokens": ["突", "魔", "打", "斩"]
+    },
+    {
+      "id": "missing-style-id-conservative-fallback",
+      "category": "conservative-fallback",
+      "source": "[5人]【HP保護】追加:50%",
+      "nativeTagged": "[<other>5人</other>]<id999>HP保護</id999>追加:<other>50%</other>",
+      "styles": { "default": {} },
+      "expectedPlain": "[5人]追加HP 保护:50%",
+      "forbiddenTags": ["id999", "other"]
+    },
+    {
+      "id": "shared-alias-ambiguity-guard",
+      "category": "ambiguity-guard",
+      "source": "[自身]【回避】と【回避率】テスト",
+      "nativeTagged": "[<other>自身</other>]<id80>回避</id80>と<id81>回避率</id81>テスト",
+      "styles": { "default": {}, "id80": { "fill": "#55CCFF" }, "id81": { "fill": "#FFAA00" }, "other": { "fill": "#00FF00" } },
+      "skipCatalogLookup": true,
+      "mockZh": "[自身]【回避】与【回避率】测试",
+      "expectedKeywordTags": [
+        { "tag": "id80", "text": "回避" },
+        { "tag": "id81", "text": "回避率" }
+      ]
+    },
+    {
+      "id": "no-other-style-skips-auto-highlight",
+      "category": "style-gate",
+      "source": "[2人][ボス戦闘時]攻撃力上昇:25%",
+      "nativeTagged": "[2人][ボス戦闘時]攻撃力上昇:25%",
+      "styles": { "default": {} },
+      "expectedPlain": "[2人][首领战时]攻击力提升:25%",
+      "forbiddenTags": ["other"]
+    }
+  ],
+  "d2aApprovedCount": 36
+}

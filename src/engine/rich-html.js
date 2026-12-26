@@ -31,24 +31,203 @@
     return pendingRichText.has(text);
   }
 
+  const ABILITY_AUTO_HIGHLIGHT_PATTERNS = [
+    { kind: "range", pattern: /[+＋]?[0-9]+(?:\.[0-9]+)?[%％]?～[0-9]+(?:\.[0-9]+)?(?:[%％]|倍|人|名|次|个|回合)?/gu },
+    { kind: "target", pattern: /敌方全体|敌方单体|敌方[0-9]+名|随机[0-9]+名|敌人数|自身/gu },
+    { kind: "number", pattern: /第[0-9]+回合|下一回合|[+＋]?[0-9]+(?:\.[0-9]+)?(?:[%％]|倍|人|名|次|个|回合)/gu },
+    { kind: "attribute", pattern: /(?:[斩打突魔][・·])+[斩打突魔](?:属性)?|[斩打突魔]属性/gu },
+    { kind: "attribute", pattern: /(?<=[:：])[斩打突魔](?=$|[\]）)，、\s])/gu },
+  ];
+
+  function parseMarkedText(marked) {
+    const manualSpans = [];
+    let plain = "";
+    let last = 0;
+    for (const match of marked.matchAll(/【([^】]+)】/gu)) {
+      plain += marked.slice(last, match.index);
+      const start = plain.length;
+      plain += match[1];
+      manualSpans.push({ start, end: plain.length, text: match[1] });
+      last = match.index + match[0].length;
+    }
+    plain += marked.slice(last);
+    return { plain, manualSpans };
+  }
+
+  function buildNativeKeywordInfo(source, styles) {
+    const primary = new Map();
+    const secondary = new Map();
+    const entries = [];
+    if (typeof source !== "string" || !styles || !ns.state.catalog?.character?.keywords) {
+      return { resolve: () => null, entries };
+    }
+
+    const add = (map, word, tag) => {
+      let set = map.get(word);
+      if (!set) map.set(word, set = new Set());
+      set.add(tag);
+    };
+
+    const seenTag = new Set();
+    for (const [, tag, word] of source.matchAll(/<([A-Za-z][\w-]*)>([^<>]+)<\/\1>/gu)) {
+      if (tag === "other" || !Object.hasOwn(styles, tag)) continue;
+      const aliases = ns.api.resolveKeywordAliases(word);
+      if (!aliases.length) continue;
+      if (aliases[0]) add(primary, aliases[0], tag);
+      for (let i = 1; i < aliases.length; i++) {
+        if (aliases[i]) add(secondary, aliases[i], tag);
+      }
+      if (!seenTag.has(tag)) {
+        seenTag.add(tag);
+        entries.push({ tag, aliases });
+      }
+    }
+
+    const resolve = (word) => {
+      const p = primary.get(word);
+      if (p) return p.size === 1 ? [...p][0] : null;
+      const s = secondary.get(word);
+      if (s) return s.size === 1 ? [...s][0] : null;
+      return null;
+    };
+
+    return { resolve, entries };
+  }
+
+  function collectSegmentHighlightSpans(source, markedOutput, styles, { enableAuto = false, autoTag = "other" } = {}) {
+    const { plain, manualSpans } = parseMarkedText(markedOutput);
+    const kwInfo = buildNativeKeywordInfo(source, styles);
+    const spans = [];
+    const matchedKeywordTags = new Set();
+    const occupied = (start, end) => spans.some((s) => start < s.end && end > s.start);
+
+    // Priority 1a & 2: native keyword spans (from 【】) > existing manual 【】 spans
+    for (const ms of manualSpans) {
+      const kwTag = kwInfo.resolve(ms.text);
+      if (kwTag) {
+        spans.push({ start: ms.start, end: ms.end, kind: "keyword", tag: kwTag });
+        matchedKeywordTags.add(kwTag);
+      } else if (autoTag && Object.hasOwn(styles ?? {}, autoTag)) {
+        spans.push({ start: ms.start, end: ms.end, kind: "manual", tag: autoTag });
+      }
+    }
+
+    // Priority 1b: native <idN> keywords that the game auto-tagged without 【】 in JA MasterData
+    for (const { tag, aliases } of kwInfo.entries) {
+      if (matchedKeywordTags.has(tag)) continue;
+      const sortedAliases = [...aliases].sort((a, b) => b.length - a.length);
+      for (const alias of sortedAliases) {
+        if (!alias || kwInfo.resolve(alias) !== tag) continue;
+        let idx = 0;
+        let hit = false;
+        while ((idx = plain.indexOf(alias, idx)) !== -1) {
+          const end = idx + alias.length;
+          if (!occupied(idx, end)) {
+            spans.push({ start: idx, end, kind: "keyword", tag });
+            matchedKeywordTags.add(tag);
+            hit = true;
+          }
+          idx = end;
+        }
+        if (hit) break;
+      }
+    }
+
+    // Priority 3: per-logical-line auto-highlighting (matching game's COLOR_PATTERN & '-' skip)
+    if (enableAuto && autoTag && Object.hasOwn(styles ?? {}, autoTag)) {
+      const sourcePlain = typeof source === "string" ? source.replace(/<\/?[A-Za-z][\w-]*>/gu, "") : "";
+      const sourceLines = sourcePlain.split("\n");
+      const plainLines = plain.split("\n");
+      let lineStart = 0;
+      for (let i = 0; i < plainLines.length; i++) {
+        const line = plainLines[i];
+        const refSource = sourceLines.length === plainLines.length ? sourceLines[i] : (plainLines.length === 1 ? sourcePlain : "");
+        if (!line.includes("-") && !refSource.includes("-")) {
+          for (const { kind, pattern } of ABILITY_AUTO_HIGHLIGHT_PATTERNS) {
+            pattern.lastIndex = 0;
+            for (const match of line.matchAll(pattern)) {
+              const start = lineStart + match.index;
+              const end = start + match[0].length;
+              if (end > start && !occupied(start, end)) {
+                spans.push({ start, end, kind, tag: autoTag });
+              }
+            }
+          }
+        }
+        lineStart += line.length + 1;
+      }
+    }
+
+    spans.sort((a, b) => a.start - b.start);
+    return { plain, spans };
+  }
+
+  function collectAbilityHighlightSpans(source, markedOutput, styles, options = {}) {
+    const normMarked = typeof markedOutput === "string" ? markedOutput.replace(/\r\n?/gu, "\n") : "";
+    const normSource = typeof source === "string" ? source.replace(/\r\n?/gu, "\n") : source;
+    if (typeof normSource === "string") {
+      const sourceLines = normSource.split("\n");
+      const markedLines = normMarked.split("\n");
+      if (sourceLines.length === markedLines.length && markedLines.length > 1) {
+        const plainParts = [];
+        const spans = [];
+        let offset = 0;
+        for (let i = 0; i < markedLines.length; i++) {
+          const seg = collectSegmentHighlightSpans(sourceLines[i], markedLines[i], styles, options);
+          plainParts.push(seg.plain);
+          for (const s of seg.spans) {
+            spans.push({ ...s, start: s.start + offset, end: s.end + offset });
+          }
+          offset += seg.plain.length + 1;
+        }
+        return { plain: plainParts.join("\n"), spans };
+      }
+    }
+    return collectSegmentHighlightSpans(normSource, normMarked, styles, options);
+  }
+
+  function renderAbilityRichText(source, markedOutput, styles) {
+    const hasOther = Object.hasOwn(styles ?? {}, "other");
+    const { plain, spans } = collectAbilityHighlightSpans(source, markedOutput, styles, {
+      enableAuto: hasOther,
+      autoTag: hasOther ? "other" : null,
+    });
+    if (!spans.length) return plain;
+    let out = "";
+    let cursor = 0;
+    for (const span of spans) {
+      if (span.start < cursor) continue;
+      out += plain.slice(cursor, span.start);
+      out += span.tag ? `<${span.tag}>${plain.slice(span.start, span.end)}</${span.tag}>` : plain.slice(span.start, span.end);
+      cursor = span.end;
+    }
+    return out + plain.slice(cursor);
+  }
+
+  function renderAbilityMarkedText(source, markedOutput) {
+    const { plain, spans } = collectAbilityHighlightSpans(source, markedOutput, { other: {} }, {
+      enableAuto: true,
+      autoTag: "other",
+    });
+    if (!spans.length) return plain;
+    let out = "";
+    let cursor = 0;
+    for (const span of spans) {
+      if (span.start < cursor) continue;
+      out += plain.slice(cursor, span.start);
+      out += `【${plain.slice(span.start, span.end)}】`;
+      cursor = span.end;
+    }
+    return out + plain.slice(cursor);
+  }
+
   function translateRichEntry(value, styles, keepHighlights) {
     const source = ns.api.abilityKey(value);
     const output = ns.state.catalog.richEntries.get(source)?.[0];
     if (!output || ns.api.numbers(source) !== ns.api.numbers(output)) return undefined;
     if (keepHighlights) return output;
 
-    // Keep the original generated keyword identifiers for the game's popups.
-    const highlights = new Map();
-    for (const [, tag, word] of value.matchAll(/<([A-Za-z][\w-]*)>([^<>]+)<\/\1>/gu)) {
-      if (tag === "other" || !Object.hasOwn(styles ?? {}, tag)) continue;
-      for (const translation of ns.state.catalog.character.keywords?.[ns.api.abilityKey(word)] ?? []) {
-        highlights.set(translation, tag);
-      }
-    }
-    return output.replace(/【([^】]+)】/gu, (_, word) => {
-      const tag = highlights.get(word) ?? (Object.hasOwn(styles ?? {}, "other") ? "other" : null);
-      return tag ? `<${tag}>${word}</${tag}>` : word;
-    });
+    return renderAbilityRichText(value, output, styles);
   }
 
   function translateKeywordHelp(value, styles) {
@@ -58,7 +237,7 @@
     const tags = new Map();
     for (const [, tag, word] of value.matchAll(/<(id\d+)>([^<>]+)<\/\1>/gu)) {
       if (!Object.hasOwn(styles, tag)) continue;
-      const aliases = catalog.character.keywords[ns.api.abilityKey(word)] ?? [];
+      const aliases = ns.api.resolveKeywordAliases(word);
       for (const label of [...aliases, catalog.ui.entries[word], catalog.character.entries[word], word]) {
         if (label && output.includes(label)) tags.set(label, tag);
       }
@@ -103,7 +282,7 @@
         (ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source))) return undefined;
 
     const rich = translateRichText(source, undefined, true);
-    if (rich !== source) return rich;
+    if (rich !== source) return renderAbilityMarkedText(source, rich);
     const output = ns.api.getFlowerMemoryText(source) ?? ns.api.translateEnchantAbility(source);
     if (!output || output === source || !ns.api.sameTags(source, output) ||
         ns.api.numbers(source) !== ns.api.numbers(output)) return undefined;
@@ -399,5 +578,6 @@
     return translateRichSourceDetailed(source).output;
   }
   Object.assign(ns.api, { translateRichText, preserveRichTagMetrics, installRichItemMessages, translateRichItemMessage, translateRichSourceDetailed, translateRichSource,
-    usesConvertedFont, wasRichTextConverted, translatePartyAbilityText });
+    usesConvertedFont, wasRichTextConverted, translatePartyAbilityText,
+    collectAbilityHighlightSpans, renderAbilityRichText, renderAbilityMarkedText });
 })();

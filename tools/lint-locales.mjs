@@ -1,6 +1,8 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import validateStoryPaths from "../story-paths.js";
+import { auditSpeakers, storyMetaFiles, checkSpeakerCategory, collectSpeakerTables } from "./story-speakers.mjs";
 
 const root = fileURLToPath(new URL("../locales/zh-CN/", import.meta.url));
 const standaloneMenus = new Set(["character-menu.json", "equipment-menu.json", "additional-menus.json"]);
@@ -8,10 +10,13 @@ const errors = [];
 const warnings = [];
 const exact = new Map();
 const voiceResources = new Set();
+const characterProfiles = new Map();
 const aliases = new Map();
 const normalized = value => value.normalize("NFKC").replace(/\s/gu, "");
 const markup = value => (value.match(/<\/?[A-Za-z][^<>]*>/gu) ?? []).join("\n");
 const numbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>/gu, "").normalize("NFKC").match(/\d+(?:[.,]\d+)*/gu) ?? []).join("|");
+const sortedNumbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>/gu, "").normalize("NFKC").match(/\d+(?:[.,]\d+)*/gu) ?? []).sort().join("|");
+const normalizeAbilityRow = row => (Array.isArray(row) && row.length === 3 && row[2] === null ? [row[0], row[1]] : row);
 const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
 let files = 0;
 let storyCount = 0;
@@ -83,30 +88,40 @@ function pattern(row, field, file) {
   }
 }
 
-const bins = new Set();
+const bins = new Map();
+const speakerTables = new Map();
 for (const directory of ["character story", "main and event story"]) {
   for (const file of readdirSync(join(root,directory))) {
     if (!/^[a-f0-9]{32}\.bin$/u.test(file)) continue;
     if (bins.has(file)) errors.push("重复剧情文件名 " + file);
-    bins.add(file);
+    bins.set(file, directory);
     storyCount++;
   }
 }
 
 for (const directory of ["ui and others","stages","items","equipment","garden","archive","story-meta","flower-memory","skills","characters","voice-subtitles"]) {
-  for (const file of readdirSync(join(root,directory)).filter(name => name.endsWith(".json")).sort()) {
+  const folder = join(root,directory);
+  const jsonFiles = directory === "story-meta" ? storyMetaFiles(folder) : readdirSync(folder).filter(name => name.endsWith(".json")).sort();
+  for (const file of jsonFiles) {
     const relative = directory + "/" + file;
     const bytes = readFileSync(join(root,relative),"utf8").replace(/^\uFEFF/u,"");
     let data;
     try {
       data = JSON.parse(bytes);
       duplicateJsonKeys(bytes,relative);
+      if (relative === "story-meta/story-paths.json") validateStoryPaths(data?.storyPaths, bins);
       if (!data || Array.isArray(data) || typeof data !== "object") throw new Error("需要 JSON 对象");
+      if (directory === "story-meta") checkSpeakerCategory(file,data,bins);
     } catch (error) {
       errors.push(relative + " " + error.message);
       continue;
     }
     files++;
+    if (Object.hasOwn(data, "storySpeakers") || Object.hasOwn(data, "storySpeakerGroups")) {
+      if (directory !== "story-meta") errors.push(relative + " 说话人映射须放在 story-meta");
+      else collectSpeakerTables(relative, data, speakerTables);
+    }
+    if (directory === "characters") characterProfiles.set(relative, data);
     if (directory === "voice-subtitles") {
       const nonempty = value => typeof value === "string" && value.trim().length > 0;
       if (!nonempty(data.characterVersion) || !data.voices || Array.isArray(data.voices) ||
@@ -124,14 +139,154 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
     }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
     const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
-    for (const field of ["entries","materialEntries","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries","loginBonusEntries","skinNames"]) {
+    for (const field of ["entries","materialEntries","equipmentLevelBases","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries","loginBonusEntries","skinNames"]) {
       for (const [source,target] of Object.entries(data[field] ?? {})) register(scope + field,source,target,relative);
+    }
+    if (data.equipmentLevelBases) {
+      for (const base of Object.keys(data.equipmentLevelBases)) {
+        if (Object.hasOwn(data.materialEntries ?? {}, base)) {
+          errors.push(relative + " equipmentLevelBases 与 materialEntries 重复定义基础装备 " + JSON.stringify(base));
+        }
+        for (let lvl = 1; lvl <= 10; lvl++) {
+          const enhanced = `${base}+${lvl}`;
+          if (Object.hasOwn(data.materialEntries ?? {}, enhanced)) {
+            errors.push(relative + " 重复收录可由 equipmentLevelBases 派生的强化装备 " + JSON.stringify(enhanced));
+          }
+        }
+      }
     }
     for (const [area,terms] of Object.entries(data.scopedEntries ?? {})) {
       for (const [source,target] of Object.entries(terms)) register("scope." + area,source,target,relative);
     }
+    for (const [area, groups] of Object.entries(data.scopedEntryGroups ?? {})) {
+      if (!Array.isArray(groups) || !groups.length) {
+        errors.push("scopedEntryGroups 格式无效 " + relative + " " + area);
+        continue;
+      }
+      for (const group of groups) {
+        if (typeof group?.ja !== "string" || !group.ja.trim() || typeof group?.zh !== "string" || !group.zh.trim() ||
+            !Array.isArray(group.values) || !group.values.length) {
+          errors.push("scopedEntryGroups 分组格式无效 " + relative + " " + area);
+          continue;
+        }
+        for (const raw of group.values) {
+          const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+          const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+            Object.hasOwn(params, name) ? String(params[name]) : m);
+          const source = fill(group.ja);
+          const target = fill(group.zh);
+          if (/\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(source) || /\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(target)) {
+            errors.push("scopedEntryGroups 存在未替换命名占位符 " + relative + " " + area + " " + JSON.stringify(source));
+            continue;
+          }
+          register("scope." + area, source, target, relative);
+        }
+      }
+    }
     for (const [source,target] of data.richEntries ?? []) register(scope + "richEntries",source,target,relative);
-    for (const field of ["patterns","htmlPatterns","itemRichPatterns","missionPatterns","whalePatterns"]) {
+    for (const row of data.keywordDescriptions ?? []) {
+      if (!Array.isArray(row) || row.length !== 4 || typeof row[0] !== "string" || !row[0].trim() ||
+          typeof row[1] !== "string" || !row[1].trim() ||
+          (typeof row[2] !== "number" || !Number.isFinite(row[2]) || row[2] <= 0) ||
+          (row[3] !== "all" && row[3] !== "ui-rich")) {
+        errors.push("keywordDescriptions 格式无效 " + relative + " " + JSON.stringify(row).slice(0, 80));
+        continue;
+      }
+      const [source, richTarget, , kdScope] = row;
+      const plainTarget = richTarget.replace(/[【】]/gu, "");
+      if ((richTarget.match(/【/gu) || []).length !== (richTarget.match(/】/gu) || []).length) {
+        errors.push("keywordDescriptions 【】括号未闭合 " + relative + " " + JSON.stringify(source).slice(0, 80));
+      }
+      register(scope + "entries", source, plainTarget, relative);
+      register(scope + "richEntries", source, richTarget, relative);
+      if (kdScope === "all") register("character.sharedEntries", source, plainTarget, relative);
+    }
+    for (const [source,target] of Object.entries(data.keywordCharacterEntries ?? {})) {
+      register(scope + "entries", source, target, relative);
+      register("character.sharedEntries", source, target, relative);
+    }
+    for (const field of ["flowerMemoryAbilities", "flowerMemoryAbilityFragments"]) {
+      for (const [source, target] of Object.entries(data[field] ?? {})) {
+        register("scope.flowerMemoryText", source, target, relative);
+      }
+    }
+    for (const group of data.flowerMemoryAbilityGroups ?? []) {
+      if (typeof group?.ja !== "string" || !group.ja.trim() || typeof group?.zh !== "string" || !group.zh.trim() ||
+          !Array.isArray(group.values) || !group.values.length) {
+        errors.push("flowerMemoryAbilityGroups 分组格式无效 " + relative);
+        continue;
+      }
+      for (const raw of group.values) {
+        const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+        const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+          Object.hasOwn(params, name) ? String(params[name]) : m);
+        const source = fill(group.ja);
+        const target = fill(group.zh);
+        if (/\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(source) || /\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(target)) {
+          errors.push("flowerMemoryAbilityGroups 存在未替换命名占位符 " + relative + " " + JSON.stringify(source));
+          continue;
+        }
+        register("scope.flowerMemoryText", source, target, relative);
+        if (source.includes("※") && !target.includes("※")) {
+          errors.push("flowerMemoryAbilityGroups 缺失原文 ※ 附注分隔 " + relative + " " + JSON.stringify(source).slice(0, 80));
+        }
+      }
+    }
+    for (const [source,target] of Object.entries(data.characterEntries ?? {})) register("character.sharedEntries",source,target,relative);
+    for (const [source,target] of Object.entries(data.battleSkills?.characterEntries ?? {})) register("character.sharedEntries",source,target,relative);
+    for (const row of data.sharedAbilities ?? []) {
+      if (!Array.isArray(row) || row.length < 2 || row.length > 3 || typeof row[0] !== "string" || !row[0].trim() ||
+          typeof row[1] !== "string" || !row[1].trim() ||
+          (row.length === 3 && (typeof row[2] !== "number" || !Number.isFinite(row[2]) || row[2] <= 0))) {
+        errors.push("sharedAbilities 格式无效 " + relative + " " + JSON.stringify(row).slice(0, 60));
+        continue;
+      }
+      const key = "character.sharedAbilities\0" + row[0];
+      if (exact.has(key)) errors.push("character.sharedAbilities 重复原文 " + JSON.stringify(row[0]) + " " + exact.get(key) + " / " + relative);
+      else exact.set(key, relative);
+      if (placeholders(row[0]) !== placeholders(row[1]) || markup(row[0]) !== markup(row[1]) ||
+          sortedNumbers(row[0]) !== sortedNumbers(row[1])) {
+        warnings.push("character.sharedAbilities 数值、占位符或 HTML 标签存在差异 " + relative + " " + JSON.stringify(row[0]).slice(0, 130));
+      }
+    }
+    for (const group of data.sharedAbilityGroups ?? []) {
+      if (typeof group?.ja !== "string" || !group.ja.trim() || typeof group?.zh !== "string" || !group.zh.trim() ||
+          !Array.isArray(group.values) || !group.values.length ||
+          (group.width !== undefined && (typeof group.width !== "number" || !Number.isFinite(group.width) || group.width <= 0))) {
+        errors.push("sharedAbilityGroups 分组格式无效 " + relative);
+        continue;
+      }
+      for (const raw of group.values) {
+        const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+        const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+          Object.hasOwn(params, name) ? String(params[name]) : m);
+        const ja = fill(group.ja);
+        const zh = fill(group.zh);
+        if (/\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(ja) || /\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(zh)) {
+          errors.push("sharedAbilityGroups 存在未替换命名占位符 " + relative + " " + JSON.stringify(ja));
+          continue;
+        }
+        const key = "character.sharedAbilities\0" + ja;
+        if (exact.has(key)) errors.push("character.sharedAbilities 重复原文 " + JSON.stringify(ja) + " " + exact.get(key) + " / " + relative);
+        else exact.set(key, relative);
+        if (placeholders(ja) !== placeholders(zh) || markup(ja) !== markup(zh) || sortedNumbers(ja) !== sortedNumbers(zh)) {
+          warnings.push("character.sharedAbilityGroups 数值、占位符或 HTML 标签存在差异 " + relative + " " + JSON.stringify(ja).slice(0, 130));
+        }
+      }
+    }
+    if (relative === "skills/ability-keywords.json" && Object.hasOwn(data, "keywords")) {
+      if (!data.keywords || Array.isArray(data.keywords) || typeof data.keywords !== "object") {
+        errors.push("ability-keywords.json keywords 格式无效");
+      } else {
+        for (const [kw, list] of Object.entries(data.keywords)) {
+          if (!kw.trim() || !Array.isArray(list) || !list.length ||
+              list.some(w => typeof w !== "string" || !w.trim()) || new Set(list).size !== list.length) {
+            errors.push("ability-keywords.json keywords 条目无效 " + JSON.stringify(kw));
+          }
+        }
+      }
+    }
+    for (const field of ["patterns","itemPatterns","htmlPatterns","itemRichPatterns","missionPatterns","whalePatterns"]) {
       for (const row of data[field] ?? []) pattern(row,scope + field,relative);
     }
     for (const field of ["entries","names"]) {
@@ -147,6 +302,11 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
       if (typeof template !== "string" || !template.trim()) errors.push("模板无效 " + relative + " " + name);
     }
     if (file === "text-templates.json") {
+      for (const deprecated of ["literalSlots", "dynamicArgumentSlots"]) {
+        if (Object.hasOwn(data, deprecated)) {
+          errors.push("text-templates.json 禁止继续使用已废弃字段 " + deprecated + "，请改用 templateArguments");
+        }
+      }
       const validArgTypes = new Set([
         "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission",
         "literal", "fixed", "fixed:country", "fixed:duration", "fixed:deadline", "count", "price", "rich", "rich:sugorokuList",
@@ -170,13 +330,323 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
   }
 }
 
+// The runtime shares one exact index across all character versions and skins.
+// Keep different source spellings separate, including punctuation, spaces and width.
+const characterTranslations = new Map();
+const sharedCharEntries = new Map();
+const sharedAbilityRows = new Set();
+const sharedKeywordEntries = new Map();
+const battleSkillPatterns = [];
+{
+  const ccPath = join(root, "ui and others/character-common.json");
+  const bstPath = join(root, "skills/battle-skill-templates.json");
+  const asPath = join(root, "skills/ability-shared.json");
+  const akPath = join(root, "skills/ability-keywords.json");
+  const bstData = existsSync(bstPath) ? JSON.parse(readFileSync(bstPath, "utf8")) : {};
+  for (const row of bstData.battleSkills?.patterns ?? []) {
+    if (Array.isArray(row) && typeof row[0] === "string") {
+      try { battleSkillPatterns.push(new RegExp(row[0], "u")); } catch {}
+    }
+  }
+  const akData = existsSync(akPath) ? JSON.parse(readFileSync(akPath, "utf8")) : {};
+  const akCharMap = Object.create(null);
+  for (const row of akData.keywordDescriptions ?? []) {
+    if (Array.isArray(row) && row[3] === "all" && typeof row[0] === "string" && typeof row[1] === "string") {
+      akCharMap[row[0]] = row[1].replace(/[【】]/gu, "");
+    }
+  }
+  for (const [source, translation] of Object.entries(akData.keywordCharacterEntries ?? {})) {
+    akCharMap[source] = translation;
+  }
+  for (const [srcFile, map] of [
+    ["ui and others/character-common.json", existsSync(ccPath) ? JSON.parse(readFileSync(ccPath, "utf8")).characterEntries : {}],
+    ["skills/battle-skill-templates.json", bstData.battleSkills?.characterEntries],
+    ["skills/ability-keywords.json", akCharMap],
+  ]) {
+    for (const [source, translation] of Object.entries(map ?? {})) {
+      sharedCharEntries.set(source, { translation, srcFile });
+      const variants = characterTranslations.get(source) ?? new Map();
+      const filesForTranslation = variants.get(translation) ?? [];
+      filesForTranslation.push(srcFile);
+      variants.set(translation, filesForTranslation);
+      characterTranslations.set(source, variants);
+    }
+  }
+  if (existsSync(asPath)) {
+    const asData = JSON.parse(readFileSync(asPath, "utf8"));
+    for (const row of asData.sharedAbilities ?? []) {
+      sharedAbilityRows.add(JSON.stringify(row));
+    }
+    for (const group of asData.sharedAbilityGroups ?? []) {
+      if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
+      for (const raw of group.values) {
+        const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+        const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+          Object.hasOwn(params, name) ? String(params[name]) : m);
+        const expandedRow = group.width !== undefined ? [fill(group.ja), fill(group.zh), group.width] : [fill(group.ja), fill(group.zh)];
+        sharedAbilityRows.add(JSON.stringify(expandedRow));
+      }
+    }
+  }
+  for (const [kw, list] of Object.entries(akData.keywords ?? {})) {
+    sharedKeywordEntries.set(kw, new Set(list));
+  }
+  const normalizedKeywordOwners = new Map();
+  for (const [kw, list] of Object.entries(akData.keywords ?? {})) {
+    const norm = kw.replace(/<\/?[A-Za-z][\w-]*>/gu, "").replace(/[【】|｜\s\u3000]/gu, "").normalize("NFKC");
+    const sig = JSON.stringify(list);
+    if (normalizedKeywordOwners.has(norm) && normalizedKeywordOwners.get(norm).sig !== sig) {
+      errors.push("skills/ability-keywords.json 关键词归一化冲突 " + JSON.stringify(kw) + " 与 " + JSON.stringify(normalizedKeywordOwners.get(norm).kw));
+    } else {
+      normalizedKeywordOwners.set(norm, { kw, sig });
+    }
+  }
+}
+const protectedAbilityKeywords = [...new Set([...sharedKeywordEntries.values()].flatMap(set => [...set]))]
+  .filter(w => /[：（）\s]/u.test(w));
+function checkAbilityPunctuation(file, ja, zh) {
+  if (typeof ja !== "string" || typeof zh !== "string") return;
+  const jaLines = ja.split("\n");
+  const zhLines = zh.split("\n");
+  for (let i = 0; i < zhLines.length; i++) {
+    let line = zhLines[i];
+    for (const kw of protectedAbilityKeywords) {
+      if (line.includes(kw)) line = line.split(kw).join("");
+    }
+    const refJa = jaLines.length === zhLines.length ? jaLines[i] : (i === zhLines.length - 1 ? ja : "");
+    if (!refJa.trimEnd().endsWith("。") && line.trimEnd().endsWith("。")) {
+      errors.push(file + " 能力译文行尾多出句号「。」（原文无句号） " + JSON.stringify(ja).slice(0, 80));
+      return;
+    }
+    if (/\][ \t]+/u.test(line) || /[（）：]/u.test(line)) {
+      errors.push(file + " 能力译文标点或标签空格未统一（应使用半角 () / : 且 ] 后无空格） " + JSON.stringify(ja).slice(0, 80));
+      return;
+    }
+  }
+}
+const abilityKeyOf = s => s.replace(/<\/?[A-Za-z][\w-]*>/gu, "").replace(/[【】|｜\s\u3000]/gu, "").normalize("NFKC");
+const keywordAliasToJa = new Map();
+for (const [kw, set] of sharedKeywordEntries) {
+  for (const alias of set) {
+    const owners = keywordAliasToJa.get(alias) ?? [];
+    owners.push(kw);
+    keywordAliasToJa.set(alias, owners);
+  }
+}
+const sharedAliasPairs = [...keywordAliasToJa.entries()].filter(([, owners]) => owners.length > 1);
+const seenAbilityKeys = new Map();
+
+function checkAbilityHighlights(file, ja, zh, width) {
+  if (typeof ja !== "string" || typeof zh !== "string") return;
+  const openCount = (zh.match(/【/gu) || []).length;
+  const closeCount = (zh.match(/】/gu) || []).length;
+  if (openCount !== closeCount) {
+    errors.push(file + " 能力译文【】括号未闭合 " + JSON.stringify(ja).slice(0, 80));
+  }
+  if (/【[^】]*【/u.test(zh)) {
+    errors.push(file + " 能力译文存在嵌套【】 " + JSON.stringify(ja).slice(0, 80));
+  }
+  const key = abilityKeyOf(ja);
+  const sig = JSON.stringify([zh, width ?? null]);
+  if (seenAbilityKeys.has(key) && seenAbilityKeys.get(key).sig !== sig) {
+    errors.push(file + " 同一 abilityKey 对应不同译文或宽度（与 " + seenAbilityKeys.get(key).file + " 冲突） " + JSON.stringify(ja).slice(0, 80));
+  } else if (!seenAbilityKeys.has(key)) {
+    seenAbilityKeys.set(key, { sig, file });
+  }
+  const jaLines = ja.split("\n");
+  const zhLines = zh.split("\n");
+  const pairs = jaLines.length === zhLines.length ? jaLines.map((jl, i) => [jl, zhLines[i]]) : [[ja, zh]];
+  for (const [jl, zl] of pairs) {
+    const jaKws = [...jl.matchAll(/【([^】]+)】/gu)].map(m => m[1]);
+    const remaining = [...zl.matchAll(/【([^】]+)】/gu)].map(m => m[1]);
+    for (const k of jaKws) {
+      const aliases = sharedKeywordEntries.get(k) ?? sharedKeywordEntries.get(abilityKeyOf(k));
+      if (!aliases) continue;
+      const idx = remaining.findIndex(b => aliases.has(b));
+      if (idx === -1) {
+        errors.push(file + " 能力译文缺失原文关键词【" + k + "】对应的已登记别名 " + JSON.stringify(jl).slice(0, 80));
+      } else {
+        remaining.splice(idx, 1);
+      }
+    }
+    const distinctJa = [...new Set(jaKws)];
+    for (const [alias, owners] of sharedAliasPairs) {
+      if (owners.filter(k => distinctJa.includes(k)).length > 1) {
+        warnings.push(file + " 同行存在共享别名歧义「" + alias + "」(" + owners.join("/") + ") " + JSON.stringify(jl).slice(0, 80));
+      }
+    }
+  }
+}
+
+{
+  const asPath = join(root, "skills/ability-shared.json");
+  if (existsSync(asPath)) {
+    const asData = JSON.parse(readFileSync(asPath, "utf8"));
+    for (const row of asData.sharedAbilities ?? []) {
+      checkAbilityPunctuation("skills/ability-shared.json", row[0], row[1]);
+      checkAbilityHighlights("skills/ability-shared.json", row[0], row[1], row[2]);
+    }
+    for (const group of asData.sharedAbilityGroups ?? []) {
+      if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
+      for (const raw of group.values) {
+        const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+        const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+          Object.hasOwn(params, name) ? String(params[name]) : m);
+        const ja = fill(group.ja);
+        const zh = fill(group.zh);
+        checkAbilityPunctuation("skills/ability-shared.json", ja, zh);
+        checkAbilityHighlights("skills/ability-shared.json", ja, zh, group.width);
+      }
+    }
+  }
+}
+for (const [file, profile] of characterProfiles) {
+  if (Object.hasOwn(profile, "rarity")) {
+    const list = Array.isArray(profile.rarity) ? profile.rarity : [profile.rarity];
+    if (!list.length || list.some(r => !Number.isInteger(r) || r < 1 || r > 6) || new Set(list).size !== list.length) {
+      errors.push(file + " rarity 格式无效，须为 1..6 整数或去重整数数组");
+    }
+  }
+  for (const [source, translation] of Object.entries(profile.entries ?? {})) {
+    if (typeof translation !== "string" || !translation.trim()) continue;
+    if (sharedCharEntries.has(source) && sharedCharEntries.get(source).translation === translation) {
+      errors.push(file + " 重复收录共享角色词条 " + JSON.stringify(source) + "（已在 " + sharedCharEntries.get(source).srcFile + " 定义）");
+    }
+    if (battleSkillPatterns.some(re => re.test(source))) {
+      errors.push(file + " 重复收录可由技能模板生成的标准技能说明 " + JSON.stringify(source) + "（由 skills/battle-skill-templates.json 统一覆盖）");
+    }
+    const variants = characterTranslations.get(source) ?? new Map();
+    const filesForTranslation = variants.get(translation) ?? [];
+    filesForTranslation.push(file);
+    variants.set(translation, filesForTranslation);
+    characterTranslations.set(source, variants);
+  }
+  for (const row of profile.abilities ?? []) {
+    if (sharedAbilityRows.has(JSON.stringify(normalizeAbilityRow(row)))) {
+      errors.push(file + " 重复收录共享能力 " + JSON.stringify(row[0]) + "（已在 skills/ability-shared.json 定义）");
+    }
+    checkAbilityPunctuation(file, row[0], row[1]);
+    checkAbilityHighlights(file, row[0], row[1], row[2]);
+  }
+  if (Object.hasOwn(profile, "keywords")) {
+    const kws = profile.keywords;
+    if (!kws || Array.isArray(kws) || typeof kws !== "object" || !Object.keys(kws).length) {
+      errors.push(file + " keywords 为空或格式无效，无补充关键词时应省略");
+    } else {
+      for (const [kw, list] of Object.entries(kws)) {
+        const shared = sharedKeywordEntries.get(kw);
+        if (shared && Array.isArray(list) && list.every(w => shared.has(w))) {
+          errors.push(file + " 重复收录共享关键词 " + JSON.stringify(kw) + "（已在 skills/ability-keywords.json 定义）");
+        }
+      }
+    }
+  }
+}
+for (const [source, variants] of characterTranslations) {
+  if (variants.size < 2) continue;
+  const details = [...variants].map(([translation, paths]) =>
+    JSON.stringify(translation) + " (" + paths.join(", ") + ")");
+  errors.push("角色 entries 同一原文译文冲突 " + JSON.stringify(source) + " → " + details.join(" / "));
+}
+
+// Battle names and synthesis outfit labels can read an individual profile directly.
+for (const [file, skin] of characterProfiles) {
+  if (!skin.skinNames || !skin.baseName) continue;
+  const owners = [...characterProfiles].filter(([, p]) => !p.skinNames && p.baseName === skin.baseName);
+  // Nazuna owns a wardrobe herself. Only ordinary skins have a separate character profile.
+  if (owners.length && !skin.masterCharacterIds?.includes(107277271)) {
+    for (const field of ["keywords", "abilities", "patterns"]) {
+      if (!Object.hasOwn(skin, field)) continue;
+      const value = skin[field];
+      const valid = field === "keywords"
+        ? value && typeof value === "object" && !Array.isArray(value)
+        : Array.isArray(value);
+      if (!valid || !Object.keys(value).length) {
+        errors.push(file + " 皮肤 " + field + " 格式无效或为空，无独立内容时应省略");
+        continue;
+      }
+      // Compare full rows, including alias order, layout width and literal capture indices.
+      const rows = data => field === "keywords" ? Object.entries(data ?? {}) : data ?? [];
+      const inherited = new Set(owners.flatMap(([, p]) => rows(p[field]).map(row => JSON.stringify(row))));
+      for (const row of rows(value)) {
+        if (inherited.has(JSON.stringify(row))) {
+          errors.push(file + " 重复收录同角色 " + field + " " + JSON.stringify(row[0]));
+        }
+      }
+    }
+  }
+  const labels = new Set([skin.baseName, skin.variant, ...(skin.names ?? []), ...Object.keys(skin.skinNames)]);
+  for (const [source, line] of Object.entries(skin.entries ?? {})) {
+    if (labels.has(source) || Object.keys(skin.skinNames).some(name => name && source.includes(name))) continue;
+    const owner = owners.find(([, p]) => p.entries?.[source] === line);
+    if (owner) errors.push(file + " 重复收录同角色 entries " + JSON.stringify(source) + "，已有定义 " + owner[0]);
+  }
+}
+
+// Non-skin variants inherit shared non-identity entries from their own base profile.
+const baseProfileByName = new Map();
+for (const [file, profile] of characterProfiles) {
+  if (!profile.variant && !profile.skinNames && profile.baseName) {
+    baseProfileByName.set(profile.baseName, [file, profile]);
+  }
+}
+for (const [file, profile] of characterProfiles) {
+  if (!profile.variant || profile.skinNames || !profile.baseName) continue;
+  const base = baseProfileByName.get(profile.baseName);
+  if (!base) continue;
+  const [baseFile, baseProfile] = base;
+  for (const [source, line] of Object.entries(profile.entries ?? {})) {
+    if (source === profile.baseName || source === profile.variant ||
+        source.includes(profile.baseName) || source.includes(profile.variant)) continue;
+    if (baseProfile.entries?.[source] === line) {
+      errors.push(file + " 换装档案重复收录原版 entries " + JSON.stringify(source) + "，已有定义 " + baseFile);
+    }
+  }
+}
+
+// Resolve only direct definitions. Review notes and references cannot supply translations.
+const loginDefinitions = new Map();
+for (const [file, profile] of characterProfiles) {
+  const entries = Object.entries(profile.loginBonusVoiceEntries ?? {});
+  const normal = entries.filter(([key]) => key.startsWith("c/"));
+  const ref = profile.loginBonusVoiceRef;
+  for (const line of Object.values(profile.loginBonusEntries ?? {})) {
+    if (!entries.some(([, translation]) => translation === line)) {
+      errors.push(file + " 登录复核文案缺少本档案对应的语音定义，请检查资源归属");
+    }
+  }
+  if (normal.length > 1 || (normal.length && ref !== undefined)) errors.push(file + " 普通登录语音重复定义或同时引用");
+  if (ref !== undefined) {
+    if (!profile.skinNames || !profile.baseName || typeof ref !== "string" || !/^c\/[1-9]\d*\/fkg_loginbonus$/u.test(ref)) {
+      errors.push(file + " 普通登录语音引用无效");
+    }
+    if (profile.loginBonusReview?.some(row => row.association === "candidate-base-fallback")) {
+      errors.push(file + " 待核对皮肤不能启用登录语音引用");
+    }
+  }
+  for (const [key, line] of entries) {
+    if (typeof line !== "string" || !line.trim()) errors.push(file + " 登录译文无效 " + key);
+    const id = JSON.stringify([profile.baseName, key]);
+    if (loginDefinitions.has(id) && loginDefinitions.get(id) !== line) errors.push(file + " 登录语音译文冲突 " + key);
+    loginDefinitions.set(id, line);
+  }
+}
+for (const [file, { baseName, loginBonusVoiceRef: ref }] of characterProfiles) {
+  if (ref !== undefined && !loginDefinitions.has(JSON.stringify([baseName, ref]))) {
+    errors.push(file + " 缺少同角色登录语音定义 " + ref);
+  }
+}
+
+const speakers = auditSpeakers(bins,speakerTables,file => readFileSync(join(root,file)));
+errors.push(...speakers.errors);
+warnings.push(...speakers.warnings);
 const blocked = new Set(blocklist);
 for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)) {
   errors.push("未裁定的归一化冲突 " + JSON.stringify(alias));
 }
 for (const key of blocked) if ((aliases.get(key)?.size ?? 0) <= 1) warnings.push("已无歧义的归一化条目 " + JSON.stringify(key));
 
-console.log(JSON.stringify({ files, storyCount, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
+console.log(JSON.stringify({ files, storyCount, speakers:speakers.summary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
 if (process.argv.includes("--warnings")) warnings.forEach(message => console.warn(message));
 errors.forEach(message => console.error(message));
 process.exitCode = Number(errors.length > 0);

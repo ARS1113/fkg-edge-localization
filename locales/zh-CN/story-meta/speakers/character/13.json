@@ -1,0 +1,95 @@
+{
+  "storySpeakerGroups": {
+    "anemone": {
+      "files": [
+        "040e520f6a0c8d5c4dddfeeb7cdbe6fa.bin",
+        "1f998f03dd873122c3d31a3fc4322be9.bin",
+        "20a645f1d2b16ba1b75469063df79eed.bin",
+        "2a8c9f78c6e103bc2d7a6e2bef058aa7.bin",
+        "4ab5b8110bf8bbb66d3c5fd58c799bbe.bin",
+        "53e0d9f8e2cec9efe4280a473755498a.bin",
+        "598af5a4b229caa5206a4bb9cd84ce35.bin",
+        "5fdf17b5d0e4d15fc6478919dd660c76.bin",
+        "610ace52a3a59f5d8efdac23dab5ab62.bin",
+        "8ed2eaf89286ea5ca01d03816fe31992.bin",
+        "93c86a131173f91b99b92f665d6fa49a.bin",
+        "a0163c19241c00ae6bdaf8e29362b1be.bin",
+        "a694ce6f017ae3b16963453e00921637.bin",
+        "b0f7652653ca329740ca76a5d8b6b903.bin",
+        "b3ce56fc26b02ba974bbd4c1ac882c81.bin",
+        "cc0b961e46c58ac00ff7b01cd87c2db6.bin",
+        "f3eef14842bb0a7d2206c35159f6e06b.bin"
+      ],
+      "names": {
+        "アネモネ": "银莲花"
+      }
+    },
+    "hanamomo": {
+      "files": [
+        "02a5720e19bfddd6f8496dda63079f17.bin",
+        "031efdff8be39070d5e559a02547bfe1.bin",
+        "04053d3d4005fe75e2d3aa161090b687.bin",
+        "0b0f1ed991ef80d53f2e702abe500ee3.bin",
+        "14e458c9b470d8f3a940f20b78852cfc.bin",
+        "1593a97df71d8c3ea9f0220d2e1965aa.bin",
+        "1f737805b92a193d927bedc655d7c244.bin",
+        "2443ac132f35c4223d0a493e6fa76927.bin",
+        "26e51946f8d4c923a5117eaea52f7611.bin",
+        "2cd40175745b9b0626133b8040419142.bin",
+        "2e5555dc45ca52351246aff952d063f0.bin",
+        "32e090c89aaf4cb3911451b20841d3de.bin",
+        "37bb7e18e5be15f774d63b699c4f9a9e.bin",
+        "44a2302e60a010f75ee1b73047a16734.bin",
+        "454f9407dc91f8ee5e0188e5dd9eee4a.bin",
+        "59907786c36d5d95720dee206c53d800.bin",
+        "6c82f74842a6c2191feb6e5c40c836e0.bin",
+        "7791db7031f59233f7aba8227f8248cc.bin",
+        "7d05e89a68f13351063de92311f6cd43.bin",
+        "846901059c7c39a994d47d2521552c55.bin",
+        "8eac2692e0277850168aabb4797bbb9b.bin",
+        "8f27f5b2dd0bcb9e7a89f5f41ee33414.bin",
+        "9f3935ec61297aaa78135d27b286aeae.bin",
+        "a479b2eb76fd2b19b24d2dbe1834e20d.bin",
+        "a910cf7fa390eab37e5a268583d62cf8.bin",
+        "b56350b3cf88acb4bbcf2d96a1f9b0a6.bin",
+        "baa9490ff8899d21913738f298ff926e.bin",
+        "bbaf268ff4cf6bc96550507d7b6f11b4.bin",
+        "bf01a7a3cf1bbdfa73972222d5ff58d3.bin",
+        "c64f6153030255752b5aac9d848e4c05.bin",
+        "cb45ac3aa0a107d2938c71a0c04efaea.bin",
+        "cdd593690fd1357ed7abbd10b4cf66a4.bin",
+        "d5bd8460bcbb70eda074cd94490ab201.bin",
+        "da9d2cdd0811d94be5732da6042b2b6d.bin",
+        "dcdad9de1523c03d1dfab4064a651061.bin",
+        "df46bc571204266eccbeff98a289234d.bin",
+        "e33d79a1ef38687837c0ba01d79c05d0.bin",
+        "e4149e285ee989ab8d75009066af8565.bin",
+        "e511509da4305ceb05ebf43d173a75dc.bin",
+        "e65850e9bd7baab4daf041027ebcd776.bin",
+        "e6ec993aa1e8d9010ee681adad032f96.bin",
+        "eac8d449bfc255fa23d7cbf4109fd446.bin",
+        "faa27fe55ed22f9118efd27f29266bb9.bin",
+        "fb1c013d9231bebef59de574d1ee5c06.bin"
+      ],
+      "names": {
+        "ハナモモ": "花桃",
+        "ベロニカ": "婆婆纳",
+        "モモ": "桃",
+        "害虫": "害虫"
+      }
+    },
+    "soramame": {
+      "files": [
+        "19125556e246869c626f563f98750533.bin",
+        "29872b2f583e278cf2f3f4015fd0fc78.bin",
+        "3371db79a28ecbde06190cc728a0c514.bin",
+        "3e1208ac8026e11e7f5dcf414259c7b8.bin",
+        "7a8ccbad613fd67c1964be908dc1d6b2.bin",
+        "9f701d7fb4600584e45ca7a16866c022.bin"
+      ],
+      "names": {
+        "ソラマメ": "蚕豆"
+      }
+    }
+  }
+}

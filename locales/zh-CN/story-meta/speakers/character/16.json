@@ -1,0 +1,206 @@
+{
+  "storySpeakerGroups": {
+    "henna": {
+      "files": [
+        "052b9e9a6bee40716e85e28971157d36.bin",
+        "0be4ed6e8c9da3fc8d0fa21a5a4f7844.bin",
+        "13b74125a9cb8461995fa83af4e594eb.bin",
+        "3739b34ccdfc5a88ddcaa5141ca55f82.bin",
+        "41ec06351ebbcda458c935bf2fe43c10.bin",
+        "464e51cfd3de0142e74bd7618a05f3d2.bin",
+        "514b5d89362a455c8b1bc3e22ee6444c.bin",
+        "6004470cc04bbd338f6d80df41125c4a.bin",
+        "61a4b1c1f64418c7e1d10b8228c3b5a6.bin",
+        "6d90eb41e5e23d38802d3288ffe2ea1e.bin",
+        "70de34d07cc7553395c92856fe01a0c7.bin",
+        "74cc9b75c283419a0d822c2465819ea1.bin",
+        "84c6d2bf5fd9424a4abd0d45babb7cd4.bin",
+        "84d191cb8d3baf0076903b8f12d1db7d.bin",
+        "87bbe1b0da5266a71369eb6ac05dbd0a.bin",
+        "92283d621c7bd102a45663e0eb1409de.bin",
+        "9fe0d8199b341a3573bb363f84ab95ec.bin",
+        "b41d2d8282eca8198346ce560548188f.bin",
+        "b7358fb1c13608407a80543d80a817ee.bin",
+        "cb8a880fa7125b9a6bba9a8076c10171.bin",
+        "cf78f29873b979505e088e3ebc9ba1b2.bin",
+        "d0c2527b568eb19d678885167a40184f.bin",
+        "e80b94308fc1103d8f6fb809cffb0174.bin",
+        "f41a1e2179d9fdd91f299752d959fce2.bin",
+        "fa7480149384042e2345d125f07bfbaa.bin"
+      ],
+      "names": {
+        "ヘナ": "散沫花"
+      }
+    },
+    "himekaiu": {
+      "files": [
+        "4337ca7032c3b33e5cd56302e6f25200.bin",
+        "4fa9936f571741b47a54d3a89ee913c3.bin",
+        "7b4d2b5e90e3ead334bb62bdd4ac2719.bin",
+        "a056439dcf8d746a2b00fa69e2ac9f28.bin",
+        "cd3596034773a9ba9140b3d88816e8f9.bin",
+        "e8540cd2f1edbbc57b260b1d5124407b.bin"
+      ],
+      "names": {
+        "ヒメカイウ": "水芋",
+        "ミズバショウ": "水芭蕉"
+      }
+    },
+    "koonitabirako": {
+      "files": [
+        "0be752c8869d161b267a5a083b05931b.bin",
+        "0cc4bb2990001c07f869e2b194217671.bin",
+        "0d022d3fd056520f6ddafac92acf56a6.bin",
+        "11d21754539c0d72071a500afae99473.bin",
+        "21901f6e9b7a402048262d16e34171cd.bin",
+        "24d6ff09c1a6d72f52b8571a3f5e7db5.bin",
+        "25f31b4224c1cf8d8285119e23782a6b.bin",
+        "2f709232157d361ec0d61bcc09f13c03.bin",
+        "3a9e692520dbbf38948a3db1b77b700a.bin",
+        "42fa68a16a11ae871f63849063393654.bin",
+        "45e379fb9b7d8763f0d35725b2378473.bin",
+        "479c99298791dd1e8dafc52f51fb9ee0.bin",
+        "53c19718ca2079c89aa1c398de12fea0.bin",
+        "5520c89497e2aa04381f5f1dd1ca0ecc.bin",
+        "589280cacdd4dfdde3747a1a90163173.bin",
+        "683f20df3267531ea6633c9fcac120f6.bin",
+        "6e160e0be72ca774447525ab74afe03a.bin",
+        "9d1b7d599e76a4f75ff52488f8a500f3.bin",
+        "a1d4741b50f1bb6e5b3576de581e48b7.bin",
+        "a725c62ce04b57b3fbe3b81e4563c14b.bin",
+        "b123ab50e85260423107c8edd63538e0.bin",
+        "b326b7accad0a25ad00b61010157e1c0.bin",
+        "b6d924e3e46c2c5926bb9a9a2c41bbd7.bin",
+        "c8d11d033f68014bf97b8556229e82d3.bin",
+        "cb35ed5beb6b77e6432aa1acf1cce092.bin",
+        "d2480d6ec0b75c9f2465b76144a8851d.bin",
+        "d88b99ca5cecaf28aa97923b1d0f660f.bin",
+        "da5c23edba144e0b4cbb0711a8f5245b.bin",
+        "dad44ac3949be4f14997f27b8a0b9572.bin",
+        "e2beabe06bea02a4b120df51c05acd92.bin",
+        "eab1038c60d674288189391d66a092f7.bin",
+        "f99d0e2b6f9f5c7ab23cc50afaae7950.bin",
+        "fc1390df03fe899ca723ebe8ca6799aa.bin",
+        "fde9a6606a8e5d0fbf2f37b20bac5aae.bin"
+      ],
+      "names": {
+        "コオニタビラコ": "稻槎菜",
+        "ゴギョウ": "鼠曲草",
+        "ナズナ": "荠菜"
+      }
+    },
+    "kuko": {
+      "files": [
+        "1ff0b1c0a333f05b0fa00028a28093a4.bin",
+        "22962edf315e83b448546c1c24304f8a.bin",
+        "26d6f05b2c861301decd36fb9490597f.bin",
+        "35aa4cd8dc0f3b4b36c63b8691f39941.bin",
+        "3d2e49d76e13c110ef9cf3e1076bc730.bin",
+        "3df3c56715992654c6aec0ea840afda5.bin",
+        "406ef7ebff6203650b320a65e63feb0e.bin",
+        "4413d54f23260ca2f3ad11dd486d13cf.bin",
+        "56a158c34498d8d5f66c46878a422252.bin",
+        "58b41a87e7d1aa089dbb84f7441a50a0.bin",
+        "5b06b9eb4c475eb45e8d67b06ad856c8.bin",
+        "5b3099e366480c03db15561f3fa71948.bin",
+        "5d5c1e29c57fa747155bb13734940d25.bin",
+        "68a38cb71f7c8321d9051290847f8c15.bin",
+        "6dbb9c7f98890af55a6c17b3b4af1c9e.bin",
+        "6f1c8599b8721b779876133cb2ff97bb.bin",
+        "88bf3b0364393c2e5489d4f47110e8a4.bin",
+        "8e38c6e34ceae4a79f48136cd1f14af9.bin",
+        "8ef8cc847473254e1c5f6d1b45bbf68a.bin",
+        "90c087bf83391a82e5b0e5422c3dce9f.bin",
+        "923ab83c81157f21d48f1f4ad1413d54.bin",
+        "98fa74eba17bbc5c511bb3f0bdb9549d.bin",
+        "99f0a5be87b6d11c9a7694ec5172b531.bin",
+        "9afedfb3f876f501de9632574c070e91.bin",
+        "9b1a5b55472a575b720ca6ca879f3775.bin",
+        "a0ea7578d176baf9c3b7f2042636386f.bin",
+        "a87c4444a6901551056de13fca026c3d.bin",
+        "b13dbd349b4993a199db75c04b9c9012.bin",
+        "b29c550bf6681db9f92a79b85ac1a7a6.bin",
+        "ba713b91893db9a8d19f94863397f525.bin",
+        "d2d8fcaa2b3d3deb71853b9b875965ab.bin",
+        "d68d20522b17eafe95801aaccbc776a5.bin",
+        "e847808677e6fa243d33984f0a44d140.bin",
+        "eaf1afe3e7043f42171682fefe1512a2.bin",
+        "eb54ae8e01e5f80a704a4efc9ceb0331.bin",
+        "ec746baca76a8e5f08dab0a4409904e5.bin",
+        "ede01c5569af296ddf7095960ccadcf8.bin",
+        "ff1ed4d9ee492077f957884433083f6a.bin"
+      ],
+      "names": {
+        "クコ": "枸杞",
+        "トリトニア": "观音兰",
+        "ヘナ": "散沫花"
+      }
+    },
+    "nemunoki": {
+      "files": [
+        "2991684b913c5fa2b7ff1115317e64f6.bin",
+        "411fe2f840655f564493befb5d01b20c.bin",
+        "537bc91e606d575a481963e218359ff0.bin",
+        "57b328007183a9fa0b32fe47c997e6af.bin",
+        "5eed1534fd0d8459520e47216029336f.bin",
+        "604b8b9e2a8ee6804cd54358f0283fe8.bin",
+        "70f62022994c8db37dc7bd17ab4c924f.bin",
+        "7f483684db07ee086ac665ed98bd54f8.bin",
+        "88c5d46404631f2d023712a4edf16eeb.bin",
+        "bd558333376a123ad61f4205e8da6e06.bin",
+        "d9709abf37b23c0a0f40b5088ed5e899.bin",
+        "ec188f3c884c8ef8fda1c7ea0e86ec8d.bin",
+        "f0c1886ee9a1899ee182a6aa563732f5.bin",
+        "f2929b5854e4b5857f4ea4fa6fcf3939.bin"
+      ],
+      "names": {
+        "ネムノキ": "合欢"
+      }
+    },
+    "ren": {
+      "files": [
+        "072255a47159e5bf2a1b4724dbb9fea8.bin",
+        "0b329e1117c11f42daab39f4a8f77b19.bin",
+        "0edf66a6096627c634feb2b92d31a3b2.bin",
+        "5d03c59e70c8b9d0052a3538b6547c0b.bin",
+        "7d679d2557146741e54ae523ef666fc0.bin",
+        "8108e44944ce16fe8539566de119dab6.bin",
+        "9aacf7c98872ad1e3b2d59108c7abc2e.bin",
+        "a0bf1dd96327ed8c4ebcd53eb054a85b.bin",
+        "a802f678dfb0b7c16c133fe138d18e87.bin",
+        "b69aa06bdcc69b508f7a41db9ac8388a.bin",
+        "db9fe0da5ee9d0cc6410050a9abde642.bin",
+        "f0bf8e00f3b7436cd5ca832945cfc07d.bin",
+        "f41eb5fa2b206de2cf1f13d34b4d10c9.bin",
+        "fc0c92be99cd442b9346e17314bd43d4.bin"
+      ],
+      "names": {
+        "レン": "莲"
+      }
+    },
+    "usagigoke": {
+      "files": [
+        "1675f3233a30922d857191323fd0927f.bin",
+        "22304378438c4dba90d7526bad65e3cb.bin",
+        "2817df01447fed983cac41f6e3df9aa1.bin",
+        "2eb82abe17e8c1f04113ceb12ac80673.bin",
+        "30d8903e7d1eefb7735f68c6ed772cce.bin",
+        "38fdfb03020368da284a00d4dd9bc7a5.bin",
+        "59306d1eba2a51fac96ae0a63250a191.bin",
+        "5a22830f8cd7eba13c357b60c783c003.bin",
+        "5ef29595c4a30df5fb52287d9f47abc8.bin",
+        "637fd7fd877b71ebc7313dfcab8e61e9.bin",
+        "7bde93c12111f2b6c9891ecab0b35447.bin",
+        "9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin",
+        "bedc253b8ad33fd056a5296fe15e0e6d.bin",
+        "c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin",
+        "da621a86176b6a0815bddd1745374b97.bin",
+        "de6b180b041805655635d2cf22ec538d.bin",
+        "e2862203cd80d1a19bbd9d576d409e7e.bin"
+      ],
+      "names": {
+        "ウサギゴケ": "兔兔苔"
+      }
+    }
+  }
+}

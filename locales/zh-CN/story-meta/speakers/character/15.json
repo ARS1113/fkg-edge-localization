@@ -1,0 +1,81 @@
+{
+  "storySpeakerGroups": {
+    "gojiaoi": {
+      "files": [
+        "13f29ffd91bbde9a2f825db7e10ab49a.bin",
+        "2cbf8265c57197ef0a0c1dbc8ee36dc5.bin",
+        "2d32923aa2b9affbb6448e257e567068.bin",
+        "386f9acd4a149ab933de5e7e5fe0a849.bin",
+        "6a859bf8c445a5599627f12e12cb5f43.bin",
+        "6d4d900a6aba6cef8ba6d7fc02cf85df.bin",
+        "7918c0a6857d6b69ad99f21cd4759143.bin",
+        "bc47f338dc85900ed484280645ca7b35.bin",
+        "c63911cdef64072652b0ad43d9f3366b.bin",
+        "d533ed26f02dbad1a411f9d58046950a.bin",
+        "e7d5884f361c6c3f7506d67283ee7d2f.bin",
+        "e813ab42727bb5975387b41d282161fa.bin"
+      ],
+      "names": {
+        "ゴジアオイ": "午时葵"
+      }
+    },
+    "nishikigi": {
+      "files": [
+        "212894f7b0b4f8b4c636322ccb8e91f5.bin",
+        "229da2bc1b3898354962f2b7abbd8fb7.bin",
+        "2c12ef1c2bad2e1936183e4aa7f6b81a.bin",
+        "34e4beeae59fc0d2f95cbc30b88dc83a.bin",
+        "3fb81a0b2d6ae7ccb6f5fda3ee29d9f3.bin",
+        "41de130e0f78dca680de4fd1c1d7e646.bin",
+        "5aaca14739575844d23f8191a72bfc5d.bin",
+        "772fed319ac4acc778732e912ceeb17e.bin",
+        "7f1765b934c7d9907e4d4a7f6e34d33a.bin",
+        "87d573a21a97e9cb81ff8c897647195d.bin",
+        "9b61e38fe915efbe7300c7be88077cf2.bin",
+        "9fa3e1c3ef5ace89dc05315b1338ac11.bin",
+        "b47a69e4db574082d745d6e5f52c91a9.bin",
+        "d13e7c42647f25a4d9a693a7a4375368.bin",
+        "da44a5bb14724aec721ef163ead043b4.bin",
+        "e1e09d66cd03bc798471f8572676e7e5.bin"
+      ],
+      "names": {
+        "イエローチューリップ": "黄花郁金香",
+        "ニシキギ": "卫矛",
+        "パープルチューリップ": "紫花郁金香",
+        "害虫": "害虫"
+      }
+    },
+    "ringo": {
+      "files": [
+        "02618cefe7ac76374f6d0fcbcb5bcf4c.bin",
+        "04c9132089005ef9c3b472be5acc608b.bin",
+        "0789466255377a368b66171bc5114316.bin",
+        "1f9ce15e1b01b44a1c1545be2308f91f.bin",
+        "3874e5f81960634804122141391aa853.bin",
+        "4544e448b7ddd12b0fcddf458819257e.bin",
+        "596befbd055559ec7c9facaf07765501.bin",
+        "636bc04d8c53da68d1b67e6fb7872459.bin",
+        "69d736c8e8231065aa6f0edc3cc23e3f.bin",
+        "6e69555b327cabf755b34470ca9ddb98.bin",
+        "6eceedecd6b9ec6818b7b54101b67de7.bin",
+        "6f02d9720c28f2e25fe3c54d0f5654b8.bin",
+        "70edb07d8c4248dc64046be9c2b93325.bin",
+        "763a21492a8132ce3e5658a6d467bacf.bin",
+        "8b6795ac607f720e371a325db9acb0c9.bin",
+        "95f2adb2e557c92939663ca863fac780.bin",
+        "9a4048a7babde5552f30ea4a1b4a873e.bin",
+        "a00f85d278f4fb6481ec6757e09f5935.bin",
+        "a0dda265b78176164743c0730f11ad53.bin",
+        "a54cc1f34833f3ca20ecca8d05788b9a.bin",
+        "aa6a51bf96d86290b507e0e53a9a23dd.bin",
+        "b2e18f249f5cba1bc3e55a20b1731a03.bin",
+        "c7c42b70c23b9ac2739f65ca4e65fbb8.bin",
+        "d204a0822e5fc5a16d8448ac96e9cec7.bin",
+        "d790720a30ef56fd869009f99ce35c64.bin"
+      ],
+      "names": {
+        "リンゴ": "苹果"
+      }
+    }
+  }
+}

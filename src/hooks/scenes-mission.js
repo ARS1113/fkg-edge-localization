@@ -19,14 +19,17 @@
 
   function translateMissionRewardNameDetailed(source, requireItemEntry = false) {
     const unchanged = { output: source, localized: false };
-    const key = ns.api.compact(source.normalize('NFKC'));
     if (requireItemEntry && !ns.state.entityReady) return unchanged;
     if (requireItemEntry && ns.api.otherEntityText.has(source) && !ns.api.isExplicitCharacterText(source) &&
-        !Object.hasOwn(ns.state.catalog.ui.materialEntries,source) && !Object.hasOwn(ns.state.catalog.ui.giftEntries,source) &&
-        !Object.hasOwn(ns.state.catalog.ui.gardenItemEntries,source)) return unchanged;
-    const output = ns.state.catalog.ui.missions.rewards.get(key) ?? ns.api.getItemTranslation(source) ??
-      ns.state.catalog.character.nameLabels.get(key) ?? ns.state.catalog.character.normalizedEntries.get(key) ??
-      (requireItemEntry ? undefined : ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key));
+        !ns.api.isCuratedItemName(source)) return unchanged;
+    if (ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) return unchanged;
+    const output = ns.api.resolveEntityName(source, {
+      kinds: requireItemEntry ? ["missionReward", "item", "character"] : ["missionReward", "item", "character", "ui"],
+      skipSkinBlock: true,
+      characterMode: "entry",
+      normalizedEntry: true,
+      normalizedUi: true,
+    });
     if (typeof output === "string" && ns.api.sameTags(source, output) && ns.api.numbers(source) === ns.api.numbers(output)) {
       return { output, localized: output !== source };
     }

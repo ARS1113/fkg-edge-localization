@@ -1,0 +1,37 @@
+{
+  "baseName": "フェンネル",
+  "variant": "クリスマス",
+  "displayName": "茴香(圣诞)",
+  "rarity": 5,
+  "masterCharacterIds": [
+    169601001
+  ],
+  "skinNames": {
+    "クリスマス": "圣诞",
+    "クリスマス(専用)": "圣诞(专用)"
+  },
+  "bonusStageEntries": {
+    "隠しステージだって。あんたがいきたいっていうなら、ついていってもいいわ。": "是隐藏关卡哎。你要是想去，\n我也可以陪你去。"
+  },
+  "loginBonusReview": [
+    {
+      "clip": 9,
+      "characterOrSkinIds": [
+        169601001
+      ],
+      "audioResource": "c/169601/fkg_loginbonus",
+      "association": "assumed-base-fallback",
+      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡"
+    }
+  ],
+  "loginBonusVoiceRef": "c/169601/fkg_loginbonus",
+  "entries": {
+    "クリスマス": "圣诞节",
+    "(クリスマス)": "(圣诞节)",
+    "（クリスマス）": "（圣诞节）",
+    "[クリスマス]": "[圣诞节]",
+    "［クリスマス］": "［圣诞节］",
+    "クリスマス(専用)": "圣诞(专用)",
+    "フェンネル クリスマススキン": "茴香 圣诞皮肤"
+  }
+}

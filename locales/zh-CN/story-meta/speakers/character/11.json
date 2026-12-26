@@ -1,0 +1,89 @@
+{
+  "storySpeakerGroups": {
+    "gold-medal": {
+      "files": [
+        "5b87cabf9ba25f9e8e327c289acad153.bin",
+        "687adb4f238fbb1b17b9cef7ffb04ca9.bin",
+        "8281908975623032bf8465933e562836.bin",
+        "a9e4da2995b0b3937ec295aa8cf15b9e.bin",
+        "cc007f9dd7d142f660f8928b3bcadf61.bin",
+        "f873074dd20d3c24a82c1f181f1def67.bin"
+      ],
+      "names": {
+        "ゴールドメダル": "金牌万寿菊"
+      }
+    },
+    "torikabuto": {
+      "files": [
+        "13069d8f47e7fc77ca203b8da7100bca.bin",
+        "28bf71d61c655d9d3c7a28e753d0dc0c.bin",
+        "2a60e01b1d9344a5c7cb9b0748c20b68.bin",
+        "2bebd1c15c3513e21199be275d6cb2a4.bin",
+        "2c1386d40ec60105b2586cab63ca696a.bin",
+        "3a9fd78d4fde77e7affab208eb5b8103.bin",
+        "3e0f3133451ea2a875cbaf52f585b810.bin",
+        "434fd5e5627979971271bb892c834912.bin",
+        "5439dfef58b7eb4e3f9d23b3909cb9bf.bin",
+        "5b279cc2393b17270976c9c4eb3f0086.bin",
+        "5c5d624e2907aacd352e3016c601dbbd.bin",
+        "6a9a706d63bae042d3d82db9adc29059.bin",
+        "711dd94055c1144e404be03f64f710f5.bin",
+        "76160e105b16c8d029192dfeb75764ca.bin",
+        "87357a59b095f20e045a56c382d2b687.bin",
+        "8d43e216d64ca046dd1fa9bd7a33ce91.bin",
+        "98dbea870200c34143c727e0f011541d.bin",
+        "9a9163cec34b5f719e132e80c44ce45b.bin",
+        "ac0a8950615dbb629766ce26e19bf176.bin",
+        "b70ebec93a53b811d40362fe2f24f095.bin",
+        "b87d14b7be23d970ad221ce0bae84445.bin",
+        "b9c5aad2ee105a15278c52c7cfca9841.bin",
+        "d2307e8b0d9f6e82af1ab7e84518bbd1.bin",
+        "d3ad1ffcbeb68129970222d4114f1a94.bin",
+        "d3d7b83cc8a7104867e495b2fbf4bbd7.bin",
+        "d678a3499861452b4bea01a769ea273d.bin",
+        "d7394e40f007aab40288f4a1c6f432c4.bin",
+        "db807e41e4da4cbb579e41305ea707eb.bin",
+        "e2cc47807935dd9a037b123aa6525754.bin",
+        "e3027bcfc0439618c38ccf17842122b5.bin",
+        "ebe10023384ee90e28be2e2ae93a637c.bin",
+        "f02609ddfee55ad2c67e1ed3ad070c7f.bin",
+        "f71239af0848a0cb96fd50113b06955c.bin"
+      ],
+      "names": {
+        "トリカブト": "乌头",
+        "元気なお姉さん": "活泼的大姐姐"
+      }
+    },
+    "win": {
+      "files": [
+        "0434a1c55ed909e9addea3021986dc05.bin",
+        "1082dafb42fb118163d30dd97552628a.bin",
+        "23721fe5d186b09b33478f3be61f3bd0.bin",
+        "29077e2144b13435cc20a017ed64859b.bin",
+        "2d245e0df0575359c873b702e4512593.bin",
+        "2d7e0ebadf0771b5b84a8c6c5313d563.bin",
+        "2ed70f72ce8f11f70fc547dd5626230c.bin",
+        "31d632992023d13d29f67bbf87d99a62.bin",
+        "3264ac43fdf58e7acc6767f5c6dc3a56.bin",
+        "45fad5c1dbcd6e63791d4b96753ebae1.bin",
+        "58a6b0d0dfc91cca439e3c8b24a39cb2.bin",
+        "618f68a8da27036b443e4a7f383b6ccb.bin",
+        "62c3ae458a752f0df4ee8f9ca195d454.bin",
+        "6a68e6d7aca58ebe243c0267b82acbe4.bin",
+        "82111e36907180b709d359ed1edbfc18.bin",
+        "933e92e5b3597adf49e02b6f4796e02d.bin",
+        "a12d8981fc7cf23a4105c5a7820cba99.bin",
+        "af48202235ff4670dd175fdb8c96e967.bin",
+        "c11f7cb2793c40679e1c7fff76e4d00c.bin",
+        "e19a8b7518be012453a141fc898fbd94.bin",
+        "e65c25ab9c2b1a4da435b92570773ecc.bin",
+        "f35bbf69efb3763a3750bd3c1b169eca.bin",
+        "f6a1e7ff83a94b02390e0220a1c4d603.bin",
+        "fa997ff37422355ba2d77531bce16fed.bin"
+      ],
+      "names": {
+        "ウィン": "Win"
+      }
+    }
+  }
+}

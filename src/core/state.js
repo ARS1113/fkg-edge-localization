@@ -10,6 +10,8 @@
 
   const characterNames = new Map();
 
+  const localizedEquipmentNames = new Set();
+
   const untranslatedSkinText = new Set();
 
   const untranslatedSkinIds = new Set();
@@ -43,5 +45,5 @@
     }
   };
   Object.assign(ns.state, { gachaTextMode: () => undefined, gachaScopeGame: undefined, activeRichReward: undefined, gameData: undefined, catalog: undefined, revision: 0, detailWrapWidth: undefined, entityReady: false, skinReady: false });
-  Object.assign(ns.api, { characterText, otherEntityText, battleSkillDescriptions, characterNames, untranslatedSkinText, untranslatedSkinIds, rewardPopupTranslations, rewardItemNames });
+  Object.assign(ns.api, { characterText, otherEntityText, battleSkillDescriptions, characterNames, localizedEquipmentNames, untranslatedSkinText, untranslatedSkinIds, rewardPopupTranslations, rewardItemNames });
 })();

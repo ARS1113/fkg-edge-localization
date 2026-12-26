@@ -1,0 +1,24 @@
+{
+  "storySpeakerGroups": {
+    "tetrastigma": {
+      "files": [
+        "0a0812fe860feea2b375b67c8de6fefe.bin",
+        "17f14356be1a8a8c74a5dbf496289529.bin",
+        "1b24be4d76dd2574f73e90c637c31d47.bin",
+        "4989f89b5069707e330b9c943f4fec39.bin",
+        "7d7219a3420b0a5e5e2dfbcdd2763f2e.bin",
+        "8eee36dab4e692e7131c9a1acf7feb43.bin",
+        "ab89005d6558660889de226c67420c87.bin",
+        "b3848df8acf690dd1e472ce72d92ddeb.bin",
+        "d94da78c62511cc39d2360fe855b024e.bin",
+        "ee686cf38658c4bc81bdabb7cf8592c9.bin",
+        "eec4e0bc4a99541618bc33b4d3c19085.bin",
+        "fac87bbd9f7830d24a2e51f9bc89a580.bin"
+      ],
+      "names": {
+        "テトラスティグマ": "崖爬藤",
+        "害虫": "害虫"
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "characterVersion": "稻槎菜(犬耳看板娘)",
+  "voices": {
+    "c/160823/fkg_holychristmas001": {
+      "ja": "今夜は七草乙女団みんなでメイドさんになる。私たちからのクリスマスプレゼント。みんなでくっついてみんなで奉仕。ご主人様は何もしなくていいからね。",
+      "zhCN": "今晚七草少女团大家要一起变成女仆。这是我们送的圣诞礼物。大家一起贴着你，一起侍奉你。主人什么都不用做哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_holychristmas001.mp3"
+    },
+    "c/160823/fkg_gachaget": {
+      "ja": "えと……ご主人、様？七草乙女団のコオニタビラコ……犬耳メイドになった。とりあえず、お世話がんばる。ご主人様、よろしくお願いします",
+      "zhCN": "那个……主、主人？我是七草少女团的稻槎菜……变成犬耳女仆了。总之，我会努力照顾好你的。主人，请多多关照。",
+      "source": "初入手剧情（new_160823）复用"
+    },
+    "c/160823/fkg_battlestart001": {
+      "ja": "さあ、参ります。",
+      "zhCN": "那么，这就出发了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_battlestart001.mp3"
+    },
+    "c/160823/fkg_generalvoice001": {
+      "ja": "団長のメイドさんになれてよかった。",
+      "zhCN": "能成为团长的女仆，真是太好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_generalvoice001.mp3"
+    },
+    "c/160823/fkg_normalattack001": {
+      "ja": "ワンワン。",
+      "zhCN": "汪汪。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_normalattack001.mp3"
+    },
+    "c/160823/fkg_generalvoice003": {
+      "ja": "ごきょう姉ちゃんになでなでしてもらうの。",
+      "zhCN": "要让鼠曲草姐姐摸摸头。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_generalvoice003.mp3"
+    },
+    "c/160823/fkg_skillattack001": {
+      "ja": "お掃除する。",
+      "zhCN": "开始打扫。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_skillattack001.mp3"
+    },
+    "c/160823/fkg_skillattack003": {
+      "ja": "ティータイムの邪魔はさせない。",
+      "zhCN": "不会让你打扰下午茶时间的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_skillattack003.mp3"
+    },
+    "c/160823/fkg_generalvoice002": {
+      "ja": "そういうのはよくない。",
+      "zhCN": "那样可不好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_generalvoice002.mp3"
+    },
+    "c/160823/fkg_damage001": {
+      "ja": "うん。",
+      "zhCN": "唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_damage001.mp3"
+    },
+    "c/160823/fkg_damagetrap001": {
+      "ja": "失敗した。",
+      "zhCN": "失败了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_damagetrap001.mp3"
+    },
+    "c/160823/fkg_dead001": {
+      "ja": "ごきょうお姉ちゃん。",
+      "zhCN": "鼠曲草姐姐……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_dead001.mp3"
+    },
+    "c/160823/fkg_generalvoice004": {
+      "ja": "絶対に離れない。絶対一緒にいるの。",
+      "zhCN": "绝对不会离开的。绝对要在一起。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_generalvoice004.mp3"
+    },
+    "c/160823/fkg_victory001": {
+      "ja": "綺麗になった。",
+      "zhCN": "变干净了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_victory001.mp3"
+    },
+    "c/160823/fkg_bootmypagetalk001": {
+      "ja": "お帰りなさいませ。団長様。でいいのかな。なずなちゃん。メイドさんというか秘書的なポジションだけど団長のお出迎えはなずなちゃんが一番だと思うの。もっとこうした方がいいとかある?",
+      "zhCN": "「欢迎回来，团长大人。」……这样可以吗，小荠菜？虽然你更像是秘书而不是女仆，不过迎接团长这件事，我觉得小荠菜是最棒的。有没有什么觉得可以再改进的地方？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_bootmypagetalk001.mp3"
+    },
+    "c/160823/fkg_existence001": {
+      "ja": "準備終了。",
+      "zhCN": "准备完毕。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_existence001.mp3"
+    },
+    "c/160823/fkg_bootmypagetalk002": {
+      "ja": "ごきょう姉ちゃんみたいになれるようにて思ったけど今はメイドさんだから欲張りすぎになっちゃうかな。つまりメイドお母さん。うん。やっぱやめておく。これダメな予感がする。",
+      "zhCN": "本来想试着变得像鼠曲草姐姐那样，不过我现在是女仆，这样会不会太贪心了呀？也就是说，女仆妈妈……嗯，还是算了吧。总觉得这样不太妙。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_bootmypagetalk002.mp3"
+    },
+    "c/160823/fkg_defeat001": {
+      "ja": "次はあっち。",
+      "zhCN": "下一个在那边。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_defeat001.mp3"
+    },
+    "c/160823/fkg_bootmypagetalk003": {
+      "ja": "お帰り。必要なものは揃えておいたよ。一応確認しておいて。ミスしたつもりはないけどミスはある前提で動いた方が効率的だから。",
+      "zhCN": "欢迎回来。需要的东西我都准备好了。你还是先确认一下吧。虽然我自觉没出什么错，但假设会出错再行动比较有效率。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_bootmypagetalk003.mp3"
+    },
+    "c/160823/fkg_finddoor001": {
+      "ja": "……ん、撫で撫で？隠しステージ見つけて偉い？ふふ、次も見つけるね。期待してて、ご主人様。",
+      "zhCN": "……嗯，要摸摸我的头？因为我找到了隐藏关卡，要夸夸我？呵呵，下次我也会找到的。敬请期待吧，主人。",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/160823/fkg_findout001": {
+      "ja": "もう寂しくない。",
+      "zhCN": "已经不寂寞了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_findout001.mp3"
+    },
+    "c/160823/fkg_enjoyment001": {
+      "ja": "ねえ、団長。どうして犬耳なの?私ってそんなに犬っぽい?猫ではないと思うけど犬っぽいならどういうとこが犬っぽいんだろう。ううん。",
+      "zhCN": "呐，团长。为什么是犬耳呢？我有那么像小狗吗？虽然我觉得自己不像猫，但要是像小狗的话，到底是哪里像呢？唔……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment001.mp3"
+    },
+    "c/160823/fkg_ptselect001": {
+      "ja": "仲間と一緒なら絶対に負けない。",
+      "zhCN": "只要和伙伴们在一起，就绝对不会输。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_ptselect001.mp3"
+    },
+    "c/160823/fkg_equipchange001": {
+      "ja": "キラキラ。とってもキラキラ。",
+      "zhCN": "闪闪发亮。特别闪亮。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_equipchange001.mp3"
+    },
+    "c/160823/fkg_enjoyment002": {
+      "ja": "犬耳はともかく今はメイドさんだから団長のおそばでお世話頑張る。してほしいことがあったら何でも言って。お掃除でもお茶でもどんなことでも大丈夫。",
+      "zhCN": "先不说犬耳的事，现在我是女仆，所以会努力在团长身边照顾好你。有什么想让我做的事尽管说。无论是打扫还是泡茶，什么都可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment002.mp3"
+    },
+    "c/160823/fkg_charalevelup001": {
+      "ja": "メイドさんぽくなったかな。",
+      "zhCN": "有变得更像女仆了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_charalevelup001.mp3"
+    },
+    "c/160823/fkg_evolut001": {
+      "ja": "いらっしゃいませ。お客様。ご注文は以上されますか?",
+      "zhCN": "欢迎光临，客人。请问您要点什么呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_evolut001.mp3"
+    },
+    "c/160823/fkg_flowering001": {
+      "ja": "これからも絶対一緒。おそばでいっぱい奉仕する。そうすれば寂しくない。私もご主人様も寂しくないの。",
+      "zhCN": "今后也绝对要在一起。我会留在你身边多多侍奉你。这样就不会寂寞了。无论是我，还是主人，都不会寂寞的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_flowering001.mp3"
+    },
+    "c/160823/fkg_mypagetalk001": {
+      "ja": "この衣装すごく気に入ってる。だってごきょう姉ちゃんと同じペルガモットバレエ風の衣装だもん。",
+      "zhCN": "我非常喜欢这身衣服。因为这和鼠曲草姐姐一样，是香柠檬谷风格的衣服嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk001.mp3"
+    },
+    "c/160823/fkg_enjoyment003": {
+      "ja": "いつも誰かにくっついてるところが犬っぽい。ああ。うん。確かにそうかも。ごきょう姉ちゃんとか団長とか好きな人と離れるのは寂しい。絶対一緒にいたい。私にぴったり。教えてくれてありがとう。ご主人様。",
+      "zhCN": "总是喜欢黏着别人这一点很像狗？啊，嗯，确实可能是这样。和鼠曲草姐姐还有团长这样喜欢的人分开，我会觉得寂寞。我绝对想和你们在一起。这很适合我呢。谢谢你告诉我，主人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment003.mp3"
+    },
+    "c/160823/fkg_mypagetalk002": {
+      "ja": "ご主人様私のことお母さんって呼んでみて。1回だけこの衣装着てる時だけでいいからごきょうお姉ちゃんみたいに私もお母さんって呼ばれてみたい。",
+      "zhCN": "主人，试着叫我一声「妈妈」嘛。就一次，只要穿着这身衣服的时候叫我就好，我也想像鼠曲草姐姐那样被人叫「妈妈」试试看。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk002.mp3"
+    },
+    "c/160823/fkg_mypagetalk003": {
+      "ja": "頓珍漢お主人様頓珍漢様なずなちゃんみたいに団長様の方がいいかな。それともやっぱりメイドさんだからご主人様団長はどんな風に呼ばれたい。",
+      "zhCN": "团长……主人……团长大人……是不是像小荠菜那样叫「团长大人」比较好呢？还是说毕竟我是女仆，叫「主人」比较合适？团长想让我怎么称呼你呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk003.mp3"
+    },
+    "c/160823/fkg_mypageignore": {
+      "ja": "そろそろ休憩にする。じゃあお茶を入れてくるね。コーヒーでいい。それとも緑茶お抹茶でも大丈夫。ベルガモットバレーにいた時に美味しい入れ方教えてもらったの。",
+      "zhCN": "差不多该休息一下了吧？那我去给你泡茶哦。咖啡可以吗？还是说绿茶？抹茶也行哦。我在香柠檬谷的时候，别人教过我怎么泡才好喝。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypageignore.mp3"
+    },
+    "c/160823/fkg_present001": {
+      "ja": "プレゼント嬉しい。お返しにいっぱいご奉仕する。お蕎麦で命令待ってるの。",
+      "zhCN": "收到礼物好开心。作为回礼，我会多多侍奉你的。我会在你身边等着你的命令哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_present001.mp3"
+    },
+    "c/160823/fkg_present002": {
+      "ja": "ご主人様のぬいぐるみ大好き。ぎゅってしてると1人で寝てる時でも寂しくないの。",
+      "zhCN": "我最喜欢主人的玩偶了。紧紧抱着它，就算是一个人睡觉的时候也不会寂寞了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_present002.mp3"
+    },
+    "c/160823/fkg_stagestart001": {
+      "ja": "さて参りましょうか。",
+      "zhCN": "那么，我们出发吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_stagestart001.mp3"
+    },
+    "c/160823/fkg_title001": {
+      "ja": "フラワーナイトガール",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_title001.mp3"
+    },
+    "c/160823/fkg_loginbonus": {
+      "ja": "これ、今日のご褒美らしいけど、わたしのほうが役に立つと思う。今のわたしは、ご主人様のメイドさん。ナズナちゃんみたいに、団長様の命令はどんなことでも叶えるの。",
+      "zhCN": "听说这是今天的奖励，可我觉得我更有用。\n现在的我，是主人的女仆。\n我会像荠菜那样，\n团长大人吩咐的事，无论什么都会办到。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/160823/fkg_mypagetalk004": {
+      "ja": "ベルガモットバレーのお菓子はとっても奥が深い。お菓子職人さんがお花や小鳥をお菓子で綺麗に作ってるんだけどそれがすっごく可愛くて食べるのがもったいないくらい。",
+      "zhCN": "香柠檬谷的点心真的很有学问呢。点心师傅会用点心做出漂亮的花朵和小鸟，做得特别可爱，可爱到让人都舍不得吃了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk004.mp3"
+    },
+    "c/160823/fkg_mypagetalk005": {
+      "ja": "今日の私はメイドさんご主人様にご奉仕させていただきます。なんちゃってなんだか楽しいな。",
+      "zhCN": "今天的我是女仆，请让我来侍奉主人吧。……开玩笑的。总觉得好开心呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk005.mp3"
+    },
+    "c/160823/fkg_mypagetalk006": {
+      "ja": "こうやって犬耳をつけてると本当に犬になった気分。ワンワンワンワンご主人様なでてほしいワンなんて",
+      "zhCN": "像这样戴着犬耳，感觉真的变成小狗了。汪汪，汪汪，主人，想让你摸摸头汪……之类的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_mypagetalk006.mp3"
+    },
+    "c/160823/fkg_enjoyment004": {
+      "ja": "ご主人様執務室のお掃除終わらせておきました。私はご主人様のメイドさんだから他にやってほしいお仕事があったらお申し付けくださいませ。",
+      "zhCN": "主人，我已经把办公室打扫好了。因为我是主人的女仆，如果还有其他想让我做的工作，请尽管吩咐吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment004.mp3"
+    },
+    "c/160823/fkg_enjoyment005": {
+      "ja": "ご主人様お菓子をお持ちしました。ベルガモットバレー風のお菓子お口に合うといいんだけど今お茶も沸かしてるところ。もうちょっとだけ待っててね。",
+      "zhCN": "主人，我把点心拿来了。这是香柠檬谷风味的点心，希望合你的口味。我现在正在烧水泡茶，再稍等一下下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment005.mp3"
+    },
+    "c/160823/fkg_enjoyment006": {
+      "ja": "大好きな人に尽くしたいって気持ちわかった気がする。その人の笑顔喜んでくれてる顔を想像するだけで胸がドキドキして嬉しくなる。だからご主人様に今日もご奉仕",
+      "zhCN": "想为最喜欢的人竭尽心力的心情，我好像明白了。光是想象那个人的笑容……想象他开心的样子，心里就会扑通扑通跳个不停，变得好开心。所以……今天也要侍奉主人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_enjoyment006.mp3"
+    },
+    "c/160823/fkg_present003": {
+      "ja": "プレゼントありがとう。見て尻尾本物の犬みたいに動いてる。",
+      "zhCN": "谢谢你的礼物。你看，尾巴动得跟真的小狗一样呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_present003.mp3"
+    },
+    "c/160823/fkg_present004": {
+      "ja": "ご褒美じゃなくて個人的なプレゼントうわあいいのかな。メイドさんがこんなにいいものもらっちゃって幸せすぎてずっとにゃにゃしちゃうよ。",
+      "zhCN": "不是奖励，而是送给我个人的礼物？哇啊，真的可以吗？我一个女仆，居然能收到这么好的东西。幸福过头了，要一直忍不住傻笑啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_present004.mp3"
+    },
+    "c/160823/fkg_newyear001": {
+      "ja": "年末は忙しそうだったしお正月はゆっくりしててもいいと思う。私がお世話するからなんでも言ってね。ごきょうお姉ちゃんだったらそうするし私もお世話してあげたいから",
+      "zhCN": "年底你看起来那么忙，我觉得正月里好好休息也没关系。我会照顾你的，有什么事尽管说哦。换作鼠曲草姐姐也会这么做的，而且我也想好好照顾你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_newyear001.mp3"
+    },
+    "c/160823/fkg_valentine001": {
+      "ja": "七草乙女団のチョコフォンデュパーティーにご招待1人1人渡すのもいいけどせっかく食べるならみんなで食べた方が美味しいの。",
+      "zhCN": "邀请你来参加七草少女团的巧克力火锅派对。虽然一个一个送也挺好，但难得要吃，还是大家一起吃更美味嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_valentine001.mp3"
+    },
+    "c/160823/fkg_whiteday001": {
+      "ja": "七草乙女団全員をスイーツバイキングに連れて行ってくれるなんてご主人様太っ腹。みんな喜んでた。私もすっごく嬉しい。もっともっとお世話してあげたいって思ったの。",
+      "zhCN": "居然带七草少女团的所有人去吃甜品自助，主人真大方。大家都好开心。我也特别特别开心。想着要更加更加好好地照顾你呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_whiteday001.mp3"
+    },
+    "c/160823/fkg_spring001": {
+      "ja": "キス学校に通う子たちには楽しい学校生活を送ってほしいな。卒業したらしばらくバラバラになることもあるから私たちがそうだったし一緒にいられる時間はとっても大切だって思うの。",
+      "zhCN": "真希望在骑士学校上学的孩子们，能度过愉快的校园生活呢。因为毕业之后，有时会分开好一阵子。我们当初就是这样，所以我觉得能在一起的时间真的很宝贵。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_spring001.mp3"
+    },
+    "c/160823/fkg_tanabata001": {
+      "ja": "七草乙女団のみんなもメイドさんになれますように私だけなんて寂しい。七草乙女団全員でメイドさんになりたい。もちろんなずなちゃんもせりちゃんにもピカピカの新しいのを着てもらうの。",
+      "zhCN": "希望七草少女团的大家也都能当上女仆。只有我一个人太寂寞了。我想让七草少女团全员都变成女仆。当然小荠菜也是，还要让小水芹穿上崭新亮闪闪的女仆装。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_tanabata001.mp3"
+    },
+    "c/160823/fkg_summer001": {
+      "ja": "ごきょうお姉ちゃん胸元に汗が溜まって大変だって言ってた。そういうのは憧れる。私は溜まらない。そもそも溜まるところがない。はあ早くごきょうお姉ちゃんみたいになりたいな。",
+      "zhCN": "鼠曲草姐姐说她胸口很容易积汗，特别辛苦。那种烦恼真让人羡慕呢。我就不会积汗。毕竟压根没有能积汗的地方。唉，真想早点变得像鼠曲草姐姐一样啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_summer001.mp3"
+    },
+    "c/160823/fkg_tsukimi001": {
+      "ja": "あのね無理自分で処理処理してくれたのは嬉しいよ。でもさすがにそれ使って絡みもちっていうのには厳しいものがあるの。そもそも涼白ちゃんはここに来てるの知ってるの。まさか無断で着てたりしないよね。",
+      "zhCN": "我说呀，小穆？你愿意自己磨成泥，我是很开心啦。不过，真要用那个来做「萝卜泥拌年糕」，多少有点勉强哦。话说回来，小萝卜知道你到这里来了吗？你该不会是没打招呼就跑出来了吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_tsukimi001.mp3"
+    },
+    "c/160823/fkg_autumn001": {
+      "ja": "おっしゃあ少しずつ押していくからね。運動の秋でもまずはストレッチから焦ったらダメ。少しずつ少しずつ痛かったら言ってね。ペタッてならなくても効果はあるんだからおっしゃあおっしゃあ",
+      "zhCN": "嘿咻……我一点一点帮你按哦。就算是运动之秋，也得先从拉伸开始。不能着急。一点一点来，一点一点来。要是疼的话要跟我说哦。就算压不平，也是有效果的。嘿咻，嘿咻……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_autumn001.mp3"
+    },
+    "c/160823/fkg_halloween001": {
+      "ja": "ご主人様のハロウィンの仮装着替えるの手伝ってあげたいけど私じゃ無理。おっきすぎる。背が届かない。なずなちゃん呼んでくるね。1番長く一緒にいるしなずなちゃんなら下着姿でも恥ずかしくないでしょ。",
+      "zhCN": "我本来想帮主人换万圣节的变装服，但我不行。你太高大了，我够不着。我去把小荠菜叫来哦。毕竟她和你在一起最久，就算看你只穿着内衣，小荠菜也不会害羞吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_halloween001.mp3"
+    },
+    "c/160823/fkg_winter001": {
+      "ja": "泣きをもっとくべるね。寒いのは我慢しちゃダメ。ウィンターローズにいた時に覚えたの。暑いのも大変だけど寒いのを我慢すると命に関わる。それにご主人様に風邪引かしたらみんなに叱られちゃうの。",
+      "zhCN": "我再多添点柴火吧。冷的时候不能硬扛哦。这是我在冬之蔷薇待着时学到的。虽然热也很难受，但硬扛着寒冷是会危及性命的。而且要是让主人感冒了，大家都会骂我的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 160823-fkg_winter001.mp3"
+    }
+  }
+}

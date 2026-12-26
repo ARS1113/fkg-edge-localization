@@ -4,6 +4,7 @@
 
   function translateCapacityText(source) {
     if (!ns.api.template('characterCapacity')) return source;
+    if (!source.includes("所持枠") && !source.includes("華霊石")) return source;
     const text = ns.api.stripTags(source);
     if (!/(?:キャラクター所持枠|装備所持枠|所持枠\s*[0-9０-９])/u.test(text) &&
         !/華霊石(?:所持数|\s*[（(](?:有償|無償)[）)])\s*[0-9０-９]/u.test(text)) return source;
@@ -28,14 +29,329 @@
       .replace(/所持数/gu, ns.api.template("ownedQuantity"));
   }
 
+  const own = (obj, key) => (obj && Object.hasOwn(obj, key) ? obj[key] : undefined);
+  const notMatched = Object.freeze({ text: undefined, kind: undefined, source: undefined, matched: false });
+  const BLOCKED = Symbol("blocked");
+
+  function recordHit(metaOut, text, kind, src) {
+    if (metaOut) {
+      metaOut.text = text;
+      metaOut.kind = kind;
+      metaOut.source = src;
+      metaOut.matched = true;
+    }
+    return text;
+  }
+
+  function recordBlocked(metaOut, source) {
+    if (metaOut) {
+      metaOut.text = source;
+      metaOut.kind = "skin";
+      metaOut.source = "untranslatedSkinText";
+      metaOut.matched = false;
+      metaOut.blocked = true;
+    }
+    return BLOCKED;
+  }
+
+  function runDetailed(lookupFn, source, options) {
+    const out = { text: undefined, kind: undefined, source: undefined, matched: false };
+    lookupFn(source, options, out);
+    return out.matched || out.blocked ? out : notMatched;
+  }
+
+  function resolveEquipmentLevel(source, ui) {
+    const bases = ui?.equipmentLevelBases;
+    if (!bases || (!source.includes("+") && !source.includes("＋"))) return undefined;
+    const match = /^(.+?)([+＋])([1-9]\d*|[１-９][０-９]*)$/u.exec(source);
+    if (!match) return undefined;
+    const lvl = Number(match[3].normalize("NFKC"));
+    if (!Number.isInteger(lvl) || lvl < 1 || lvl > 10) return undefined;
+    const base = match[1].trimEnd();
+    const baseZh = own(bases, base) ?? ui.normalizedEquipmentLevelBases?.get(ns.api.compact(base.normalize("NFKC")));
+    if (typeof baseZh !== "string") return undefined;
+    return `${baseZh}+${lvl}`;
+  }
+
+  function resolveItemPattern(source, ui) {
+    const rules = ui?.compiledItemPatterns;
+    if (!rules?.length) return undefined;
+    if (!source.includes("封印石") && !source.includes("交換チケット") && !source.includes("プレミアムガチャ")) return undefined;
+    return translatePattern(source, rules);
+  }
+
+  function lookupGarden(source, _options, metaOut) {
+    const ui = ns.state.catalog?.ui;
+    if (!ui || typeof source !== "string" || !source) return undefined;
+    const exact = own(ui.gardenItemEntries, source);
+    if (exact !== undefined) return recordHit(metaOut, exact, "garden", "gardenItemEntries");
+    const norm = ui.normalizedGardenEntries?.get(ns.api.compact(source.normalize("NFKC")));
+    if (norm !== undefined) return recordHit(metaOut, norm, "garden", "normalizedGardenEntries");
+    return undefined;
+  }
+
+  function resolveGardenName(source) {
+    return lookupGarden(source, undefined, null);
+  }
+
+  function lookupItem(source, options, metaOut) {
+    const catalog = ns.state.catalog;
+    if (!catalog || typeof source !== "string" || !source) return undefined;
+    if (!options?.skipSkinBlock && ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) {
+      return recordBlocked(metaOut, source);
+    }
+    const { ui, flowerMemory } = catalog;
+    const compact = ns.api.compact(source.normalize("NFKC"));
+    if (options?.materialOnly) {
+      const mat = own(ui.materialEntries, source);
+      if (mat !== undefined) return recordHit(metaOut, mat, "item", "materialEntries");
+      const norm = ui.normalizedItemEntries?.get(compact);
+      if (norm !== undefined) return recordHit(metaOut, norm, "item", "normalizedItemEntries");
+      const equipLvl = resolveEquipmentLevel(source, ui);
+      if (equipLvl !== undefined) return recordHit(metaOut, equipLvl, "equipment", "equipmentLevelBases");
+      const itemPat = resolveItemPattern(source, ui);
+      if (itemPat !== undefined) return recordHit(metaOut, itemPat, "item", "itemPatterns");
+      return undefined;
+    }
+    if (options?.gardenFirst) {
+      const garden = lookupGarden(source, undefined, metaOut);
+      if (garden !== undefined) return garden;
+    }
+    const gift = own(ui.giftEntries, source);
+    if (gift !== undefined) return recordHit(metaOut, gift, "item", "giftEntries");
+    const mat = own(ui.materialEntries, source);
+    if (mat !== undefined) return recordHit(metaOut, mat, "item", "materialEntries");
+    const normItem = ui.normalizedItemEntries?.get(compact);
+    if (normItem !== undefined) return recordHit(metaOut, normItem, "item", "normalizedItemEntries");
+    const equipLvl = resolveEquipmentLevel(source, ui);
+    if (equipLvl !== undefined) return recordHit(metaOut, equipLvl, "equipment", "equipmentLevelBases");
+    const itemPat = resolveItemPattern(source, ui);
+    if (itemPat !== undefined) return recordHit(metaOut, itemPat, "item", "itemPatterns");
+    const fm = own(flowerMemory.names, source);
+    if (fm !== undefined) return recordHit(metaOut, fm, "flowerMemory", "flowerMemory.names");
+    const fmNorm = flowerMemory.normalizedNames.get(compact);
+    if (fmNorm !== undefined) return recordHit(metaOut, fmNorm, "flowerMemory", "flowerMemory.normalizedNames");
+    if (!options?.gardenFirst) {
+      const garden = lookupGarden(source, undefined, metaOut);
+      if (garden !== undefined) return garden;
+    }
+    return undefined;
+  }
+
+  function resolveItemName(source, options) {
+    const res = lookupItem(source, options, null);
+    return res === BLOCKED ? undefined : res;
+  }
+
+  function resolveItemNameDetailed(source, options) {
+    return runDetailed(lookupItem, source, options);
+  }
+
+  function isCuratedMaterial(value) {
+    if (typeof value !== "string") return false;
+    const key = ns.api.normalize(value);
+    return Boolean(key && resolveItemName(key, { materialOnly: true, skipSkinBlock: true }));
+  }
+
+  function isCuratedItemName(value) {
+    if (typeof value !== "string") return false;
+    const key = ns.api.normalize(value);
+    return Boolean(key && resolveItemName(key));
+  }
+
+  function lookupCharacter(source, options, metaOut) {
+    const character = ns.state.catalog?.character;
+    if (!character || typeof source !== "string" || !source) return undefined;
+    const mode = options?.mode ?? "label";
+    if (mode === "exactEntry") {
+      const exact = own(character.entries, source);
+      return exact !== undefined ? recordHit(metaOut, exact, "character", "character.entries") : undefined;
+    }
+    const compact = ns.api.compact(source.normalize("NFKC"));
+    if (mode === "exactLabel") {
+      const label = character.nameLabels.get(compact);
+      return label !== undefined ? recordHit(metaOut, label, "character", "character.nameLabels") : undefined;
+    }
+    if (mode === "base") {
+      const base = character.baseNameLabels?.get(compact);
+      if (base !== undefined) return recordHit(metaOut, base, "character", "character.baseNameLabels");
+      const label = character.nameLabels.get(compact);
+      return label !== undefined ? recordHit(metaOut, label, "character", "character.nameLabels") : undefined;
+    }
+    if (options?.includeRuntimeNames) {
+      const runtime = ns.api.characterNames.get(source);
+      if (runtime !== undefined) return recordHit(metaOut, runtime, "character", "characterNames");
+    }
+    const label = character.nameLabels.get(compact);
+    if (label !== undefined) return recordHit(metaOut, label, "character", "character.nameLabels");
+    if (options?.baseFallback) {
+      const base = character.baseNameLabels?.get(compact);
+      if (base !== undefined) return recordHit(metaOut, base, "character", "character.baseNameLabels");
+    }
+    if (mode === "entry") {
+      const exact = own(character.entries, source);
+      if (exact !== undefined) return recordHit(metaOut, exact, "character", "character.entries");
+      if (options?.normalizedEntry) {
+        const norm = character.normalizedEntries.get(compact);
+        if (norm !== undefined) return recordHit(metaOut, norm, "character", "character.normalizedEntries");
+      }
+    }
+    return undefined;
+  }
+
+  function resolveCharacterName(source, options) {
+    return lookupCharacter(source, options, null);
+  }
+
+  function resolveCharacterNameDetailed(source, options) {
+    return runDetailed(lookupCharacter, source, options);
+  }
+
+  function lookupEquipment(source, options, metaOut) {
+    const catalog = ns.state.catalog;
+    if (!catalog || typeof source !== "string" || !source) return undefined;
+    if (!options?.skipSkinBlock && ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) {
+      return recordBlocked(metaOut, source);
+    }
+    const localizedEquip = ns.api.localizedEquipmentNames.has(source);
+    if (!options?.skipItemLookup) {
+      const item = lookupItem(source, { skipSkinBlock: true }, metaOut);
+      if (item !== undefined && item !== BLOCKED) {
+        if (metaOut && (localizedEquip || options?.asEquipment)) metaOut.kind = "equipment";
+        return item;
+      }
+    }
+    const allowCharacter = localizedEquip || (options?.characterFallback !== false &&
+      !(ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source)) &&
+      (!ns.state.entityReady || ns.api.characterText.has(source)));
+    if (!allowCharacter) return undefined;
+    const { character } = catalog;
+    const exact = own(character.entries, source);
+    if (exact !== undefined) {
+      return recordHit(metaOut, exact, "equipment", localizedEquip ? "localizedEquipmentNames" : "character.entries");
+    }
+    const norm = character.normalizedEntries.get(ns.api.compact(source.normalize("NFKC")));
+    if (norm !== undefined) {
+      return recordHit(metaOut, norm, "equipment", localizedEquip ? "localizedEquipmentNames" : "character.normalizedEntries");
+    }
+    return undefined;
+  }
+
+  function resolveEquipmentName(source, options) {
+    const res = lookupEquipment(source, options, null);
+    return res === BLOCKED ? undefined : res;
+  }
+
+  function resolveEquipmentNameDetailed(source, options) {
+    return runDetailed(lookupEquipment, source, options);
+  }
+
+  function lookupBattleSkill(source, options, metaOut) {
+    const catalog = ns.state.catalog;
+    if (!catalog || typeof source !== "string" || !source) return undefined;
+    const { ui, character } = catalog;
+    const accept = (text, src) => (typeof text === "string" &&
+      ns.api.sameTags(source, text) && ns.api.numbers(source) === ns.api.numbers(text)
+      ? recordHit(metaOut, text, "battleSkill", src)
+      : undefined);
+    if (options?.allowNone && source === "なし") {
+      const none = accept(own(ui.entries, "なし"), "ui.entries");
+      if (none !== undefined) return none;
+    }
+    if (options?.whale || ns.api.whaleSkillNames?.has(source)) {
+      const whale = accept(own(ui.whaleEntries, source), "ui.whaleEntries") ??
+        accept(own(ui.entries, source), "ui.entries");
+      if (whale !== undefined) return whale;
+    } else if (!options?.skipOtherEntityCheck &&
+        ns.api.otherEntityText.has(source) && !ns.api.characterText.has(source)) {
+      return undefined;
+    }
+    const tableHit = accept(own(ui.battleSkills?.names, source), "battleSkills.names");
+    if (tableHit !== undefined) return tableHit;
+    const charHit = accept(own(character.entries, source), "character.entries");
+    if (charHit !== undefined) return charHit;
+    if (options?.allowNormalized) {
+      const normHit = accept(character.normalizedEntries.get(ns.api.compact(source.normalize("NFKC"))), "character.normalizedEntries");
+      if (normHit !== undefined) return normHit;
+    }
+    return undefined;
+  }
+
+  function resolveBattleSkillName(source, options) {
+    return lookupBattleSkill(source, options, null);
+  }
+
+  function resolveBattleSkillNameDetailed(source, options) {
+    return runDetailed(lookupBattleSkill, source, options);
+  }
+
+  const defaultEntityKinds = ["item", "equipment", "character", "battleSkill"];
+
+  function lookupEntity(source, options, metaOut) {
+    const catalog = ns.state.catalog;
+    if (!catalog || typeof source !== "string" || !source) return undefined;
+    const kinds = options?.kinds ?? defaultEntityKinds;
+    for (let i = 0; i < kinds.length; i++) {
+      let result;
+      switch (kinds[i]) {
+        case "garden":
+          result = lookupGarden(source, undefined, metaOut);
+          break;
+        case "templateArg": {
+          const text = own(catalog.ui.templateArgEntries, source);
+          if (text !== undefined) result = recordHit(metaOut, text, "templateArg", "ui.templateArgEntries");
+          break;
+        }
+        case "missionReward": {
+          const text = catalog.ui.missions?.rewards?.get(ns.api.compact(source.normalize("NFKC")));
+          if (text !== undefined) result = recordHit(metaOut, text, "missionReward", "missions.rewards");
+          break;
+        }
+        case "item":
+          result = lookupItem(source, options, metaOut);
+          break;
+        case "equipment":
+          result = lookupEquipment(source, options, metaOut);
+          break;
+        case "character":
+          result = lookupCharacter(source, {
+            mode: options?.characterMode ?? "label",
+            baseFallback: options?.baseFallback,
+            includeRuntimeNames: options?.includeRuntimeNames,
+            normalizedEntry: options?.normalizedEntry,
+          }, metaOut);
+          break;
+        case "battleSkill":
+          result = lookupBattleSkill(source, options, metaOut);
+          break;
+        case "ui": {
+          const exact = own(catalog.ui.entries, source);
+          if (exact !== undefined) result = recordHit(metaOut, exact, "ui", "ui.entries");
+          else if (options?.normalizedUi) {
+            const norm = catalog.ui.normalizedEntries.get(ns.api.compact(source.normalize("NFKC")));
+            if (norm !== undefined) result = recordHit(metaOut, norm, "ui", "ui.normalizedEntries");
+          }
+          break;
+        }
+      }
+      if (result !== undefined) return result;
+    }
+    return undefined;
+  }
+
+  function resolveEntityName(source, options) {
+    const res = lookupEntity(source, options, null);
+    return res === BLOCKED ? undefined : res;
+  }
+
+  function resolveEntityNameDetailed(source, options) {
+    return runDetailed(lookupEntity, source, options);
+  }
+
   function getItemTranslation(source) {
     if (!ns.state.catalog || typeof source !== 'string') return undefined;
     if (ns.api.untranslatedSkinText.has(ns.api.skinTextKey(source))) return source;
-    const compact = ns.api.compact(source.normalize("NFKC"));
-    return ns.state.catalog.ui.giftEntries?.[source] ?? ns.state.catalog.ui.materialEntries?.[source] ??
-      ns.state.catalog.ui.normalizedItemEntries?.get(compact) ??
-      ns.state.catalog.flowerMemory.names[source] ?? ns.state.catalog.flowerMemory.normalizedNames.get(compact) ??
-      ns.state.catalog.ui.gardenItemEntries?.[source] ?? ns.state.catalog.ui.normalizedGardenEntries?.get(compact);
+    return resolveItemName(source, { skipSkinBlock: true });
   }
 
   function getFlowerMemoryText(source) {
@@ -172,22 +488,14 @@
     if (!clause.startsWith("※")) return undefined;
     if (clause === "※装備合成の素材として選択不可") return "※不可作为装备合成材料";
     if (clause === "※防御力アップアビリティの効果も影響する") return "※计入防御力提升能力的效果";
-    const { nameLabels, baseNameLabels } = ns.state.catalog.character;
-    const resolveBase = (name) => {
-      const key = ns.api.compact(name.normalize("NFKC"));
-      return baseNameLabels?.get(key) ?? nameLabels.get(key);
-    };
+    const resolveBase = (name) => resolveCharacterName(name, { mode: "base" });
     const resolveOwner = (name) => {
-      const key = ns.api.compact(name.normalize("NFKC"));
-      const single = nameLabels.get(key) ?? baseNameLabels?.get(key);
+      const single = resolveCharacterName(name, { baseFallback: true });
       if (single) return single;
       if (name.includes("、")) {
         const parts = name.split("、").map((part) => part.trim());
         if (parts.every(Boolean)) {
-          const resolved = parts.map((part) => {
-            const k = ns.api.compact(part.normalize("NFKC"));
-            return nameLabels.get(k) ?? baseNameLabels?.get(k);
-          });
+          const resolved = parts.map((part) => resolveCharacterName(part, { baseFallback: true }));
           if (resolved.every(Boolean)) return resolved.join("、");
         }
       }
@@ -212,6 +520,7 @@
   function translateEquipmentDescription(source, getKnown) {
     if (!ns.state.catalog || typeof source !== "string" || !source.trim()) return undefined;
     if (!source.includes("※")) {
+      if (!source.includes("自身の") && !source.includes("自身が")) return undefined;
       const lines = source.split(/\r?\n/u);
       let translatedAny = false;
       const out = [];
@@ -292,12 +601,14 @@
   }
 
   function translateStageEnemy(source, raidBattle = false) {
-    const names = ns.state.catalog?.ui.scopedEntries?.stageEnemy;
+    if (source.length < 4 || (source[0] !== "L" && source[0] !== "l")) return source;
+    const scoped = ns.state.catalog?.ui.scopedEntries;
     const match = /^(Lv\.?[ 　]*(?:[0-9０-９]+|\?\?|？？)[ 　]*)([^<>\r\n]+)$/iu.exec(source);
     if (!match) return source;
     const name = match[2].trimEnd();
     const output = raidBattle ? translateRaidBossName(name) :
-      names && Object.hasOwn(names, name) ? names[name] : undefined;
+      (scoped?.stageEnemy && Object.hasOwn(scoped.stageEnemy, name) ? scoped.stageEnemy[name] :
+      scoped?.insectBookName && Object.hasOwn(scoped.insectBookName, name) ? scoped.insectBookName[name] : undefined);
     return output && ns.api.numbers(name) === ns.api.numbers(output) && ns.api.sameTags(name, output) ?
       match[1] + match[2].replace(name, () => output) : source;
   }
@@ -307,7 +618,15 @@
     if (!ui?.presentSources || typeof value !== "string") return value;
     const source = ns.api.normalize(value);
     const { entries, names } = ui.presentSources;
+    const character = ns.state.catalog.character;
+    const characterQuest = /のキャラクエスト達成報酬$/u.test(source);
+    let missingCharacter = false;
     const translateName = key => {
+      if (characterQuest) {
+        const translated = resolveCharacterName(key, { baseFallback: true });
+        if (!translated) missingCharacter = true;
+        return translated;
+      }
       if (/」[ 　]*(?:討伐戦[ 　]*参加報酬|発見者報酬)$/u.test(source)) return translateRaidBossName(key);
       if (Object.hasOwn(names, key)) return names[key];
       const compact = ns.api.compact(key.normalize("NFKC"));
@@ -315,7 +634,7 @@
     };
     const output = Object.hasOwn(entries, source) ? entries[source] :
       translatePattern(source, ui.compiledPresentSourcePatterns, undefined, translateName);
-    return output && ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ?
+    return !missingCharacter && output && ns.api.sameTags(value, output) && ns.api.numbers(value) === ns.api.numbers(output) ?
       value.replace(source, () => output) : value;
   }
 
@@ -385,12 +704,8 @@
     const source = ns.api.normalize(value);
     const level = /^(.*?)\s*(Lv\.?\s*\d+(?:\s*[/／]\s*\d+\s*発動率\s*\d+(?:\.\d+)?[%％])?)$/u.exec(source);
     const name = level ? level[1] : source;
-    const whaleTitle = (field.whale || ns.api.whaleSkillNames?.has(name))
-      ? (ns.state.catalog.ui.whaleEntries?.[name] ?? ns.state.catalog.ui.entries[name])
-      : undefined;
-    if (!whaleTitle && ns.api.otherEntityText.has(name) && !ns.api.characterText.has(name)) return undefined;
-    let title = whaleTitle ?? ns.state.catalog.ui.battleSkills?.names[name] ?? ns.state.catalog.character.entries[name];
-    if (typeof title !== "string" || !ns.api.sameTags(name, title) || ns.api.numbers(name) !== ns.api.numbers(title)) return undefined;
+    let title = resolveBattleSkillName(name, { whale: Boolean(field.whale) });
+    if (title === undefined) return undefined;
     // Keep English skill lettering verbatim. A combined label can still
     // localize the activation rate without changing the skill's spelling.
     if (/[A-Za-z]/u.test(name) && /^[A-Za-z0-9\s.!！?？,’'&・-]+$/u.test(name)) {
@@ -410,10 +725,12 @@
     const value = /\d+(?:\.\d+)?(?:[～〜]\d+(?:\.\d+)?)?/u.exec(effect)?.[0];
     const key = value === undefined ? effect : effect.replace(value, "{n}");
     if (!Object.hasOwn(enchant.templates, key)) return undefined;
-    return (enchant.prefixes[prefix] ?? "") + enchant.templates[key].replace("{n}", value?.replace(/[～〜]/u, "～") ?? "");
+    const translated = (enchant.prefixes[prefix] ?? "") + enchant.templates[key].replace("{n}", value?.replace(/[～〜]/u, "～") ?? "");
+    return ns.api.numbers(source) === ns.api.numbers(translated) ? translated : undefined;
   }
 
   function translateExchangeDescription(source) {
+    if (!source.includes("交換できます")) return undefined;
     const terms = ns.state.catalog.ui.exchangeTerms;
     if (!terms?.currencies || !terms.rewards) return undefined;
     const match = /^(.+?)と(?:(.+?)を)?交換できます([。]?)$/u.exec(source);
@@ -431,6 +748,7 @@
     const names = ns.state.catalog.ui.worldSearch;
     if (!names?.places || !names.rewards) return undefined;
     if (Object.hasOwn(names.places, source)) return names.places[source];
+    if (!source.endsWith(")")) return undefined;
     const match = /^(.+?)( Lv\.(?:\d+|MAX))?\(([^()]+)\)$/u.exec(source);
     if (!match) return undefined;
     const [, place, level = "", reward] = match;
@@ -439,12 +757,14 @@
   }
 
   function translateCharacterLabel(source) {
+    const c0 = source[0];
+    if (c0 !== "★" && c0 !== "☆" && !source.includes("×") && !source.includes("x") &&
+        !source.includes("X") && !source.includes("ｘ") && !source.includes("Ｘ")) return undefined;
     const match = /^(?:([★☆])([1-9１-９])\s*)?(.+?)(\s*[×xXｘＸ]\s*[0-9０-９][0-9０-９,，]*)(個?)$/u.exec(source) ??
       /^([★☆])([1-9１-９])\s*(.+)$/u.exec(source);
     if (!match) return undefined;
     const [, star, rarity, name, quantity = "", unit] = match;
-    const key = ns.api.compact(name.normalize("NFKC"));
-    const display = ns.state.catalog.character.nameLabels.get(key);
+    const display = resolveCharacterName(name, { mode: "exactLabel" });
     if (!display) return undefined;
     return (star ? `${star}${rarity} ` : "") + display + quantity + (unit ? ns.api.template("quantitySuffix") : "");
   }
@@ -459,6 +779,7 @@
   }
 
   function translateEventCountdown(source) {
+    if (!source.startsWith("あと")) return undefined;
     const countdown = /^あと[ 　]*((?:[0-9０-９]+[ 　]*(?:日|時間|時|分|秒)[ 　]*)+)(?:([0-9０-９]{1,2}[/／][0-9０-９]{1,2})[ 　]*(メンテナンスまで|に勲章報酬リセット))?$/u.exec(source);
     if (!countdown) return undefined;
     const [, duration, date, end] = countdown;
@@ -489,27 +810,39 @@
     const stageEnemy = translateStageEnemy(source);
     if (stageEnemy !== source) return matched(replaceBody(stageEnemy));
     const entries = ns.state.catalog.ui.entries;
-    if (/^(?:クジラ艇(?:攻撃力|防御力))|を開発しますか？\n|の開発が完了しました$|を変更しました\n総合力/u.test(source)) {
+    if ((source.includes("クジラ艇") || source.includes("開発") || source.includes("総合力")) &&
+        /^(?:クジラ艇(?:攻撃力|防御力))|を開発しますか？\n|の開発が完了しました$|を変更しました\n総合力/u.test(source)) {
       const whale = translatePattern(source, ns.state.catalog.ui.compiledWhalePatterns);
       if (whale !== undefined) return matched(withSourceSpacing(whale));
     }
     const character = ns.state.catalog.character;
-    const gardenTranslation = garden ? ns.state.catalog.ui.gardenItemEntries[source] ??
-      ns.state.catalog.ui.normalizedGardenEntries.get(ns.api.compact(source.normalize("NFKC"))) : undefined;
+    const gardenTranslation = garden ? resolveGardenName(source) : undefined;
     const itemTranslation = gardenTranslation ?? getItemTranslation(source) ?? getFlowerMemoryText(source) ?? translateWorldSearchPoint(source) ??
       translateEnchantAbility(source) ?? translateExchangeDescription(source);
     if (typeof itemTranslation === "string" && itemTranslation.trim() &&
         ns.api.numbers(source) === ns.api.numbers(itemTranslation) && ns.api.sameTags(source, itemTranslation)) {
       return matched(replaceBody(itemTranslation));
     }
-    const quantity = /^(.*?)((?:\s*[×xXｘＸ]\s*)[0-9０-９][0-9０-９,，]*)(個?)$/u.exec(source);
+    const quantity = (source.includes("×") || source.includes("x") || source.includes("X") ||
+        source.includes("ｘ") || source.includes("Ｘ"))
+      ? /^(.*?)((?:\s*[×xXｘＸ]\s*)[0-9０-９][0-9０-９,，]*)(個?)$/u.exec(source)
+      : null;
     if (quantity) {
-      const name = getItemTranslation(quantity[1]);
-      if (name && ns.api.numbers(quantity[1]) === ns.api.numbers(name) && ns.api.sameTags(quantity[1], name)) {
+      const itemPart = quantity[1];
+      const fmWithLevel = /^(.+?)\(レベル([0-9]+) 解放段階([0-9]+)\)$/u.exec(itemPart);
+      if (fmWithLevel) {
+        const fmName = ns.state.catalog.flowerMemory.names[fmWithLevel[1]] ??
+          ns.state.catalog.flowerMemory.normalizedNames.get(ns.api.compact(fmWithLevel[1].normalize("NFKC")));
+        if (fmName && ns.api.numbers(fmWithLevel[1]) === ns.api.numbers(fmName) && ns.api.sameTags(fmWithLevel[1], fmName)) {
+          return matched(replaceBody(`${fmName}（等级${fmWithLevel[2]} 解放阶段${fmWithLevel[3]}）${quantity[2]}${quantity[3] ? ns.api.template("quantitySuffix") : ""}`));
+        }
+      }
+      const name = getItemTranslation(itemPart) ?? resolveEquipmentName(itemPart, { skipItemLookup: true, characterFallback: true });
+      if (name && ns.api.numbers(itemPart) === ns.api.numbers(name) && ns.api.sameTags(itemPart, name)) {
         return matched(replaceBody(name + quantity[2] + (quantity[3] ? ns.api.template("quantitySuffix") : "")));
       }
     }
-    const ratedMemory = /^([★☆][3-6]\s*)(.+)$/u.exec(source);
+    const ratedMemory = (source[0] === "★" || source[0] === "☆") ? /^([★☆][3-6]\s*)(.+)$/u.exec(source) : null;
     if (ratedMemory) {
       const name = ns.state.catalog.flowerMemory.normalizedNames.get(ns.api.compact(ratedMemory[2].normalize("NFKC")));
       if (name && ns.api.numbers(ratedMemory[2]) === ns.api.numbers(name)) return matched(replaceBody(ratedMemory[1] + name));
@@ -558,7 +891,7 @@
     if (capacity !== source && ns.api.sameTags(source, capacity) && ns.api.numbers(source) === ns.api.numbers(capacity)) {
       return matched(replaceBody(capacity));
     }
-    const skill = /^(.*?)\s*Lv\.?\s*([0-9０-９]+)$/u.exec(source);
+    const skill = source.includes("Lv") ? /^(.*?)\s*Lv\.?\s*([0-9０-９]+)$/u.exec(source) : null;
     if (skill) {
       const title = skill[1] === "なし" ? entries["なし"] :
         character.normalizedEntries.get(ns.api.compact(skill[1].normalize("NFKC")));
@@ -567,14 +900,16 @@
       }
     }
 
-    const battleSkill = ns.state.entityReady ? translatePattern(source, ns.state.catalog.ui.compiledBattleSkillPatterns) : undefined;
+    const battleSkill = ns.state.entityReady && (source.includes("敵") || source.includes("味方"))
+      ? translatePattern(source, ns.state.catalog.ui.compiledBattleSkillPatterns)
+      : undefined;
     if (battleSkill !== undefined) return matched(replaceBody(battleSkill));
     const patterned = translatePattern(source, ns.state.catalog.ui.compiledPatterns);
     if (patterned !== undefined) return matched(withSourceSpacing(patterned));
-    const stat = statLine.exec(source);
+    const stat = (source[0] === "攻" || source[0] === "防" || source[0] === "移") ? statLine.exec(source) : null;
     if (stat) return matched(replaceBody((entries[stat[1]] ?? stat[1]) + stat[2]));
 
-    const condition = /^条件[ :：]+(.+)$/su.exec(source);
+    const condition = source.startsWith("条件") ? /^条件[ :：]+(.+)$/su.exec(source) : null;
     if (condition) {
       const body = condition[1];
       const local = getKnown(body);
@@ -585,7 +920,7 @@
       return matched(replaceBody(ns.api.template("conditionPrefix") + body));
     }
 
-    const flower = /^花言葉\s*[:：]\s*(.*)$/su.exec(source);
+    const flower = source.startsWith("花言葉") ? /^花言葉\s*[:：]\s*(.*)$/su.exec(source) : null;
     if (flower) {
       const body = flower[1];
       const local = getKnown(body);
@@ -597,7 +932,7 @@
     }
 
     // These labels share a single text field. The trailing notes may be player text.
-    if (/^(?:入団日[:：][^\n]*?\s+)?所属国家[:：]/u.test(source)) {
+    if ((source.startsWith("入団日") || source.startsWith("所属国家")) && /^(?:入団日[:：][^\n]*?\s+)?所属国家[:：]/u.test(source)) {
       return matched(replaceBody(source.replace(
         /(^|[\s　])(入団日|所属国家|品種)[:：]([^\n　]*?)(?=\s+(?:所属国家|品種)[:：]|[\n　]|$)/gu,
         (_, space, label, field) => {
@@ -607,6 +942,12 @@
             typeof local === "string" && ns.api.numbers(body) === ns.api.numbers(local) ? local : body);
         },
       )));
+    }
+
+    if (!ns.state.entityReady && source.includes("\n") &&
+        (source.includes("敵") || source.includes("味方")) &&
+        ns.state.catalog.ui.compiledBattleSkillPatterns.some(([pattern]) => pattern.test(source))) {
+      return unchanged;
     }
 
     const translateLines = (segment) => {
@@ -645,7 +986,10 @@
   function transform(value, _context, profile = false, garden = false, gachaMode = ns.state.gachaTextMode()) {
     return transformDetailed(value, _context, profile, garden, gachaMode).output;
   }
-  Object.assign(ns.api, { getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
+  Object.assign(ns.api, { resolveItemName, resolveItemNameDetailed, isCuratedItemName, isCuratedMaterial,
+    resolveCharacterName, resolveCharacterNameDetailed, resolveEquipmentName, resolveEquipmentNameDetailed,
+    resolveBattleSkillName, resolveBattleSkillNameDetailed, resolveEntityName, resolveEntityNameDetailed,
+    getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
     translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy,
     translateBattleSkillDescription, translateBattleSkillField, translateEquipmentDescription,
     translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });

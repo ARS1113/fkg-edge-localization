@@ -31,6 +31,16 @@
     return ns.state.entityReady && equipmentOwnership(item) === "exclusive";
   }
 
+  function isEquipmentItem(item, game) {
+    if (!item || typeof item !== "object") return false;
+    const equipCategory = game?.net?.constant?.Common?.ITEM_CATEGORY_ID_EQUIPMENT;
+    const category = Number(item.ItemCategoryID?.toInt?.() ?? item.ItemCategoryID);
+    if (Number.isFinite(equipCategory) && category === equipCategory) return true;
+    if (Array.isArray(item.MasterEquipExclusiveValue) && item.MasterEquipExclusiveValue.length > 0) return true;
+    if (typeof item.MasterEquipDescription === "string" && item.MasterEquipDescription.trim()) return true;
+    return false;
+  }
+
   function collectCharacterText(game) {
     const data = game.masterdata?.MasterData?.Instance;
     const characters = data?.MasterCharacterList?.DataList;
@@ -81,24 +91,8 @@
       }
     }
     for (const name of otherSkillNames) whaleSkillNames.delete(name);
-    const isCuratedMaterial = (value) => {
-      if (typeof value !== "string") return false;
-      const key = ns.api.normalize(value);
-      if (!key) return false;
-      const { ui } = ns.state.catalog;
-      return Boolean(ui.materialEntries?.[key] ?? ui.normalizedItemEntries?.get(ns.api.compact(key.normalize("NFKC"))));
-    };
-    const isCuratedItemName = (value) => {
-      if (typeof value !== "string") return false;
-      const key = ns.api.normalize(value);
-      if (!key || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(key))) return false;
-      const compact = ns.api.compact(key.normalize("NFKC"));
-      const { ui, flowerMemory } = ns.state.catalog;
-      return Boolean(ui.giftEntries?.[key] ?? ui.materialEntries?.[key] ??
-        ui.normalizedItemEntries?.get(compact) ??
-        flowerMemory.names[key] ?? flowerMemory.normalizedNames.get(compact) ??
-        ui.gardenItemEntries?.[key] ?? ui.normalizedGardenEntries?.get(compact));
-    };
+    const isCuratedMaterial = (value) => ns.api.isCuratedMaterial(value);
+    const isCuratedItemName = (value) => ns.api.isCuratedItemName(value);
     for (const character of characters) {
       if (!related.has(character) && typeof character.Nickname === "string") {
         const nickname = ns.api.normalize(character.Nickname);
@@ -146,15 +140,20 @@
     }
     translatedEquipmentBooks.clear();
     exclusivePresentSources.clear();
+    ns.api.localizedEquipmentNames.clear();
     for (const character of related.keys()) {
       if (character.MasterCharacterBookID > 0) translatedEquipmentBooks.add(Number(character.MasterCharacterBookID));
     }
     for (const item of data.MasterItemList?.DataList ?? []) {
       const ownership = equipmentOwnership(item);
+      const equipment = ownership !== "ordinary" || isEquipmentItem(item, game);
       if (ownership === "exclusive" && item.strName) exclusivePresentSources.add(presentItemSource(item));
       if (ownership === "exclusive" ||
           (ownership === "ordinary" && !ns.state.catalog.character.names.some((name) => item.Description?.includes(name) || item.strName?.includes(name)))) {
         const curatedName = ownership === "ordinary" && isCuratedItemName(item.strName);
+        if (curatedName && equipment && typeof item.strName === "string" && item.strName.trim()) {
+          ns.api.localizedEquipmentNames.add(ns.api.normalize(item.strName));
+        }
         for (const value of [curatedName ? undefined : item.strName, item.Description, item.MasterEquipDescription]) {
           if (typeof value === "string" && value.trim()) ns.api.otherEntityText.add(ns.api.normalize(value));
         }
@@ -162,6 +161,9 @@
           ns.api.otherEntityText.add(ns.api.normalize(item.MasterEquipDescription.replace(/※/gu, "\n※")));
         }
         continue;
+      }
+      if (equipment && typeof item.strName === "string" && item.strName.trim()) {
+        ns.api.localizedEquipmentNames.add(ns.api.normalize(item.strName));
       }
       add(item.strName);
       add(item.Description);
@@ -236,8 +238,8 @@
           ns.state.masterSnapshot = undefined;
           ns.state.entityReady = false;
           ns.state.skinReady = false;
-          for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterNames, ns.api.battleSkillDescriptions,
-            ns.api.untranslatedSkinIds, ns.api.untranslatedSkinText]) value.clear();
+          for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterNames, ns.api.localizedEquipmentNames,
+            ns.api.battleSkillDescriptions, ns.api.untranslatedSkinIds, ns.api.untranslatedSkinText]) value.clear();
           characterProfiles = new WeakMap();
           ns.state.revision++;
         }
@@ -272,11 +274,11 @@
     const text = ns.api.normalize(source);
     const character = ns.state.catalog.character;
     const key = ns.api.compact(text.normalize('NFKC'));
-    return ns.api.characterNames.has(text) || ns.api.characterText.has(text) ||
+    return ns.api.characterNames.has(text) || ns.api.characterText.has(text) || ns.api.localizedEquipmentNames.has(text) ||
       Object.hasOwn(character.entries,text) || character.normalizedEntries.get(key) !== undefined ||
       character.nameLabels.get(key) !== undefined;
   }
 
   Object.assign(ns.api, { isExplicitCharacterText, getCharacterProfile, skinTextKey, keepSkinText, isSkinPackTitle, installMasterData, refreshMasterData,
-    untranslatedExclusiveEquipment, whaleSkillNames, exclusivePresentSources, presentItemSource });
+    equipmentOwnership, untranslatedExclusiveEquipment, whaleSkillNames, exclusivePresentSources, presentItemSource });
 })();

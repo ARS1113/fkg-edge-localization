@@ -2,16 +2,136 @@
   "use strict";
   const ns = window.__FKG_L10N__;
 
+  const variantBracketPairs = [
+    ["(", ")", "(", ")"],
+    ["（", "）", "（", "）"],
+    ["[", "]", "[", "]"],
+    ["［", "］", "［", "］"],
+  ];
+
+  function parseProfileDisplayName(profile) {
+    if (typeof profile?.baseName !== "string" || !profile.baseName ||
+        typeof profile.displayName !== "string" || !profile.displayName) {
+      return null;
+    }
+    const variant = typeof profile.variant === "string" ? profile.variant : "";
+    if (!variant) return { baseZh: profile.displayName, variantZh: "" };
+    const open = profile.displayName.indexOf("(");
+    if (open <= 0 || !profile.displayName.endsWith(")")) return null;
+    const baseZh = profile.displayName.slice(0, open);
+    const variantZh = profile.displayName.slice(open + 1, -1);
+    if (!baseZh || !variantZh) return null;
+    if (profile.skinNames && Object.hasOwn(profile.skinNames, variant) && profile.skinNames[variant] !== variantZh) {
+      return null;
+    }
+    return { baseZh, variantZh };
+  }
+
+  function expandCharacterProfile(profile) {
+    const rawNames = profile.names;
+    const existingNames = Array.isArray(rawNames) && rawNames.length ? rawNames.filter((name) => typeof name === "string" && name) : null;
+    const existingEntries = profile.entries && typeof profile.entries === "object" ? profile.entries : null;
+    const parsed = parseProfileDisplayName(profile);
+    if (!parsed) {
+      profile.names = existingNames ?? [];
+      return profile;
+    }
+    const { baseName, variant } = profile;
+    const { baseZh, variantZh } = parsed;
+    const merged = Object.create(null);
+    let derivedNames;
+    if (!variant) {
+      derivedNames = [baseName];
+      merged[baseName] = baseZh;
+    } else {
+      derivedNames = [
+        `${baseName}(${variant})`,
+        `${baseName}（${variant}）`,
+        `${baseName}[${variant}]`,
+        `${baseName}［${variant}］`,
+        `${baseName} ${variant}`,
+        `${baseName}　${variant}`,
+      ];
+      merged[derivedNames[0]] = `${baseZh}(${variantZh})`;
+      merged[derivedNames[1]] = `${baseZh}（${variantZh}）`;
+      merged[derivedNames[2]] = `${baseZh}[${variantZh}]`;
+      merged[derivedNames[3]] = `${baseZh}［${variantZh}］`;
+      merged[derivedNames[5]] = `${baseZh}　${variantZh}`;
+      const rawRarity = profile.rarity;
+      if (rawRarity !== undefined) {
+        const rarities = Array.isArray(rawRarity) ? rawRarity : [rawRarity];
+        let applied = false;
+        for (let i = 0; i < rarities.length; i++) {
+          const r = rarities[i];
+          if (!Number.isInteger(r) || r < 1 || r > 6) continue;
+          if (!applied) {
+            merged[derivedNames[4]] = `${baseZh} ${variantZh}`;
+            applied = true;
+          }
+          const star = `★${r}`;
+          merged[`${star}${derivedNames[0]}`] = `${star}${baseZh}(${variantZh})`;
+          merged[`${star}${derivedNames[1]}`] = `${star}${baseZh}（${variantZh}）`;
+          merged[`${star}${derivedNames[2]}`] = `${star}${baseZh}[${variantZh}]`;
+          merged[`${star}${derivedNames[3]}`] = `${star}${baseZh}［${variantZh}］`;
+          merged[`${star}${derivedNames[4]}`] = `${star}${baseZh} ${variantZh}`;
+          merged[`${star}${derivedNames[5]}`] = `${star}${baseZh}　${variantZh}`;
+        }
+      }
+    }
+    profile.names = existingNames ? [...new Set([...derivedNames, ...existingNames])] : derivedNames;
+    if (existingEntries) {
+      for (const key in existingEntries) {
+        if (Object.hasOwn(existingEntries, key)) merged[key] = existingEntries[key];
+      }
+    }
+    profile.entries = merged;
+    return profile;
+  }
+
+  function expandParameterizedEntries(groups, target) {
+    for (const group of Array.isArray(groups) ? groups : []) {
+      if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
+      for (const raw of group.values) {
+        const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+        const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+          Object.hasOwn(params, name) ? String(params[name]) : m);
+        const ja = fill(group.ja);
+        const zh = fill(group.zh);
+        if (ja && zh && !Object.hasOwn(target, ja)) target[ja] = zh;
+      }
+    }
+  }
+
   function installCatalog() {
     window.addEventListener("message", (event) => {
       const message = event.data;
       if (event.source !== window || event.origin !== location.origin || message?.channel !== ns.api.channel) return;
       if (message.type === "catalog" && !ns.state.catalog) {
-        const { ui, characters, characterMenu, equipmentMenu, additionalMenus, generalMenus, voiceSubtitles } = message;
+        const { ui, characters, characterShared, characterMenu, equipmentMenu, additionalMenus, generalMenus, voiceSubtitles } = message;
         if (!ui?.entries || !Array.isArray(characters)) return;
         ui.bookProfileEntries ??= {};
         ui.gardenItemEntries ??= {};
         ui.htmlEntries ??= {};
+        ui.scopedEntries ??= Object.create(null);
+        for (const [scope, groups] of Object.entries(ui.scopedEntryGroups ?? {})) {
+          ui.scopedEntries[scope] ??= Object.create(null);
+          expandParameterizedEntries(groups, ui.scopedEntries[scope]);
+        }
+        const keywordDerivedCharEntries = Object.create(null);
+        const keywordDerivedRich = [];
+        for (const row of Array.isArray(ui.keywordDescriptions) ? ui.keywordDescriptions : []) {
+          const [ja, richZh, width, scope] = row;
+          if (typeof ja !== "string" || typeof richZh !== "string") continue;
+          const plain = richZh.replace(/[【】]/gu, "");
+          if (!Object.hasOwn(ui.entries, ja)) ui.entries[ja] = plain;
+          keywordDerivedRich.push([ja, richZh, width]);
+          if (scope === "all") keywordDerivedCharEntries[ja] = plain;
+        }
+        for (const [ja, zh] of Object.entries(ui.keywordCharacterEntries ?? {})) {
+          if (typeof zh !== "string" || !zh.trim()) continue;
+          if (!Object.hasOwn(ui.entries, ja)) ui.entries[ja] = zh;
+          keywordDerivedCharEntries[ja] = zh;
+        }
         ui.staticTextTemplates = Object.create(null);
         ui.normalizedEntries = new Map();
         const blocked = new Set(ui.normalizedBlocklist ?? []);
@@ -30,6 +150,7 @@
           }
         });
         ui.compiledPatterns = compile(ui.patterns);
+        ui.compiledItemPatterns = compile(ui.itemPatterns);
         ui.compiledHtmlPatterns = compile(ui.htmlPatterns);
         ui.compiledItemRichPatterns = compile(ui.itemRichPatterns);
         ui.compiledWhalePatterns = compile(ui.whalePatterns);
@@ -54,6 +175,15 @@
           if (suffix === undefined) ui.navigationHelpEntries.set(prefix, value);
           else if (value.includes("{0}")) ui.navigationHelpTemplates.push([prefix, suffix, value]);
         }
+        ui.equipmentLevelBases ??= Object.create(null);
+        ui.normalizedEquipmentLevelBases = new Map();
+        for (const [key, value] of Object.entries(ui.equipmentLevelBases)) {
+          if (typeof value !== "string" || !value.trim()) continue;
+          if (!Object.hasOwn(ui.materialEntries, key)) ui.materialEntries[key] = value;
+          const normalized = ns.api.compact(key.normalize("NFKC"));
+          if (!ui.normalizedEquipmentLevelBases.has(normalized)) ui.normalizedEquipmentLevelBases.set(normalized, value);
+          else if (ui.normalizedEquipmentLevelBases.get(normalized) !== value) ui.normalizedEquipmentLevelBases.set(normalized, undefined);
+        }
         ui.normalizedItemEntries = new Map();
         for (const [key, value] of Object.entries({ ...ui.materialEntries, ...ui.giftEntries })) {
           const normalized = ns.api.compact(key.normalize("NFKC"));
@@ -64,18 +194,38 @@
           ui.enchant.sortedPrefixes = Object.keys(ui.enchant.prefixes).sort((a, b) => b.length - a.length);
         }
         const character = { entries: Object.create(null), normalizedEntries: new Map(), nameLabels: new Map(),
-          baseNameLabels: new Map(), keywords: Object.create(null), names: [], skinNames: new Map() };
+          baseNameLabels: new Map(), keywords: Object.create(null), normalizedKeywords: new Map(), names: [], skinNames: new Map() };
         const abilities = new Map();
         const addUnambiguous = (map, key, value) => {
-          if (!map.has(key)) map.set(key, value);
-          else if (JSON.stringify(map.get(key)) !== JSON.stringify(value)) map.set(key, undefined);
+          if (!map.has(key)) { map.set(key, value); return; }
+          const prev = map.get(key);
+          if (prev === value || prev === undefined) return;
+          if (Array.isArray(prev) && Array.isArray(value) && prev[0] === value[0] && (prev[1] ?? null) === (value[1] ?? null)) return;
+          map.set(key, undefined);
         };
         ui.normalizedGardenEntries = new Map();
         for (const [key, value] of Object.entries(ui.gardenItemEntries)) {
           if (!ns.api.tags(key).length) addUnambiguous(ui.normalizedGardenEntries, ns.api.compact(key.normalize("NFKC")), value);
         }
         const memory = message.flowerMemory;
-        const flowerMemory = { names: memory?.names ?? {}, text: memory?.text ?? {},
+        const flowerMemoryText = Object.assign(Object.create(null), memory?.text);
+        const flowerMemoryAbilities = Object.assign(Object.create(null), memory?.abilities);
+        expandParameterizedEntries(memory?.abilityGroups, flowerMemoryAbilities);
+        for (const [ja, zh] of Object.entries(flowerMemoryAbilities)) {
+          if (typeof zh !== "string" || !zh.trim()) continue;
+          if (!Object.hasOwn(flowerMemoryText, ja)) flowerMemoryText[ja] = zh;
+          const jaNote = ja.indexOf("※");
+          const zhNote = zh.indexOf("※");
+          if (jaNote > 0 && zhNote > 0) {
+            const jaLeft = ja.slice(0, jaNote).trimEnd();
+            const zhLeft = zh.slice(0, zhNote).trimEnd();
+            const jaRight = ja.slice(jaNote);
+            const zhRight = zh.slice(zhNote);
+            if (jaLeft && zhLeft && !Object.hasOwn(flowerMemoryText, jaLeft)) flowerMemoryText[jaLeft] = zhLeft;
+            if (jaRight && zhRight && !Object.hasOwn(flowerMemoryText, jaRight)) flowerMemoryText[jaRight] = zhRight;
+          }
+        }
+        const flowerMemory = { names: memory?.names ?? {}, text: flowerMemoryText,
           normalizedNames: new Map(), normalizedText: new Map() };
         for (const [entries, index] of [[flowerMemory.names, flowerMemory.normalizedNames],
           [flowerMemory.text, flowerMemory.normalizedText]]) {
@@ -83,9 +233,49 @@
             if (!ns.api.tags(key).length) addUnambiguous(index, ns.api.compact(key.normalize("NFKC")), value);
           }
         }
+        const loginVoices = new Map();
         const exact = new Map();
+        for (const [key, value] of Object.entries(keywordDerivedCharEntries)) {
+          if (typeof value !== "string" || !value.trim()) continue;
+          addUnambiguous(exact, key, value);
+          addUnambiguous(character.normalizedEntries, ns.api.compact(key.normalize("NFKC")), value);
+        }
+        for (const [key, value] of Object.entries(characterShared?.entries ?? {})) {
+          if (typeof value !== "string" || !value.trim()) continue;
+          addUnambiguous(exact, key, value);
+          addUnambiguous(character.normalizedEntries, ns.api.compact(key.normalize("NFKC")), value);
+        }
+        for (const [key, words] of Object.entries(characterShared?.keywords ?? {})) {
+          if (!Array.isArray(words)) continue;
+          character.keywords[key] = [...new Set([...(character.keywords[key] ?? []),
+            ...words.filter((word) => typeof word === "string")])];
+        }
+        for (const row of Array.isArray(characterShared?.abilities) ? characterShared.abilities : []) {
+          if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
+          addUnambiguous(abilities, ns.api.abilityKey(row[0]), [row[1], row[2]]);
+        }
+        for (const group of Array.isArray(characterShared?.abilityGroups) ? characterShared.abilityGroups : []) {
+          if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
+          const width = typeof group.width === "number" && Number.isFinite(group.width) ? group.width : undefined;
+          for (const raw of group.values) {
+            const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+            const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+              Object.hasOwn(params, name) ? String(params[name]) : m);
+            const ja = fill(group.ja);
+            const zh = fill(group.zh);
+            if (ja && zh) addUnambiguous(abilities, ns.api.abilityKey(ja), [zh, width]);
+          }
+        }
         for (const profile of characters) {
-          profile.names = Array.isArray(profile.names) ? profile.names.filter((name) => typeof name === "string" && name) : [];
+          expandCharacterProfile(profile);
+          // Index definitions only. References and review notes never create resources.
+          if (profile.baseName && profile.loginBonusVoiceEntries) {
+            const voices = loginVoices.get(profile.baseName) ?? new Map();
+            for (const [key, line] of Object.entries(profile.loginBonusVoiceEntries)) {
+              if (typeof line === "string" && line.trim()) addUnambiguous(voices, key, line);
+            }
+            loginVoices.set(profile.baseName, voices);
+          }
           character.names.push(...profile.names);
           for (const name of profile.names) addUnambiguous(character.nameLabels, ns.api.compact(name.normalize("NFKC")), profile.displayName);
           for (const [key, value] of Object.entries(profile.entries ?? {})) {
@@ -133,14 +323,30 @@
             }
           }
         }
+        for (const [key, words] of Object.entries(character.keywords)) {
+          const norm = ns.api.abilityKey(key);
+          if (!norm) continue;
+          if (!character.normalizedKeywords.has(norm)) {
+            character.normalizedKeywords.set(norm, words);
+          } else {
+            const prev = character.normalizedKeywords.get(norm);
+            if (prev !== undefined && (prev.length !== words.length || prev.some((w, i) => w !== words[i]))) {
+              character.normalizedKeywords.set(norm, undefined);
+            }
+          }
+        }
         for (const [key, value] of exact) if (value !== undefined) character.entries[key] = value;
-        const richEntries = new Map((ui.richEntries ?? []).map(([key, value, width]) => [ns.api.abilityKey(key), [value, width]]));
+        const richEntries = new Map([...(ui.richEntries ?? []), ...keywordDerivedRich].map(([key, value, width]) => [ns.api.abilityKey(key), [value, width]]));
         for (const [key, row] of abilities) if (row) richEntries.set(key, row);
         const voiceWasPending = ns.state.voiceSubtitles === undefined;
         if (voiceWasPending) ns.state.voiceSubtitles = voiceSubtitles ?? {};
-        ns.state.catalog = { ui, characters, character, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
+        const storySpeakers = Object.create(null);
+        for (const {files,names} of message.storySpeakerGroups ?? []) {
+          for (const file of files) storySpeakers[file] = names;
+        }
+        ns.state.catalog = { ui, characters, character, loginVoices, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
           voiceSubtitles: ns.state.voiceSubtitles,
-          storySpeakers: message.storySpeakers,
+          storySpeakers,
           richEntries };
         ns.state.storyRedirectStatus = message.storyRedirectStatus;
         if (voiceWasPending) {
@@ -224,8 +430,8 @@
 
   function translateTemplateArg(value, lookup) {
     if (typeof value !== "string" || !value.trim()) return value;
-    const { ui, character } = ns.state.catalog;
-    const { compact, normalize, numbers, sameTags, getItemTranslation, skinTextKey, tags } = ns.api;
+    const { ui } = ns.state.catalog;
+    const { normalize, numbers, sameTags, skinTextKey, tags } = ns.api;
     const translate = (part) => {
       const key = normalize(part);
       if (!key || ns.api.untranslatedSkinText.has(skinTextKey(key))) return part;
@@ -233,10 +439,13 @@
       if (typeof explicit === "string" && numbers(key) === numbers(explicit) && sameTags(key, explicit)) {
         return part.replace(key, () => explicit);
       }
-      if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key)) return part;
-      const normalized = compact(key.normalize("NFKC"));
-      const target = ui.gardenItemEntries[key] ?? ui.normalizedGardenEntries.get(normalized) ??
-        getItemTranslation(key) ?? character.nameLabels.get(normalized) ?? character.entries[key];
+      if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) && !ns.api.localizedEquipmentNames.has(key)) return part;
+      const target = ns.api.resolveEntityName(key, {
+        kinds: ["garden", "item", "character"],
+        gardenFirst: true,
+        characterMode: "entry",
+        skipSkinBlock: true,
+      });
       return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target) ?
         part.replace(key, () => target) : part;
     };
@@ -256,8 +465,7 @@
     const bySource = new Map();
     const byContext = new Map();
     const cruiserName = key => ui.whaleEntries?.[key] ?? ui.entries[key];
-    const gardenItem = key => ui.gardenItemEntries[key] ??
-      ui.normalizedGardenEntries.get(ns.api.compact(key.normalize("NFKC"))) ?? ns.api.getItemTranslation(key);
+    const gardenItem = key => ns.api.resolveItemName(key, { gardenFirst: true, skipSkinBlock: true });
     const gardenTerm = key => gardenItem(key) ?? ui.entries[key];
     const translateBossOrLabel = value => {
       const boss = ns.api.translateRaidBossName(value);
@@ -297,13 +505,13 @@
           const key = normalize(value);
           if (!key || ns.api.untranslatedSkinText.has(ns.api.skinTextKey(key))) return value;
           const character = ns.state.catalog.character;
-          const curated = ui.templateArgEntries?.[key] ?? ns.api.getItemTranslation(key);
+          const curated = ns.api.resolveEntityName(key, { kinds: ["templateArg", "item"], skipSkinBlock: true });
           if (typeof curated === "string" && numbers(key) === numbers(curated) && sameTags(key, curated)) {
             return value.replace(key, () => curated);
           }
           if (ns.api.otherEntityText.has(key) && !ns.api.characterText.has(key) &&
-              !Object.hasOwn(character.entries, key)) return value;
-          const target = character.entries[key] ?? ui.entries[key];
+              !ns.api.localizedEquipmentNames.has(key) && !Object.hasOwn(character.entries, key)) return value;
+          const target = ns.api.resolveEntityName(key, { kinds: ["character", "ui"], characterMode: "exactEntry" });
           return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
             ? value.replace(key, () => target) : value;
         }
@@ -332,15 +540,8 @@
       }
     };
     const argSpecs = ui.templateArguments ?? {};
-    const legacyLiteralMap = ui.literalSlots ?? {};
     const getArgTypes = (id, source, defaultAllLiteral = false) => {
       if (Array.isArray(argSpecs[id])) return argSpecs[id];
-      const legacy = legacyLiteralMap[id];
-      if (Array.isArray(legacy) && legacy.length) {
-        const types = [];
-        for (const idx of legacy) types[idx] = "literal";
-        return types;
-      }
       if (defaultAllLiteral && typeof source === "string") {
         const types = [];
         for (const slot of source.match(/\{\d+\}/gu) ?? []) types[Number(slot.slice(1, -1))] = "literal";
@@ -446,12 +647,6 @@
             localizedSlots.add(index);
           }
         });
-      } else {
-        for (const index of ui.literalSlots?.[id] ?? []) isolatedSlots.add(index);
-        for (const index of ui.dynamicArgumentSlots?.[id] ?? []) {
-          isolatedSlots.add(index);
-          localizedSlots.add(index);
-        }
       }
       const hasChineseReplacement = Object.values(phrases).some((value) => /\p{Script=Han}/u.test(value));
       ns.patchMethod(text, id, "dynamic-text-template", (original) => function (...args) {
@@ -504,5 +699,12 @@
     return map.get(dressName) ?? map.get(ns.api.compact(dressName.normalize("NFKC")));
   }
 
-  Object.assign(ns.api, { installCatalog, installTextTemplates, withTemplateContext, rememberTemplate, isTemplateOutput, hasTemplateOutput, template, translateCharacterSkinName });
+  function resolveKeywordAliases(word) {
+    const character = ns.state.catalog?.character;
+    if (!character || typeof word !== "string" || !word) return [];
+    if (Object.hasOwn(character.keywords, word)) return character.keywords[word];
+    return character.normalizedKeywords?.get(ns.api.abilityKey(word)) ?? [];
+  }
+
+  Object.assign(ns.api, { expandCharacterProfile, installCatalog, installTextTemplates, withTemplateContext, rememberTemplate, isTemplateOutput, hasTemplateOutput, template, translateCharacterSkinName, resolveKeywordAliases });
 })();
