@@ -1,14 +1,19 @@
 {
+  "schemaVersion": 2,
   "baseName": "生命樹 黄金のナーエ",
-  "variant": "",
-  "displayName": "生命树 黄金娜艾",
-  "masterCharacterIds": [
-    108802
-  ],
-  "bonusStageEntries": {
-    "～～！ ～～！": "～～！ ～～！"
-  },
-  "entries": {
-    "生命樹 黄金のナーエ(庭園)": "生命树 黄金娜艾(庭园)"
-  }
+  "variants": [
+    {
+      "variant": "",
+      "displayName": "生命树 黄金娜艾",
+      "masterCharacterIds": [
+        108802
+      ],
+      "bonusStageEntries": {
+        "～～！ ～～！": "～～！ ～～！"
+      },
+      "entries": {
+        "生命樹 黄金のナーエ(庭園)": "生命树 黄金娜艾(庭园)"
+      }
+    }
+  ]
 }

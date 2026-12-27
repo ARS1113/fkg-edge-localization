@@ -1360,7 +1360,19 @@ const quartetPersonalTitles = [
 ];
 assert.equal(quartetPersonalTitles.length,48);
 const commonCharEntries = folders.ui.json["character-common.json"].characterEntries;
-for (const [file,ja,zh] of quartetPersonalTitles) assert.equal(folders.characters.json[file].entries?.[ja] ?? commonCharEntries?.[ja],zh,file+": "+ja);
+const charEntriesBySlug = (file) => {
+  if (folders.characters.json[file]) {
+    return localeSchema.extractCharactersFromFile(folders.characters.json[file]);
+  }
+  const baseSlug = file.replace(/\.json$/u, "").split("-")[0] + ".json";
+  return folders.characters.json[baseSlug]
+    ? localeSchema.extractCharactersFromFile(folders.characters.json[baseSlug])
+    : [];
+};
+for (const [file,ja,zh] of quartetPersonalTitles) {
+  const matched = charEntriesBySlug(file).find(p => Object.hasOwn(p.entries ?? {}, ja))?.entries?.[ja] ?? commonCharEntries?.[ja];
+  assert.equal(matched, zh, file + ": " + ja);
+}
 const quartetUi = folders.ui.json["interface.json"].entries;
 assert.equal(quartetUi["好感度100%"],"好感度 100%");
 assert.equal(quartetUi["好感度・咲100%"],"好感度·咲 100%");
@@ -6307,7 +6319,9 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(ns.api.transform("スペシャル交換チケット(秋'21)"), "特别兑换券（秋'21）");
 
     // 4. Character profile auto-expansion (preserves bracket styles, rarity stars, explicit overrides, and skinNames guard)
-    const rawKukoEaster = parse(catalogRoot + "characters/kuko-easter.json");
+    const rawKukoEaster = folders.characters.json["kuko-easter.json"]
+      ? parse(catalogRoot + "characters/kuko-easter.json")
+      : localeSchema.extractCharactersFromFile(parse(catalogRoot + "characters/kuko.json")).find((p) => p.variant === "イースター");
     assert.equal(rawKukoEaster.names, undefined);
     assert.equal(rawKukoEaster.rarity, 6);
     assert.equal(rawKukoEaster.entries["クコ(イースター)"], undefined);
