@@ -307,7 +307,7 @@ const dnr = {
 const warnings = [];
 const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
 background.importScripts = filename => {
-  assert.equal(filename,"story-paths.js");
+  assert.ok(["story-paths.js", "src/shared/locale-schema.js"].includes(filename), "unexpected importScripts: " + filename);
   vm.runInContext(read(filename),background,{filename});
 };
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
