@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
+const storySchema = require("../src/shared/story-schema.js");
 
 const DEFAULT_REPO = fileURLToPath(new URL("../", import.meta.url));
 const DEFAULT_TARGET_BYTES = 512 * 1024;
@@ -54,7 +55,10 @@ function readJson(filePath) {
 
 function getGitHead(repoRoot) {
   try {
-    return execFileSync("git", ["-C", repoRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    return execFileSync("git", ["-C", repoRoot, "rev-parse", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
   } catch {
     return "unknown";
   }
@@ -233,16 +237,77 @@ export function buildReleaseLocales({
     fileEntries.push({ path: relPath, bytes: bundle.buf.length, sha256: digest });
   }
 
-  // 4. Copy story BINs verbatim (keep on-demand loading)
+  // 4. Pack stories/ maintenance JSON into compact runtime packs + numeric story-index.json
+  //    (falls back to copying legacy .bin files only when includeLegacyStoryBins is true or stories/ has no JSONs)
   let storyBins = 0;
+  const storyBundleManifest = [];
+  let storyBundleBytes = 0;
+  let storyIndexBytes = 0;
+  let storiesCount = 0;
+  let storyPathsCount = 0;
   if (includeStories) {
-    for (const folder of STORY_FOLDERS) {
-      const srcDir = join(srcLocaleRoot, folder);
-      const dstDir = join(dstLocaleRoot, folder);
-      mkdirSync(dstDir, { recursive: true });
-      for (const name of readdirSync(srcDir).filter((f) => /^[a-f0-9]{32}\.bin$/u.test(f)).sort()) {
-        cpSync(join(srcDir, name), join(dstDir, name));
-        storyBins++;
+    const storySrcDir = join(srcLocaleRoot, "stories");
+    const maintStoryFiles = listJsonRecursive(storySrcDir).filter((rel) => rel !== "story-index.json");
+    if (maintStoryFiles.length > 0) {
+      const storyFilesMap = Object.create(null);
+      for (const rel of maintStoryFiles) {
+        const doc = readJson(join(storySrcDir, rel));
+        const check = storySchema.validateStoryFile(doc, rel);
+        assert.equal(check.valid, true, `剧情维护 JSON 校验失败: stories/${rel}: ${check.errors.join("; ")}`);
+        assert.equal(check.kind, "maintenance", `正式发布构建 stories/ 仅允许维护版 JSON: stories/${rel} (${check.kind})`);
+        storyFilesMap[rel] = doc;
+      }
+      const packed = storySchema.packStories(storyFilesMap, {
+        targetBytes,
+        hardLimitBytes: hardMaxBytes,
+        hashFn: (text) => sha256Buffer(Buffer.from(text, "utf8")),
+      });
+      const dstStoryDir = join(dstLocaleRoot, "stories");
+      mkdirSync(dstStoryDir, { recursive: true });
+      for (const packName of packed.index.packs) {
+        const packDoc = packed.packs[packName];
+        const buf = Buffer.from(JSON.stringify(packDoc), "utf8");
+        const meta = packed.index.packMeta[packName];
+        assert.equal(buf.length, meta.bytes, `剧情分包字节数与索引不一致: ${packName}`);
+        assert.ok(buf.length < hardMaxBytes, `剧情分包超过硬上限 2 MiB: ${packName} (${buf.length} B)`);
+        if (meta.stories > 1) {
+          assert.ok(buf.length <= softMaxBytes, `剧情分包超过常规上限 1 MiB: ${packName} (${buf.length} B)`);
+        }
+        const digest = sha256Buffer(buf);
+        assert.equal(digest, meta.sha256, `剧情分包哈希与索引不一致: ${packName}`);
+        writeFileSync(join(dstStoryDir, packName), buf);
+        const relPath = `zh-CN/stories/${packName}`;
+        totalJsonBytes += buf.length;
+        storyBundleBytes += buf.length;
+        storyBundleManifest.push({ path: relPath, bytes: buf.length, sha256: digest, stories: meta.stories });
+        fileEntries.push({ path: relPath, bytes: buf.length, sha256: digest });
+      }
+      const indexBuf = Buffer.from(JSON.stringify(packed.index), "utf8");
+      assert.ok(indexBuf.length < hardMaxBytes, `剧情索引超过硬上限 2 MiB (${indexBuf.length} B)`);
+      writeFileSync(join(dstStoryDir, "story-index.json"), indexBuf);
+      const indexDigest = sha256Buffer(indexBuf);
+      totalJsonBytes += indexBuf.length;
+      storyIndexBytes = indexBuf.length;
+      storiesCount = packed.index.counts.stories;
+      storyPathsCount = packed.index.counts.paths;
+      fileEntries.push({ path: "zh-CN/stories/story-index.json", bytes: indexBuf.length, sha256: indexDigest });
+    } else {
+      for (const folder of STORY_FOLDERS) {
+        const srcDir = join(srcLocaleRoot, folder);
+        let names;
+        try {
+          names = readdirSync(srcDir).filter((f) => /^[a-f0-9]{32}\.bin$/u.test(f)).sort();
+        } catch (err) {
+          if (err.code === "ENOENT") continue;
+          throw err;
+        }
+        if (!names.length) continue;
+        const dstDir = join(dstLocaleRoot, folder);
+        mkdirSync(dstDir, { recursive: true });
+        for (const name of names) {
+          cpSync(join(srcDir, name), join(dstDir, name));
+          storyBins++;
+        }
       }
     }
   }
@@ -260,8 +325,11 @@ export function buildReleaseLocales({
       jsonFiles: fileEntries.length,
       characterBundles: charBundleManifest.length,
       voiceBundles: voiceBundleManifest.length,
+      storyBundles: storyBundleManifest.length,
       otherJsonFiles,
       storyBins,
+      stories: storiesCount,
+      storyPaths: storyPathsCount,
       characterVariants: characterRecords.length,
       uniqueMasterCharacterIds: masterIdAudit.uniqueCount,
       voiceKeys: voiceKeysCount,
@@ -270,10 +338,13 @@ export function buildReleaseLocales({
       jsonBytes: totalJsonBytes,
       characterBundleBytes,
       voiceBundleBytes,
+      storyBundleBytes,
+      storyIndexBytes,
     },
     bundles: {
       characters: charBundleManifest,
       "voice-subtitles": voiceBundleManifest,
+      stories: storyBundleManifest,
     },
     files: fileEntries,
   };

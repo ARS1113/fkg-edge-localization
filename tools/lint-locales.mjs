@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import validateStoryPaths from "../story-paths.js";
+import { lintStories } from "./lint-stories.mjs";
 import { auditSpeakers, storyMetaFiles, checkSpeakerCategory, collectSpeakerTables } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
@@ -99,7 +100,9 @@ function pattern(row, field, file) {
 const bins = new Map();
 const speakerTables = new Map();
 for (const directory of ["character story", "main and event story"]) {
-  for (const file of readdirSync(join(root,directory))) {
+  const dirPath = join(root, directory);
+  if (!existsSync(dirPath)) continue;
+  for (const file of readdirSync(dirPath)) {
     if (!/^[a-f0-9]{32}\.bin$/u.test(file)) continue;
     if (bins.has(file)) errors.push("重复剧情文件名 " + file);
     bins.set(file, directory);
@@ -686,16 +689,27 @@ for (const dup of masterIdAudit.duplicates) {
   errors.push("角色 masterCharacterIds 重复 " + dup.id + " (" + dup.first + " / " + dup.second + ")");
 }
 
-const speakers = auditSpeakers(bins,speakerTables,file => readFileSync(join(root,file)));
+const speakers = bins.size > 0 || speakerTables.size > 0
+  ? auditSpeakers(bins, speakerTables, file => readFileSync(join(root, file)))
+  : { errors: [], warnings: [], summary: { scanned: 0, mapped: 0, missingFiles: 0, missingKeys: 0, distinctMissingNames: 0 } };
 errors.push(...speakers.errors);
 warnings.push(...speakers.warnings);
+
+let storiesJsonSummary = null;
+if (existsSync(join(root, "stories"))) {
+  const storyLint = lintStories({ repoRoot: fileURLToPath(new URL("../", import.meta.url)) });
+  errors.push(...storyLint.errors);
+  warnings.push(...storyLint.warnings);
+  storiesJsonSummary = storyLint.summary;
+}
+
 const blocked = new Set(blocklist);
 for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)) {
   errors.push("未裁定的归一化冲突 " + JSON.stringify(alias));
 }
 for (const key of blocked) if ((aliases.get(key)?.size ?? 0) <= 1) warnings.push("已无歧义的归一化条目 " + JSON.stringify(key));
 
-console.log(JSON.stringify({ files, storyCount, speakers:speakers.summary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
+console.log(JSON.stringify({ files, storyCount, storiesJson: storiesJsonSummary, speakers:speakers.summary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
 if (process.argv.includes("--warnings")) warnings.forEach(message => console.warn(message));
 errors.forEach(message => console.error(message));
 process.exitCode = Number(errors.length > 0);

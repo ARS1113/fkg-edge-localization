@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import vm from "node:vm";
+import { buildReleaseLocales } from "./build-release-locales.mjs";
+import { lintStories } from "./lint-stories.mjs";
 
 const require = createRequire(import.meta.url);
 const schema = require("../src/shared/story-schema.js");
@@ -850,4 +854,109 @@ assert.deepEqual(patchB.fp, fpB.short);
   }
 }
 
-console.log("OK: S1.5 同步 SHA-256、双指纹漂移拦截、紧凑数字索引、严格路径保护、load() 并行预取、原子回滚、双限 LRU、分包白名单及一次性派发全套测试通过");
+// 8. S3 regression tests: lintStories() & buildReleaseLocales({ includeStories: true }) on isolated fixture repo
+{
+  const tmpRepo = mkdtempSync(join(tmpdir(), "fkg-story-s3-test-"));
+  try {
+    const locRoot = join(tmpRepo, "locales/zh-CN");
+    for (const dir of [
+      "ui and others", "stages", "items", "equipment", "garden", "archive",
+      "story-meta", "flower-memory", "skills", "characters", "voice-subtitles",
+      "stories/character", "stories/main-and-event",
+    ]) {
+      mkdirSync(join(locRoot, dir), { recursive: true });
+    }
+    writeFileSync(join(tmpRepo, "manifest.json"), JSON.stringify({ version: "0.7.0-test" }), "utf8");
+    writeFileSync(join(locRoot, "ui and others/interface.json"), JSON.stringify({ entries: { "テスト": "测试" } }), "utf8");
+    writeFileSync(join(locRoot, "characters/heliotrope.json"), JSON.stringify({
+      schemaVersion: 2,
+      samePersonId: 286,
+      baseName: "ヘリオトロープ",
+      variants: [{ variant: "", displayName: "天芥菜", masterCharacterIds: [140901], entries: {} }],
+    }), "utf8");
+
+    const cleanChar = {
+      schemaVersion: 1,
+      category: "character",
+      slug: "heliotrope",
+      samePersonId: 286,
+      speakers: { "ヘリオトロープ": "天芥菜", "店員": "店员" },
+      stories: { [idA]: storyAEntry, [idB]: storyBEntry },
+    };
+    const cleanEvent = {
+      schemaVersion: 1,
+      category: "main-and-event",
+      slug: "2026-santa",
+      speakers: { "サンタ": "圣诞老人" },
+      stories: { [idEvent]: storyEventEntry },
+    };
+    writeFileSync(join(locRoot, "stories/character/heliotrope.json"), JSON.stringify(cleanChar, null, 2), "utf8");
+    writeFileSync(join(locRoot, "stories/main-and-event/2026-santa.json"), JSON.stringify(cleanEvent, null, 2), "utf8");
+
+    // 8a. Missing story-index.json must fail until --sync-index creates it
+    const missingIdx = lintStories({ repoRoot: tmpRepo });
+    assert.equal(missingIdx.ok, false);
+    assert.match(missingIdx.errors.join("\n"), /缺少开发态索引/);
+
+    const synced = lintStories({ repoRoot: tmpRepo, syncIndex: true });
+    assert.equal(synced.ok, true, "syncIndex should succeed: " + synced.errors.join("; "));
+    assert.equal(synced.indexSynced, true);
+    assert.equal(synced.warnings.length, 0);
+    assert.equal(synced.summary.stories, 3);
+    assert.equal(synced.summary.paths, 4);
+
+    // 8b. Reject stray .bin inside stories/
+    const strayBin = join(locRoot, "stories/character/deadbeefdeadbeefdeadbeefdeadbeef.bin");
+    writeFileSync(strayBin, "fake", "utf8");
+    const withBin = lintStories({ repoRoot: tmpRepo });
+    assert.equal(withBin.ok, false);
+    assert.match(withBin.errors.join("\n"), /禁止混入旧 \.bin/);
+    rmSync(strayBin);
+
+    // 8c. Reject tampered Japanese source (sourceFingerprint drift) & missing speaker
+    const tamperedEvent = JSON.parse(JSON.stringify(cleanEvent));
+    tamperedEvent.stories[idEvent].lines[0].ja = "改ざんされた原文";
+    tamperedEvent.stories[idEvent].lines[0].speaker = "未登録キャラ";
+    writeFileSync(join(locRoot, "stories/main-and-event/2026-santa.json"), JSON.stringify(tamperedEvent, null, 2), "utf8");
+    const withTamper = lintStories({ repoRoot: tmpRepo });
+    assert.equal(withTamper.ok, false);
+    assert.match(withTamper.errors.join("\n"), /sourceFingerprint\.textSha256/);
+    assert.match(withTamper.errors.join("\n"), /缺少说话人译名/);
+    writeFileSync(join(locRoot, "stories/main-and-event/2026-santa.json"), JSON.stringify(cleanEvent, null, 2), "utf8");
+
+    // 8d. Out-of-sync story-index.json must fail cleanly
+    writeFileSync(join(locRoot, "stories/story-index.json"), JSON.stringify({
+      schemaVersion: 1, kind: "story-index", counts: { stories: 0, paths: 0, packs: 0 }, packs: [], byPath: {},
+    }), "utf8");
+    const staleIdx = lintStories({ repoRoot: tmpRepo });
+    assert.equal(staleIdx.ok, false);
+    assert.match(staleIdx.errors.join("\n"), /不同步/);
+    assert.equal(lintStories({ repoRoot: tmpRepo, syncIndex: true }).ok, true);
+
+    // 8e. buildReleaseLocales({ includeStories: true }) packs compact story bundles & records hashes with 0 .bin files
+    const outDir = join(tmpRepo, "out-release");
+    const built = buildReleaseLocales({ repoRoot: tmpRepo, outDir, includeStories: true, targetBytes: 300 });
+    assert.equal(built.counts.storyBins, 0);
+    assert.equal(built.counts.stories, 3);
+    assert.equal(built.counts.storyPaths, 4);
+    assert.ok(built.counts.storyBundles >= 2);
+    assert.ok(existsSync(join(outDir, "zh-CN/stories/story-index.json")));
+    for (const item of built.files) {
+      const buf = readFileSync(join(outDir, item.path));
+      assert.equal(buf.length, item.bytes);
+      assert.equal(createHash("sha256").update(buf).digest("hex"), item.sha256);
+    }
+    const builtIdx = JSON.parse(readFileSync(join(outDir, "zh-CN/stories/story-index.json"), "utf8"));
+    const hitA = schema.lookupStoryIndex(builtIdx, `${host}assets/event/dscene/${idA}.bin`);
+    assert.ok(hitA);
+    const packDocA = JSON.parse(readFileSync(join(outDir, "zh-CN/stories", hitA.pack), "utf8"));
+    assert.deepEqual(
+      schema.resolveStoryPatchFromDoc(packDocA, idA),
+      schema.resolveStoryPatchFromDoc(cleanChar, idA)
+    );
+  } finally {
+    rmSync(tmpRepo, { recursive: true, force: true });
+  }
+}
+
+console.log("OK: S1.5/S3 同步 SHA-256、双指纹漂移拦截、紧凑数字索引、严格路径保护、load() 并行预取、原子回滚、双限 LRU、分包白名单、lintStories 与 buildReleaseLocales 剧情分包全套测试通过");

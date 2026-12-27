@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import vm from "node:vm";
 import { storyMetaFiles } from "./story-speakers.mjs";
@@ -26,7 +26,10 @@ function loadFolders() {
     },
   ]));
   for (const dir of ["character story", "main and event story"]) {
-    folders[dir] = readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".bin")).sort();
+    const dirUrl = new URL(catalogRoot + dir + "/", root);
+    folders[dir] = existsSync(dirUrl)
+      ? readdirSync(dirUrl).filter((n) => n.endsWith(".bin")).sort()
+      : [];
   }
   return folders;
 }

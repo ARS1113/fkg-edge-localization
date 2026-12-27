@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { buildReleaseLocales } from "./build-release-locales.mjs";
 import { auditSpeakers, collectSpeakerTables, storyMetaFiles } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const storySchema = require("../src/shared/story-schema.js");
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const strictGit = process.argv.includes("--strict-git");
@@ -44,6 +48,7 @@ const requiredRepoTools = [
   "tools/verify-story-speakers.mjs",
   "tools/verify-locale-schema.mjs",
   "tools/verify-story-schema.mjs",
+  "tools/lint-stories.mjs",
   "tools/build-release-locales.mjs",
   "tools/verify-migration-baseline.mjs",
   "tools/verify-release.mjs",
@@ -80,27 +85,36 @@ for (const rel of [...requiredSharedLocales, ...requiredRepoTools]) {
   }
 }
 
-// 2. Validate story BINs and speaker mapping completeness
+// 2. Validate legacy story BINs and speaker mapping completeness (while legacy BINs coexist in S3/S4)
 const localeRoot = join(repoRoot, "locales/zh-CN");
 const bins = new Map();
 for (const dir of ["character story", "main and event story"]) {
-  for (const f of readdirSync(join(localeRoot, dir))) {
+  const fullDir = join(localeRoot, dir);
+  if (!existsSync(fullDir)) continue;
+  for (const f of readdirSync(fullDir)) {
     if (/^[a-f0-9]{32}\.bin$/u.test(f)) bins.set(f, dir);
   }
 }
-const storyPaths = JSON.parse(readFileSync(join(localeRoot, "story-meta/story-paths.json"), "utf8")).storyPaths ?? {};
-for (const binFile of Object.keys(storyPaths)) {
-  if (!bins.has(binFile)) errors.push("story-paths.json 指向不存在的剧情 BIN: " + binFile);
-}
-const speakerTables = new Map();
-for (const file of storyMetaFiles(join(localeRoot, "story-meta"))) {
-  const data = JSON.parse(readFileSync(join(localeRoot, "story-meta", file), "utf8"));
-  if (Object.hasOwn(data, "storySpeakers") || Object.hasOwn(data, "storySpeakerGroups")) {
-    collectSpeakerTables("story-meta/" + file, data, speakerTables);
+const storyPathsFile = join(localeRoot, "story-meta/story-paths.json");
+if (existsSync(storyPathsFile)) {
+  const storyPaths = JSON.parse(readFileSync(storyPathsFile, "utf8")).storyPaths ?? {};
+  for (const binFile of Object.keys(storyPaths)) {
+    if (!bins.has(binFile)) errors.push("story-paths.json 指向不存在的剧情 BIN: " + binFile);
   }
 }
-const speakerAudit = auditSpeakers(bins, speakerTables, file => readFileSync(join(localeRoot, file)));
-errors.push(...speakerAudit.errors);
+const speakerTables = new Map();
+if (existsSync(join(localeRoot, "story-meta"))) {
+  for (const file of storyMetaFiles(join(localeRoot, "story-meta"))) {
+    const data = JSON.parse(readFileSync(join(localeRoot, "story-meta", file), "utf8"));
+    if (Object.hasOwn(data, "storySpeakers") || Object.hasOwn(data, "storySpeakerGroups")) {
+      collectSpeakerTables("story-meta/" + file, data, speakerTables);
+    }
+  }
+}
+if (bins.size > 0 || speakerTables.size > 0) {
+  const speakerAudit = auditSpeakers(bins, speakerTables, file => readFileSync(join(localeRoot, file)));
+  errors.push(...speakerAudit.errors);
+}
 
 // 3. Stage an isolated user-package directory (excluding tools/, .git/, docs) and boot buildCatalog from it
 const stagingDir = mkdtempSync(join(tmpdir(), "fkg-edge-release-check-"));
@@ -143,6 +157,14 @@ try {
       ),
     },
   ]));
+  const stagedStoryIndexPath = join(stagedLocaleRoot, "stories/story-index.json");
+  if (existsSync(stagedStoryIndexPath)) {
+    folders.stories = {
+      json: {
+        "story-index.json": JSON.parse(readFileSync(stagedStoryIndexPath, "utf8").replace(/^\uFEFF/u, "")),
+      },
+    };
+  }
 
   const bg = {
     console: { warn() {}, log() {} },
@@ -166,6 +188,8 @@ try {
   assert.ok(Object.keys(catalog.characterShared?.keywords ?? {}).length >= 214, "归档内共享关键词缺失");
   assert.equal(Object.keys(catalog.ui?.equipmentLevelBases ?? {}).length, 12, "归档内装备强化基础名缺失");
   assert.equal((catalog.ui?.itemPatterns ?? []).length, 5, "归档内道具模式缺失");
+  assert.ok((catalog.storyIndex?.counts?.stories ?? 0) >= 962, "归档内剧情索引数量异常");
+  assert.ok((catalog.storyIndex?.counts?.paths ?? 0) >= 1068, "归档内剧情路径数量异常");
 
   archiveCatalogSummary = {
     characters: catalog.characters.length,
@@ -181,17 +205,33 @@ try {
     equipmentLevelBases: Object.keys(catalog.ui.equipmentLevelBases).length,
     itemPatterns: catalog.ui.itemPatterns.length,
     storyBins: bins.size,
+    stories: catalog.storyIndex.counts.stories,
+    storyPaths: catalog.storyIndex.counts.paths,
   };
 
-  // 4. Build isolated compact runtime bundles and verify manifest + 100% buildCatalog equivalence
+  // 4. Build isolated compact runtime bundles and verify manifest + 100% buildCatalog & story patch equivalence
   const bundleOutDir = join(stagingDir, "release-locales");
   const bundleManifest = buildReleaseLocales({
     repoRoot,
     outDir: bundleOutDir,
-    includeStories: false,
+    includeStories: true,
   });
   const manifestDiskPath = join(bundleOutDir, "catalog-manifest.json");
   assert.ok(existsSync(manifestDiskPath), "缺少 catalog-manifest.json");
+  assert.equal(bundleManifest.counts.storyBins, 0, "运行分包不应包含旧剧情 BIN");
+  assert.ok(bundleManifest.counts.storyBundles >= 9, "剧情运行分包数量异常");
+  assert.equal(bundleManifest.counts.stories, catalog.storyIndex.counts.stories, "分包剧情数与维护索引不一致");
+  assert.equal(bundleManifest.counts.storyPaths, catalog.storyIndex.counts.paths, "分包剧情路径数与维护索引不一致");
+  const findBinsRecursive = (dir) => {
+    const found = [];
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, ent.name);
+      if (ent.isDirectory()) found.push(...findBinsRecursive(full));
+      else if (ent.name.endsWith(".bin")) found.push(full);
+    }
+    return found;
+  };
+  assert.deepEqual(findBinsRecursive(bundleOutDir), [], "运行分包输出目录不应出现 .bin 文件");
   for (const item of bundleManifest.files) {
     const absPath = join(bundleOutDir, item.path);
     assert.ok(existsSync(absPath), "分包清单文件不存在: " + item.path);
@@ -216,14 +256,47 @@ try {
       ),
     },
   ]));
+  const bundledStoryIndex = JSON.parse(readFileSync(join(bundledLocaleRoot, "stories/story-index.json"), "utf8"));
+  bundledFolders.stories = { json: { "story-index.json": bundledStoryIndex } };
   const bundledCatalog = bg.buildCatalog(bundledFolders);
-  const cloneCatalog = (c) => JSON.parse(JSON.stringify(c));
-  assert.deepEqual(cloneCatalog(bundledCatalog), cloneCatalog(catalog), "运行分包与维护词库的 buildCatalog 输出不一致");
+  const cloneWithoutStoryIndex = (c) => {
+    const copy = JSON.parse(JSON.stringify(c));
+    delete copy.storyIndex;
+    return copy;
+  };
+  assert.deepEqual(cloneWithoutStoryIndex(bundledCatalog), cloneWithoutStoryIndex(catalog), "运行分包与维护词库的 buildCatalog 输出不一致");
+  assert.equal(bundledCatalog.storyIndex.mode, "pack", "运行分包剧情索引 mode 须为 pack");
+  assert.equal(bundledCatalog.storyIndex.counts.stories, catalog.storyIndex.counts.stories, "运行分包与维护词库剧情总数不一致");
+  assert.equal(bundledCatalog.storyIndex.counts.paths, catalog.storyIndex.counts.paths, "运行分包与维护词库剧情路径数不一致");
+
+  // Verify 100% story-by-story runtime patch equivalence across all paths
+  const maintDocCache = new Map();
+  const packDocCache = new Map();
+  const loadJsonCached = (cache, baseDir, rel) => {
+    if (!cache.has(rel)) {
+      cache.set(rel, JSON.parse(readFileSync(join(baseDir, rel), "utf8").replace(/^\uFEFF/u, "")));
+    }
+    return cache.get(rel);
+  };
+  for (const assetPath of Object.keys(catalog.storyIndex.byPath)) {
+    const url = storySchema.GAME_PRODUCT_PREFIX + assetPath;
+    const devHit = storySchema.lookupStoryIndex(catalog.storyIndex, url);
+    const packHit = storySchema.lookupStoryIndex(bundledCatalog.storyIndex, url);
+    assert.ok(devHit && packHit, "剧情索引缺失路径: " + assetPath);
+    assert.equal(packHit.storyId, devHit.storyId, "剧情 ID 映射不一致: " + assetPath);
+    const devDoc = loadJsonCached(maintDocCache, join(stagedLocaleRoot, "stories"), devHit.pack);
+    const packDoc = loadJsonCached(packDocCache, join(bundledLocaleRoot, "stories"), packHit.pack);
+    const devPatch = storySchema.resolveStoryPatchFromDoc(devDoc, devHit.storyId);
+    const packPatch = storySchema.resolveStoryPatchFromDoc(packDoc, packHit.storyId);
+    assert.deepEqual(packPatch, devPatch, "运行分包与维护版剧情补丁不一致: " + devHit.storyId);
+  }
+
   bundleSummary = {
     counts: bundleManifest.counts,
     totals: bundleManifest.totals,
     characterBundles: bundleManifest.bundles.characters.map(({ path, bytes, variants }) => ({ path, bytes, variants })),
     voiceBundles: bundleManifest.bundles["voice-subtitles"].map(({ path, bytes, keys }) => ({ path, bytes, keys })),
+    storyBundles: bundleManifest.bundles.stories.map(({ path, bytes, stories }) => ({ path, bytes, stories })),
   };
 } finally {
   rmSync(stagingDir, { recursive: true, force: true });
