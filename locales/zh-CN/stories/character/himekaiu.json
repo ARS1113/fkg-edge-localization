@@ -12,8 +12,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 163405,
+        "characterId": 163406,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ヒメカイウの成長",
+        "titleZh": "水芋的成长",
         "resource": "event/story/story_011023",
         "sourceStatus": "verified"
       },
@@ -236,6 +239,8 @@
         "type": "affection",
         "characterId": 163405,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_163405",
         "sourceStatus": "verified"
       },
@@ -630,6 +635,8 @@
         "type": "affection",
         "characterId": 163405,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_163405",
         "sourceStatus": "verified"
       },
@@ -1058,6 +1065,9 @@
         "type": "character-quest",
         "characterId": 163405,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "マジカルフラワーと子猫",
+        "titleZh": "魔法花骑士和小猫",
         "resource": "event/story/story_011021",
         "sourceStatus": "verified"
       },
@@ -1294,6 +1304,8 @@
         "type": "new",
         "characterId": 163405,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_163405",
         "sourceStatus": "verified"
       },
@@ -1320,6 +1332,9 @@
         "type": "character-quest",
         "characterId": 163405,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "飼い主探し",
+        "titleZh": "寻找小猫的主人",
         "resource": "event/story/story_011022",
         "sourceStatus": "verified"
       },

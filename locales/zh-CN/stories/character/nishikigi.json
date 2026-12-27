@@ -14,8 +14,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 155201,
+        "characterId": 155202,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ニシキギの一番のドキドキ",
+        "titleZh": "最让卫矛心跳加速的事",
         "resource": "event/story/story_000843",
         "sourceStatus": "verified"
       },
@@ -194,6 +197,8 @@
         "type": "affection",
         "characterId": 155201,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_155201",
         "sourceStatus": "verified"
       },
@@ -514,6 +519,8 @@
         "type": "affection-saku",
         "characterId": 155201,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_155201_2",
         "sourceStatus": "verified"
       },
@@ -940,6 +947,8 @@
         "type": "new",
         "characterId": 155201,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_155201",
         "sharedResources": [
           "event/new/new_155202"
@@ -970,6 +979,9 @@
         "type": "character-quest",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "questOrder": 2,
+        "titleJa": "姿は見えなくても",
+        "titleZh": "即使看不见身影",
         "resource": "event/story/story_007935",
         "sourceStatus": "verified"
       },
@@ -1168,6 +1180,8 @@
         "type": "affection",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_155203",
         "sourceStatus": "verified"
       },
@@ -1548,8 +1562,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 155201,
+        "characterId": 455201,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "ワン・ショット",
+        "titleZh": "一击",
         "resource": "event/story/story_002600",
         "sourceStatus": "verified"
       },
@@ -1826,6 +1843,9 @@
         "type": "character-quest",
         "characterId": 155201,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "危険なお遊び　紫編",
+        "titleZh": "危险游戏　紫篇",
         "resource": "event/story/story_000841",
         "sourceStatus": "verified"
       },
@@ -2069,8 +2089,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 155203,
+        "characterId": 455203,
         "variant": "温泉浴衣",
+        "questOrder": 4,
+        "titleJa": "今度はのぼせない",
+        "titleZh": "这次可不会泡晕",
         "resource": "event/story/story_008950",
         "sourceStatus": "verified"
       },
@@ -2489,6 +2512,8 @@
         "type": "affection",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_155203",
         "sourceStatus": "verified"
       },
@@ -2811,6 +2836,9 @@
         "type": "character-quest",
         "characterId": 155201,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "危険なお遊び　黄編",
+        "titleZh": "危险游戏　黄篇",
         "resource": "event/story/story_000842",
         "sourceStatus": "verified"
       },
@@ -3037,6 +3065,9 @@
         "type": "character-quest",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "questOrder": 1,
+        "titleJa": "三度目の入浴",
+        "titleZh": "第三次入浴",
         "resource": "event/story/story_007934",
         "sourceStatus": "verified"
       },
@@ -3233,8 +3264,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 155203,
+        "characterId": 155204,
         "variant": "温泉浴衣",
+        "questOrder": 3,
+        "titleJa": "ニシキギのドキドキは止まらない",
+        "titleZh": "卫矛的心跳停不下来",
         "resource": "event/story/story_007936",
         "sourceStatus": "verified"
       },
@@ -3467,6 +3501,8 @@
         "type": "affection",
         "characterId": 155201,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_155201",
         "sourceStatus": "verified"
       },
@@ -3803,6 +3839,8 @@
         "type": "new",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_155203",
         "sourceStatus": "verified"
       },
@@ -3829,6 +3867,8 @@
         "type": "affection-saku",
         "characterId": 155203,
         "variant": "温泉浴衣",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_155203_2",
         "sourceStatus": "verified"
       },

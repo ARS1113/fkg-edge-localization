@@ -15,6 +15,9 @@
         "type": "character-quest",
         "characterId": 160825,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "みんなと一緒だから",
+        "titleZh": "因为和大家在一起",
         "resource": "event/story/story_010602",
         "sourceStatus": "verified"
       },
@@ -210,6 +213,13 @@
     "0cc4bb2990001c07f869e2b194217671": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 160804,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005825",
         "sharedResources": [
           "event/story/story_090087"
@@ -286,6 +296,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000422",
         "sourceStatus": "verified"
       },
@@ -321,6 +333,13 @@
     "11d21754539c0d72071a500afae99473": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 160824,
+        "variant": "犬耳看板娘",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_009030",
         "sourceStatus": "verified"
       },
@@ -395,6 +414,8 @@
         "type": "new",
         "characterId": 160825,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160825",
         "sourceStatus": "verified"
       },
@@ -421,6 +442,8 @@
         "type": "affection",
         "characterId": 160803,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160803",
         "sourceStatus": "verified"
       },
@@ -747,6 +770,9 @@
         "type": "character-quest",
         "characterId": 160817,
         "variant": "新春",
+        "questOrder": 2,
+        "titleJa": "笑いの支度",
+        "titleZh": "为欢笑做准备",
         "resource": "event/story/story_007249",
         "sourceStatus": "verified"
       },
@@ -983,8 +1009,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160825,
+        "characterId": 160826,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "コオニタビラコの大切な場所",
+        "titleZh": "稻槎菜珍视的地方",
         "resource": "event/story/story_010603",
         "sourceStatus": "verified"
       },
@@ -1209,6 +1238,8 @@
         "type": "new",
         "characterId": 160817,
         "variant": "新春",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160817",
         "sharedResources": [
           "event/new/new_160818",
@@ -1241,6 +1272,8 @@
         "type": "affection",
         "characterId": 160817,
         "variant": "新春",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160817",
         "sourceStatus": "verified"
       },
@@ -1533,6 +1566,8 @@
         "type": "affection-saku",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_160823_2",
         "sourceStatus": "verified"
       },
@@ -1937,6 +1972,8 @@
         "type": "affection",
         "characterId": 160803,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160803",
         "sourceStatus": "verified"
       },
@@ -2222,6 +2259,13 @@
     "53c19718ca2079c89aa1c398de12fea0": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 160818,
+        "variant": "新春",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_007261",
         "sourceStatus": "verified"
       },
@@ -2296,6 +2340,8 @@
         "type": "affection",
         "characterId": 160825,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160825",
         "sourceStatus": "verified"
       },
@@ -2674,6 +2720,8 @@
         "type": "affection",
         "characterId": 160817,
         "variant": "新春",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160817",
         "sourceStatus": "verified"
       },
@@ -2978,6 +3026,8 @@
         "type": "new",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160823",
         "sourceStatus": "verified"
       },
@@ -3002,8 +3052,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160803,
+        "characterId": 460803,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "ずっとそばにいて",
+        "titleZh": "一直陪在我身边",
         "resource": "event/story/story_006531",
         "sourceStatus": "verified"
       },
@@ -3334,6 +3387,8 @@
         "type": "affection",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160823",
         "sourceStatus": "verified"
       },
@@ -3728,6 +3783,9 @@
         "type": "character-quest",
         "characterId": 160803,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "良いことをする集団",
+        "titleZh": "一群做好事的人",
         "resource": "event/story/story_004603",
         "sourceStatus": "verified"
       },
@@ -3864,6 +3922,9 @@
         "type": "character-quest",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "questOrder": 2,
+        "titleJa": "ご注文はお決まりですか？",
+        "titleZh": "您想好要点什么了吗？",
         "resource": "event/story/story_009022",
         "sourceStatus": "verified"
       },
@@ -4132,6 +4193,8 @@
         "type": "affection",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160823",
         "sourceStatus": "verified"
       },
@@ -4560,6 +4623,9 @@
         "type": "character-quest",
         "characterId": 160803,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "花騎士兼団長！？",
+        "titleZh": "既是花骑士又是团长！？",
         "resource": "event/story/story_004602",
         "sourceStatus": "verified"
       },
@@ -4696,8 +4762,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160823,
+        "characterId": 460823,
         "variant": "犬耳看板娘",
+        "questOrder": 4,
+        "titleJa": "みんなの犬耳メイド",
+        "titleZh": "大家的犬耳女仆",
         "resource": "event/story/story_010350",
         "sourceStatus": "verified"
       },
@@ -5194,8 +5263,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160817,
+        "characterId": 160818,
         "variant": "新春",
+        "questOrder": 3,
+        "titleJa": "コオニタビラコと遊ぼう",
+        "titleZh": "和稻槎菜一起玩吧",
         "resource": "event/story/story_007250",
         "sourceStatus": "verified"
       },
@@ -5382,6 +5454,9 @@
         "type": "character-quest",
         "characterId": 160823,
         "variant": "犬耳看板娘",
+        "questOrder": 1,
+        "titleJa": "犬耳の新人給仕",
+        "titleZh": "新来的犬耳服务生",
         "resource": "event/story/story_009021",
         "sourceStatus": "verified"
       },
@@ -5622,6 +5697,8 @@
         "type": "new",
         "characterId": 160803,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160803",
         "sharedResources": [
           "event/new/new_160804"
@@ -5652,6 +5729,8 @@
         "type": "affection-saku",
         "characterId": 160803,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_160803_2",
         "sourceStatus": "verified"
       },
@@ -5928,6 +6007,8 @@
         "type": "affection-saku",
         "characterId": 160817,
         "variant": "新春",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_160817_2",
         "sourceStatus": "verified"
       },
@@ -6228,8 +6309,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160817,
+        "characterId": 460817,
         "variant": "新春",
+        "questOrder": 4,
+        "titleJa": "みんなの為のおせち",
+        "titleZh": "为大家准备的年节料理",
         "resource": "event/story/story_008486",
         "sourceStatus": "verified"
       },
@@ -6694,6 +6778,8 @@
         "type": "affection",
         "characterId": 160825,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160825",
         "sourceStatus": "verified"
       },
@@ -7084,6 +7170,9 @@
         "type": "character-quest",
         "characterId": 160817,
         "variant": "新春",
+        "questOrder": 1,
+        "titleJa": "備えが必要",
+        "titleZh": "有备无患",
         "resource": "event/story/story_007248",
         "sourceStatus": "verified"
       },
@@ -7258,8 +7347,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160823,
+        "characterId": 160824,
         "variant": "犬耳看板娘",
+        "questOrder": 3,
+        "titleJa": "先輩は優しい瞳のコオニタビラコ",
+        "titleZh": "目光温柔的稻槎菜前辈",
         "resource": "event/story/story_009023",
         "sourceStatus": "verified"
       },
@@ -7502,8 +7594,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160803,
+        "characterId": 160804,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "コオニタビラコの単独討伐",
+        "titleZh": "稻槎菜的单人讨伐",
         "resource": "event/story/story_004604",
         "sourceStatus": "verified"
       },
@@ -7676,6 +7771,9 @@
         "type": "character-quest",
         "characterId": 160825,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "お守りと約束",
+        "titleZh": "护身符与约定",
         "resource": "event/story/story_010601",
         "sourceStatus": "verified"
       },

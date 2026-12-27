@@ -15,6 +15,9 @@
         "type": "character-quest",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "questOrder": 1,
+        "titleJa": "新しい私",
+        "titleZh": "全新的我",
         "resource": "event/story/story_010092",
         "sourceStatus": "verified"
       },
@@ -186,6 +189,13 @@
     "03996ec2f0b7ed58cf988db83fb82079": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140906,
+        "variant": "七華の花騎士",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_008070",
         "sourceStatus": "verified"
       },
@@ -257,6 +267,13 @@
     "0871627dc5fa7ee925dabedfa1710c9a": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 190902,
+        "variant": "黄金の加護",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090162",
         "sourceStatus": "verified"
       },
@@ -326,6 +343,9 @@
         "type": "character-quest",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "questOrder": 1,
+        "titleJa": "このキノコなんのキノコ",
+        "titleZh": "这是什么蘑菇呀",
         "resource": "event/story/story_008060",
         "sourceStatus": "verified"
       },
@@ -564,6 +584,8 @@
         "type": "affection-saku",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_140903_2",
         "sourceStatus": "verified"
       },
@@ -943,6 +965,13 @@
     "0f4e0c5459bfc201ba37405f1d191465": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140906,
+        "variant": "七華の花騎士",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_008069",
         "sourceStatus": "verified"
       },
@@ -1017,6 +1046,9 @@
         "type": "character-quest",
         "characterId": 140909,
         "variant": "ハロウィン",
+        "questOrder": 2,
+        "titleJa": "お化けになる勉強",
+        "titleZh": "学着扮幽灵",
         "resource": "event/story/story_010851",
         "sourceStatus": "verified"
       },
@@ -1275,6 +1307,8 @@
         "type": "affection",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140905",
         "sourceStatus": "verified"
       },
@@ -1662,6 +1696,13 @@
     "1860fefffa769aaf23f185ff76e6a62d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140912,
+        "variant": "内気にはにかむバニー",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090140",
         "sourceStatus": "verified"
       },
@@ -1734,8 +1775,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140903,
+        "characterId": 440903,
         "variant": "光華の姫君",
+        "questOrder": 4,
+        "titleJa": "リーダーに必要なもの",
+        "titleZh": "领队需要什么",
         "resource": "event/story/story_004455",
         "sourceStatus": "verified"
       },
@@ -2054,6 +2098,9 @@
         "type": "character-quest",
         "characterId": 140911,
         "variant": "内気にはにかむバニー",
+        "questOrder": 1,
+        "titleJa": "かわいいバニーガールの相談",
+        "titleZh": "可爱的兔女郎来商量",
         "resource": "event/story/story_010930",
         "sourceStatus": "verified"
       },
@@ -2261,6 +2308,13 @@
     "3052b4d8ecb7b956e0d858dfaed733fc": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140908,
+        "variant": "生命樹の祝福",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090024",
         "sourceStatus": "verified"
       },
@@ -2337,6 +2391,13 @@
     "3111d3f6366e6700e9450e039215309b": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140902,
+        "variant": "",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002456",
         "sourceStatus": "verified"
       },
@@ -2404,8 +2465,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140901,
+        "characterId": 140902,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "シクラメンの勇気と努力",
+        "titleZh": "仙客来的勇气与努力",
         "resource": "event/story/story_001503",
         "sourceStatus": "verified"
       },
@@ -2598,8 +2662,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140909,
+        "characterId": 140910,
         "variant": "ハロウィン",
+        "questOrder": 3,
+        "titleJa": "ハロウィンの夜のシクラメン",
+        "titleZh": "万圣节之夜的仙客来",
         "resource": "event/story/story_010852",
         "sourceStatus": "verified"
       },
@@ -2808,6 +2875,8 @@
         "type": "affection-saku",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_140905_2",
         "sourceStatus": "verified"
       },
@@ -3210,6 +3279,8 @@
         "type": "new",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140905",
         "sourceStatus": "verified"
       },
@@ -3236,6 +3307,9 @@
         "type": "character-quest",
         "characterId": 140911,
         "variant": "内気にはにかむバニー",
+        "questOrder": 2,
+        "titleJa": "自信をつけるために",
+        "titleZh": "为了树立自信",
         "resource": "event/story/story_010931",
         "sourceStatus": "verified"
       },
@@ -3461,6 +3535,13 @@
     "541211f4b4e1cf24566ee9ab9f346dff": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140904,
+        "variant": "光華の姫君",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006946",
         "sourceStatus": "verified"
       },
@@ -3540,6 +3621,8 @@
         "type": "new",
         "characterId": 140901001,
         "variant": "メイド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140901001",
         "sourceStatus": "verified"
       },
@@ -3563,6 +3646,13 @@
     "57c58d7b15a0565a118435911cb878bb": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140906,
+        "variant": "七華の花騎士",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_008071",
         "sourceStatus": "verified"
       },
@@ -3639,6 +3729,13 @@
     "5b956872c6d40497297eba7b59f86dd3": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140902,
+        "variant": "",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003926",
         "sourceStatus": "verified"
       },
@@ -3713,6 +3810,8 @@
         "type": "affection",
         "characterId": 140901,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140901",
         "sourceStatus": "verified"
       },
@@ -3991,6 +4090,9 @@
         "type": "character-quest",
         "characterId": 140901001,
         "variant": "メイド",
+        "questOrder": 99,
+        "titleJa": "ご主人様のためならば",
+        "titleZh": "只要是为了主人",
         "resource": "event/story/story_008084",
         "sharedResources": [
           "event/story/story_008085",
@@ -4414,6 +4516,13 @@
     "64ec04b2c4724f8c9cafcc12bee89b7d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140912,
+        "variant": "内気にはにかむバニー",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090138",
         "sourceStatus": "verified"
       },
@@ -4483,6 +4592,8 @@
         "type": "affection",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140907",
         "sourceStatus": "verified"
       },
@@ -4748,6 +4859,13 @@
     "6cb2e548817f9161754d6c703b8014df": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140910,
+        "variant": "ハロウィン",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090119",
         "sourceStatus": "verified"
       },
@@ -4822,6 +4940,8 @@
         "type": "affection",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140903",
         "sourceStatus": "verified"
       },
@@ -5109,6 +5229,13 @@
     "6fe5b184789102b4478181fef440d1b7": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 190902,
+        "variant": "黄金の加護",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090163",
         "sourceStatus": "verified"
       },
@@ -5183,6 +5310,9 @@
         "type": "character-quest",
         "characterId": 190901,
         "variant": "黄金の加護",
+        "questOrder": 1,
+        "titleJa": "黄金郷の新米教師",
+        "titleZh": "黄金乡的新手教师",
         "resource": "event/story/story_011119",
         "sourceStatus": "verified"
       },
@@ -5383,6 +5513,9 @@
         "type": "character-quest",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "questOrder": 2,
+        "titleJa": "元気１００倍！？",
+        "titleZh": "精神100倍！？",
         "resource": "event/story/story_008061",
         "sourceStatus": "verified"
       },
@@ -5549,6 +5682,8 @@
         "type": "affection",
         "characterId": 140909,
         "variant": "ハロウィン",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140909",
         "sourceStatus": "verified"
       },
@@ -5942,6 +6077,13 @@
     "83a802a20dafe33dad1096583237ba45": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140904,
+        "variant": "光華の姫君",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002939",
         "sourceStatus": "verified"
       },
@@ -6008,6 +6150,13 @@
     "87cbe35620fbf3febee843613e287563": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140904,
+        "variant": "光華の姫君",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003927",
         "sourceStatus": "verified"
       },
@@ -6082,6 +6231,8 @@
         "type": "affection",
         "characterId": 190901,
         "variant": "黄金の加護",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_190901",
         "sourceStatus": "verified"
       },
@@ -6443,6 +6594,13 @@
     "8eab789938d0c14f4ba3f50315fdb8c5": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140906,
+        "variant": "七華の花騎士",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_008068",
         "sourceStatus": "verified"
       },
@@ -6512,6 +6670,9 @@
         "type": "character-quest",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "questOrder": 2,
+        "titleJa": "希望の花騎士",
+        "titleZh": "希望的花骑士",
         "resource": "event/story/story_010093",
         "sourceStatus": "verified"
       },
@@ -6723,6 +6884,13 @@
     "932f67669e3165ed090781ac4a54a561": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140908,
+        "variant": "生命樹の祝福",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090023",
         "sourceStatus": "verified"
       },
@@ -6795,8 +6963,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140907,
+        "characterId": 440907,
         "variant": "生命樹の祝福",
+        "questOrder": 4,
+        "titleJa": "この世界は……",
+        "titleZh": "这个世界是……",
         "resource": "event/story/story_010722",
         "sourceStatus": "verified"
       },
@@ -7159,8 +7330,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140903,
+        "characterId": 140904,
         "variant": "光華の姫君",
+        "questOrder": 3,
+        "titleJa": "気がついたシクラメン",
+        "titleZh": "恍然大悟的仙客来",
         "resource": "event/story/story_002923",
         "sourceStatus": "verified"
       },
@@ -7369,6 +7543,8 @@
         "type": "new",
         "characterId": 140911,
         "variant": "内気にはにかむバニー",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140911",
         "sourceStatus": "verified"
       },
@@ -7395,6 +7571,9 @@
         "type": "character-quest",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "questOrder": 2,
+        "titleJa": "リーダーシップ",
+        "titleZh": "领导力",
         "resource": "event/story/story_002922",
         "sourceStatus": "verified"
       },
@@ -7554,6 +7733,13 @@
     "a65b339471940ee6bc546f4eaa3bf784": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140908,
+        "variant": "生命樹の祝福",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090021",
         "sourceStatus": "verified"
       },
@@ -7620,6 +7806,13 @@
     "a777420a399c5d5b2ed6461998279d7e": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140910,
+        "variant": "ハロウィン",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090121",
         "sourceStatus": "verified"
       },
@@ -7699,6 +7892,9 @@
         "type": "character-quest",
         "characterId": 190901,
         "variant": "黄金の加護",
+        "questOrder": 2,
+        "titleJa": "教師としての本音と建前",
+        "titleZh": "身为教师的真心话与场面话",
         "resource": "event/story/story_011120",
         "sourceStatus": "verified"
       },
@@ -7935,6 +8131,8 @@
         "type": "new",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140903",
         "sharedResources": [
           "event/new/new_140904"
@@ -7965,6 +8163,8 @@
         "type": "affection",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140907",
         "sourceStatus": "verified"
       },
@@ -8316,6 +8516,13 @@
     "b0e4c41159afffc1190204e802d64467": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140912,
+        "variant": "内気にはにかむバニー",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090141",
         "sourceStatus": "verified"
       },
@@ -8392,6 +8599,13 @@
     "b1ed4bd19a3b3bc1b59cb6c7df307970": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 190902,
+        "variant": "黄金の加護",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090164",
         "sourceStatus": "verified"
       },
@@ -8466,6 +8680,9 @@
         "type": "character-quest",
         "characterId": 140901,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "マイナス思考な花騎士",
+        "titleZh": "凡事往坏处想的花骑士",
         "resource": "event/story/story_001501",
         "sourceStatus": "verified"
       },
@@ -8662,6 +8879,8 @@
         "type": "new",
         "characterId": 140901000,
         "variant": "セーラー服",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140901000",
         "sourceStatus": "verified"
       },
@@ -8688,6 +8907,8 @@
         "type": "new",
         "characterId": 140901,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140901",
         "sharedResources": [
           "event/new/new_140902"
@@ -8718,6 +8939,8 @@
         "type": "new",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140907",
         "sourceStatus": "verified"
       },
@@ -8741,6 +8964,13 @@
     "bdbb407c4188bbecc89a8e56f7a75f53": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140908,
+        "variant": "生命樹の祝福",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090022",
         "sourceStatus": "verified"
       },
@@ -8815,6 +9045,8 @@
         "type": "affection",
         "characterId": 140905,
         "variant": "七華の花騎士",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140905",
         "sourceStatus": "verified"
       },
@@ -9137,8 +9369,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140905,
+        "characterId": 440905,
         "variant": "七華の花騎士",
+        "questOrder": 4,
+        "titleJa": "先輩のできること",
+        "titleZh": "身为前辈能做的事",
         "resource": "event/story/story_009011",
         "sourceStatus": "verified"
       },
@@ -9528,6 +9763,13 @@
     "c02eb065c659449a8d4cd1a00eef22b2": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140902,
+        "variant": "",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006945",
         "sourceStatus": "verified"
       },
@@ -9607,6 +9849,9 @@
         "type": "character-quest",
         "characterId": 140901,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "特別な任務",
+        "titleZh": "特别任务",
         "resource": "event/story/story_001502",
         "sourceStatus": "verified"
       },
@@ -9781,6 +10026,8 @@
         "type": "affection",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140903",
         "sourceStatus": "verified"
       },
@@ -10157,6 +10404,8 @@
         "type": "new",
         "characterId": 140909,
         "variant": "ハロウィン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_140909",
         "sourceStatus": "verified"
       },
@@ -10183,6 +10432,8 @@
         "type": "new",
         "characterId": 190901,
         "variant": "黄金の加護",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_190901",
         "sourceStatus": "verified"
       },
@@ -10207,6 +10458,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000010",
         "sourceStatus": "verified"
       },
@@ -10243,8 +10496,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140905,
+        "characterId": 140906,
         "variant": "七華の花騎士",
+        "questOrder": 3,
+        "titleJa": "シクラメンの決意",
+        "titleZh": "仙客来的决心",
         "resource": "event/story/story_008062",
         "sourceStatus": "verified"
       },
@@ -10427,6 +10683,8 @@
         "type": "affection",
         "characterId": 190901,
         "variant": "黄金の加護",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_190901",
         "sourceStatus": "verified"
       },
@@ -10808,6 +11066,13 @@
     "d4ed3d5f098eb5f93adb717829a1c254": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140904,
+        "variant": "光華の姫君",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005312",
         "sourceStatus": "verified"
       },
@@ -10879,6 +11144,13 @@
     "d6c857f6a44af30ae4058ac736114dc2": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140912,
+        "variant": "内気にはにかむバニー",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090139",
         "sourceStatus": "verified"
       },
@@ -10950,6 +11222,13 @@
     "ddb252f4f5e4acf6a2ab561f5e20cc6e": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140910,
+        "variant": "ハロウィン",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090118",
         "sourceStatus": "verified"
       },
@@ -11017,8 +11296,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 190901,
+        "characterId": 190902,
         "variant": "黄金の加護",
+        "questOrder": 3,
+        "titleJa": "これが我らのシクラメン先生",
+        "titleZh": "这就是我们的仙客来老师",
         "resource": "event/story/story_011121",
         "sourceStatus": "verified"
       },
@@ -11233,6 +11515,8 @@
         "type": "affection",
         "characterId": 140911,
         "variant": "内気にはにかむバニー",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140911",
         "sourceStatus": "verified"
       },
@@ -11649,6 +11933,8 @@
         "type": "affection-saku",
         "characterId": 140907,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_140907_2",
         "sourceStatus": "verified"
       },
@@ -11880,6 +12166,13 @@
     "e367839d68a4e04001634e5c690af332": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140910,
+        "variant": "ハロウィン",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090120",
         "sourceStatus": "verified"
       },
@@ -11954,6 +12247,8 @@
         "type": "affection",
         "characterId": 140911,
         "variant": "内気にはにかむバニー",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140911",
         "sourceStatus": "verified"
       },
@@ -12350,6 +12645,9 @@
         "type": "character-quest",
         "characterId": 140903,
         "variant": "光華の姫君",
+        "questOrder": 1,
+        "titleJa": "来るべき日に備えて",
+        "titleZh": "为那一天的到来做准备",
         "resource": "event/story/story_002921",
         "sourceStatus": "verified"
       },
@@ -12532,6 +12830,8 @@
         "type": "affection",
         "characterId": 140909,
         "variant": "ハロウィン",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_140909",
         "sourceStatus": "verified"
       },
@@ -12912,6 +13212,8 @@
         "type": "affection",
         "characterId": 140901,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_140901",
         "sourceStatus": "verified"
       },
@@ -13211,6 +13513,13 @@
     "f8aff5cde0e510b5754d9d136606473f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 140902,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005311",
         "sourceStatus": "verified"
       },
@@ -13282,6 +13591,13 @@
     "f8dbf477617d0587c684588217af0d2c": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 190902,
+        "variant": "黄金の加護",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090165",
         "sourceStatus": "verified"
       },
@@ -13359,8 +13675,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140911,
+        "characterId": 140912,
         "variant": "内気にはにかむバニー",
+        "questOrder": 3,
+        "titleJa": "シクラメンの理想と努力",
+        "titleZh": "仙客来的理想与努力",
         "resource": "event/story/story_010932",
         "sourceStatus": "verified"
       },
@@ -13581,8 +13900,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 140907,
+        "characterId": 140908,
         "variant": "生命樹の祝福",
+        "questOrder": 3,
+        "titleJa": "シクラメンの勇気",
+        "titleZh": "仙客来的勇气",
         "resource": "event/story/story_010094",
         "sourceStatus": "verified"
       },
@@ -13745,6 +14067,9 @@
         "type": "character-quest",
         "characterId": 140909,
         "variant": "ハロウィン",
+        "questOrder": 1,
+        "titleJa": "彼女が仮装する理由",
+        "titleZh": "她变装的理由",
         "resource": "event/story/story_010850",
         "sourceStatus": "verified"
       },

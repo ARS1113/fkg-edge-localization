@@ -11,6 +11,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000439",
         "sourceStatus": "verified"
       },
@@ -49,6 +51,9 @@
         "type": "character-quest",
         "characterId": 160013,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "隠れてザックリ",
+        "titleZh": "躲起来，咔嚓一下",
         "resource": "event/story/story_004740",
         "sourceStatus": "verified"
       },
@@ -199,8 +204,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160043,
+        "characterId": 460043,
         "variant": "水着",
+        "questOrder": 4,
+        "titleJa": "受け継がれる夢",
+        "titleZh": "传下去的梦",
         "resource": "event/story/story_008860",
         "sourceStatus": "verified"
       },
@@ -673,6 +681,8 @@
         "type": "affection",
         "characterId": 160013,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160013",
         "sourceStatus": "verified"
       },
@@ -923,6 +933,8 @@
         "type": "new",
         "characterId": 160013,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160013",
         "sharedResources": [
           "event/new/new_160014"
@@ -953,6 +965,9 @@
         "type": "character-quest",
         "characterId": 160043,
         "variant": "水着",
+        "questOrder": 1,
+        "titleJa": "水着とかき氷",
+        "titleZh": "泳装和刨冰",
         "resource": "event/story/story_007799",
         "sourceStatus": "verified"
       },
@@ -1157,6 +1172,8 @@
         "type": "new",
         "characterId": 160043,
         "variant": "水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160043",
         "sourceStatus": "verified"
       },
@@ -1181,8 +1198,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160013,
+        "characterId": 160014,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ウサギゴケの見る夢",
+        "titleZh": "兔兔苔的梦",
         "resource": "event/story/story_004742",
         "sourceStatus": "verified"
       },
@@ -1373,6 +1393,8 @@
         "type": "affection",
         "characterId": 160043,
         "variant": "水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160043",
         "sourceStatus": "verified"
       },
@@ -1695,6 +1717,8 @@
         "type": "affection-saku",
         "characterId": 160013,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_160013_2",
         "sourceStatus": "verified"
       },
@@ -2055,6 +2079,8 @@
         "type": "affection-saku",
         "characterId": 160043,
         "variant": "水着",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_160043_2",
         "sourceStatus": "verified"
       },
@@ -2449,6 +2475,8 @@
         "type": "affection",
         "characterId": 160043,
         "variant": "水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160043",
         "sourceStatus": "verified"
       },
@@ -2827,8 +2855,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160013,
+        "characterId": 460013,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "あの人に手紙を",
+        "titleZh": "给那个人写封信",
         "resource": "event/story/story_006669",
         "sourceStatus": "verified"
       },
@@ -3183,6 +3214,8 @@
         "type": "affection",
         "characterId": 160013,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160013",
         "sourceStatus": "verified"
       },
@@ -3605,6 +3638,9 @@
         "type": "character-quest",
         "characterId": 160013,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "優しさへの恐れ",
+        "titleZh": "害怕别人的温柔",
         "resource": "event/story/story_004741",
         "sourceStatus": "verified"
       },
@@ -3799,6 +3835,9 @@
         "type": "character-quest",
         "characterId": 160043,
         "variant": "水着",
+        "questOrder": 2,
+        "titleJa": "海辺の置き引き犯",
+        "titleZh": "海边的窃贼",
         "resource": "event/story/story_007800",
         "sourceStatus": "verified"
       },
@@ -3983,8 +4022,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160043,
+        "characterId": 160044,
         "variant": "水着",
+        "questOrder": 3,
+        "titleJa": "ウサギゴケが渡すもの",
+        "titleZh": "兔兔苔交出的东西",
         "resource": "event/story/story_007801",
         "sourceStatus": "verified"
       },

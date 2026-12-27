@@ -16,6 +16,9 @@
         "type": "character-quest",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "questOrder": 2,
+        "titleJa": "過去と向き合う",
+        "titleZh": "直面过去",
         "resource": "event/story/story_002919",
         "sourceStatus": "verified"
       },
@@ -210,6 +213,8 @@
         "type": "new",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132923",
         "sharedResources": [
           "event/new/new_132924",
@@ -242,6 +247,8 @@
         "type": "affection",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132925",
         "sourceStatus": "verified"
       },
@@ -723,6 +730,13 @@
     "05b3b399cabdcef3921dcbcdd49fef5f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132916,
+        "variant": "光華の姫君",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002938",
         "sourceStatus": "verified"
       },
@@ -789,6 +803,13 @@
     "0ce03c0220f4af5b352a45970d9c5081": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132928,
+        "variant": "ジューンブライド",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_009244",
         "sourceStatus": "verified"
       },
@@ -863,6 +884,9 @@
         "type": "character-quest",
         "characterId": 132937,
         "variant": "儚い夢のナース",
+        "questOrder": 2,
+        "titleJa": "白衣の天使のお仕事",
+        "titleZh": "白衣天使的工作",
         "resource": "event/story/story_010879",
         "sourceStatus": "verified"
       },
@@ -1065,8 +1089,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132921,
+        "characterId": 132922,
         "variant": "精華の王女",
+        "questOrder": 3,
+        "titleJa": "未来のアネモネと",
+        "titleZh": "与未来的银莲花一起",
         "resource": "event/story/story_005714",
         "sourceStatus": "verified"
       },
@@ -1247,8 +1274,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132923,
+        "characterId": 432923,
         "variant": "夢語る花の聖女",
+        "questOrder": 4,
+        "titleJa": "どんな希望でも",
+        "titleZh": "无论怎样的希望",
         "resource": "event/story/story_008358",
         "sourceStatus": "verified"
       },
@@ -1705,6 +1735,9 @@
         "type": "character-quest",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "questOrder": 2,
+        "titleJa": "謎のマグカップ",
+        "titleZh": "神秘的马克杯",
         "resource": "event/story/story_007024",
         "sourceStatus": "verified"
       },
@@ -1905,8 +1938,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132917,
+        "characterId": 432917,
         "variant": "天つ花の令嬢",
+        "questOrder": 4,
+        "titleJa": "天までともに",
+        "titleZh": "一起走到天上",
         "resource": "event/story/story_006252",
         "sourceStatus": "verified"
       },
@@ -2287,6 +2323,9 @@
         "type": "character-quest",
         "characterId": 132929,
         "variant": "儚い夢のバニー",
+        "questOrder": 1,
+        "titleJa": "背中を押したのは貴方",
+        "titleZh": "是你给了我勇气",
         "resource": "event/story/story_010465",
         "sourceStatus": "verified"
       },
@@ -2467,6 +2506,9 @@
         "type": "character-quest",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "questOrder": 1,
+        "titleJa": "普段通りの",
+        "titleZh": "一如往常",
         "resource": "event/story/story_002918",
         "sourceStatus": "verified"
       },
@@ -2655,6 +2697,8 @@
         "type": "new",
         "characterId": 132929,
         "variant": "儚い夢のバニー",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132929",
         "sourceStatus": "verified"
       },
@@ -2681,6 +2725,8 @@
         "type": "new",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132927",
         "sourceStatus": "verified"
       },
@@ -2704,6 +2750,13 @@
     "21c1e5a88379b036d5cc3bc0e16d6543": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132924,
+        "variant": "夢語る花の聖女",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007042",
         "sourceStatus": "verified"
       },
@@ -2775,6 +2828,13 @@
     "21d591220f2920e29897fae2f55c87d9": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132932,
+        "variant": "新春",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090073",
         "sourceStatus": "verified"
       },
@@ -2844,6 +2904,8 @@
         "type": "affection-saku",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132911_2",
         "sourceStatus": "verified"
       },
@@ -3225,6 +3287,13 @@
     "288174eac53a0542ad00311cdbd0248f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132902,
+        "variant": "",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003922",
         "sharedResources": [
           "event/story/story_008747"
@@ -3303,6 +3372,8 @@
         "type": "new",
         "characterId": 132921,
         "variant": "精華の王女",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132921",
         "sharedResources": [
           "event/new/new_132922",
@@ -3332,6 +3403,13 @@
     "32c7268ed392d88167d1167b4f53f6d6": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132932,
+        "variant": "新春",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090074",
         "sourceStatus": "verified"
       },
@@ -3404,8 +3482,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132901,
+        "characterId": 432901,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "信じて",
+        "titleZh": "请相信我",
         "resource": "event/story/story_003256",
         "sourceStatus": "verified"
       },
@@ -3767,6 +3848,8 @@
         "type": "affection",
         "characterId": 132939,
         "variant": "儚い夢の小悪魔",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132939",
         "sourceStatus": "verified"
       },
@@ -4190,6 +4273,13 @@
     "370936c2a6f684040ae492cb7c205c83": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132930,
+        "variant": "儚い夢のバニー",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090067",
         "sourceStatus": "verified"
       },
@@ -4264,6 +4354,8 @@
         "type": "affection",
         "characterId": 132937,
         "variant": "儚い夢のナース",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132937",
         "sourceStatus": "verified"
       },
@@ -4591,6 +4683,13 @@
     "3a01fc257a65c46e1009e330a761e53a": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132924,
+        "variant": "夢語る花の聖女",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_007047",
         "sourceStatus": "verified"
       },
@@ -4657,6 +4756,13 @@
     "3c99ef8d22cafca53da7f211b732bdd9": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132912,
+        "variant": "世界花の巫女",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002455",
         "sourceStatus": "verified"
       },
@@ -4726,6 +4832,8 @@
         "type": "affection",
         "characterId": 132921,
         "variant": "精華の王女",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132921",
         "sourceStatus": "verified"
       },
@@ -5036,8 +5144,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132925,
+        "characterId": 432925,
         "variant": "パラレル学園",
+        "questOrder": 4,
+        "titleJa": "二人きりの秘密のピクニック",
+        "titleZh": "两个人的秘密野餐",
         "resource": "event/story/story_010454",
         "sourceStatus": "verified"
       },
@@ -5535,6 +5646,13 @@
     "3f49fd0b5f4d7a65fe93a005dddc34dd": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132922,
+        "variant": "精華の王女",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_005718",
         "sourceStatus": "verified"
       },
@@ -5601,6 +5719,13 @@
     "3f73bb393fbf2de260af215d48fee58d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132930,
+        "variant": "儚い夢のバニー",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090069",
         "sourceStatus": "verified"
       },
@@ -5673,8 +5798,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132921,
+        "characterId": 432921,
         "variant": "精華の王女",
+        "questOrder": 4,
+        "titleJa": "休日の奮闘",
+        "titleZh": "假日里的奋斗",
         "resource": "event/story/story_007341",
         "sourceStatus": "verified"
       },
@@ -6152,6 +6280,13 @@
     "42a3b7413e5fffc7f09241cfa69c6925": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132922,
+        "variant": "精華の王女",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007041",
         "sourceStatus": "verified"
       },
@@ -6226,6 +6361,9 @@
         "type": "character-quest",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "questOrder": 1,
+        "titleJa": "見えない悪意",
+        "titleZh": "看不见的恶意",
         "resource": "event/story/story_004371",
         "sourceStatus": "verified"
       },
@@ -6389,6 +6527,13 @@
     "4629859a1baad928377542418be31db7": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132924,
+        "variant": "夢語る花の聖女",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_007048",
         "sourceStatus": "verified"
       },
@@ -6463,6 +6608,9 @@
         "type": "character-quest",
         "characterId": 132901,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "そんなこと言ってるから",
+        "titleZh": "就是因为你这么说",
         "resource": "event/story/story_000322",
         "sourceStatus": "verified"
       },
@@ -6669,6 +6817,8 @@
         "type": "new",
         "characterId": 132901001,
         "variant": "メイド服",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901001",
         "sourceStatus": "verified"
       },
@@ -6695,6 +6845,8 @@
         "type": "affection",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132917",
         "sourceStatus": "verified"
       },
@@ -6977,6 +7129,9 @@
         "type": "character-quest",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "早朝が繋いだオファー",
+        "titleZh": "由清晨牵线的邀约",
         "resource": "event/story/story_009234",
         "sourceStatus": "verified"
       },
@@ -7161,6 +7316,8 @@
         "type": "affection-saku",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132917_2",
         "sourceStatus": "verified"
       },
@@ -7512,6 +7669,13 @@
     "52ddc61954fc1289b67fd41a4116dcd6": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132928,
+        "variant": "ジューンブライド",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_009245",
         "sourceStatus": "verified"
       },
@@ -7579,8 +7743,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132939,
+        "characterId": 132940,
         "variant": "儚い夢の小悪魔",
+        "questOrder": 3,
+        "titleJa": "小悪魔なアネモネ",
+        "titleZh": "小恶魔银莲花",
         "resource": "event/story/story_011150",
         "sourceStatus": "verified"
       },
@@ -7847,6 +8014,8 @@
         "type": "new",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132915",
         "sharedResources": [
           "event/new/new_132916",
@@ -7879,6 +8048,8 @@
         "type": "affection-saku",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132927_2",
         "sourceStatus": "verified"
       },
@@ -8265,6 +8436,8 @@
         "type": "new",
         "characterId": 132939,
         "variant": "儚い夢の小悪魔",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132939",
         "sourceStatus": "verified"
       },
@@ -8291,6 +8464,9 @@
         "type": "character-quest",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "歌う花嫁",
+        "titleZh": "歌唱的新娘",
         "resource": "event/story/story_009235",
         "sourceStatus": "verified"
       },
@@ -8495,8 +8671,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132915,
+        "characterId": 432915,
         "variant": "光華の姫君",
+        "questOrder": 4,
+        "titleJa": "貴方と手をつないで",
+        "titleZh": "牵起你的手",
         "resource": "event/story/story_004398",
         "sourceStatus": "verified"
       },
@@ -8861,8 +9040,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132937,
+        "characterId": 132938,
         "variant": "儚い夢のナース",
+        "questOrder": 3,
+        "titleJa": "アネモネに聞いてほしいこと",
+        "titleZh": "想说给银莲花听的话",
         "resource": "event/story/story_010880",
         "sourceStatus": "verified"
       },
@@ -9084,6 +9266,13 @@
     "5df86a4cf918c148b8692326b6832420": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132928,
+        "variant": "ジューンブライド",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_009246",
         "sourceStatus": "verified"
       },
@@ -9155,6 +9344,13 @@
     "5e7b6f4c9a838cd414b02248c7c24cde": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132922,
+        "variant": "精華の王女",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_005719",
         "sourceStatus": "verified"
       },
@@ -9229,6 +9425,8 @@
         "type": "affection",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132911",
         "sourceStatus": "verified"
       },
@@ -9593,6 +9791,8 @@
         "type": "new",
         "characterId": 132901004,
         "variant": "ディアンドル",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901004",
         "sourceStatus": "verified"
       },
@@ -9619,6 +9819,8 @@
         "type": "new",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132925",
         "sourceStatus": "verified"
       },
@@ -9645,6 +9847,9 @@
         "type": "character-quest",
         "characterId": 132921,
         "variant": "精華の王女",
+        "questOrder": 2,
+        "titleJa": "現在",
+        "titleZh": "现在",
         "resource": "event/story/story_005713",
         "sourceStatus": "verified"
       },
@@ -9861,6 +10066,9 @@
         "type": "character-quest",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "何足のわらじを履いてるの？",
+        "titleZh": "你到底身兼几职？",
         "resource": "event/story/story_008733",
         "sourceStatus": "verified"
       },
@@ -10052,6 +10260,13 @@
     "62414c3d1774ed830bb75bb53928775d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132922,
+        "variant": "精華の王女",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005720",
         "sourceStatus": "verified"
       },
@@ -10119,8 +10334,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132925,
+        "characterId": 132926,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "生真面目なアネモネ",
+        "titleZh": "一丝不苟的银莲花",
         "resource": "event/story/story_008734",
         "sourceStatus": "verified"
       },
@@ -10379,6 +10597,8 @@
         "type": "affection",
         "characterId": 132937,
         "variant": "儚い夢のナース",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132937",
         "sourceStatus": "verified"
       },
@@ -10784,6 +11004,13 @@
     "656058d611043a1a79aa2f5cba508e54": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132930,
+        "variant": "儚い夢のバニー",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090066",
         "sourceStatus": "verified"
       },
@@ -10853,6 +11080,8 @@
         "type": "affection",
         "characterId": 132901,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132901",
         "sourceStatus": "verified"
       },
@@ -11148,6 +11377,13 @@
     "683847636eebe9e9e26c0e12a8f573e1": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132916,
+        "variant": "光華の姫君",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003924",
         "sourceStatus": "verified"
       },
@@ -11219,6 +11455,13 @@
     "6f523bf138238418904779d9689da1b5": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132940,
+        "variant": "儚い夢の小悪魔",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090169",
         "sourceStatus": "verified"
       },
@@ -11290,6 +11533,13 @@
     "717d9e35bf5a53345a05341320622d1c": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132918,
+        "variant": "天つ花の令嬢",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007040",
         "sourceStatus": "verified"
       },
@@ -11364,6 +11614,8 @@
         "type": "affection",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132915",
         "sourceStatus": "verified"
       },
@@ -11638,8 +11890,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132929,
+        "characterId": 132930,
         "variant": "儚い夢のバニー",
+        "questOrder": 3,
+        "titleJa": "アネモネの整頓術",
+        "titleZh": "银莲花的收纳术",
         "resource": "event/story/story_010467",
         "sourceStatus": "verified"
       },
@@ -11868,6 +12123,9 @@
         "type": "character-quest",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "questOrder": 1,
+        "titleJa": "植木鉢の落し物",
+        "titleZh": "遗落的花盆",
         "resource": "event/story/story_001641",
         "sourceStatus": "verified"
       },
@@ -12037,6 +12295,13 @@
     "751c014d46cd563192ce168c263f21cb": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132938,
+        "variant": "儚い夢のナース",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090132",
         "sourceStatus": "verified"
       },
@@ -12108,6 +12373,13 @@
     "75625a96278c07f48e704c6159cd0cce": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132924,
+        "variant": "夢語る花の聖女",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_007049",
         "sourceStatus": "verified"
       },
@@ -12177,6 +12449,8 @@
         "type": "affection",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132923",
         "sourceStatus": "verified"
       },
@@ -12564,6 +12838,13 @@
     "7849b3d541adf96c6a0070ef967a5c3c": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132932,
+        "variant": "新春",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090075",
         "sourceStatus": "verified"
       },
@@ -12630,6 +12911,13 @@
     "78ec0b29dec21a2428ead3f08c480f81": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132902,
+        "variant": "",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002454",
         "sharedResources": [
           "event/story/story_008746"
@@ -12703,6 +12991,8 @@
         "type": "affection-saku",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132923_2",
         "sourceStatus": "verified"
       },
@@ -13055,8 +13345,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132901,
+        "characterId": 132902,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "アネモネのための",
+        "titleZh": "为了银莲花",
         "resource": "event/story/story_000323",
         "sourceStatus": "verified"
       },
@@ -13286,6 +13579,13 @@
     "7cceee99e53358d06ce791145d7b8958": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132902,
+        "variant": "",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007037",
         "sharedResources": [
           "event/story/story_008749"
@@ -13364,6 +13664,8 @@
         "type": "affection",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132925",
         "sourceStatus": "verified"
       },
@@ -13741,6 +14043,13 @@
     "84e03bc82aee4e6859f9c14e737903d6": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132902,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005300",
         "sharedResources": [
           "event/story/story_008748"
@@ -13814,6 +14123,8 @@
         "type": "affection-saku",
         "characterId": 132921,
         "variant": "精華の王女",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132921_2",
         "sourceStatus": "verified"
       },
@@ -14092,6 +14403,8 @@
         "type": "affection",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132923",
         "sourceStatus": "verified"
       },
@@ -14428,8 +14741,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132917,
+        "characterId": 132918,
         "variant": "天つ花の令嬢",
+        "questOrder": 3,
+        "titleJa": "アネモネの一歩",
+        "titleZh": "银莲花迈出的一步",
         "resource": "event/story/story_004373",
         "sourceStatus": "verified"
       },
@@ -14596,6 +14912,9 @@
         "type": "character-quest",
         "characterId": 132929,
         "variant": "儚い夢のバニー",
+        "questOrder": 2,
+        "titleJa": "カジノの歌姫",
+        "titleZh": "赌场歌姬",
         "resource": "event/story/story_010466",
         "sourceStatus": "verified"
       },
@@ -14804,6 +15123,8 @@
         "type": "affection",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132911",
         "sourceStatus": "verified"
       },
@@ -15134,6 +15455,8 @@
         "type": "new",
         "characterId": 132901003,
         "variant": "彼シャツ",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901003",
         "sourceStatus": "verified"
       },
@@ -15160,6 +15483,9 @@
         "type": "character-quest",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "questOrder": 2,
+        "titleJa": "草原の独唱会",
+        "titleZh": "草原独唱会",
         "resource": "event/story/story_001642",
         "sourceStatus": "verified"
       },
@@ -15357,6 +15683,13 @@
     "9145b063fd0c420cd8d383465242908f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132938,
+        "variant": "儚い夢のナース",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090131",
         "sourceStatus": "verified"
       },
@@ -15426,6 +15759,8 @@
         "type": "affection",
         "characterId": 132939,
         "variant": "儚い夢の小悪魔",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132939",
         "sourceStatus": "verified"
       },
@@ -15762,6 +16097,8 @@
         "type": "new",
         "characterId": 132901,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901",
         "sharedResources": [
           "event/new/new_132902"
@@ -15789,6 +16126,13 @@
     "94332125dde7f6ace32c320fd3e988a6": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132940,
+        "variant": "儚い夢の小悪魔",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090170",
         "sourceStatus": "verified"
       },
@@ -15858,6 +16202,8 @@
         "type": "affection-saku",
         "characterId": 132901,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132901_2",
         "sourceStatus": "verified"
       },
@@ -16249,6 +16595,13 @@
     "95e797793fb2b0371c5bbb507219f75c": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132912,
+        "variant": "世界花の巫女",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005301",
         "sourceStatus": "verified"
       },
@@ -16316,8 +16669,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132915,
+        "characterId": 132916,
         "variant": "光華の姫君",
+        "questOrder": 3,
+        "titleJa": "アネモネと、前を向いて",
+        "titleZh": "和银莲花一起向前看",
         "resource": "event/story/story_002920",
         "sourceStatus": "verified"
       },
@@ -16489,6 +16845,13 @@
     "97f938231dedf7c300e1af5f0f3db7f2": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132912,
+        "variant": "世界花の巫女",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003923",
         "sourceStatus": "verified"
       },
@@ -16561,8 +16924,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132927,
+        "characterId": 432927,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "絶対なんて無い",
+        "titleZh": "世事无绝对",
         "resource": "event/story/story_010550",
         "sourceStatus": "verified"
       },
@@ -17025,6 +17391,8 @@
         "type": "affection",
         "characterId": 132901,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132901",
         "sourceStatus": "verified"
       },
@@ -17478,6 +17846,13 @@
     "9f3fcb7ac5defbc2e61e1b003301792d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132918,
+        "variant": "天つ花の令嬢",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_004389",
         "sourceStatus": "verified"
       },
@@ -17547,6 +17922,8 @@
         "type": "new",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132917",
         "sharedResources": [
           "event/new/new_132918",
@@ -17581,6 +17958,8 @@
         "type": "affection",
         "characterId": 132929,
         "variant": "儚い夢のバニー",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132929",
         "sourceStatus": "verified"
       },
@@ -17911,6 +18290,9 @@
         "type": "character-quest",
         "characterId": 132939,
         "variant": "儚い夢の小悪魔",
+        "questOrder": 1,
+        "titleJa": "小悪魔になるのは誰？",
+        "titleZh": "谁会成为小恶魔？",
         "resource": "event/story/story_011148",
         "sourceStatus": "verified"
       },
@@ -18185,8 +18567,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132923,
+        "characterId": 132924,
         "variant": "夢語る花の聖女",
+        "questOrder": 3,
+        "titleJa": "アネモネと戸棚の秘密",
+        "titleZh": "银莲花与橱柜的秘密",
         "resource": "event/story/story_007025",
         "sourceStatus": "verified"
       },
@@ -18415,6 +18800,8 @@
         "type": "new",
         "characterId": 132931,
         "variant": "新春",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132931",
         "sourceStatus": "verified"
       },
@@ -18438,6 +18825,13 @@
     "ad20b0afce7bd43bd22a8e188c4d9d95": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132938,
+        "variant": "儚い夢のナース",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090129",
         "sourceStatus": "verified"
       },
@@ -18507,6 +18901,8 @@
         "type": "new",
         "characterId": 132911,
         "variant": "世界花の巫女",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132911",
         "sharedResources": [
           "event/new/new_132912",
@@ -18539,6 +18935,8 @@
         "type": "new",
         "characterId": 132901002,
         "variant": "白ビキニ",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901002",
         "sourceStatus": "verified"
       },
@@ -18565,6 +18963,8 @@
         "type": "affection",
         "characterId": 132929,
         "variant": "儚い夢のバニー",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132929",
         "sourceStatus": "verified"
       },
@@ -18897,8 +19297,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132931,
+        "characterId": 132932,
         "variant": "新春",
+        "questOrder": 3,
+        "titleJa": "欠けた湯呑みとアネモネの変化",
+        "titleZh": "缺口的茶杯与银莲花的变化",
         "resource": "event/story/story_010518",
         "sourceStatus": "verified"
       },
@@ -19123,6 +19526,8 @@
         "type": "affection-saku",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132915_2",
         "sourceStatus": "verified"
       },
@@ -19557,8 +19962,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132927,
+        "characterId": 132928,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "アネモネ、愛の歌",
+        "titleZh": "银莲花的爱之歌",
         "resource": "event/story/story_009236",
         "sourceStatus": "verified"
       },
@@ -19755,8 +20163,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132911,
+        "characterId": 132912,
         "variant": "世界花の巫女",
+        "questOrder": 3,
+        "titleJa": "アネモネの歌と、ささやかな願い",
+        "titleZh": "银莲花的歌与小小心愿",
         "resource": "event/story/story_001643",
         "sourceStatus": "verified"
       },
@@ -20089,6 +20500,9 @@
         "type": "character-quest",
         "characterId": 132923,
         "variant": "夢語る花の聖女",
+        "questOrder": 1,
+        "titleJa": "草原とワンピース",
+        "titleZh": "草原与连衣裙",
         "resource": "event/story/story_007023",
         "sourceStatus": "verified"
       },
@@ -20290,6 +20704,13 @@
     "bef07bfe3b6bc0e0f9fcdfa8ce5dd046": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132932,
+        "variant": "新春",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090076",
         "sourceStatus": "verified"
       },
@@ -20364,6 +20785,9 @@
         "type": "character-quest",
         "characterId": 132931,
         "variant": "新春",
+        "questOrder": 1,
+        "titleJa": "忘れちゃいけない大掃除",
+        "titleZh": "可别忘了大扫除",
         "resource": "event/story/story_010516",
         "sourceStatus": "verified"
       },
@@ -20590,6 +21014,9 @@
         "type": "character-quest",
         "characterId": 132921,
         "variant": "精華の王女",
+        "questOrder": 1,
+        "titleJa": "過去",
+        "titleZh": "过去",
         "resource": "event/story/story_005712",
         "sourceStatus": "verified"
       },
@@ -20810,6 +21237,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000079",
         "sourceStatus": "verified"
       },
@@ -20846,8 +21275,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 132911,
+        "characterId": 432911,
         "variant": "世界花の巫女",
+        "questOrder": 4,
+        "titleJa": "たまにはほろ酔いも……ね",
+        "titleZh": "偶尔也微醺一下……好吗",
         "resource": "event/story/story_003875",
         "sourceStatus": "verified"
       },
@@ -21264,6 +21696,8 @@
         "type": "affection-saku",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_132925_2",
         "sourceStatus": "verified"
       },
@@ -21693,6 +22127,13 @@
     "c442592d8bdc9ce18705f46132441d54": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132940,
+        "variant": "儚い夢の小悪魔",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090171",
         "sourceStatus": "verified"
       },
@@ -21764,6 +22205,13 @@
     "c5f8949237bc05fabb3d5d865326fa03": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132938,
+        "variant": "儚い夢のナース",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090130",
         "sourceStatus": "verified"
       },
@@ -21838,6 +22286,9 @@
         "type": "character-quest",
         "characterId": 132901004,
         "variant": "ディアンドル",
+        "questOrder": 99,
+        "titleJa": "プライベートカフェにご招待",
+        "titleZh": "私人咖啡馆的邀约",
         "resource": "event/story/story_008917",
         "sharedResources": [
           "event/story/story_008918",
@@ -22190,6 +22641,8 @@
         "type": "new",
         "characterId": 132901000,
         "variant": "新妻エプロン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132901000",
         "sourceStatus": "verified"
       },
@@ -22216,6 +22669,9 @@
         "type": "character-quest",
         "characterId": 132937,
         "variant": "儚い夢のナース",
+        "questOrder": 1,
+        "titleJa": "健康週間キャンペーン",
+        "titleZh": "健康周活动",
         "resource": "event/story/story_010878",
         "sourceStatus": "verified"
       },
@@ -22422,6 +22878,9 @@
         "type": "character-quest",
         "characterId": 132901,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "お菓子の道",
+        "titleZh": "点心之路",
         "resource": "event/story/story_000321",
         "sourceStatus": "verified"
       },
@@ -22618,6 +23077,13 @@
     "d6aac4d43e9720554815bc08529f006b": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132918,
+        "variant": "天つ花の令嬢",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_004390",
         "sourceStatus": "verified"
       },
@@ -22692,6 +23158,9 @@
         "type": "character-quest",
         "characterId": 132939,
         "variant": "儚い夢の小悪魔",
+        "questOrder": 2,
+        "titleJa": "どうしても脱げない！？",
+        "titleZh": "无论如何都脱不下来！？",
         "resource": "event/story/story_011149",
         "sourceStatus": "verified"
       },
@@ -22904,6 +23373,8 @@
         "type": "affection",
         "characterId": 132921,
         "variant": "精華の王女",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132921",
         "sourceStatus": "verified"
       },
@@ -23268,6 +23739,9 @@
         "type": "character-quest",
         "characterId": 132925,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "いつだって全力で",
+        "titleZh": "无论何时都全力以赴",
         "resource": "event/story/story_008732",
         "sourceStatus": "verified"
       },
@@ -23418,6 +23892,9 @@
         "type": "character-quest",
         "characterId": 132901002,
         "variant": "白ビキニ",
+        "questOrder": 99,
+        "titleJa": "二人だけの海",
+        "titleZh": "只属于两人的海",
         "resource": "event/story/story_005904",
         "sharedResources": [
           "event/story/story_005905",
@@ -23781,6 +24258,13 @@
     "ddffbafb3b664f963fa893304f05d505": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132918,
+        "variant": "天つ花の令嬢",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005303",
         "sourceStatus": "verified"
       },
@@ -23847,6 +24331,13 @@
     "df96d2716d24e74d510ddd5f4cb854a6": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132940,
+        "variant": "儚い夢の小悪魔",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090168",
         "sourceStatus": "verified"
       },
@@ -23913,6 +24404,13 @@
     "dffd92bee46a5cd95186ed05297f707a": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132916,
+        "variant": "光華の姫君",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007039",
         "sourceStatus": "verified"
       },
@@ -23984,6 +24482,13 @@
     "e86e5fbdcdef1eac751662d290419a5f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132912,
+        "variant": "世界花の巫女",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007038",
         "sourceStatus": "verified"
       },
@@ -24055,6 +24560,13 @@
     "eb063bb690adc1562b4617c82e65a1cc": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132930,
+        "variant": "儚い夢のバニー",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090068",
         "sourceStatus": "verified"
       },
@@ -24124,6 +24636,8 @@
         "type": "affection",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132927",
         "sourceStatus": "verified"
       },
@@ -24501,6 +25015,13 @@
     "ed448e43dfc3d4d4d011e993b4f5bbcd": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132928,
+        "variant": "ジューンブライド",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_009243",
         "sourceStatus": "verified"
       },
@@ -24570,6 +25091,8 @@
         "type": "affection",
         "characterId": 132915,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132915",
         "sourceStatus": "verified"
       },
@@ -24972,6 +25495,9 @@
         "type": "character-quest",
         "characterId": 132931,
         "variant": "新春",
+        "questOrder": 2,
+        "titleJa": "これまでを振り返って",
+        "titleZh": "回顾一路走来",
         "resource": "event/story/story_010517",
         "sourceStatus": "verified"
       },
@@ -25170,6 +25696,8 @@
         "type": "affection",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132917",
         "sourceStatus": "verified"
       },
@@ -25508,6 +26036,8 @@
         "type": "new",
         "characterId": 132937,
         "variant": "儚い夢のナース",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_132937",
         "sourceStatus": "verified"
       },
@@ -25534,6 +26064,8 @@
         "type": "affection",
         "characterId": 132927,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132927",
         "sourceStatus": "verified"
       },
@@ -25870,6 +26402,8 @@
         "type": "affection",
         "characterId": 132931,
         "variant": "新春",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_132931",
         "sourceStatus": "verified"
       },
@@ -26254,6 +26788,9 @@
         "type": "character-quest",
         "characterId": 132917,
         "variant": "天つ花の令嬢",
+        "questOrder": 2,
+        "titleJa": "見える良心",
+        "titleZh": "看得见的良知",
         "resource": "event/story/story_004372",
         "sourceStatus": "verified"
       },
@@ -26501,6 +27038,13 @@
     "f9ecdec2de7f8825bf961f02bacb8082": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 132916,
+        "variant": "光華の姫君",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005302",
         "sourceStatus": "verified"
       },
@@ -26570,6 +27114,8 @@
         "type": "affection",
         "characterId": 132931,
         "variant": "新春",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_132931",
         "sourceStatus": "verified"
       },

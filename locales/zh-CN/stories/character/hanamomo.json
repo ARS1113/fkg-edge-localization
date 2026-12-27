@@ -14,8 +14,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131913,
+        "characterId": 431913,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "愛の手ほどき",
+        "titleZh": "爱的启蒙",
         "resource": "event/story/story_002842",
         "sourceStatus": "verified"
       },
@@ -334,6 +337,8 @@
         "type": "affection",
         "characterId": 131913,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_131913",
         "sourceStatus": "verified"
       },
@@ -730,8 +735,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131967,
+        "characterId": 131968,
         "variant": "イースター",
+        "questOrder": 3,
+        "titleJa": "ハナモモはキューピッド",
+        "titleZh": "花桃是丘比特",
         "resource": "event/story/story_010997",
         "sourceStatus": "verified"
       },
@@ -1016,6 +1024,9 @@
         "type": "character-quest",
         "characterId": 131913,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "りゃくだつあい、ですわ！",
+        "titleZh": "这就叫横刀夺爱呀！",
         "resource": "event/story/story_000366",
         "sourceStatus": "verified"
       },
@@ -1160,6 +1171,9 @@
         "type": "character-quest",
         "characterId": 131967,
         "variant": "イースター",
+        "questOrder": 2,
+        "titleJa": "恋する気持ちも分かりますもの",
+        "titleZh": "恋爱的心情我也懂呀",
         "resource": "event/story/story_010996",
         "sourceStatus": "verified"
       },
@@ -1393,6 +1407,13 @@
     "1593a97df71d8c3ea9f0220d2e1965aa": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 131968,
+        "variant": "イースター",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090143",
         "sourceStatus": "verified"
       },
@@ -1467,6 +1488,8 @@
         "type": "affection",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_131953",
         "sourceStatus": "verified"
       },
@@ -1883,8 +1906,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131949,
+        "characterId": 431949,
         "variant": "ハロウィン",
+        "questOrder": 4,
+        "titleJa": "オトナなハロウィン",
+        "titleZh": "大人的万圣节",
         "resource": "event/story/story_008978",
         "sourceStatus": "verified"
       },
@@ -2375,8 +2401,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131919,
+        "characterId": 431919,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "花嫁と花騎士と",
+        "titleZh": "新娘与花骑士",
         "resource": "event/story/story_002900",
         "sourceStatus": "verified"
       },
@@ -2690,6 +2719,8 @@
         "type": "affection",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_131919",
         "sourceStatus": "verified"
       },
@@ -2960,6 +2991,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000077",
         "sourceStatus": "verified"
       },
@@ -2998,6 +3031,8 @@
         "type": "new",
         "characterId": 131913,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_131913",
         "sharedResources": [
           "event/new/new_131914"
@@ -3026,8 +3061,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131953,
+        "characterId": 131954,
         "variant": "生命樹の祝福",
+        "questOrder": 3,
+        "titleJa": "ハナモモの愛の力",
+        "titleZh": "花桃的爱之力",
         "resource": "event/story/story_010060",
         "sourceStatus": "verified"
       },
@@ -3240,6 +3278,8 @@
         "type": "affection-saku",
         "characterId": 131913,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_131913_2",
         "sourceStatus": "verified"
       },
@@ -3634,6 +3674,8 @@
         "type": "new",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_131953",
         "sourceStatus": "verified"
       },
@@ -3660,6 +3702,8 @@
         "type": "new",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_131919",
         "sharedResources": [
           "event/new/new_131920",
@@ -3692,6 +3736,9 @@
         "type": "character-quest",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "questOrder": 1,
+        "titleJa": "立派なレディ",
+        "titleZh": "真正的淑女",
         "resource": "event/story/story_008004",
         "sourceStatus": "verified"
       },
@@ -3846,6 +3893,8 @@
         "type": "affection",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_131949",
         "sourceStatus": "verified"
       },
@@ -4188,6 +4237,8 @@
         "type": "affection",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_131953",
         "sourceStatus": "verified"
       },
@@ -4415,6 +4466,13 @@
     "846901059c7c39a994d47d2521552c55": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 131949,
+        "variant": "ハロウィン",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_008010",
         "sourceStatus": "verified"
       },
@@ -4489,6 +4547,8 @@
         "type": "new",
         "characterId": 131967,
         "variant": "イースター",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_131967",
         "sourceStatus": "verified"
       },
@@ -4515,6 +4575,8 @@
         "type": "new",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_131949",
         "sourceStatus": "verified"
       },
@@ -4541,6 +4603,9 @@
         "type": "character-quest",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "questOrder": 2,
+        "titleJa": "トリック・オア・なんとか",
+        "titleZh": "不给糖就……什么来着",
         "resource": "event/story/story_008005",
         "sourceStatus": "verified"
       },
@@ -4731,6 +4796,8 @@
         "type": "affection",
         "characterId": 131913,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_131913",
         "sourceStatus": "verified"
       },
@@ -5032,6 +5099,13 @@
     "a910cf7fa390eab37e5a268583d62cf8": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 131914,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005821",
         "sourceStatus": "verified"
       },
@@ -5104,8 +5178,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131919,
+        "characterId": 131920,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "ハナモモと、辿り着いた答え",
+        "titleZh": "花桃终于找到的答案",
         "resource": "event/story/story_001310",
         "sourceStatus": "verified"
       },
@@ -5244,6 +5321,13 @@
     "baa9490ff8899d21913738f298ff926e": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 131954,
+        "variant": "生命樹の祝福",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090013",
         "sourceStatus": "verified"
       },
@@ -5318,6 +5402,9 @@
         "type": "character-quest",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "結婚って？",
+        "titleZh": "结婚是什么？",
         "resource": "event/story/story_001308",
         "sourceStatus": "verified"
       },
@@ -5493,6 +5580,8 @@
         "type": "affection-saku",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_131953_2",
         "sourceStatus": "verified"
       },
@@ -5721,6 +5810,8 @@
         "type": "affection-saku",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_131919_2",
         "sourceStatus": "verified"
       },
@@ -6055,6 +6146,9 @@
         "type": "character-quest",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "questOrder": 2,
+        "titleJa": "力があったとしても",
+        "titleZh": "即使拥有力量",
         "resource": "event/story/story_010059",
         "sourceStatus": "verified"
       },
@@ -6333,6 +6427,8 @@
         "type": "affection",
         "characterId": 131967,
         "variant": "イースター",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_131967",
         "sourceStatus": "verified"
       },
@@ -6649,6 +6745,8 @@
         "type": "affection",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_131949",
         "sourceStatus": "verified"
       },
@@ -7041,6 +7139,8 @@
         "type": "affection",
         "characterId": 131967,
         "variant": "イースター",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_131967",
         "sourceStatus": "verified"
       },
@@ -7412,6 +7512,13 @@
     "dcdad9de1523c03d1dfab4064a651061": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 131920,
+        "variant": "ジューンブライド",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005822",
         "sourceStatus": "verified"
       },
@@ -7486,6 +7593,9 @@
         "type": "character-quest",
         "characterId": 131967,
         "variant": "イースター",
+        "questOrder": 1,
+        "titleJa": "小さな恋人たち",
+        "titleZh": "小小恋人们",
         "resource": "event/story/story_010995",
         "sourceStatus": "verified"
       },
@@ -7700,6 +7810,9 @@
         "type": "character-quest",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "血まみれ修道女の聖なる御言葉",
+        "titleZh": "浴血修女的神圣箴言",
         "resource": "event/story/story_001309",
         "sourceStatus": "verified"
       },
@@ -7914,6 +8027,8 @@
         "type": "affection",
         "characterId": 131919,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_131919",
         "sourceStatus": "verified"
       },
@@ -8308,6 +8423,9 @@
         "type": "character-quest",
         "characterId": 131913,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "こいのどれい、ですの？",
+        "titleZh": "爱情的奴隶，是吗？",
         "resource": "event/story/story_000367",
         "sourceStatus": "verified"
       },
@@ -8462,6 +8580,8 @@
         "type": "affection-saku",
         "characterId": 131949,
         "variant": "ハロウィン",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_131949_2",
         "sourceStatus": "verified"
       },
@@ -8834,8 +8954,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131949,
+        "characterId": 131950,
         "variant": "ハロウィン",
+        "questOrder": 3,
+        "titleJa": "ハナモモとハロウィンのお菓子",
+        "titleZh": "花桃与万圣节糖果",
         "resource": "event/story/story_008006",
         "sourceStatus": "verified"
       },
@@ -9110,6 +9233,9 @@
         "type": "character-quest",
         "characterId": 131953,
         "variant": "生命樹の祝福",
+        "questOrder": 1,
+        "titleJa": "授かった者として",
+        "titleZh": "身为受赐之人",
         "resource": "event/story/story_010058",
         "sourceStatus": "verified"
       },
@@ -9288,8 +9414,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131913,
+        "characterId": 131914,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ハナモモの恋とその行方",
+        "titleZh": "花桃的恋情将何去何从",
         "resource": "event/story/story_000368",
         "sourceStatus": "verified"
       },
@@ -9466,8 +9595,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 131953,
+        "characterId": 431953,
         "variant": "生命樹の祝福",
+        "questOrder": 4,
+        "titleJa": "ほころぶ蕾",
+        "titleZh": "初绽的花蕾",
         "resource": "event/story/story_010664",
         "sourceStatus": "verified"
       },

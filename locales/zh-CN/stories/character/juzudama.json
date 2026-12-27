@@ -13,6 +13,8 @@
         "type": "affection-saku",
         "characterId": 103501,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_103501_2",
         "sourceStatus": "verified"
       },
@@ -417,6 +419,9 @@
         "type": "character-quest",
         "characterId": 103511,
         "variant": "新春",
+        "questOrder": 2,
+        "titleJa": "遠くから見ているあの子",
+        "titleZh": "那个远远望着的孩子",
         "resource": "event/story/story_010514",
         "sourceStatus": "verified"
       },
@@ -611,6 +616,9 @@
         "type": "character-quest",
         "characterId": 103511,
         "variant": "新春",
+        "questOrder": 1,
+        "titleJa": "新年のご挨拶",
+        "titleZh": "新年的问候",
         "resource": "event/story/story_010513",
         "sourceStatus": "verified"
       },
@@ -827,6 +835,8 @@
         "type": "new",
         "characterId": 103501,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_103501",
         "sourceStatus": "verified"
       },
@@ -851,8 +861,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103503,
+        "characterId": 103504,
         "variant": "バレンタイン",
+        "questOrder": 3,
+        "titleJa": "ジュズダマと子ども達",
+        "titleZh": "薏苡与孩子们",
         "resource": "event/story/story_008963",
         "sourceStatus": "verified"
       },
@@ -1061,8 +1074,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103501,
+        "characterId": 103502,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ジュズダマと、すべての子供たちへ",
+        "titleZh": "致薏苡和所有孩子",
         "resource": "event/story/story_008329",
         "sourceStatus": "verified"
       },
@@ -1315,6 +1331,8 @@
         "type": "affection",
         "characterId": 103501,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_103501",
         "sourceStatus": "verified"
       },
@@ -1733,6 +1751,8 @@
         "type": "new",
         "characterId": 103515,
         "variant": "パラレルメサイア",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_103515",
         "sourceStatus": "verified"
       },
@@ -1757,8 +1777,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103515,
+        "characterId": 103516,
         "variant": "パラレルメサイア",
+        "questOrder": 3,
+        "titleJa": "ジュズダマの救済",
+        "titleZh": "薏苡的救赎",
         "resource": "event/story/story_011156",
         "sourceStatus": "verified"
       },
@@ -1945,6 +1968,9 @@
         "type": "character-quest",
         "characterId": 103501,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "信仰篤き母の姿",
+        "titleZh": "虔诚母亲的身影",
         "resource": "event/story/story_008327",
         "sourceStatus": "verified"
       },
@@ -2151,6 +2177,8 @@
         "type": "affection",
         "characterId": 103501,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_103501",
         "sourceStatus": "verified"
       },
@@ -2497,6 +2525,8 @@
         "type": "new",
         "characterId": 103511,
         "variant": "新春",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_103511",
         "sourceStatus": "verified"
       },
@@ -2521,8 +2551,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103503,
+        "characterId": 403503,
         "variant": "バレンタイン",
+        "questOrder": 4,
+        "titleJa": "君にも甘い幸せを",
+        "titleZh": "也愿你尝到甜蜜的幸福",
         "resource": "event/story/story_010323",
         "sourceStatus": "verified"
       },
@@ -2983,8 +3016,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103511,
+        "characterId": 103512,
         "variant": "新春",
+        "questOrder": 3,
+        "titleJa": "ジュズダマが繋ぐ縁",
+        "titleZh": "薏苡牵起的缘分",
         "resource": "event/story/story_010515",
         "sourceStatus": "verified"
       },
@@ -3193,6 +3229,8 @@
         "type": "affection",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_103503",
         "sourceStatus": "verified"
       },
@@ -3625,8 +3663,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 103501,
+        "characterId": 403501,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "私だけのカミ様",
+        "titleZh": "只属于我的神明",
         "resource": "event/story/story_009258",
         "sourceStatus": "verified"
       },
@@ -4153,6 +4194,8 @@
         "type": "affection",
         "characterId": 103511,
         "variant": "新春",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_103511",
         "sourceStatus": "verified"
       },
@@ -4533,6 +4576,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000666",
         "sourceStatus": "verified"
       },
@@ -4571,6 +4616,9 @@
         "type": "character-quest",
         "characterId": 103515,
         "variant": "パラレルメサイア",
+        "questOrder": 1,
+        "titleJa": "無心の神",
+        "titleZh": "无心之神",
         "resource": "event/story/story_011154",
         "sourceStatus": "verified"
       },
@@ -4763,6 +4811,8 @@
         "type": "affection",
         "characterId": 103515,
         "variant": "パラレルメサイア",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_103515",
         "sourceStatus": "verified"
       },
@@ -5093,6 +5143,9 @@
         "type": "character-quest",
         "characterId": 103501,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "無垢なる森林区",
+        "titleZh": "无垢森林区",
         "resource": "event/story/story_008328",
         "sourceStatus": "verified"
       },
@@ -5259,6 +5312,8 @@
         "type": "affection",
         "characterId": 103515,
         "variant": "パラレルメサイア",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_103515",
         "sourceStatus": "verified"
       },
@@ -5641,6 +5696,8 @@
         "type": "affection",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_103503",
         "sourceStatus": "verified"
       },
@@ -6059,6 +6116,9 @@
         "type": "character-quest",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "questOrder": 1,
+        "titleJa": "幸福の祈り手",
+        "titleZh": "为幸福祈祷的人",
         "resource": "event/story/story_008961",
         "sourceStatus": "verified"
       },
@@ -6343,6 +6403,8 @@
         "type": "affection-saku",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_103503_2",
         "sourceStatus": "verified"
       },
@@ -6777,6 +6839,8 @@
         "type": "new",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_103503",
         "sourceStatus": "verified"
       },
@@ -6803,6 +6867,9 @@
         "type": "character-quest",
         "characterId": 103503,
         "variant": "バレンタイン",
+        "questOrder": 2,
+        "titleJa": "チョコレートに込めた願い",
+        "titleZh": "寄托在巧克力里的心愿",
         "resource": "event/story/story_008962",
         "sourceStatus": "verified"
       },
@@ -7009,6 +7076,9 @@
         "type": "character-quest",
         "characterId": 103515,
         "variant": "パラレルメサイア",
+        "questOrder": 2,
+        "titleJa": "立場の逆転",
+        "titleZh": "角色互换",
         "resource": "event/story/story_011155",
         "sourceStatus": "verified"
       },
@@ -7183,6 +7253,8 @@
         "type": "affection",
         "characterId": 103511,
         "variant": "新春",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_103511",
         "sourceStatus": "verified"
       },

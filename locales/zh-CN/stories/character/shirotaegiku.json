@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150833,
+        "characterId": 150834,
         "variant": "生命樹の祝福",
+        "questOrder": 3,
+        "titleJa": "シロタエギクの師匠への報告",
+        "titleZh": "银叶菊向师父的汇报",
         "resource": "event/story/story_010134",
         "sourceStatus": "verified"
       },
@@ -231,6 +234,8 @@
         "type": "new",
         "characterId": 150837,
         "variant": "封月の儀",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150837",
         "sourceStatus": "verified"
       },
@@ -257,6 +262,9 @@
         "type": "character-quest",
         "characterId": 150815,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "パーティーの裏方",
+        "titleZh": "宴会的幕后帮手",
         "resource": "event/story/story_003290",
         "sourceStatus": "verified"
       },
@@ -408,6 +416,13 @@
     "0de2475fdc941cb112a935992f9926fb": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150816,
+        "variant": "クリスマス",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006956",
         "sourceStatus": "verified"
       },
@@ -482,6 +497,9 @@
         "type": "character-quest",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "売店の異常事態",
+        "titleZh": "小卖部的异常状况",
         "resource": "event/story/story_008736",
         "sourceStatus": "verified"
       },
@@ -671,6 +689,13 @@
     "1268c1b5f51a7be98a9e6533cd8f770e": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150834,
+        "variant": "生命樹の祝福",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090034",
         "sourceStatus": "verified"
       },
@@ -745,6 +770,8 @@
         "type": "affection-saku",
         "characterId": 150815,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_150815_2",
         "sourceStatus": "verified"
       },
@@ -1083,6 +1110,9 @@
         "type": "character-quest",
         "characterId": 150841,
         "variant": "あなたを支える水着",
+        "questOrder": 1,
+        "titleJa": "水着と浮き輪",
+        "titleZh": "泳装与游泳圈",
         "resource": "event/story/story_010927",
         "sourceStatus": "verified"
       },
@@ -1293,6 +1323,9 @@
         "type": "character-quest",
         "characterId": 150835,
         "variant": "あなたを支えるメイド",
+        "questOrder": 2,
+        "titleJa": "メイドと買い物",
+        "titleZh": "和女仆一起购物",
         "resource": "event/story/story_010463",
         "sourceStatus": "verified"
       },
@@ -1523,6 +1556,9 @@
         "type": "character-quest",
         "characterId": 150809,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "遠い昔の思い出話",
+        "titleZh": "遥远的往事",
         "resource": "event/story/story_001747",
         "sourceStatus": "verified"
       },
@@ -1649,8 +1685,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150841,
+        "characterId": 150842,
         "variant": "あなたを支える水着",
+        "questOrder": 3,
+        "titleJa": "シロタエギクと海の約束",
+        "titleZh": "与银叶菊在海边的约定",
         "resource": "event/story/story_010929",
         "sourceStatus": "verified"
       },
@@ -1883,6 +1922,9 @@
         "type": "character-quest",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "手作りの野草クッキー",
+        "titleZh": "手制野草饼干",
         "resource": "event/story/story_008735",
         "sourceStatus": "verified"
       },
@@ -2129,6 +2171,9 @@
         "type": "character-quest",
         "characterId": 150809,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "年の功",
+        "titleZh": "姜还是老的辣",
         "resource": "event/story/story_001746",
         "sourceStatus": "verified"
       },
@@ -2257,6 +2302,8 @@
         "type": "new",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150833",
         "sourceStatus": "verified"
       },
@@ -2280,6 +2327,13 @@
     "4fece8308a0ed78c043607348541a395": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150834,
+        "variant": "生命樹の祝福",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090033",
         "sourceStatus": "verified"
       },
@@ -2354,6 +2408,8 @@
         "type": "affection-saku",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_150833_2",
         "sourceStatus": "verified"
       },
@@ -2592,6 +2648,8 @@
         "type": "affection",
         "characterId": 150809,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150809",
         "sourceStatus": "verified"
       },
@@ -2938,6 +2996,9 @@
         "type": "character-quest",
         "characterId": 150837,
         "variant": "封月の儀",
+        "questOrder": 1,
+        "titleJa": "着物姿の彼女と剣舞",
+        "titleZh": "身着和服的她与剑舞",
         "resource": "event/story/story_010658",
         "sourceStatus": "verified"
       },
@@ -3136,6 +3197,8 @@
         "type": "affection",
         "characterId": 150841,
         "variant": "あなたを支える水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150841",
         "sourceStatus": "verified"
       },
@@ -3521,6 +3584,13 @@
     "5f6f322cc59ae2de083bb69f6cdf23af": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150838,
+        "variant": "封月の儀",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090104",
         "sourceStatus": "verified"
       },
@@ -3592,6 +3662,13 @@
     "5fa43f60b470db41a88bb3cbc5883bcb": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150836,
+        "variant": "あなたを支えるメイド",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090064",
         "sourceStatus": "verified"
       },
@@ -3663,6 +3740,13 @@
     "6087517746fbc250de1dc330751b60a3": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150842,
+        "variant": "あなたを支える水着",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090137",
         "sourceStatus": "verified"
       },
@@ -3737,6 +3821,9 @@
         "type": "character-quest",
         "characterId": 150815,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "慣れないことをした理由",
+        "titleZh": "做不惯的事，所为何来",
         "resource": "event/story/story_003291",
         "sourceStatus": "verified"
       },
@@ -3903,8 +3990,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150809,
+        "characterId": 150810,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "師匠、シロタエギク",
+        "titleZh": "师父银叶菊",
         "resource": "event/story/story_001748",
         "sourceStatus": "verified"
       },
@@ -4047,6 +4137,8 @@
         "type": "affection",
         "characterId": 150815,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150815",
         "sourceStatus": "verified"
       },
@@ -4365,6 +4457,8 @@
         "type": "affection",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150833",
         "sourceStatus": "verified"
       },
@@ -4725,6 +4819,9 @@
         "type": "character-quest",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "questOrder": 2,
+        "titleJa": "お礼の挨拶",
+        "titleZh": "登门致谢",
         "resource": "event/story/story_010133",
         "sourceStatus": "verified"
       },
@@ -4973,6 +5070,8 @@
         "type": "affection-saku",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_150829_2",
         "sourceStatus": "verified"
       },
@@ -5245,6 +5344,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000224",
         "sourceStatus": "verified"
       },
@@ -5283,6 +5384,8 @@
         "type": "new",
         "characterId": 150841,
         "variant": "あなたを支える水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150841",
         "sourceStatus": "verified"
       },
@@ -5309,6 +5412,8 @@
         "type": "affection",
         "characterId": 150815,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150815",
         "sourceStatus": "verified"
       },
@@ -5623,8 +5728,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150829,
+        "characterId": 450829,
         "variant": "パラレル学園",
+        "questOrder": 4,
+        "titleJa": "わっちの知恵袋",
+        "titleZh": "咱的锦囊妙计",
         "resource": "event/story/story_010199",
         "sourceStatus": "verified"
       },
@@ -6051,6 +6159,8 @@
         "type": "affection",
         "characterId": 150809,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150809",
         "sourceStatus": "verified"
       },
@@ -6413,6 +6523,8 @@
         "type": "new",
         "characterId": 150835,
         "variant": "あなたを支えるメイド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150835",
         "sourceStatus": "verified"
       },
@@ -6439,6 +6551,8 @@
         "type": "affection",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150833",
         "sourceStatus": "verified"
       },
@@ -6681,6 +6795,9 @@
         "type": "character-quest",
         "characterId": 150835,
         "variant": "あなたを支えるメイド",
+        "questOrder": 1,
+        "titleJa": "メイドと朝食",
+        "titleZh": "和女仆共进早餐",
         "resource": "event/story/story_010462",
         "sourceStatus": "verified"
       },
@@ -6887,6 +7004,8 @@
         "type": "affection",
         "characterId": 150835,
         "variant": "あなたを支えるメイド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150835",
         "sourceStatus": "verified"
       },
@@ -7281,6 +7400,9 @@
         "type": "character-quest",
         "characterId": 150837,
         "variant": "封月の儀",
+        "questOrder": 2,
+        "titleJa": "新しい仲間との交流",
+        "titleZh": "与新伙伴交流",
         "resource": "event/story/story_010659",
         "sourceStatus": "verified"
       },
@@ -7485,6 +7607,9 @@
         "type": "character-quest",
         "characterId": 150841,
         "variant": "あなたを支える水着",
+        "questOrder": 2,
+        "titleJa": "海で犯人捜し",
+        "titleZh": "在海边找犯人",
         "resource": "event/story/story_010928",
         "sourceStatus": "verified"
       },
@@ -7706,6 +7831,13 @@
     "97b9e040cc032221129a9122bb97d48d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150816,
+        "variant": "クリスマス",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005820",
         "sourceStatus": "verified"
       },
@@ -7780,6 +7912,8 @@
         "type": "new",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150829",
         "sourceStatus": "verified"
       },
@@ -7806,6 +7940,9 @@
         "type": "character-quest",
         "characterId": 150833,
         "variant": "生命樹の祝福",
+        "questOrder": 1,
+        "titleJa": "祝福のお礼",
+        "titleZh": "答谢祝福",
         "resource": "event/story/story_010132",
         "sourceStatus": "verified"
       },
@@ -7986,6 +8123,8 @@
         "type": "affection",
         "characterId": 150841,
         "variant": "あなたを支える水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150841",
         "sourceStatus": "verified"
       },
@@ -8381,6 +8520,13 @@
     "a2ef516cc64223955b1b1b36a5282a31": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150836,
+        "variant": "あなたを支えるメイド",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090065",
         "sourceStatus": "verified"
       },
@@ -8455,6 +8601,8 @@
         "type": "affection-saku",
         "characterId": 150809,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_150809_2",
         "sourceStatus": "verified"
       },
@@ -8852,6 +9000,13 @@
     "aa1d5aa6b1bc7e1d63c610b59afa45d1": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150838,
+        "variant": "封月の儀",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090103",
         "sourceStatus": "verified"
       },
@@ -8924,8 +9079,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150815,
+        "characterId": 450815,
         "variant": "クリスマス",
+        "questOrder": 4,
+        "titleJa": "末永く共に",
+        "titleZh": "长相厮守",
         "resource": "event/story/story_004948",
         "sourceStatus": "verified"
       },
@@ -9242,6 +9400,8 @@
         "type": "new",
         "characterId": 150809,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150809",
         "sharedResources": [
           "event/new/new_150810"
@@ -9269,6 +9429,13 @@
     "ae416267a2882ed1eb550754b4cff02d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150830,
+        "variant": "パラレル学園",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_008751",
         "sourceStatus": "verified"
       },
@@ -9341,8 +9508,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150835,
+        "characterId": 150836,
         "variant": "あなたを支えるメイド",
+        "questOrder": 3,
+        "titleJa": "頼りになるメイド、シロタエギク",
+        "titleZh": "可靠的女仆银叶菊",
         "resource": "event/story/story_010464",
         "sourceStatus": "verified"
       },
@@ -9572,6 +9742,13 @@
     "af689c40b2f591e796724f20d64d3110": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150842,
+        "variant": "あなたを支える水着",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090136",
         "sourceStatus": "verified"
       },
@@ -9644,8 +9821,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150815,
+        "characterId": 150816,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "シロタエギクへの招待状",
+        "titleZh": "给银叶菊的邀请函",
         "resource": "event/story/story_003292",
         "sourceStatus": "verified"
       },
@@ -9924,6 +10104,8 @@
         "type": "new",
         "characterId": 150815,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150815",
         "sharedResources": [
           "event/new/new_150816"
@@ -9952,8 +10134,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150833,
+        "characterId": 450833,
         "variant": "生命樹の祝福",
+        "questOrder": 4,
+        "titleJa": "未来の約束をさせて",
+        "titleZh": "让我许下未来的约定",
         "resource": "event/story/story_010773",
         "sourceStatus": "verified"
       },
@@ -10385,6 +10570,13 @@
     "c38aff2a57d978a4f98b7af2ce677d19": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150810,
+        "variant": "",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006955",
         "sourceStatus": "verified"
       },
@@ -10457,8 +10649,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150809,
+        "characterId": 450809,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "支える、支えられる",
+        "titleZh": "支持与被支持",
         "resource": "event/story/story_004300",
         "sourceStatus": "verified"
       },
@@ -10759,8 +10954,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150837,
+        "characterId": 150838,
         "variant": "封月の儀",
+        "questOrder": 3,
+        "titleJa": "剣と舞うシロタエギク",
+        "titleZh": "与剑共舞的银叶菊",
         "resource": "event/story/story_010660",
         "sourceStatus": "verified"
       },
@@ -11023,6 +11221,8 @@
         "type": "affection",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150829",
         "sourceStatus": "verified"
       },
@@ -11417,6 +11617,8 @@
         "type": "affection",
         "characterId": 150837,
         "variant": "封月の儀",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150837",
         "sourceStatus": "verified"
       },
@@ -11811,6 +12013,8 @@
         "type": "affection",
         "characterId": 150829,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150829",
         "sourceStatus": "verified"
       },
@@ -12064,6 +12268,13 @@
     "e87d3c2ad06b3ee60dd12d8a59f0c437": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 150810,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005819",
         "sharedResources": [
           "event/story/story_008750"
@@ -12142,6 +12353,8 @@
         "type": "affection",
         "characterId": 150837,
         "variant": "封月の儀",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150837",
         "sourceStatus": "verified"
       },
@@ -12462,8 +12675,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150829,
+        "characterId": 150830,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "見守る瞳のシロタエギク",
+        "titleZh": "默默守望的银叶菊",
         "resource": "event/story/story_008737",
         "sourceStatus": "verified"
       },
@@ -12700,6 +12916,8 @@
         "type": "affection",
         "characterId": 150835,
         "variant": "あなたを支えるメイド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150835",
         "sourceStatus": "verified"
       },

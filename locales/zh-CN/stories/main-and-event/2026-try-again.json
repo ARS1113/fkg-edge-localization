@@ -23,6 +23,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "一話　三度目の来訪",
+        "titleZh": "第一话　第三次来访",
         "resource": "event/story/story_020759",
         "sourceStatus": "verified"
       },
@@ -300,6 +304,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "五話　腕を広げて",
+        "titleZh": "第五话　张开双臂",
         "resource": "event/story/story_020763",
         "sourceStatus": "verified"
       },
@@ -596,6 +604,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "七話　霧の中の一時",
+        "titleZh": "第七话　雾中片刻",
         "resource": "event/story/story_020765",
         "sourceStatus": "verified"
       },
@@ -857,6 +869,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "二話　真面目な子たち",
+        "titleZh": "第二话　认真的她们",
         "resource": "event/story/story_020760",
         "sourceStatus": "verified"
       },
@@ -1148,6 +1164,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "八話　花の世界の向こうから～トライアゲイン～（前編）",
+        "titleZh": "第八话　来自花界彼方～再度启程～（前篇）",
         "resource": "event/story/story_020766",
         "sourceStatus": "verified"
       },
@@ -1399,6 +1419,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "六話　いざ、霧の中へ",
+        "titleZh": "第六话　向雾中进发",
         "resource": "event/story/story_020764",
         "sourceStatus": "verified"
       },
@@ -1686,6 +1710,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "三話　風の音",
+        "titleZh": "第三话　风声",
         "resource": "event/story/story_020761",
         "sourceStatus": "verified"
       },
@@ -1951,6 +1979,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "八話　花の世界の向こうから～トライアゲイン～（後編）",
+        "titleZh": "第八话　来自花界彼方～再度启程～（后篇）",
         "resource": "event/story/story_020767",
         "sourceStatus": "verified"
       },
@@ -2193,6 +2225,10 @@
       "meta": {
         "dir": "story",
         "type": "collaboration",
+        "seriesTitleJa": "花の世界の向こうから～トライアゲイン～",
+        "seriesTitleZh": "来自花界彼方～再度启程～",
+        "titleJa": "四話　愉快な買い出し",
+        "titleZh": "第四话　愉快的采购",
         "resource": "event/story/story_020762",
         "sourceStatus": "verified"
       },

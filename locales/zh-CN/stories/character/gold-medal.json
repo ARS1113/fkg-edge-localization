@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 110831,
+        "characterId": 110832,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ゴールドメダルの経済談義",
+        "titleZh": "金牌万寿菊谈经济",
         "resource": "event/story/story_010486",
         "sourceStatus": "verified"
       },
@@ -205,6 +208,8 @@
         "type": "affection",
         "characterId": 110831,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_110831",
         "sourceStatus": "verified"
       },
@@ -581,6 +586,9 @@
         "type": "character-quest",
         "characterId": 110831,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "黄金の源流",
+        "titleZh": "黄金的源头",
         "resource": "event/story/story_010485",
         "sourceStatus": "verified"
       },
@@ -777,6 +785,9 @@
         "type": "character-quest",
         "characterId": 110831,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "値づけの極意",
+        "titleZh": "定价的诀窍",
         "resource": "event/story/story_010484",
         "sourceStatus": "verified"
       },
@@ -1035,6 +1046,8 @@
         "type": "new",
         "characterId": 110831,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110831",
         "sourceStatus": "verified"
       },
@@ -1061,6 +1074,8 @@
         "type": "affection",
         "characterId": 110831,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_110831",
         "sourceStatus": "verified"
       },

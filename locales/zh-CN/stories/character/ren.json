@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160065,
+        "characterId": 160066,
         "variant": "水着",
+        "questOrder": 3,
+        "titleJa": "レンなりの近づき方",
+        "titleZh": "莲拉近距离的方式",
         "resource": "event/story/story_011081",
         "sourceStatus": "verified"
       },
@@ -251,6 +254,8 @@
         "type": "new",
         "characterId": 160057002,
         "variant": "毛玉 THE ゴールデン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160057002",
         "sourceStatus": "verified"
       },
@@ -277,6 +282,8 @@
         "type": "affection",
         "characterId": 160057,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160057",
         "sourceStatus": "verified"
       },
@@ -689,6 +696,8 @@
         "type": "affection",
         "characterId": 160065,
         "variant": "水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160065",
         "sourceStatus": "verified"
       },
@@ -1003,8 +1012,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 160057,
+        "characterId": 160058,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "レンの間違いと学び",
+        "titleZh": "莲的错误与收获",
         "resource": "event/story/story_010549",
         "sourceStatus": "verified"
       },
@@ -1233,6 +1245,8 @@
         "type": "affection",
         "characterId": 160065,
         "variant": "水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_160065",
         "sourceStatus": "verified"
       },
@@ -1605,6 +1619,9 @@
         "type": "character-quest",
         "characterId": 160065,
         "variant": "水着",
+        "questOrder": 1,
+        "titleJa": "飛び込めなくて",
+        "titleZh": "不敢跳进去",
         "resource": "event/story/story_011079",
         "sourceStatus": "verified"
       },
@@ -1845,6 +1862,9 @@
         "type": "character-quest",
         "characterId": 160065,
         "variant": "水着",
+        "questOrder": 2,
+        "titleJa": "湖の世界花、海に挑戦",
+        "titleZh": "湖的世界花挑战大海",
         "resource": "event/story/story_011080",
         "sourceStatus": "verified"
       },
@@ -2079,6 +2099,8 @@
         "type": "new",
         "characterId": 160057001,
         "variant": "毛玉形態",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160057001",
         "sourceStatus": "verified"
       },
@@ -2105,6 +2127,8 @@
         "type": "new",
         "characterId": 160065,
         "variant": "水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160065",
         "sourceStatus": "verified"
       },
@@ -2131,6 +2155,8 @@
         "type": "affection",
         "characterId": 160057,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_160057",
         "sourceStatus": "verified"
       },
@@ -2543,6 +2569,9 @@
         "type": "character-quest",
         "characterId": 160057,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "人付き合いの第一歩？",
+        "titleZh": "迈出交往的第一步？",
         "resource": "event/story/story_010548",
         "sourceStatus": "verified"
       },
@@ -2759,6 +2788,9 @@
         "type": "character-quest",
         "characterId": 160057,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "お喋りできない世界花",
+        "titleZh": "不擅交谈的世界花",
         "resource": "event/story/story_010547",
         "sourceStatus": "verified"
       },
@@ -3003,6 +3035,8 @@
         "type": "new",
         "characterId": 160057,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_160057",
         "sourceStatus": "verified"
       },

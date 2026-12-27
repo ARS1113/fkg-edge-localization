@@ -14,6 +14,9 @@
         "type": "character-quest",
         "characterId": 142019,
         "variant": "新春",
+        "questOrder": 2,
+        "titleJa": "幸運も不運も、すぐそばに",
+        "titleZh": "幸运与不幸都近在身边",
         "resource": "event/story/story_011227",
         "sourceStatus": "verified"
       },
@@ -272,6 +275,8 @@
         "type": "new",
         "characterId": 142019,
         "variant": "新春",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142019",
         "sourceStatus": "verified"
       },
@@ -298,6 +303,8 @@
         "type": "new",
         "characterId": 142001,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142001",
         "sharedResources": [
           "event/new/new_142002"
@@ -328,6 +335,8 @@
         "type": "affection",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142007",
         "sourceStatus": "verified"
       },
@@ -724,8 +733,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142009,
+        "characterId": 142010,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "ネリネと不思議なトナカイ",
+        "titleZh": "娜丽花与神奇驯鹿",
         "resource": "event/story/story_005972",
         "sourceStatus": "verified"
       },
@@ -1072,6 +1084,8 @@
         "type": "new",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142007",
         "sharedResources": [
           "event/new/new_142008"
@@ -1102,6 +1116,8 @@
         "type": "affection",
         "characterId": 142009,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142009",
         "sourceStatus": "verified"
       },
@@ -1492,6 +1508,8 @@
         "type": "affection",
         "characterId": 142001,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142001",
         "sourceStatus": "verified"
       },
@@ -1798,8 +1816,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142007,
+        "characterId": 442007,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "憧れの人魚姫",
+        "titleZh": "憧憬的人鱼公主",
         "resource": "event/story/story_004020",
         "sourceStatus": "verified"
       },
@@ -2184,6 +2205,8 @@
         "type": "affection",
         "characterId": 142019,
         "variant": "新春",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142019",
         "sourceStatus": "verified"
       },
@@ -2528,6 +2551,8 @@
         "type": "affection-saku",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_142007_2",
         "sourceStatus": "verified"
       },
@@ -2930,6 +2955,9 @@
         "type": "character-quest",
         "characterId": 142009,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "会った子皆に、幸せを",
+        "titleZh": "愿幸福降临到每个遇见的孩子身上",
         "resource": "event/story/story_005970",
         "sourceStatus": "verified"
       },
@@ -3070,6 +3098,8 @@
         "type": "affection-saku",
         "characterId": 142009,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_142009_2",
         "sourceStatus": "verified"
       },
@@ -3430,6 +3460,9 @@
         "type": "character-quest",
         "characterId": 142019,
         "variant": "新春",
+        "questOrder": 1,
+        "titleJa": "振袖の人魚姫",
+        "titleZh": "身穿振袖的人鱼公主",
         "resource": "event/story/story_011226",
         "sourceStatus": "verified"
       },
@@ -3688,8 +3721,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142001,
+        "characterId": 442001,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "魔法の約束",
+        "titleZh": "魔法的约定",
         "resource": "event/story/story_001450",
         "sourceStatus": "verified"
       },
@@ -3932,6 +3968,9 @@
         "type": "character-quest",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "望遠鏡を覗くと？",
+        "titleZh": "往望远镜里一看？",
         "resource": "event/story/story_002615",
         "sourceStatus": "verified"
       },
@@ -4064,6 +4103,8 @@
         "type": "affection",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142007",
         "sourceStatus": "verified"
       },
@@ -4378,6 +4419,9 @@
         "type": "character-quest",
         "characterId": 142007,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "物語を想えば",
+        "titleZh": "想起那个故事",
         "resource": "event/story/story_002616",
         "sourceStatus": "verified"
       },
@@ -4506,6 +4550,8 @@
         "type": "affection-saku",
         "characterId": 142001,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_142001_2",
         "sourceStatus": "verified"
       },
@@ -4904,8 +4950,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142019,
+        "characterId": 142020,
         "variant": "新春",
+        "questOrder": 3,
+        "titleJa": "新年もネリネの笑顔と共に",
+        "titleZh": "新年也有娜丽花的笑容相伴",
         "resource": "event/story/story_011228",
         "sourceStatus": "verified"
       },
@@ -5160,8 +5209,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142001,
+        "characterId": 142002,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "泣き虫ネリネの泳ぐ世界",
+        "titleZh": "爱哭的娜丽花畅游的世界",
         "resource": "event/story/story_000065",
         "sourceStatus": "verified"
       },
@@ -5406,8 +5458,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142007,
+        "characterId": 142008,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "ネリネが望遠鏡で見たもの",
+        "titleZh": "娜丽花在望远镜里看到的事物",
         "resource": "event/story/story_002617",
         "sourceStatus": "verified"
       },
@@ -5616,6 +5671,8 @@
         "type": "new",
         "characterId": 142009,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142009",
         "sharedResources": [
           "event/new/new_142010",
@@ -5648,6 +5705,8 @@
         "type": "affection",
         "characterId": 142019,
         "variant": "新春",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142019",
         "sourceStatus": "verified"
       },
@@ -6002,6 +6061,9 @@
         "type": "character-quest",
         "characterId": 142001,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "人魚姫に　私はなる",
+        "titleZh": "我要成为人鱼公主",
         "resource": "event/story/story_000064",
         "sourceStatus": "verified"
       },
@@ -6232,6 +6294,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000104",
         "sourceStatus": "verified"
       },
@@ -6270,6 +6334,9 @@
         "type": "character-quest",
         "characterId": 142009,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "見つけた迷子",
+        "titleZh": "发现走失的孩子",
         "resource": "event/story/story_005971",
         "sourceStatus": "verified"
       },
@@ -6434,8 +6501,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142009,
+        "characterId": 442009,
         "variant": "クリスマス",
+        "questOrder": 4,
+        "titleJa": "夜を泳ぐ泣き虫サンタ",
+        "titleZh": "畅游夜色的爱哭圣诞老人",
         "resource": "event/story/story_007571",
         "sourceStatus": "verified"
       },
@@ -6850,6 +6920,8 @@
         "type": "affection",
         "characterId": 142009,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142009",
         "sourceStatus": "verified"
       },
@@ -7156,6 +7228,8 @@
         "type": "affection",
         "characterId": 142001,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142001",
         "sourceStatus": "verified"
       },
@@ -7552,6 +7626,9 @@
         "type": "character-quest",
         "characterId": 142001,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "戦わなければ",
+        "titleZh": "必须战斗",
         "resource": "event/story/story_000063",
         "sourceStatus": "verified"
       },

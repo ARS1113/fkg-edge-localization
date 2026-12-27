@@ -13,8 +13,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112813,
+        "characterId": 412813,
         "variant": "水着",
+        "questOrder": 4,
+        "titleJa": "水の形",
+        "titleZh": "水之形",
         "resource": "event/story/story_004164",
         "sourceStatus": "verified"
       },
@@ -335,6 +338,9 @@
         "type": "character-quest",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "questOrder": 1,
+        "titleJa": "愛され慣れているのも考えもの",
+        "titleZh": "习惯被爱也有烦恼",
         "resource": "event/story/story_010061",
         "sourceStatus": "verified"
       },
@@ -495,6 +501,9 @@
         "type": "character-quest",
         "characterId": 112807,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "カゴの中のヘビ",
+        "titleZh": "笼中之蛇",
         "resource": "event/story/story_000232",
         "sourceStatus": "verified"
       },
@@ -767,8 +776,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112807,
+        "characterId": 412807,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "扉",
+        "titleZh": "门",
         "resource": "event/story/story_002247",
         "sourceStatus": "verified"
       },
@@ -1143,6 +1155,8 @@
         "type": "affection",
         "characterId": 112849,
         "variant": "ファッションショー",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112849",
         "sourceStatus": "verified"
       },
@@ -1519,8 +1533,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112843,
+        "characterId": 112844,
         "variant": "生命樹の祝福",
+        "questOrder": 3,
+        "titleJa": "憧れのカトレア",
+        "titleZh": "令人憧憬的卡特兰",
         "resource": "event/story/story_010063",
         "sourceStatus": "verified"
       },
@@ -1677,8 +1694,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112831,
+        "characterId": 112832,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "カトレアにできた友だち",
+        "titleZh": "卡特兰交到的朋友",
         "resource": "event/story/story_008728",
         "sourceStatus": "verified"
       },
@@ -1882,6 +1902,13 @@
     "19399bdce2ad7d0ebc091f01418965d3": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112808,
+        "variant": "",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002452",
         "sharedResources": [
           "event/story/story_008741"
@@ -1957,6 +1984,13 @@
     "1c1cce425bf7882ce23193c3f86b88a3": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112850,
+        "variant": "ファッションショー",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090107",
         "sourceStatus": "verified"
       },
@@ -2028,6 +2062,13 @@
     "201b651a8132073e838295a231a78987": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112814,
+        "variant": "水着",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002453",
         "sourceStatus": "verified"
       },
@@ -2102,6 +2143,8 @@
         "type": "new",
         "characterId": 112807,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112807",
         "sharedResources": [
           "event/new/new_112808"
@@ -2132,6 +2175,9 @@
         "type": "character-quest",
         "characterId": 112807000,
         "variant": "幼少期",
+        "questOrder": 99,
+        "titleJa": "存在しない確かな一日",
+        "titleZh": "并不存在却真实的一天",
         "resource": "event/story/story_002808",
         "sharedResources": [
           "event/story/story_002940"
@@ -2479,6 +2525,8 @@
         "type": "affection",
         "characterId": 112845,
         "variant": "成熟した魅力の花嫁",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112845",
         "sourceStatus": "verified"
       },
@@ -2847,6 +2895,9 @@
         "type": "character-quest",
         "characterId": 112849,
         "variant": "ファッションショー",
+        "questOrder": 2,
+        "titleJa": "ウォーキング練習スタート",
+        "titleZh": "开始练习走台步",
         "resource": "event/story/story_010691",
         "sourceStatus": "verified"
       },
@@ -3011,6 +3062,8 @@
         "type": "affection-saku",
         "characterId": 112835,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112835_2",
         "sourceStatus": "verified"
       },
@@ -3435,6 +3488,9 @@
         "type": "character-quest",
         "characterId": 112835,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "開催宣言",
+        "titleZh": "宣布开幕",
         "resource": "event/story/story_008842",
         "sourceStatus": "verified"
       },
@@ -3699,6 +3755,9 @@
         "type": "character-quest",
         "characterId": 112849,
         "variant": "ファッションショー",
+        "questOrder": 1,
+        "titleJa": "突然のモデル依頼",
+        "titleZh": "突如其来的模特邀约",
         "resource": "event/story/story_010690",
         "sourceStatus": "verified"
       },
@@ -3879,6 +3938,9 @@
         "type": "character-quest",
         "characterId": 112835,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "信頼される団長",
+        "titleZh": "深受信赖的团长",
         "resource": "event/story/story_008843",
         "sourceStatus": "verified"
       },
@@ -4105,6 +4167,8 @@
         "type": "affection",
         "characterId": 112845,
         "variant": "成熟した魅力の花嫁",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112845",
         "sourceStatus": "verified"
       },
@@ -4473,6 +4537,8 @@
         "type": "affection",
         "characterId": 112807,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112807",
         "sourceStatus": "verified"
       },
@@ -4737,6 +4803,9 @@
         "type": "character-quest",
         "characterId": 112845,
         "variant": "成熟した魅力の花嫁",
+        "questOrder": 1,
+        "titleJa": "ウェディング貸し切り！？",
+        "titleZh": "包场办婚礼！？",
         "resource": "event/story/story_010459",
         "sourceStatus": "verified"
       },
@@ -4933,6 +5002,8 @@
         "type": "affection",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112817",
         "sourceStatus": "verified"
       },
@@ -5257,8 +5328,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112845,
+        "characterId": 112846,
         "variant": "成熟した魅力の花嫁",
+        "questOrder": 3,
+        "titleJa": "カトレアに誓う",
+        "titleZh": "向卡特兰起誓",
         "resource": "event/story/story_010461",
         "sourceStatus": "verified"
       },
@@ -5497,6 +5571,8 @@
         "type": "affection",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112843",
         "sourceStatus": "verified"
       },
@@ -5900,6 +5976,13 @@
     "41dfbd9f348d9a916a49369d3be3b9c7": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112836,
+        "variant": "クリスマス",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_008849",
         "sourceStatus": "verified"
       },
@@ -5972,8 +6055,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112835,
+        "characterId": 412835,
         "variant": "クリスマス",
+        "questOrder": 4,
+        "titleJa": "触れなくても交わせる心",
+        "titleZh": "无需触碰也能相通的心",
         "resource": "event/story/story_010265",
         "sourceStatus": "verified"
       },
@@ -6406,6 +6492,8 @@
         "type": "new",
         "characterId": 112849,
         "variant": "ファッションショー",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112849",
         "sourceStatus": "verified"
       },
@@ -6432,6 +6520,9 @@
         "type": "character-quest",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "questOrder": 2,
+        "titleJa": "秘密の扉",
+        "titleZh": "秘密之门",
         "resource": "event/story/story_002925",
         "sourceStatus": "verified"
       },
@@ -6628,6 +6719,9 @@
         "type": "character-quest",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "お嬢様の意外な趣味",
+        "titleZh": "大小姐意想不到的爱好",
         "resource": "event/story/story_008727",
         "sourceStatus": "verified"
       },
@@ -6871,6 +6965,13 @@
     "538bd95cf9ee9a96e154c500aaaaec8e": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112844,
+        "variant": "生命樹の祝福",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090014",
         "sourceStatus": "verified"
       },
@@ -6943,6 +7044,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000066",
         "sourceStatus": "verified"
       },
@@ -6981,6 +7084,8 @@
         "type": "affection-saku",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112843_2",
         "sourceStatus": "verified"
       },
@@ -7367,6 +7472,8 @@
         "type": "new",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112843",
         "sourceStatus": "verified"
       },
@@ -7393,6 +7500,8 @@
         "type": "new",
         "characterId": 112807000,
         "variant": "幼少期",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112807000",
         "sourceStatus": "verified"
       },
@@ -7419,6 +7528,9 @@
         "type": "character-quest",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "早朝のアクシデント",
+        "titleZh": "清晨的意外",
         "resource": "event/story/story_008726",
         "sourceStatus": "verified"
       },
@@ -7631,6 +7743,8 @@
         "type": "affection",
         "characterId": 112849,
         "variant": "ファッションショー",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112849",
         "sourceStatus": "verified"
       },
@@ -8041,8 +8155,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112817,
+        "characterId": 412817,
         "variant": "光華の姫君",
+        "questOrder": 4,
+        "titleJa": "あなたに感謝を込めて",
+        "titleZh": "怀着对你的谢意",
         "resource": "event/story/story_004498",
         "sourceStatus": "verified"
       },
@@ -8360,6 +8477,13 @@
     "6d51e18c3a9decbfe8ab7e42c5bc08b8": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112846,
+        "variant": "成熟した魅力の花嫁",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_090062",
         "sourceStatus": "verified"
       },
@@ -8432,8 +8556,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112817,
+        "characterId": 112818,
         "variant": "光華の姫君",
+        "questOrder": 3,
+        "titleJa": "カトレアが見つけたもの",
+        "titleZh": "卡特兰找到的东西",
         "resource": "event/story/story_002926",
         "sourceStatus": "verified"
       },
@@ -8666,6 +8793,9 @@
         "type": "character-quest",
         "characterId": 112813,
         "variant": "水着",
+        "questOrder": 1,
+        "titleJa": "プライベートビーチ",
+        "titleZh": "私人海滩",
         "resource": "event/story/story_001409",
         "sourceStatus": "verified"
       },
@@ -8933,6 +9063,9 @@
         "type": "character-quest",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "questOrder": 2,
+        "titleJa": "主役に相応しい恰好で",
+        "titleZh": "换上配得上主角的装扮",
         "resource": "event/story/story_010062",
         "sourceStatus": "verified"
       },
@@ -9133,6 +9266,8 @@
         "type": "affection",
         "characterId": 112813,
         "variant": "水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112813",
         "sourceStatus": "verified"
       },
@@ -9451,8 +9586,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112813,
+        "characterId": 112814,
         "variant": "水着",
+        "questOrder": 3,
+        "titleJa": "二人の海で、カトレアと約束を",
+        "titleZh": "在两人的海边与卡特兰约定",
         "resource": "event/story/story_001411",
         "sourceStatus": "verified"
       },
@@ -9651,6 +9789,8 @@
         "type": "affection",
         "characterId": 112813,
         "variant": "水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112813",
         "sourceStatus": "verified"
       },
@@ -9982,6 +10122,13 @@
     "86c6393f4fb2d893ec6ea49c53a7127d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112850,
+        "variant": "ファッションショー",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090108",
         "sourceStatus": "verified"
       },
@@ -10056,6 +10203,9 @@
         "type": "character-quest",
         "characterId": 112845,
         "variant": "成熟した魅力の花嫁",
+        "questOrder": 2,
+        "titleJa": "大きさこそ愛情？",
+        "titleZh": "越大就越有爱？",
         "resource": "event/story/story_010460",
         "sourceStatus": "verified"
       },
@@ -10294,8 +10444,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112835,
+        "characterId": 112836,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "カトレアの贈り物",
+        "titleZh": "卡特兰的礼物",
         "resource": "event/story/story_008844",
         "sourceStatus": "verified"
       },
@@ -10604,6 +10757,8 @@
         "type": "new",
         "characterId": 112835,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112835",
         "sourceStatus": "verified"
       },
@@ -10630,6 +10785,8 @@
         "type": "new",
         "characterId": 112807001,
         "variant": "忍者",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112807001",
         "sourceStatus": "verified"
       },
@@ -10656,6 +10813,8 @@
         "type": "affection",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112831",
         "sourceStatus": "verified"
       },
@@ -10962,6 +11121,8 @@
         "type": "affection",
         "characterId": 112835,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112835",
         "sourceStatus": "verified"
       },
@@ -11297,6 +11458,13 @@
     "a19175bbe2cea753389c9a5a6cd8e147": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112846,
+        "variant": "成熟した魅力の花嫁",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090063",
         "sourceStatus": "verified"
       },
@@ -11368,6 +11536,13 @@
     "a9e074c4c37fbd6da7341c7f73cf4f39": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112808,
+        "variant": "",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006957",
         "sharedResources": [
           "event/story/story_008742"
@@ -11443,6 +11618,13 @@
     "abf4c93e54460e96e4320005f1f1426f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112818,
+        "variant": "光華の姫君",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006959",
         "sourceStatus": "verified"
       },
@@ -11517,6 +11699,8 @@
         "type": "affection-saku",
         "characterId": 112813,
         "variant": "水着",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112813_2",
         "sourceStatus": "verified"
       },
@@ -11837,6 +12021,8 @@
         "type": "affection-saku",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112831_2",
         "sourceStatus": "verified"
       },
@@ -12158,6 +12344,13 @@
     "adb88ac2ebc3eabf33a93667319b3619": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112818,
+        "variant": "光華の姫君",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002937",
         "sourceStatus": "verified"
       },
@@ -12229,6 +12422,13 @@
     "af5ab7516d2bae56f2aa157fdf5b222a": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112814,
+        "variant": "水着",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_006958",
         "sourceStatus": "verified"
       },
@@ -12300,6 +12500,13 @@
     "b2aed9c7056708f60ed68c9f83a119d3": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112836,
+        "variant": "クリスマス",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_008848",
         "sourceStatus": "verified"
       },
@@ -12374,6 +12581,9 @@
         "type": "character-quest",
         "characterId": 112807000,
         "variant": "幼少期",
+        "questOrder": 99,
+        "titleJa": "存在しない確かな一日",
+        "titleZh": "并不存在却真实的一天",
         "resource": "event/story/story_002807",
         "sharedResources": [
           "event/story/story_008761",
@@ -12729,6 +12939,8 @@
         "type": "new",
         "characterId": 112845,
         "variant": "成熟した魅力の花嫁",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112845",
         "sourceStatus": "verified"
       },
@@ -12755,6 +12967,8 @@
         "type": "affection",
         "characterId": 112843,
         "variant": "生命樹の祝福",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112843",
         "sourceStatus": "verified"
       },
@@ -13147,6 +13361,8 @@
         "type": "affection",
         "characterId": 112807,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112807",
         "sourceStatus": "verified"
       },
@@ -13517,8 +13733,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112807,
+        "characterId": 112808,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "カトレアと閉ざされた扉",
+        "titleZh": "卡特兰与紧闭的门",
         "resource": "event/story/story_000233",
         "sourceStatus": "verified"
       },
@@ -13769,8 +13988,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112843,
+        "characterId": 412843,
         "variant": "生命樹の祝福",
+        "questOrder": 4,
+        "titleJa": "愛された者に愛されて",
+        "titleZh": "被受人爱戴的她所爱",
         "resource": "event/story/story_011089",
         "sourceStatus": "verified"
       },
@@ -14317,6 +14539,9 @@
         "type": "character-quest",
         "characterId": 112813,
         "variant": "水着",
+        "questOrder": 2,
+        "titleJa": "浜辺の妖精",
+        "titleZh": "海滨妖精",
         "resource": "event/story/story_001410",
         "sourceStatus": "verified"
       },
@@ -14523,6 +14748,8 @@
         "type": "affection-saku",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112817_2",
         "sourceStatus": "verified"
       },
@@ -14929,6 +15156,8 @@
         "type": "new",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112831",
         "sourceStatus": "verified"
       },
@@ -14955,6 +15184,8 @@
         "type": "affection-saku",
         "characterId": 112807,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112807_2",
         "sourceStatus": "verified"
       },
@@ -15249,8 +15480,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112831,
+        "characterId": 412831,
         "variant": "パラレル学園",
+        "questOrder": 4,
+        "titleJa": "恋愛小説はノンフィクション？",
+        "titleZh": "爱情小说纪实？",
         "resource": "event/story/story_010185",
         "sourceStatus": "verified"
       },
@@ -15837,6 +16071,8 @@
         "type": "affection",
         "characterId": 112835,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112835",
         "sourceStatus": "verified"
       },
@@ -16292,6 +16528,13 @@
     "e7f6fba5acaee9bb8bdad6751bfa54f0": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112844,
+        "variant": "生命樹の祝福",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090015",
         "sourceStatus": "verified"
       },
@@ -16366,6 +16609,9 @@
         "type": "character-quest",
         "characterId": 112807,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "魔性の封棺",
+        "titleZh": "魔性的封棺",
         "resource": "event/story/story_000231",
         "sourceStatus": "verified"
       },
@@ -16624,8 +16870,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112849,
+        "characterId": 112850,
         "variant": "ファッションショー",
+        "questOrder": 3,
+        "titleJa": "カトレアのためのランウェイ",
+        "titleZh": "为卡特兰而设的T台",
         "resource": "event/story/story_010692",
         "sourceStatus": "verified"
       },
@@ -16842,6 +17091,8 @@
         "type": "new",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112817",
         "sharedResources": [
           "event/new/new_112818"
@@ -16872,6 +17123,8 @@
         "type": "affection",
         "characterId": 112831,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112831",
         "sourceStatus": "verified"
       },
@@ -17298,6 +17551,8 @@
         "type": "affection",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112817",
         "sourceStatus": "verified"
       },
@@ -17700,6 +17955,8 @@
         "type": "new",
         "characterId": 112813,
         "variant": "水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112813",
         "sharedResources": [
           "event/new/new_112814"
@@ -17730,6 +17987,9 @@
         "type": "character-quest",
         "characterId": 112817,
         "variant": "光華の姫君",
+        "questOrder": 1,
+        "titleJa": "サプライズ",
+        "titleZh": "惊喜",
         "resource": "event/story/story_002924",
         "sourceStatus": "verified"
       },

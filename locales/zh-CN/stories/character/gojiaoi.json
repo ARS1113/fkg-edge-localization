@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150029,
+        "characterId": 150030,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ゴジアオイは運もない！",
+        "titleZh": "午时葵连运气也没有！",
         "resource": "event/story/story_010364",
         "sourceStatus": "verified"
       },
@@ -275,6 +278,9 @@
         "type": "character-quest",
         "characterId": 150047,
         "variant": "夏の思い出",
+        "questOrder": 2,
+        "titleJa": "せっかく稼いだのに！",
+        "titleZh": "明明好不容易才赚到的！",
         "resource": "event/story/story_010798",
         "sourceStatus": "verified"
       },
@@ -487,6 +493,8 @@
         "type": "affection",
         "characterId": 150029,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150029",
         "sourceStatus": "verified"
       },
@@ -919,8 +927,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 150047,
+        "characterId": 150048,
         "variant": "夏の思い出",
+        "questOrder": 3,
+        "titleJa": "ゴジアオイは楽しみたいのに！",
+        "titleZh": "午时葵也想好好玩一场！",
         "resource": "event/story/story_010799",
         "sourceStatus": "verified"
       },
@@ -1197,6 +1208,9 @@
         "type": "character-quest",
         "characterId": 150029,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "仕事がヤバい！",
+        "titleZh": "工作要完了！",
         "resource": "event/story/story_010363",
         "sourceStatus": "verified"
       },
@@ -1413,6 +1427,8 @@
         "type": "affection",
         "characterId": 150029,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150029",
         "sourceStatus": "verified"
       },
@@ -1791,6 +1807,8 @@
         "type": "new",
         "characterId": 150029,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150029",
         "sourceStatus": "verified"
       },
@@ -1817,6 +1835,8 @@
         "type": "affection",
         "characterId": 150047,
         "variant": "夏の思い出",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_150047",
         "sourceStatus": "verified"
       },
@@ -2229,6 +2249,9 @@
         "type": "character-quest",
         "characterId": 150047,
         "variant": "夏の思い出",
+        "questOrder": 1,
+        "titleJa": "祭りに来たのに！",
+        "titleZh": "明明是来逛祭典的！",
         "resource": "event/story/story_010797",
         "sourceStatus": "verified"
       },
@@ -2453,6 +2476,9 @@
         "type": "character-quest",
         "characterId": 150029,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "お金がない！",
+        "titleZh": "没钱了！",
         "resource": "event/story/story_010362",
         "sourceStatus": "verified"
       },
@@ -2693,6 +2719,8 @@
         "type": "affection",
         "characterId": 150047,
         "variant": "夏の思い出",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_150047",
         "sourceStatus": "verified"
       },
@@ -3087,6 +3115,8 @@
         "type": "new",
         "characterId": 150047,
         "variant": "夏の思い出",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_150047",
         "sourceStatus": "verified"
       },

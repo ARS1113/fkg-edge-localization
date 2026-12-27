@@ -14,6 +14,8 @@
         "type": "affection",
         "characterId": 112901,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112901",
         "sourceStatus": "verified"
       },
@@ -351,6 +353,9 @@
         "type": "character-quest",
         "characterId": 112901,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "わたしの騎士道",
+        "titleZh": "我的骑士道",
         "resource": "event/story/story_001561",
         "sourceStatus": "verified"
       },
@@ -546,6 +551,13 @@
     "2a60e01b1d9344a5c7cb9b0748c20b68": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112902,
+        "variant": "",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003921",
         "sourceStatus": "verified"
       },
@@ -617,6 +629,13 @@
     "2bebd1c15c3513e21199be275d6cb2a4": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112912,
+        "variant": "ジューンブライド",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_009216",
         "sourceStatus": "verified"
       },
@@ -689,6 +708,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000168",
         "sourceStatus": "verified"
       },
@@ -727,6 +748,8 @@
         "type": "affection",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112911",
         "sourceStatus": "verified"
       },
@@ -1123,6 +1146,8 @@
         "type": "new",
         "characterId": 112901,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112901",
         "sharedResources": [
           "event/new/new_112902"
@@ -1150,6 +1175,13 @@
     "434fd5e5627979971271bb892c834912": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112908,
+        "variant": "天つ花の令嬢",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_004388",
         "sourceStatus": "verified"
       },
@@ -1224,6 +1256,9 @@
         "type": "character-quest",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "questOrder": 1,
+        "titleJa": "嬉しさと、戸惑いと",
+        "titleZh": "欢喜与困惑",
         "resource": "event/story/story_004374",
         "sourceStatus": "verified"
       },
@@ -1422,6 +1457,8 @@
         "type": "new",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112907",
         "sharedResources": [
           "event/new/new_112908"
@@ -1452,6 +1489,8 @@
         "type": "affection-saku",
         "characterId": 112901,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112901_2",
         "sourceStatus": "verified"
       },
@@ -1918,8 +1957,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112907,
+        "characterId": 412907,
         "variant": "天つ花の令嬢",
+        "questOrder": 4,
+        "titleJa": "あなたに、伝えたいこと",
+        "titleZh": "有些话，想告诉你",
         "resource": "event/story/story_006700",
         "sourceStatus": "verified"
       },
@@ -2188,6 +2230,8 @@
         "type": "new",
         "characterId": 112901000,
         "variant": "団長を落とす服(専用)",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112901000",
         "sourceStatus": "verified"
       },
@@ -2212,8 +2256,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112911,
+        "characterId": 112912,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "トリカブトの結婚観",
+        "titleZh": "乌头的婚姻观",
         "resource": "event/story/story_009205",
         "sourceStatus": "verified"
       },
@@ -2458,6 +2505,8 @@
         "type": "affection",
         "characterId": 112901,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112901",
         "sourceStatus": "verified"
       },
@@ -2960,8 +3009,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112901,
+        "characterId": 112902,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "トリカブトが決めたこと",
+        "titleZh": "乌头的决定",
         "resource": "event/story/story_001562",
         "sourceStatus": "verified"
       },
@@ -3102,6 +3154,9 @@
         "type": "character-quest",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "夫婦のかたちは色々で……",
+        "titleZh": "夫妻有各种各样的相处方式……",
         "resource": "event/story/story_009204",
         "sourceStatus": "verified"
       },
@@ -3380,8 +3435,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112901,
+        "characterId": 412901,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "およめさんごっこ",
+        "titleZh": "扮新娘游戏",
         "resource": "event/story/story_004022",
         "sourceStatus": "verified"
       },
@@ -3768,6 +3826,8 @@
         "type": "affection-saku",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112907_2",
         "sourceStatus": "verified"
       },
@@ -4180,8 +4240,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112911,
+        "characterId": 412911,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "憂いと、儚さと、救いと",
+        "titleZh": "忧愁、脆弱与救赎",
         "resource": "event/story/story_010440",
         "sourceStatus": "verified"
       },
@@ -4700,6 +4763,8 @@
         "type": "affection",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112907",
         "sourceStatus": "verified"
       },
@@ -5054,6 +5119,9 @@
         "type": "character-quest",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "questOrder": 2,
+        "titleJa": "輝かしい才能",
+        "titleZh": "耀眼的才华",
         "resource": "event/story/story_004375",
         "sourceStatus": "verified"
       },
@@ -5276,8 +5344,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 112907,
+        "characterId": 112908,
         "variant": "天つ花の令嬢",
+        "questOrder": 3,
+        "titleJa": "トリカブトが生きる世界",
+        "titleZh": "乌头生活的世界",
         "resource": "event/story/story_004376",
         "sourceStatus": "verified"
       },
@@ -5521,6 +5592,13 @@
     "d3ad1ffcbeb68129970222d4114f1a94": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112902,
+        "variant": "",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_002460",
         "sourceStatus": "verified"
       },
@@ -5590,6 +5668,8 @@
         "type": "affection",
         "characterId": 112907,
         "variant": "天つ花の令嬢",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_112907",
         "sourceStatus": "verified"
       },
@@ -6028,6 +6108,8 @@
         "type": "new",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_112911",
         "sourceStatus": "verified"
       },
@@ -6051,6 +6133,13 @@
     "d7394e40f007aab40288f4a1c6f432c4": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112908,
+        "variant": "天つ花の令嬢",
+        "questOrder": 5,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_004387",
         "sourceStatus": "verified"
       },
@@ -6117,6 +6206,13 @@
     "db807e41e4da4cbb579e41305ea707eb": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 112912,
+        "variant": "ジューンブライド",
+        "questOrder": 6,
+        "questTypeId": 1,
+        "titleJa": "光華祭の贈り物",
+        "titleZh": "光华祭的礼物",
         "resource": "event/story/story_009215",
         "sourceStatus": "verified"
       },
@@ -6186,6 +6282,9 @@
         "type": "character-quest",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "ふるさとからの手紙",
+        "titleZh": "故乡来信",
         "resource": "event/story/story_009203",
         "sourceStatus": "verified"
       },
@@ -6364,6 +6463,9 @@
         "type": "character-quest",
         "characterId": 112901,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "飲み込んだ言葉",
+        "titleZh": "咽回去的话",
         "resource": "event/story/story_001560",
         "sourceStatus": "verified"
       },
@@ -6498,6 +6600,8 @@
         "type": "affection-saku",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_112911_2",
         "sourceStatus": "verified"
       },
@@ -6910,6 +7014,9 @@
         "type": "character-quest",
         "characterId": 112901000,
         "variant": "団長を落とす服(専用)",
+        "questOrder": 99,
+        "titleJa": "毛糸が織りなすフレンドシップ",
+        "titleZh": "毛线织成的友谊",
         "resource": "event/story/story_004465",
         "sharedResources": [
           "event/story/story_004466",
@@ -7210,6 +7317,8 @@
         "type": "affection",
         "characterId": 112911,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_112911",
         "sourceStatus": "verified"
       },

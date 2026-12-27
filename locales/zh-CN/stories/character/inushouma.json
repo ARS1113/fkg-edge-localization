@@ -13,6 +13,9 @@
         "type": "character-quest",
         "characterId": 142909,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "長い耳をくしゃくしゃと",
+        "titleZh": "揉揉长耳朵",
         "resource": "event/story/story_010705",
         "sourceStatus": "verified"
       },
@@ -205,8 +208,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142913,
+        "characterId": 142914,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "イヌショウマの胸の内",
+        "titleZh": "犬升麻的心里话",
         "resource": "event/story/story_011061",
         "sourceStatus": "verified"
       },
@@ -449,6 +455,8 @@
         "type": "new",
         "characterId": 142913,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142913",
         "sourceStatus": "verified"
       },
@@ -475,6 +483,8 @@
         "type": "affection",
         "characterId": 142909,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142909",
         "sourceStatus": "verified"
       },
@@ -867,6 +877,9 @@
         "type": "character-quest",
         "characterId": 142913,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "対価と決意",
+        "titleZh": "代价与决心",
         "resource": "event/story/story_011060",
         "sourceStatus": "verified"
       },
@@ -1073,6 +1086,8 @@
         "type": "affection",
         "characterId": 142913,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_142913",
         "sourceStatus": "verified"
       },
@@ -1437,8 +1452,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 142909,
+        "characterId": 142910,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "イヌショウマの一歩",
+        "titleZh": "犬升麻迈出的一步",
         "resource": "event/story/story_010707",
         "sourceStatus": "verified"
       },
@@ -1671,6 +1689,9 @@
         "type": "character-quest",
         "characterId": 142913,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "ご褒美は艶姿",
+        "titleZh": "以盛装之姿作奖赏",
         "resource": "event/story/story_011059",
         "sourceStatus": "verified"
       },
@@ -1853,6 +1874,8 @@
         "type": "affection",
         "characterId": 142913,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142913",
         "sourceStatus": "verified"
       },
@@ -2161,6 +2184,8 @@
         "type": "new",
         "characterId": 142909,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_142909",
         "sourceStatus": "verified"
       },
@@ -2187,6 +2212,9 @@
         "type": "character-quest",
         "characterId": 142909,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "自然の音に耳を澄まして",
+        "titleZh": "侧耳倾听自然之声",
         "resource": "event/story/story_010706",
         "sourceStatus": "verified"
       },
@@ -2427,6 +2455,8 @@
         "type": "affection",
         "characterId": 142909,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_142909",
         "sourceStatus": "verified"
       },

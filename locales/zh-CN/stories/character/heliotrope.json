@@ -13,6 +13,8 @@
         "type": "affection",
         "characterId": 145101,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_145101",
         "sourceStatus": "verified"
       },
@@ -333,6 +335,8 @@
         "type": "affection",
         "characterId": 145101,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_145101",
         "sourceStatus": "verified"
       },
@@ -651,6 +655,8 @@
         "type": "affection",
         "characterId": 145107,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_145107",
         "sourceStatus": "verified"
       },
@@ -977,6 +983,8 @@
         "type": "affection",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_145105",
         "sourceStatus": "verified"
       },
@@ -1367,8 +1375,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145101,
+        "characterId": 145102,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "これからのヘリオトロープ",
+        "titleZh": "今后的天芥菜",
         "resource": "event/story/story_000727",
         "sourceStatus": "verified"
       },
@@ -1583,6 +1594,8 @@
         "type": "new",
         "characterId": 145103,
         "variant": "浴衣",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_145103",
         "sharedResources": [
           "event/new/new_145104"
@@ -1613,6 +1626,8 @@
         "type": "affection",
         "characterId": 145107,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_145107",
         "sourceStatus": "verified"
       },
@@ -1985,8 +2000,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145105,
+        "characterId": 445105,
         "variant": "ハロウィン",
+        "questOrder": 4,
+        "titleJa": "ダンナさまのためなら",
+        "titleZh": "只要是为了主人大人",
         "resource": "event/story/story_010633",
         "sourceStatus": "verified"
       },
@@ -2375,6 +2393,8 @@
         "type": "affection-saku",
         "characterId": 145101,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_145101_2",
         "sourceStatus": "verified"
       },
@@ -2715,6 +2735,8 @@
         "type": "affection-saku",
         "characterId": 145103,
         "variant": "浴衣",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_145103_2",
         "sourceStatus": "verified"
       },
@@ -3043,6 +3065,9 @@
         "type": "character-quest",
         "characterId": 145101,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "日常が迷宮",
+        "titleZh": "日常即迷宫",
         "resource": "event/story/story_000726",
         "sourceStatus": "verified"
       },
@@ -3247,6 +3272,8 @@
         "type": "new",
         "characterId": 145101,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_145101",
         "sharedResources": [
           "event/new/new_145102"
@@ -3277,6 +3304,8 @@
         "type": "new",
         "characterId": 145107,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_145107",
         "sourceStatus": "verified"
       },
@@ -3303,6 +3332,8 @@
         "type": "affection",
         "characterId": 145103,
         "variant": "浴衣",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_145103",
         "sourceStatus": "verified"
       },
@@ -3665,8 +3696,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145107,
+        "characterId": 145108,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "ヘリオトロープは迷わない",
+        "titleZh": "天芥菜不会迷路",
         "resource": "event/story/story_010612",
         "sourceStatus": "verified"
       },
@@ -3899,6 +3933,9 @@
         "type": "character-quest",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "questOrder": 2,
+        "titleJa": "手作りお菓子でお出迎え",
+        "titleZh": "用亲手做的点心迎接您",
         "resource": "event/story/story_010049",
         "sourceStatus": "verified"
       },
@@ -4125,6 +4162,9 @@
         "type": "character-quest",
         "characterId": 145103,
         "variant": "浴衣",
+        "questOrder": 1,
+        "titleJa": "夏祭りへ",
+        "titleZh": "去夏日祭典",
         "resource": "event/story/story_002813",
         "sourceStatus": "verified"
       },
@@ -4307,6 +4347,8 @@
         "type": "affection-saku",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_145105_2",
         "sourceStatus": "verified"
       },
@@ -4577,8 +4619,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145105,
+        "characterId": 145106,
         "variant": "ハロウィン",
+        "questOrder": 3,
+        "titleJa": "ヘリオトロープのハロウィン",
+        "titleZh": "天芥菜的万圣节",
         "resource": "event/story/story_010050",
         "sourceStatus": "verified"
       },
@@ -4849,8 +4894,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145103,
+        "characterId": 145104,
         "variant": "浴衣",
+        "questOrder": 3,
+        "titleJa": "ヘリオトロープと流れ星",
+        "titleZh": "天芥菜与流星",
         "resource": "event/story/story_002815",
         "sourceStatus": "verified"
       },
@@ -5065,6 +5113,8 @@
         "type": "affection",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_145105",
         "sourceStatus": "verified"
       },
@@ -5319,6 +5369,9 @@
         "type": "character-quest",
         "characterId": 145103,
         "variant": "浴衣",
+        "questOrder": 2,
+        "titleJa": "舞い込んだ仕事",
+        "titleZh": "忽然找上门的差事",
         "resource": "event/story/story_002814",
         "sourceStatus": "verified"
       },
@@ -5439,6 +5492,9 @@
         "type": "character-quest",
         "characterId": 145107,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "昼食は陽射しの下で",
+        "titleZh": "在阳光下吃午饭",
         "resource": "event/story/story_010611",
         "sourceStatus": "verified"
       },
@@ -5645,6 +5701,8 @@
         "type": "new",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_145105",
         "sourceStatus": "verified"
       },
@@ -5669,8 +5727,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145101,
+        "characterId": 445101,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "ご命令をダンナさま",
+        "titleZh": "主人大人，请您吩咐",
         "resource": "event/story/story_001725",
         "sourceStatus": "verified"
       },
@@ -5887,6 +5948,9 @@
         "type": "character-quest",
         "characterId": 145107,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "方向音痴",
+        "titleZh": "路痴",
         "resource": "event/story/story_010610",
         "sourceStatus": "verified"
       },
@@ -6111,6 +6175,9 @@
         "type": "character-quest",
         "characterId": 145101,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "明後日の方向",
+        "titleZh": "完全走错方向",
         "resource": "event/story/story_000725",
         "sourceStatus": "verified"
       },
@@ -6293,8 +6360,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 145103,
+        "characterId": 445103,
         "variant": "浴衣",
+        "questOrder": 4,
+        "titleJa": "お祭りマスター！",
+        "titleZh": "祭典达人！",
         "resource": "event/story/story_004299",
         "sourceStatus": "verified"
       },
@@ -6631,6 +6701,8 @@
         "type": "affection",
         "characterId": 145103,
         "variant": "浴衣",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_145103",
         "sourceStatus": "verified"
       },
@@ -6907,6 +6979,9 @@
         "type": "character-quest",
         "characterId": 145105,
         "variant": "ハロウィン",
+        "questOrder": 1,
+        "titleJa": "悪戯ってどんな悪戯？",
+        "titleZh": "说的是什么恶作剧？",
         "resource": "event/story/story_010048",
         "sourceStatus": "verified"
       },

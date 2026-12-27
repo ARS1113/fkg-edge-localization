@@ -44,6 +44,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "四話　なりたい、なれない",
+        "titleZh": "第四话　想成为，却不能",
         "resource": "event/story/story_009262",
         "sourceStatus": "verified"
       },
@@ -506,6 +510,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "一話　世界のどこかで",
+        "titleZh": "第一话　在世界的某个角落",
         "resource": "event/story/story_009259",
         "sourceStatus": "verified"
       },
@@ -975,6 +983,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "三話　人の子よ……",
+        "titleZh": "第三话　人之子啊……",
         "resource": "event/story/story_009261",
         "sourceStatus": "verified"
       },
@@ -1574,6 +1586,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "エピローグ",
+        "titleZh": "尾声",
         "resource": "event/story/story_009264",
         "sourceStatus": "verified"
       },
@@ -2010,6 +2026,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "二話　ウィンの大作戦",
+        "titleZh": "第二话　Win 的大作战",
         "resource": "event/story/story_009260",
         "sourceStatus": "verified"
       },
@@ -2275,6 +2295,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『氷霜のリトル・ソーン』",
+        "seriesTitleZh": "支线故事『冰霜的小荆棘』",
+        "titleJa": "五話　その感情の名前は",
+        "titleZh": "第五话　那份感情的名字是",
         "resource": "event/story/story_009263",
         "sourceStatus": "verified"
       },

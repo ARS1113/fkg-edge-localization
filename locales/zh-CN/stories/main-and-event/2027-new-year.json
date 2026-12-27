@@ -34,6 +34,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "ゆったりゆっくり年越しの湯",
+        "titleZh": "悠闲自在的跨年温泉",
         "resource": "event/story/story_020778",
         "sourceStatus": "verified"
       },
@@ -525,6 +529,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "【お試しCQ1】パンパスグラス",
+        "titleZh": "【试看CQ1】蒲苇",
         "resource": "event/story/story_020780",
         "sourceStatus": "verified"
       },
@@ -713,6 +721,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "イソガシ年始のご挨拶",
+        "titleZh": "忙碌幼虫来拜年",
         "resource": "event/story/story_020784",
         "sourceStatus": "verified"
       },
@@ -1343,6 +1355,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "人世一夜の大晦日",
+        "titleZh": "人世一夜的除夕",
         "resource": "event/story/story_020783",
         "sourceStatus": "verified"
       },
@@ -1772,6 +1788,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "いざ桃源郷！",
+        "titleZh": "出发，去桃源乡！",
         "resource": "event/story/story_020777",
         "sourceStatus": "verified"
       },
@@ -2184,6 +2204,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "仕事納まらず！？",
+        "titleZh": "年底还收不了工！？",
         "resource": "event/story/story_020776",
         "sourceStatus": "verified"
       },
@@ -2616,6 +2640,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "アルカの年越し",
+        "titleZh": "阿尔卡的跨年夜",
         "resource": "event/story/story_020782",
         "sourceStatus": "verified"
       },
@@ -3033,6 +3061,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "【お試しCQ1】ネリネ",
+        "titleZh": "【试看CQ1】娜丽花",
         "resource": "event/story/story_020781",
         "sourceStatus": "verified"
       },
@@ -3291,6 +3323,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "ゆったりゆっくり年越しの湯",
+        "seriesTitleZh": "悠闲自在的跨年温泉",
+        "titleJa": "【お試しCQ1】プルメリア",
+        "titleZh": "【试看CQ1】鸡蛋花",
         "resource": "event/story/story_020779",
         "sourceStatus": "verified"
       },

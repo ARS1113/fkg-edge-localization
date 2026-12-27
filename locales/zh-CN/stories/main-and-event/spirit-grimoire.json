@@ -21,6 +21,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "一話　スーパー霊媒師の日常",
+        "titleZh": "第一话　超级灵媒师的日常",
         "resource": "event/story/story_030088",
         "sourceStatus": "verified"
       },
@@ -530,6 +534,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "三話　失恋……そして毛玉",
+        "titleZh": "第三话　失恋……与毛团",
         "resource": "event/story/story_030090",
         "sourceStatus": "verified"
       },
@@ -913,6 +921,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "二話　愛しの人は騎士団長！？",
+        "titleZh": "第二话　心爱之人竟是骑士团长！？",
         "resource": "event/story/story_030089",
         "sourceStatus": "verified"
       },
@@ -1488,6 +1500,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "四話　賢人様の猛特訓",
+        "titleZh": "第四话　贤人大人魔鬼特训",
         "resource": "event/story/story_030091",
         "sourceStatus": "verified"
       },
@@ -2417,6 +2433,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "エピローグ",
+        "titleZh": "尾声",
         "resource": "event/story/story_030093",
         "sourceStatus": "verified"
       },
@@ -2791,6 +2811,10 @@
       "meta": {
         "dir": "story",
         "type": "side",
+        "seriesTitleJa": "サイドストーリー『精霊禁書の後継者』",
+        "seriesTitleZh": "支线故事『精灵禁书的继承者』",
+        "titleJa": "五話　どうして大家は構うのか",
+        "titleZh": "第五话　为何房东总爱管闲事",
         "resource": "event/story/story_030092",
         "sourceStatus": "verified"
       },

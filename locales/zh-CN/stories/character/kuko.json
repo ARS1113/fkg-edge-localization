@@ -15,6 +15,9 @@
         "type": "character-quest",
         "characterId": 165609,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "いざクリスマス",
+        "titleZh": "圣诞节，出发",
         "resource": "event/story/story_007168",
         "sourceStatus": "verified"
       },
@@ -265,6 +268,8 @@
         "type": "affection",
         "characterId": 165613,
         "variant": "イースター",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_165613",
         "sourceStatus": "verified"
       },
@@ -647,6 +652,8 @@
         "type": "affection",
         "characterId": 165609,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_165609",
         "sourceStatus": "verified"
       },
@@ -1028,6 +1035,13 @@
     "35aa4cd8dc0f3b4b36c63b8691f39941": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 165612,
+        "variant": "七華の花騎士",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_008067",
         "sourceStatus": "verified"
       },
@@ -1102,6 +1116,9 @@
         "type": "character-quest",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "questOrder": 2,
+        "titleJa": "幻の白い薬草",
+        "titleZh": "传说中的白色药草",
         "resource": "event/story/story_008058",
         "sourceStatus": "verified"
       },
@@ -1348,8 +1365,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165601,
+        "characterId": 165602,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "クコと鬼ごっこ",
+        "titleZh": "和枸杞玩捉人游戏",
         "resource": "event/story/story_002772",
         "sourceStatus": "verified"
       },
@@ -1704,6 +1724,8 @@
         "type": "affection",
         "characterId": 165601,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_165601",
         "sourceStatus": "verified"
       },
@@ -2108,8 +2130,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165611,
+        "characterId": 465611,
         "variant": "七華の花騎士",
+        "questOrder": 4,
+        "titleJa": "忘れじの手触り",
+        "titleZh": "难忘的触感",
         "resource": "event/story/story_008977",
         "sourceStatus": "verified"
       },
@@ -2627,6 +2652,13 @@
     "56a158c34498d8d5f66c46878a422252": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 165602,
+        "variant": "",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_003937",
         "sourceStatus": "verified"
       },
@@ -2701,6 +2733,8 @@
         "type": "new",
         "characterId": 165601001,
         "variant": "不死のあやかし",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_165601001",
         "sourceStatus": "verified"
       },
@@ -2727,6 +2761,8 @@
         "type": "affection",
         "characterId": 165609,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_165609",
         "sourceStatus": "verified"
       },
@@ -3120,6 +3156,13 @@
     "5b3099e366480c03db15561f3fa71948": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 165610,
+        "variant": "クリスマス",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_007181",
         "sourceStatus": "verified"
       },
@@ -3192,8 +3235,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165609,
+        "characterId": 165610,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "クコ、開眼",
+        "titleZh": "枸杞，开眼",
         "resource": "event/story/story_007169",
         "sourceStatus": "verified"
       },
@@ -3425,8 +3471,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165609,
+        "characterId": 465609,
         "variant": "クリスマス",
+        "questOrder": 4,
+        "titleJa": "変わるけれど変わらないもの",
+        "titleZh": "变与不变",
         "resource": "event/story/story_008421",
         "sourceStatus": "verified"
       },
@@ -3825,6 +3874,8 @@
         "type": "affection-saku",
         "characterId": 165601,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_165601_2",
         "sourceStatus": "verified"
       },
@@ -4253,8 +4304,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165613,
+        "characterId": 465613,
         "variant": "イースター",
+        "questOrder": 4,
+        "titleJa": "復活の絆",
+        "titleZh": "复苏的羁绊",
         "resource": "event/story/story_010806",
         "sourceStatus": "verified"
       },
@@ -4751,6 +4805,8 @@
         "type": "affection",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_165611",
         "sourceStatus": "verified"
       },
@@ -5124,6 +5180,13 @@
     "8e38c6e34ceae4a79f48136cd1f14af9": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 165614,
+        "variant": "イースター",
+        "questOrder": 6,
+        "questTypeId": 2,
+        "titleJa": "才華祭の贈り物",
+        "titleZh": "才华祭的礼物",
         "resource": "event/story/story_090039",
         "sourceStatus": "verified"
       },
@@ -5198,6 +5261,8 @@
         "type": "new",
         "characterId": 165601,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_165601",
         "sharedResources": [
           "event/new/new_165602",
@@ -5230,6 +5295,8 @@
         "type": "affection",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_165611",
         "sourceStatus": "verified"
       },
@@ -5560,6 +5627,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000305",
         "sourceStatus": "verified"
       },
@@ -5598,6 +5667,8 @@
         "type": "new",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_165611",
         "sourceStatus": "verified"
       },
@@ -5624,6 +5695,9 @@
         "type": "character-quest",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "questOrder": 1,
+        "titleJa": "売り切れゴメン",
+        "titleZh": "售完即止",
         "resource": "event/story/story_008057",
         "sourceStatus": "verified"
       },
@@ -5804,6 +5878,8 @@
         "type": "affection-saku",
         "characterId": 165611,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_165611_2",
         "sourceStatus": "verified"
       },
@@ -6184,6 +6260,8 @@
         "type": "new",
         "characterId": 165613,
         "variant": "イースター",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_165613",
         "sourceStatus": "verified"
       },
@@ -6210,6 +6288,8 @@
         "type": "affection",
         "characterId": 165613,
         "variant": "イースター",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_165613",
         "sourceStatus": "verified"
       },
@@ -6458,6 +6538,8 @@
         "type": "affection-saku",
         "characterId": 165609,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_165609_2",
         "sourceStatus": "verified"
       },
@@ -6916,8 +6998,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165601,
+        "characterId": 465601,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "大きくなる……拒否？",
+        "titleZh": "长大……拒绝？",
         "resource": "event/story/story_004123",
         "sourceStatus": "verified"
       },
@@ -7314,6 +7399,9 @@
         "type": "character-quest",
         "characterId": 165601,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "過去と現在",
+        "titleZh": "过去与现在",
         "resource": "event/story/story_002771",
         "sourceStatus": "verified"
       },
@@ -7480,6 +7568,9 @@
         "type": "character-quest",
         "characterId": 165609,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "準備、万端？",
+        "titleZh": "准备，万全？",
         "resource": "event/story/story_007167",
         "sourceStatus": "verified"
       },
@@ -7728,6 +7819,8 @@
         "type": "new",
         "characterId": 165609,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_165609",
         "sharedResources": [
           "event/new/new_165610",
@@ -7760,6 +7853,8 @@
         "type": "affection",
         "characterId": 165601,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_165601",
         "sourceStatus": "verified"
       },
@@ -8070,8 +8165,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165611,
+        "characterId": 165612,
         "variant": "七華の花騎士",
+        "questOrder": 3,
+        "titleJa": "クコの心づかい",
+        "titleZh": "枸杞的体贴",
         "resource": "event/story/story_008059",
         "sourceStatus": "verified"
       },
@@ -8256,8 +8354,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 165613,
+        "characterId": 165614,
         "variant": "イースター",
+        "questOrder": 3,
+        "titleJa": "クコと花のイースターエッグ",
+        "titleZh": "枸杞与鲜花复活节彩蛋",
         "resource": "event/story/story_010205",
         "sourceStatus": "verified"
       },
@@ -8484,6 +8585,9 @@
         "type": "character-quest",
         "characterId": 165613,
         "variant": "イースター",
+        "questOrder": 2,
+        "titleJa": "イースターエッグを追いかけて",
+        "titleZh": "追逐复活节彩蛋",
         "resource": "event/story/story_010204",
         "sourceStatus": "verified"
       },
@@ -8750,6 +8854,8 @@
         "type": "affection-saku",
         "characterId": 165613,
         "variant": "イースター",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_165613_2",
         "sourceStatus": "verified"
       },
@@ -8988,6 +9094,9 @@
         "type": "character-quest",
         "characterId": 165601,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "良薬口に苦し",
+        "titleZh": "良药苦口",
         "resource": "event/story/story_002770",
         "sourceStatus": "verified"
       },
@@ -9160,6 +9269,9 @@
         "type": "character-quest",
         "characterId": 165613,
         "variant": "イースター",
+        "questOrder": 1,
+        "titleJa": "イースターエッグ？",
+        "titleZh": "复活节彩蛋？",
         "resource": "event/story/story_010203",
         "sourceStatus": "verified"
       },

@@ -36,6 +36,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "【お試しCQ1】シギラリア",
+        "titleZh": "【试看CQ1】封印木",
         "resource": "event/story/story_020772",
         "sourceStatus": "verified"
       },
@@ -254,6 +258,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "シギラリア＆ブロス(前編)",
+        "titleZh": "封印木＆布洛丝(前篇)",
         "resource": "event/story/story_020768",
         "sourceStatus": "verified"
       },
@@ -841,6 +849,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "シギラリア＆ブロス(後編)",
+        "titleZh": "封印木＆布洛丝(后篇)",
         "resource": "event/story/story_020769",
         "sourceStatus": "verified"
       },
@@ -1485,6 +1497,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "アサガオ＆ナンテン(後編)",
+        "titleZh": "牵牛花＆南天竹(后篇)",
         "resource": "event/story/story_020771",
         "sourceStatus": "verified"
       },
@@ -2018,6 +2034,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "【お試しCQ1】ブロス",
+        "titleZh": "【试看CQ1】布洛丝",
         "resource": "event/story/story_020773",
         "sourceStatus": "verified"
       },
@@ -2220,6 +2240,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "【お試しCQ1】ナンテン",
+        "titleZh": "【试看CQ1】南天竹",
         "resource": "event/story/story_020774",
         "sourceStatus": "verified"
       },
@@ -2444,6 +2468,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "【お試しCQ1】アサガオ",
+        "titleZh": "【试看CQ1】牵牛花",
         "resource": "event/story/story_020775",
         "sourceStatus": "verified"
       },
@@ -2636,6 +2664,10 @@
       "meta": {
         "dir": "story",
         "type": "event",
+        "seriesTitleJa": "サンタは夜更かしがお好き",
+        "seriesTitleZh": "圣诞老人爱熬夜",
+        "titleJa": "アサガオ＆ナンテン(前編)",
+        "titleZh": "牵牛花＆南天竹(前篇)",
         "resource": "event/story/story_020770",
         "sourceStatus": "verified"
       },

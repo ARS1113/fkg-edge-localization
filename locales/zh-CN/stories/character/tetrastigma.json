@@ -14,6 +14,8 @@
         "type": "affection",
         "characterId": 120053,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_120053",
         "sourceStatus": "verified"
       },
@@ -348,6 +350,9 @@
         "type": "character-quest",
         "characterId": 120053,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "個性のないわたし",
+        "titleZh": "毫无特色的我",
         "resource": "event/story/story_010391",
         "sourceStatus": "verified"
       },
@@ -552,6 +557,9 @@
         "type": "character-quest",
         "characterId": 120053,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "隣町への荷物運び",
+        "titleZh": "送货到邻镇",
         "resource": "event/story/story_010392",
         "sourceStatus": "verified"
       },
@@ -792,6 +800,9 @@
         "type": "character-quest",
         "characterId": 120069,
         "variant": "マジカルフラワー",
+        "questOrder": 1,
+        "titleJa": "マジカルフラワーに憧れて？",
+        "titleZh": "憧憬魔法花骑士？",
         "resource": "event/story/story_011024",
         "sourceStatus": "verified"
       },
@@ -1006,6 +1017,8 @@
         "type": "affection",
         "characterId": 120069,
         "variant": "マジカルフラワー",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_120069",
         "sourceStatus": "verified"
       },
@@ -1408,8 +1421,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 120053,
+        "characterId": 120054,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "妄想騎士乙女テトラスティグマ",
+        "titleZh": "爱幻想的骑士少女崖爬藤",
         "resource": "event/story/story_010393",
         "sourceStatus": "verified"
       },
@@ -1652,6 +1668,8 @@
         "type": "affection",
         "characterId": 120053,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_120053",
         "sourceStatus": "verified"
       },
@@ -2024,6 +2042,8 @@
         "type": "new",
         "characterId": 120053,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_120053",
         "sourceStatus": "verified"
       },
@@ -2050,6 +2070,8 @@
         "type": "affection",
         "characterId": 120069,
         "variant": "マジカルフラワー",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_120069",
         "sourceStatus": "verified"
       },
@@ -2388,6 +2410,8 @@
         "type": "new",
         "characterId": 120069,
         "variant": "マジカルフラワー",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_120069",
         "sourceStatus": "verified"
       },
@@ -2412,8 +2436,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 120069,
+        "characterId": 120070,
         "variant": "マジカルフラワー",
+        "questOrder": 3,
+        "titleJa": "テトラスティグマ、覚醒？",
+        "titleZh": "崖爬藤觉醒了？",
         "resource": "event/story/story_011026",
         "sourceStatus": "verified"
       },
@@ -2676,6 +2703,9 @@
         "type": "character-quest",
         "characterId": 120069,
         "variant": "マジカルフラワー",
+        "questOrder": 2,
+        "titleJa": "半人前のマジカルフラワー",
+        "titleZh": "还没出师的魔法花骑士",
         "resource": "event/story/story_011025",
         "sourceStatus": "verified"
       },

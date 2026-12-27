@@ -18,8 +18,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162401,
+        "characterId": 162402,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ネムノキと、眠り姫様の子守歌",
+        "titleZh": "合欢与睡美人的摇篮曲",
         "resource": "event/story/story_005621",
         "sourceStatus": "verified"
       },
@@ -290,6 +293,8 @@
         "type": "affection",
         "characterId": 162419,
         "variant": "夢想の小悪魔",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162419",
         "sourceStatus": "verified"
       },
@@ -668,6 +673,8 @@
         "type": "affection",
         "characterId": 162417,
         "variant": "太陽の七賢人",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162417",
         "sourceStatus": "verified"
       },
@@ -1006,6 +1013,8 @@
         "type": "affection",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162405",
         "sourceStatus": "verified"
       },
@@ -1298,6 +1307,8 @@
         "type": "affection-saku",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162407_2",
         "sourceStatus": "verified"
       },
@@ -1698,6 +1709,8 @@
         "type": "affection",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162407",
         "sourceStatus": "verified"
       },
@@ -2086,6 +2099,8 @@
         "type": "affection",
         "characterId": 162401,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162401",
         "sourceStatus": "verified"
       },
@@ -2370,6 +2385,9 @@
         "type": "character-quest",
         "characterId": 162415,
         "variant": "10th Anniversary",
+        "questOrder": 1,
+        "titleJa": "式典に賑わう街の片隅で",
+        "titleZh": "庆典喧闹街头的一隅",
         "resource": "event/story/story_010522",
         "sourceStatus": "verified"
       },
@@ -2608,8 +2626,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162421,
+        "characterId": 162422,
         "variant": "式典の礼装",
+        "questOrder": 3,
+        "titleJa": "ネムノキと共に想う未来",
+        "titleZh": "与合欢共想未来",
         "resource": "event/story/story_011092",
         "sourceStatus": "verified"
       },
@@ -2837,6 +2858,13 @@
     "1e866665f40a2f10af372b829a8a9481": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162422,
+        "variant": "式典の礼装",
+        "questOrder": 9,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090155",
         "sourceStatus": "verified"
       },
@@ -2916,6 +2944,8 @@
         "type": "new",
         "characterId": 162401,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162401",
         "sharedResources": [
           "event/new/new_162402",
@@ -2948,6 +2978,8 @@
         "type": "affection-saku",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162405_2",
         "sourceStatus": "verified"
       },
@@ -3304,6 +3336,8 @@
         "type": "affection",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162411",
         "sourceStatus": "verified"
       },
@@ -3702,8 +3736,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162405,
+        "characterId": 162406,
         "variant": "七華の花騎士",
+        "questOrder": 3,
+        "titleJa": "ネムノキの矜持",
+        "titleZh": "合欢的矜持",
         "resource": "event/story/story_008056",
         "sourceStatus": "verified"
       },
@@ -3922,6 +3959,9 @@
         "type": "character-quest",
         "characterId": 162417,
         "variant": "太陽の七賢人",
+        "questOrder": 2,
+        "titleJa": "希望の象徴",
+        "titleZh": "希望的象征",
         "resource": "event/story/story_010567",
         "sourceStatus": "verified"
       },
@@ -4276,6 +4316,9 @@
         "type": "character-quest",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "思いがけぬ花嫁",
+        "titleZh": "意想不到的新娘",
         "resource": "event/story/story_010299",
         "sourceStatus": "verified"
       },
@@ -4446,6 +4489,9 @@
         "type": "character-quest",
         "characterId": 162415,
         "variant": "10th Anniversary",
+        "questOrder": 2,
+        "titleJa": "千年の時を越える重み",
+        "titleZh": "跨越千年的分量",
         "resource": "event/story/story_010523",
         "sourceStatus": "verified"
       },
@@ -4684,6 +4730,8 @@
         "type": "affection",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162407",
         "sourceStatus": "verified"
       },
@@ -5151,6 +5199,13 @@
     "3d46ea5ec300d198b0bb971ce260b6d0": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162402,
+        "variant": "",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007035",
         "sharedResources": [
           "event/story/story_008813"
@@ -5234,6 +5289,8 @@
         "type": "affection",
         "characterId": 162409,
         "variant": "新春",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162409",
         "sourceStatus": "verified"
       },
@@ -5608,6 +5665,8 @@
         "type": "new",
         "characterId": 162401001,
         "variant": "セーラー服",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162401001",
         "sourceStatus": "verified"
       },
@@ -5634,6 +5693,9 @@
         "type": "character-quest",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "花の中で平和を思う",
+        "titleZh": "在花丛中思索和平",
         "resource": "event/story/story_010300",
         "sourceStatus": "verified"
       },
@@ -5838,8 +5900,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162401,
+        "characterId": 462401,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "お邪魔しちゃいました",
+        "titleZh": "打扰了",
         "resource": "event/story/story_007257",
         "sourceStatus": "verified"
       },
@@ -6228,6 +6293,8 @@
         "type": "affection",
         "characterId": 162415,
         "variant": "10th Anniversary",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162415",
         "sourceStatus": "verified"
       },
@@ -6614,8 +6681,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162409,
+        "characterId": 462409,
         "variant": "新春",
+        "questOrder": 4,
+        "titleJa": "使命から解放されて",
+        "titleZh": "卸下使命之后",
         "resource": "event/story/story_010280",
         "sourceStatus": "verified"
       },
@@ -7030,6 +7100,9 @@
         "type": "character-quest",
         "characterId": 162413,
         "variant": "夢想の水着",
+        "questOrder": 1,
+        "titleJa": "久しぶりの休暇",
+        "titleZh": "久违的休假",
         "resource": "event/story/story_010449",
         "sourceStatus": "verified"
       },
@@ -7260,6 +7333,9 @@
         "type": "character-quest",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "questOrder": 2,
+        "titleJa": "強い風",
+        "titleZh": "强风",
         "resource": "event/story/story_007033",
         "sourceStatus": "verified"
       },
@@ -7434,6 +7510,9 @@
         "type": "character-quest",
         "characterId": 162401,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "眠り姫の外出",
+        "titleZh": "睡美人出门",
         "resource": "event/story/story_005619",
         "sourceStatus": "verified"
       },
@@ -7580,6 +7659,8 @@
         "type": "new",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162405",
         "sourceStatus": "verified"
       },
@@ -7604,8 +7685,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162413,
+        "characterId": 162414,
         "variant": "夢想の水着",
+        "questOrder": 3,
+        "titleJa": "夢見のネムノキ",
+        "titleZh": "入梦的合欢",
         "resource": "event/story/story_010451",
         "sourceStatus": "verified"
       },
@@ -7911,6 +7995,13 @@
     "5664abe8e7c8a1195b2f4e23fa6eb0cc": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162410,
+        "variant": "新春",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_008883",
         "sourceStatus": "verified"
       },
@@ -7990,6 +8081,8 @@
         "type": "new",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162407",
         "sourceStatus": "verified"
       },
@@ -8016,6 +8109,9 @@
         "type": "character-quest",
         "characterId": 162417,
         "variant": "太陽の七賢人",
+        "questOrder": 1,
+        "titleJa": "継承の日",
+        "titleZh": "继承之日",
         "resource": "event/story/story_010566",
         "sourceStatus": "verified"
       },
@@ -8298,6 +8394,13 @@
     "5e0606da851c0e0dc1086cc30e0e8d79": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162416,
+        "variant": "10th Anniversary",
+        "questOrder": 9,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090079",
         "sourceStatus": "verified"
       },
@@ -8377,6 +8480,8 @@
         "type": "new",
         "characterId": 162421,
         "variant": "式典の礼装",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162421",
         "sourceStatus": "verified"
       },
@@ -8403,6 +8508,8 @@
         "type": "new",
         "characterId": 162415,
         "variant": "10th Anniversary",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162415",
         "sourceStatus": "verified"
       },
@@ -8427,8 +8534,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162409,
+        "characterId": 162410,
         "variant": "新春",
+        "questOrder": 3,
+        "titleJa": "ネムノキの初夢、そして……",
+        "titleZh": "合欢的新年初梦，以及……",
         "resource": "event/story/story_008875",
         "sourceStatus": "verified"
       },
@@ -8671,6 +8781,9 @@
         "type": "character-quest",
         "characterId": 162421,
         "variant": "式典の礼装",
+        "questOrder": 1,
+        "titleJa": "追悼",
+        "titleZh": "追悼",
         "resource": "event/story/story_011090",
         "sourceStatus": "verified"
       },
@@ -8866,6 +8979,13 @@
     "64e0e902afdbbc8647953497a127869a": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162420,
+        "variant": "夢想の小悪魔",
+        "questOrder": 9,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090125",
         "sourceStatus": "verified"
       },
@@ -8945,6 +9065,9 @@
         "type": "character-quest",
         "characterId": 162401001,
         "variant": "セーラー服",
+        "questOrder": 99,
+        "titleJa": "千一年目の夢",
+        "titleZh": "第一千零一年的梦",
         "resource": "event/story/story_007099",
         "sharedResources": [
           "event/story/story_007100",
@@ -9370,6 +9493,13 @@
     "65eeeab3db4d3393a17233545eef6263": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162414,
+        "variant": "夢想の水着",
+        "questOrder": 9,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090059",
         "sourceStatus": "verified"
       },
@@ -9449,6 +9579,8 @@
         "type": "affection",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162403",
         "sourceStatus": "verified"
       },
@@ -9828,6 +9960,13 @@
     "70df0214e4d0e967dbfec2f1b330bd15": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162404,
+        "variant": "夢語る花の聖女",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_007036",
         "sourceStatus": "verified"
       },
@@ -9907,6 +10046,8 @@
         "type": "new",
         "characterId": 162417,
         "variant": "太陽の七賢人",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162417",
         "sourceStatus": "verified"
       },
@@ -9931,8 +10072,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162415,
+        "characterId": 162416,
         "variant": "10th Anniversary",
+        "questOrder": 3,
+        "titleJa": "今を歩むネムノキの願い",
+        "titleZh": "行于当下的合欢之愿",
         "resource": "event/story/story_010524",
         "sourceStatus": "verified"
       },
@@ -10153,6 +10297,9 @@
         "type": "character-quest",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "questOrder": 1,
+        "titleJa": "花騎士という生き方",
+        "titleZh": "花骑士的生活方式",
         "resource": "event/story/story_007032",
         "sourceStatus": "verified"
       },
@@ -10338,6 +10485,13 @@
     "773b91858bdb4a174c210a236510f7c8": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162406,
+        "variant": "七華の花騎士",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_008066",
         "sourceStatus": "verified"
       },
@@ -10417,6 +10571,8 @@
         "type": "affection",
         "characterId": 162421,
         "variant": "式典の礼装",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162421",
         "sourceStatus": "verified"
       },
@@ -10791,6 +10947,8 @@
         "type": "affection",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162405",
         "sourceStatus": "verified"
       },
@@ -11191,6 +11349,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000483",
         "sourceStatus": "verified"
       },
@@ -11229,6 +11389,8 @@
         "type": "new",
         "characterId": 162419,
         "variant": "夢想の小悪魔",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162419",
         "sourceStatus": "verified"
       },
@@ -11255,6 +11417,9 @@
         "type": "character-quest",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "questOrder": 2,
+        "titleJa": "度重なる任務",
+        "titleZh": "接踵而至的任务",
         "resource": "event/story/story_008055",
         "sourceStatus": "verified"
       },
@@ -11445,8 +11610,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162407,
+        "characterId": 462407,
         "variant": "パラレル学園",
+        "questOrder": 4,
+        "titleJa": "芸術と午睡と",
+        "titleZh": "艺术与午睡",
         "resource": "event/story/story_010230",
         "sourceStatus": "verified"
       },
@@ -11857,6 +12025,8 @@
         "type": "affection",
         "characterId": 162413,
         "variant": "夢想の水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162413",
         "sourceStatus": "verified"
       },
@@ -12211,6 +12381,9 @@
         "type": "character-quest",
         "characterId": 162401,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "幸せの水鏡",
+        "titleZh": "幸福的水镜",
         "resource": "event/story/story_005620",
         "sourceStatus": "verified"
       },
@@ -12367,6 +12540,8 @@
         "type": "new",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162411",
         "sourceStatus": "verified"
       },
@@ -12393,6 +12568,8 @@
         "type": "affection",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162403",
         "sourceStatus": "verified"
       },
@@ -12705,6 +12882,8 @@
         "type": "affection",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162411",
         "sourceStatus": "verified"
       },
@@ -13105,6 +13284,9 @@
         "type": "character-quest",
         "characterId": 162419,
         "variant": "夢想の小悪魔",
+        "questOrder": 2,
+        "titleJa": "悪い子のお店、その真相",
+        "titleZh": "坏孩子店铺的真相",
         "resource": "event/story/story_010854",
         "sourceStatus": "verified"
       },
@@ -13340,6 +13522,13 @@
     "99cad5164b0d8cb0069d006015f0cc1f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162418,
+        "variant": "太陽の七賢人",
+        "questOrder": 9,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090082",
         "sourceStatus": "verified"
       },
@@ -13419,6 +13608,9 @@
         "type": "character-quest",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "微睡みの中で幸せを願う",
+        "titleZh": "在浅眠中祈愿幸福",
         "resource": "event/story/story_008802",
         "sourceStatus": "verified"
       },
@@ -13709,8 +13901,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162407,
+        "characterId": 162408,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "ネムノキの見る夢",
+        "titleZh": "合欢所梦见的",
         "resource": "event/story/story_008803",
         "sourceStatus": "verified"
       },
@@ -14023,6 +14218,8 @@
         "type": "affection",
         "characterId": 162417,
         "variant": "太陽の七賢人",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162417",
         "sourceStatus": "verified"
       },
@@ -14489,8 +14686,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162411,
+        "characterId": 162412,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "ネムノキとの遠い約束",
+        "titleZh": "与合欢的遥远约定",
         "resource": "event/story/story_010301",
         "sourceStatus": "verified"
       },
@@ -14769,6 +14969,8 @@
         "type": "affection-saku",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162403_2",
         "sourceStatus": "verified"
       },
@@ -15127,6 +15329,8 @@
         "type": "affection",
         "characterId": 162415,
         "variant": "10th Anniversary",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162415",
         "sourceStatus": "verified"
       },
@@ -15469,6 +15673,9 @@
         "type": "character-quest",
         "characterId": 162409,
         "variant": "新春",
+        "questOrder": 2,
+        "titleJa": "千年後の世界で願うは……",
+        "titleZh": "在千年后的世界所许的愿……",
         "resource": "event/story/story_008874",
         "sourceStatus": "verified"
       },
@@ -15701,6 +15908,8 @@
         "type": "affection",
         "characterId": 162401,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162401",
         "sourceStatus": "verified"
       },
@@ -16021,6 +16230,9 @@
         "type": "character-quest",
         "characterId": 162405,
         "variant": "七華の花騎士",
+        "questOrder": 1,
+        "titleJa": "任務を終えて",
+        "titleZh": "任务结束后",
         "resource": "event/story/story_008054",
         "sourceStatus": "verified"
       },
@@ -16197,6 +16409,8 @@
         "type": "new",
         "characterId": 162409,
         "variant": "新春",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162409",
         "sourceStatus": "verified"
       },
@@ -16223,6 +16437,9 @@
         "type": "character-quest",
         "characterId": 162419,
         "variant": "夢想の小悪魔",
+        "questOrder": 1,
+        "titleJa": "悪い子作戦、始動",
+        "titleZh": "坏孩子作战，启动",
         "resource": "event/story/story_010853",
         "sourceStatus": "verified"
       },
@@ -16489,6 +16706,8 @@
         "type": "affection-saku",
         "characterId": 162401,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162401_2",
         "sourceStatus": "verified"
       },
@@ -16834,6 +17053,13 @@
     "c7df4f0b0203e8a597f9fc0cb9d69d44": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 162412,
+        "variant": "ジューンブライド",
+        "questOrder": 8,
+        "questTypeId": 4,
+        "titleJa": "万華祭の贈り物",
+        "titleZh": "万华祭的礼物",
         "resource": "event/story/story_090047",
         "sourceStatus": "verified"
       },
@@ -16913,6 +17139,8 @@
         "type": "affection",
         "characterId": 162413,
         "variant": "夢想の水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162413",
         "sourceStatus": "verified"
       },
@@ -17319,6 +17547,9 @@
         "type": "character-quest",
         "characterId": 162409,
         "variant": "新春",
+        "questOrder": 1,
+        "titleJa": "年の瀬のエトゥ神殿",
+        "titleZh": "岁末的埃图神庙",
         "resource": "event/story/story_008873",
         "sourceStatus": "verified"
       },
@@ -17529,8 +17760,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162419,
+        "characterId": 162420,
         "variant": "夢想の小悪魔",
+        "questOrder": 3,
+        "titleJa": "小悪魔ネムノキと見る夢",
+        "titleZh": "与小恶魔合欢共赴梦境",
         "resource": "event/story/story_010855",
         "sourceStatus": "verified"
       },
@@ -17775,6 +18009,9 @@
         "type": "character-quest",
         "characterId": 162401001,
         "variant": "セーラー服",
+        "questOrder": 99,
+        "titleJa": "千一年目の夢",
+        "titleZh": "第一千零一年的梦",
         "resource": "event/story/story_008072",
         "sourceStatus": "verified"
       },
@@ -18181,8 +18418,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162403,
+        "characterId": 162404,
         "variant": "夢語る花の聖女",
+        "questOrder": 3,
+        "titleJa": "ネムノキの雨上がり",
+        "titleZh": "合欢的雨后初晴",
         "resource": "event/story/story_007034",
         "sourceStatus": "verified"
       },
@@ -18401,8 +18641,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162417,
+        "characterId": 162418,
         "variant": "太陽の七賢人",
+        "questOrder": 3,
+        "titleJa": "ネムノキと眠らずの賢人",
+        "titleZh": "合欢与无眠的贤人",
         "resource": "event/story/story_010568",
         "sourceStatus": "verified"
       },
@@ -18888,6 +19131,8 @@
         "type": "affection",
         "characterId": 162419,
         "variant": "夢想の小悪魔",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162419",
         "sourceStatus": "verified"
       },
@@ -19338,6 +19583,8 @@
         "type": "affection-saku",
         "characterId": 162409,
         "variant": "新春",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162409_2",
         "sourceStatus": "verified"
       },
@@ -19616,8 +19863,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162411,
+        "characterId": 462411,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "堰を切る",
+        "titleZh": "决堤",
         "resource": "event/story/story_011108",
         "sourceStatus": "verified"
       },
@@ -20106,6 +20356,8 @@
         "type": "new",
         "characterId": 162401003,
         "variant": "ゴスロリ",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162401003",
         "sourceStatus": "verified"
       },
@@ -20132,6 +20384,9 @@
         "type": "character-quest",
         "characterId": 162407,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "生徒会長との秘密の時間",
+        "titleZh": "与学生会长的秘密时光",
         "resource": "event/story/story_008801",
         "sourceStatus": "verified"
       },
@@ -20350,6 +20605,9 @@
         "type": "character-quest",
         "characterId": 162413,
         "variant": "夢想の水着",
+        "questOrder": 2,
+        "titleJa": "忍び寄る影",
+        "titleZh": "悄然逼近的影子",
         "resource": "event/story/story_010450",
         "sourceStatus": "verified"
       },
@@ -20620,8 +20878,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162403,
+        "characterId": 462403,
         "variant": "夢語る花の聖女",
+        "questOrder": 4,
+        "titleJa": "お泊り会の夜",
+        "titleZh": "留宿聚会的夜晚",
         "resource": "event/story/story_008376",
         "sourceStatus": "verified"
       },
@@ -21032,6 +21293,8 @@
         "type": "affection",
         "characterId": 162409,
         "variant": "新春",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_162409",
         "sourceStatus": "verified"
       },
@@ -21298,6 +21561,8 @@
         "type": "affection",
         "characterId": 162421,
         "variant": "式典の礼装",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_162421",
         "sourceStatus": "verified"
       },
@@ -21586,8 +21851,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 162405,
+        "characterId": 462405,
         "variant": "七華の花騎士",
+        "questOrder": 4,
+        "titleJa": "夢で逢えたら",
+        "titleZh": "若能在梦中相见",
         "resource": "event/story/story_009012",
         "sourceStatus": "verified"
       },
@@ -22074,6 +22342,8 @@
         "type": "new",
         "characterId": 162403,
         "variant": "夢語る花の聖女",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162403",
         "sharedResources": [
           "event/new/new_162404",
@@ -22106,6 +22376,8 @@
         "type": "new",
         "characterId": 162413,
         "variant": "夢想の水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162413",
         "sourceStatus": "verified"
       },
@@ -22132,6 +22404,9 @@
         "type": "character-quest",
         "characterId": 162421,
         "variant": "式典の礼装",
+        "questOrder": 2,
+        "titleJa": "千年の時を越えて",
+        "titleZh": "跨越千年时光",
         "resource": "event/story/story_011091",
         "sourceStatus": "verified"
       },
@@ -22358,6 +22633,8 @@
         "type": "new",
         "characterId": 162401002,
         "variant": "門出の礼服",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_162401002",
         "sourceStatus": "verified"
       },
@@ -22384,6 +22661,8 @@
         "type": "affection-saku",
         "characterId": 162411,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_162411_2",
         "sourceStatus": "verified"
       },

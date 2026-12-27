@@ -16,6 +16,8 @@
         "type": "affection",
         "characterId": 144423,
         "variant": "見守る心のウェイトレス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144423",
         "sourceStatus": "verified"
       },
@@ -396,8 +398,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144421,
+        "characterId": 144422,
         "variant": "パラレル学園",
+        "questOrder": 3,
+        "titleJa": "ステラとあまあまご褒美",
+        "titleZh": "百可花与甜甜的奖励",
         "resource": "event/story/story_010627",
         "sourceStatus": "verified"
       },
@@ -630,6 +635,8 @@
         "type": "affection",
         "characterId": 144417,
         "variant": "生命樹の祝福",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144417",
         "sourceStatus": "verified"
       },
@@ -1078,6 +1085,9 @@
         "type": "character-quest",
         "characterId": 144421,
         "variant": "パラレル学園",
+        "questOrder": 2,
+        "titleJa": "目立つのはやっぱり苦手",
+        "titleZh": "果然还是不擅长引人注目",
         "resource": "event/story/story_010626",
         "sourceStatus": "verified"
       },
@@ -1286,8 +1296,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144405,
+        "characterId": 144406,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ステラのキラキラな魔法",
+        "titleZh": "百可花的闪亮魔法",
         "resource": "event/story/story_004057",
         "sourceStatus": "verified"
       },
@@ -1476,6 +1489,8 @@
         "type": "new",
         "characterId": 144417,
         "variant": "生命樹の祝福",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144417",
         "sourceStatus": "verified"
       },
@@ -1499,6 +1514,13 @@
     "1802b19dbd5dfe77ce8143b7f15821ff": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144420,
+        "variant": "見守る心の水着",
+        "questOrder": 8,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090055",
         "sourceStatus": "verified"
       },
@@ -1573,6 +1595,9 @@
         "type": "character-quest",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "questOrder": 2,
+        "titleJa": "謎の棒",
+        "titleZh": "神秘的棒子",
         "resource": "event/story/story_005876",
         "sourceStatus": "verified"
       },
@@ -1769,6 +1794,8 @@
         "type": "affection",
         "characterId": 144423,
         "variant": "見守る心のウェイトレス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144423",
         "sourceStatus": "verified"
       },
@@ -2087,6 +2114,8 @@
         "type": "affection",
         "characterId": 144417,
         "variant": "生命樹の祝福",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144417",
         "sourceStatus": "verified"
       },
@@ -2337,6 +2366,8 @@
         "type": "new",
         "characterId": 144419,
         "variant": "見守る心の水着",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144419",
         "sourceStatus": "verified"
       },
@@ -2363,6 +2394,8 @@
         "type": "affection",
         "characterId": 144419,
         "variant": "見守る心の水着",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144419",
         "sourceStatus": "verified"
       },
@@ -2713,6 +2746,8 @@
         "type": "affection-saku",
         "characterId": 144405,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_144405_2",
         "sourceStatus": "verified"
       },
@@ -3137,6 +3172,8 @@
         "type": "affection",
         "characterId": 144405,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144405",
         "sourceStatus": "verified"
       },
@@ -3403,6 +3440,8 @@
         "type": "affection",
         "characterId": 144427,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144427",
         "sourceStatus": "verified"
       },
@@ -3729,6 +3768,8 @@
         "type": "new",
         "characterId": 144423,
         "variant": "見守る心のウェイトレス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144423",
         "sourceStatus": "verified"
       },
@@ -3753,8 +3794,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144427,
+        "characterId": 144428,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "ステラの幸せと次の花嫁",
+        "titleZh": "百可花的幸福与下一位新娘",
         "resource": "event/story/story_011055",
         "sourceStatus": "verified"
       },
@@ -3999,6 +4043,9 @@
         "type": "character-quest",
         "characterId": 144405,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "輝きたくないボク",
+        "titleZh": "不想发光的我",
         "resource": "event/story/story_004055",
         "sourceStatus": "verified"
       },
@@ -4186,6 +4233,9 @@
         "type": "character-quest",
         "characterId": 144423,
         "variant": "見守る心のウェイトレス",
+        "questOrder": 2,
+        "titleJa": "ボクがやろうと決めたこと",
+        "titleZh": "我决定要做的事",
         "resource": "event/story/story_010860",
         "sourceStatus": "verified"
       },
@@ -4410,6 +4460,9 @@
         "type": "character-quest",
         "characterId": 144417,
         "variant": "生命樹の祝福",
+        "questOrder": 1,
+        "titleJa": "ふしぎな金平糖",
+        "titleZh": "奇妙的金平糖",
         "resource": "event/story/story_010126",
         "sourceStatus": "verified"
       },
@@ -4658,6 +4711,9 @@
         "type": "character-quest",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "questOrder": 1,
+        "titleJa": "改めましての自己紹介",
+        "titleZh": "重新自我介绍",
         "resource": "event/story/story_005875",
         "sourceStatus": "verified"
       },
@@ -4838,6 +4894,8 @@
         "type": "affection",
         "characterId": 144421,
         "variant": "パラレル学園",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144421",
         "sourceStatus": "verified"
       },
@@ -5203,6 +5261,13 @@
     "6b4cdec69cd07649619a294b53d85805": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144410,
+        "variant": "憧れの煌めく新星",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005824",
         "sourceStatus": "verified"
       },
@@ -5277,6 +5342,8 @@
         "type": "affection",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144409",
         "sourceStatus": "verified"
       },
@@ -5589,8 +5656,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144423,
+        "characterId": 144424,
         "variant": "見守る心のウェイトレス",
+        "questOrder": 3,
+        "titleJa": "ステラの大好きな場所",
+        "titleZh": "百可花最喜欢的地方",
         "resource": "event/story/story_010861",
         "sourceStatus": "verified"
       },
@@ -5829,6 +5899,8 @@
         "type": "new",
         "characterId": 144421,
         "variant": "パラレル学園",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144421",
         "sourceStatus": "verified"
       },
@@ -5855,6 +5927,8 @@
         "type": "new",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144409",
         "sharedResources": [
           "event/new/new_144410",
@@ -5885,8 +5959,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144409,
+        "characterId": 144410,
         "variant": "憧れの煌めく新星",
+        "questOrder": 3,
+        "titleJa": "ステラと光の海",
+        "titleZh": "百可花与光之海",
         "resource": "event/story/story_005877",
         "sourceStatus": "verified"
       },
@@ -6108,6 +6185,13 @@
     "9057d0a541690730481cc7fa855d63c5": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144406,
+        "variant": "",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_005823",
         "sharedResources": [
           "event/story/story_090090"
@@ -6186,6 +6270,8 @@
         "type": "new",
         "characterId": 144427,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144427",
         "sourceStatus": "verified"
       },
@@ -6212,6 +6298,9 @@
         "type": "character-quest",
         "characterId": 144405,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "ボク、輝いてます！",
+        "titleZh": "我在发光！",
         "resource": "event/story/story_004056",
         "sourceStatus": "verified"
       },
@@ -6429,6 +6518,9 @@
         "type": "character-quest",
         "characterId": 144421,
         "variant": "パラレル学園",
+        "questOrder": 1,
+        "titleJa": "ゲームのおともは金平糖",
+        "titleZh": "游戏的好搭档是金平糖",
         "resource": "event/story/story_010625",
         "sourceStatus": "verified"
       },
@@ -6679,6 +6771,8 @@
         "type": "affection",
         "characterId": 144421,
         "variant": "パラレル学園",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144421",
         "sourceStatus": "verified"
       },
@@ -7046,6 +7140,13 @@
     "9b352dd4368751e9599c7346ad50bf2d": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144418,
+        "variant": "生命樹の祝福",
+        "questOrder": 7,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090032",
         "sourceStatus": "verified"
       },
@@ -7117,6 +7218,13 @@
     "9c0e65e54e3d403c8469847c3e85838f": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144424,
+        "variant": "見守る心のウェイトレス",
+        "questOrder": 8,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090128",
         "sourceStatus": "verified"
       },
@@ -7191,6 +7299,8 @@
         "type": "affection",
         "characterId": 144427,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144427",
         "sourceStatus": "verified"
       },
@@ -7523,6 +7633,9 @@
         "type": "character-quest",
         "characterId": 144423,
         "variant": "見守る心のウェイトレス",
+        "questOrder": 1,
+        "titleJa": "お気に入りのカフェのピンチ？",
+        "titleZh": "最喜欢的咖啡馆遇到危机了？",
         "resource": "event/story/story_010859",
         "sourceStatus": "verified"
       },
@@ -7769,6 +7882,8 @@
         "type": "affection-saku",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_144409_2",
         "sourceStatus": "verified"
       },
@@ -8113,6 +8228,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000388",
         "sourceStatus": "verified"
       },
@@ -8149,8 +8266,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144405,
+        "characterId": 444405,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "ピカピカの幸せ",
+        "titleZh": "闪闪发光的幸福",
         "resource": "event/story/story_005847",
         "sourceStatus": "verified"
       },
@@ -8477,6 +8597,8 @@
         "type": "affection",
         "characterId": 144419,
         "variant": "見守る心の水着",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_144419",
         "sourceStatus": "verified"
       },
@@ -8864,6 +8986,13 @@
     "bfcf4bd16f83bf14f7ca2d94cf7bf589": {
       "meta": {
         "dir": "story",
+        "type": "character-extra",
+        "characterId": 144428,
+        "variant": "ジューンブライド",
+        "questOrder": 8,
+        "questTypeId": 3,
+        "titleJa": "精華祭の贈り物",
+        "titleZh": "精华祭的礼物",
         "resource": "event/story/story_090151",
         "sourceStatus": "verified"
       },
@@ -8938,6 +9067,9 @@
         "type": "character-quest",
         "characterId": 144419,
         "variant": "見守る心の水着",
+        "questOrder": 1,
+        "titleJa": "無人島の光を追って",
+        "titleZh": "追寻无人岛上的光",
         "resource": "event/story/story_010443",
         "sourceStatus": "verified"
       },
@@ -9164,6 +9296,8 @@
         "type": "affection",
         "characterId": 144409,
         "variant": "憧れの煌めく新星",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144409",
         "sourceStatus": "verified"
       },
@@ -9512,8 +9646,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144419,
+        "characterId": 144420,
         "variant": "見守る心の水着",
+        "questOrder": 3,
+        "titleJa": "ステラと星の海",
+        "titleZh": "百可花与星海",
         "resource": "event/story/story_010445",
         "sourceStatus": "verified"
       },
@@ -9816,6 +9953,9 @@
         "type": "character-quest",
         "characterId": 144427,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "夢を見ているみたい",
+        "titleZh": "像在做梦一样",
         "resource": "event/story/story_011054",
         "sourceStatus": "verified"
       },
@@ -10006,6 +10146,9 @@
         "type": "character-quest",
         "characterId": 144427,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "お誘いしたかった場所",
+        "titleZh": "想邀请你去的地方",
         "resource": "event/story/story_011053",
         "sourceStatus": "verified"
       },
@@ -10206,6 +10349,9 @@
         "type": "character-quest",
         "characterId": 144419,
         "variant": "見守る心の水着",
+        "questOrder": 2,
+        "titleJa": "夜の海に輝くのは……",
+        "titleZh": "在夜海里闪耀的是……",
         "resource": "event/story/story_010444",
         "sourceStatus": "verified"
       },
@@ -10440,8 +10586,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144417,
+        "characterId": 144418,
         "variant": "生命樹の祝福",
+        "questOrder": 3,
+        "titleJa": "光輝なるステラ",
+        "titleZh": "光彩夺目的百可花",
         "resource": "event/story/story_010128",
         "sourceStatus": "verified"
       },
@@ -10718,6 +10867,8 @@
         "type": "affection",
         "characterId": 144405,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_144405",
         "sourceStatus": "verified"
       },
@@ -11132,6 +11283,9 @@
         "type": "character-quest",
         "characterId": 144417,
         "variant": "生命樹の祝福",
+        "questOrder": 2,
+        "titleJa": "みんなとの素敵な関係",
+        "titleZh": "和大家的美好关系",
         "resource": "event/story/story_010127",
         "sourceStatus": "verified"
       },
@@ -11232,8 +11386,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 144409,
+        "characterId": 444409,
         "variant": "憧れの煌めく新星",
+        "questOrder": 4,
+        "titleJa": "野外引きこもり術",
+        "titleZh": "在户外闭门不出的办法",
         "resource": "event/story/story_007492",
         "sourceStatus": "verified"
       },
@@ -11622,6 +11779,8 @@
         "type": "new",
         "characterId": 144405,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_144405",
         "sharedResources": [
           "event/new/new_144406"

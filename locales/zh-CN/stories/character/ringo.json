@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151909,
+        "characterId": 151910,
         "variant": "七夕",
+        "questOrder": 3,
+        "titleJa": "リンゴの美しい空",
+        "titleZh": "苹果的美丽天空",
         "resource": "event/story/story_002677",
         "sourceStatus": "verified"
       },
@@ -215,6 +218,8 @@
         "type": "affection-saku",
         "characterId": 151909,
         "variant": "七夕",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_151909_2",
         "sourceStatus": "verified"
       },
@@ -623,6 +628,8 @@
         "type": "affection",
         "characterId": 151909,
         "variant": "七夕",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_151909",
         "sourceStatus": "verified"
       },
@@ -945,6 +952,8 @@
         "type": "affection",
         "characterId": 151903,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_151903",
         "sourceStatus": "verified"
       },
@@ -1353,8 +1362,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151903,
+        "characterId": 151904,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "リンゴの美しさ",
+        "titleZh": "苹果之美",
         "resource": "event/story/story_000478",
         "sourceStatus": "verified"
       },
@@ -1575,6 +1587,8 @@
         "type": "affection",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_151917",
         "sourceStatus": "verified"
       },
@@ -1967,6 +1981,9 @@
         "type": "character-quest",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "questOrder": 2,
+        "titleJa": "ガーデンウェディング",
+        "titleZh": "花园婚礼",
         "resource": "event/story/story_008482",
         "sourceStatus": "verified"
       },
@@ -2097,6 +2114,8 @@
         "type": "new",
         "characterId": 151903,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_151903",
         "sharedResources": [
           "event/new/new_151904"
@@ -2127,6 +2146,9 @@
         "type": "character-quest",
         "characterId": 151903,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "美しいものへ",
+        "titleZh": "献给美丽之物",
         "resource": "event/story/story_000476",
         "sourceStatus": "verified"
       },
@@ -2315,8 +2337,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151909,
+        "characterId": 451909,
         "variant": "七夕",
+        "questOrder": 4,
+        "titleJa": "可愛く美しく",
+        "titleZh": "可爱又美丽",
         "resource": "event/story/story_004166",
         "sourceStatus": "verified"
       },
@@ -2659,6 +2684,8 @@
         "type": "new",
         "characterId": 151909,
         "variant": "七夕",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_151909",
         "sharedResources": [
           "event/new/new_151910"
@@ -2687,6 +2714,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000138",
         "sourceStatus": "verified"
       },
@@ -2725,6 +2754,8 @@
         "type": "affection",
         "characterId": 151903,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_151903",
         "sourceStatus": "verified"
       },
@@ -2981,6 +3012,8 @@
         "type": "affection-saku",
         "characterId": 151903,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_151903_2",
         "sourceStatus": "verified"
       },
@@ -3355,6 +3388,9 @@
         "type": "character-quest",
         "characterId": 151903,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "注がれる視線",
+        "titleZh": "投来的目光",
         "resource": "event/story/story_000477",
         "sourceStatus": "verified"
       },
@@ -3533,6 +3569,9 @@
         "type": "character-quest",
         "characterId": 151909,
         "variant": "七夕",
+        "questOrder": 2,
+        "titleJa": "美しき汗",
+        "titleZh": "美丽的汗水",
         "resource": "event/story/story_002676",
         "sourceStatus": "verified"
       },
@@ -3679,6 +3718,8 @@
         "type": "affection-saku",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_151917_2",
         "sourceStatus": "verified"
       },
@@ -4097,8 +4138,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151917,
+        "characterId": 151918,
         "variant": "ジューンブライド",
+        "questOrder": 3,
+        "titleJa": "リンゴの望む結婚式",
+        "titleZh": "苹果向往的婚礼",
         "resource": "event/story/story_008483",
         "sourceStatus": "verified"
       },
@@ -4345,8 +4389,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151917,
+        "characterId": 451917,
         "variant": "ジューンブライド",
+        "questOrder": 4,
+        "titleJa": "綺麗に囲まれて",
+        "titleZh": "被美丽环绕",
         "resource": "event/story/story_009402",
         "sourceStatus": "verified"
       },
@@ -4861,6 +4908,9 @@
         "type": "character-quest",
         "characterId": 151909,
         "variant": "七夕",
+        "questOrder": 1,
+        "titleJa": "天の川の行方",
+        "titleZh": "银河的去向",
         "resource": "event/story/story_002675",
         "sourceStatus": "verified"
       },
@@ -4999,6 +5049,9 @@
         "type": "character-quest",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "questOrder": 1,
+        "titleJa": "結婚式体験会へ",
+        "titleZh": "去体验婚礼",
         "resource": "event/story/story_008481",
         "sourceStatus": "verified"
       },
@@ -5173,6 +5226,8 @@
         "type": "affection",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_151917",
         "sourceStatus": "verified"
       },
@@ -5485,6 +5540,8 @@
         "type": "affection",
         "characterId": 151909,
         "variant": "七夕",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_151909",
         "sourceStatus": "verified"
       },
@@ -5881,8 +5938,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 151903,
+        "characterId": 451903,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "教えて、花騎士先生！",
+        "titleZh": "告诉我吧，花骑士老师！",
         "resource": "event/story/story_002006",
         "sourceStatus": "verified"
       },
@@ -6181,6 +6241,8 @@
         "type": "new",
         "characterId": 151917,
         "variant": "ジューンブライド",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_151917",
         "sourceStatus": "verified"
       },

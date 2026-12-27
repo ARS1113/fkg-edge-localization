@@ -13,6 +13,8 @@
         "type": "affection-saku",
         "characterId": 168307,
         "variant": "イースター",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_168307_2",
         "sourceStatus": "verified"
       },
@@ -251,6 +253,8 @@
         "type": "new",
         "characterId": 168301,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_168301",
         "sharedResources": [
           "event/new/new_168302"
@@ -281,6 +285,8 @@
         "type": "affection",
         "characterId": 168301,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_168301",
         "sourceStatus": "verified"
       },
@@ -617,6 +623,9 @@
         "type": "character-quest",
         "characterId": 168307,
         "variant": "イースター",
+        "questOrder": 2,
+        "titleJa": "家族愛に心打たれて",
+        "titleZh": "为亲情所动",
         "resource": "event/story/story_010210",
         "sourceStatus": "verified"
       },
@@ -837,8 +846,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168305,
+        "characterId": 168306,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "ヘナと華やいだ朝",
+        "titleZh": "散沫花与绚烂的清晨",
         "resource": "event/story/story_007187",
         "sourceStatus": "verified"
       },
@@ -1043,6 +1055,9 @@
         "type": "character-quest",
         "characterId": 168301,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "愛の形を見つけたい",
+        "titleZh": "想找到爱的模样",
         "resource": "event/story/story_003958",
         "sourceStatus": "verified"
       },
@@ -1259,8 +1274,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168307,
+        "characterId": 168308,
         "variant": "イースター",
+        "questOrder": 3,
+        "titleJa": "ヘナのイースターの行方",
+        "titleZh": "散沫花的复活节将何去何从",
         "resource": "event/story/story_010211",
         "sourceStatus": "verified"
       },
@@ -1447,6 +1465,9 @@
         "type": "character-quest",
         "characterId": 168301,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "愛が売っている！？",
+        "titleZh": "竟然有爱出售！？",
         "resource": "event/story/story_003959",
         "sourceStatus": "verified"
       },
@@ -1641,6 +1662,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000380",
         "sourceStatus": "verified"
       },
@@ -1677,8 +1700,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168307,
+        "characterId": 468307,
         "variant": "イースター",
+        "questOrder": 4,
+        "titleJa": "愛の卵を探す日",
+        "titleZh": "寻找爱之蛋的日子",
         "resource": "event/story/story_010807",
         "sourceStatus": "verified"
       },
@@ -2153,6 +2179,8 @@
         "type": "affection",
         "characterId": 168305,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_168305",
         "sourceStatus": "verified"
       },
@@ -2507,6 +2535,9 @@
         "type": "character-quest",
         "characterId": 168305,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "サンタの補佐",
+        "titleZh": "圣诞老人的小帮手",
         "resource": "event/story/story_007185",
         "sourceStatus": "verified"
       },
@@ -2709,8 +2740,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168305,
+        "characterId": 468305,
         "variant": "クリスマス",
+        "questOrder": 4,
+        "titleJa": "クリスマスのワクワク",
+        "titleZh": "圣诞节的期待",
         "resource": "event/story/story_008458",
         "sourceStatus": "verified"
       },
@@ -3141,6 +3175,8 @@
         "type": "affection",
         "characterId": 168305,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_168305",
         "sourceStatus": "verified"
       },
@@ -3535,8 +3571,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168301,
+        "characterId": 468301,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "背中から降りて",
+        "titleZh": "从背上下来",
         "resource": "event/story/story_005695",
         "sourceStatus": "verified"
       },
@@ -3887,6 +3926,8 @@
         "type": "new",
         "characterId": 168307,
         "variant": "イースター",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_168307",
         "sourceStatus": "verified"
       },
@@ -3913,6 +3954,8 @@
         "type": "affection-saku",
         "characterId": 168301,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_168301_2",
         "sourceStatus": "verified"
       },
@@ -4305,6 +4348,9 @@
         "type": "character-quest",
         "characterId": 168307,
         "variant": "イースター",
+        "questOrder": 1,
+        "titleJa": "可愛いうさぎの訪れ",
+        "titleZh": "可爱的小兔子来访",
         "resource": "event/story/story_010209",
         "sourceStatus": "verified"
       },
@@ -4521,6 +4567,8 @@
         "type": "affection",
         "characterId": 168307,
         "variant": "イースター",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_168307",
         "sourceStatus": "verified"
       },
@@ -4857,6 +4905,8 @@
         "type": "affection-saku",
         "characterId": 168305,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_168305_2",
         "sourceStatus": "verified"
       },
@@ -5267,6 +5317,8 @@
         "type": "affection",
         "characterId": 168301,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_168301",
         "sourceStatus": "verified"
       },
@@ -5689,6 +5741,8 @@
         "type": "new",
         "characterId": 168305,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_168305",
         "sharedResources": [
           "event/new/new_168306",
@@ -5721,6 +5775,9 @@
         "type": "character-quest",
         "characterId": 168305,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "今の思い出と過去の思い出",
+        "titleZh": "现在的回忆与过去的回忆",
         "resource": "event/story/story_007186",
         "sourceStatus": "verified"
       },
@@ -5909,6 +5966,8 @@
         "type": "affection",
         "characterId": 168307,
         "variant": "イースター",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_168307",
         "sourceStatus": "verified"
       },
@@ -6159,8 +6218,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 168301,
+        "characterId": 168302,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ヘナの愛は遥か輝く",
+        "titleZh": "散沫花的爱闪耀到远方",
         "resource": "event/story/story_003960",
         "sourceStatus": "verified"
       },

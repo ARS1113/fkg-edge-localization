@@ -13,6 +13,9 @@
         "type": "character-quest",
         "characterId": 130083,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "メンテナンスの依頼",
+        "titleZh": "枪械保养委托",
         "resource": "event/story/story_010828",
         "sourceStatus": "verified"
       },
@@ -267,8 +270,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 130083,
+        "characterId": 130084,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ソラマメの好きなことは",
+        "titleZh": "蚕豆喜欢做什么",
         "resource": "event/story/story_010830",
         "sourceStatus": "verified"
       },
@@ -523,6 +529,9 @@
         "type": "character-quest",
         "characterId": 130083,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "睡眠より銃",
+        "titleZh": "有枪就不想睡",
         "resource": "event/story/story_010829",
         "sourceStatus": "verified"
       },
@@ -765,6 +774,8 @@
         "type": "affection",
         "characterId": 130083,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_130083",
         "sourceStatus": "verified"
       },
@@ -1159,6 +1170,8 @@
         "type": "affection",
         "characterId": 130083,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_130083",
         "sourceStatus": "verified"
       },
@@ -1549,6 +1562,8 @@
         "type": "new",
         "characterId": 130083,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_130083",
         "sourceStatus": "verified"
       },

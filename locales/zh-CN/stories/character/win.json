@@ -11,8 +11,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 110021,
+        "characterId": 110022,
         "variant": "",
+        "questOrder": 3,
+        "titleJa": "ウィン、『初めて』に触れて",
+        "titleZh": "Win触碰「第一次」",
         "resource": "event/story/story_009254",
         "sourceStatus": "verified"
       },
@@ -273,6 +276,8 @@
         "type": "affection",
         "characterId": 110021,
         "variant": "",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_110021",
         "sourceStatus": "verified"
       },
@@ -663,6 +668,9 @@
         "type": "character-quest",
         "characterId": 110029,
         "variant": "雪原のフォーマルワンピース",
+        "questOrder": 2,
+        "titleJa": "笑顔の影に隠れた寂しさ",
+        "titleZh": "笑容背后的寂寞",
         "resource": "event/story/story_010424",
         "sourceStatus": "verified"
       },
@@ -903,6 +911,8 @@
         "type": "new",
         "characterId": 110029,
         "variant": "雪原のフォーマルワンピース",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110029",
         "sourceStatus": "verified"
       },
@@ -929,6 +939,9 @@
         "type": "character-quest",
         "characterId": 110029,
         "variant": "雪原のフォーマルワンピース",
+        "questOrder": 1,
+        "titleJa": "新しい服を仕立てに……",
+        "titleZh": "去做一身新衣服……",
         "resource": "event/story/story_010423",
         "sourceStatus": "verified"
       },
@@ -1173,6 +1186,9 @@
         "type": "character-quest",
         "characterId": 110031,
         "variant": "クリスマス",
+        "questOrder": 2,
+        "titleJa": "人の子にとってのクリスマスとは",
+        "titleZh": "圣诞节对人类孩子意味着什么",
         "resource": "event/story/story_010501",
         "sourceStatus": "verified"
       },
@@ -1377,6 +1393,8 @@
         "type": "affection",
         "characterId": 110029,
         "variant": "雪原のフォーマルワンピース",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_110029",
         "sourceStatus": "verified"
       },
@@ -1785,8 +1803,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 110031,
+        "characterId": 110032,
         "variant": "クリスマス",
+        "questOrder": 3,
+        "titleJa": "ウィンが望むクリスマス",
+        "titleZh": "Win期待的圣诞节",
         "resource": "event/story/story_010502",
         "sourceStatus": "verified"
       },
@@ -1989,6 +2010,8 @@
         "type": "affection",
         "characterId": 110031,
         "variant": "クリスマス",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_110031",
         "sourceStatus": "verified"
       },
@@ -2333,6 +2356,9 @@
         "type": "character-quest",
         "characterId": 110031,
         "variant": "クリスマス",
+        "questOrder": 1,
+        "titleJa": "学ぶべきクリスマスという文化",
+        "titleZh": "值得了解的圣诞文化",
         "resource": "event/story/story_010500",
         "sourceStatus": "verified"
       },
@@ -2547,6 +2573,8 @@
         "type": "affection-saku",
         "characterId": 110021,
         "variant": "",
+        "titleJa": "寝室(好感度・咲100%)",
+        "titleZh": "寝室(好感度·咲100%)",
         "resource": "event/hscene_r18/hscene_r18_110021_2",
         "sourceStatus": "verified"
       },
@@ -2879,6 +2907,8 @@
         "type": "new",
         "characterId": 110031,
         "variant": "クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110031",
         "sourceStatus": "verified"
       },
@@ -2905,6 +2935,8 @@
         "type": "affection",
         "characterId": 110021,
         "variant": "",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_110021",
         "sourceStatus": "verified"
       },
@@ -3321,6 +3353,9 @@
         "type": "character-quest",
         "characterId": 110021,
         "variant": "",
+        "questOrder": 1,
+        "titleJa": "心配性の世界花",
+        "titleZh": "爱操心的世界花",
         "resource": "event/story/story_009252",
         "sourceStatus": "verified"
       },
@@ -3529,8 +3564,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 110029,
+        "characterId": 110030,
         "variant": "雪原のフォーマルワンピース",
+        "questOrder": 3,
+        "titleJa": "ウィンは信じ、そして見守る",
+        "titleZh": "Win选择相信，也选择守望",
         "resource": "event/story/story_010425",
         "sourceStatus": "verified"
       },
@@ -3769,8 +3807,11 @@
       "meta": {
         "dir": "story",
         "type": "character-quest",
-        "characterId": 110021,
+        "characterId": 410021,
         "variant": "",
+        "questOrder": 4,
+        "titleJa": "心配性な世界花の葛藤",
+        "titleZh": "爱操心的世界花的挣扎",
         "resource": "event/story/story_010453",
         "sourceStatus": "verified"
       },
@@ -4261,6 +4302,8 @@
         "type": "affection",
         "characterId": 110031,
         "variant": "クリスマス",
+        "titleJa": "好感度100%",
+        "titleZh": "好感度100%",
         "resource": "event/dscene/dscene_110031",
         "sourceStatus": "verified"
       },
@@ -4615,6 +4658,8 @@
         "type": "new",
         "characterId": 110021001,
         "variant": "毛玉形態",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110021001",
         "sourceStatus": "verified"
       },
@@ -4641,6 +4686,8 @@
         "type": "new",
         "characterId": 110021,
         "variant": "",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110021",
         "sourceStatus": "verified"
       },
@@ -4667,6 +4714,8 @@
         "type": "new",
         "characterId": 110021004,
         "variant": "毛玉クリスマス",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110021004",
         "sourceStatus": "verified"
       },
@@ -4693,6 +4742,9 @@
         "type": "character-quest",
         "characterId": 110021,
         "variant": "",
+        "questOrder": 2,
+        "titleJa": "人の子の姿で",
+        "titleZh": "以人类孩子的模样",
         "resource": "event/story/story_009253",
         "sourceStatus": "verified"
       },
@@ -4925,6 +4977,8 @@
       "meta": {
         "dir": "ks",
         "type": "blessing",
+        "titleJa": "永遠の誓い(祝福)",
+        "titleZh": "永恒誓约(祝福)",
         "resource": "event/ks/ks_000756",
         "sourceStatus": "verified"
       },
@@ -4963,6 +5017,8 @@
         "type": "affection",
         "characterId": 110029,
         "variant": "雪原のフォーマルワンピース",
+        "titleJa": "寝室(好感度100%)",
+        "titleZh": "寝室(好感度100%)",
         "resource": "event/hscene_r18/hscene_r18_110029",
         "sourceStatus": "verified"
       },
@@ -5301,6 +5357,8 @@
         "type": "new",
         "characterId": 110021005,
         "variant": "毛玉 THE ゴールデン",
+        "titleJa": "初入手",
+        "titleZh": "初入手",
         "resource": "event/new/new_110021005",
         "sourceStatus": "verified"
       },
