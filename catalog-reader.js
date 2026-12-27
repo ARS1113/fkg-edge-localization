@@ -1,6 +1,25 @@
 const localeRoot = "locales/zh-CN";
 const storyFolders = new Set(["character story", "main and event story"]);
 const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", ...storyFolders];
+const maxReadConcurrency = 16;
+
+let activeReads = 0;
+const pendingReads = [];
+
+function runLimitedRead(task) {
+  return new Promise((resolve, reject) => {
+    const start = () => {
+      activeReads++;
+      Promise.resolve().then(task).then(resolve, reject).finally(() => {
+        activeReads--;
+        const next = pendingReads.shift();
+        if (next) next();
+      });
+    };
+    if (activeReads < maxReadConcurrency) start();
+    else pendingReads.push(start);
+  });
+}
 
 async function readFolder(root, name) {
   const directoryName = name === "ui" ? "ui and others" : name;
@@ -26,21 +45,22 @@ async function readFolder(root, name) {
     return files.map(({ relative }) => relative).filter((name) => /^[a-f0-9]{32}\.bin$/u.test(name));
   }
   const json = Object.create(null);
-  const queue = files.values();
-  async function readFiles() {
-    for (const {entry,relative} of queue) {
-      if (!relative.endsWith(".json")) continue;
-      try {
-        const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
-        const value = JSON.parse((await file.text()).replace(/^\uFEFF/u, ""));
-        if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("需要 JSON 对象");
+  const jsonFiles = files.filter(({ relative }) => relative.endsWith(".json"));
+  await Promise.all(jsonFiles.map(({ entry, relative }) => runLimitedRead(async () => {
+    try {
+      const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+      const value = JSON.parse((await file.text()).replace(/^\uFEFF/u, ""));
+      if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("需要 JSON 对象");
+      if (name === "voice-subtitles" && globalThis.FKGLocaleSchema) {
+        const stripped = globalThis.FKGLocaleSchema.stripVoiceSubtitlesFile(value);
+        if (stripped) json[relative] = stripped;
+      } else {
         json[relative] = value;
-      } catch (error) {
-        console.warn(`[FKG 汉化] 略过 ${path}/${relative}`, error);
       }
+    } catch (error) {
+      console.warn(`[FKG 汉化] 略过 ${path}/${relative}`, error);
     }
-  }
-  await Promise.all(Array.from({length: name === "story-meta" ? Math.min(32,files.length) : files.length},readFiles));
+  })));
   return { json };
 }
 

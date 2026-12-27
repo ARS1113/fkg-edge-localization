@@ -317,16 +317,26 @@ background.importScripts = filename => {
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
 const catalog = background.buildCatalog(folders);
 {
-  // Exercise the extension's paginated DirectoryEntry API, including repeated basenames.
+  // Exercise the extension's paginated DirectoryEntry API, global concurrency cap,
+  // voice-subtitle IPC stripping, and repeated basenames.
   const reader = vm.createContext({window:{},console});
   reader.window.parent = reader.window;
+  vm.runInContext(read("src/shared/locale-schema.js"),reader,{filename:"src/shared/locale-schema.js"});
   vm.runInContext(read("catalog-reader.js"),reader,{filename:"catalog-reader.js"});
+  let inflight = 0, peakInflight = 0;
   const directory = (name,children) => ({name,isDirectory:true,createReader() {
     let offset = 0;
     return {readEntries(resolve) { resolve(children.slice(offset,offset+=2)); }};
   }});
   const file = (name,value) => ({name,isFile:true,file(resolve) {
-    resolve({text:async()=>JSON.stringify(value)});
+    inflight++;
+    if (inflight > peakInflight) peakInflight = inflight;
+    resolve({text:async()=>{
+      await Promise.resolve();
+      const text = JSON.stringify(value);
+      inflight--;
+      return text;
+    }});
   }});
   const categories = ["character","main","side","event","collab"];
   const tree = directory("story-meta",[
@@ -339,6 +349,29 @@ const catalog = background.buildCatalog(folders);
   const result = await reader.readFolder({getDirectory(path,options,resolve){resolve(tree);}},"story-meta");
   assert.equal(Object.keys(result.json).length,6);
   for (const type of categories) assert.equal(result.json["speakers/"+type+"/batch/01.json"].type,type);
+
+  // Verify global concurrency cap across 40 concurrent files
+  peakInflight = 0;
+  const manyTree = directory("characters", Array.from({length: 40}, (_, i) => file(`c-${i}.json`, {i})));
+  const manyResult = await reader.readFolder({getDirectory(path,options,resolve){resolve(manyTree);}},"characters");
+  assert.equal(Object.keys(manyResult.json).length, 40);
+  assert.ok(peakInflight <= 16, `expected peak concurrency <= 16, got ${peakInflight}`);
+
+  // Verify voice-subtitle IPC stripping drops ja/source while preserving zhCN identically
+  const voiceTree = directory("voice-subtitles", [
+    file("hanamomo.json", {
+      characterVersion: "花桃",
+      voices: {
+        "c/131913/fkg_generalvoice001": { ja: "こんにちは", zhCN: "你好", source: "transcribe-provenance" },
+      },
+    }),
+  ]);
+  const voiceResult = await reader.readFolder({getDirectory(path,options,resolve){resolve(voiceTree);}},"voice-subtitles");
+  const strippedPayload = JSON.stringify(voiceResult.json);
+  assert.equal(strippedPayload.includes("transcribe-provenance"), false);
+  assert.equal(strippedPayload.includes("こんにちは"), false);
+  assert.equal(voiceResult.json["hanamomo.json"].bundle, "voice-subtitles");
+  assert.equal(voiceResult.json["hanamomo.json"].voices["c/131913/fkg_generalvoice001"], "你好");
 }
 const speakerNames = file => catalog.storySpeakerGroups.find(group=>group.files.includes(file)).names;
 {
