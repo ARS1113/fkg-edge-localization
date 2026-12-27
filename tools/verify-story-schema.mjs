@@ -292,11 +292,11 @@ assert.deepEqual(patchB.fp, fpB.short);
   assert.equal(devFallbackRes.json["story-index.json"].counts.stories, 4);
 }
 
-// 5. background.js: buildCatalog equivalence + DNR coexistence (JSON overrides legacy BIN)
+// 5. background.js: buildCatalog equivalence in dev & packed modes (zero DNR rules)
 {
   const bgCtx = vm.createContext({
     console,
-    chrome: { runtime: { onMessage: { addListener() {} } }, declarativeNetRequest: {} },
+    chrome: { runtime: { onMessage: { addListener() {} } } },
     importScripts(file) { vm.runInContext(read(file), bgCtx, { filename: file }); },
   });
   vm.runInContext(read("background.js"), bgCtx, { filename: "background.js" });
@@ -308,33 +308,15 @@ assert.deepEqual(patchB.fp, fpB.short);
     equipment: { json: {} },
     garden: { json: {} },
     archive: { json: {} },
-    "story-meta": {
-      json: {
-        "story-paths.json": {
-          storyPaths: {
-            [`${idA}.bin`]: [`assets/event/dscene/${idA}.bin`],
-            "33333333333333333333333333333333.bin": ["assets/event/dscene/33333333333333333333333333333333.bin"],
-          },
-        },
-      },
-    },
+    "story-meta": { json: {} },
     "flower-memory": { json: {} },
     skills: { json: {} },
     characters: { json: {} },
     "voice-subtitles": { json: {} },
-    "character story": [`${idA}.bin`, "33333333333333333333333333333333.bin"],
-    "main and event story": [],
   };
 
-  const legacyRules = bgCtx.buildStoryRules(baseFolders).filter((r) => r.action.type === "redirect");
-  assert.equal(legacyRules.length, 2);
-
-  const mixedFolders = { ...baseFolders, stories: { json: maintFiles } };
-  const mixedRules = bgCtx.buildStoryRules(mixedFolders).filter((r) => r.action.type === "redirect");
-  assert.equal(mixedRules.length, 1);
-  assert.match(mixedRules[0].condition.urlFilter, /33333333333333333333333333333333\.bin/);
-
-  const catDev = bgCtx.buildCatalog(mixedFolders);
+  assert.equal(bgCtx.buildStoryRules, undefined, "S5 清理后不应残留 buildStoryRules");
+  const catDev = bgCtx.buildCatalog({ ...baseFolders, stories: { json: maintFiles } });
   const catPacked = bgCtx.buildCatalog({ ...baseFolders, stories: { json: { "story-index.json": packedIndex } } });
   assert.equal(catDev.storyIndex.counts.stories, 4);
   assert.equal(catPacked.storyIndex.counts.stories, 4);
@@ -830,14 +812,14 @@ assert.deepEqual(patchB.fp, fpB.short);
     ns.api.storyPackRequestTimeoutMs = undefined;
   }
 
-  // 7i. Legacy extension BIN redirect still works without JSON double-patching
+  // 7i. Unregistered story URL stays original Japanese with zero pack requests
   {
     const beforeReqs = packRequestCount;
     const loader = new EventScriptLoader();
     const url = `${host}assets/event/dscene/${idLegacyOnly}.bin`;
     loader._urlLoader.resources[url] = {
-      data: "csv-legacy-bin",
-      xhr: { responseURL: `chrome-extension://ext/locales/zh-CN/character%20story/${idLegacyOnly}.bin` },
+      data: "csv-unregistered",
+      xhr: { responseURL: url },
     };
     loader.load(url);
     loader.complete(loader._urlLoader);
@@ -845,12 +827,12 @@ assert.deepEqual(patchB.fp, fpB.short);
     assert.equal(packRequestCount, beforeReqs);
     const mgr = new EventScriptManager();
     mgr._loader = loader;
-    mgr.parse("csv-legacy-bin", () => ({ scripts: [new MessageScript(0, "旧キャラ", "已汉化BIN正文")] }));
+    mgr.parse("csv-unregistered", () => ({ scripts: [new MessageScript(0, "未収録キャラ", "未汉化日文原文")] }));
     const win = new EventSceneMessageWindow();
     win.startMessage(mgr._scripts[0]._data);
-    assert.equal(win._name.text, "旧角色");
-    assert.equal(win._message.text, "已汉化BIN正文");
-    assert.equal(ns.getMeta(win._message).story, true);
+    assert.equal(win._name.text, "未収録キャラ");
+    assert.equal(win._message.text, "未汉化日文原文");
+    assert.equal(ns.getMeta(win._message).story, false);
   }
 }
 

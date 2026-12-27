@@ -1,9 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import vm from "node:vm";
-import { storyMetaFiles } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
@@ -17,305 +15,23 @@ const folders = Object.fromEntries([
   ["garden","garden"],["archive","archive"],["story-meta","story-meta"],["flower-memory","flower-memory"],
   ["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"],
 ].map(([key,dir]) => [
-  key,{json:Object.fromEntries((key === "story-meta" ? storyMetaFiles(new URL(catalogRoot+dir+"/",root)) :
-    readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json"))).map(name=>[name,parse(catalogRoot+dir+"/"+name)]))},
+  key,{json:Object.fromEntries(
+    readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".json")).map(name=>[name,parse(catalogRoot+dir+"/"+name)])
+  )},
 ]));
-for (const dir of ["character story","main and event story"]) {
-  folders[dir] = readdirSync(new URL(catalogRoot+dir+"/",root)).filter(name=>name.endsWith(".bin"));
-}
-const baseline = parse("tools/baseline-inventory.json");
-// Migrated stories revised for approved terminology (forest name, 执务室, 弗拉斯贝格 & roster character names).
-const revisedStories = new Map([
-  ["locales/zh-CN/character story/02618cefe7ac76374f6d0fcbcb5bcf4c.bin", { size: 3022, sha256: "bf4d2f2653b287db9b495c0587b806fba619a91de2d7587c636fe119048c6026" }],
-  ["locales/zh-CN/character story/04c9132089005ef9c3b472be5acc608b.bin", { size: 3927, sha256: "59c56ad35abbb648e92c09da3e716e9a1039cda9174cc3f490db4291bc2603c9" }],
-  ["locales/zh-CN/character story/05753d8ff1bc6fe27cffb7efc15a7157.bin", { size: 4026, sha256: "c9abbf526fcb962b37625fc82c7f44ae011dca50c339395d0ddfefc304e331a6" }],
-  ["locales/zh-CN/character story/05e80843ff051a544752c4a7a9ca3b87.bin", { size: 3714, sha256: "4b6395a9f27f25c30e5b4a91ad43034304d2ce635e7c37d82b76b355c0779336" }],
-  ["locales/zh-CN/character story/0789466255377a368b66171bc5114316.bin", { size: 4278, sha256: "918edba0433677decd67e68588c8fca69f94e46f2a381ce33793e4bee261b726" }],
-  ["locales/zh-CN/character story/0977d08a5b2aa6e82d7e80e0a0008b9e.bin", { size: 3776, sha256: "4cdfda9e7ca9ef40f5b78050ec35d4d9222863efe9465988767b142e3cf68e96" }],
-  ["locales/zh-CN/character story/0a0812fe860feea2b375b67c8de6fefe.bin", { size: 3819, sha256: "323152a976c902b31fb9e133340b3a013fcd7b1c0d6e4b724ee0d0c650db333d" }],
-  ["locales/zh-CN/character story/0d979a70344c54302fe0e19f61cfee24.bin", { size: 2771, sha256: "f876b1c75dc4c128489ac81402b50c8728e5a6e09b9ee78ab85e10bdbcb029d8" }],
-  ["locales/zh-CN/character story/0dbd9caeb82c884e093a836021a10a4a.bin", { size: 4242, sha256: "544be0882e8c5f8342206506952cbe06f8c11cc4d862ccfe9c2aa95110d8d284" }],
-  ["locales/zh-CN/character story/0e633d46c891dc75e130c42476efc093.bin", { size: 2308, sha256: "bfd84cb1fc1e5f61f08d69c4ee6b2b063fceebfb767f764ec1f47c62f6e1e92c" }],
-  ["locales/zh-CN/character story/0eed5b52486c8e41b577f04c1d47784e.bin", { size: 2746, sha256: "fb420911034ac686bb89c5b93854a447cdff9efe3de99edbfc57f62bf00d5bf2" }],
-  ["locales/zh-CN/character story/1255a2c45d19949b040e2b685b13a5a5.bin", { size: 2259, sha256: "f9e6d13ab6cf5b21b0ab034e61c573ca3659447ebb13bbbdaffefa11db783492" }],
-  ["locales/zh-CN/character story/13069d8f47e7fc77ca203b8da7100bca.bin", { size: 4221, sha256: "e5abb823326ffb7d1788d48d4d5e8c5b8747c7bebc9b9489e7f552f9a401a6b5" }],
-  ["locales/zh-CN/character story/13f29ffd91bbde9a2f825db7e10ab49a.bin", { size: 3263, sha256: "32db435cd283feaf0545206a746067993ba654566563c37ed40b2d1b6d6d2827" }],
-  ["locales/zh-CN/character story/148dc779a65f269349b3f1212955a79e.bin", { size: 3982, sha256: "7a519efb708a6544f828e96482c9d0eef815eec23fb5c63fafd194d06ff3b343" }],
-  ["locales/zh-CN/character story/1675f3233a30922d857191323fd0927f.bin", { size: 529, sha256: "96bda3f07d72d23f111c8cceba61b878e054f730834d2e61365f54a0a8539f00" }],
-  ["locales/zh-CN/character story/17e13bb3f750a1ddaa1e73543977a455.bin", { size: 2734, sha256: "ee793dcc61aea4f2ee2384e7d4ef04f8996c95467ba56987ce38905cc3b8db54" }],
-  ["locales/zh-CN/character story/17f14356be1a8a8c74a5dbf496289529.bin", { size: 2695, sha256: "364fe6c5a4316aebe13c628475f69f26ad2a365adf6e64160111101781af8f9d" }],
-  ["locales/zh-CN/character story/1802b19dbd5dfe77ce8143b7f15821ff.bin", { size: 1395, sha256: "867ec479fa1d4bc39f4d7b61b2f68283c67f414bc19809c927fa051812015a69" }],
-  ["locales/zh-CN/character story/18be03b1d9835dab15966f608060869d.bin", { size: 2557, sha256: "f82c4614bb223aef3ddd88a8cd990097450bf5d3df595127dbe6e14aac76aefc" }],
-  ["locales/zh-CN/character story/19125556e246869c626f563f98750533.bin", { size: 2871, sha256: "d76454e61d679b48582ac91c02e89e7f1fa84e887aa4466c004cf5da3182cd3b" }],
-  ["locales/zh-CN/character story/1b24be4d76dd2574f73e90c637c31d47.bin", { size: 2909, sha256: "767e2109db24cbbbda8f7b676bcc83f31423236e15731cb59c208b8cd21a81c7" }],
-  ["locales/zh-CN/character story/1be5bf50b294fe1a19d7c8834b618967.bin", { size: 3198, sha256: "0818a9abd0e81bd1601422060d93645d585f4ff543675f0a78b8832579cffadf" }],
-  ["locales/zh-CN/character story/1c6e69533b4304e88897716472d0b8a8.bin", { size: 2508, sha256: "f3ba42969b175c68a538205fcf9e7f37a88f922080b1f247149dba04c989d1e8" }],
-  ["locales/zh-CN/character story/1f9ce15e1b01b44a1c1545be2308f91f.bin", { size: 3731, sha256: "bf1508e7dd5025e12903e994bd2c072bce348b5d70d6a9e443a642c64adb0308" }],
-  ["locales/zh-CN/character story/202e60e169450dd426c18d777280fb33.bin", { size: 3317, sha256: "0a0e57a5b809452b79a3d60409bbb3fc89f0321ba6948602009a13d639dcc01d" }],
-  ["locales/zh-CN/character story/212894f7b0b4f8b4c636322ccb8e91f5.bin", { size: 2211, sha256: "91497b7b29c2cdbe8167c341da18876dfa42b4c502f1507ffb07beb423ba2646" }],
-  ["locales/zh-CN/character story/22103432262b795d822a27f450d2ad30.bin", { size: 3640, sha256: "c34ea72c203c0710c8e45b31a58aec6c18daa278323213a17967bd73a3925096" }],
-  ["locales/zh-CN/character story/22304378438c4dba90d7526bad65e3cb.bin", { size: 2610, sha256: "390b1fdb740a60b8d6d44a0bc3430329ae7f6ea110fb7c3e0bc99133c9771c35" }],
-  ["locales/zh-CN/character story/228cfd917dd9a44e6481743181404f9d.bin", { size: 3334, sha256: "c36f8575293862a7f3f64b8aa89fb3f9a0f30420c1040b8d5d5b2c5b20269a44" }],
-  ["locales/zh-CN/character story/22961b6e5fc2e974d1451b9f33e4412c.bin", { size: 3915, sha256: "8c41b6c97660400ddf12a6305d84ecd42a1f9b0a9f53c6a231cfdaf19c6e6834" }],
-  ["locales/zh-CN/character story/229da2bc1b3898354962f2b7abbd8fb7.bin", { size: 4334, sha256: "78724ba777945d5b6f4dd5041aea6ae6491e602a948a4b2bc64a45e054f89fe9" }],
-  ["locales/zh-CN/character story/23cf4cbc74e6b52275a7b0a9f84ac786.bin", { size: 3396, sha256: "ddb81219ca45349e7b680f884da7c86e7223ed7070129ef9e558e1550dd01a11" }],
-  ["locales/zh-CN/character story/253112ad15559221740490fe5f128978.bin", { size: 4505, sha256: "5b84733019f51a2b590decb6b26601bb44f02c0b8a04c190c8734230a53b7695" }],
-  ["locales/zh-CN/character story/2817df01447fed983cac41f6e3df9aa1.bin", { size: 5029, sha256: "14579eef86f24a6d1827cdf64230f1ea14840552b909c916b363b8eb64256a31" }],
-  ["locales/zh-CN/character story/28bf71d61c655d9d3c7a28e753d0dc0c.bin", { size: 2500, sha256: "89ee25900be40a1816cea6a29b85718d94ec3b0e536647956a9b959e632cf314" }],
-  ["locales/zh-CN/character story/29872b2f583e278cf2f3f4015fd0fc78.bin", { size: 3045, sha256: "8282a59a59d7094870378daf4cd1b7af7c3d17a94f3fde67d5c3e9fe3a055449" }],
-  ["locales/zh-CN/character story/2a60e01b1d9344a5c7cb9b0748c20b68.bin", { size: 1035, sha256: "5f85dd3e64a583bf302d5901c2db0ab9386751ef9a9966356d076894825d0756" }],
-  ["locales/zh-CN/character story/2b4717c65d831ad2db7b3beb2367ace1.bin", { size: 3965, sha256: "f86be4948709a75fdd4a747d1f6b68acbb686d4886e95b4eb9848b399b65e6d7" }],
-  ["locales/zh-CN/character story/2bebd1c15c3513e21199be275d6cb2a4.bin", { size: 1035, sha256: "f71734fbea7746db32bd50ebe3cd542237c24568b9407850053fc04a30692244" }],
-  ["locales/zh-CN/character story/2c12ef1c2bad2e1936183e4aa7f6b81a.bin", { size: 4291, sha256: "3650efa30649e258e56e3b7b518365f02b3ab33603a6e2bcee58abc547dececa" }],
-  ["locales/zh-CN/character story/2c1386d40ec60105b2586cab63ca696a.bin", { size: 536, sha256: "579bde6dade258767ee67a994cf4bd88808f328fd27e132404cbf0f7fc397151" }],
-  ["locales/zh-CN/character story/2cbf8265c57197ef0a0c1dbc8ee36dc5.bin", { size: 2850, sha256: "e88b508d4d35d33bafe7780b586ce812a63346419fa42e0c4018ed169ec2de1b" }],
-  ["locales/zh-CN/character story/2d32923aa2b9affbb6448e257e567068.bin", { size: 4260, sha256: "e43d84521655051cfe53c68b5de44cdb169f194e9690d0c0d1d853ba48eb7917" }],
-  ["locales/zh-CN/character story/2eb82abe17e8c1f04113ceb12ac80673.bin", { size: 3327, sha256: "39803ae329fcfe7fa4714b1491be7c8453b8a37cc14be1905d8b36d4f9a23779" }],
-  ["locales/zh-CN/character story/30a59debf4f712d06878224fd2d7693e.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
-  ["locales/zh-CN/character story/325c288f270660f6185ae31437d02282.bin", { size: 2729, sha256: "3002e9c376b92137d9d20f4741540548334149387b7763ae84ddad2538007933" }],
-  ["locales/zh-CN/character story/3371db79a28ecbde06190cc728a0c514.bin", { size: 2959, sha256: "4134ad14f8e8d1cb413d007492ff88b9fd1142c65862d2310e91dafe0d6b3745" }],
-  ["locales/zh-CN/character story/34b15ddf12207edc866de598cbdabacd.bin", { size: 3445, sha256: "9a437ea6377acce20f4887bebe42078ecdbb2c49d3f1039c464889aac3f086a8" }],
-  ["locales/zh-CN/character story/34d30cd7245cc2a80d2998014c22c975.bin", { size: 3886, sha256: "3ab56af08f55b0642e9f9abdcddcfcafbd5361cadbaac3c83bbe71cbfd881218" }],
-  ["locales/zh-CN/character story/35b057a1e42f9cb22342ad9c15b802cb.bin", { size: 3649, sha256: "62e861d5c7d672a93ee1141f56b67d286f41dae2171ec94a56c08759b0a60e00" }],
-  ["locales/zh-CN/character story/386f9acd4a149ab933de5e7e5fe0a849.bin", { size: 3451, sha256: "dce7946727f5ae3014bb8e03ee7de3b49a4ae09fdebf0ac2f0d78722d60d8ca7" }],
-  ["locales/zh-CN/character story/3874e5f81960634804122141391aa853.bin", { size: 2463, sha256: "a9aed0d265cec7e4fd72bc2bf7ea03ee51b9104a57e2df7540b34036941bd094" }],
-  ["locales/zh-CN/character story/38fdfb03020368da284a00d4dd9bc7a5.bin", { size: 2416, sha256: "aa2ea4cd81422acf56644c138ce314a17d4592ae164aeceac5dcc4d872d17234" }],
-  ["locales/zh-CN/character story/3900a60495bc112ff89f0797337eda3f.bin", { size: 3316, sha256: "6eb1ce9797cd25ecbb55b475ef93f7d2fa508a3bb4d4e8097138170ecbb2d1d6" }],
-  ["locales/zh-CN/character story/39a8d8972ce188614311d9ee85e5d37d.bin", { size: 4386, sha256: "8fdf4efc197c827b655ddee9291cff526173886b6265afd74e4927a8fa0e55ba" }],
-  ["locales/zh-CN/character story/3a3a7d86fb3bbeeb9f7ea9719c006074.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
-  ["locales/zh-CN/character story/3a7f9a459560ab894b6157b3c05e0591.bin", { size: 4750, sha256: "1322418d797b570a8b60545b5a23895e9febec80ae787fdb7c195dea48ea0d33" }],
-  ["locales/zh-CN/character story/3a9d1c2f93aa9d2e68b3c3b74a374b9b.bin", { size: 3198, sha256: "9e364b7507b3727c4c137faed3687e31ffab31112169971afb8ba94ca00ee39f" }],
-  ["locales/zh-CN/character story/3a9fd78d4fde77e7affab208eb5b8103.bin", { size: 4195, sha256: "f3438bfa0cdd0b69acb7883aa4898cde7a3181dd106811592c6128cf317fac86" }],
-  ["locales/zh-CN/character story/3c52f80ba1da0ddbc1e3ab914047f8c6.bin", { size: 2254, sha256: "44b6c88a78142eb5bdee3ea5fab7ad36981607f6b2b11cc2671b3bc46b0bf850" }],
-  ["locales/zh-CN/character story/3e1208ac8026e11e7f5dcf414259c7b8.bin", { size: 3804, sha256: "155f89da6172e59f4af97828b1828ca0d3f10365df76cddcb2cc1d6ff691ed68" }],
-  ["locales/zh-CN/character story/3fb81a0b2d6ae7ccb6f5fda3ee29d9f3.bin", { size: 2382, sha256: "58024c41877ea51f1d117e51aebd9d77aa4d35060aff575dafec4c2e8a9efaf2" }],
-  ["locales/zh-CN/character story/40ec4be3ee7385be029420e0dcc8f900.bin", { size: 4177, sha256: "eb5a054d6e00dee4bb7baa4283e83aa5dc9e2195a380dee874d800e677d9325f" }],
-  ["locales/zh-CN/character story/41de130e0f78dca680de4fd1c1d7e646.bin", { size: 4220, sha256: "e425afa83bc656cdeb49980224104da64b6da3d115f249231eb1a5c9223da206" }],
-  ["locales/zh-CN/character story/430b158819b981e4378f1f14795ea072.bin", { size: 3917, sha256: "05512c9d433c1ef423035024d5f760f2341bb31135ca4c8a8376b1dd32dd8e2c" }],
-  ["locales/zh-CN/character story/4337ca7032c3b33e5cd56302e6f25200.bin", { size: 2990, sha256: "c17734fdf61cf688f44fefbddf41f587aeaa92036cb8f968b322f938afedca46" }],
-  ["locales/zh-CN/character story/434fd5e5627979971271bb892c834912.bin", { size: 1037, sha256: "d15e002c0be5f8e1019ecfece0781300682b56dd298b376ef05768bb0ee1e499" }],
-  ["locales/zh-CN/character story/4544e448b7ddd12b0fcddf458819257e.bin", { size: 3717, sha256: "168bb1b8088c5cc245a29e57985872d79a69b535de01ad1e9c1168bbc98c611f" }],
-  ["locales/zh-CN/character story/4989f89b5069707e330b9c943f4fec39.bin", { size: 2776, sha256: "35d1c023bf40b6c5dd6b515492a6898a701d9436fb46090f75352f808aa77f86" }],
-  ["locales/zh-CN/character story/4cba85f3fca500250371fe72bf597d0d.bin", { size: 2817, sha256: "5bede44e2072f1971e0123aec68b181ee82af4d124f3a31a8939e3cf4cfa0e89" }],
-  ["locales/zh-CN/character story/4d218e7d25fb9706e702b7c498bc5b03.bin", { size: 4551, sha256: "b646be6847b47fabc1c14ca38d1084b47fab6aa045f62b8e2ad22ed1268afb7a" }],
-  ["locales/zh-CN/character story/4fa9936f571741b47a54d3a89ee913c3.bin", { size: 4771, sha256: "d5dffeb3cf510c84291aab39a9c7bf487fcbc0805bc2c3021f35de63b4e92abb" }],
-  ["locales/zh-CN/character story/520512fa55c42a2b66129082dac1ce07.bin", { size: 2033, sha256: "28ec30b42b9d0c1100bd1de156fea4f0ddb83093ae5b6cbff4e04acc76b89b70" }],
-  ["locales/zh-CN/character story/531c37ff266c8f20f205a576d1f2e23b.bin", { size: 4435, sha256: "1b00a25798c629a0eb2c38cc5b861cd5b6cc1cbf278d5da1ee88cc26dae283b3" }],
-  ["locales/zh-CN/character story/53d7d59cbf35156fa897d1c211e4f4e2.bin", { size: 3195, sha256: "c045fd416cc17d9e08d9f3cff90dfcea75c3e37be19ced11ded74645ecb71875" }],
-  ["locales/zh-CN/character story/5439dfef58b7eb4e3f9d23b3909cb9bf.bin", { size: 2594, sha256: "048f8f8d0812d79db4068d3b6e4ad3be2edf7d3ec6e8811436c2051571e397a6" }],
-  ["locales/zh-CN/character story/553f55bf192e64024b98fe14f0280a32.bin", { size: 2344, sha256: "ac8a4c18e6e632745d7665bb6fec61f7d91a8f8f3c334fd8006827df6cf57ee7" }],
-  ["locales/zh-CN/character story/56c9a6f89d0b5df99d58dd2425020aab.bin", { size: 2504, sha256: "c5225d988464174e66ee2163530953beef650a298615f6943965468694889649" }],
-  ["locales/zh-CN/character story/571cd16565d790f2c61c7b57499d8e2b.bin", { size: 2505, sha256: "0e5a0a78ff2897d9deeef4e01431bea11062aaf08d81319475813f610c5e58d2" }],
-  ["locales/zh-CN/character story/58f78ad40a234c0bfa88d955219f995e.bin", { size: 2596, sha256: "286ab62e3d96595ed587792c93f84e43064c10245461c34b3bf725e5067f404a" }],
-  ["locales/zh-CN/character story/596befbd055559ec7c9facaf07765501.bin", { size: 1826, sha256: "71916b77089e1434d2d6dfc48edc5d389b9dd7f23e8ff8dc02de102043551725" }],
-  ["locales/zh-CN/character story/5a22830f8cd7eba13c357b60c783c003.bin", { size: 2683, sha256: "77c8282e93d91207a7f3a3b1e3179934b1a831d984128e86149880ab7f62d535" }],
-  ["locales/zh-CN/character story/5aaca14739575844d23f8191a72bfc5d.bin", { size: 4065, sha256: "1c6bdc5dcec30ee8db07625af1ef32a8f1ef88b839b2c557140e58df3efd8a1e" }],
-  ["locales/zh-CN/character story/5b87cabf9ba25f9e8e327c289acad153.bin", { size: 2666, sha256: "0cf9f75e58109e3f79f532e9bc46644242072eb07fc3603b7f999569971797f6" }],
-  ["locales/zh-CN/character story/5c5d624e2907aacd352e3016c601dbbd.bin", { size: 5006, sha256: "6ac960515c5eee823ac5a741cceca2a6771f7ebc9a6e335e8f6f0aa7ba794b5f" }],
-  ["locales/zh-CN/character story/5e47fa0214e8b604f5b8f3fbac361cae.bin", { size: 3604, sha256: "71d6999ac663fe96ef968baa42893f8eda6122c1832ca2bc094fa2f5da636870" }],
-  ["locales/zh-CN/character story/5ef29595c4a30df5fb52287d9f47abc8.bin", { size: 3579, sha256: "1502ce08ca8a123416e2bfe23438ac5f83de15af133b0a90ebb06d39621cb8cb" }],
-  ["locales/zh-CN/character story/5fac1a8ab061ad1a4d99598ec5234f36.bin", { size: 2946, sha256: "8cdd80c5059c2fbb5f9a001fec00af510d738662972efac820f98d46efbc8200" }],
-  ["locales/zh-CN/character story/62308e7a2ee2256f348943e981ec812b.bin", { size: 3875, sha256: "a418d4c583371a9046f40914f78bd70e6ee4d6a2d92c80098220cb94b9ddaec6" }],
-  ["locales/zh-CN/character story/637fd7fd877b71ebc7313dfcab8e61e9.bin", { size: 3868, sha256: "806f64f42521190cbb2b365c042e92a28d4ad2260acc328b3249fa2d0375dd9f" }],
-  ["locales/zh-CN/character story/63f3ff112156474a4eab53858a9cd1ab.bin", { size: 3851, sha256: "d4d2b48fae27f59acefa8892531de12065ca5466443930d6ade17bcc80030b89" }],
-  ["locales/zh-CN/character story/64a7d84fd3f8f40e5861547a7ba1456c.bin", { size: 2578, sha256: "f3bc37dd035b50df4798f6f49f0bf88b7065deec992bb8f876e984f5c9da6cf3" }],
-  ["locales/zh-CN/character story/65e12ff501e628d1c80cecef10551cf3.bin", { size: 2576, sha256: "1b453d340e7fcc889859a1685584a27fff057dba74d03cd3e1fdcbd9ae45680f" }],
-  ["locales/zh-CN/character story/687adb4f238fbb1b17b9cef7ffb04ca9.bin", { size: 4025, sha256: "d0666d7637d925d11ed1af8153b66bb2032aa4ae25d6db4ee8b749ec3e3d6c98" }],
-  ["locales/zh-CN/character story/69d736c8e8231065aa6f0edc3cc23e3f.bin", { size: 2815, sha256: "c5f5b01c43238bf0514f83ff2f9cb90da00f6f44cea9abfb78cb8fbfd4c792cb" }],
-  ["locales/zh-CN/character story/6a859bf8c445a5599627f12e12cb5f43.bin", { size: 2568, sha256: "3c1b078ce18e8f0e9d31d269ec3fb5839d9eb48326f746f58d02733433af4996" }],
-  ["locales/zh-CN/character story/6a9a706d63bae042d3d82db9adc29059.bin", { size: 3206, sha256: "27aa597cd8f46b6610360c4552e8622a5e12a7b98417f68f2d1ab73dd81010df" }],
-  ["locales/zh-CN/character story/6b2e7b148f75475b3488b9e6b7a05e22.bin", { size: 4087, sha256: "fb575097e0cb5ffad98669d42434e0b2e599c197c6d5a909a32f031243d34126" }],
-  ["locales/zh-CN/character story/6b4cdec69cd07649619a294b53d85805.bin", { size: 1400, sha256: "7b6993ad8b2820d179e611a0ed9ade808c680b4248e73840451c99e1793e3cfc" }],
-  ["locales/zh-CN/character story/6d4d900a6aba6cef8ba6d7fc02cf85df.bin", { size: 4215, sha256: "489d58017a5b582332fdda445ebf9d92c538c7f62905d3c5c972e01933d988ad" }],
-  ["locales/zh-CN/character story/6df451010836ab2d589943b80cca1e95.bin", { size: 3481, sha256: "b4affa7d5946211bb34895d169e1628d7f963297ec4618bf640d4cc83db77dd4" }],
-  ["locales/zh-CN/character story/6e69555b327cabf755b34470ca9ddb98.bin", { size: 3996, sha256: "8de312517fdc20feb292d608c0d08661ad72d42332924ead3c40cb674b8e76dc" }],
-  ["locales/zh-CN/character story/6ed67ada01e072babd7e9f6e168d0a2e.bin", { size: 1836, sha256: "ca32532f879801e6ce61da41faea6bae80bc4b0e7493d8529a37266b381d0f23" }],
-  ["locales/zh-CN/character story/6f02d9720c28f2e25fe3c54d0f5654b8.bin", { size: 508, sha256: "d4df42c43c0260b7f8f6bfea0bd229019e3dbbb108d851362b1c8dfb1076d8af" }],
-  ["locales/zh-CN/character story/6fb9fee86b9f86358cf153010cc666cd.bin", { size: 4043, sha256: "9587a044a2a5df793cc4af716b93a595cbd4298a36efe683e857fde8ab4a396f" }],
-  ["locales/zh-CN/character story/70edb07d8c4248dc64046be9c2b93325.bin", { size: 3304, sha256: "d182ca9fce3dfcfc74c4efdcccf7b2e5c82ace5aab943279c9d1f747550baf21" }],
-  ["locales/zh-CN/character story/71fc8b4a14f926cc5fad5a7c7ff6aeaf.bin", { size: 3482, sha256: "f84df2ae186f92ce928b5e95194a74182f008454fc02c4bb727a845b08090be5" }],
-  ["locales/zh-CN/character story/76160e105b16c8d029192dfeb75764ca.bin", { size: 3065, sha256: "1f2295cf8796de445b9e1064b3cd81543d89f36d7e690b2705b19556793ccae6" }],
-  ["locales/zh-CN/character story/763a21492a8132ce3e5658a6d467bacf.bin", { size: 3684, sha256: "db6fa1f902ca51388b6fe496e655178a22668cec00b22b9b5f57978f3762dc84" }],
-  ["locales/zh-CN/character story/772fed319ac4acc778732e912ceeb17e.bin", { size: 2730, sha256: "3a79005f704fffbf370f64e47dba4b2b6cff3a990dee4988bdab70d719951ebb" }],
-  ["locales/zh-CN/character story/77b642c9b9a1b1d179dc02fdb9ae2279.bin", { size: 4578, sha256: "ad16f73b92cde1b44f213c3bc846a7bfc66a99059027e6b66958883ec3d29dd8" }],
-  ["locales/zh-CN/character story/7a8ccbad613fd67c1964be908dc1d6b2.bin", { size: 4568, sha256: "fa85d531fef8e35f9ae67fbd5cba31dd7a862556d92cc7889a07876b1d3394fa" }],
-  ["locales/zh-CN/character story/7aea2841e5f522b64c773448088eb759.bin", { size: 2435, sha256: "c2c6ffe3c097fe9c6d678e5b4e6acd3224ea151c2f301fda780000360e89782c" }],
-  ["locales/zh-CN/character story/7b4d2b5e90e3ead334bb62bdd4ac2719.bin", { size: 4176, sha256: "ef620d4d423cc8049b1b745fd5f5d5e9ef8cb168ab47f2edb874aa7674a084dd" }],
-  ["locales/zh-CN/character story/7bde93c12111f2b6c9891ecab0b35447.bin", { size: 4206, sha256: "34d0ea2fff6ed30129d06caff30b08b514d7d68557e6a5daded16a5702081f37" }],
-  ["locales/zh-CN/character story/7d7219a3420b0a5e5e2dfbcdd2763f2e.bin", { size: 4310, sha256: "bb4360074a795bc125aa0e08536295edf0456b54303266f1522df6fc816e2239" }],
-  ["locales/zh-CN/character story/7e1a2c3d87a201cf20179fccefa3a981.bin", { size: 2856, sha256: "02c22e28ed27496bb9e217a6a1dbcc7054c9f38acbf06dde7a82acb1a40c59f3" }],
-  ["locales/zh-CN/character story/7f1765b934c7d9907e4d4a7f6e34d33a.bin", { size: 4911, sha256: "fd8875d51b48517d1b23980db33d50571fc3a20a15150bc0801f7723d4bf92c8" }],
-  ["locales/zh-CN/character story/7f6d588065c6a6bfc09b8054b772ec16.bin", { size: 4387, sha256: "074a84e6bf9d1022f6270a21ed2f88a79429d579dd2eeb7c38f573660e3139ae" }],
-  ["locales/zh-CN/character story/80ab4bd6c00a2d45ea5090195a1aacf2.bin", { size: 5941, sha256: "cc914f4032c9e9ba8d80e0e1972aea882e6e3e3e2c836eca580c536f54479209" }],
-  ["locales/zh-CN/character story/816024d9542c4a17c5096f0c0fd5ebf8.bin", { size: 2556, sha256: "d56c521e2c8821de9efa9c3e3910e6bbc7e17365dda31585d677b16612af1665" }],
-  ["locales/zh-CN/character story/81fe043bbc89af1c2a4a823bc3ba7c7b.bin", { size: 4025, sha256: "e31b86ef7405f458769182f92bffaf3f482fed8e28f5f698564297c4bb2edc47" }],
-  ["locales/zh-CN/character story/8281908975623032bf8465933e562836.bin", { size: 2635, sha256: "f9fd39246d2137bea6f74e25d471e1901ad7c41036bec33ef71a8bfcde513260" }],
-  ["locales/zh-CN/character story/828216e3ac829b79d6655cd222687ccf.bin", { size: 531, sha256: "bc45b8a393f144d53d32b0372ab356502e88056bbf4d46b40a786e6d7c0ac834" }],
-  ["locales/zh-CN/character story/8419dc87023622d02d5e0987999adba7.bin", { size: 1881, sha256: "f0cbf0e1abc41cbac2dac2de991dc01354093e0ce4108380485234954c47127a" }],
-  ["locales/zh-CN/character story/867e42cdf9f5c12f34b42fac03e3d99c.bin", { size: 2835, sha256: "c54d5b94664663033963016bc13d99893999d7b93d85050e62d32eb1ca12f470" }],
-  ["locales/zh-CN/character story/87357a59b095f20e045a56c382d2b687.bin", { size: 5189, sha256: "17e2c066644291299d08335fbf25a5801aaf835c2275f1dbfe5a743e19302476" }],
-  ["locales/zh-CN/character story/87a4e2e1101ca914f15b767a52464f80.bin", { size: 3534, sha256: "a3f64c86d43c92186110bd7a620cb4dd76c82236e45b8bbf813693023af8e631" }],
-  ["locales/zh-CN/character story/87d573a21a97e9cb81ff8c897647195d.bin", { size: 3522, sha256: "8ff1ab4890660db79578a24c9fc7d7bb88891a24987ae1d781f277b0a254bc8a" }],
-  ["locales/zh-CN/character story/8b6795ac607f720e371a325db9acb0c9.bin", { size: 2379, sha256: "19a86f28a3429da7076c4349a06e609417381bc36fa07755b92c2da40e95f0fb" }],
-  ["locales/zh-CN/character story/8d43e216d64ca046dd1fa9bd7a33ce91.bin", { size: 1626, sha256: "066f7f13cbfd932324aa5d8e973cf1363756c37e33ee0c403674317167095682" }],
-  ["locales/zh-CN/character story/8e163f6452d6b2d11b610a20780f09b3.bin", { size: 2674, sha256: "1f13b504a5d6e310fad70aefa5af90ea1a8b51abc0791a8b8ec5de77f56646f8" }],
-  ["locales/zh-CN/character story/8eee36dab4e692e7131c9a1acf7feb43.bin", { size: 2871, sha256: "c434318b2aa2431f989c7e3e872afaa0599220780e0914e83de91eed2d987f2e" }],
-  ["locales/zh-CN/character story/9057d0a541690730481cc7fa855d63c5.bin", { size: 1399, sha256: "bb0aac9ed25a8fb25c6c91fdba807b0990d70fd09f4a284c2a634e01754c09b0" }],
-  ["locales/zh-CN/character story/9079b46480d07ef98a4e01392801772c.bin", { size: 2566, sha256: "7d75e9ce232a1f82bca11d53f76353582d5a2452adbadd6c6c0d2caae37fd620" }],
-  ["locales/zh-CN/character story/91a6a6fc6da069138109974bc800931c.bin", { size: 1399, sha256: "bb0aac9ed25a8fb25c6c91fdba807b0990d70fd09f4a284c2a634e01754c09b0" }],
-  ["locales/zh-CN/character story/923d2420e21077d7abe2033a01822681.bin", { size: 3749, sha256: "3736ed93fcb217836baba327b83b154babe872f88d06feabbcd5b38138730a05" }],
-  ["locales/zh-CN/character story/93a81323d32db9931baa266ac4adfdc5.bin", { size: 2974, sha256: "e97baff8ce3526837b40ba02953809990ea72edb4a6457263a9f4c8f1729804b" }],
-  ["locales/zh-CN/character story/94c316e7e147c9b51dcb115f6f0aa602.bin", { size: 2859, sha256: "e827b435f33613e3a6346d03f0b6507cdb6bca07521a30abf559a53feaec5858" }],
-  ["locales/zh-CN/character story/95452a58ec8e7af04e42a36a267de2a9.bin", { size: 1554, sha256: "86311e250d7995ed1779d791e7d99c85c1f9456771fef5141e5a82e62b4e6b43" }],
-  ["locales/zh-CN/character story/95f2adb2e557c92939663ca863fac780.bin", { size: 2305, sha256: "f81f3242289c45c71bd0295825f11f57de91cb4e95837403f43287f4d0c0d808" }],
-  ["locales/zh-CN/character story/97c64a02ed07a04553d24392a639cab9.bin", { size: 3845, sha256: "58f697ba29d8ef6acbadfcf2e9bb32d8db041cddf71e3326ac90cde68fe54ae6" }],
-  ["locales/zh-CN/character story/98dbea870200c34143c727e0f011541d.bin", { size: 3451, sha256: "d97c22ed04e28d9800b3112a5aa46b38d746f99131d3510aca85c38867d9ba56" }],
-  ["locales/zh-CN/character story/9a4048a7babde5552f30ea4a1b4a873e.bin", { size: 4054, sha256: "ece7e5f8fe6957707df657b40bdab64ee85e97a1d86c61536d42088de241359a" }],
-  ["locales/zh-CN/character story/9a9163cec34b5f719e132e80c44ce45b.bin", { size: 4545, sha256: "f349d322fe7fb6c3eb03f45d02e6cb6256c3595c3f201cb682b5db4e78597407" }],
-  ["locales/zh-CN/character story/9afe69a11ce83a6dce592762bef7d5c8.bin", { size: 1801, sha256: "41a8622d4fe2b5450b6a1412eb290055c37c5d13abee4c4d4f089c75ca6b3ff6" }],
-  ["locales/zh-CN/character story/9b352dd4368751e9599c7346ad50bf2d.bin", { size: 1396, sha256: "fc26a2dfc0f7fbf18dabe19c480e0288262244405d394eb8df2db338aca97da3" }],
-  ["locales/zh-CN/character story/9b61e38fe915efbe7300c7be88077cf2.bin", { size: 2710, sha256: "027584caced15456e2f7b033ba4d9ef19768e13d88f4ed79fa70571647cc6a14" }],
-  ["locales/zh-CN/character story/9b75ce25fc0c0c1a98bc29cc49dbb3e9.bin", { size: 3884, sha256: "44152ea02769b8aa89df5d470a08517a4a545f223d84bcb7f48a48d699d2759f" }],
-  ["locales/zh-CN/character story/9c0e65e54e3d403c8469847c3e85838f.bin", { size: 1399, sha256: "1f18d67c04af0470ea74c5fede3e9dd9315554ac4e8bbdadba2eaab665f95169" }],
-  ["locales/zh-CN/character story/9d6b05881f7b02093aaa40c6798450f0.bin", { size: 3535, sha256: "e3de3f9c8fc8ef95d1247c7fd3a9d3c5396eeb0ff32601d8e428ee8e0c95a7cd" }],
-  ["locales/zh-CN/character story/9e494404e05492b7267f591f9065eee3.bin", { size: 2841, sha256: "f119007f48a2bcc2d4a50e4a92be3fc0a84afb0c082c85cd0e7be873c9cf7f81" }],
-  ["locales/zh-CN/character story/9fa3e1c3ef5ace89dc05315b1338ac11.bin", { size: 2555, sha256: "93b1e94d9616672e9ba48b8bc5a8d0412f198090647518f7713d5becd68b617d" }],
-  ["locales/zh-CN/character story/a00f85d278f4fb6481ec6757e09f5935.bin", { size: 2640, sha256: "458f30299273c7cce356f054472e3b13fa8cd90d5b0a5cba76f20b43f2d299bf" }],
-  ["locales/zh-CN/character story/a056439dcf8d746a2b00fa69e2ac9f28.bin", { size: 2849, sha256: "7f6553b75a8674fe84a4d33bfab26a924828fed1458d098e029facee1473a461" }],
-  ["locales/zh-CN/character story/a0d43ee39973bdfa5baf03e55ca20b75.bin", { size: 2207, sha256: "a79db84e56d33db3574f48c5f74104e03b355c5562a28ffc52e613b9cb8a016c" }],
-  ["locales/zh-CN/character story/a0dda265b78176164743c0730f11ad53.bin", { size: 5371, sha256: "93c9e6fbd4e22dc70bd275d4e568559e0f9f093b2fa1061ae94d80b89bb51c47" }],
-  ["locales/zh-CN/character story/a30277c9383935a26a80ac920233e562.bin", { size: 2288, sha256: "652e43120cc1a039e4f9dffb45726aa5d27bd5e867b922bfef4dcd3ee7521857" }],
-  ["locales/zh-CN/character story/a54cc1f34833f3ca20ecca8d05788b9a.bin", { size: 2039, sha256: "06f7a192f24d5ea0fc776a2cf4ddd020b21763f6faa1e822392ac5fdb742dd92" }],
-  ["locales/zh-CN/character story/a67e11434a54e86feaba6ff5cbd56a17.bin", { size: 3839, sha256: "c27795f7f9256446cee11cdf0a718d8cffa731275c8efcd1521c8a3ac142ef7a" }],
-  ["locales/zh-CN/character story/a84ea94097723811948a9ee730108c5b.bin", { size: 550, sha256: "035395bd4dc132da4b940b80e168e68476ad83e7387ec1d7e67876f00bb0bc37" }],
-  ["locales/zh-CN/character story/a9e4da2995b0b3937ec295aa8cf15b9e.bin", { size: 3106, sha256: "b0948a21aaa70fdfb17a363257e7decdadc7239db9aae6ba9c1a0afd7e6e6bc4" }],
-  ["locales/zh-CN/character story/aa6a51bf96d86290b507e0e53a9a23dd.bin", { size: 2253, sha256: "7666273f355be0048132e4a4b8cdd3dcdcac3ba3c064ec2ddb320a45a468d356" }],
-  ["locales/zh-CN/character story/ab89005d6558660889de226c67420c87.bin", { size: 3938, sha256: "59aba212dbaf8888871c0b69386edb93d91c0c18a8cf171fd99610a672ca4130" }],
-  ["locales/zh-CN/character story/ac0a8950615dbb629766ce26e19bf176.bin", { size: 4495, sha256: "a9ffc0d3e84f4f03a60a1b8df30d753eaef268dbf421bc6fb1a61a851adf2ca0" }],
-  ["locales/zh-CN/character story/aca79063a01f323afce695a27c8bf434.bin", { size: 3073, sha256: "f4f4222dcc84572ee69e2d374ad78ee111911dd597a93f559dddc6a6bab77d84" }],
-  ["locales/zh-CN/character story/acc604afb397da41a57fd336d18b616d.bin", { size: 4009, sha256: "1a37267056301446fa1890e93d60fc9c4c4bed7c0f4295982efabf6bcbf56ad6" }],
-  ["locales/zh-CN/character story/ad0f097e575b10cb6610ebfc4add9d9f.bin", { size: 4019, sha256: "3dbcf9193c4fa786eb021cb872ba161cf21714f328cad2221cfc33394c870786" }],
-  ["locales/zh-CN/character story/b18ae1fe0a629f049498118539f7f537.bin", { size: 3834, sha256: "142ae29ad31e3851370af1226c1d58b84d85e25bf561a9da64e3942e87a8211d" }],
-  ["locales/zh-CN/character story/b2e18f249f5cba1bc3e55a20b1731a03.bin", { size: 3186, sha256: "8ac70e4054b8e42560640135d1c2c207e9cbb7b58924b8b8ab75a5c208ea3926" }],
-  ["locales/zh-CN/character story/b41daa32a0090148f9de80d8197cd0c0.bin", { size: 2723, sha256: "d261728787ce7c20365ec1645d4bee2be096b9d48f07d3b9c66d03e43dc24497" }],
-  ["locales/zh-CN/character story/b47a69e4db574082d745d6e5f52c91a9.bin", { size: 2691, sha256: "6e849593a6cf8c45e3e8ec7cf87279d64d0b63c66752822c46f711dc0f6a1957" }],
-  ["locales/zh-CN/character story/b564166ff51d29797dc792dcb5a852d9.bin", { size: 3441, sha256: "15d2bb69470ba34a7d96f15f4c81f59e07e10a468b88678f8b6e65ea7adac475" }],
-  ["locales/zh-CN/character story/b564d19a22c825f0aea6049a7cb7d067.bin", { size: 2320, sha256: "423c5af319203a6da6a0dce1ddeef2cdebb10601596ee8771e88d1a85b3d41fd" }],
-  ["locales/zh-CN/character story/b61783764cc25620ae9defda81269e8e.bin", { size: 4171, sha256: "0aa93a6826e120cb09485d9b4d106584ebe08bd57a8a3e153dc841f43914541d" }],
-  ["locales/zh-CN/character story/b70ebec93a53b811d40362fe2f24f095.bin", { size: 5692, sha256: "dff1b4b4ee7f769d0fd33b1a2fa02a401fdcee63f5a3cff0bdf2efc84537ac80" }],
-  ["locales/zh-CN/character story/b7fb43d3b6aeb345625f66fc66f3a4f0.bin", { size: 2509, sha256: "70d326eefb9a402b7956f241d3895f69fafdd1526b3e0e515d799ca6d457859d" }],
-  ["locales/zh-CN/character story/b87d14b7be23d970ad221ce0bae84445.bin", { size: 4339, sha256: "873d511e17886a5b8c4c26fb326571842e004b6c33974d4016c5f8d7720501cf" }],
-  ["locales/zh-CN/character story/b9c5aad2ee105a15278c52c7cfca9841.bin", { size: 2977, sha256: "a5e2c6119340cbad141749a972e6b3cab65da274ebd434bf578149dfe59c18ca" }],
-  ["locales/zh-CN/character story/bc47f338dc85900ed484280645ca7b35.bin", { size: 4733, sha256: "3ff126348e5b8e649399e6b0b4a5780ae1c208ffc04a03950b972db547635f78" }],
-  ["locales/zh-CN/character story/bedc253b8ad33fd056a5296fe15e0e6d.bin", { size: 4088, sha256: "5f39ff90cf11209eb703480b8626ab7413709c403cf59d20a7cff7c9fceecf47" }],
-  ["locales/zh-CN/character story/bfcf4bd16f83bf14f7ca2d94cf7bf589.bin", { size: 1398, sha256: "c9533480ad8c40b4b37fa6afeda4f5ae3e9f9d76167946c869d43348e8c49de5" }],
-  ["locales/zh-CN/character story/bff1f66130afb14d7eac662f879b2584.bin", { size: 3887, sha256: "818ff98a73e355545bc8607cdda4b9811c4a3bd8995496e71aa24cb2f699de5d" }],
-  ["locales/zh-CN/character story/c2e5340d7ab19ed626ade3ffc354c8fe.bin", { size: 2751, sha256: "1e52fc62bc3e1656770049ad6c16d6d0e0dee0ac2101ec249eae5633295cb264" }],
-  ["locales/zh-CN/character story/c3f2bb2f8a2320391f70722acc2aa747.bin", { size: 2477, sha256: "4a3e5919fe358e18928d3a2ff8f5167f1b9a12a8929d4154afe774da78e4b662" }],
-  ["locales/zh-CN/character story/c5667936c1226d5cad2cf03b4f8bc270.bin", { size: 3522, sha256: "95ebca987835deeff69b6e8783bc85d6f0dcb542908288ebeaf01da6ced496ae" }],
-  ["locales/zh-CN/character story/c63911cdef64072652b0ad43d9f3366b.bin", { size: 2821, sha256: "33e4c6736680bd76d1637be9d33c7605a4af55b3c81c5af8b894f3582d7b9c54" }],
-  ["locales/zh-CN/character story/c7ae5b37e9c12ea5a9ffceeac5c7efbc.bin", { size: 4019, sha256: "f6e55c251faf7a2f15c7207a8574caef48eb098f9702fd053864f8397f71a694" }],
-  ["locales/zh-CN/character story/c7c42b70c23b9ac2739f65ca4e65fbb8.bin", { size: 4021, sha256: "9bb053e54896010ad542a3bc92ebd415512ad927ff8b0956f1a9d41bc3d7498f" }],
-  ["locales/zh-CN/character story/c83a220b1cad79c6ea3fce824421e723.bin", { size: 3582, sha256: "3224d1605f6b9f4d2d5cc9d8c74d1bae18e099773964279b598d0aeba5f333a4" }],
-  ["locales/zh-CN/character story/c99cea5ac2087dda1a2e1a5211c304c8.bin", { size: 2143, sha256: "c47f971a8f7d1c1311c3092b14a9c149e102f65afda248f191aced6e91209550" }],
-  ["locales/zh-CN/character story/c9c7a20ce1cf9a6afeeefff8b09422b4.bin", { size: 2501, sha256: "097e301a3a9dab4a84e8c6bace8083571a011c152f939643c0277ca238b45e71" }],
-  ["locales/zh-CN/character story/cd8ef30784ea63e7dd13cc8f3562af54.bin", { size: 3179, sha256: "9dc6e6ba8c101b4b8996d2a41651f0dc48431ae155d48a77350470dbdda6c57f" }],
-  ["locales/zh-CN/character story/cf0b0a08a0be0226d2ed56816d8053a0.bin", { size: 2885, sha256: "dc7625e907200358abc360c5f0c3454ce756a96562db89967a0d172aa4e9b80d" }],
-  ["locales/zh-CN/character story/cf7de4d469a93421b57d5bc8fe9238f4.bin", { size: 4078, sha256: "c068448a5a6733aa602c238ea1cd044569be0b6ba902b40ada2109eead840080" }],
-  ["locales/zh-CN/character story/d13e7c42647f25a4d9a693a7a4375368.bin", { size: 3338, sha256: "969fb27c3d3400014f6f95e0ed9f01d1f155fed8d7f86e9c57787607f1f18a77" }],
-  ["locales/zh-CN/character story/d204a0822e5fc5a16d8448ac96e9cec7.bin", { size: 3924, sha256: "993a264426712808162ada1e8dba8c106aa4c9b7f998fdbae7fca47316e10370" }],
-  ["locales/zh-CN/character story/d2307e8b0d9f6e82af1ab7e84518bbd1.bin", { size: 3336, sha256: "6da7da42d83037e506a15c5780e1a1d7c9168bf5aab2dadb5d3ea898bb7336ff" }],
-  ["locales/zh-CN/character story/d3ad1ffcbeb68129970222d4114f1a94.bin", { size: 1099, sha256: "ef00f71f555db02318b1d845f3925c7dc6ea949b729c35ce8968e056cae5ec37" }],
-  ["locales/zh-CN/character story/d3d7b83cc8a7104867e495b2fbf4bbd7.bin", { size: 5187, sha256: "ebf7dd823dbafff89567f749ec6a4b239cb1a986abcf31f775a79517a92a1077" }],
-  ["locales/zh-CN/character story/d533ed26f02dbad1a411f9d58046950a.bin", { size: 3018, sha256: "55218419020899de3f2d58006a5d050754ab95aa1de7d595fc55c8b241e96338" }],
-  ["locales/zh-CN/character story/d7394e40f007aab40288f4a1c6f432c4.bin", { size: 1101, sha256: "1d0431a0f952ae9239ca303ae56363a7d84dcc8b557e88f0290e5a0c98308a9e" }],
-  ["locales/zh-CN/character story/d94da78c62511cc39d2360fe855b024e.bin", { size: 3498, sha256: "a31095d0ac9268961a34f33e73c9596d2b93b83f011030c44670fcc8a6f64591" }],
-  ["locales/zh-CN/character story/d984951af56d0c5e071b00171e003b5e.bin", { size: 2562, sha256: "03d8c6eaeac4a96dd1d56db94c55711977a86034686da14a86b94bdff8d4d970" }],
-  ["locales/zh-CN/character story/da621a86176b6a0815bddd1745374b97.bin", { size: 2938, sha256: "b61220fb3e29fcbed4fe659186f5b474c8f4f79780f28e7eb1884c46769bb4fa" }],
-  ["locales/zh-CN/character story/db807e41e4da4cbb579e41305ea707eb.bin", { size: 1099, sha256: "0e6949ff1d352ae70090ce2d13d6cd8c63ce72eeadba58eda89d5aa9aaa51b34" }],
-  ["locales/zh-CN/character story/dbf8137c5ef77978d6c6f12d5d43264f.bin", { size: 3262, sha256: "8f21aaf6de81323ae423d26d2c3927a741210d273b7bb42fd07e0ed8139bfbf2" }],
-  ["locales/zh-CN/character story/dcc4e95ef9cd39ee255a8a1ca5597191.bin", { size: 3610, sha256: "17e0f58783e9153d6d9f7553c7096063b93dcd0df647f4412bbd9a6a69fda4ba" }],
-  ["locales/zh-CN/character story/de46f69d2edacf50e31ed9e12cd36116.bin", { size: 1343, sha256: "25f777c600d7659f600f0762b25c7aef072c88d7df28825523f0202dddfb99c9" }],
-  ["locales/zh-CN/character story/de6b180b041805655635d2cf22ec538d.bin", { size: 2199, sha256: "411cb6373109de8cbf7584515a05ef179ccae944a0a40c1a14e57f9914eed378" }],
-  ["locales/zh-CN/character story/ded9bf661a685048cc852721c93187aa.bin", { size: 506, sha256: "a60752c8fa7d6d9e5ab487eed03c01b4842c67c9d5200c553a3f9d74f6c2fc60" }],
-  ["locales/zh-CN/character story/df4bd836ddd39ab67454572cf1011067.bin", { size: 4877, sha256: "f0cf3321a0d7f5512c207be42208ab78e1fb9bfc3eb64b02c6a518eca8182cd3" }],
-  ["locales/zh-CN/character story/e1e09d66cd03bc798471f8572676e7e5.bin", { size: 3965, sha256: "279f33c8c0dd9fa4a0ea29a2753b43719f2a54e2d9e1c71520e9d8035d2bd786" }],
-  ["locales/zh-CN/character story/e2862203cd80d1a19bbd9d576d409e7e.bin", { size: 2700, sha256: "e2f17c9630172d60e9c5968c3ae4b84295277518f3877a1b7ec41fcc8c49e964" }],
-  ["locales/zh-CN/character story/e2cc47807935dd9a037b123aa6525754.bin", { size: 2462, sha256: "f2e760d43770ea4a5167cd4281f6f616dd016b512c4c5fdbc58f4f1fb9a8d2be" }],
-  ["locales/zh-CN/character story/e3027bcfc0439618c38ccf17842122b5.bin", { size: 1731, sha256: "98eb337aced5d02f25c48ad6a6674a77a0c0c9d3712043c853e088ec3afeb8e1" }],
-  ["locales/zh-CN/character story/e626bf5bd06458eec63b14c151724932.bin", { size: 2223, sha256: "df17743ee5bb5814f2de1b7d69e1b3c5997c3e44bdfeee8922eb62c0c1008941" }],
-  ["locales/zh-CN/character story/e655728c116475f48347aceaa8f230d2.bin", { size: 2639, sha256: "bece1a346072d5107f9837aa3a3317458c015c02e498c51eacf9dd51ee1078f7" }],
-  ["locales/zh-CN/character story/e7d5884f361c6c3f7506d67283ee7d2f.bin", { size: 4132, sha256: "7993f5288081fee07d45488f22dceaa9a1bb3e04d936cc162a50f1ceea18240f" }],
-  ["locales/zh-CN/character story/e8540cd2f1edbbc57b260b1d5124407b.bin", { size: 2784, sha256: "5ba3afb25c4a0544c116838035dcae471f09103e0e9ef1596712d79476f5747e" }],
-  ["locales/zh-CN/character story/ea9a2c8c8dddd36ba2ed9905099219f8.bin", { size: 4695, sha256: "1208219e2effc7d8c38694483dd35c2305b805a4a3fcf32d0684935de11af99c" }],
-  ["locales/zh-CN/character story/eab3536d24bd18bf1beb450bab50f004.bin", { size: 2418, sha256: "daed8ac1e8b37206c0e45b4ac4f7e797ca0653a255965a29ce62b3759fb33c4c" }],
-  ["locales/zh-CN/character story/ebe10023384ee90e28be2e2ae93a637c.bin", { size: 4172, sha256: "cc2b4e4c131240e6ccae833c51c0bdd259bc0e764f57de48c7454f13fac50c8d" }],
-  ["locales/zh-CN/character story/ec7cbebd61ea2f847061a09e98797570.bin", { size: 3878, sha256: "d64443fdad317777446f9feddfb30adb294e3e762213f7b355e643bea4e0a8dc" }],
-  ["locales/zh-CN/character story/ed2a88d018a3ddf4e21a592579659f95.bin", { size: 4806, sha256: "c0c4e2459b81cc7e7c1247c5221ff678e0ac391e4aaf66e866178b20ec7565b0" }],
-  ["locales/zh-CN/character story/eec4e0bc4a99541618bc33b4d3c19085.bin", { size: 3050, sha256: "bf1c06e62e72d8db72907c5979933b067196d518d82cea4542c08e188857f1f9" }],
-  ["locales/zh-CN/character story/f02609ddfee55ad2c67e1ed3ad070c7f.bin", { size: 4179, sha256: "362e07a2cc110df6d4d08740b18fdd2cd2707e960050a38eec3378ff4d72cfd6" }],
-  ["locales/zh-CN/character story/f71239af0848a0cb96fd50113b06955c.bin", { size: 3871, sha256: "239f1392490548d6e609cbf3ec754c4541e72d9e7168adc66f9625716fc7f020" }],
-  ["locales/zh-CN/character story/f8475c6cbd61aa7e99003c744cd060af.bin", { size: 2049, sha256: "2b043f474b22aea490cc46b29ceebadeeeeff241cb84fa2f673abefe75d0bfe3" }],
-  ["locales/zh-CN/character story/f873074dd20d3c24a82c1f181f1def67.bin", { size: 4235, sha256: "062e7b1e5ccd80b07e8ad854c95ad048a85e62e5e65c61c56d554737662c6fcc" }],
-  ["locales/zh-CN/character story/f9557ce539f42cefa9e0dc8bfca41c2e.bin", { size: 3173, sha256: "c393dc76e484faab84a923c482910b81a32acbcf3cecf52d7a7137ff02074fc1" }],
-  ["locales/zh-CN/character story/fa2bf7d857837dc94c2e65c1852c2c8f.bin", { size: 2038, sha256: "5ed626e9585cfc058607a4f08239cf73ae15efa1c9f1feaf55cd5e0bf486b2be" }],
-  ["locales/zh-CN/character story/fac87bbd9f7830d24a2e51f9bc89a580.bin", { size: 2642, sha256: "02954f6104495f557f6b7f294262ee48ee3ede8d1689b88b3cf9253911d03b11" }],
-  ["locales/zh-CN/character story/fcb6b73f8e23d1763b8a41845dcfd3fe.bin", { size: 3719, sha256: "5a230fe635bc52a6814a987692543110354681b4315e56d393d67ce6a778fa4a" }],
-  ["locales/zh-CN/character story/fd3beb8d2f2e2aa2eac2ddc88940ceff.bin", { size: 2099, sha256: "cb926c32eeca15e98621c3b3550d8c27e772dd3b29f87e225885484c7247a496" }],
-  ["locales/zh-CN/character story/fd55374fa9ce8e8e5acc9bda476633e2.bin", { size: 3963, sha256: "5a2efee4e9fa820ef89e37f4f5f6d6d6581db3bf70eff3c7cdc2d66ca00b3d44" }]
-]);
-const storyIndex = folders["story-meta"].json["story-paths.json"].storyPaths;
-const personalRoot = "assets/event/story/";
-const personalFile = id => createHash("md5").update("story_"+String(id).padStart(6,"0")).digest("hex")+".bin";
-const sharedPersonalStories = [[5825,90087],[4465,4466,9217],[5823,90090]];
-const personalTargets = new Map();
-for (const [file,paths] of Object.entries(storyIndex)) {
-  if (!folders["character story"].includes(file)) continue;
-  for (const path of paths) {
-    if (path.startsWith(personalRoot)) personalTargets.set(path,file);
-  }
-}
-for (const [base,...aliases] of sharedPersonalStories) {
-  const target = personalFile(base);
-  assert(folders["character story"].includes(target),target);
-  for (const id of [base,...aliases]) {
-    const remote = personalFile(id);
-    assert.equal(personalTargets.get(personalRoot+remote),target,String(id));
-    if (id !== base) assert(!folders["character story"].includes(remote),remote);
-  }
-}
-// Preserve each original inventory entry and its own approved hash after deduplication.
-for (const file of baseline.files.filter(file=>file.path.endsWith(".bin"))) {
-  const target = file.path.startsWith(catalogRoot+"character story/")
-    ? personalTargets.get(personalRoot+file.path.split("/").at(-1)) : undefined;
-  const localPath = target ? catalogRoot+"character story/"+target : file.path;
-  const bytes = readFileSync(new URL(localPath,root));
-  const expected = revisedStories.get(file.path) ?? file;
-  assert.equal(bytes.length,expected.size,file.path);
-  assert.equal(createHash("sha256").update(bytes).digest("hex"),expected.sha256,file.path);
-}
-assert.equal(baseline.files.filter(file=>file.path.endsWith(".json")).length,87);
-assert.equal(baseline.files.filter(file=>file.path.endsWith(".bin")).length,241);
+folders.stories = { json: { "story-index.json": parse(catalogRoot + "stories/story-index.json") } };
 
-let rules = [];
-let failUpdate = false;
-let writes = 0;
-const dnr = {
-  getDynamicRules: async () => rules,
-  updateDynamicRules: async ({removeRuleIds,addRules}) => {
-    writes++;
-    if (failUpdate) throw new Error("simulated Edge update rejection");
-    rules = [...rules.filter(rule=>!removeRuleIds.includes(rule.id)), ...addRules];
-  },
-};
 const warnings = [];
-const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}},declarativeNetRequest:dnr}});
+const background = vm.createContext({console:{...console,warn:(...args)=>warnings.push(args)},chrome:{runtime:{onMessage:{addListener(){}}}}});
 background.importScripts = filename => {
-  assert.ok(["story-paths.js", "src/shared/locale-schema.js", "src/shared/story-schema.js"].includes(filename), "unexpected importScripts: " + filename);
+  assert.ok(["src/shared/locale-schema.js", "src/shared/story-schema.js"].includes(filename), "unexpected importScripts: " + filename);
   vm.runInContext(read(filename),background,{filename});
 };
 vm.runInContext(read("background.js"),background,{filename:"background.js"});
+assert.equal(background.buildStoryRules, undefined);
+assert.equal(background.updateStoryRedirects, undefined);
 const catalog = background.buildCatalog(folders);
+assert.ok(catalog.storyIndex && catalog.storyIndex.counts.stories >= 962);
 {
   // Exercise the extension's paginated DirectoryEntry API, global concurrency cap,
   // voice-subtitle IPC stripping, and repeated basenames.
@@ -338,17 +54,13 @@ const catalog = background.buildCatalog(folders);
       return text;
     }});
   }});
-  const categories = ["character","main","side","event","collab"];
   const tree = directory("story-meta",[
-    file("story-paths.json",{storyPaths:{}}),
-    directory("speakers",categories.map(type=>directory(type,[
-      directory("batch",[file("01.json",{type})]),
-    ]))),
+    file("story-frost-little-thorn.json",{entries:{}}),
+    directory("speakers",[file("01.json",{})]),
     directory("ignored",[file("01.json",{})]),
   ]);
   const result = await reader.readFolder({getDirectory(path,options,resolve){resolve(tree);}},"story-meta");
-  assert.equal(Object.keys(result.json).length,6);
-  for (const type of categories) assert.equal(result.json["speakers/"+type+"/batch/01.json"].type,type);
+  assert.deepEqual(Object.keys(result.json),["story-frost-little-thorn.json"]);
 
   // Verify global concurrency cap across 40 concurrent files
   peakInflight = 0;
@@ -372,39 +84,6 @@ const catalog = background.buildCatalog(folders);
   assert.equal(strippedPayload.includes("こんにちは"), false);
   assert.equal(voiceResult.json["hanamomo.json"].bundle, "voice-subtitles");
   assert.equal(voiceResult.json["hanamomo.json"].voices["c/131913/fkg_generalvoice001"], "你好");
-}
-const speakerNames = file => catalog.storySpeakerGroups.find(group=>group.files.includes(file)).names;
-{
-  // Exercise multi-group character speaker files (storySpeakerGroups), strict isolation,
-  // and rejection of mixed storySpeakers + storySpeakerGroups in one file.
-  const binA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bin";
-  const binB = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bin";
-  const binMixed = "cccccccccccccccccccccccccccccccc.bin";
-  const multiCatalog = background.buildCatalog({
-    ...folders,
-    "story-meta": {
-      json: {
-        ...folders["story-meta"].json,
-        "speakers/character/14.json": {
-          storySpeakerGroups: {
-            "corbett-before-reveal": { files: [binA], names: { "コルベット": "珂尔贝特", "村人": "村民A" } },
-            "corbett-after-reveal": { files: [binB], names: { "カナダオダマキ": "加拿大耧斗菜", "村人": "村民B" } },
-          },
-        },
-        "speakers/character/99.json": {
-          storySpeakers: { files: [binMixed], names: { "テスト": "错误混用" } },
-          storySpeakerGroups: { mixed: { files: [binMixed], names: { "テスト": "错误混用" } } },
-        },
-      },
-    },
-  });
-  const groupA = multiCatalog.storySpeakerGroups.find(g => g.files.includes(binA));
-  const groupB = multiCatalog.storySpeakerGroups.find(g => g.files.includes(binB));
-  assert.deepEqual({ ...groupA.names }, { "コルベット": "珂尔贝特", "村人": "村民A" });
-  assert.deepEqual({ ...groupB.names }, { "カナダオダマキ": "加拿大耧斗菜", "村人": "村民B" });
-  assert.equal(groupA.names["カナダオダマキ"], undefined);
-  assert.equal(groupB.names["コルベット"], undefined);
-  assert.equal(multiCatalog.storySpeakerGroups.find(g => g.files.includes(binMixed)), undefined);
 }
 for (const [fileName, doc] of Object.entries(folders["voice-subtitles"].json)) {
   const parsed = localeSchema.extractVoiceEntriesFromFile(doc, fileName);
@@ -1121,193 +800,7 @@ for (const chapter of ["序章", ...Array.from({length: 10}, (_, index) => `第$
   assert.equal(catalog.ui.materialEntries[source], target);
 }
 assert.equal(catalog.ui.normalizedBlocklist.length,24);
-const legacy = background.buildStoryRules(folders).find(rule=>rule.action.type==="redirect");
-const baseUrlFilter = legacy.condition.urlFilter.slice(0,-1);
-rules = [
-  {...legacy,condition:{...legacy.condition,urlFilter:baseUrlFilter+"|"}},
-  {...legacy,id:legacy.id+1,condition:{...legacy.condition,urlFilter:baseUrlFilter+"?"}},
-];
-const redirectRules = () => rules.filter(rule=>rule.action.type==="redirect");
-const storyPathCount = Object.values(storyIndex).flat().length;
-assert.deepEqual({...await background.updateStoryRedirects(folders)},{count:storyPathCount,regex:0});
-assert.equal(redirectRules().length,storyPathCount);
-assert.equal(rules.length,storyPathCount+1);
-assert.equal(rules.filter(rule=>rule.action.type==="allow"&&rule.condition.regexFilter).length,1);
-assert(!redirectRules().some(rule=>rule.condition.regexFilter || !rule.condition.urlFilter.endsWith("^")));
-await background.updateStoryRedirects(folders);
-assert.equal(writes,1);
 const host = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
-const applies = (rule,url) => {
-  const {regexFilter,urlFilter} = rule.condition;
-  if (regexFilter) return new RegExp(regexFilter).test(url);
-  const text = urlFilter.slice(1,-1);
-  if (!url.startsWith(text)) return false;
-  const next = url.charAt(text.length);
-  return next === "" || !/[a-zA-Z0-9_.%\-]/u.test(next);
-};
-const redirected = url => {
-  const matched = rules.filter(rule=>applies(rule,url)).sort((a,b)=>b.priority-a.priority);
-  return matched[0]?.action.type==="redirect" ? matched[0] : undefined;
-};
-const named = "58f78ad40a234c0bfa88d955219f995e.bin";
-const storyPath = "assets/event/story/"+named;
-for (const suffix of ["","?v=sample"]) assert(redirected(host+storyPath+suffix));
-for (const url of [host+storyPath+".bak",host+storyPath+"1",host+storyPath+"/extra",host+storyPath+";v=sample",
-  host+storyPath+"%2Fextra",host+"assets/event/story/other.bin?name="+named,host+"assets/event/story/prefix"+named,
-  host.replace(".net/",".org/")+storyPath,host.replace("ynnFQcGDLfaUcGhp","other")+storyPath]) {
-  assert(!redirected(url),url);
-}
-assert.equal(folders["main and event story"].length,33);
-const nerineNewYearQuest = "618f82c6d7947a47e282de77852c8661.bin";
-assert(folders["character story"].includes(nerineNewYearQuest));
-assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[nerineNewYearQuest], ["assets/event/story/" + nerineNewYearQuest]);
-const newYearStories = folders["story-meta"].json["speakers/event/2027/new-year.json"].storySpeakers.files;
-assert.equal(new Set(newYearStories).size, 9);
-for (const file of newYearStories) {
-  assert(folders["main and event story"].includes(file), file);
-  assert.equal(speakerNames(file)["パンパスグラス"], "蒲苇");
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file], ["assets/event/story/" + file]);
-  assert(!redirected(host + "assets/event/story/" + file + ".bak"));
-}
-for (const file of [
-  "0b3fe5e66626ffb29068d97e9d3a2fa5.bin",
-  "5e8758a1d8a7f9ffc2e06d905b5b2636.bin",
-  "c9b27fa891abcced88478b0fd48bb66d.bin",
-  "816b820e159518b033b8982cf7fd58a1.bin",
-  "0996451a0806df8f11924e28fdd1d4c0.bin",
-  "ab2d7a7f190141156be72b8307307b78.bin",
-  "bafdc3f72d6b1584e78137cee9668b06.bin",
-  "becfc7b876a3b23f4a2724daaa1a6c1d.bin",
-]) {
-  assert(folders["main and event story"].includes(file),file);
-}
-assert.equal(speakerNames("5e8758a1d8a7f9ffc2e06d905b5b2636.bin")["コルベット"],"珂尔贝特");
-assert.equal(speakerNames("816b820e159518b033b8982cf7fd58a1.bin")["ヒルガオ"],"柔毛打碗花");
-for (const file of folders["main and event story"]) {
-  const path = "assets/event/story/"+file;
-  const localRules = redirectRules().filter(rule=>rule.action.redirect.extensionPath.endsWith("/"+file));
-  assert.equal(localRules.length,1,file);
-  assert.equal(localRules[0].condition.urlFilter,"|"+host+path+"^");
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/main%20and%20event%20story/"+file);
-  }
-}
-const frostStory = folders["story-meta"].json["speakers/side/frost-little-thorn.json"];
-assert.equal(frostStory.storySpeakers.files.length,6);
-for (const file of frostStory.storySpeakers.files) {
-  assert(folders["main and event story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],["assets/event/story/"+file]);
-  assert.equal(speakerNames(file)["ウィン"],"Win");
-  assert.equal(speakerNames(file)["ヒーちゃん"],"小希");
-}
-for (const [file,paths] of Object.entries(storyIndex)) {
-  const folder = folders["character story"].includes(file) ? "character story" : "main and event story";
-  for (const path of paths) {
-    assert.equal(redirected(host+path)?.action.redirect.extensionPath,
-      "/locales/zh-CN/"+encodeURIComponent(folder)+"/"+file,path);
-  }
-}
-for (const [path,file] of personalTargets) {
-  const url = host+path;
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(url+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,path);
-  }
-  for (const suffix of ["/extra",".bak","%2Fextra"]) assert(!redirected(url+suffix),path+suffix);
-  assert(!redirected(host+path.replace(personalRoot,"assets/event/new/")),path);
-}
-const firstGetPaths = Object.entries(storyIndex)
-  .flatMap(([file, paths]) => paths.filter(path => path.startsWith("assets/event/new/")).map(path => [file, path]));
-const firstGetFile = id => createHash("md5").update("new_"+id).digest("hex")+".bin";
-const sharedFirstGets = [
-  [132923,132924,432923], [132917,132918,432917,432918], [132915,132916,432915],
-  [132921,132922,432921], [132911,132912,432911], [132901,132902], [131919,131920,431919],
-  [131913,131914], [145103,145104], [145101,145102], [168305,168306,468305], [168301,168302],
-  [160817,160818,460817], [160803,160804], [165609,165610,465609], [165601,165602,465601],
-  [162403,162404,462403], [162401,162402,462401], [142009,142010,442009], [142007,142008],
-  [142001,142002], [155201,155202], [151909,151910], [151903,151904], [144409,144410,444409],
-  [144405,144406], [112907,112908], [112901,112902], [160013,160014],
-];
-for (const [base,...aliases] of sharedFirstGets) {
-  const file = firstGetFile(base);
-  for (const id of aliases) {
-    const alias = firstGetFile(id);
-    assert(storyIndex[file].includes("assets/event/new/"+alias),String(id));
-    assert(!folders["character story"].includes(alias),String(id));
-  }
-}
-assert(firstGetPaths.length >= 141);
-for (const [file, path] of firstGetPaths) {
-  assert(folders["character story"].includes(file),file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file);
-  }
-  assert(!redirected(host+path+"/extra"),path);
-}
-const hanamomoByDir = {
-  dscene: ["a479b2eb76fd2b19b24d2dbe1834e20d.bin", "2cd40175745b9b0626133b8040419142.bin", "7791db7031f59233f7aba8227f8248cc.bin", "1f737805b92a193d927bedc655d7c244.bin", "da9d2cdd0811d94be5732da6042b2b6d.bin"],
-  hscene_r18: ["031efdff8be39070d5e559a02547bfe1.bin", "44a2302e60a010f75ee1b73047a16734.bin", "e4149e285ee989ab8d75009066af8565.bin", "c64f6153030255752b5aac9d848e4c05.bin", "d5bd8460bcbb70eda074cd94490ab201.bin", "e65850e9bd7baab4daf041027ebcd776.bin", "7d05e89a68f13351063de92311f6cd43.bin", "bf01a7a3cf1bbdfa73972222d5ff58d3.bin", "cdd593690fd1357ed7abbd10b4cf66a4.bin"],
-  ks: ["2e5555dc45ca52351246aff952d063f0.bin"],
-  story: ["0b0f1ed991ef80d53f2e702abe500ee3.bin", "e511509da4305ceb05ebf43d173a75dc.bin", "faa27fe55ed22f9118efd27f29266bb9.bin", "02a5720e19bfddd6f8496dda63079f17.bin", "a910cf7fa390eab37e5a268583d62cf8.bin", "bbaf268ff4cf6bc96550507d7b6f11b4.bin", "e33d79a1ef38687837c0ba01d79c05d0.bin", "b56350b3cf88acb4bbcf2d96a1f9b0a6.bin", "26e51946f8d4c923a5117eaea52f7611.bin", "dcdad9de1523c03d1dfab4064a651061.bin", "6c82f74842a6c2191feb6e5c40c836e0.bin", "9f3935ec61297aaa78135d27b286aeae.bin", "e6ec993aa1e8d9010ee681adad032f96.bin", "2443ac132f35c4223d0a493e6fa76927.bin", "846901059c7c39a994d47d2521552c55.bin", "eac8d449bfc255fa23d7cbf4109fd446.bin", "cb45ac3aa0a107d2938c71a0c04efaea.bin", "37bb7e18e5be15f774d63b699c4f9a9e.bin", "fb1c013d9231bebef59de574d1ee5c06.bin", "baa9490ff8899d21913738f298ff926e.bin", "df46bc571204266eccbeff98a289234d.bin", "14e458c9b470d8f3a940f20b78852cfc.bin", "04053d3d4005fe75e2d3aa161090b687.bin", "1593a97df71d8c3ea9f0220d2e1965aa.bin"],
-};
-assert.equal(Object.values(hanamomoByDir).flat().length,39);
-for (const [dir,files] of Object.entries(hanamomoByDir)) for (const file of files) {
-  const path = "assets/event/"+dir+"/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  const wrongDir = dir === "story" ? "dscene" : "story";
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-assert(!redirected(host+"assets/event/dscene/00000000000000000000000000000000.bin"));
-const inushoumaByDir = {
-  dscene: ["fc60c94d2706c5ede479bc692cc0b774.bin", "c99978ef56ea511a5eeb261e085a84b4.bin"],
-  hscene_r18: ["65df25756580be5cc4c5156ec42c2b80.bin", "87dc141839ca9d6ac5df2a3cfe53b8a8.bin"],
-  story: ["2144b12ba3fef0bea4345fadc129023e.bin", "f411c7b5bd07008f1c7d57c8856fe166.bin", "9189891ab3cb269bf13b8f4ed1cb82ea.bin", "ac247210d12997dac4c1939294231635.bin", "7926c007369cee5efd8a28d920f06564.bin", "2de7476b7f45148bc28458131f094bc3.bin"],
-};
-assert.equal(Object.values(inushoumaByDir).flat().length,10);
-for (const [dir,files] of Object.entries(inushoumaByDir)) for (const file of files) {
-  const path = "assets/event/"+dir+"/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  const wrongDir = dir === "story" ? "dscene" : "story";
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-assert(!redirected(host+"assets/event/dscene/00000000000000000000000000000001.bin"));
-const nerineNewYearByDir = {
-  new: ["12b73d314734538ecd32671e08071cfa.bin"],
-  story: ["0c425c7f39037916b6589f90bbf8bfc2.bin", "ad6d4a7853f5afb8e471861ddd2ebc48.bin", "618f82c6d7947a47e282de77852c8661.bin"],
-  dscene: ["3dc004e47e5f1a6f7a674200dc1af37f.bin"],
-  hscene_r18: ["c08ef84c7a0e4c6d06211e156e1829d8.bin"],
-};
-assert.equal(Object.values(nerineNewYearByDir).flat().length,6);
-for (const [dir,files] of Object.entries(nerineNewYearByDir)) for (const file of files) {
-  const path = "assets/event/"+dir+"/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  const wrongDir = dir === "story" ? "dscene" : "story";
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-assert(!redirected(host+"assets/event/new/00000000000000000000000000000001.bin"));
 const quartetPersonalTitles = [
   ["kuko.json","良薬口に苦し","良药苦口"],
   ["kuko.json","過去と現在","过去与现在"],
@@ -1376,111 +869,6 @@ for (const [file,ja,zh] of quartetPersonalTitles) {
 const quartetUi = folders.ui.json["interface.json"].entries;
 assert.equal(quartetUi["好感度100%"],"好感度 100%");
 assert.equal(quartetUi["好感度・咲100%"],"好感度·咲 100%");
-const quartetByDir = {
-  dscene: ["d68d20522b17eafe95801aaccbc776a5.bin","26d6f05b2c861301decd36fb9490597f.bin","90c087bf83391a82e5b0e5422c3dce9f.bin","22962edf315e83b448546c1c24304f8a.bin","13b74125a9cb8461995fa83af4e594eb.bin","70de34d07cc7553395c92856fe01a0c7.bin","b7358fb1c13608407a80543d80a817ee.bin","0edf66a6096627c634feb2b92d31a3b2.bin","8108e44944ce16fe8539566de119dab6.bin","62c3ae458a752f0df4ee8f9ca195d454.bin","2ed70f72ce8f11f70fc547dd5626230c.bin","a12d8981fc7cf23a4105c5a7820cba99.bin"],
-  hscene_r18: ["406ef7ebff6203650b320a65e63feb0e.bin","6dbb9c7f98890af55a6c17b3b4af1c9e.bin","5b06b9eb4c475eb45e8d67b06ad856c8.bin","a87c4444a6901551056de13fca026c3d.bin","88bf3b0364393c2e5489d4f47110e8a4.bin","9afedfb3f876f501de9632574c070e91.bin","a0ea7578d176baf9c3b7f2042636386f.bin","ec746baca76a8e5f08dab0a4409904e5.bin","cf78f29873b979505e088e3ebc9ba1b2.bin","9fe0d8199b341a3573bb363f84ab95ec.bin","84d191cb8d3baf0076903b8f12d1db7d.bin","cb8a880fa7125b9a6bba9a8076c10171.bin","f41a1e2179d9fdd91f299752d959fce2.bin","052b9e9a6bee40716e85e28971157d36.bin","db9fe0da5ee9d0cc6410050a9abde642.bin","5d03c59e70c8b9d0052a3538b6547c0b.bin","1082dafb42fb118163d30dd97552628a.bin","58a6b0d0dfc91cca439e3c8b24a39cb2.bin","f6a1e7ff83a94b02390e0220a1c4d603.bin","3264ac43fdf58e7acc6767f5c6dc3a56.bin"],
-  ks: ["923ab83c81157f21d48f1f4ad1413d54.bin","61a4b1c1f64418c7e1d10b8228c3b5a6.bin","f35bbf69efb3763a3750bd3c1b169eca.bin"],
-  story: ["ede01c5569af296ddf7095960ccadcf8.bin","b29c550bf6681db9f92a79b85ac1a7a6.bin","3df3c56715992654c6aec0ea840afda5.bin","b13dbd349b4993a199db75c04b9c9012.bin","56a158c34498d8d5f66c46878a422252.bin","ba713b91893db9a8d19f94863397f525.bin","1ff0b1c0a333f05b0fa00028a28093a4.bin","5d5c1e29c57fa747155bb13734940d25.bin","68a38cb71f7c8321d9051290847f8c15.bin","5b3099e366480c03db15561f3fa71948.bin","99f0a5be87b6d11c9a7694ec5172b531.bin","3d2e49d76e13c110ef9cf3e1076bc730.bin","e847808677e6fa243d33984f0a44d140.bin","4413d54f23260ca2f3ad11dd486d13cf.bin","35aa4cd8dc0f3b4b36c63b8691f39941.bin","ff1ed4d9ee492077f957884433083f6a.bin","eb54ae8e01e5f80a704a4efc9ceb0331.bin","eaf1afe3e7043f42171682fefe1512a2.bin","6f1c8599b8721b779876133cb2ff97bb.bin","8e38c6e34ceae4a79f48136cd1f14af9.bin","464e51cfd3de0142e74bd7618a05f3d2.bin","6004470cc04bbd338f6d80df41125c4a.bin","fa7480149384042e2345d125f07bfbaa.bin","87bbe1b0da5266a71369eb6ac05dbd0a.bin","74cc9b75c283419a0d822c2465819ea1.bin","e80b94308fc1103d8f6fb809cffb0174.bin","41ec06351ebbcda458c935bf2fe43c10.bin","84c6d2bf5fd9424a4abd0d45babb7cd4.bin","b41d2d8282eca8198346ce560548188f.bin","3739b34ccdfc5a88ddcaa5141ca55f82.bin","514b5d89362a455c8b1bc3e22ee6444c.bin","6d90eb41e5e23d38802d3288ffe2ea1e.bin","f41eb5fa2b206de2cf1f13d34b4d10c9.bin","f0bf8e00f3b7436cd5ca832945cfc07d.bin","7d679d2557146741e54ae523ef666fc0.bin","9aacf7c98872ad1e3b2d59108c7abc2e.bin","a0bf1dd96327ed8c4ebcd53eb054a85b.bin","072255a47159e5bf2a1b4724dbb9fea8.bin","6a68e6d7aca58ebe243c0267b82acbe4.bin","e65c25ab9c2b1a4da435b92570773ecc.bin","0434a1c55ed909e9addea3021986dc05.bin","933e92e5b3597adf49e02b6f4796e02d.bin","2d245e0df0575359c873b702e4512593.bin","23721fe5d186b09b33478f3be61f3bd0.bin","82111e36907180b709d359ed1edbfc18.bin","45fad5c1dbcd6e63791d4b96753ebae1.bin","2d7e0ebadf0771b5b84a8c6c5313d563.bin","31d632992023d13d29f67bbf87d99a62.bin"],
-};
-assert.equal(Object.values(quartetByDir).flat().length,83);
-for (const [dir,files] of Object.entries(quartetByDir)) for (const file of files) {
-  const path = "assets/event/"+dir+"/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  const wrongDir = dir === "story" ? "dscene" : "story";
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/"+wrongDir+"/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-const kooniR18Files = ["479c99298791dd1e8dafc52f51fb9ee0.bin","d88b99ca5cecaf28aa97923b1d0f660f.bin","42fa68a16a11ae871f63849063393654.bin","da5c23edba144e0b4cbb0711a8f5245b.bin","9d1b7d599e76a4f75ff52488f8a500f3.bin","45e379fb9b7d8763f0d35725b2378473.bin","5520c89497e2aa04381f5f1dd1ca0ecc.bin"];
-assert.equal(kooniR18Files.length,7);
-for (const file of kooniR18Files) {
-  const path = "assets/event/hscene_r18/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/story/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-const anemoneR18Files = ["9d79e4ae2293138fb561dfadb314ca5f.bin","946dc1b514e52e7b89e9be49674dd4ed.bin","5ef0e17a73e5ca0581e57bf75c1d7798.bin","25a56fbfff132dce870e55ecab9f3dd3.bin","f0031a24bcdcea5912d1ec1047e9992e.bin","b7fd9da8cb5df0e65a6eeac2216b778c.bin","f3c9c9d24edcbabbb7e8c0fb96a1dfd8.bin","50a5eb016c3ad71c64cd8c9f1a225693.bin","da4b5f17d8c16d3f876bba26c6b20077.bin","858c0ecb746cff664704bd08651a8459.bin","7775620abc424d03cadb9d3cb8841a26.bin","79b8a1e25972881ad27703ba7312516f.bin","05a0f085eb50fae822824008bc693773.bin","c36187d5f98dc0dcb2d0f3d92f0a6fbb.bin","eb69fd7172c551c03876fbba73ce537f.bin","5787f53dfcb08e5a537555dd14f303bd.bin","a092bf43c8759e4a59f1e0f4a12944e6.bin","f5cddb3cc1311f56b7449bbc0fdcbd67.bin","387d19987f89ee01b24fc347fde7a325.bin","920e2e9c4cc0bb7f82983a18ec275a00.bin"];
-assert.equal(anemoneR18Files.length,20);
-for (const file of anemoneR18Files) {
-  const path = "assets/event/hscene_r18/"+file;
-  assert(folders["character story"].includes(file),file);
-  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
-  for (const suffix of ["","?v=sample"]) {
-    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
-      "/locales/zh-CN/character%20story/"+file,file);
-  }
-  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
-    host+"assets/event/story/"+file,host.replace(".net/",".org/")+path,
-    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
-}
-const added = "1234567890abcdef1234567890abcdef.bin";
-const sampleFile = firstGetFile(160803);
-const sampleAlias = firstGetFile(160804);
-const samplePath = "assets/event/new/"+sampleAlias;
-const withPaths = storyPaths => ({...folders,"story-meta":{json:{"story-paths.json":{storyPaths}}}});
-const invalidPaths = paths => withPaths({...storyIndex,[sampleFile]:paths});
-const beforeInvalid = rules;
-for (const [fixture,reason] of [
-  [withPaths(null),/索引/],
-  [invalidPaths([]),/列表无效/],
-  [invalidPaths([samplePath]),/缺少自身/],
-  [invalidPaths(["assets/event/dscene/"+sampleAlias]),/仅初入手和个人剧情/],
-  [invalidPaths([personalRoot+sampleAlias]),/缺少自身/],
-  [invalidPaths([...storyIndex[sampleFile],personalRoot+sampleAlias]),/混用剧情目录/],
-  [invalidPaths([personalRoot+sampleFile,personalRoot+added,samplePath]),/混用剧情目录/],
-  [invalidPaths([personalRoot+sampleFile,"assets/event/story/sub/"+sampleAlias]),/仅初入手和个人剧情/],
-  [withPaths({...storyIndex,[newYearStories[0]]:[...storyIndex[newYearStories[0]],personalRoot+added]}),/仅初入手和个人剧情/],
-  [{...folders,"character story":[...folders["character story"],personalFile(90087)]},/自动匹配冲突/],
-  [invalidPaths([samplePath,samplePath]),/重复剧情路径/],
-  [withPaths({...storyIndex,[added]:["assets/event/new/"+added]}),/缺少本地/],
-  [withPaths({...storyIndex,[firstGetFile(160817)]:[...storyIndex[firstGetFile(160817)],samplePath]}),/重复剧情路径/],
-  [{...folders,"character story":[...folders["character story"],sampleAlias]},/自动匹配冲突/],
-  ...["assets/other/new/"+sampleFile,"assets/event/../"+sampleFile,samplePath+"?v=1",
-    samplePath+"/extra","assets/event/new/abc.bin",null].map(path=>[invalidPaths([...storyIndex[sampleFile],path]),/非法剧情路径/]),
-]) {
-  await assert.rejects(background.updateStoryRedirects(fixture),reason);
-  assert.equal(rules,beforeInvalid);
-}
-const additional = {...folders,"character story":[...folders["character story"],added]};
-const previous = rules;
-failUpdate = true;
-await assert.rejects(background.updateStoryRedirects(additional),/注册失败/);
-assert.equal(rules,previous);
-failUpdate = false;
-await background.updateStoryRedirects(additional);
-for (const section of ["","chapter/new/"]) assert(rules.some(rule=>applies(rule,host+"assets/event/"+section+added+"?v=1")));
-await background.updateStoryRedirects(folders);
-assert(!rules.some(rule=>applies(rule,host+"assets/event/"+added)));
-const quotaFolders = {...folders,"character story":[...folders["character story"],...Array.from({length:1001},(_,i)=>i.toString(16).padStart(32,"0")+".bin")]};
-const beforeQuota = rules;
-await assert.rejects(background.updateStoryRedirects(quotaFolders),/配额不足/);
-assert.equal(rules,beforeQuota);
-
-const thresholdRules = rules;
-const outsideRedirects = Array.from({length:4000-storyPathCount},(_,id)=>({
-  id:id+1,priority:1,action:{type:"redirect",redirect:{extensionPath:"/example"}},
-  condition:{urlFilter:"|https://example.test/"+id+"|"},
-}));
-rules = [...thresholdRules,...outsideRedirects.slice(1)];
-await background.updateStoryRedirects(folders);
-assert.equal(warnings.length,0);
-rules = [...thresholdRules,...outsideRedirects];
-await background.updateStoryRedirects(folders);
-assert.equal(warnings.length,1);
-assert.equal(warnings[0][1].unsafe,4000);
-assert.equal(warnings[0][1].count,4001);
-rules = thresholdRules;
 
 let periodic;
 let stopped = false;
@@ -1512,167 +900,8 @@ catalog.ui.htmlEntries[richSource] = richTarget;
 ns.state.voiceSubtitles = catalog.voiceSubtitles;
 message("catalog",catalog);
 const firstCatalog = ns.state.catalog;
-{
-  // Inject a character-story mapping only in this fixture. Keep the installed BINs untouched.
-  const originalSpeakers = firstCatalog.storySpeakers;
-  for (const data of Object.values(folders["story-meta"].json)) {
-    const groups = data.storySpeakers ? [data.storySpeakers]
-      : (data.storySpeakerGroups ? Object.values(data.storySpeakerGroups) : []);
-    for (const group of groups) {
-      assert.deepEqual({...originalSpeakers[group.files[0]]},group.names);
-      for (const file of group.files) assert.equal(originalSpeakers[file],originalSpeakers[group.files[0]]);
-    }
-  }
-  const eventFile = "acced474585642d8d150091ef39d95e8.bin";
-  assert.equal(originalSpeakers[eventFile]["ネリネ"],"娜丽花");
-  const juzudamaStory = "05e80843ff051a544752c4a7a9ca3b87.bin";
-  const tetrastigmaStory = "fac87bbd9f7830d24a2e51f9bc89a580.bin";
-  const torikabutoStory = "13069d8f47e7fc77ca203b8da7100bca.bin";
-  const winStory = "0434a1c55ed909e9addea3021986dc05.bin";
-  const goldMedalStory = "5b87cabf9ba25f9e8e327c289acad153.bin";
-  const ringoStory = "02618cefe7ac76374f6d0fcbcb5bcf4c.bin";
-  const nishikigiStory = "772fed319ac4acc778732e912ceeb17e.bin";
-  const gojiaoiStory = "13f29ffd91bbde9a2f825db7e10ab49a.bin";
-  const hanamomoStory = "e33d79a1ef38687837c0ba01d79c05d0.bin";
-  const anemoneStory = "93c86a131173f91b99b92f665d6fa49a.bin";
-  const soramameStory = "19125556e246869c626f563f98750533.bin";
-  const stellaStory = "acc604afb397da41a57fd336d18b616d.bin";
-  const inushoumaStory = "2144b12ba3fef0bea4345fadc129023e.bin";
-  const nerineStory = "fa2bf7d857837dc94c2e65c1852c2c8f.bin";
-  const heliotropeStory = "05753d8ff1bc6fe27cffb7efc15a7157.bin";
-  const kukoStory = "1ff0b1c0a333f05b0fa00028a28093a4.bin";
-  const koonitabirakoStory = "c8d11d033f68014bf97b8556229e82d3.bin";
-  const himekaiuStory = "4fa9936f571741b47a54d3a89ee913c3.bin";
-  const hennaStory = "052b9e9a6bee40716e85e28971157d36.bin";
-  const usagigokeStory = "1675f3233a30922d857191323fd0927f.bin";
-  const renStory = "072255a47159e5bf2a1b4724dbb9fea8.bin";
-  const nemunokiStory = "2991684b913c5fa2b7ff1115317e64f6.bin";
-  assert.equal(originalSpeakers[juzudamaStory]["ジュズダマ"],"薏苡");
-  assert.equal(originalSpeakers[juzudamaStory]["テトラスティグマ"],undefined);
-  assert.equal(originalSpeakers[tetrastigmaStory]["テトラスティグマ"],"崖爬藤");
-  assert.equal(originalSpeakers[tetrastigmaStory]["害虫"],"害虫");
-  assert.equal(originalSpeakers[tetrastigmaStory]["ジュズダマ"],undefined);
-  assert.equal(originalSpeakers[torikabutoStory]["トリカブト"],"乌头");
-  assert.equal(originalSpeakers[torikabutoStory]["元気なお姉さん"],"活泼的大姐姐");
-  assert.equal(originalSpeakers[torikabutoStory]["ウィン"],undefined);
-  assert.equal(originalSpeakers[winStory]["ウィン"],"Win");
-  assert.equal(originalSpeakers[winStory]["元気なお姉さん"],undefined);
-  assert.equal(originalSpeakers[goldMedalStory]["ゴールドメダル"],"金牌万寿菊");
-  assert.equal(originalSpeakers[goldMedalStory]["トリカブト"],undefined);
-  assert.equal(originalSpeakers[ringoStory]["リンゴ"],"苹果");
-  assert.equal(originalSpeakers[ringoStory]["ニシキギ"],undefined);
-  assert.equal(originalSpeakers[nishikigiStory]["ニシキギ"],"卫矛");
-  assert.equal(originalSpeakers[nishikigiStory]["パープルチューリップ"],"紫花郁金香");
-  assert.equal(originalSpeakers[nishikigiStory]["ゴジアオイ"],undefined);
-  assert.equal(originalSpeakers[gojiaoiStory]["ゴジアオイ"],"午时葵");
-  assert.equal(originalSpeakers[gojiaoiStory]["パープルチューリップ"],undefined);
-  assert.equal(originalSpeakers[hanamomoStory]["ハナモモ"],"花桃");
-  assert.equal(originalSpeakers[hanamomoStory]["ベロニカ"],"婆婆纳");
-  assert.equal(originalSpeakers[hanamomoStory]["モモ"],"桃");
-  assert.equal(originalSpeakers[hanamomoStory]["アネモネ"],undefined);
-  assert.equal(originalSpeakers[anemoneStory]["アネモネ"],"银莲花");
-  assert.equal(originalSpeakers[anemoneStory]["モモ"],undefined);
-  assert.equal(originalSpeakers[soramameStory]["ソラマメ"],"蚕豆");
-  assert.equal(originalSpeakers[soramameStory]["ハナモモ"],undefined);
-  assert.equal(originalSpeakers[stellaStory]["ステラ"],"百可花");
-  assert.equal(originalSpeakers[stellaStory]["ステラ　"],"百可花");
-  assert.equal(originalSpeakers[stellaStory]["ステラの声"],"百可花的声音");
-  assert.equal(originalSpeakers[stellaStory]["ユリ"],"百合");
-  assert.equal(originalSpeakers[stellaStory]["イヌショウマ"],undefined);
-  assert.equal(originalSpeakers[inushoumaStory]["イヌショウマ"],"犬升麻");
-  assert.equal(originalSpeakers[inushoumaStory]["ステラ"],undefined);
-  assert.equal(originalSpeakers[nerineStory]["ネリネ"],"娜丽花");
-  assert.equal(originalSpeakers[nerineStory]["害虫"],"害虫");
-  assert.equal(originalSpeakers[nerineStory]["ヘリオトロープ"],undefined);
-  assert.equal(originalSpeakers[heliotropeStory]["ヘリオトロープ"],"天芥菜");
-  assert.equal(originalSpeakers[heliotropeStory]["ネリネ"],undefined);
-  assert.equal(originalSpeakers[kukoStory]["クコ"],"枸杞");
-  assert.equal(originalSpeakers[kukoStory]["ヘナ"],"散沫花");
-  assert.equal(originalSpeakers[kukoStory]["トリトニア"],"观音兰");
-  assert.equal(originalSpeakers[kukoStory]["コオニタビラコ"],undefined);
-  assert.equal(originalSpeakers[koonitabirakoStory]["コオニタビラコ"],"稻槎菜");
-  assert.equal(originalSpeakers[koonitabirakoStory]["ナズナ"],"荠菜");
-  assert.equal(originalSpeakers[koonitabirakoStory]["ゴギョウ"],"鼠曲草");
-  assert.equal(originalSpeakers[koonitabirakoStory]["ヒメカイウ"],undefined);
-  assert.equal(originalSpeakers[himekaiuStory]["ヒメカイウ"],"水芋");
-  assert.equal(originalSpeakers[himekaiuStory]["ミズバショウ"],"水芭蕉");
-  assert.equal(originalSpeakers[himekaiuStory]["クコ"],undefined);
-  assert.equal(originalSpeakers[hennaStory]["ヘナ"],"散沫花");
-  assert.equal(originalSpeakers[hennaStory]["クコ"],undefined);
-  assert.equal(originalSpeakers[usagigokeStory]["ウサギゴケ"],"兔兔苔");
-  assert.equal(originalSpeakers[usagigokeStory]["レン"],undefined);
-  assert.equal(originalSpeakers[renStory]["レン"],"莲");
-  assert.equal(originalSpeakers[renStory]["ネムノキ"],undefined);
-  assert.equal(originalSpeakers[nemunokiStory]["ネムノキ"],"合欢");
-  assert.equal(originalSpeakers[nemunokiStory]["ヘナ"],undefined);
-  class MessageScript {
-    constructor(name) { this._data = Object.freeze({name, message:"正文中的ネリネ"}); }
-  }
-  class ChoiceScriptBase {
-    constructor() { this._choiceButtonList = [{_choiceText:{text:"选项",width:40,x:5}}]; }
-    start() {}
-  }
-  class EventScriptManager {
-    _answerScripts = [];
-    parse(csv,name) {
-      this._scripts = [new MessageScript(name),new ChoiceScriptBase()];
-      this._answerScripts.push(new MessageScript(name));
-      return csv;
-    }
-  }
-  class EventSceneMessageWindow {
-    _name = {};
-    _message = {};
-    startMessage(data) { this._name.text = data.name; this._message.text = data.message; }
-  }
-  class EventSceneLogMessage extends EventSceneMessageWindow {
-    setMessage(data) { this._name.text = data.name; this._message.text = data.message; }
-  }
-  ns.api.installStoryScripts({EventScriptManager,MessageScript,ChoiceScriptBase,EventSceneMessageWindow,EventSceneLogMessage});
-  const manager = new EventScriptManager();
-  const dialog = new EventSceneMessageWindow(), log = new EventSceneLogMessage();
-  const check = (data,expected,local) => {
-    dialog.startMessage(data);
-    log.setMessage(data);
-    for (const field of [dialog,log]) {
-      assert.equal(field._name.text,expected);
-      assert.equal(field._message.text,"正文中的ネリネ");
-      assert.equal(ns.getMeta(field._name).story,local);
-      assert.equal(ns.getMeta(field._message).story,local);
-    }
-  };
-  const play = (url,name,expected,local=true,csvString="csv") => {
-    manager._loader = {csvString,_url:"original",_urlLoader:{resources:{original:{xhr:{responseURL:url}}}}};
-    assert.equal(manager.parse("csv",name),"csv");
-    const [line,choice] = manager._scripts;
-    check(line._data,expected,local);
-    check(manager._answerScripts.at(-1)._data,expected,local);
-    choice.start();
-    assert.equal(ns.getMeta(choice._choiceButtonList[0]._choiceText).story,local);
-    return line._data;
-  };
-  const extension = "chrome-extension://test/locales/zh-CN/";
-  const characterUrl = extension+"character%20story/"+nerineNewYearQuest;
-  firstCatalog.storySpeakers = {...originalSpeakers,[nerineNewYearQuest]:{"ネリネ":"测试称呼"}};
-  try {
-    const first = play(characterUrl,"ネリネ","测试称呼");
-    const branch = manager._answerScripts.at(-1)._data;
-    play(extension+"main%20and%20event%20story/"+eventFile,"ネリネ","娜丽花");
-    check(first,"测试称呼",true);
-    check(branch,"测试称呼",true);
-    play(characterUrl,"ネリネ？","ネリネ？");
-    play(characterUrl,"娜丽花","娜丽花");
-    play(characterUrl,"","");
-    play(host+personalRoot+nerineNewYearQuest,"ネリネ","ネリネ",false);
-    play(characterUrl,"ネリネ","ネリネ",false,"other");
-    play(extension+"other/"+nerineNewYearQuest,"ネリネ","ネリネ",false);
-    firstCatalog.storySpeakers = {};
-    play(characterUrl,"ネリネ","ネリネ");
-    play(characterUrl,"娜丽花","娜丽花");
-  } finally {
-    firstCatalog.storySpeakers = originalSpeakers;
-  }
-}
+assert.equal(firstCatalog.storyIndex.counts.stories, catalog.storyIndex.counts.stories);
+assert.equal(firstCatalog.storySpeakers, undefined);
 assert.equal(firstCatalog.voiceSubtitles, ns.state.voiceSubtitles);
 message("catalog",{ ...catalog, voiceSubtitles: {} });
 assert.equal(ns.state.catalog, firstCatalog);
@@ -3205,7 +2434,6 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   }
   // Exercise invalid catalogs without changing the production fixtures.
   const savedCatalog = ns.state.catalog;
-  const savedStatus = ns.state.storyRedirectStatus;
   try {
     const key = "c/1/fkg_loginbonus";
     const skin = { baseName:"A", masterCharacterIds:[3], skinNames:{}, loginBonusVoiceRef:key };
@@ -3230,7 +2458,6 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
     assert.equal(renderLogin(3, "event.mp3", true), variant);
   } finally {
     ns.state.catalog = savedCatalog;
-    ns.state.storyRedirectStatus = savedStatus;
   }
   assert.ok(anemoneKeys.has("f/79/fkg_000079_loginbonus_forever"));
   const forever = "assets/voice/f/000205/fkg_000205_loginbonus_forever.mp3?1.609.0";
@@ -6661,7 +5888,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   );
 }
 
-console.log("OK: 剧情 BIN 基线哈希、剧情规则边界和回退、Hook 叠加、实体索引、模板渲染和原文保护");
+console.log("OK: JSON 剧情索引、Hook 叠加、实体索引、模板渲染和原文保护");
 
 await import("./verify-story-speakers.mjs");
 await import("./verify-voice-subtitles.mjs");

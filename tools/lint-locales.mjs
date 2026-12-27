@@ -2,9 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import validateStoryPaths from "../story-paths.js";
 import { lintStories } from "./lint-stories.mjs";
-import { auditSpeakers, storyMetaFiles, checkSpeakerCategory, collectSpeakerTables } from "./story-speakers.mjs";
+import { storyMetaFiles } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
@@ -28,7 +27,6 @@ const sortedNumbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>/gu, "").norma
 const normalizeAbilityRow = row => (Array.isArray(row) && row.length === 3 && row[2] === null ? [row[0], row[1]] : row);
 const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
 let files = 0;
-let storyCount = 0;
 let blocklist = [];
 
 function duplicateJsonKeys(raw, file) {
@@ -97,16 +95,9 @@ function pattern(row, field, file) {
   }
 }
 
-const bins = new Map();
-const speakerTables = new Map();
-for (const directory of ["character story", "main and event story"]) {
-  const dirPath = join(root, directory);
-  if (!existsSync(dirPath)) continue;
-  for (const file of readdirSync(dirPath)) {
-    if (!/^[a-f0-9]{32}\.bin$/u.test(file)) continue;
-    if (bins.has(file)) errors.push("重复剧情文件名 " + file);
-    bins.set(file, directory);
-    storyCount++;
+for (const retired of ["character story", "main and event story", "story-meta/story-paths.json", "story-meta/speakers"]) {
+  if (existsSync(join(root, retired))) {
+    errors.push("禁止保留已退役的旧剧情资源: " + retired);
   }
 }
 
@@ -120,17 +111,14 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
     try {
       data = JSON.parse(bytes);
       duplicateJsonKeys(bytes,relative);
-      if (relative === "story-meta/story-paths.json") validateStoryPaths(data?.storyPaths, bins);
       if (!data || Array.isArray(data) || typeof data !== "object") throw new Error("需要 JSON 对象");
-      if (directory === "story-meta") checkSpeakerCategory(file,data,bins);
     } catch (error) {
       errors.push(relative + " " + error.message);
       continue;
     }
     files++;
     if (Object.hasOwn(data, "storySpeakers") || Object.hasOwn(data, "storySpeakerGroups")) {
-      if (directory !== "story-meta") errors.push(relative + " 说话人映射须放在 story-meta");
-      else collectSpeakerTables(relative, data, speakerTables);
+      errors.push(relative + " 禁止保留已退役的旧 storySpeakers / storySpeakerGroups 映射（说话人请维护在 stories/ JSON 内）");
     }
     if (directory === "characters") {
       const parsedChars = localeSchema.extractCharacterEntriesFromFile(data, relative);
@@ -689,19 +677,10 @@ for (const dup of masterIdAudit.duplicates) {
   errors.push("角色 masterCharacterIds 重复 " + dup.id + " (" + dup.first + " / " + dup.second + ")");
 }
 
-const speakers = bins.size > 0 || speakerTables.size > 0
-  ? auditSpeakers(bins, speakerTables, file => readFileSync(join(root, file)))
-  : { errors: [], warnings: [], summary: { scanned: 0, mapped: 0, missingFiles: 0, missingKeys: 0, distinctMissingNames: 0 } };
-errors.push(...speakers.errors);
-warnings.push(...speakers.warnings);
-
-let storiesJsonSummary = null;
-if (existsSync(join(root, "stories"))) {
-  const storyLint = lintStories({ repoRoot: fileURLToPath(new URL("../", import.meta.url)) });
-  errors.push(...storyLint.errors);
-  warnings.push(...storyLint.warnings);
-  storiesJsonSummary = storyLint.summary;
-}
+const storyLint = lintStories({ repoRoot: fileURLToPath(new URL("../", import.meta.url)) });
+errors.push(...storyLint.errors);
+warnings.push(...storyLint.warnings);
+const storiesJsonSummary = storyLint.summary;
 
 const blocked = new Set(blocklist);
 for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)) {
@@ -709,7 +688,7 @@ for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)
 }
 for (const key of blocked) if ((aliases.get(key)?.size ?? 0) <= 1) warnings.push("已无歧义的归一化条目 " + JSON.stringify(key));
 
-console.log(JSON.stringify({ files, storyCount, storiesJson: storiesJsonSummary, speakers:speakers.summary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
+console.log(JSON.stringify({ files, storiesJson: storiesJsonSummary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
 if (process.argv.includes("--warnings")) warnings.forEach(message => console.warn(message));
 errors.forEach(message => console.error(message));
 process.exitCode = Number(errors.length > 0);

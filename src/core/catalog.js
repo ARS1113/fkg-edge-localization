@@ -340,25 +340,19 @@
         for (const [key, row] of abilities) if (row) richEntries.set(key, row);
         const voiceWasPending = ns.state.voiceSubtitles === undefined;
         if (voiceWasPending) ns.state.voiceSubtitles = voiceSubtitles ?? {};
-        const storySpeakers = Object.create(null);
-        for (const {files,names} of message.storySpeakerGroups ?? []) {
-          for (const file of files) storySpeakers[file] = names;
-        }
         const storyIndex = message.storyIndex ?? null;
         ns.state.storyIndex = storyIndex;
         ns.api.clearStoryPackCache?.();
         ns.state.catalog = { ui, characters, character, loginVoices, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
           voiceSubtitles: ns.state.voiceSubtitles,
-          storySpeakers,
           storyIndex,
           richEntries };
-        ns.state.storyRedirectStatus = message.storyRedirectStatus;
         if (voiceWasPending) {
           try { ns.api.onVoiceSubtitlesReady?.(); }
           catch { /* Continue applying the catalog if the optional subtitle callback fails. */ }
         }
         ns.invalidateVisibleText();
-        console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, story: ns.state.storyRedirectStatus, storyIndex: storyIndex?.counts ?? null });
+        console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, storyIndex: storyIndex?.counts ?? null });
       }
     });
   }

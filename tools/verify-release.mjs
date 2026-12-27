@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { buildReleaseLocales } from "./build-release-locales.mjs";
-import { auditSpeakers, collectSpeakerTables, storyMetaFiles } from "./story-speakers.mjs";
+import { lintStories } from "./lint-stories.mjs";
 
 const require = createRequire(import.meta.url);
 const storySchema = require("../src/shared/story-schema.js");
@@ -21,7 +21,6 @@ const warnings = [];
 const userPackageEntries = [
   "manifest.json",
   "background.js",
-  "story-paths.js",
   "config.js",
   "load-catalog.js",
   "catalog-reader.html",
@@ -63,10 +62,16 @@ for (const cs of manifest.content_scripts ?? []) {
   for (const f of cs.js ?? []) manifestFiles.add(f);
   for (const f of cs.css ?? []) manifestFiles.add(f);
 }
+if ((manifest.permissions ?? []).includes("declarativeNetRequest")) {
+  errors.push("manifest.json 不应再申请已退役的 declarativeNetRequest 权限");
+}
 const warResources = new Set();
 for (const war of manifest.web_accessible_resources ?? []) {
   for (const res of war.resources ?? []) {
     warResources.add(res);
+    if (res.endsWith(".bin")) {
+      errors.push("manifest.json web_accessible_resources 不应再保留旧 .bin 规则: " + res);
+    }
     if (!res.includes("*")) manifestFiles.add(decodeURIComponent(res));
   }
 }
@@ -92,36 +97,22 @@ for (const rel of [...requiredSharedLocales, ...requiredRepoTools]) {
   }
 }
 
-// 2. Validate legacy story BINs and speaker mapping completeness (while legacy BINs coexist in S3/S4)
+// 2. Validate bilingual story JSON corpus and ensure legacy .bin / story-paths / speakers are retired
 const localeRoot = join(repoRoot, "locales/zh-CN");
-const bins = new Map();
-for (const dir of ["character story", "main and event story"]) {
-  const fullDir = join(localeRoot, dir);
-  if (!existsSync(fullDir)) continue;
-  for (const f of readdirSync(fullDir)) {
-    if (/^[a-f0-9]{32}\.bin$/u.test(f)) bins.set(f, dir);
+for (const retiredRel of [
+  "story-paths.js",
+  "locales/zh-CN/character story",
+  "locales/zh-CN/main and event story",
+  "locales/zh-CN/story-meta/story-paths.json",
+  "locales/zh-CN/story-meta/speakers",
+]) {
+  if (existsSync(join(repoRoot, retiredRel))) {
+    errors.push("发现已退役的旧剧情文件或目录: " + retiredRel);
   }
 }
-const storyPathsFile = join(localeRoot, "story-meta/story-paths.json");
-if (existsSync(storyPathsFile)) {
-  const storyPaths = JSON.parse(readFileSync(storyPathsFile, "utf8")).storyPaths ?? {};
-  for (const binFile of Object.keys(storyPaths)) {
-    if (!bins.has(binFile)) errors.push("story-paths.json 指向不存在的剧情 BIN: " + binFile);
-  }
-}
-const speakerTables = new Map();
-if (existsSync(join(localeRoot, "story-meta"))) {
-  for (const file of storyMetaFiles(join(localeRoot, "story-meta"))) {
-    const data = JSON.parse(readFileSync(join(localeRoot, "story-meta", file), "utf8"));
-    if (Object.hasOwn(data, "storySpeakers") || Object.hasOwn(data, "storySpeakerGroups")) {
-      collectSpeakerTables("story-meta/" + file, data, speakerTables);
-    }
-  }
-}
-if (bins.size > 0 || speakerTables.size > 0) {
-  const speakerAudit = auditSpeakers(bins, speakerTables, file => readFileSync(join(localeRoot, file)));
-  errors.push(...speakerAudit.errors);
-}
+const storyLint = lintStories({ repoRoot });
+errors.push(...storyLint.errors);
+warnings.push(...storyLint.warnings);
 
 // 3. Stage an isolated user-package directory (excluding tools/, .git/, docs) and boot buildCatalog from it
 const stagingDir = mkdtempSync(join(tmpdir(), "fkg-edge-release-check-"));
@@ -211,10 +202,20 @@ try {
     sharedKeywords: Object.keys(catalog.characterShared.keywords).length,
     equipmentLevelBases: Object.keys(catalog.ui.equipmentLevelBases).length,
     itemPatterns: catalog.ui.itemPatterns.length,
-    storyBins: bins.size,
     stories: catalog.storyIndex.counts.stories,
     storyPaths: catalog.storyIndex.counts.paths,
   };
+
+  const findBinsRecursive = (dir) => {
+    const found = [];
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, ent.name);
+      if (ent.isDirectory()) found.push(...findBinsRecursive(full));
+      else if (ent.name.endsWith(".bin")) found.push(full);
+    }
+    return found;
+  };
+  assert.deepEqual(findBinsRecursive(stagingDir), [], "用户安装包目录不应再包含 .bin 文件");
 
   // 4. Build isolated compact runtime bundles and verify manifest + 100% buildCatalog & story patch equivalence
   const bundleOutDir = join(stagingDir, "release-locales");
@@ -229,15 +230,6 @@ try {
   assert.ok(bundleManifest.counts.storyBundles >= 9, "剧情运行分包数量异常");
   assert.equal(bundleManifest.counts.stories, catalog.storyIndex.counts.stories, "分包剧情数与维护索引不一致");
   assert.equal(bundleManifest.counts.storyPaths, catalog.storyIndex.counts.paths, "分包剧情路径数与维护索引不一致");
-  const findBinsRecursive = (dir) => {
-    const found = [];
-    for (const ent of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, ent.name);
-      if (ent.isDirectory()) found.push(...findBinsRecursive(full));
-      else if (ent.name.endsWith(".bin")) found.push(full);
-    }
-    return found;
-  };
   assert.deepEqual(findBinsRecursive(bundleOutDir), [], "运行分包输出目录不应出现 .bin 文件");
   for (const item of bundleManifest.files) {
     const absPath = join(bundleOutDir, item.path);

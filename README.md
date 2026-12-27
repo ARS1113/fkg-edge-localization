@@ -1,4 +1,4 @@
-# FLOWER KNIGHT GIRL 文本汉化 0.6.3
+# FLOWER KNIGHT GIRL 文本汉化 0.7.0
 
 安装或更新插件时，从 [`main` 下载 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 并解压。界面、剧情和语音字幕的汉化统一在 `main` 维护。历史验收版本可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
 
@@ -9,6 +9,13 @@
 ## 语音文字框开关
 
 编辑插件根目录的 `config.js`。把 `voiceSubtitles` 改为 `false` 可关闭首页和图鉴语音鉴赏的文字框，改为 `true` 可重新开启。保存后重新加载 Edge 扩展，再刷新游戏页面生效。
+
+## 0.7.0 更新日志
+
+- 完成全量剧情 **JSON 化与按需分包重构**：彻底退役 957 份旧汉化 `.bin`、`story-paths.js`、`story-meta/speakers/` 及 `declarativeNetRequest` 动态重定向权限，扩展现已**零权限**运行（仅保留页面内容脚本注入）。
+- 将全部剧情迁移至 `locales/zh-CN/stories/` 双语维护 JSON（`schemaVersion: 2`，累计 **30 份**文件、**962 篇**剧情、**1,068 条**远端路径，含联动活动《もう一度、貴方の手を取って》后篇 5 话新译），每篇完整保留原文/译文、说话人、语音键、100% 主表元数据（`type`、`characterId`、`titleJa`/`titleZh` 等）以及双 SHA-256 `sourceFingerprint`（`textSha256` + `structureSha256`）。
+- 新增共享剧情解析与校验引擎 `src/shared/story-schema.js` 及 `src/hooks/story.js` 运行时按需注入管线：启动仅加载轻量 `story-index.json`（开发版与发布版均不加载正文），播放剧情时并行预取官方日文 `.bin` 与本地剧情分包，采用 **4 包 / 2 MiB LRU** 缓存与并发请求合并，经正文+结构指纹与台词/选项数量严格校验后执行**整段原子注入**，任一异常自动整段回退原版日文（含未登记路径与超时保护）。
+- 新增独立剧情质检工具 `tools/lint-stories.mjs` 与剧情运行时回归 `tools/verify-story-schema.mjs`；升级 `tools/build-release-locales.mjs` 自动产出紧凑运行分包（`stories-001..009.json` 共 9 包、总计 ~4.06 MiB，单包 ≤ 512 KiB，配合紧凑数字 `story-index.json` ~68 KiB）并写入 `catalog-manifest.json` 供 SHA-256 完整性校验。
 
 ## 0.6.3 更新日志
 
@@ -134,13 +141,11 @@
 | `garden/` | 庭园装扮／家具／背景（`garden-items.json`）与害虫图鉴（`garden-archive.json`）。 |
 | `archive/` | 执务室标题、梗概、用语集、调查报告与季节寄语卡（`archive-*.json`）。 |
 | `flower-memory/` | 花之记忆卡片名与档案（`flower-memory-cards.json`）及各解放阶段能力（`flower-memory-abilities.json`）；花之记忆界面与券类位于 `ui and others/flower-memory-ui.json`。 |
-| `story-meta/` | 剧情请求路径索引（`story-paths.json`）和剧情相关界面译文。 |
-| `story-meta/speakers/` | 两个剧情目录的文件级说话人映射，按剧情类型分组。 |
+| `story-meta/` | 剧情相关界面与活动标题译文（如 `collab-event-2026.json`、`story-frost-little-thorn.json`、`story-spirit-grimoire.json`）。 |
+| `stories/` | 双语剧情 JSON（`schemaVersion: 2`）与轻量启动索引 `story-index.json`：按角色存放在 `stories/character/<slug>.json`，主线/活动/支线/联动存放在 `stories/main-and-event/<slug>.json`。 |
 | `skills/` | 通用战斗技能描述、战斗状态与能力关键词。沿用 `entries` 和 `patterns` 格式，以 `battle-skill-templates.json` 为例。 |
 | `characters/` | 每名基础角色一个 v2 JSON（`schemaVersion: 2` + `samePersonId` + `variants[]`），按版本/皮肤数组收纳角色名、图鉴、角色任务、技能与专属装备。以 `juzudama.json` 为例。 |
 | `voice-subtitles/` | 每名基础角色一个 v2 语音字幕 JSON（与 `characters/<slug>.json` 同名），按 `variants[]` 分块收录普通版本、皮肤及 `f/` 永恒誓约语音的 `ja`、`zhCN` 与 `source`。 |
-| `character story/` | 已经编译好的角色剧情汉化 `.bin`。 |
-| `main and event story/` | 已经编译好的主线与活动剧情汉化 `.bin`。 |
 
 ### 界面和技能 JSON
 
@@ -250,52 +255,57 @@
 
 默认服装的 `variant` 用空字符串；同一角色存在同名换装/皮肤时通过 `variants[]` 数组与 `masterCharacterIds` 区分。常规花骑士在顶层填写 `samePersonId`，团长辅佐荠菜、娜艾、帕丁顿等特殊档案可省略。`names` 仅在存在非标准原名别称时补充；`abilities` 用 `[原文, 译文]` 记录整条能力说明（`【】` 仅保留原生关键词及特殊高亮）。运行时由共享模块 `src/shared/locale-schema.js` 展平，兼容 v1、v2 与发布分包。
 
-### 剧情文件
+### 剧情文件与说话人映射（双语 JSON v2）
 
-将译文编译为游戏原格式的 `.bin`，保留原资源文件名（32 位小写十六进制），按剧情类型放入上述两个剧情目录。刷新游戏页后，插件按 `story-meta/story-paths.json` 记录的完整路径替换对应资源。新 BIN 尚无路径记录时，扩展会按文件名在该游戏产品的 assets/event/ 目录下匹配。关卡名称放在 `stages/` 的 `entries` 中。
+所有剧情统一以双语 JSON 维护在 `locales/zh-CN/stories/` 下，按角色存放在 `character/<slug>.json`，主线、活动、支线与联动存放在 `main-and-event/<slug>.json`，并由 `story-index.json` 提供启动期轻量路径索引（不加载剧情正文）。游戏原生下载官方日文 `.bin` 后，扩展在页面内按 `story-index.json` 并行预取对应剧情包，经双 SHA-256 `sourceFingerprint`（`textSha256` / `structureSha256`）与台词/选项计数校验通过后执行整段原子注入，包括对白、旁白、分支选项、说话人名与 LOG 回看，并自动套用随包 Noto Sans SC。
 
-同源初入手和个人剧情可在 `character story/` 内共享译件。先核对完整日文脚本和现有中文译件分别一致，保留初入手的进化前译件或个人剧情的原版译件，在其路径数组中保留自身路径并追加同源路径。每条路径只能登记一次，初入手用 `assets/event/new/`，个人剧情用 `assets/event/story/`，两类不能混用。其他剧情仍按同名文件映射。运行时和 lint 共用扩展根目录的 `story-paths.js` 校验路径。
-
-合并个人剧情时保留 `tools/baseline-inventory.json` 及已有修订哈希，在 `tools/verify.mjs` 的 `sharedPersonalStories` 中补充剧情 ID 组，首项为保留的剧情 ID。验证时按原远端路径查找共享译件，逐条核对历史记录。
-
-游戏会按原有逻辑播放 BIN 里的译文，包括逐字显示与 LOG 回看。加载汉化 BIN 后，剧情台词、说话人名和选项使用扩展附带的 Noto Sans SC。
-
-### 剧情说话人映射
-
-两个目录的新增剧情都在 BIN 中翻译对白正文、旁白和选项，保留 `mess` 说话人原名和立绘、表情、动作指令的角色标识。在 `story-meta/speakers/` 下按类型配置对话框和 LOG 回看的说话人显示名。
-
-| 子目录 | 建议分组 | 对应本地 BIN 目录 |
-|---|---|---|
-| `character/` | 按角色建表，版本较多时再按版本或剧情类型细分 | `character story/` |
-| `main/` | 部、章 | `main and event story/` |
-| `event/` | 年份、活动，如 `event/2027/new-year.json` | `main and event story/` |
-| `side/` | 支线系列，如 `side/frost-little-thorn.json` | `main and event story/` |
-| `collab/` | 年份、联动作品，如 `collab/2026/try-again.json` | `main and event story/` |
-
-分类目录支持多级子目录，按相对路径自动发现 JSON。独立篇目使用 `storySpeakers` 单组格式，`character/` 角色剧情支持按原版基础 ID 前两位分文件并用 `storySpeakerGroups` 在文件内按角色独立分组（同一 JSON 不可混用两种格式）。称呼一致的多份 BIN 共用一张表，化名或称呼随剧情变化时拆表。一次性 NPC 留在对应剧情表。以下示例使用虚构文件名。
+每份剧情维护 JSON（`schemaVersion: 2`）顶层记录 `group`、`speakers`（文件级说话人表）和 `stories`（按 32 位小写 MD5 剧情 ID 索引的对象）：
 
 ```json
 {
-  "storySpeakers": {
-    "files": ["0123456789abcdef0123456789abcdef.bin"],
-    "names": { "ネリネ": "娜丽花" }
+  "schemaVersion": 2,
+  "group": "character/heliotrope",
+  "speakers": {
+    "ヘリオトロープ": "天芥菜"
+  },
+  "stories": {
+    "05753d8ff1bc6fe27cffb7efc15a7157": {
+      "meta": {
+        "type": "date",
+        "character": "天芥菜",
+        "characterId": 145101,
+        "variant": "",
+        "titleJa": "デート",
+        "titleZh": "约会",
+        "resource": "event/dscene/05753d8ff1bc6fe27cffb7efc15a7157"
+      },
+      "paths": ["assets/event/dscene/05753d8ff1bc6fe27cffb7efc15a7157.bin"],
+      "sourceFingerprint": {
+        "version": 1,
+        "textSha256": "...",
+        "structureSha256": "..."
+      },
+      "lines": [
+        { "speaker": "ヘリオトロープ", "voice": "event_145101_001", "ja": "日文原文", "zh": "简体中文译文" }
+      ],
+      "choices": []
+    }
   }
 }
 ```
 
-`files` 填实际保留的本地文件名，每个 BIN 只登记一次。共享译件的其他远端文件名仅登记在 `story-paths.json`。对话框和回看窗口按当前文件精确匹配姓名，缺少映射或未命中时保留原显示。离线校验覆盖两个目录的所有 BIN，历史文件也要检查。
+- **路径匹配与同源共享**：同源初入手或个人剧情可在同一剧情条目的 `paths` 数组中登记多个官方相对路径（每条路径全库唯一），未登记路径一律保持原版日文。
+- **说话人映射**：优先读取单篇剧情内的 `speakers` 覆盖表，未覆盖时回退文件顶层 `speakers`；称呼随剧情变化或化名时在单篇 `speakers` 内局部覆写。制作或迁移时仍保留原始日文说话人名（含全角/半角空格），仅纯问号匿名标识允许省略映射。
+- **修改与新增**：直接修改已有译文无需重建索引；新增、删除剧情或变更 `paths` 后，同步更新 `locales/zh-CN/stories/story-index.json` 并运行 `node tools/lint-stories.mjs --warnings` 校验。发布打包时 `tools/build-release-locales.mjs` 自动裁剪维护元数据与原文，生成紧凑运行分包（`stories-001..N.json`）及数字索引。
 
-在扩展根目录运行下列命令。第一条可换成一个或多个日文原件路径，按文件列出姓名及出现次数。第二条列出全库缺口，省略 `--missing` 可查看全部文件。工具只输出 JSON，不改写资源。
+在扩展根目录运行下列命令可独立核对剧情质量与说话人覆盖：
 
 ```powershell
-node tools/extract-story-speakers.mjs "locales/zh-CN/character story/618f82c6d7947a47e282de77852c8661.bin"
-node tools/extract-story-speakers.mjs --missing
+node tools/lint-stories.mjs --warnings
+node tools/verify-story-schema.mjs
+node tools/extract-story-speakers.mjs --stories-json --missing
 node tools/verify-story-speakers.mjs
 ```
-
-制作或迁移时从日文原件提取 `mess` 的说话人，保留原名两端的半角和全角空格。历史译件提取出的中文姓名只能用来核对，不能据此推断日文原名。每个非空姓名都要显式复核，纯问号匿名标识除外。中日同文可显式登记。一句台词的 NPC 和分支消息也计入校验。工具只统计消息姓名，不从立绘动作 JSON 收集控制标识。
-
-全库提取和 lint 在存在缺口或解析错误时返回非零状态。`missingFiles` 是缺少映射的文件数，`missingKeys` 按文件分别去重计数，`distinctMissingNames` 在全库按原始姓名去重。同一张表覆盖的所有文件都未使用某个名称时才发出警告。
 
 扩展从本地词典查找译文。未收录的玩家自定义文本、角色、专属装备及皮肤沿用原文。Noto Sans SC 字体和 OFL 许可证位于 fonts/。
 
@@ -312,6 +322,8 @@ node tools/verify-story-speakers.mjs
 在扩展目录使用 Node.js 20.19 或更新版本运行。
 
 ```powershell
+node tools/lint-stories.mjs --warnings
+node tools/verify-story-schema.mjs
 node tools/lint-locales.mjs --warnings
 node tools/verify-locale-schema.mjs
 node tools/verify.mjs

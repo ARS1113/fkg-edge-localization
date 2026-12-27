@@ -1,6 +1,5 @@
 const localeRoot = "locales/zh-CN";
-const storyFolders = new Set(["character story", "main and event story"]);
-const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", "stories", ...storyFolders];
+const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", "stories"];
 const maxReadConcurrency = 16;
 
 let activeReads = 0;
@@ -35,17 +34,12 @@ async function readFolder(root, name) {
       for (const entry of batch) {
         const relative = prefix + entry.name;
         if (entry.isFile) files.push({entry,relative});
-        else if (entry.isDirectory && name === "story-meta" && (prefix || entry.name === "speakers")) {
-          directories.push({directory:entry,prefix:relative+"/"});
-        } else if (entry.isDirectory && name === "stories" && !prefix &&
+        else if (entry.isDirectory && name === "stories" && !prefix &&
             (entry.name === "character" || entry.name === "main-and-event")) {
           directories.push({directory:entry,prefix:relative+"/"});
         }
       }
     }
-  }
-  if (storyFolders.has(name)) {
-    return files.map(({ relative }) => relative).filter((name) => /^[a-f0-9]{32}\.bin$/u.test(name));
   }
   const json = Object.create(null);
   let jsonFiles = files.filter(({ relative }) => relative.endsWith(".json"));
@@ -94,7 +88,7 @@ async function readCatalog() {
       return [name, await readFolder(root, name)];
     } catch (error) {
       if (error.name !== "NotFoundError") throw error;
-      return [name, storyFolders.has(name) ? [] : { json: {} }];
+      return [name, { json: {} }];
     }
   })));
 }

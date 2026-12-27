@@ -5,11 +5,8 @@
   const PACK_CACHE_LIMIT = 4;
   const PACK_CACHE_MAX_BYTES = 2 * 1024 * 1024;
   const DEFAULT_PACK_TIMEOUT_MS = 3000;
-  const legacyExtensionStoryPattern =
-    /^chrome-extension:\/\/[^/]+\/locales\/zh-CN\/(character(?:%20| )story|main(?:%20| )and(?:%20| )event(?:%20| )story)\/([a-f0-9]{32}\.bin)$/u;
 
   const localizedChoices = new WeakSet();
-  const storyMessageFiles = new WeakMap();
   const storyMessageSpeakers = new WeakMap();
   const loaderStates = new WeakMap();
 
@@ -344,13 +341,6 @@
         return original.call(this, urlLoader, ...args);
       };
 
-      const responseUrl = urlLoader?.resources?.[this._url]?.xhr?.responseURL ?? "";
-      if (legacyExtensionStoryPattern.test(responseUrl)) {
-        state.patch = null;
-        state.patchUrl = null;
-        return dispatchOnce();
-      }
-
       const schema = getStorySchema();
       const storyIndex = getActiveStoryIndex();
       const hit = schema && storyIndex ? schema.lookupStoryIndex(storyIndex, this._url) : null;
@@ -397,35 +387,21 @@
       const jsonPatch = (loaderState?.patch && loader?.csvString === csv && loaderState.patchUrl === loader._url)
         ? loaderState.patch
         : null;
-      const resource = !jsonPatch ? loader?._urlLoader?.resources?.[loader._url] : null;
-      const responseUrl = resource?.xhr?.responseURL ?? "";
-      const location = !jsonPatch && loader?.csvString === csv && legacyExtensionStoryPattern.exec(responseUrl);
-      const localized = Boolean(jsonPatch || location);
-      const previousAnswers = localized ? (this._answerScripts?.length ?? 0) : 0;
+      const previousAnswers = jsonPatch ? (this._answerScripts?.length ?? 0) : 0;
       const result = original.call(this, csv, ...args);
       if (jsonPatch) {
         applyJsonStoryPatch(story, this, previousAnswers, jsonPatch);
-      } else if (location) {
-        // The log keeps the same MessageScriptData objects used by the typewriter.
-        for (const script of [...this._scripts, ...this._answerScripts.slice(previousAnswers)]) {
-          if (script instanceof story.MessageScript && script._data) {
-            storyMessageFiles.set(script._data, location[2]);
-          }
-          if (script instanceof story.ChoiceScriptBase) localizedChoices.add(script);
-        }
       }
       return result;
     });
 
     const withStoryFields = (original) => function (script, ...args) {
-      const jsonSpeakers = storyMessageSpeakers.get(script);
-      const legacyFile = jsonSpeakers === undefined ? storyMessageFiles.get(script) : undefined;
-      const localized = jsonSpeakers !== undefined || legacyFile !== undefined;
+      const names = storyMessageSpeakers.get(script);
+      const localized = names !== undefined;
       markStoryText(this._name, localized);
       markStoryText(this._message, localized);
       const result = original.call(this, script, ...args);
       // The script keeps the original name used by the stage commands.
-      const names = jsonSpeakers ?? (legacyFile !== undefined ? ns.state.catalog?.storySpeakers?.[legacyFile] : undefined);
       const name = this._name?.text;
       if (names && Object.hasOwn(names, name)) this._name.text = names[name];
       return result;

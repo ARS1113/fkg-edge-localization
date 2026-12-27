@@ -1,11 +1,8 @@
 {
   "manifest_version": 3,
   "name": "FLOWER KNIGHT GIRL 文本汉化",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "description": "简体中文游戏界面、道具、角色、花之记忆、技能与剧情。",
-  "permissions": [
-    "declarativeNetRequest"
-  ],
   "host_permissions": [
     "https://dugrqaqinbtcq.cloudfront.net/*"
   ],
@@ -70,8 +67,6 @@
         "catalog-reader.html",
         "locales/zh-CN/stories/*.json",
         "locales/zh-CN/stories/*/*.json",
-        "locales/zh-CN/character%20story/*.bin",
-        "locales/zh-CN/main%20and%20event%20story/*.bin",
         "fonts/NotoSansSC.ttf"
       ],
       "matches": [

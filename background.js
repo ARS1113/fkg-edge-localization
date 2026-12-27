@@ -1,13 +1,8 @@
-const product = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
-importScripts("story-paths.js");
 importScripts("src/shared/locale-schema.js");
 importScripts("src/shared/story-schema.js");
-const storyFolders = ["character story", "main and event story"];
-const storyFilename = /^[a-f0-9]{32}\.bin$/u;
 const readerPage = "catalog-reader.html";
 const coreUiFiles = ["layout.json", "interface.json", "character-menu.json", "equipment-menu.json", "additional-menus.json", "general-menus.json"];
 const dataFolders = ["stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory"];
-let pendingRedirects = Promise.resolve();
 
 function entriesOf(value) {
   return Object.entries(value ?? {}).filter(([, text]) => typeof text === "string" && text.trim());
@@ -49,7 +44,6 @@ function buildCatalog(folders) {
     materialEntries: Object.create(null), equipmentLevelBases: Object.create(null), giftEntries: Object.create(null), gardenItemEntries: Object.create(null) };
   const flowerMemory = { names: Object.create(null), text: Object.create(null), abilities: Object.create(null), abilityGroups: [] };
   // Send each table once. The page indexes its files after extension messaging.
-  const storySpeakerGroups = [];
   for (const file of [layout, common, ...valuesByName(folders.skills.json), generalMenus, ...valuesByName(extraUi)]) {
     for (const field of ["entries", "systemTemplates", "textTemplates", "placeholderEntries", "htmlEntries", "bookProfileEntries", "graphicPreview", "materialEntries", "equipmentLevelBases", "giftEntries", "gardenItemEntries"]) {
       mergeEntries(ui[field], file[field]);
@@ -76,20 +70,6 @@ function buildCatalog(folders) {
     mergeEntries(flowerMemory.abilities, file.flowerMemoryAbilities);
     if (Array.isArray(file.flowerMemoryAbilityGroups)) {
       flowerMemory.abilityGroups.push(...file.flowerMemoryAbilityGroups);
-    }
-    const addSpeakerGroup = (group) => {
-      const names = entriesOf(group?.names);
-      if (!names.length || !Array.isArray(group?.files)) return;
-      const groupFiles = group.files.filter(name => typeof name === "string" && storyFilename.test(name));
-      if (groupFiles.length) storySpeakerGroups.push({ files: groupFiles, names: Object.fromEntries(names) });
-    };
-    const hasSingle = Object.hasOwn(file, "storySpeakers");
-    const hasGroups = Object.hasOwn(file, "storySpeakerGroups");
-    if (hasSingle && !hasGroups) {
-      addSpeakerGroup(file.storySpeakers);
-    } else if (hasGroups && !hasSingle && file.storySpeakerGroups && !Array.isArray(file.storySpeakerGroups) &&
-        typeof file.storySpeakerGroups === "object") {
-      for (const group of valuesByName(file.storySpeakerGroups)) addSpeakerGroup(group);
     }
   }
   for (const [source, text] of Object.entries(ui.equipmentLevelBases)) {
@@ -147,128 +127,16 @@ function buildCatalog(folders) {
     patterns: rowsOf(missions?.missionPatterns, "missionPatterns") };
   const voiceSubtitles = FKGLocaleSchema.extractVoiceMapFromFiles(folders["voice-subtitles"]?.json ?? {});
   const storyIndex = FKGStorySchema.buildStoryIndexFromFiles(folders.stories?.json ?? {});
-  return { ui, characters, characterShared, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory, storySpeakerGroups,
+  return { ui, characters, characterShared, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
     voiceSubtitles, ...(storyIndex ? { storyIndex } : {}) };
-}
-
-const maxRedirectRules = 5000;
-const maxDynamicRules = 30000;
-const maxRegexRules = 1000;
-const storyRuleStart = 50000;
-const storySuffixGuardId = storyRuleStart + maxRedirectRules;
-const safeActions = new Set(["block", "allow", "allowAllRequests", "upgradeScheme"]);
-const eventRoot = "assets/event/";
-const resourceTypes = ["xmlhttprequest", "other"];
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-}
-
-function buildStoryRules(folders) {
-  const destinations = new Map();
-  for (const directory of storyFolders) {
-    for (const file of folders[directory] ?? []) {
-      if (typeof file !== "string" || !storyFilename.test(file)) continue;
-      if (destinations.has(file)) throw new Error("重复的剧情文件名 " + file);
-      destinations.set(file, directory);
-    }
-  }
-  const meta = folders["story-meta"]?.json ?? {};
-  const pathIndex = Object.hasOwn(meta, "story-paths.json")
-    ? meta["story-paths.json"]?.storyPaths
-    : (folders.ui?.json?.["story-paths.json"] ?? {storyPaths: {}}).storyPaths;
-  validateStoryPaths(pathIndex, destinations);
-  const storyIndex = FKGStorySchema.buildStoryIndexFromFiles(folders.stories?.json ?? {});
-  const jsonByPath = storyIndex?.byPath ?? null;
-  const jsonCoveredFiles = jsonByPath
-    ? new Set(Object.keys(jsonByPath).map(path => path.slice(path.lastIndexOf("/") + 1)))
-    : null;
-  const rules = [];
-  for (const [file, directory] of [...destinations].sort(([a], [b]) => a.localeCompare(b))) {
-    const paths = [...(pathIndex[file] ?? [])].sort();
-    let filters;
-    if (paths.length) {
-      const remaining = jsonByPath ? paths.filter(path => !Object.hasOwn(jsonByPath, path)) : paths;
-      filters = remaining.map(path => ({ urlFilter: "|" + product + path + "^" }));
-    } else if (jsonCoveredFiles && jsonCoveredFiles.has(file)) {
-      filters = [];
-    } else {
-      filters = [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
-    }
-    for (const filter of filters) rules.push({
-      id: storyRuleStart + rules.length,
-      priority: 1,
-      action: { type: "redirect", redirect: { extensionPath: "/locales/zh-CN/" + encodeURIComponent(directory) + "/" + file } },
-      condition: { ...filter, isUrlFilterCaseSensitive: true, resourceTypes },
-    });
-  }
-  if (rules.some(rule => rule.condition.urlFilter)) {
-    // DNR's separator also accepts path punctuation. Keep redirects limited to exact
-    // asset URLs and their query strings with one shared, higher priority rule.
-    // The redirect itself checks the full hash. Avoid repeating a character class
-    // 32 times here, which would exceed Chromium's compiled regex memory limit.
-    rules.push({
-      id: storySuffixGuardId,
-      priority: 2,
-      action: { type: "allow" },
-      condition: {
-        regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[a-zA-Z0-9_-]+/)*[a-f0-9]+\\.bin[^a-zA-Z0-9_.%?-]",
-        isUrlFilterCaseSensitive: true,
-        resourceTypes,
-      },
-    });
-  }
-  return rules;
-}
-
-function ruleKey(rule) {
-  return JSON.stringify([
-    rule.priority, rule.action.type, rule.action.redirect?.extensionPath,
-    rule.condition.urlFilter, rule.condition.regexFilter,
-    rule.condition.isUrlFilterCaseSensitive, [...(rule.condition.resourceTypes ?? [])].sort(),
-  ]);
-}
-
-async function updateStoryRedirects(folders) {
-  const dnr = chrome.declarativeNetRequest;
-  const rules = buildStoryRules(folders);
-  const existing = await dnr.getDynamicRules();
-  const isStoryRule = rule => rule.id >= storyRuleStart && rule.id <= storySuffixGuardId;
-  const current = new Map(existing.filter(isStoryRule).map(rule => [rule.id, rule]));
-  const others = existing.filter(rule => !isStoryRule(rule));
-  const expected = new Map(rules.map(rule => [rule.id, rule]));
-  const dynamic = [...others, ...rules];
-  const count = dynamic.length;
-  const unsafe = dynamic.filter(rule => !safeActions.has(rule.action.type)).length;
-  const regex = dynamic.filter(rule => rule.condition.regexFilter).length;
-  const limits = { count, unsafe, regex, maxDynamicRules, maxRedirectRules, maxRegexRules };
-  if (count > maxDynamicRules || unsafe > maxRedirectRules || regex > maxRegexRules) {
-    throw new Error("剧情重定向配额不足 " + JSON.stringify(limits));
-  }
-  if (unsafe >= maxRedirectRules * 0.8) {
-    console.warn("[FKG 汉化] 动态重定向规则已达到配额的 80%", limits);
-  }
-  const changed = (rule, byId) => !byId.has(rule.id) || ruleKey(rule) !== ruleKey(byId.get(rule.id));
-  const removeRuleIds = [...current.values()].filter(rule => changed(rule, expected)).map(rule => rule.id);
-  const addRules = rules.filter(rule => changed(rule, current));
-  if (removeRuleIds.length || addRules.length) {
-    try {
-      await dnr.updateDynamicRules({ removeRuleIds, addRules });
-    } catch (error) {
-      throw new Error("剧情重定向注册失败 " + JSON.stringify(limits) + "\n" + String(error), { cause: error });
-    }
-  }
-  const redirects = rules.filter(rule => rule.action.type === "redirect");
-  return { count: redirects.length, regex: redirects.filter(rule => rule.condition.regexFilter).length };
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message?.type !== "localization-folders" || !sender.tab || sender.url !== chrome.runtime.getURL(readerPage)) return;
-  const { folders } = message;
-  const update = pendingRedirects.then(() => updateStoryRedirects(folders));
-  pendingRedirects = update.catch(error => console.warn("[FKG 汉化]", error));
-  update.then(redirects => ({ redirects }), error => ({ error: String(error) }))
-    .then(status => ({ ...buildCatalog(folders), storyRedirectStatus: status }))
-    .then(respond, error => respond({ error: String(error) }));
+  try {
+    respond(buildCatalog(message.folders));
+  } catch (error) {
+    respond({ error: String(error) });
+  }
   return true;
 });
