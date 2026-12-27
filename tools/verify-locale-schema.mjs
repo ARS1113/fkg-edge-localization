@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import vm from "node:vm";
+import { buildReleaseLocales } from "./build-release-locales.mjs";
 
 const require = createRequire(import.meta.url);
 const schema = require("../src/shared/locale-schema.js");
@@ -232,4 +235,26 @@ assert.deepEqual(clone(catBundle.characters), clone(catV1.characters));
 assert.deepEqual(clone(catV2.voiceSubtitles), clone(catV1.voiceSubtitles));
 assert.deepEqual(clone(catBundle.voiceSubtitles), clone(catV1.voiceSubtitles));
 
-console.log("OK: locale-schema v1/v2/bundle 角色与语音字幕解析、冲突保护及 buildCatalog 等价性测试通过");
+// 4. Release bundler strictly rejects unmigrated v1 files when allowV1 is false (default)
+const tmpRepo = mkdtempSync(join(tmpdir(), "fkg-v1-reject-"));
+try {
+  mkdirSync(join(tmpRepo, "locales/zh-CN/characters"), { recursive: true });
+  mkdirSync(join(tmpRepo, "locales/zh-CN/voice-subtitles"), { recursive: true });
+  writeFileSync(join(tmpRepo, "manifest.json"), JSON.stringify({ version: "0.6.3" }));
+  writeFileSync(join(tmpRepo, "locales/zh-CN/characters/legacy.json"), JSON.stringify(v1CharA));
+  assert.throws(
+    () => buildReleaseLocales({ repoRoot: tmpRepo, outDir: join(tmpRepo, "out"), includeStories: false }),
+    /禁止混入非 v2 角色文件/
+  );
+  rmSync(join(tmpRepo, "locales/zh-CN/characters/legacy.json"));
+  writeFileSync(join(tmpRepo, "locales/zh-CN/characters/suiren.json"), JSON.stringify(v2Char));
+  writeFileSync(join(tmpRepo, "locales/zh-CN/voice-subtitles/legacy-voice.json"), JSON.stringify(v1VoiceA));
+  assert.throws(
+    () => buildReleaseLocales({ repoRoot: tmpRepo, outDir: join(tmpRepo, "out2"), includeStories: false }),
+    /禁止混入非 v2 字幕文件/
+  );
+} finally {
+  rmSync(tmpRepo, { recursive: true, force: true });
+}
+
+console.log("OK: locale-schema v1/v2/bundle 角色与语音字幕解析、冲突保护、v1 拦截及 buildCatalog 等价性测试通过");

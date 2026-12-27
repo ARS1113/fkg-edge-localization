@@ -135,13 +135,12 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         errors.push(relative + " 角色词库格式无效");
         continue;
       }
-      if (parsedChars.kind === "v2") {
-        const extraKeys = Object.keys(data).filter(k => !v2CharacterTopKeys.has(k));
-        if (extraKeys.length) errors.push(relative + " v2 角色文件包含未允许顶层字段 " + extraKeys.join(", "));
-      } else if (parsedChars.kind === "bundle") {
-        const extraKeys = Object.keys(data).filter(k => !bundleCharTopKeys.has(k));
-        if (extraKeys.length) errors.push(relative + " 角色分包包含未允许顶层字段 " + extraKeys.join(", "));
+      if (parsedChars.kind !== "v2") {
+        errors.push(relative + " 维护目录禁止新增或保留非 v2 角色文件（须使用 schemaVersion: 2 + variants[]）");
+        continue;
       }
+      const extraKeys = Object.keys(data).filter(k => !v2CharacterTopKeys.has(k));
+      if (extraKeys.length) errors.push(relative + " v2 角色文件包含未允许顶层字段 " + extraKeys.join(", "));
       for (const item of parsedChars.entries) {
         const profile = item.record;
         const label = item.label;
@@ -163,23 +162,15 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         errors.push(relative + " 字幕词库格式无效");
         continue;
       }
-      if (parsedVoices.kind === "v1") {
-        if (!nonempty(data.characterVersion)) {
-          errors.push(relative + " 字幕词库格式无效");
-          continue;
-        }
-      } else if (parsedVoices.kind === "v2") {
-        const extraKeys = Object.keys(data).filter(k => !v2VoiceTopKeys.has(k));
-        if (extraKeys.length) errors.push(relative + " v2 字幕文件包含未允许顶层字段 " + extraKeys.join(", "));
-      } else if (parsedVoices.kind === "bundle") {
-        const extraKeys = Object.keys(data).filter(k => !bundleVoiceTopKeys.has(k));
-        if (extraKeys.length) errors.push(relative + " 字幕分包包含未允许顶层字段 " + extraKeys.join(", "));
+      if (parsedVoices.kind !== "v2") {
+        errors.push(relative + " 维护目录禁止新增或保留非 v2 字幕文件（须使用 schemaVersion: 2 + variants[]）");
+        continue;
       }
+      const extraKeys = Object.keys(data).filter(k => !v2VoiceTopKeys.has(k));
+      if (extraKeys.length) errors.push(relative + " v2 字幕文件包含未允许顶层字段 " + extraKeys.join(", "));
       for (const item of parsedVoices.entries) {
         const key = item.resource;
-        const validLine = parsedVoices.kind === "bundle"
-          ? nonempty(item.zhCN)
-          : [item.ja, item.zhCN, item.source].every(nonempty);
+        const validLine = [item.ja, item.zhCN, item.source].every(nonempty);
         if (!localeSchema.VOICE_RESOURCE_PATTERN.test(key) || !validLine) {
           errors.push(item.label + " 字幕条目无效 " + key);
         }

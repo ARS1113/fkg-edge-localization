@@ -1,4 +1,4 @@
-# FLOWER KNIGHT GIRL 文本汉化 0.6.2
+# FLOWER KNIGHT GIRL 文本汉化 0.6.3
 
 安装或更新插件时，从 [`main` 下载 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 并解压。界面、剧情和语音字幕的汉化统一在 `main` 维护。历史验收版本可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
 
@@ -9,6 +9,14 @@
 ## 语音文字框开关
 
 编辑插件根目录的 `config.js`。把 `voiceSubtitles` 改为 `false` 可关闭首页和图鉴语音鉴赏的文字框，改为 `true` 可重新开启。保存后重新加载 Edge 扩展，再刷新游戏页面生效。
+
+## 0.6.3 更新日志
+
+- 完成第三级剩余角色基础资料与多批个人剧情/语音字幕补录：累计覆盖 **1,097 个**角色版本与皮肤档案（368 名基础角色/特殊档案、3,085 个唯一主表 ID）、**957 份**剧情 BIN（说话人映射 957/957 全覆盖）及 **8,852 条**语音字幕资源键。
+- 词库维护格式升级为 **v2 按基础角色合并架构**（`schemaVersion: 2` + `samePersonId` + `variants[]`）：`characters/` 由 1,097 份精简为 **368 份**（-66.5%），`voice-subtitles/` 由 139 份精简为 **25 份**（-82.0%，与角色文件同名一一对应），全库维护 JSON 由 1,320 份降至 **477 份**（-63.9%）；保留同名 `variant` 数组区分与完整原文/溯源，与迁移前基线运行时输出 0 差异。
+- 新增零依赖共享解析模块 `src/shared/locale-schema.js`（同时兼容 v1 / v2 / 运行分包），供 `background.js`、离线工具与未来安卓端共用；`lint-locales.mjs` 收紧规则，禁止在维护目录新增旧 v1 角色或字幕文件。
+- 优化 `catalog-reader.js` 加载链路：引入全局 **16 路**读取并发上限，并在向后台 `sendMessage` 前就地剥离语音字幕 `ja`/`source` 字段（字幕 IPC 载荷由 3.46 MiB 降至 1.31 MiB，-62.0%）。
+- 新增发布自动分包工具 `tools/build-release-locales.mjs` 与清单 `catalog-manifest.json`（目标 512 KiB / 常规 ≤ 1 MiB / 硬上限 < 2 MiB，产出 9 份角色包＋3 份紧凑字幕包＋84 份其他 JSON 共 **96 份**，较旧版文件数减少 **92.7%**），并在 `tools/verify-release.mjs` 中强制校验清单 SHA-256 及维护版/分包版 `buildCatalog` 100% 等价性。
 
 ## 0.6.2 更新日志
 
@@ -129,8 +137,8 @@
 | `story-meta/` | 剧情请求路径索引（`story-paths.json`）和剧情相关界面译文。 |
 | `story-meta/speakers/` | 两个剧情目录的文件级说话人映射，按剧情类型分组。 |
 | `skills/` | 通用战斗技能描述、战斗状态与能力关键词。沿用 `entries` 和 `patterns` 格式，以 `battle-skill-templates.json` 为例。 |
-| `characters/` | 每个角色版本一个 JSON，包含该版本的角色名、图鉴、角色任务、技能专用说明和专属装备。以 `juzudama-parallel-messiah.json` 为例。 |
-| `voice-subtitles/` | 每个角色版本一个语音字幕 JSON，收录图鉴与首页语音的 `ja`、`zhCN` 与 `source`。 |
+| `characters/` | 每名基础角色一个 v2 JSON（`schemaVersion: 2` + `samePersonId` + `variants[]`），按版本/皮肤数组收纳角色名、图鉴、角色任务、技能与专属装备。以 `juzudama.json` 为例。 |
+| `voice-subtitles/` | 每名基础角色一个 v2 语音字幕 JSON（与 `characters/<slug>.json` 同名），按 `variants[]` 分块收录普通版本、皮肤及 `f/` 永恒誓约语音的 `ja`、`zhCN` 与 `source`。 |
 | `character story/` | 已经编译好的角色剧情汉化 `.bin`。 |
 | `main and event story/` | 已经编译好的主线与活动剧情汉化 `.bin`。 |
 
@@ -213,19 +221,34 @@
 
 ### 角色 JSON
 
+维护目录统一采用每名基础角色 1 份 **v2 JSON**（`schemaVersion: 2`，`lint-locales.mjs` 禁止新增旧 v1 文件）：
+
 ```json
 {
+  "schemaVersion": 2,
+  "samePersonId": 77,
   "baseName": "原版角色名",
-  "variant": "原版服装名",
-  "displayName": "中文角色名［中文服装名］",
-  "names": ["原版角色名(原版服装名)"],
-  "entries": { "原版角色名(原版服装名)": "中文角色名［中文服装名］" },
-  "keywords": {},
-  "abilities": []
+  "variants": [
+    {
+      "variant": "",
+      "displayName": "中文角色名",
+      "rarity": 6,
+      "masterCharacterIds": [131913, 131914, 431913],
+      "entries": { "原版花语或专武原文": "对应简中译文" },
+      "abilities": []
+    },
+    {
+      "variant": "原版服装名",
+      "displayName": "中文角色名(中文服装名)",
+      "rarity": 6,
+      "masterCharacterIds": [131919],
+      "entries": {}
+    }
+  ]
 }
 ```
 
-默认服装的 `variant` 用空字符串。`names` 填写游戏实际使用的原名别称。可选的 `masterCharacterIds` 接受游戏角色主数据 ID 数组，适合原名与服装名无法唯一匹配的情况。`abilities` 用 `[原文, 译文]` 记录整条能力说明，译文里的 `【】` 标记高亮。角色自己的动态文字可加在 `patterns` 里。相同原文可以共用同一译法，角色文件之间相互冲突的译文会跳过。
+默认服装的 `variant` 用空字符串；同一角色存在同名换装/皮肤时通过 `variants[]` 数组与 `masterCharacterIds` 区分。常规花骑士在顶层填写 `samePersonId`，团长辅佐荠菜、娜艾、帕丁顿等特殊档案可省略。`names` 仅在存在非标准原名别称时补充；`abilities` 用 `[原文, 译文]` 记录整条能力说明（`【】` 仅保留原生关键词及特殊高亮）。运行时由共享模块 `src/shared/locale-schema.js` 展平，兼容 v1、v2 与发布分包。
 
 ### 剧情文件
 
@@ -280,7 +303,7 @@ node tools/verify-story-speakers.mjs
 
 ### 角色语音字幕
 
-将台词 JSON 放在 `locales/zh-CN/voice-subtitles/`。图鉴「语音」页与首页共用词库。每个文件的 `characterVersion` 记录角色版本，`voices` 以音频目录、角色资源 ID 和原始文件名为键，例如 `c/120069/fkg_mypagetalk001`。每条保存 `ja`、`zhCN` 和 `source`。图鉴「自我介绍」继续通过现有的角色词典显示。
+将台词 JSON 放在 `locales/zh-CN/voice-subtitles/`，按基础角色与 `characters/<slug>.json` 同名维护（`schemaVersion: 2` + `samePersonId` + `baseName` + `variants[]`，普通版本、皮肤与 `f/` 永恒誓约各占独立分块）。每个分块内 `characterVersion` 记录版本名，`voices` 以音频目录、角色资源 ID 和原始文件名为键（例如 `c/120069/fkg_mypagetalk001`、`f/388/fkg_000388_mypagetalk001_forever`），每条保存 `ja`、`zhCN` 和 `source`。`catalog-reader.js` 读取时会自动剥离 `ja`/`source` 后传给后台；发布构建脚本也会生成仅含紧凑 `key: zhCN` 的分包。图鉴「自我介绍」继续通过现有的角色词典显示。
 
 ## 维护和验证
 
@@ -290,8 +313,11 @@ node tools/verify-story-speakers.mjs
 
 ```powershell
 node tools/lint-locales.mjs --warnings
+node tools/verify-locale-schema.mjs
 node tools/verify.mjs
 node tools/verify-voice-subtitles.mjs
+node tools/verify-release.mjs --strict-git
+node tools/build-release-locales.mjs --out <发布词库输出目录>
 node tools/audit-game-js.mjs <游戏 index.js 路径>
 ```
 
