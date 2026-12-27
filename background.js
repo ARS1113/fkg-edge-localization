@@ -1,6 +1,7 @@
 const product = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
 importScripts("story-paths.js");
 importScripts("src/shared/locale-schema.js");
+importScripts("src/shared/story-schema.js");
 const storyFolders = ["character story", "main and event story"];
 const storyFilename = /^[a-f0-9]{32}\.bin$/u;
 const readerPage = "catalog-reader.html";
@@ -145,8 +146,9 @@ function buildCatalog(folders) {
     rewards: Object.fromEntries(entriesOf(missions?.missionRewardEntries)),
     patterns: rowsOf(missions?.missionPatterns, "missionPatterns") };
   const voiceSubtitles = FKGLocaleSchema.extractVoiceMapFromFiles(folders["voice-subtitles"]?.json ?? {});
+  const storyIndex = FKGStorySchema.buildStoryIndexFromFiles(folders.stories?.json ?? {});
   return { ui, characters, characterShared, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory, storySpeakerGroups,
-    voiceSubtitles };
+    voiceSubtitles, ...(storyIndex ? { storyIndex } : {}) };
 }
 
 const maxRedirectRules = 5000;
@@ -176,10 +178,21 @@ function buildStoryRules(folders) {
     ? meta["story-paths.json"]?.storyPaths
     : (folders.ui?.json?.["story-paths.json"] ?? {storyPaths: {}}).storyPaths;
   validateStoryPaths(pathIndex, destinations);
+  const storyIndex = FKGStorySchema.buildStoryIndexFromFiles(folders.stories?.json ?? {});
+  const jsonByPath = storyIndex?.byPath ?? null;
+  const jsonByFile = storyIndex?.byFile ?? null;
   const rules = [];
   for (const [file, directory] of [...destinations].sort(([a], [b]) => a.localeCompare(b))) {
     const paths = [...(pathIndex[file] ?? [])].sort();
-    const filters = paths.length ? paths.map(path => ({ urlFilter: "|" + product + path + "^" })) : [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
+    let filters;
+    if (paths.length) {
+      const remaining = jsonByPath ? paths.filter(path => !Object.hasOwn(jsonByPath, path)) : paths;
+      filters = remaining.map(path => ({ urlFilter: "|" + product + path + "^" }));
+    } else if (jsonByFile && Object.hasOwn(jsonByFile, file)) {
+      filters = [];
+    } else {
+      filters = [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
+    }
     for (const filter of filters) rules.push({
       id: storyRuleStart + rules.length,
       priority: 1,

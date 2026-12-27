@@ -1,6 +1,6 @@
 const localeRoot = "locales/zh-CN";
 const storyFolders = new Set(["character story", "main and event story"]);
-const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", ...storyFolders];
+const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", "stories", ...storyFolders];
 const maxReadConcurrency = 16;
 
 let activeReads = 0;
@@ -37,6 +37,9 @@ async function readFolder(root, name) {
         if (entry.isFile) files.push({entry,relative});
         else if (entry.isDirectory && name === "story-meta" && (prefix || entry.name === "speakers")) {
           directories.push({directory:entry,prefix:relative+"/"});
+        } else if (entry.isDirectory && name === "stories" && !prefix &&
+            (entry.name === "character" || entry.name === "main-and-event")) {
+          directories.push({directory:entry,prefix:relative+"/"});
         }
       }
     }
@@ -45,7 +48,17 @@ async function readFolder(root, name) {
     return files.map(({ relative }) => relative).filter((name) => /^[a-f0-9]{32}\.bin$/u.test(name));
   }
   const json = Object.create(null);
-  const jsonFiles = files.filter(({ relative }) => relative.endsWith(".json"));
+  let jsonFiles = files.filter(({ relative }) => relative.endsWith(".json"));
+  if (name === "stories") {
+    const indexEntry = jsonFiles.find(({ relative }) => relative === "story-index.json");
+    if (indexEntry) {
+      // Release / packed mode: load only the lightweight story-index.json at startup.
+      jsonFiles = [indexEntry];
+    } else {
+      jsonFiles = jsonFiles.filter(({ relative }) =>
+        /^(?:character|main-and-event)\/[a-z0-9][a-z0-9_-]*\.json$/u.test(relative));
+    }
+  }
   await Promise.all(jsonFiles.map(({ entry, relative }) => runLimitedRead(async () => {
     try {
       const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
@@ -61,6 +74,11 @@ async function readFolder(root, name) {
       console.warn(`[FKG 汉化] 略过 ${path}/${relative}`, error);
     }
   })));
+  if (name === "stories" && globalThis.FKGStorySchema && !Object.hasOwn(json, "story-index.json")) {
+    // Dev / maintenance mode: send only the lightweight index over IPC, never full story bodies.
+    const index = globalThis.FKGStorySchema.buildStoryIndexFromFiles(json);
+    return { json: index ? { "story-index.json": index } : {} };
+  }
   return { json };
 }
 

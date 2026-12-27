@@ -41,11 +41,36 @@
     return "fallback";
   });
   font.then(status => send({ type: "font-ready", status }));
+  const safeStoryPack = /^(?:stories-\d{3}|(?:character|main-and-event)\/[a-z0-9][a-z0-9_-]*)\.json$/u;
+
+  async function handleStoryPackRequest(message) {
+    const requestId = typeof message.requestId === "string" ? message.requestId : "";
+    const pack = typeof message.pack === "string" ? message.pack : "";
+    if (!requestId || requestId.length > 128) return;
+    if (!safeStoryPack.test(pack)) {
+      send({ type: "story-pack-response", requestId, pack, error: "非法剧情分包路径" });
+      return;
+    }
+    try {
+      const response = await fetch(chrome.runtime.getURL("locales/zh-CN/stories/" + pack));
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = JSON.parse((await response.text()).replace(/^\uFEFF/u, ""));
+      if (!data || Array.isArray(data) || typeof data !== "object") throw new Error("剧情分包必须是 JSON 对象");
+      send({ type: "story-pack-response", requestId, pack, data });
+    } catch (error) {
+      send({ type: "story-pack-response", requestId, pack, error: String(error) });
+    }
+  }
+
   let pending = false;
   window.addEventListener("message", async (event) => {
     const message = event.data;
-    if (event.source !== window || event.origin !== location.origin || message?.channel !== channel ||
-        message.type !== "catalog-request" || !document.documentElement || pending || Date.now() < retryAt) return;
+    if (event.source !== window || event.origin !== location.origin || message?.channel !== channel) return;
+    if (message.type === "story-pack-request") {
+      handleStoryPackRequest(message);
+      return;
+    }
+    if (message.type !== "catalog-request" || !document.documentElement || pending || Date.now() < retryAt) return;
     pending = true;
     try {
       catalog ??= await readCatalog();

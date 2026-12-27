@@ -22,6 +22,7 @@
         "config.js",
         "src/core/patcher.js",
         "src/core/state.js",
+        "src/shared/story-schema.js",
         "src/core/catalog.js",
         "src/core/bootstrap.js",
         "src/engine/text-pipeline.js",

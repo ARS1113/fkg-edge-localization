@@ -344,9 +344,12 @@
         for (const {files,names} of message.storySpeakerGroups ?? []) {
           for (const file of files) storySpeakers[file] = names;
         }
+        const storyIndex = message.storyIndex ?? null;
+        ns.state.storyIndex = storyIndex;
         ns.state.catalog = { ui, characters, character, loginVoices, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
           voiceSubtitles: ns.state.voiceSubtitles,
           storySpeakers,
+          storyIndex,
           richEntries };
         ns.state.storyRedirectStatus = message.storyRedirectStatus;
         if (voiceWasPending) {
@@ -354,7 +357,7 @@
           catch { /* Continue applying the catalog if the optional subtitle callback fails. */ }
         }
         ns.invalidateVisibleText();
-        console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, story: ns.state.storyRedirectStatus });
+        console.info('[FKG 汉化] 本地目录已加载', { characters: characters.length, story: ns.state.storyRedirectStatus, storyIndex: storyIndex?.counts ?? null });
       }
     });
   }
