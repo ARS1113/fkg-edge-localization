@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        160805001
-      ],
-      "audioResource": "c/160805/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "毎日のお仕事、お疲れ様です。余計な気遣いかもしれませんが、少しでも喜んでくれそうなものを探して、用意しておきました。団長さんに、受け取ってもらいたいです。",
-        "zhCN": "每天工作，辛苦您了。\n也许是我多事了，但我还是用心挑了份礼物，\n希望能让您开心一点。\n团长，您愿意收下吗？"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

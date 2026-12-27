@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        142201001
-      ],
-      "audioResource": "c/142201/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "遅い。怠慢は万死に値します。が……許しましょう。たった一人の、あなたですから。",
-        "zhCN": "太慢了。如此懈怠，万死难辞其咎。\n不过……我就原谅你吧。\n毕竟，你是独一无二的。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/142201/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

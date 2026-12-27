@@ -7,20 +7,5 @@
   ],
   "skinNames": {
     "4コマ劇場": "4格剧场"
-  },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        120043002
-      ],
-      "audioResource": "c/120043/fkg_loginbonus.mp3",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "何をもらったんだ？サンにも見せるといい。これは……うーむ、うむ、なるほどー！……よくわからん！",
-        "zhCN": "你拿到什么了？也给Sun看看。\n这是……唔，嗯，原来如此——！\n……完全看不懂！"
-      }
-    }
-  ]
+  }
 }

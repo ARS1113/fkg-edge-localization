@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        131501001
-      ],
-      "audioResource": "c/131501/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "おかえり！団長、待ってた！さあ、今日も小さな幸せを見つけに行こうよ！",
-        "zhCN": "欢迎回来！团长，我一直在等你呢！\n来，今天也一起去寻找\n小小的幸福吧！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/131501/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

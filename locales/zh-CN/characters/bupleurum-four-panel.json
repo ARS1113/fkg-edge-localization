@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        169607001
-      ],
-      "audioResource": "c/169607/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "はい、これあげるわ。たまにはこういうボーナスがあってもいいんじゃない？",
-        "zhCN": "来，这个给你。\n偶尔有点这样的额外奖励，也不错吧？"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

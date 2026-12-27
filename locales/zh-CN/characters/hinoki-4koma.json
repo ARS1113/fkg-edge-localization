@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 3,
-      "characterOrSkinIds": [
-        132101002
-      ],
-      "audioResource": "c/132101/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "おかえり～、団長さん。いっぱい寝てすっきりした顔してる。じゃあ、私も～。",
-        "zhCN": "欢迎回来～团长先生。\n看你睡得饱饱的，一脸清爽。\n那我也要睡～。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/132101/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        141103001
-      ],
-      "audioResource": "c/141103/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "待ってましたよ、団長さん！もちろん、ここにいない間も、私は見守ってましたけどね。",
-        "zhCN": "等您好久了，团长！\n当然，您不在这里的时候，\n我也一直在看着您哦。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

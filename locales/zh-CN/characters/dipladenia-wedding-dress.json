@@ -13,22 +13,6 @@
   "bonusStageEntries": {
     "このステージ、団長さんはどうしますか？": "团长，这一关您打算怎么办？"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        125001001
-      ],
-      "audioResource": "c/125001/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "団長さん、よかったらこれどうぞ。わたしには必要のないものなので。",
-        "zhCN": "团长，不嫌弃的话就请收下吧。\n反正我也用不着。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/125001/fkg_loginbonus",
   "entries": {
     "ウェディングドレス": "婚纱",
     "(ウェディングドレス)": "(婚纱)",

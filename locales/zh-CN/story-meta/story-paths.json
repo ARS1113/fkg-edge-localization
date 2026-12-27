@@ -1640,6 +1640,1342 @@
     ],
     "5520c89497e2aa04381f5f1dd1ca0ecc.bin": [
       "assets/event/hscene_r18/5520c89497e2aa04381f5f1dd1ca0ecc.bin"
+    ],
+    "66c28cddb800a103eba074db0ac8014c.bin": [
+      "assets/event/dscene/66c28cddb800a103eba074db0ac8014c.bin"
+    ],
+    "c1fc59a81eb0fefb0ed05313b17d9b58.bin": [
+      "assets/event/ks/c1fc59a81eb0fefb0ed05313b17d9b58.bin"
+    ],
+    "d10353a7c5035647588fdd4cd0962b5d.bin": [
+      "assets/event/story/d10353a7c5035647588fdd4cd0962b5d.bin"
+    ],
+    "48132f8867424bab3016a3972945cad9.bin": [
+      "assets/event/story/48132f8867424bab3016a3972945cad9.bin"
+    ],
+    "7a39670b877b65525be75cf14e8773f6.bin": [
+      "assets/event/story/7a39670b877b65525be75cf14e8773f6.bin"
+    ],
+    "363e37cdb1c9db5b207860c51a4f48fb.bin": [
+      "assets/event/story/363e37cdb1c9db5b207860c51a4f48fb.bin"
+    ],
+    "78ec0b29dec21a2428ead3f08c480f81.bin": [
+      "assets/event/story/78ec0b29dec21a2428ead3f08c480f81.bin",
+      "assets/event/story/119cf66ea480352a1105dc2731e27b3d.bin"
+    ],
+    "288174eac53a0542ad00311cdbd0248f.bin": [
+      "assets/event/story/288174eac53a0542ad00311cdbd0248f.bin",
+      "assets/event/story/f030d53097123b45ab98f2f3aedf25fe.bin"
+    ],
+    "84e03bc82aee4e6859f9c14e737903d6.bin": [
+      "assets/event/story/84e03bc82aee4e6859f9c14e737903d6.bin",
+      "assets/event/story/74f389782b17df7b667b5056e61ce4bb.bin"
+    ],
+    "7cceee99e53358d06ce791145d7b8958.bin": [
+      "assets/event/story/7cceee99e53358d06ce791145d7b8958.bin",
+      "assets/event/story/12eb5b7faa16991428866b0c35e322fe.bin"
+    ],
+    "dd265c79dbe243dd73dac6847ab5f02e.bin": [
+      "assets/event/story/dd265c79dbe243dd73dac6847ab5f02e.bin",
+      "assets/event/story/46913fac8232a98d17701d02061a7ba5.bin",
+      "assets/event/story/2f07362c4b1f5f403c281c5428740e62.bin",
+      "assets/event/story/f3911bbf6d122d665e34129e452e831f.bin",
+      "assets/event/story/a59bf6381ab6ed7299ec13dfd67f1d2d.bin",
+      "assets/event/story/e6ed1f760eebc6a631e3bd7da043b822.bin",
+      "assets/event/story/808ccd4959ec37a17571ae82a0dbbb16.bin",
+      "assets/event/story/dc969c2d457d85516e3a174b9d0f3847.bin",
+      "assets/event/story/5fcd98338e16459ea6afebdecd0ee26b.bin",
+      "assets/event/story/951da26ab67f4dfc0be9fbb70ea394dd.bin",
+      "assets/event/story/efb35182a72523da8741ff15d53910cb.bin",
+      "assets/event/story/d8bfff5aa38d6dd1f52493e7b0554bb2.bin"
+    ],
+    "cabca9be72a0d704346c74460d642aef.bin": [
+      "assets/event/story/cabca9be72a0d704346c74460d642aef.bin",
+      "assets/event/story/b8627bdb5f47ba6e0cbd3740bf394bf5.bin",
+      "assets/event/story/df12f6423f18406416c8a0693e983012.bin",
+      "assets/event/story/3371fab293e57f2489d90ae4d5ef9381.bin",
+      "assets/event/story/03615b76f225a5c35550d650191dd682.bin",
+      "assets/event/story/d60e56ecd4df95a7ec4efefb46a802ba.bin",
+      "assets/event/story/415f3ca64b9f6c656090f94ac95897ad.bin",
+      "assets/event/story/157fdacf914697ed233973f7c72df71e.bin",
+      "assets/event/story/c702d396f40ca790be4ba88123f3b5c6.bin",
+      "assets/event/story/41173fbe90ecb9f6b0d01bb4362566f4.bin",
+      "assets/event/story/2578ecd28523236d3b2ddbb3745f5521.bin",
+      "assets/event/story/509853678685d9a2b1a8814f9f65006d.bin"
+    ],
+    "8e1b117510adb7b172a5d14597b02c1d.bin": [
+      "assets/event/dscene/8e1b117510adb7b172a5d14597b02c1d.bin"
+    ],
+    "741990671d6fe04886a5fc04de0a1841.bin": [
+      "assets/event/story/741990671d6fe04886a5fc04de0a1841.bin"
+    ],
+    "9034a79985c679b73ee0084b7e52e581.bin": [
+      "assets/event/story/9034a79985c679b73ee0084b7e52e581.bin"
+    ],
+    "bb5ad0dc79101e4f412e375664e62725.bin": [
+      "assets/event/story/bb5ad0dc79101e4f412e375664e62725.bin"
+    ],
+    "c35829b5a1be83280e61efd236f280de.bin": [
+      "assets/event/story/c35829b5a1be83280e61efd236f280de.bin"
+    ],
+    "3c99ef8d22cafca53da7f211b732bdd9.bin": [
+      "assets/event/story/3c99ef8d22cafca53da7f211b732bdd9.bin"
+    ],
+    "97f938231dedf7c300e1af5f0f3db7f2.bin": [
+      "assets/event/story/97f938231dedf7c300e1af5f0f3db7f2.bin"
+    ],
+    "95e797793fb2b0371c5bbb507219f75c.bin": [
+      "assets/event/story/95e797793fb2b0371c5bbb507219f75c.bin"
+    ],
+    "e86e5fbdcdef1eac751662d290419a5f.bin": [
+      "assets/event/story/e86e5fbdcdef1eac751662d290419a5f.bin"
+    ],
+    "724d13d638c82ba6fa724ec4c9bc0071.bin": [
+      "assets/event/dscene/724d13d638c82ba6fa724ec4c9bc0071.bin"
+    ],
+    "1a2f6b90b83dea9380f848695a796535.bin": [
+      "assets/event/story/1a2f6b90b83dea9380f848695a796535.bin"
+    ],
+    "0168c6ad4ecb4983733ae141e16a583d.bin": [
+      "assets/event/story/0168c6ad4ecb4983733ae141e16a583d.bin"
+    ],
+    "97ab4e9d34c6a7308405dabdadd203c6.bin": [
+      "assets/event/story/97ab4e9d34c6a7308405dabdadd203c6.bin"
+    ],
+    "5c68302750182931672eb7884c13d75a.bin": [
+      "assets/event/story/5c68302750182931672eb7884c13d75a.bin"
+    ],
+    "05b3b399cabdcef3921dcbcdd49fef5f.bin": [
+      "assets/event/story/05b3b399cabdcef3921dcbcdd49fef5f.bin"
+    ],
+    "683847636eebe9e9e26c0e12a8f573e1.bin": [
+      "assets/event/story/683847636eebe9e9e26c0e12a8f573e1.bin"
+    ],
+    "f9ecdec2de7f8825bf961f02bacb8082.bin": [
+      "assets/event/story/f9ecdec2de7f8825bf961f02bacb8082.bin"
+    ],
+    "dffd92bee46a5cd95186ed05297f707a.bin": [
+      "assets/event/story/dffd92bee46a5cd95186ed05297f707a.bin"
+    ],
+    "4e28749a76c0e2c3210e82eb74d7698b.bin": [
+      "assets/event/dscene/4e28749a76c0e2c3210e82eb74d7698b.bin"
+    ],
+    "44df9e0ea3643de756a67f32e55afa57.bin": [
+      "assets/event/story/44df9e0ea3643de756a67f32e55afa57.bin"
+    ],
+    "f63e7a5899e36e07f40d2b4014a5a246.bin": [
+      "assets/event/story/f63e7a5899e36e07f40d2b4014a5a246.bin"
+    ],
+    "87c7188a446544af293a42c7d573c928.bin": [
+      "assets/event/story/87c7188a446544af293a42c7d573c928.bin"
+    ],
+    "12d45e82c66da999997ce3f1ab6b20ca.bin": [
+      "assets/event/story/12d45e82c66da999997ce3f1ab6b20ca.bin"
+    ],
+    "9f3fcb7ac5defbc2e61e1b003301792d.bin": [
+      "assets/event/story/9f3fcb7ac5defbc2e61e1b003301792d.bin"
+    ],
+    "d6aac4d43e9720554815bc08529f006b.bin": [
+      "assets/event/story/d6aac4d43e9720554815bc08529f006b.bin"
+    ],
+    "ddffbafb3b664f963fa893304f05d505.bin": [
+      "assets/event/story/ddffbafb3b664f963fa893304f05d505.bin"
+    ],
+    "717d9e35bf5a53345a05341320622d1c.bin": [
+      "assets/event/story/717d9e35bf5a53345a05341320622d1c.bin"
+    ],
+    "3cda256bc706d961dce8716fc19d5caa.bin": [
+      "assets/event/dscene/3cda256bc706d961dce8716fc19d5caa.bin"
+    ],
+    "bfc7396d78e1dd33ab4ac6805fdaa3cf.bin": [
+      "assets/event/story/bfc7396d78e1dd33ab4ac6805fdaa3cf.bin"
+    ],
+    "61fc4475dd4e8725a3836b665a2561d3.bin": [
+      "assets/event/story/61fc4475dd4e8725a3836b665a2561d3.bin"
+    ],
+    "10bebee89834d49402eb48b5e99a0166.bin": [
+      "assets/event/story/10bebee89834d49402eb48b5e99a0166.bin"
+    ],
+    "40278adfac66b4e84105b3463e727fa9.bin": [
+      "assets/event/story/40278adfac66b4e84105b3463e727fa9.bin"
+    ],
+    "3f49fd0b5f4d7a65fe93a005dddc34dd.bin": [
+      "assets/event/story/3f49fd0b5f4d7a65fe93a005dddc34dd.bin"
+    ],
+    "5e7b6f4c9a838cd414b02248c7c24cde.bin": [
+      "assets/event/story/5e7b6f4c9a838cd414b02248c7c24cde.bin"
+    ],
+    "62414c3d1774ed830bb75bb53928775d.bin": [
+      "assets/event/story/62414c3d1774ed830bb75bb53928775d.bin"
+    ],
+    "42a3b7413e5fffc7f09241cfa69c6925.bin": [
+      "assets/event/story/42a3b7413e5fffc7f09241cfa69c6925.bin"
+    ],
+    "85c58be40c08353c54da329881de467a.bin": [
+      "assets/event/dscene/85c58be40c08353c54da329881de467a.bin"
+    ],
+    "be2a5646876d6aa5334bdcc639f6b943.bin": [
+      "assets/event/story/be2a5646876d6aa5334bdcc639f6b943.bin"
+    ],
+    "1268eb286e29469486606a6db407ca88.bin": [
+      "assets/event/story/1268eb286e29469486606a6db407ca88.bin"
+    ],
+    "a5f01f3a02447731888adf71760e45f2.bin": [
+      "assets/event/story/a5f01f3a02447731888adf71760e45f2.bin"
+    ],
+    "110f61afcd1489463a55452cc21d0fca.bin": [
+      "assets/event/story/110f61afcd1489463a55452cc21d0fca.bin"
+    ],
+    "3a01fc257a65c46e1009e330a761e53a.bin": [
+      "assets/event/story/3a01fc257a65c46e1009e330a761e53a.bin"
+    ],
+    "4629859a1baad928377542418be31db7.bin": [
+      "assets/event/story/4629859a1baad928377542418be31db7.bin"
+    ],
+    "75625a96278c07f48e704c6159cd0cce.bin": [
+      "assets/event/story/75625a96278c07f48e704c6159cd0cce.bin"
+    ],
+    "21c1e5a88379b036d5cc3bc0e16d6543.bin": [
+      "assets/event/story/21c1e5a88379b036d5cc3bc0e16d6543.bin"
+    ],
+    "81b02131405fec5a551feebbf2c106e2.bin": [
+      "assets/event/dscene/81b02131405fec5a551feebbf2c106e2.bin"
+    ],
+    "dc460975626df69d5b2c7e7361b27fa9.bin": [
+      "assets/event/story/dc460975626df69d5b2c7e7361b27fa9.bin"
+    ],
+    "620967c90ad22513fb122600c1cffe03.bin": [
+      "assets/event/story/620967c90ad22513fb122600c1cffe03.bin"
+    ],
+    "6356faf0d4330ab3ad72344aa2ab0e64.bin": [
+      "assets/event/story/6356faf0d4330ab3ad72344aa2ab0e64.bin"
+    ],
+    "3e8e113c9207675a811ff55c3583e4a0.bin": [
+      "assets/event/story/3e8e113c9207675a811ff55c3583e4a0.bin"
+    ],
+    "f4a5eb2c8e25ab3b86097d634a4380c3.bin": [
+      "assets/event/dscene/f4a5eb2c8e25ab3b86097d634a4380c3.bin"
+    ],
+    "4e95142be8b123cb82222909ba80b803.bin": [
+      "assets/event/story/4e95142be8b123cb82222909ba80b803.bin"
+    ],
+    "5b009332b07a27a3b39726e4691b6d03.bin": [
+      "assets/event/story/5b009332b07a27a3b39726e4691b6d03.bin"
+    ],
+    "b844a8faef1dbb3599f54c423510d792.bin": [
+      "assets/event/story/b844a8faef1dbb3599f54c423510d792.bin"
+    ],
+    "998ec24565c408faede6de040faff223.bin": [
+      "assets/event/story/998ec24565c408faede6de040faff223.bin"
+    ],
+    "ed448e43dfc3d4d4d011e993b4f5bbcd.bin": [
+      "assets/event/story/ed448e43dfc3d4d4d011e993b4f5bbcd.bin"
+    ],
+    "0ce03c0220f4af5b352a45970d9c5081.bin": [
+      "assets/event/story/0ce03c0220f4af5b352a45970d9c5081.bin"
+    ],
+    "52ddc61954fc1289b67fd41a4116dcd6.bin": [
+      "assets/event/story/52ddc61954fc1289b67fd41a4116dcd6.bin"
+    ],
+    "5df86a4cf918c148b8692326b6832420.bin": [
+      "assets/event/story/5df86a4cf918c148b8692326b6832420.bin"
+    ],
+    "b48997f4484933ab145772a0f159ff18.bin": [
+      "assets/event/dscene/b48997f4484933ab145772a0f159ff18.bin"
+    ],
+    "14398f0d94544f55d1688550856fd37b.bin": [
+      "assets/event/story/14398f0d94544f55d1688550856fd37b.bin"
+    ],
+    "87f20184efb5c2e1bd9ab98f68243faf.bin": [
+      "assets/event/story/87f20184efb5c2e1bd9ab98f68243faf.bin"
+    ],
+    "7343cd850b1aeece05af2170166a0054.bin": [
+      "assets/event/story/7343cd850b1aeece05af2170166a0054.bin"
+    ],
+    "656058d611043a1a79aa2f5cba508e54.bin": [
+      "assets/event/story/656058d611043a1a79aa2f5cba508e54.bin"
+    ],
+    "370936c2a6f684040ae492cb7c205c83.bin": [
+      "assets/event/story/370936c2a6f684040ae492cb7c205c83.bin"
+    ],
+    "eb063bb690adc1562b4617c82e65a1cc.bin": [
+      "assets/event/story/eb063bb690adc1562b4617c82e65a1cc.bin"
+    ],
+    "3f73bb393fbf2de260af215d48fee58d.bin": [
+      "assets/event/story/3f73bb393fbf2de260af215d48fee58d.bin"
+    ],
+    "fdd2af30f834e20fbb6b1c63837e036c.bin": [
+      "assets/event/dscene/fdd2af30f834e20fbb6b1c63837e036c.bin"
+    ],
+    "bf20f25f287067a580e6f487e887ebe2.bin": [
+      "assets/event/story/bf20f25f287067a580e6f487e887ebe2.bin"
+    ],
+    "f28ce81a6e7f23b11ceb5a6e5bace4bf.bin": [
+      "assets/event/story/f28ce81a6e7f23b11ceb5a6e5bace4bf.bin"
+    ],
+    "b5a1e51abf8d3ce96e27e6a3bd3da402.bin": [
+      "assets/event/story/b5a1e51abf8d3ce96e27e6a3bd3da402.bin"
+    ],
+    "21d591220f2920e29897fae2f55c87d9.bin": [
+      "assets/event/story/21d591220f2920e29897fae2f55c87d9.bin"
+    ],
+    "32c7268ed392d88167d1167b4f53f6d6.bin": [
+      "assets/event/story/32c7268ed392d88167d1167b4f53f6d6.bin"
+    ],
+    "7849b3d541adf96c6a0070ef967a5c3c.bin": [
+      "assets/event/story/7849b3d541adf96c6a0070ef967a5c3c.bin"
+    ],
+    "bef07bfe3b6bc0e0f9fcdfa8ce5dd046.bin": [
+      "assets/event/story/bef07bfe3b6bc0e0f9fcdfa8ce5dd046.bin"
+    ],
+    "64a112dadb0d319aba9c0876f56c1f87.bin": [
+      "assets/event/dscene/64a112dadb0d319aba9c0876f56c1f87.bin"
+    ],
+    "d07fa65fb1bbc7956e287f3a429f38f1.bin": [
+      "assets/event/story/d07fa65fb1bbc7956e287f3a429f38f1.bin"
+    ],
+    "0eeef89b30019de91f47d93258e4e187.bin": [
+      "assets/event/story/0eeef89b30019de91f47d93258e4e187.bin"
+    ],
+    "5c834771b8835bbe04c3b274e96c2844.bin": [
+      "assets/event/story/5c834771b8835bbe04c3b274e96c2844.bin"
+    ],
+    "ad20b0afce7bd43bd22a8e188c4d9d95.bin": [
+      "assets/event/story/ad20b0afce7bd43bd22a8e188c4d9d95.bin"
+    ],
+    "c5f8949237bc05fabb3d5d865326fa03.bin": [
+      "assets/event/story/c5f8949237bc05fabb3d5d865326fa03.bin"
+    ],
+    "9145b063fd0c420cd8d383465242908f.bin": [
+      "assets/event/story/9145b063fd0c420cd8d383465242908f.bin"
+    ],
+    "751c014d46cd563192ce168c263f21cb.bin": [
+      "assets/event/story/751c014d46cd563192ce168c263f21cb.bin"
+    ],
+    "36b8ec63c48dd96d8b8b7dfb5c0e59e8.bin": [
+      "assets/event/dscene/36b8ec63c48dd96d8b8b7dfb5c0e59e8.bin"
+    ],
+    "a527d2ecfcae9b4497fb5f36afc45924.bin": [
+      "assets/event/story/a527d2ecfcae9b4497fb5f36afc45924.bin"
+    ],
+    "d8b4a31cb1d84b71ca1eaffa48cdd590.bin": [
+      "assets/event/story/d8b4a31cb1d84b71ca1eaffa48cdd590.bin"
+    ],
+    "53931e1fef70c984f09fcd4d1526aef8.bin": [
+      "assets/event/story/53931e1fef70c984f09fcd4d1526aef8.bin"
+    ],
+    "df96d2716d24e74d510ddd5f4cb854a6.bin": [
+      "assets/event/story/df96d2716d24e74d510ddd5f4cb854a6.bin"
+    ],
+    "6f523bf138238418904779d9689da1b5.bin": [
+      "assets/event/story/6f523bf138238418904779d9689da1b5.bin"
+    ],
+    "94332125dde7f6ace32c320fd3e988a6.bin": [
+      "assets/event/story/94332125dde7f6ace32c320fd3e988a6.bin"
+    ],
+    "c442592d8bdc9ce18705f46132441d54.bin": [
+      "assets/event/story/c442592d8bdc9ce18705f46132441d54.bin"
+    ],
+    "9d79e4ae2293138fb561dfadb314ca5f.bin": [
+      "assets/event/hscene_r18/9d79e4ae2293138fb561dfadb314ca5f.bin"
+    ],
+    "946dc1b514e52e7b89e9be49674dd4ed.bin": [
+      "assets/event/hscene_r18/946dc1b514e52e7b89e9be49674dd4ed.bin"
+    ],
+    "5ef0e17a73e5ca0581e57bf75c1d7798.bin": [
+      "assets/event/hscene_r18/5ef0e17a73e5ca0581e57bf75c1d7798.bin"
+    ],
+    "25a56fbfff132dce870e55ecab9f3dd3.bin": [
+      "assets/event/hscene_r18/25a56fbfff132dce870e55ecab9f3dd3.bin"
+    ],
+    "f0031a24bcdcea5912d1ec1047e9992e.bin": [
+      "assets/event/hscene_r18/f0031a24bcdcea5912d1ec1047e9992e.bin"
+    ],
+    "b7fd9da8cb5df0e65a6eeac2216b778c.bin": [
+      "assets/event/hscene_r18/b7fd9da8cb5df0e65a6eeac2216b778c.bin"
+    ],
+    "f3c9c9d24edcbabbb7e8c0fb96a1dfd8.bin": [
+      "assets/event/hscene_r18/f3c9c9d24edcbabbb7e8c0fb96a1dfd8.bin"
+    ],
+    "50a5eb016c3ad71c64cd8c9f1a225693.bin": [
+      "assets/event/hscene_r18/50a5eb016c3ad71c64cd8c9f1a225693.bin"
+    ],
+    "da4b5f17d8c16d3f876bba26c6b20077.bin": [
+      "assets/event/hscene_r18/da4b5f17d8c16d3f876bba26c6b20077.bin"
+    ],
+    "858c0ecb746cff664704bd08651a8459.bin": [
+      "assets/event/hscene_r18/858c0ecb746cff664704bd08651a8459.bin"
+    ],
+    "7775620abc424d03cadb9d3cb8841a26.bin": [
+      "assets/event/hscene_r18/7775620abc424d03cadb9d3cb8841a26.bin"
+    ],
+    "79b8a1e25972881ad27703ba7312516f.bin": [
+      "assets/event/hscene_r18/79b8a1e25972881ad27703ba7312516f.bin"
+    ],
+    "05a0f085eb50fae822824008bc693773.bin": [
+      "assets/event/hscene_r18/05a0f085eb50fae822824008bc693773.bin"
+    ],
+    "c36187d5f98dc0dcb2d0f3d92f0a6fbb.bin": [
+      "assets/event/hscene_r18/c36187d5f98dc0dcb2d0f3d92f0a6fbb.bin"
+    ],
+    "eb69fd7172c551c03876fbba73ce537f.bin": [
+      "assets/event/hscene_r18/eb69fd7172c551c03876fbba73ce537f.bin"
+    ],
+    "5787f53dfcb08e5a537555dd14f303bd.bin": [
+      "assets/event/hscene_r18/5787f53dfcb08e5a537555dd14f303bd.bin"
+    ],
+    "a092bf43c8759e4a59f1e0f4a12944e6.bin": [
+      "assets/event/hscene_r18/a092bf43c8759e4a59f1e0f4a12944e6.bin"
+    ],
+    "f5cddb3cc1311f56b7449bbc0fdcbd67.bin": [
+      "assets/event/hscene_r18/f5cddb3cc1311f56b7449bbc0fdcbd67.bin"
+    ],
+    "387d19987f89ee01b24fc347fde7a325.bin": [
+      "assets/event/hscene_r18/387d19987f89ee01b24fc347fde7a325.bin"
+    ],
+    "920e2e9c4cc0bb7f82983a18ec275a00.bin": [
+      "assets/event/hscene_r18/920e2e9c4cc0bb7f82983a18ec275a00.bin"
+    ],
+    "1a3e4df734a03680c24c3e52e67567ed.bin": [
+      "assets/event/dscene/1a3e4df734a03680c24c3e52e67567ed.bin"
+    ],
+    "7aa63a7d50dde36ac0743663859e3708.bin": [
+      "assets/event/ks/7aa63a7d50dde36ac0743663859e3708.bin"
+    ],
+    "4ffebb7ffc6f9b4353ec032084b6a0ed.bin": [
+      "assets/event/story/4ffebb7ffc6f9b4353ec032084b6a0ed.bin"
+    ],
+    "86ac9052f31415ffc3ea39a422763a09.bin": [
+      "assets/event/story/86ac9052f31415ffc3ea39a422763a09.bin"
+    ],
+    "037080c85b449e9c5341932645f4ecad.bin": [
+      "assets/event/story/037080c85b449e9c5341932645f4ecad.bin"
+    ],
+    "45b6d8286a6ad9acc12689f841690e9d.bin": [
+      "assets/event/story/45b6d8286a6ad9acc12689f841690e9d.bin"
+    ],
+    "3d46ea5ec300d198b0bb971ce260b6d0.bin": [
+      "assets/event/story/3d46ea5ec300d198b0bb971ce260b6d0.bin",
+      "assets/event/story/6ceb04d4ee2bc67384d59079d5bbd74e.bin"
+    ],
+    "65ba3ebfe978a322da6919b30cc70bdd.bin": [
+      "assets/event/story/65ba3ebfe978a322da6919b30cc70bdd.bin",
+      "assets/event/story/2b74d1b4cf44022afe6b9795c5bf586a.bin",
+      "assets/event/story/3429fc7bd10a2edfdde08d7e5bc9c801.bin",
+      "assets/event/story/31d6a1dccc9b75f546b35129a8de044f.bin",
+      "assets/event/story/e27a33745dad6eac1dfa7532a26a736b.bin",
+      "assets/event/story/5b22d6b0049267d7654ac37df909cfe8.bin",
+      "assets/event/story/708902c20f4261b439e2b46a8f9523aa.bin",
+      "assets/event/story/2550666469ab7d32bcf72c983a40170f.bin",
+      "assets/event/story/64d487f8471bd6cd85638179b30224aa.bin",
+      "assets/event/story/3b754f5e525bbf32adcfb02e36842c85.bin"
+    ],
+    "8dc6f416423a7ea98c6eaf7b9a774645.bin": [
+      "assets/event/dscene/8dc6f416423a7ea98c6eaf7b9a774645.bin"
+    ],
+    "7734f6bc8ebaf34f9f8288b20d7cfd85.bin": [
+      "assets/event/story/7734f6bc8ebaf34f9f8288b20d7cfd85.bin"
+    ],
+    "4f55039f19997598411a82c3a85ab55c.bin": [
+      "assets/event/story/4f55039f19997598411a82c3a85ab55c.bin"
+    ],
+    "ca012b1d54050638bef7a51a934c8cb1.bin": [
+      "assets/event/story/ca012b1d54050638bef7a51a934c8cb1.bin"
+    ],
+    "dfdd6fe03040f649c48252cf28b45ad2.bin": [
+      "assets/event/story/dfdd6fe03040f649c48252cf28b45ad2.bin"
+    ],
+    "70df0214e4d0e967dbfec2f1b330bd15.bin": [
+      "assets/event/story/70df0214e4d0e967dbfec2f1b330bd15.bin"
+    ],
+    "0cb2f4131d35ac8734334aa220aabd10.bin": [
+      "assets/event/dscene/0cb2f4131d35ac8734334aa220aabd10.bin"
+    ],
+    "b7945b39c22e8f7892fe8079eb9ea578.bin": [
+      "assets/event/story/b7945b39c22e8f7892fe8079eb9ea578.bin"
+    ],
+    "81449842fd031b37381f95aa96d4e136.bin": [
+      "assets/event/story/81449842fd031b37381f95aa96d4e136.bin"
+    ],
+    "2ff4c07d1c9466135736122ee5595693.bin": [
+      "assets/event/story/2ff4c07d1c9466135736122ee5595693.bin"
+    ],
+    "e7e9d8f69e00d9a4b97082c376cd29e3.bin": [
+      "assets/event/story/e7e9d8f69e00d9a4b97082c376cd29e3.bin"
+    ],
+    "773b91858bdb4a174c210a236510f7c8.bin": [
+      "assets/event/story/773b91858bdb4a174c210a236510f7c8.bin"
+    ],
+    "c9527b405a14f8ce5ef16a60f4ef60e7.bin": [
+      "assets/event/story/c9527b405a14f8ce5ef16a60f4ef60e7.bin"
+    ],
+    "126027137526c76761587be50022ac25.bin": [
+      "assets/event/dscene/126027137526c76761587be50022ac25.bin"
+    ],
+    "da578a82f95a73aa09f55d9b04f4afd0.bin": [
+      "assets/event/story/da578a82f95a73aa09f55d9b04f4afd0.bin"
+    ],
+    "9b1b324e8e94af5f395185993811de94.bin": [
+      "assets/event/story/9b1b324e8e94af5f395185993811de94.bin"
+    ],
+    "9d7b336f64f98c8979876e110ada1469.bin": [
+      "assets/event/story/9d7b336f64f98c8979876e110ada1469.bin"
+    ],
+    "83ccf9b705b36f481695761e02dd72c4.bin": [
+      "assets/event/story/83ccf9b705b36f481695761e02dd72c4.bin"
+    ],
+    "3d8d51279b2b1c59f7944be8ece669e6.bin": [
+      "assets/event/dscene/3d8d51279b2b1c59f7944be8ece669e6.bin"
+    ],
+    "c8beb02d11dd7458b2b98185ff090f78.bin": [
+      "assets/event/story/c8beb02d11dd7458b2b98185ff090f78.bin"
+    ],
+    "b6e0f8c2b3c57ab2c4915d90ce4dc35a.bin": [
+      "assets/event/story/b6e0f8c2b3c57ab2c4915d90ce4dc35a.bin"
+    ],
+    "634e1a60ae5b05cd3220a2dcba4387f3.bin": [
+      "assets/event/story/634e1a60ae5b05cd3220a2dcba4387f3.bin"
+    ],
+    "4764f20b8dbfcefc58fe6cfd40c72222.bin": [
+      "assets/event/story/4764f20b8dbfcefc58fe6cfd40c72222.bin"
+    ],
+    "5664abe8e7c8a1195b2f4e23fa6eb0cc.bin": [
+      "assets/event/story/5664abe8e7c8a1195b2f4e23fa6eb0cc.bin"
+    ],
+    "906f41a24764ef60619895eb27eaffda.bin": [
+      "assets/event/dscene/906f41a24764ef60619895eb27eaffda.bin"
+    ],
+    "355683a52317a9f4e9b59de2aacac944.bin": [
+      "assets/event/story/355683a52317a9f4e9b59de2aacac944.bin"
+    ],
+    "449533cd7bb99e6874c29862927e6854.bin": [
+      "assets/event/story/449533cd7bb99e6874c29862927e6854.bin"
+    ],
+    "9df991f6ed3d36912283df48e2f118fb.bin": [
+      "assets/event/story/9df991f6ed3d36912283df48e2f118fb.bin"
+    ],
+    "d28fb7cf7cb2bc2319259d7deed8dc23.bin": [
+      "assets/event/story/d28fb7cf7cb2bc2319259d7deed8dc23.bin"
+    ],
+    "c7df4f0b0203e8a597f9fc0cb9d69d44.bin": [
+      "assets/event/story/c7df4f0b0203e8a597f9fc0cb9d69d44.bin"
+    ],
+    "c7f4f5e3ad8ebfd1067cd8470e4d7bb8.bin": [
+      "assets/event/dscene/c7f4f5e3ad8ebfd1067cd8470e4d7bb8.bin"
+    ],
+    "48197b316877a93787da65965bf5bc63.bin": [
+      "assets/event/story/48197b316877a93787da65965bf5bc63.bin"
+    ],
+    "dce52e749d4c2a00b166aa7d9621586d.bin": [
+      "assets/event/story/dce52e749d4c2a00b166aa7d9621586d.bin"
+    ],
+    "53d83633cf12ad5d5604da33b1ee5d27.bin": [
+      "assets/event/story/53d83633cf12ad5d5604da33b1ee5d27.bin"
+    ],
+    "65eeeab3db4d3393a17233545eef6263.bin": [
+      "assets/event/story/65eeeab3db4d3393a17233545eef6263.bin"
+    ],
+    "472e5c89c12528f9e00a99b249579827.bin": [
+      "assets/event/dscene/472e5c89c12528f9e00a99b249579827.bin"
+    ],
+    "1bafe6d03a5359bd3ac44bf21c4cfce0.bin": [
+      "assets/event/story/1bafe6d03a5359bd3ac44bf21c4cfce0.bin"
+    ],
+    "3700e72d6948ea87e99a4701803cc322.bin": [
+      "assets/event/story/3700e72d6948ea87e99a4701803cc322.bin"
+    ],
+    "7329204116d0587a819fc933af670c40.bin": [
+      "assets/event/story/7329204116d0587a819fc933af670c40.bin"
+    ],
+    "5e0606da851c0e0dc1086cc30e0e8d79.bin": [
+      "assets/event/story/5e0606da851c0e0dc1086cc30e0e8d79.bin"
+    ],
+    "04c3f63a71420bc38204af74f6e447bd.bin": [
+      "assets/event/dscene/04c3f63a71420bc38204af74f6e447bd.bin"
+    ],
+    "58e1e0d81bf4cc10631f12a4f3f84d0e.bin": [
+      "assets/event/story/58e1e0d81bf4cc10631f12a4f3f84d0e.bin"
+    ],
+    "32f5e8c1c967a09fafd6ed55d2eed718.bin": [
+      "assets/event/story/32f5e8c1c967a09fafd6ed55d2eed718.bin"
+    ],
+    "cbb50384de381890d4ace4d3e3dba5be.bin": [
+      "assets/event/story/cbb50384de381890d4ace4d3e3dba5be.bin"
+    ],
+    "99cad5164b0d8cb0069d006015f0cc1f.bin": [
+      "assets/event/story/99cad5164b0d8cb0069d006015f0cc1f.bin"
+    ],
+    "cc4a812c5683c70a17fa8013eb5f0a39.bin": [
+      "assets/event/dscene/cc4a812c5683c70a17fa8013eb5f0a39.bin"
+    ],
+    "be4eff02fd7697d41015ff0e2c8876e2.bin": [
+      "assets/event/story/be4eff02fd7697d41015ff0e2c8876e2.bin"
+    ],
+    "97c105f226db32b512ee52e1b83314e5.bin": [
+      "assets/event/story/97c105f226db32b512ee52e1b83314e5.bin"
+    ],
+    "c8e97d541b35bd49af64c6be0a788628.bin": [
+      "assets/event/story/c8e97d541b35bd49af64c6be0a788628.bin"
+    ],
+    "64e0e902afdbbc8647953497a127869a.bin": [
+      "assets/event/story/64e0e902afdbbc8647953497a127869a.bin"
+    ],
+    "e54a267fd7502db6a3cdaab853810ed1.bin": [
+      "assets/event/dscene/e54a267fd7502db6a3cdaab853810ed1.bin"
+    ],
+    "648bf2e99363395306df2fe9f032f242.bin": [
+      "assets/event/story/648bf2e99363395306df2fe9f032f242.bin"
+    ],
+    "f19cbd5d6903b5c7124d0e75b306e861.bin": [
+      "assets/event/story/f19cbd5d6903b5c7124d0e75b306e861.bin"
+    ],
+    "1df78985f7e86c556e24e0d037600aa2.bin": [
+      "assets/event/story/1df78985f7e86c556e24e0d037600aa2.bin"
+    ],
+    "1e866665f40a2f10af372b829a8a9481.bin": [
+      "assets/event/story/1e866665f40a2f10af372b829a8a9481.bin"
+    ],
+    "b78a4b88e85977c0dfd71762b0861832.bin": [
+      "assets/event/hscene_r18/b78a4b88e85977c0dfd71762b0861832.bin"
+    ],
+    "c6fdd19383a8fa0a6b1adb2ef57369ef.bin": [
+      "assets/event/hscene_r18/c6fdd19383a8fa0a6b1adb2ef57369ef.bin"
+    ],
+    "6899ad88c0ff5715e15b624d65894a30.bin": [
+      "assets/event/hscene_r18/6899ad88c0ff5715e15b624d65894a30.bin"
+    ],
+    "aa3ba2ba579d3bcd239392fca0a27aee.bin": [
+      "assets/event/hscene_r18/aa3ba2ba579d3bcd239392fca0a27aee.bin"
+    ],
+    "795ef231a4c6fbc600349f76ba81946e.bin": [
+      "assets/event/hscene_r18/795ef231a4c6fbc600349f76ba81946e.bin"
+    ],
+    "29bedb2aa5d2e43d06157cfff845541d.bin": [
+      "assets/event/hscene_r18/29bedb2aa5d2e43d06157cfff845541d.bin"
+    ],
+    "3bc68b952d270dc17ce1f1f830deff58.bin": [
+      "assets/event/hscene_r18/3bc68b952d270dc17ce1f1f830deff58.bin"
+    ],
+    "1018344b81266434679da8597736085f.bin": [
+      "assets/event/hscene_r18/1018344b81266434679da8597736085f.bin"
+    ],
+    "e264621970e661c38346b9364dd1a841.bin": [
+      "assets/event/hscene_r18/e264621970e661c38346b9364dd1a841.bin"
+    ],
+    "d25522ddc28c75afdfedcab9754d0b95.bin": [
+      "assets/event/hscene_r18/d25522ddc28c75afdfedcab9754d0b95.bin"
+    ],
+    "2dd9d30743f91721711d607225c1294d.bin": [
+      "assets/event/hscene_r18/2dd9d30743f91721711d607225c1294d.bin"
+    ],
+    "f5190791775d5a19ef9d9a5f980957a1.bin": [
+      "assets/event/hscene_r18/f5190791775d5a19ef9d9a5f980957a1.bin"
+    ],
+    "83e94bc1c78db35392935e21f43ef14e.bin": [
+      "assets/event/hscene_r18/83e94bc1c78db35392935e21f43ef14e.bin"
+    ],
+    "b208e5d312967b99874e89c92322b292.bin": [
+      "assets/event/hscene_r18/b208e5d312967b99874e89c92322b292.bin"
+    ],
+    "9dda45968078146ca959d62c1a20c2fd.bin": [
+      "assets/event/hscene_r18/9dda45968078146ca959d62c1a20c2fd.bin"
+    ],
+    "0483dfadf4995cb64c292b608739d7aa.bin": [
+      "assets/event/hscene_r18/0483dfadf4995cb64c292b608739d7aa.bin"
+    ],
+    "7757096e59efc9a26f243c7491fe94f8.bin": [
+      "assets/event/hscene_r18/7757096e59efc9a26f243c7491fe94f8.bin"
+    ],
+    "213c574cdea04eca526504f46d430d7a.bin": [
+      "assets/event/new/213c574cdea04eca526504f46d430d7a.bin",
+      "assets/event/new/b40ffd131840dae0289f054e01928969.bin"
+    ],
+    "33156db05873ee4f76cf1f5b026c6a2a.bin": [
+      "assets/event/dscene/33156db05873ee4f76cf1f5b026c6a2a.bin"
+    ],
+    "bc8677a66efb9b47c462a032854978b1.bin": [
+      "assets/event/hscene_r18/bc8677a66efb9b47c462a032854978b1.bin"
+    ],
+    "daddb360828b1bc25686718b6a3fdc39.bin": [
+      "assets/event/hscene_r18/daddb360828b1bc25686718b6a3fdc39.bin"
+    ],
+    "5726e52b7cfac82e05a9438e85642c78.bin": [
+      "assets/event/ks/5726e52b7cfac82e05a9438e85642c78.bin"
+    ],
+    "e99087d646034ddb5ff702517806b788.bin": [
+      "assets/event/story/e99087d646034ddb5ff702517806b788.bin"
+    ],
+    "0857cbf55f56873dc0bde707b22f31b2.bin": [
+      "assets/event/story/0857cbf55f56873dc0bde707b22f31b2.bin"
+    ],
+    "bd0398030299f9a187e09edccc938da0.bin": [
+      "assets/event/story/bd0398030299f9a187e09edccc938da0.bin"
+    ],
+    "09b2223948a530b725251b5e53d3e764.bin": [
+      "assets/event/story/09b2223948a530b725251b5e53d3e764.bin"
+    ],
+    "19399bdce2ad7d0ebc091f01418965d3.bin": [
+      "assets/event/story/19399bdce2ad7d0ebc091f01418965d3.bin",
+      "assets/event/story/4f6bf5c9c96fcd866556708fd1296e2e.bin"
+    ],
+    "a9e074c4c37fbd6da7341c7f73cf4f39.bin": [
+      "assets/event/story/a9e074c4c37fbd6da7341c7f73cf4f39.bin",
+      "assets/event/story/605f733ef18c206ded1777ba52b4d189.bin"
+    ],
+    "b38cc32ffd88af0a6eb31ea994bba952.bin": [
+      "assets/event/story/b38cc32ffd88af0a6eb31ea994bba952.bin",
+      "assets/event/story/e877afc9a6444c90553cff158f78e7d5.bin",
+      "assets/event/story/76dbf512e1a76f69d17ceabf33dac7d5.bin",
+      "assets/event/story/02834b0bb2a529b2a5cc5efa8ef15b18.bin",
+      "assets/event/story/445579c8b2539668d58fb8710d306393.bin",
+      "assets/event/story/4fff8374762d0981cca9f264db797496.bin"
+    ],
+    "fb3dea34238c5a0c4e41efc623d8430b.bin": [
+      "assets/event/new/fb3dea34238c5a0c4e41efc623d8430b.bin",
+      "assets/event/new/81e65d94ae21f9aebc2ce065f250843e.bin"
+    ],
+    "865ea995d7356279c11bb8b0f9ed5ba1.bin": [
+      "assets/event/dscene/865ea995d7356279c11bb8b0f9ed5ba1.bin"
+    ],
+    "80656a002cf35d3635d6ded2c37757c8.bin": [
+      "assets/event/hscene_r18/80656a002cf35d3635d6ded2c37757c8.bin"
+    ],
+    "ac3418fd6535976f748ecf792bd0782e.bin": [
+      "assets/event/hscene_r18/ac3418fd6535976f748ecf792bd0782e.bin"
+    ],
+    "797bf4e3520f850b1c61eccc48d2a034.bin": [
+      "assets/event/story/797bf4e3520f850b1c61eccc48d2a034.bin"
+    ],
+    "d121c3ec2690dd348c197de1d71946ee.bin": [
+      "assets/event/story/d121c3ec2690dd348c197de1d71946ee.bin"
+    ],
+    "834ecc3d129dd950b11239787598ea1a.bin": [
+      "assets/event/story/834ecc3d129dd950b11239787598ea1a.bin"
+    ],
+    "054099cc5fa634326aa9300d2e62e6f8.bin": [
+      "assets/event/story/054099cc5fa634326aa9300d2e62e6f8.bin"
+    ],
+    "201b651a8132073e838295a231a78987.bin": [
+      "assets/event/story/201b651a8132073e838295a231a78987.bin"
+    ],
+    "af5ab7516d2bae56f2aa157fdf5b222a.bin": [
+      "assets/event/story/af5ab7516d2bae56f2aa157fdf5b222a.bin"
+    ],
+    "2186a0a13f24f6bbb8331acf39d1854a.bin": [
+      "assets/event/story/2186a0a13f24f6bbb8331acf39d1854a.bin",
+      "assets/event/story/63859b12c508be6d4f02010565af7eb3.bin"
+    ],
+    "f8fec8143d0c83471805543a51d6c5be.bin": [
+      "assets/event/new/f8fec8143d0c83471805543a51d6c5be.bin",
+      "assets/event/new/65b2c3e2cc9b75fae005b65f9720a875.bin"
+    ],
+    "39cd10052c9af847235dae45aada5c25.bin": [
+      "assets/event/dscene/39cd10052c9af847235dae45aada5c25.bin"
+    ],
+    "fb2553185cd006eeae94f0867f3e3c04.bin": [
+      "assets/event/hscene_r18/fb2553185cd006eeae94f0867f3e3c04.bin"
+    ],
+    "d1894d2e613ab3006c6c4753983fef09.bin": [
+      "assets/event/hscene_r18/d1894d2e613ab3006c6c4753983fef09.bin"
+    ],
+    "ff8bcbf87abdb733a14aa34dd2a7e470.bin": [
+      "assets/event/story/ff8bcbf87abdb733a14aa34dd2a7e470.bin"
+    ],
+    "4c766be08d9bbc0dcecbdef3fd4cf20b.bin": [
+      "assets/event/story/4c766be08d9bbc0dcecbdef3fd4cf20b.bin"
+    ],
+    "6e54d2d1b9010ac9f19b04672adbc01d.bin": [
+      "assets/event/story/6e54d2d1b9010ac9f19b04672adbc01d.bin"
+    ],
+    "693aa6bd8620df349f85f45af2643869.bin": [
+      "assets/event/story/693aa6bd8620df349f85f45af2643869.bin"
+    ],
+    "adb88ac2ebc3eabf33a93667319b3619.bin": [
+      "assets/event/story/adb88ac2ebc3eabf33a93667319b3619.bin"
+    ],
+    "abf4c93e54460e96e4320005f1f1426f.bin": [
+      "assets/event/story/abf4c93e54460e96e4320005f1f1426f.bin"
+    ],
+    "d313cf4f6eb8f712d4981cd87c712463.bin": [
+      "assets/event/new/d313cf4f6eb8f712d4981cd87c712463.bin"
+    ],
+    "f96a485e952dc6ae51f0cd13feeb1508.bin": [
+      "assets/event/dscene/f96a485e952dc6ae51f0cd13feeb1508.bin"
+    ],
+    "9e890b050f416d8417b9a7fa6ee5b54f.bin": [
+      "assets/event/hscene_r18/9e890b050f416d8417b9a7fa6ee5b54f.bin"
+    ],
+    "ad48d88828d61e96f6edb265a1a64565.bin": [
+      "assets/event/hscene_r18/ad48d88828d61e96f6edb265a1a64565.bin"
+    ],
+    "5ec71f7254643eceafb71e3961037e46.bin": [
+      "assets/event/story/5ec71f7254643eceafb71e3961037e46.bin"
+    ],
+    "520d522ed0446f52bfaa61d299dc2ec9.bin": [
+      "assets/event/story/520d522ed0446f52bfaa61d299dc2ec9.bin"
+    ],
+    "14acbf13c5289cb2e0d6e60846137e07.bin": [
+      "assets/event/story/14acbf13c5289cb2e0d6e60846137e07.bin"
+    ],
+    "e2153f26a7fa3a888bc39bba1d3a6318.bin": [
+      "assets/event/story/e2153f26a7fa3a888bc39bba1d3a6318.bin"
+    ],
+    "943eb72f6659da7ef9526cf768e03b07.bin": [
+      "assets/event/new/943eb72f6659da7ef9526cf768e03b07.bin"
+    ],
+    "a0d6efda4b19081eea84152092854ce6.bin": [
+      "assets/event/dscene/a0d6efda4b19081eea84152092854ce6.bin"
+    ],
+    "e784ff8f2fc4f2fd0c86afa34127f90a.bin": [
+      "assets/event/hscene_r18/e784ff8f2fc4f2fd0c86afa34127f90a.bin"
+    ],
+    "25c8b141940ed45536254a3c271e41db.bin": [
+      "assets/event/hscene_r18/25c8b141940ed45536254a3c271e41db.bin"
+    ],
+    "26511862be09d89ddcfc22cff9110c5a.bin": [
+      "assets/event/story/26511862be09d89ddcfc22cff9110c5a.bin"
+    ],
+    "2bd2a9ccfe9179c43b028a7284aa10a1.bin": [
+      "assets/event/story/2bd2a9ccfe9179c43b028a7284aa10a1.bin"
+    ],
+    "8f4a43e3580c142572970bc650302a29.bin": [
+      "assets/event/story/8f4a43e3580c142572970bc650302a29.bin"
+    ],
+    "47f490a47f546430708a4676c2a94f93.bin": [
+      "assets/event/story/47f490a47f546430708a4676c2a94f93.bin"
+    ],
+    "b2aed9c7056708f60ed68c9f83a119d3.bin": [
+      "assets/event/story/b2aed9c7056708f60ed68c9f83a119d3.bin"
+    ],
+    "41dfbd9f348d9a916a49369d3be3b9c7.bin": [
+      "assets/event/story/41dfbd9f348d9a916a49369d3be3b9c7.bin"
+    ],
+    "5e30a0a2639d29750f294f64aa8086d1.bin": [
+      "assets/event/new/5e30a0a2639d29750f294f64aa8086d1.bin"
+    ],
+    "b6b7e860fe62e6c27f2ed6d4412a500c.bin": [
+      "assets/event/dscene/b6b7e860fe62e6c27f2ed6d4412a500c.bin"
+    ],
+    "3d20c1b4394f22d4d49677c3fa2eefc4.bin": [
+      "assets/event/hscene_r18/3d20c1b4394f22d4d49677c3fa2eefc4.bin"
+    ],
+    "581ac306a2a35af1eb2fc6c8a6ce1740.bin": [
+      "assets/event/hscene_r18/581ac306a2a35af1eb2fc6c8a6ce1740.bin"
+    ],
+    "057331422a441d38bf624773f74fd092.bin": [
+      "assets/event/story/057331422a441d38bf624773f74fd092.bin"
+    ],
+    "7f27849d7adfa27aa810e37ea1e15205.bin": [
+      "assets/event/story/7f27849d7adfa27aa810e37ea1e15205.bin"
+    ],
+    "0d94c9bf3438d2e622f6bcc4161068c5.bin": [
+      "assets/event/story/0d94c9bf3438d2e622f6bcc4161068c5.bin"
+    ],
+    "bf16a8f420e33aa9dba8589d37f19c90.bin": [
+      "assets/event/story/bf16a8f420e33aa9dba8589d37f19c90.bin"
+    ],
+    "538bd95cf9ee9a96e154c500aaaaec8e.bin": [
+      "assets/event/story/538bd95cf9ee9a96e154c500aaaaec8e.bin"
+    ],
+    "e7f6fba5acaee9bb8bdad6751bfa54f0.bin": [
+      "assets/event/story/e7f6fba5acaee9bb8bdad6751bfa54f0.bin"
+    ],
+    "b6ac6c49b6f8ac78daded1c5f0d6611e.bin": [
+      "assets/event/new/b6ac6c49b6f8ac78daded1c5f0d6611e.bin"
+    ],
+    "304677d82fdba84ebdbbd22741d24bb9.bin": [
+      "assets/event/dscene/304677d82fdba84ebdbbd22741d24bb9.bin"
+    ],
+    "22b77651097b9c131d338b3d65ac0962.bin": [
+      "assets/event/hscene_r18/22b77651097b9c131d338b3d65ac0962.bin"
+    ],
+    "382f420340108548da0b58faa0807f02.bin": [
+      "assets/event/story/382f420340108548da0b58faa0807f02.bin"
+    ],
+    "891bd89a9dec8708eff7d55151b8a7ab.bin": [
+      "assets/event/story/891bd89a9dec8708eff7d55151b8a7ab.bin"
+    ],
+    "3a704018a2500f746f4333873d067359.bin": [
+      "assets/event/story/3a704018a2500f746f4333873d067359.bin"
+    ],
+    "6d51e18c3a9decbfe8ab7e42c5bc08b8.bin": [
+      "assets/event/story/6d51e18c3a9decbfe8ab7e42c5bc08b8.bin"
+    ],
+    "a19175bbe2cea753389c9a5a6cd8e147.bin": [
+      "assets/event/story/a19175bbe2cea753389c9a5a6cd8e147.bin"
+    ],
+    "498fba8418aa99ac466b98a876eb8875.bin": [
+      "assets/event/new/498fba8418aa99ac466b98a876eb8875.bin"
+    ],
+    "5fd32e1eb03a9efaeb7c2f5c28f63a8c.bin": [
+      "assets/event/dscene/5fd32e1eb03a9efaeb7c2f5c28f63a8c.bin"
+    ],
+    "09eb7819c6f601f9cecf24ab59a87a35.bin": [
+      "assets/event/hscene_r18/09eb7819c6f601f9cecf24ab59a87a35.bin"
+    ],
+    "2b19cf79604578de6c671b1619be06ad.bin": [
+      "assets/event/story/2b19cf79604578de6c671b1619be06ad.bin"
+    ],
+    "2557d6ae630fd08d004d0da603f8d183.bin": [
+      "assets/event/story/2557d6ae630fd08d004d0da603f8d183.bin"
+    ],
+    "f8290d23e154290ce2a54625395df960.bin": [
+      "assets/event/story/f8290d23e154290ce2a54625395df960.bin"
+    ],
+    "1c1cce425bf7882ce23193c3f86b88a3.bin": [
+      "assets/event/story/1c1cce425bf7882ce23193c3f86b88a3.bin"
+    ],
+    "86c6393f4fb2d893ec6ea49c53a7127d.bin": [
+      "assets/event/story/86c6393f4fb2d893ec6ea49c53a7127d.bin"
+    ],
+    "5e73752a98afe645e33fd2caedf04ebd.bin": [
+      "assets/event/new/5e73752a98afe645e33fd2caedf04ebd.bin"
+    ],
+    "99c18316d97fa1cd02d3f2cb693123be.bin": [
+      "assets/event/new/99c18316d97fa1cd02d3f2cb693123be.bin"
+    ],
+    "ab6270f256a2c6f4d3262073d0cbd049.bin": [
+      "assets/event/new/ab6270f256a2c6f4d3262073d0cbd049.bin",
+      "assets/event/new/668493b7d42a2ab5754cd935c13a551b.bin"
+    ],
+    "56ad2631621b476262da4acf3b944020.bin": [
+      "assets/event/dscene/56ad2631621b476262da4acf3b944020.bin"
+    ],
+    "8aa67c391890327d140b7da67d4ed90c.bin": [
+      "assets/event/hscene_r18/8aa67c391890327d140b7da67d4ed90c.bin"
+    ],
+    "a83bc2db829aa84afc50a65892ac79b8.bin": [
+      "assets/event/hscene_r18/a83bc2db829aa84afc50a65892ac79b8.bin"
+    ],
+    "7617491770b7c9529ff79cbabdf31d74.bin": [
+      "assets/event/ks/7617491770b7c9529ff79cbabdf31d74.bin"
+    ],
+    "4e9480ec1df76cd96d0217a355e184a8.bin": [
+      "assets/event/story/4e9480ec1df76cd96d0217a355e184a8.bin"
+    ],
+    "36bc7f0b5f93b8ad713d9b76bd511dfa.bin": [
+      "assets/event/story/36bc7f0b5f93b8ad713d9b76bd511dfa.bin"
+    ],
+    "63b2f7b34ceb96dd38d839b96415465c.bin": [
+      "assets/event/story/63b2f7b34ceb96dd38d839b96415465c.bin"
+    ],
+    "cc4d45fc656da2caae1ced70844fab9c.bin": [
+      "assets/event/story/cc4d45fc656da2caae1ced70844fab9c.bin"
+    ],
+    "e87d3c2ad06b3ee60dd12d8a59f0c437.bin": [
+      "assets/event/story/e87d3c2ad06b3ee60dd12d8a59f0c437.bin",
+      "assets/event/story/81eb21f370e474736092e0e01670367a.bin"
+    ],
+    "c38aff2a57d978a4f98b7af2ce677d19.bin": [
+      "assets/event/story/c38aff2a57d978a4f98b7af2ce677d19.bin"
+    ],
+    "bed2d0e379721f06a99160c6c7eed151.bin": [
+      "assets/event/new/bed2d0e379721f06a99160c6c7eed151.bin",
+      "assets/event/new/110ad6bc3b20cf1b87e30261c0ea65ad.bin"
+    ],
+    "672c5429cff2c6aa7171499fd0a2b454.bin": [
+      "assets/event/dscene/672c5429cff2c6aa7171499fd0a2b454.bin"
+    ],
+    "8744dec1fed6be7aab634e47ec983074.bin": [
+      "assets/event/hscene_r18/8744dec1fed6be7aab634e47ec983074.bin"
+    ],
+    "1b18cabe75a262188d90e17f944d89c3.bin": [
+      "assets/event/hscene_r18/1b18cabe75a262188d90e17f944d89c3.bin"
+    ],
+    "0c262a2293e1bcc5ab41fc21d2857dd5.bin": [
+      "assets/event/story/0c262a2293e1bcc5ab41fc21d2857dd5.bin"
+    ],
+    "60dce1b8f78fe50ab7fc6ee6344482ea.bin": [
+      "assets/event/story/60dce1b8f78fe50ab7fc6ee6344482ea.bin"
+    ],
+    "ba6dcc1c72ef1195268c0f279f396433.bin": [
+      "assets/event/story/ba6dcc1c72ef1195268c0f279f396433.bin"
+    ],
+    "aa66712f4391495242b34e69f1df21b0.bin": [
+      "assets/event/story/aa66712f4391495242b34e69f1df21b0.bin"
+    ],
+    "97b9e040cc032221129a9122bb97d48d.bin": [
+      "assets/event/story/97b9e040cc032221129a9122bb97d48d.bin"
+    ],
+    "0de2475fdc941cb112a935992f9926fb.bin": [
+      "assets/event/story/0de2475fdc941cb112a935992f9926fb.bin"
+    ],
+    "9c0c0ab5c7f1a150058f7a4c05434de2.bin": [
+      "assets/event/new/9c0c0ab5c7f1a150058f7a4c05434de2.bin"
+    ],
+    "d2485cec2877d4e0e72c6e5fcccba2f5.bin": [
+      "assets/event/dscene/d2485cec2877d4e0e72c6e5fcccba2f5.bin"
+    ],
+    "e6be41a96fb40053c0eaa832b3fe15e6.bin": [
+      "assets/event/hscene_r18/e6be41a96fb40053c0eaa832b3fe15e6.bin"
+    ],
+    "6d7792114ac5ad85baf95431888fad1c.bin": [
+      "assets/event/hscene_r18/6d7792114ac5ad85baf95431888fad1c.bin"
+    ],
+    "45090fb06f5642584181b2c512c88cf0.bin": [
+      "assets/event/story/45090fb06f5642584181b2c512c88cf0.bin"
+    ],
+    "10e645fbf3db15aab74e0fcbb44b1a17.bin": [
+      "assets/event/story/10e645fbf3db15aab74e0fcbb44b1a17.bin"
+    ],
+    "fc6ffefb4a3ac60657139b0ee4a30753.bin": [
+      "assets/event/story/fc6ffefb4a3ac60657139b0ee4a30753.bin"
+    ],
+    "8892372190a1c132a73226f2fcdf8de4.bin": [
+      "assets/event/story/8892372190a1c132a73226f2fcdf8de4.bin"
+    ],
+    "ae416267a2882ed1eb550754b4cff02d.bin": [
+      "assets/event/story/ae416267a2882ed1eb550754b4cff02d.bin"
+    ],
+    "4eb3a30ca48c9333e7311284ee435cd0.bin": [
+      "assets/event/new/4eb3a30ca48c9333e7311284ee435cd0.bin"
+    ],
+    "6bbf88614b867c84c154fde97e7cdbe6.bin": [
+      "assets/event/dscene/6bbf88614b867c84c154fde97e7cdbe6.bin"
+    ],
+    "90dd4b37ecc2a13d267632fb22432496.bin": [
+      "assets/event/hscene_r18/90dd4b37ecc2a13d267632fb22432496.bin"
+    ],
+    "54bf71d37fb346df81ffc673838ef9cc.bin": [
+      "assets/event/hscene_r18/54bf71d37fb346df81ffc673838ef9cc.bin"
+    ],
+    "9c2e60632d536caa06b9cf33e0e058dd.bin": [
+      "assets/event/story/9c2e60632d536caa06b9cf33e0e058dd.bin"
+    ],
+    "6c8f7f5c1643d8d870904b78d10e85a4.bin": [
+      "assets/event/story/6c8f7f5c1643d8d870904b78d10e85a4.bin"
+    ],
+    "0898f3f40a28df686662ec8a774b686f.bin": [
+      "assets/event/story/0898f3f40a28df686662ec8a774b686f.bin"
+    ],
+    "c26179ee0c91ade23e946d9c6f5a7057.bin": [
+      "assets/event/story/c26179ee0c91ade23e946d9c6f5a7057.bin"
+    ],
+    "4fece8308a0ed78c043607348541a395.bin": [
+      "assets/event/story/4fece8308a0ed78c043607348541a395.bin"
+    ],
+    "1268c1b5f51a7be98a9e6533cd8f770e.bin": [
+      "assets/event/story/1268c1b5f51a7be98a9e6533cd8f770e.bin"
+    ],
+    "8f6c1af57a5557e4f7f27acc47300542.bin": [
+      "assets/event/new/8f6c1af57a5557e4f7f27acc47300542.bin"
+    ],
+    "fd3967da2e445a9fdccd2e6013e23281.bin": [
+      "assets/event/dscene/fd3967da2e445a9fdccd2e6013e23281.bin"
+    ],
+    "9247761f45a4b8449fd1da3acd703ffa.bin": [
+      "assets/event/hscene_r18/9247761f45a4b8449fd1da3acd703ffa.bin"
+    ],
+    "9111be6bd78e9ea728d7670cebf0271c.bin": [
+      "assets/event/story/9111be6bd78e9ea728d7670cebf0271c.bin"
+    ],
+    "3098e8e867977a11de244ac8f60fe081.bin": [
+      "assets/event/story/3098e8e867977a11de244ac8f60fe081.bin"
+    ],
+    "af46a26b462abe21c368e9f64b615432.bin": [
+      "assets/event/story/af46a26b462abe21c368e9f64b615432.bin"
+    ],
+    "5fa43f60b470db41a88bb3cbc5883bcb.bin": [
+      "assets/event/story/5fa43f60b470db41a88bb3cbc5883bcb.bin"
+    ],
+    "a2ef516cc64223955b1b1b36a5282a31.bin": [
+      "assets/event/story/a2ef516cc64223955b1b1b36a5282a31.bin"
+    ],
+    "0ba72263eacb22cd12b71fce8f117e0b.bin": [
+      "assets/event/new/0ba72263eacb22cd12b71fce8f117e0b.bin"
+    ],
+    "ee0f11e813ed52bcc1a4f4ee5fcccafb.bin": [
+      "assets/event/dscene/ee0f11e813ed52bcc1a4f4ee5fcccafb.bin"
+    ],
+    "dff197ef0238210dd8d6cac37ac8631f.bin": [
+      "assets/event/hscene_r18/dff197ef0238210dd8d6cac37ac8631f.bin"
+    ],
+    "583d1408752e223f5397c3e5c3b7eefe.bin": [
+      "assets/event/story/583d1408752e223f5397c3e5c3b7eefe.bin"
+    ],
+    "92b1382d72f0355ce782506e3cb3d84a.bin": [
+      "assets/event/story/92b1382d72f0355ce782506e3cb3d84a.bin"
+    ],
+    "cc719bc28f08f1ec56d289c0b29ef705.bin": [
+      "assets/event/story/cc719bc28f08f1ec56d289c0b29ef705.bin"
+    ],
+    "aa1d5aa6b1bc7e1d63c610b59afa45d1.bin": [
+      "assets/event/story/aa1d5aa6b1bc7e1d63c610b59afa45d1.bin"
+    ],
+    "5f6f322cc59ae2de083bb69f6cdf23af.bin": [
+      "assets/event/story/5f6f322cc59ae2de083bb69f6cdf23af.bin"
+    ],
+    "7fc64bb102aa048ee0ae51b4112a9bd3.bin": [
+      "assets/event/new/7fc64bb102aa048ee0ae51b4112a9bd3.bin"
+    ],
+    "5c576517d4e52569ed109d9ed41c152a.bin": [
+      "assets/event/dscene/5c576517d4e52569ed109d9ed41c152a.bin"
+    ],
+    "a05ee03f9e5cc284c0942417993d941f.bin": [
+      "assets/event/hscene_r18/a05ee03f9e5cc284c0942417993d941f.bin"
+    ],
+    "25bdddd25140ec6887166c12c743317c.bin": [
+      "assets/event/story/25bdddd25140ec6887166c12c743317c.bin"
+    ],
+    "9594d5e7e6cdfb455b09443caefbf0ff.bin": [
+      "assets/event/story/9594d5e7e6cdfb455b09443caefbf0ff.bin"
+    ],
+    "3a30f0a6a68196a8e02465822a12cef6.bin": [
+      "assets/event/story/3a30f0a6a68196a8e02465822a12cef6.bin"
+    ],
+    "af689c40b2f591e796724f20d64d3110.bin": [
+      "assets/event/story/af689c40b2f591e796724f20d64d3110.bin"
+    ],
+    "6087517746fbc250de1dc330751b60a3.bin": [
+      "assets/event/story/6087517746fbc250de1dc330751b60a3.bin"
+    ],
+    "bad700b0d6bff95eb5c04efaccb7b3f9.bin": [
+      "assets/event/new/bad700b0d6bff95eb5c04efaccb7b3f9.bin",
+      "assets/event/new/ce2df58126d4da5fefbf764b865ae5eb.bin"
+    ],
+    "5d9f5df022c9bb002742205fc50ead0c.bin": [
+      "assets/event/dscene/5d9f5df022c9bb002742205fc50ead0c.bin"
+    ],
+    "f48758b3fb02c3bc03808c7462511422.bin": [
+      "assets/event/hscene_r18/f48758b3fb02c3bc03808c7462511422.bin"
+    ],
+    "cf27bf22480b3675bd96465eced6a83d.bin": [
+      "assets/event/ks/cf27bf22480b3675bd96465eced6a83d.bin"
+    ],
+    "b273a44b6477132afa3fd46015794ec8.bin": [
+      "assets/event/story/b273a44b6477132afa3fd46015794ec8.bin"
+    ],
+    "c251df801e6ffba5a192c5e41fe7f138.bin": [
+      "assets/event/story/c251df801e6ffba5a192c5e41fe7f138.bin"
+    ],
+    "35855fe02a35983b9f49d1160b1815ba.bin": [
+      "assets/event/story/35855fe02a35983b9f49d1160b1815ba.bin"
+    ],
+    "3111d3f6366e6700e9450e039215309b.bin": [
+      "assets/event/story/3111d3f6366e6700e9450e039215309b.bin"
+    ],
+    "5b956872c6d40497297eba7b59f86dd3.bin": [
+      "assets/event/story/5b956872c6d40497297eba7b59f86dd3.bin"
+    ],
+    "f8aff5cde0e510b5754d9d136606473f.bin": [
+      "assets/event/story/f8aff5cde0e510b5754d9d136606473f.bin"
+    ],
+    "c02eb065c659449a8d4cd1a00eef22b2.bin": [
+      "assets/event/story/c02eb065c659449a8d4cd1a00eef22b2.bin"
+    ],
+    "61ac1e66c5833647a98693c02b33ddec.bin": [
+      "assets/event/story/61ac1e66c5833647a98693c02b33ddec.bin",
+      "assets/event/story/b8584078ee7a16269468fc07e141af8a.bin",
+      "assets/event/story/cbcef6c31fbed1d5cd5e6222289f51c2.bin",
+      "assets/event/story/9dbf2c7d2bb91e5cdf12b74683ca51bc.bin",
+      "assets/event/story/14b0f11fc698a730d8a22ce21da7eec9.bin",
+      "assets/event/story/bd02d6ef192d8aa866faf229dadb5b67.bin",
+      "assets/event/story/2f3474d235e517bddcb98973470a09fd.bin"
+    ],
+    "ab0e3942ec510c7a091af87af1d60f7b.bin": [
+      "assets/event/new/ab0e3942ec510c7a091af87af1d60f7b.bin",
+      "assets/event/new/884b2cabc77c5d853c86ce309ef01052.bin"
+    ],
+    "6e0fcbf0514df397b110844ea1e59623.bin": [
+      "assets/event/dscene/6e0fcbf0514df397b110844ea1e59623.bin"
+    ],
+    "c7562eaf180874211ea9b2703a019e18.bin": [
+      "assets/event/hscene_r18/c7562eaf180874211ea9b2703a019e18.bin"
+    ],
+    "0ef24c7ecc568662e9b778e2c4386eb6.bin": [
+      "assets/event/hscene_r18/0ef24c7ecc568662e9b778e2c4386eb6.bin"
+    ],
+    "f27ea15228fc5e3aa59ee2a3a3aebd0c.bin": [
+      "assets/event/story/f27ea15228fc5e3aa59ee2a3a3aebd0c.bin"
+    ],
+    "a4c20c26a0037baaeb16aa395f03f199.bin": [
+      "assets/event/story/a4c20c26a0037baaeb16aa395f03f199.bin"
+    ],
+    "9fd5a9f14421fc563a591b29c20b1bab.bin": [
+      "assets/event/story/9fd5a9f14421fc563a591b29c20b1bab.bin"
+    ],
+    "289a7c81295a341510208d4dc1cf0924.bin": [
+      "assets/event/story/289a7c81295a341510208d4dc1cf0924.bin"
+    ],
+    "83a802a20dafe33dad1096583237ba45.bin": [
+      "assets/event/story/83a802a20dafe33dad1096583237ba45.bin"
+    ],
+    "87cbe35620fbf3febee843613e287563.bin": [
+      "assets/event/story/87cbe35620fbf3febee843613e287563.bin"
+    ],
+    "d4ed3d5f098eb5f93adb717829a1c254.bin": [
+      "assets/event/story/d4ed3d5f098eb5f93adb717829a1c254.bin"
+    ],
+    "541211f4b4e1cf24566ee9ab9f346dff.bin": [
+      "assets/event/story/541211f4b4e1cf24566ee9ab9f346dff.bin"
+    ],
+    "45d60fb60fef9ffbd79c599f10105ba3.bin": [
+      "assets/event/new/45d60fb60fef9ffbd79c599f10105ba3.bin"
+    ],
+    "c00bcb94b8729a048148d964e442c3f3.bin": [
+      "assets/event/dscene/c00bcb94b8729a048148d964e442c3f3.bin"
+    ],
+    "161de17801c32bff5b1b38124526b743.bin": [
+      "assets/event/hscene_r18/161de17801c32bff5b1b38124526b743.bin"
+    ],
+    "41a9ce9ede804c2f6079a17691a9ba47.bin": [
+      "assets/event/hscene_r18/41a9ce9ede804c2f6079a17691a9ba47.bin"
+    ],
+    "0aa3b41d8aca8be20ff34033a77f7208.bin": [
+      "assets/event/story/0aa3b41d8aca8be20ff34033a77f7208.bin"
+    ],
+    "73213d2d826648a0a3dc5f88a7e60136.bin": [
+      "assets/event/story/73213d2d826648a0a3dc5f88a7e60136.bin"
+    ],
+    "cfeeba6dcb785a3d5dfc23caf333f98d.bin": [
+      "assets/event/story/cfeeba6dcb785a3d5dfc23caf333f98d.bin"
+    ],
+    "c0227cfe859a23bc036b3be08e13e7fc.bin": [
+      "assets/event/story/c0227cfe859a23bc036b3be08e13e7fc.bin"
+    ],
+    "8eab789938d0c14f4ba3f50315fdb8c5.bin": [
+      "assets/event/story/8eab789938d0c14f4ba3f50315fdb8c5.bin"
+    ],
+    "0f4e0c5459bfc201ba37405f1d191465.bin": [
+      "assets/event/story/0f4e0c5459bfc201ba37405f1d191465.bin"
+    ],
+    "03996ec2f0b7ed58cf988db83fb82079.bin": [
+      "assets/event/story/03996ec2f0b7ed58cf988db83fb82079.bin"
+    ],
+    "57c58d7b15a0565a118435911cb878bb.bin": [
+      "assets/event/story/57c58d7b15a0565a118435911cb878bb.bin"
+    ],
+    "bda656ce31e2cb73acb545623a3ddaa3.bin": [
+      "assets/event/new/bda656ce31e2cb73acb545623a3ddaa3.bin"
+    ],
+    "aec70a82c2b1e70666e5073b00677272.bin": [
+      "assets/event/dscene/aec70a82c2b1e70666e5073b00677272.bin"
+    ],
+    "6abe06d9d41770553bbfc19c47f4c4c3.bin": [
+      "assets/event/hscene_r18/6abe06d9d41770553bbfc19c47f4c4c3.bin"
+    ],
+    "e29d77b57e9440e56916b023cc9967c5.bin": [
+      "assets/event/hscene_r18/e29d77b57e9440e56916b023cc9967c5.bin"
+    ],
+    "029312459443cb40e6ba08e0b88d8abf.bin": [
+      "assets/event/story/029312459443cb40e6ba08e0b88d8abf.bin"
+    ],
+    "9165f68aad65db372931f3719ddeae3a.bin": [
+      "assets/event/story/9165f68aad65db372931f3719ddeae3a.bin"
+    ],
+    "ff520e88391a533c0d5d0fc9942e84f4.bin": [
+      "assets/event/story/ff520e88391a533c0d5d0fc9942e84f4.bin"
+    ],
+    "9aac30429ef21355f21dd03e36424c0d.bin": [
+      "assets/event/story/9aac30429ef21355f21dd03e36424c0d.bin"
+    ],
+    "a65b339471940ee6bc546f4eaa3bf784.bin": [
+      "assets/event/story/a65b339471940ee6bc546f4eaa3bf784.bin"
+    ],
+    "bdbb407c4188bbecc89a8e56f7a75f53.bin": [
+      "assets/event/story/bdbb407c4188bbecc89a8e56f7a75f53.bin"
+    ],
+    "932f67669e3165ed090781ac4a54a561.bin": [
+      "assets/event/story/932f67669e3165ed090781ac4a54a561.bin"
+    ],
+    "3052b4d8ecb7b956e0d858dfaed733fc.bin": [
+      "assets/event/story/3052b4d8ecb7b956e0d858dfaed733fc.bin"
+    ],
+    "cb7a81f204efe9cb2cdadf8a52fcbf3f.bin": [
+      "assets/event/new/cb7a81f204efe9cb2cdadf8a52fcbf3f.bin"
+    ],
+    "f3d76c4b4c817f1dba3e142a8f08b318.bin": [
+      "assets/event/dscene/f3d76c4b4c817f1dba3e142a8f08b318.bin"
+    ],
+    "8244d0ba47b50f99e64ab334a4fc4c88.bin": [
+      "assets/event/hscene_r18/8244d0ba47b50f99e64ab334a4fc4c88.bin"
+    ],
+    "ff703984e77ff957a471687e31e8be25.bin": [
+      "assets/event/story/ff703984e77ff957a471687e31e8be25.bin"
+    ],
+    "0fea1e42fa332f73f475bfdfd3d69750.bin": [
+      "assets/event/story/0fea1e42fa332f73f475bfdfd3d69750.bin"
+    ],
+    "3efb109d4e97ac2e74bcd1efa68dfe2e.bin": [
+      "assets/event/story/3efb109d4e97ac2e74bcd1efa68dfe2e.bin"
+    ],
+    "ddb252f4f5e4acf6a2ab561f5e20cc6e.bin": [
+      "assets/event/story/ddb252f4f5e4acf6a2ab561f5e20cc6e.bin"
+    ],
+    "6cb2e548817f9161754d6c703b8014df.bin": [
+      "assets/event/story/6cb2e548817f9161754d6c703b8014df.bin"
+    ],
+    "e367839d68a4e04001634e5c690af332.bin": [
+      "assets/event/story/e367839d68a4e04001634e5c690af332.bin"
+    ],
+    "a777420a399c5d5b2ed6461998279d7e.bin": [
+      "assets/event/story/a777420a399c5d5b2ed6461998279d7e.bin"
+    ],
+    "a152e6817fc276facce9088e66d67a5e.bin": [
+      "assets/event/new/a152e6817fc276facce9088e66d67a5e.bin"
+    ],
+    "e22a721a3eeb594272a013d0717fa5c0.bin": [
+      "assets/event/dscene/e22a721a3eeb594272a013d0717fa5c0.bin"
+    ],
+    "eec5148f5ad3333c0d8352386bf27335.bin": [
+      "assets/event/hscene_r18/eec5148f5ad3333c0d8352386bf27335.bin"
+    ],
+    "2accee53560aeff28f5df7707cf59f1b.bin": [
+      "assets/event/story/2accee53560aeff28f5df7707cf59f1b.bin"
+    ],
+    "4c5ff0efa6e62a7a72649be6327ea848.bin": [
+      "assets/event/story/4c5ff0efa6e62a7a72649be6327ea848.bin"
+    ],
+    "fb496639aff699f7f46705757d9738d5.bin": [
+      "assets/event/story/fb496639aff699f7f46705757d9738d5.bin"
+    ],
+    "64ec04b2c4724f8c9cafcc12bee89b7d.bin": [
+      "assets/event/story/64ec04b2c4724f8c9cafcc12bee89b7d.bin"
+    ],
+    "d6c857f6a44af30ae4058ac736114dc2.bin": [
+      "assets/event/story/d6c857f6a44af30ae4058ac736114dc2.bin"
+    ],
+    "1860fefffa769aaf23f185ff76e6a62d.bin": [
+      "assets/event/story/1860fefffa769aaf23f185ff76e6a62d.bin"
+    ],
+    "b0e4c41159afffc1190204e802d64467.bin": [
+      "assets/event/story/b0e4c41159afffc1190204e802d64467.bin"
+    ],
+    "ccdf0d03808895b13b709ae0aaf5f570.bin": [
+      "assets/event/new/ccdf0d03808895b13b709ae0aaf5f570.bin"
+    ],
+    "8921eaba1b4b24e1b949d74d9bc7ff99.bin": [
+      "assets/event/dscene/8921eaba1b4b24e1b949d74d9bc7ff99.bin"
+    ],
+    "d40e57083eb96c945ca1dfc61ba77279.bin": [
+      "assets/event/hscene_r18/d40e57083eb96c945ca1dfc61ba77279.bin"
+    ],
+    "71a5f85e966a1df874cb25ccbd0dfc34.bin": [
+      "assets/event/story/71a5f85e966a1df874cb25ccbd0dfc34.bin"
+    ],
+    "aaab4e27280cad27859e6955edeface9.bin": [
+      "assets/event/story/aaab4e27280cad27859e6955edeface9.bin"
+    ],
+    "e0c183a700006e3b6d96ed0880c0eb40.bin": [
+      "assets/event/story/e0c183a700006e3b6d96ed0880c0eb40.bin"
+    ],
+    "0871627dc5fa7ee925dabedfa1710c9a.bin": [
+      "assets/event/story/0871627dc5fa7ee925dabedfa1710c9a.bin"
+    ],
+    "6fe5b184789102b4478181fef440d1b7.bin": [
+      "assets/event/story/6fe5b184789102b4478181fef440d1b7.bin"
+    ],
+    "b1ed4bd19a3b3bc1b59cb6c7df307970.bin": [
+      "assets/event/story/b1ed4bd19a3b3bc1b59cb6c7df307970.bin"
+    ],
+    "f8dbf477617d0587c684588217af0d2c.bin": [
+      "assets/event/story/f8dbf477617d0587c684588217af0d2c.bin"
+    ],
+    "ba0778a0f8abd3dfb3306ccb54beccfb.bin": [
+      "assets/event/new/ba0778a0f8abd3dfb3306ccb54beccfb.bin"
+    ],
+    "56500cc0ed7225b69c879ade63365df8.bin": [
+      "assets/event/new/56500cc0ed7225b69c879ade63365df8.bin"
     ]
   }
 }

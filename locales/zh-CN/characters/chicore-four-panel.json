@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 3,
-      "characterOrSkinIds": [
-        120839001
-      ],
-      "audioResource": "c/120839/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "素敵な贈り物が届いていますよ。日々の行いがいいからこそ、このような喜びを得られるのでしょうね。",
-        "zhCN": "有份很棒的礼物送来了哦。\n一定是您平日里常做善事，\n才会有这样的惊喜吧。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

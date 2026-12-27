@@ -480,6 +480,7 @@ const umeProfiles = catalog.characters.filter(({ baseName }) => baseName === "�
 const kuroyuriProfiles = catalog.characters.filter(({ baseName }) => baseName === "クロユリ");
 const nadeshikoProfiles = catalog.characters.filter(({ baseName }) => baseName === "ナデシコ");
 const katabamiProfiles = catalog.characters.filter(({ baseName }) => baseName === "カタバミ");
+assert.equal(katabamiProfiles.find(p => p.masterCharacterIds.includes(124601001))?.skinNames?.["4コマ劇場"], "4格剧场");
 const shakuyakuProfiles = catalog.characters.filter(({ baseName }) => baseName === "シャクヤク");
 const hopProfiles = catalog.characters.filter(({ baseName }) => baseName === "ホップ");
 const curcumaProfiles = catalog.characters.filter(({ baseName }) => baseName === "クルクマ");
@@ -577,7 +578,7 @@ for (const [profiles, versions, skins, ids, loginLines] of [
   [umeProfiles, 3, 0, 10, 4],
   [kuroyuriProfiles, 3, 1, 11, 4],
   [nadeshikoProfiles, 3, 0, 10, 4],
-  [katabamiProfiles, 3, 0, 11, 4],
+  [katabamiProfiles, 3, 1, 12, 4],
   [shakuyakuProfiles, 3, 0, 9, 4],
   [hopProfiles, 3, 0, 11, 4],
   [curcumaProfiles, 3, 1, 10, 4],
@@ -687,6 +688,95 @@ for (const [name, personId, versions] of [
   ["ホーリー",145,[[116201,116202,416201,416202],[116203,116204,416203,416204]]],
   ["センリョウ",146,[[126501,126502,426501,426502],[126503,126504,426503]]],
   ["ユリ",152,[[122711,122712,422711,422712],[122729,122730,422729]]],
+  ["アングレカム",724,[[112837,112838,412837]]],
+  ["ミセバヤ",738,[[148103,148104,448103,448104]]],
+  ["カベルネ・ソーヴィニヨン",777,[[130057,130058,430057]]],
+  ["ユズ",531,[[113005,113006,413005,413006]]],
+  ["フキ",548,[[110823,110824,410823,410824]]],
+  ["ベッセラ",550,[[122719,122720,422719]]],
+  ["コナギ",566,[[167907,167908,467907]]],
+  ["グミ",595,[[130023,130024,430023,430024]]],
+  ["ローマンカモミール",598,[[123501,123502,423501]]],
+  ["リュウキンカ",608,[[162905,162906,462905]]],
+  ["アイ",619,[[141601,141602,441601]]],
+  ["ミソハギ",622,[[168303,168304,468303,468304]]],
+  ["ヤツシロソウ",628,[[150707,150708,450707,450708]]],
+  ["ブルースター",687,[[145001,145002,445001,445002]]],
+  ["ゲッケイジュ",690,[[150013,150014,450013]]],
+  ["ドラセナ",697,[[160045,160046,460045]]],
+  ["パボニア",710,[[140107,140108,440107]]],
+  ["アエルバ",721,[[112203,112204,412203,412204]]],
+  ["ミスミソウ",314,[[112903,112904,412903]]],
+  ["カンヒザクラ",339,[[131927,131928,431927,431928]]],
+  ["トウカ",351,[[163501,163502,463501,463502]]],
+  ["ウィンターコスモス",356,[[110813,110814,410813,410814]]],
+  ["アヤメ",371,[[160409,160410,460409,460410]]],
+  ["ボタンヅル",407,[[152913,152914,452913,452914]]],
+  ["ノイバラ",425,[[111913,111914,411913,411914]]],
+  ["シルフィウム",447,[[120827,120828,420827,420828]]],
+  ["ウサギギク",449,[[120821,120822,420821]]],
+  ["アナガリス",450,[[130905,130906,430905,430906]]],
+  ["フィソステギア",454,[[151101,151102,451101,451102],[151103,151104,451103]]],
+  ["プラム",465,[[131929,131930,431929]]],
+  ["インクバナ",492,[[168001,168002,468001,468002]]],
+  ["マツバボタン",519,[[148205,148206,448205,448206]]],
+  ["ジューンベリー",596,[[131939,131940,431939]]],
+  ["ディル",601,[[159603,159604,459603,459604]]],
+  ["リンネソウ",605,[[120015,120016,420015,420016]]],
+  ["バニラ",618,[[132807,132808,432807]]],
+  ["ソヨゴ",621,[[116205,116206,416205]]],
+  ["ペリストロフェ",625,[[134901,134902,434901]]],
+  ["エリカ・クリスマスパレード",723,[[114209,114210,414209,414210]]],
+  ["レインリリー",158,[[122003,122004,422003,422004]]],
+  ["カイコウズ",187,[[122401,122402,422401,422402]]],
+  ["イヌタデ",198,[[111601,111602,411601,411602]]],
+  ["バンテイシ",202,[[154703,154704,454703]]],
+  ["クリスマスベゴニア",241,[[119101,119102,419101,419102]]],
+  ["オリーブ",244,[[113301,113302,413301,413302]]],
+  ["ハナイ",264,[[160101,160102,460101,460102]]],
+  ["マロニエ",288,[[139001,139002,439001]]],
+  ["ウツギ",846,[[140201,140202,440201],[140203,140204,440203]]],
+  ["リューココリーネ",83,[[152713,152714,452713,452714]]],
+  ["リリオペ",184,[[142701,142702,442701,442702]]],
+  ["メイゲツカエデ",230,[[135301,135302,435301,435302]]],
+  ["カレンデュラ",298,[[110805,110806,410805,410806]]],
+  ["オミナエシ",309,[[148401,148402,448401]]],
+  ["カゲツ",446,[[110005,110006,410005,410006]]],
+  ["ツワブキ",453,[[160809,160810,460809,460810]]],
+  ["ネペタ",516,[[141115,141116,441115]]],
+  ["アカネ",522,[[144701,144702,444701,444702]]],
+  ["イワレンゲ",539,[[168103,168104,468103]]],
+  ["ミズキ",580,[[153205,153206,453205,453206]]],
+  ["ミヤマヨメナ",791,[[140843,140844,440843,440844],[140849,140850,440849]]],
+  ["オトメツバキ",792,[[141709,141710,441709,441710],[141711,141712,441711]]],
+  ["ヒヨコマメ",795,[[120041,120042,420041],[120063,120064,420063]]],
+  ["サンカヨウ",841,[[146601,146602,446601],[146603,146604,446603]]],
+  ["カノコソウ",714,[[150019,150020,450019,450020],[158403,158404,458403,458404]]],
+  ["スパティフィラム",726,[[163401,163402,463401,463402],[163403,163404,463403]]],
+  ["ウバユリ",751,[[122725,122726,422725],[122727,122728,422727]]],
+  ["ケペラ",752,[[170001,170002,470001],[170011,170012,470011,470012]]],
+  ["マカダミア",759,[[139503,139504,439503],[159503,159504,459503,459504]]],
+  ["ヤコウボク",775,[[125613,125614,425613,425614],[125615,125616,425615,425616]]],
+  ["ヒヤシンス",445,[[166701,166702,466701],[166707,166708,466707]]],
+  ["ブラキカム",462,[[110819,110820,410819,410820],[110835,110836,410835,410836]]],
+  ["イタドリ",547,[[121603,121604,421603],[121605,121606,421605]]],
+  ["チェッカーベリー",597,[[114205,114206,414205,414206],[114211,114212,414211]]],
+  ["クレピス",630,[[130815,130816,430815],[130823,130824,430823]]],
+  ["ビロードアオイ",638,[[120103,120104,420103,420104],[120105,120106,420105]]],
+  ["ジギタリス",648,[[164101,164102,464101],[164105,164106,464105]]],
+  ["ミズアオイ",368,[[167901,167902,467901,467902],[167905,167906,467905]]],
+  ["ワビスケ",372,[[141707,141708,441707],[141713,141714,441713,441714]]],
+  ["トリトニア",382,[[160411,160412,460411],[160413,160414,460413,460414]]],
+  ["ムギ",402,[[163505,163506,463505,463506],[163507,163508,463507,463508]]],
+  ["コーレア",416,[[113003,113004,413003,413004],[113007,113008,413007,413008]]],
+  ["アステリカリス",443,[[160807,160808,460807,460808],[160831,160832,460831,460832]]],
+  ["クレソン",304,[[160301,160302,460301,460302],[160307,160308,460307,460308]]],
+  ["ハゼラン",308,[[148201,148202,448201,448202],[148207,148208,448207,448208]]],
+  ["スズシロ",320,[[110303,110304,410303,410304],[110305,110306,410305,410306]]],
+  ["スズナ",331,[[150305,150306,450305,450306],[150307,150308,450307]]],
+  ["スパラキシス",333,[[160407,160408,460407],[160419,160420,460419]]],
+  ["レオノチス",342,[[111107,111108,411107,411108],[111111,111112,411111]]],
+  ["カガミ",360,[[167301,167302,467301,467302],[167303,167304,467303,467304]]],
   ["エルダーフラワー",277,[[148601,148602,448601,448602],[158601,158602,458601]]],
   ["カカリア",283,[[110811,110812,410811,410812],[110833,110834,410833,410834]]],
   ["ルドベキア",287,[[120811,120812,420811,420812],[120815,120816,420815,420816]]],
@@ -779,13 +869,13 @@ for (const [name, personId, versions] of [
 ]) {
   const profiles = catalog.characters.filter(p => p.baseName === name);
   thirdTierProfiles.push(...profiles);
-  assert.equal(profiles.length, versions.length + (["エルダーフラワー", "ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["カカリア", "フェンネル", "キリンソウ", "ベロニカ", "ユリ", "サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
+  assert.equal(profiles.length, versions.length + (["ミヤマヨメナ", "オトメツバキ", "ムギ", "エルダーフラワー", "ヒノキ", "ホワイトパンジー", "イエローパンジー", "サカキ", "サクランボ", "カヤナ"].includes(name) ? 2 : name === "ポトス" ? 4 : Number(["イオノシジウム", "ウツギ", "リューココリーネ", "ヒヨコマメ", "サンカヨウ", "スパティフィラム", "ウバユリ", "ヤコウボク", "アステリカリス", "カカリア", "フェンネル", "キリンソウ", "ベロニカ", "ユリ", "サザンクロス", "チェリーセージ", "レシュノルティア", "モモ", "キルタンサス", "ハナミズキ", "ヘリコニア", "レッドチューリップ", "イエローチューリップ", "パープルチューリップ", "ホワイトチューリップ", "アマリリス", "シロツメクサ", "キンモクセイ", "カサブランカ", "ヤマユリ", "スズラン", "スミレ", "バラ", "ロイヤルプリンセス", "ノヴァーリス", "アジサイ", "ヒマワリ", "アカバナスイレン", "コットン", "ツバキ", "リコ", "オーニソガラム", "イオノプシジウム", "バジル", "ハス", "ゴデチア", "グロリオサ", "ネコヤナギ", "トウガラシ", "バニーカクタス", "ヒスイカズラ", "レッドジンジャー", "オトメユリ", "イチゴ", "コスモス", "センニチコウ", "ヤマブキ", "ディプラデニア"].includes(name))));
   for (const ids of versions) {
     const profile = profiles.find(p => p.masterCharacterIds.includes(ids[0]));
     assert.deepEqual([...profile.masterCharacterIds], ids);
     assert.ok(Object.keys(profile.bonusStageEntries).length);
     const keys = ["c/" + ids[0] + "/fkg_loginbonus"];
-    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 238, 240, 246, 248, 249, 251, 253, 255, 257, 283, 287, 289, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
+    if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 238, 240, 246, 248, 249, 251, 253, 255, 257, 283, 287, 289, 308, 331, 333, 360, 372, 382, 402, 416, 443, 462, 547, 597, 630, 638, 648, 714, 726, 751, 752, 759, 775, 791, 792, 795, 841, 846, 184, 298, 453, 516, 522, 580, 596, 601, 605, 618, 621, 625, 723, 241, 288, 339, 351, 371, 425, 447, 449, 450, 454, 492, 519, 531, 548, 550, 566, 595, 598, 608, 622, 628, 687, 690, 697, 710, 721, 724, 738, 777, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
     assert.deepEqual(Object.keys(profile.loginBonusVoiceEntries).sort(), keys);
     assert.deepEqual(Object.values(profile.loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
   }
@@ -793,6 +883,10 @@ for (const [name, personId, versions] of [
 // Verified against GetVerSkin: no skin text table and no designated version.
 // Only these skins inherit the wearer's door line. Identical wording alone is insufficient.
 const sharedDoorSkinIds = new Set([
+  112809001, 124601001,
+  140201001, 152713001,
+  140843001, 140849001, 141711001,
+  122725001, 125615001,
   100001001, 100841002, 103501001, 110017001, 110017002, 110017003, 110021002, 110021003, 110307001,
   110401001, 110407001, 110811001, 111103001, 111501000, 111501001, 111503000, 111503001, 111505000, 111505002,
   111701001, 111901001, 111903001, 111905001, 112001001, 112001002, 112601001, 112601002, 112801001,
@@ -811,9 +905,14 @@ const sharedDoorSkinIds = new Set([
   152701001, 152703001, 152705001, 152707001, 152709001, 152711001, 152801001, 153201001, 153405001,
   153405002, 153405003, 153405004, 153601001, 154301003, 154301004, 154301005, 154901001, 155503001,
   155511001, 160015001, 160803002, 160805001, 160805002, 160805003, 160829001, 161117001, 161901001,
-  162401004, 162401005, 162401006, 166709001, 169607001, 180001001,
+  162401004, 162401005, 162401006, 163403001, 163505001, 166709001, 169607001, 180001001,
 ]);
 for (const skin of catalog.characters.filter(p => p.skinNames)) {
+  // A skin-specific garden line does not establish ownership of a login voice.
+  if (!skin.variant.includes("別バージョン")) {
+    assert.equal(skin.loginBonusVoiceRef, undefined, skin.displayName);
+    assert.ok(!skin.loginBonusReview?.some(row => row.association.endsWith("-base-fallback")), skin.displayName);
+  }
   if (skin.masterCharacterIds.every(id => sharedDoorSkinIds.has(id))) {
     assert.equal(skin.bonusStageEntries, undefined, skin.displayName);
   } else {
@@ -821,6 +920,7 @@ for (const skin of catalog.characters.filter(p => p.skinNames)) {
   }
 }
 for (const [ids, base, dress, label] of [
+  [[112809001],112809,"4コマ劇場","4格剧场"],
   [[111903001],111903,"4コマ劇場","4格剧场"],
   [[111905001],111905,"4コマ劇場","4格剧场"],
   [[120203001],120203,"4コマ劇場","4格剧场"],
@@ -881,6 +981,16 @@ for (const [ids, base, dress, label] of [
   [[153405001, 153405002], 153405, "スコップちゃん", "小铲子"],
   [[153405003], 153405, "バニー", "兔女郎"],
   [[153405004], 153405, "スコップ THE ゴールデン", "黄金小铲子"],
+  [[140201001], 140201, "4コマ劇場", "4格剧场"],
+  [[152713001], 152713, "4コマ劇場", "4格剧场"],
+  [[141709000], 141709, "別バージョン", "其他版本"],
+  [[120041000], 120041, "別バージョン", "其他版本"],
+  [[163403001], 163403, "水着　セクシー", "泳装　性感"],
+  [[122725001], 122725, "4コマ劇場", "4格剧场"],
+  [[125615001], 125615, "4コマ劇場", "4格剧场"],
+  [[163505000], 163505, "別バージョン", "其他版本"],
+  [[163505001], 163505, "4コマ劇場", "4格剧场"],
+  [[460807000], 160807, "別バージョン", "其他版本"],
   [[158601000], 158601, "別バージョン", "其他版本"],
   [[158602000], 158601, "別バージョン", "其他版本"],
   [[110811001], 110811, "4コマ劇場", "4格剧场"],
@@ -897,7 +1007,8 @@ for (const [ids, base, dress, label] of [
     const [line] = Object.keys(original.bonusStageEntries);
     assert.equal(skin.bonusStageEntries[line + "。"], original.bonusStageEntries[line]);
   } else if (!sharedDoorSkinIds.has(id)) assert.deepEqual(skin.bonusStageEntries, original.bonusStageEntries);
-  assert.equal(skin.loginBonusReview[0].association, [110101000, 170005000, 144901000, 144902000, 153411000, 158103000, 158601000, 158602000, 121706000, 421705000, 131931000].includes(id) ? "client-resolved-audio" : "assumed-base-fallback");
+  if (!skin.variant.includes("別バージョン")) continue;
+  assert.equal(skin.loginBonusReview[0].association, "client-resolved-audio");
   assert.equal(skin.loginBonusVoiceRef, "c/" + base + "/fkg_loginbonus");
   assert.ok(original.loginBonusVoiceEntries[skin.loginBonusVoiceRef]);
   assert.equal(skin.loginBonusEntries, undefined);
@@ -935,7 +1046,7 @@ assert.equal(new Set(outerKnightProfiles.flatMap(({ masterCharacterIds }) => mas
 assert.equal(outerKnightProfiles.filter(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {}).length === 1).length, 8);
 const nidhoggFourPanel = outerKnightProfiles.find(({ masterCharacterIds }) => masterCharacterIds.includes(180001001));
 assert.equal(nidhoggFourPanel.loginBonusEntries, undefined);
-assert.equal(nidhoggFourPanel.loginBonusReview[0].association, "candidate-base-fallback");
+assert.equal(nidhoggFourPanel.loginBonusReview, undefined);
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["天雷の使徒"], "天雷使徒");
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ほっぺちゃん"], "脸颊酱");
 const worldFlowerNames = new Set(["ブロス", "ウィン", "ベル", "サン", "リリ", "レン", "アマル", "アルカ"]);
@@ -1248,6 +1359,20 @@ for (const file of kooniR18Files) {
     host+"assets/event/story/"+file,host.replace(".net/",".org/")+path,
     host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
 }
+const anemoneR18Files = ["9d79e4ae2293138fb561dfadb314ca5f.bin","946dc1b514e52e7b89e9be49674dd4ed.bin","5ef0e17a73e5ca0581e57bf75c1d7798.bin","25a56fbfff132dce870e55ecab9f3dd3.bin","f0031a24bcdcea5912d1ec1047e9992e.bin","b7fd9da8cb5df0e65a6eeac2216b778c.bin","f3c9c9d24edcbabbb7e8c0fb96a1dfd8.bin","50a5eb016c3ad71c64cd8c9f1a225693.bin","da4b5f17d8c16d3f876bba26c6b20077.bin","858c0ecb746cff664704bd08651a8459.bin","7775620abc424d03cadb9d3cb8841a26.bin","79b8a1e25972881ad27703ba7312516f.bin","05a0f085eb50fae822824008bc693773.bin","c36187d5f98dc0dcb2d0f3d92f0a6fbb.bin","eb69fd7172c551c03876fbba73ce537f.bin","5787f53dfcb08e5a537555dd14f303bd.bin","a092bf43c8759e4a59f1e0f4a12944e6.bin","f5cddb3cc1311f56b7449bbc0fdcbd67.bin","387d19987f89ee01b24fc347fde7a325.bin","920e2e9c4cc0bb7f82983a18ec275a00.bin"];
+assert.equal(anemoneR18Files.length,20);
+for (const file of anemoneR18Files) {
+  const path = "assets/event/hscene_r18/"+file;
+  assert(folders["character story"].includes(file),file);
+  assert.deepEqual(folders["story-meta"].json["story-paths.json"].storyPaths[file],[path],file);
+  for (const suffix of ["","?v=sample"]) {
+    assert.equal(redirected(host+path+suffix)?.action.redirect.extensionPath,
+      "/locales/zh-CN/character%20story/"+file,file);
+  }
+  for (const url of [host+path+".bak",host+path+"1",host+path+"/extra",host+path+"%2Fextra",host+path+";v=sample",
+    host+"assets/event/story/"+file,host.replace(".net/",".org/")+path,
+    host.replace("ynnFQcGDLfaUcGhp","other")+path]) assert(!redirected(url),url);
+}
 const added = "1234567890abcdef1234567890abcdef.bin";
 const sampleFile = firstGetFile(160803);
 const sampleAlias = firstGetFile(160804);
@@ -1546,6 +1671,7 @@ for (const br of ["<br/>", "\n", ""]) {
   assert.equal(ns.api.getItemTranslation(`期間限定！${br}オンシジューム${br}ガルシンスキン${br}パック`), `限时！${br}文心兰${br}少女交响曲皮肤${br}礼包`);
   assert.equal(ns.api.getItemTranslation(`復刻オンシジューム特別スキン${br}パック「ガルシンスキン」`), `复刻文心兰特别皮肤${br}礼包「少女交响曲皮肤」`);
   assert.equal(ns.api.getItemTranslation(`団長補佐任命権パック${br}「シクラメン(黄金の加護)」`), `团长辅佐任命权礼包${br}「仙客来(黄金加护)」`);
+  assert.equal(ns.api.getItemTranslation(`団長補佐任命権パック${br}「フィソステギア(黄金の加護)」`), `团长辅佐任命权礼包${br}「假龙头花(黄金加护)」`);
 }
 assert.equal(ns.api.getItemTranslation("ヒガンバナ団長補佐任命権"),"团长辅佐任命权（彼岸花）");
 assert.equal(ns.api.getItemTranslation("サフラン 私服スキン"), "番红花 便服皮肤");
@@ -1558,7 +1684,7 @@ for (const type of ["A", "S"]) {
 assert.equal(ns.api.getItemTranslation("メコノプシス　すれ違う少女スキン"), "绿绒蒿　擦肩而过的少女皮肤");
 for (const id of [136905001, 136905002]) {
   const skin = meconopsisProfiles.find(p => p.masterCharacterIds.includes(id));
-  assert.equal(skin.loginBonusReview[0].audioResource, "c/136905/fkg_loginbonus");
+  assert.equal(skin.loginBonusReview, undefined);
   assert.equal(skin.loginBonusEntries, undefined);
 }
 assert.equal(ns.api.getItemTranslation("クコ(不死のあやかし)"), "枸杞(不死妖灵)");
@@ -1579,7 +1705,7 @@ assert.equal(ns.api.getItemTranslation("ツツジ　巻き込まれた少女ス�
 assert.equal(ns.api.getItemTranslation("シュウメイギク「ハロウィン　<br/>セクシー」スキンパック"), "秋明菊「万圣节　<br/>性感」皮肤礼包");
 const tsutsujiSkin = tsutsujiProfiles.find(p => p.masterCharacterIds.includes(134203001));
 assert.deepEqual(Array.from(tsutsujiSkin.masterCharacterIds), [134203001, 134203002]);
-assert.equal(tsutsujiSkin.loginBonusReview[0].audioResource, "c/134203/fkg_loginbonus");
+assert.equal(tsutsujiSkin.loginBonusReview, undefined);
 assert.equal(tsutsujiSkin.loginBonusEntries, undefined);
 assert.equal(ns.api.getItemTranslation("ガンライコウ(4コマ劇場)"), "雁来红(4格剧场)");
 assert.equal(ns.api.getItemTranslation("スターグラス(4コマ劇場)"), "星光草(4格剧场)");
@@ -1805,6 +1931,10 @@ assert.equal(ns.api.getItemTranslation("コスモス(4コマ劇場)"), "大波�
 assert.equal(ns.api.getItemTranslation("トウガラシ　4コマ劇場"), "辣椒　4格剧场");
 assert.equal(ns.api.getItemTranslation("バニーカクタス(4コマ劇場)"), "白桃扇仙人掌(4格剧场)");
 assert.equal(ns.api.getItemTranslation("ヒスイカズラ　4コマ劇場スキン"), "翡翠葛　4格剧场皮肤");
+assert.equal(ns.api.getItemTranslation("ウツギ(4コマ劇場)"), "齿叶溲疏(4格剧场)");
+assert.equal(ns.api.getItemTranslation("ウツギ　4コマ劇場スキン"), "齿叶溲疏　4格剧场皮肤");
+assert.equal(ns.api.getItemTranslation("リューココリーネ(4コマ劇場)"), "阳光百合(4格剧场)");
+assert.equal(ns.api.getItemTranslation("リューココリーネ　4コマ劇場スキン"), "阳光百合　4格剧场皮肤");
 assert.equal(ns.api.getItemTranslation("ネコヤナギ　4コマ劇場"), "细柱柳　4格剧场");
 assert.equal(ns.api.getItemTranslation("ポトス「バニー」スキン常設パック"), "绿萝「兔女郎」皮肤常驻礼包");
 assert.equal(ns.api.getItemTranslation("オーニソガラム(4コマ劇場)"), "圣星花(4格剧场)");
@@ -1812,7 +1942,7 @@ assert.equal(ns.api.getItemTranslation("イオノプシジウム(4コマ劇場)"
 assert.equal(ns.api.getItemTranslation("ゴデチア(4コマ劇場)"), "别春花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("グロリオサ　4コマ劇場"), "嘉兰　4格剧场");
 for (const skin of [...viburnumProfiles, ...verbenaProfiles].filter(p => p.skinNames)) {
-  assert.equal(skin.loginBonusReview[0].association, "candidate-base-fallback");
+  assert.equal(skin.loginBonusReview, undefined);
   assert.equal(skin.loginBonusVoiceEntries, undefined);
 }
 const plumeriaAlt = plumeriaProfiles.find(p => p.masterCharacterIds.includes(125007000));
@@ -1829,7 +1959,7 @@ assert.equal(koonitabirakoAlternate.loginBonusReview[0].audioResource, "c/160825
 assert.equal(koonitabirakoAlternate.loginBonusEntries, undefined);
 assert.equal(ns.api.getItemTranslation("イフェイオン(ミリロリ)"), "春星韭(军装洛丽塔)");
 const ipheionChristmasSkin = ipheionProfiles.find(p => p.masterCharacterIds.includes(132015001));
-assert.equal(ipheionChristmasSkin.loginBonusReview[0].audioResource, "c/132015/fkg_loginbonus");
+assert.equal(ipheionChristmasSkin.loginBonusReview, undefined);
 assert.equal(ipheionChristmasSkin.loginBonusEntries, undefined);
 assert.ok(ipheionChristmasSkin.entries["パテシア・オブ・ホーリス"]);
 assert.ok(ipheionProfiles.find(p => p.masterCharacterIds.includes(132015)).entries["高速回転ラディアカット"]);
@@ -2939,12 +3069,22 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
     assert.equal(renderLogin(skinId, `assets/voice/f/${number}/fkg_${number}_loginbonus_forever.mp3`, true), resources.get(key));
   }
   assert.equal(renderLogin(144427, "", false, variant, 144405001), resources.get("c/144427/fkg_loginbonus"));
-  for (const base of [150029,145101,103501,142001,144405,112901]) {
-    const id = base * 1000 + 1;
-    const skin = loginProfiles.find(p => p.masterCharacterIds.includes(id));
-    assert.equal(skin.loginBonusVoiceRef, `c/${base}/fkg_loginbonus`);
-    assert.equal(skin.loginBonusReview[0].association, "assumed-base-fallback");
+  for (const skin of loginProfiles.filter(p => p.skinNames && !p.variant.includes("別バージョン") && !p.loginBonusVoiceEntries)) {
+    if (skin.baseName === "団長補佐ナズナ") continue;
+    assert.equal(skin.loginBonusReview, undefined);
     assert.equal(skin.loginBonusEntries, undefined);
+    const wearers = loginProfiles.filter(p => !p.skinNames && p.baseName === skin.baseName);
+    assert.ok(wearers.length, skin.displayName);
+    for (const id of skin.masterCharacterIds) {
+      assert.equal(renderLogin(id), variant);
+      assert.equal(renderLogin(id, "fkg_loginbonus.mp3", true), variant);
+      for (const wearer of wearers) {
+        const line = Object.entries(wearer.loginBonusVoiceEntries ?? {}).find(([k]) => k.startsWith("c/"))?.[1] ?? variant;
+        for (const voice of wearer.masterCharacterIds) {
+          assert.equal(renderLogin(voice, "", false, variant, id), line, wearer.displayName + " / " + id);
+        }
+      }
+    }
   }
   assert.equal(renderLogin(144427, "", false, variant, 999999999), resources.get("c/144427/fkg_loginbonus"));
   assert.equal(renderLogin(999999999), variant);
@@ -3054,12 +3194,13 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(renderLogin(142205001), variant);
   assert.equal(renderLogin(120029000), resources.get("c/120029/fkg_loginbonus"));
   for (const id of [120029001, 120047001, 120047002, 120047003, 112805001, 130301001, 153601001, 169607001, 120839001, 120851001, 130501001, 152703001, 121203001, 110407001, 111505000, 111505002, 142501001, 150601001, 111901001, 112803001, 152001001, 152801001, 113501001, 110401001, 141001001]) assert.equal(renderLogin(id), variant);
+  assert.equal(renderLogin(146603001), resources.get("c/146603001/fkg_loginbonus"));
+  assert.notEqual(renderLogin(146603001), renderLogin(146603));
   assert.equal(renderLogin(165601001), resources.get("c/165601001/fkg_loginbonus"));
   loginPrefs.loginBonusCharacter = false;
   const reviewedIds = new Set();
   const audioClips = new Set();
   let active = 0;
-  let pending = 0;
   const newYearLoginIds = [143507, 143509, 125013, 170017, 142019, 126407];
   for (const [index, profile] of newYearProfiles.entries()) {
     const key = "c/" + newYearLoginIds[index] + "/fkg_loginbonus";
@@ -3077,6 +3218,7 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(renderLogin(143509, "142019", true), variant);
   loginPrefs.loginBonusCharacter = false;
   for (const { baseName, masterCharacterIds, loginBonusReview, loginBonusEntries, loginBonusVoiceRef } of worldFlowerProfiles) {
+    if (masterCharacterIds.every(id => sharedDoorSkinIds.has(id))) continue;
     assert.ok(loginBonusReview?.length);
     for (const row of loginBonusReview) {
       audioClips.add((row.batch ?? "world-flower") + ":" + row.clip);
@@ -3098,13 +3240,12 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
         assert.equal(translate(repunctuated),row.candidate ? repunctuated : expected);
         const different = source + "別の台詞です。";
         assert.equal(translate(different),different);
-        if (row.candidate) pending++; else active++;
+        active++;
       }
     }
   }
   assert.equal(audioClips.size,24);
   assert.equal(active,38);
-  assert.equal(pending,7);
 }
 const sharedAbilities = parse(catalogRoot+"skills/ability-shared.json").sharedAbilities;
 const originalJuzudama = parse(catalogRoot+"characters/juzudama.json");
@@ -4335,6 +4476,14 @@ assert.equal(ns.api.transform("全隊退却で、討伐をあきらめてダン�
   checkDoor(132901, 132901001, 132901001); // Anemone's maid skin has its own line
   checkDoor(144427, 999999999, 144427);
   checkDoor(144427, 144427, 144427);
+  checkDoor(146601, 146603001, 146603001);
+  checkDoor(120063, 120041000, 120041000);
+  checkDoor(141711, 141709000, 141709000);
+  checkDoor(163401, 163403001, 163401);
+  checkDoor(122727, 122725001, 122727);
+  checkDoor(125613, 125615001, 125613);
+  checkDoor(163507, 163505000, 163505000);
+  checkDoor(160831, 460807000, 460807000);
   checkDoor(169609, 169601001, 169601001);
   checkDoor(148601, 158601000, 158601000);
   checkDoor(148601, 158602000, 158602000);
@@ -4579,7 +4728,7 @@ for (const [source, expected] of [
 // Check the separate exchange description for each localized appointment item.
 for (const [id, name] of [
   [3428,"ほっぺちゃん"], [3429,"アルカ"], [4004,"アネモネ"], [4020,"ジュズダマ(パラレルメサイア)"],
-  [4079,"オシロイバナ"], [4080,"ヒガンバナ"], [4082,"サンカクサボテン"],
+  [4038,"フィソステギア(黄金の加護)"], [4079,"オシロイバナ"], [4080,"ヒガンバナ"], [4082,"サンカクサボテン"],
   [4113,"パディントン"], [4135,"シギラリア(水着)"], [4145,"ハシリドコロ(愛のギフト)"],
 ]) {
   const label = ns.api.getItemTranslation(name + "団長補佐任命権");
@@ -4710,6 +4859,18 @@ for (const [id, name] of [
 }
 // Phase 4.2: Pack 710475 (4koma skin pack #46) and Nazuna Day packs (710476-710479) + 2027/1/5 stone bonus descriptions.
 assert.ok(catalog.ui.skinShop.packIds.includes(710475));
+assert.ok(catalog.ui.skinShop.packIds.includes(710297));
+assert.ok(catalog.ui.skinShop.packIds.includes(710327));
+assert.ok(catalog.ui.skinShop.packIds.includes(710345));
+for (const br of ["<br/>", "\n", ""]) {
+  assert.equal(ns.api.getItemTranslation("ミヤマヨメナ「水着　" + br + "セクシー」スキンパック"), "深山紫菀「泳装　" + br + "性感」皮肤礼包");
+  assert.equal(ns.api.getItemTranslation("復刻ミヤマヨメナ「水着　" + br + "セクシー」スキンパック"), "复刻深山紫菀「泳装　" + br + "性感」皮肤礼包");
+  assert.equal(ns.api.getItemTranslation("オトメツバキ「ハロウィン　" + br + "セクシー」スキンパック"), "乙女山茶「万圣节　" + br + "性感」皮肤礼包");
+}
+for (const [id, ja, zh] of [[710296, "", ""], [710344, "復刻", "复刻"]]) {
+  assert.ok(catalog.ui.skinShop.packIds.includes(id));
+  for (const br of ["<br/>", "\n", ""]) assert.equal(ns.api.getItemTranslation(ja + "スパティフィラム「水着　" + br + "セクシー」スキンパック"), zh + "白鹤芋「泳装　" + br + "性感」皮肤礼包");
+}
 for (const [source, expected] of [
   [" 4コマ劇場スキンパック<br/>第46弾", " 4格剧场皮肤礼包<br/>第46弹"],
   [" 4コマ劇場スキンパック\n第46弾", " 4格剧场皮肤礼包\n第46弹"],
@@ -5719,6 +5880,8 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     ["敵単体に4.3倍のダメージを与える。※このスキルは敵の防御力を無視する", "对敌方单体造成4.3倍伤害。 ※此技能无视敌方防御力"],
     ["敵全体に2.8倍のダメージを与える ※このスキルは敵の回避を無効化する", "对敌方全体造成2.8倍伤害 ※此技能使敌方回避无效化"],
     ["敵単体に4.2倍のダメージを与え、味方の体力を少量回復する（PTの総HPの25%分まで回復可能）", "对敌方单体造成4.2倍伤害，并为己方少量回复HP（最多回复队伍总HP的25%）"],
+    ["敵単体に5.4倍のダメージを与える　※変身中は『ラディエイトソーラ・ボルト』となり、敵に3回2.4倍のダメージを与える","对敌方单体造成5.4倍伤害\n※变身期间变为『耀阳·光矢』，对敌人造成3次2.4倍伤害"],
+    ["敵単体に5.6倍のダメージを与える　※変身中は『ラディエイトソーラ・ボルト』となり、敵に3回2.6倍のダメージを与える","对敌方单体造成5.6倍伤害\n※变身期间变为『耀阳·光矢』，对敌人造成3次2.6倍伤害"],
     ["敵全体に2.8倍のダメージを与える　※変身中は『アステル・オブ・アイテル』となり、敵全体に3.4倍のダメージを与える", "对敌方全体造成2.8倍伤害\n※变身期间变为『以太之星』，对敌方全体造成3.4倍伤害"],
   ]) {
     assert.equal(ns.api.translateBattleSkillDescription(jp), expected);
@@ -6411,7 +6574,11 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   );
 
   // Closing P1/P2 fixes: normalized keyword index (space-containing keywords) + per-line native <idN> isolation.
-  assert.equal(cat.character.normalizedKeywords.size, 214);
+  assert.equal(cat.character.normalizedKeywords.size, 218);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("清淑の陽装")), ["清淑阳装"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("スカラベの益虫")), ["益虫圣甲虫"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("ソリス・インフィニタス")), ["无尽烈日"]);
+  assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("リンクスキル:炎幻術・茶花炎流弾")), ["联携技能:炎幻术·茶花炎流弹"]);
   assert.equal([...cat.character.normalizedKeywords.values()].filter((v) => v === undefined).length, 0);
   assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("太陽の七賢人　ネムノキ")), ["太阳七贤人　合欢"]);
   assert.deepEqual(Array.from(ns.api.resolveKeywordAliases("太陽の七賢人ネムノキ")), ["太阳七贤人　合欢"]);

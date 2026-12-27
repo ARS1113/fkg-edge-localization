@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        131917001
-      ],
-      "audioResource": "c/131917/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "これ、よかったら、もらってください！団長さんのために、選んだんです。",
-        "zhCN": "这个，您要是不嫌弃，就请收下吧！\n是我特意为团长挑的。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

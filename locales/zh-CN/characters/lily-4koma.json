@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusVoiceRef": "c/122711/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "clip": 13,
-      "characterOrSkinIds": [
-        122711001
-      ],
-      "audioResource": "c/122711/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "ダーリンも頑張ってるみたいね。そんなダーリンに、私からプレゼントよ！",
-        "zhCN": "亲爱的，你好像也很努力嘛。\n这么努力的你，当然有我送的礼物啦！"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

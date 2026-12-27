@@ -1,0 +1,550 @@
+{
+  "characterVersion": "银叶菊(圣诞节)",
+  "voices": {
+    "c/150815/fkg_holychristmas003": {
+      "ja": "団長様クリスマスのお仕事お疲れ様。暖かい飲み物を用意しておいたので温まって欲しいのじゃ。眠くなったら遠慮なく横になって良いぞ。あとはわっちがなんとかしておくからの。",
+      "zhCN": "团长大人，圣诞节的工作辛苦了。咱备好了热饮，您暖暖身子吧。要是困了，尽管躺下歇着便是，剩下的事咱会想办法料理好的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_holychristmas003.mp3"
+    },
+    "c/150815/fkg_holychristmas001": {
+      "ja": "年の終わりは忙しかろう。そんな貴方様へのプレゼントはわっちじゃ。小さいから部屋まで持って行けやすいじゃろ。",
+      "zhCN": "年底定是忙得很吧。送给这样的您的礼物，就是咱哦。咱身形小巧，带回房间也方便吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_holychristmas001.mp3"
+    },
+    "c/150815/fkg_holychristmas002": {
+      "ja": "クリスマス用に新たなお菓子を作りたいと考えているのじゃがなかなか良いアイデアが思いつかないのじゃ。やっぱりケーキが良いのかの。あ、貴方様はどう思うかの。",
+      "zhCN": "咱想着为圣诞节做点新点心，可一时怎么也想不出好主意呢。果然还是做蛋糕比较合适吗？啊，您觉得如何呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_holychristmas002.mp3"
+    },
+    "c/150815/fkg_gachaget": {
+      "ja": "シロタエギクじゃ。……団長様、少し見つめすぎじゃよ？くすくす、冗談じゃ。喜んでくれたのなら、嬉しいの。少しでもそなた様の支えになれるよう務めるから、今後ともよろしくお願いするのじゃ",
+      "zhCN": "咱是银叶菊。……团长大人，您盯得有些太久了哦？呵呵，玩笑罢了。您若是欢喜，咱也很高兴呢。咱会竭力成为您的助力，哪怕微薄也定当尽心，今后也请多多关照了哦",
+      "source": "初入手剧情（new_150815）复用"
+    },
+    "c/150815/fkg_battlestart001": {
+      "ja": "皆気をつけて挑むのじゃ。",
+      "zhCN": "大家务必小心应对哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_battlestart001.mp3"
+    },
+    "c/150815/fkg_generalvoice001": {
+      "ja": "有難きことじゃな。",
+      "zhCN": "真是让人感激呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_generalvoice001.mp3"
+    },
+    "c/150815/fkg_battlestart002": {
+      "ja": "わっちにお任せあれなのじゃ。",
+      "zhCN": "就放心交给咱吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_battlestart002.mp3"
+    },
+    "c/150815/fkg_normalattack001": {
+      "ja": "行くのじゃ。",
+      "zhCN": "咱上了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_normalattack001.mp3"
+    },
+    "c/150815/fkg_normalattack002": {
+      "ja": "これでどうじゃ。",
+      "zhCN": "这招如何？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_normalattack002.mp3"
+    },
+    "c/150815/fkg_generalvoice003": {
+      "ja": "はあ。なんということじゃ。",
+      "zhCN": "唉，怎么会这样啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_generalvoice003.mp3"
+    },
+    "c/150815/fkg_skillattack001": {
+      "ja": "さあ終わりじゃよ。",
+      "zhCN": "好了，该结束了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_skillattack001.mp3"
+    },
+    "c/150815/fkg_skillattack002": {
+      "ja": "覚悟するのじゃ。",
+      "zhCN": "做好觉悟吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_skillattack002.mp3"
+    },
+    "c/150815/fkg_skillattack003": {
+      "ja": "少々派手に行かせてもらうのじゃ。",
+      "zhCN": "这回就让咱稍微华丽一点吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_skillattack003.mp3"
+    },
+    "c/150815/fkg_skillattack004": {
+      "ja": "避けられんじゃろ。",
+      "zhCN": "想必躲不开吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_skillattack004.mp3"
+    },
+    "c/150815/fkg_generalvoice002": {
+      "ja": "ほほう。それは見過ごせないの。",
+      "zhCN": "哦呀，那可不能视而不见呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_generalvoice002.mp3"
+    },
+    "c/150815/fkg_damage001": {
+      "ja": "さすがじゃの。",
+      "zhCN": "真是厉害呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_damage001.mp3"
+    },
+    "c/150815/fkg_damagetrap001": {
+      "ja": "まだ行けるのじゃ。",
+      "zhCN": "还能继续呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_damagetrap001.mp3"
+    },
+    "c/150815/fkg_criticaldamage001": {
+      "ja": "まだ倒れんよ。",
+      "zhCN": "咱还不会倒下哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_criticaldamage001.mp3"
+    },
+    "c/150815/fkg_dead001": {
+      "ja": "少し休ませてもらうのじゃ。",
+      "zhCN": "就让咱稍微歇息一会儿吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_dead001.mp3"
+    },
+    "c/150815/fkg_generalvoice004": {
+      "ja": "貴方様を日々支えられて幸せじゃ。",
+      "zhCN": "能日日支持着您，咱真幸福。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_generalvoice004.mp3"
+    },
+    "c/150815/fkg_victory001": {
+      "ja": "皆無事かの。",
+      "zhCN": "大家可都平安？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_victory001.mp3"
+    },
+    "c/150815/fkg_narrowvictory001": {
+      "ja": "生き残ることが一番の勝利なのじゃ。",
+      "zhCN": "能活下来，便是最好的胜利了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_narrowvictory001.mp3"
+    },
+    "c/150815/fkg_bootmypagetalk001": {
+      "ja": "待っておったのじゃ。書類仕事などはわっちが済ませたから安心せえ。",
+      "zhCN": "咱一直在等您呢。文书之类的工作咱都已经办妥了，您放心吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_bootmypagetalk001.mp3"
+    },
+    "c/150815/fkg_easyvictory001": {
+      "ja": "わっちらは良い子じゃからな。",
+      "zhCN": "毕竟咱们都是好孩子呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_easyvictory001.mp3"
+    },
+    "c/150815/fkg_existence001": {
+      "ja": "ふむ。まだ足りぬかの。",
+      "zhCN": "嗯，还不够吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_existence001.mp3"
+    },
+    "c/150815/fkg_existence002": {
+      "ja": "案外しぶといの。",
+      "zhCN": "意外地难缠呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_existence002.mp3"
+    },
+    "c/150815/fkg_bootmypagetalk002": {
+      "ja": "おお、今ちょうどケーキが焼けたのじゃ。時間があったら食べてくれるかの。",
+      "zhCN": "哦，蛋糕正好刚烤好呢。您要是有空，能尝尝看吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_bootmypagetalk002.mp3"
+    },
+    "c/150815/fkg_defeat001": {
+      "ja": "幸せに眠るが良いのじゃ。",
+      "zhCN": "就幸福地沉睡吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_defeat001.mp3"
+    },
+    "c/150815/fkg_defeat002": {
+      "ja": "仕留めたぞ。",
+      "zhCN": "解决掉了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_defeat002.mp3"
+    },
+    "c/150815/fkg_bootmypagetalk003": {
+      "ja": "おかえり、団長様。プレゼントはあるかの。そなた様がおらんの間、わっちはちゃんと留守番しておったのじゃ。ご褒美があってしかるべきと思うのじゃが。冗談じゃよ。",
+      "zhCN": "欢迎回来，团长大人。可有带礼物回来呀？您不在的时候，咱可是一直乖乖看着家呢。咱觉得理应有点奖励才对呢。玩笑罢了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_bootmypagetalk003.mp3"
+    },
+    "c/150815/fkg_finddoor001": {
+      "ja": "くすくす、これはプレゼントかの？わっちらはよい子じゃから、悪い子は倒しにいかねばのう",
+      "zhCN": "呵呵，这是礼物吗？咱们都是好孩子，得去打倒坏孩子才行呀",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/150815/fkg_findout001": {
+      "ja": "よう頑張った。後は任せるのじゃ。",
+      "zhCN": "做得好，剩下的就交给咱吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_findout001.mp3"
+    },
+    "c/150815/fkg_enjoyment001": {
+      "ja": "そろそろ新しいお菓子作りを考えていての。新しいケーキ作りにも挑戦したいし、カステラ作りも面白そうじゃが。団長様は何か食べたいものはあるかの。",
+      "zhCN": "咱正想着该试试做些新点心呢。既想挑战新的蛋糕，做长崎蛋糕听起来也挺有趣的。团长大人有什么想吃的吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment001.mp3"
+    },
+    "c/150815/fkg_ptselect001": {
+      "ja": "皆のため、団長様のため参るのじゃ。",
+      "zhCN": "为了大家，也为了团长大人，咱这就出发。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_ptselect001.mp3"
+    },
+    "c/150815/fkg_ptselect002": {
+      "ja": "さあ、悪い子たちを倒しに行くかの。",
+      "zhCN": "好啦，咱们去打倒那些坏孩子吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_ptselect002.mp3"
+    },
+    "c/150815/fkg_equipchange001": {
+      "ja": "この装備でもっと皆を支えられるかの。",
+      "zhCN": "换上这身装备，能给大家帮上更多忙吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_equipchange001.mp3"
+    },
+    "c/150815/fkg_enjoyment002": {
+      "ja": "ケーキやパンを作っていたり、新作レシピを考えている時よく団長様のことが思い浮かぶのじゃ。そなた様の幸せな顔が見たいと思うと美味しく作れる気がするのじゃよ。",
+      "zhCN": "做蛋糕、烤面包或是琢磨新食谱的时候，咱常常会想起团长大人呢。只要一想着想看您露出幸福的表情，就觉得自己能做得更美味哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment002.mp3"
+    },
+    "c/150815/fkg_charalevelup001": {
+      "ja": "よくやってくれたのじゃ。よしよし。後でパンケーキを焼いてあげるからの。",
+      "zhCN": "干得真不错呀。乖，乖。回头咱给您煎松饼吃哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_charalevelup001.mp3"
+    },
+    "c/150815/fkg_evolut001": {
+      "ja": "ふむ。わっちにはあっちときらびやかかの。んじゃがそなた様のためと思えば悪うないのじゃ。どうじゃ。似合うておるか。",
+      "zhCN": "嗯，这对咱来说是不是太华丽了些呀？不过一想到是为了您，倒也不坏呢。如何，还适合咱吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_evolut001.mp3"
+    },
+    "c/150815/fkg_flowering001": {
+      "ja": "わっちはそなた様を支えたいのに。いつも支えられてばかりじゃな。いつもありがとう。これはそのお礼なのじゃ。受け取っておくれ。",
+      "zhCN": "明明是咱想支持您的，结果反倒一直受您照拂呢。一直以来真是谢谢您。这是咱的谢礼，请收下吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_flowering001.mp3"
+    },
+    "c/150815/fkg_freegachaplay": {
+      "ja": "新しい仲間と出会うのはいつになっても面白いの。",
+      "zhCN": "无论什么时候，结识新伙伴都是件趣事呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_freegachaplay.mp3"
+    },
+    "c/150815/fkg_mypagetalk001": {
+      "ja": "何か困っていることはあるかの。そなた様を支えるのがわっちの務め。わっちに何でもお任せあれなのじゃ。",
+      "zhCN": "可有什么烦心事？支持您正是咱的本分，什么事都尽管交给咱吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk001.mp3"
+    },
+    "c/150815/fkg_enjoyment003": {
+      "ja": "団長様。ほれ、こっちに来るのじゃ。新作パンができたのじゃよ。ん、これかがんでくれぬとあんができぬじゃろ。",
+      "zhCN": "团长大人，来，快到这边来。咱做好新面包了哦。嗯？您不弯下腰的话，咱怎么喂您「啊——」呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment003.mp3"
+    },
+    "c/150815/fkg_mypagetalk002": {
+      "ja": "ふわふわのケーキを切る時は刃物じゃなくて糸を使うと形を崩さず綺麗に切れるのじゃ。わっちもよく使っている技なのじゃよ。",
+      "zhCN": "切松软的蛋糕时，不用刀而改用线，就能不破坏形状、切得漂漂亮亮哦。这可是咱常用的小窍门呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk002.mp3"
+    },
+    "c/150815/fkg_staminamax": {
+      "ja": "皆気力体力共に充実しておるようじゃの。任務に出るなら今なのじゃ。",
+      "zhCN": "大家看起来都精力充沛呢。要出任务的话，现在正是时候。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_staminamax.mp3"
+    },
+    "c/150815/fkg_mypagetalk003": {
+      "ja": "最近お好み焼きと呼ばれる食べ物のレシピを知ったのじゃ。ん、近々作ってみようと思う故団長様に食べてほしいのじゃ。大丈夫じゃ。先に味見はしておくでの。",
+      "zhCN": "咱最近学会了一种叫御好烧的料理的做法。嗯，打算近期试着做做看，到时候想请团长大人尝尝呢。放心吧，咱会先自己尝过味道的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk003.mp3"
+    },
+    "c/150815/fkg_mypageignore": {
+      "ja": "団長様忙しいんじゃの。できる限りのことはわっちがこなしておくからそなた様は自分のやるべきことに集中してほしいのじゃ。その後ちょっとでもお話ができればわっちは幸せなのじゃ。",
+      "zhCN": "团长大人很忙呢。力所能及的事咱都会先帮您处理好，您尽管专心去做自己该做的事吧。忙完之后，哪怕能稍微聊上一会儿，咱就很幸福了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypageignore.mp3"
+    },
+    "c/150815/fkg_present001": {
+      "ja": "本当はわっちがプレゼントしたいところなのじゃが。ありがたく受け取っておくかの。",
+      "zhCN": "其实本该是咱送您礼物的……那咱就心怀感激地收下了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_present001.mp3"
+    },
+    "c/150815/fkg_present002": {
+      "ja": "こんな素敵なものをいただき本当に嬉しいのじゃよ。わっちの好きなものを知っておるとは。やっぱり団長様は素敵なお方じゃな。そなた様の心がこもったプレゼント大切にするのじゃ。",
+      "zhCN": "收到这么棒的东西，咱真是开心呢。您竟连咱喜欢什么都知道呀，团长大人果然是位了不起的人呢。这份饱含您心意的礼物，咱会好好珍藏的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_present002.mp3"
+    },
+    "c/150815/fkg_stagestart001": {
+      "ja": "わっちの出番じゃな。目立ちたくはないが団長様のためなのじゃ。",
+      "zhCN": "轮到咱上场了呢。虽说咱不想太出风头，但这是为了团长大人呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_stagestart001.mp3"
+    },
+    "c/150815/fkg_stagestart002": {
+      "ja": "さてそろそろ参ろうかの。",
+      "zhCN": "好了，咱们也该动身了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_stagestart002.mp3"
+    },
+    "c/150815/fkg_title001": {
+      "ja": "フラワーナイトがある。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_title001.mp3"
+    },
+    "c/150815/fkg_loginbonus": {
+      "ja": "本日届いたプレゼント、わっちが受け取っておいたのじゃ。ちゃーんとしまっておくからの。",
+      "zhCN": "今儿送来的礼物，咱替您收下啦。\n咱会好好收起来的。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/150815/fkg_mypagetalk004": {
+      "ja": "ふむ。カレーパンというのもこれはこれで奥深いの。パンもカレーも単独で食べたり他のものと合わせるのとは違う按配が求められるのじゃ。わっちは辛口が食えんのでそなた様味見を手伝っておくれ。",
+      "zhCN": "嗯，咖喱面包这东西倒也颇有学问呢。不管是面包还是咖喱，都得讲究跟单吃或配别的食材时不一样的配比和分寸呢。咱吃不了辣的，您就帮咱尝尝味道吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk004.mp3"
+    },
+    "c/150815/fkg_mypagetalk005": {
+      "ja": "そなた様と共に行動するようになってから剣の技だけでなく料理やらツッコミやらで駆り出されることが増えている気がするの。そなた様はつくづく不思議な騎士団長様じゃな。",
+      "zhCN": "自从跟您一同行动以来，咱觉得不只是剑术，就连做饭、吐槽这类差事也越来越多地找上咱了呢。您真是个奇妙的骑士团长大人呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk005.mp3"
+    },
+    "c/150815/fkg_mypagetalk006": {
+      "ja": "フラワーナイトには魔力が高すぎて苦労をしておるものも多い。わっちのように成長が止まるものあふれた魔力が異業となるものその出方は様々じゃが皆悲しい思いをしておるのは一緒じゃ。どうにか力になってやりたいものじゃな。",
+      "zhCN": "花骑士之中，有不少人因魔力过于强大而吃尽苦头。有的像咱一样生长停滞，有的溢出的魔力化作异形，表现虽各不相同，可大家因此伤怀的心情却是一样的。咱真想设法帮帮她们呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_mypagetalk006.mp3"
+    },
+    "c/150815/fkg_enjoyment004": {
+      "ja": "わっちはな周囲のものを支え引き立てて行きたい。それが他よりも長く生きたものの責任じゃとそう思っておるのじゃよ。もちろん一番支えたいのはそなた様じゃからな。",
+      "zhCN": "咱啊，一直想支持并衬托身边的人。咱觉得，这就是比旁人活得更久的人应尽的责任哦。当然，咱最想支持的还是您呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment004.mp3"
+    },
+    "c/150815/fkg_enjoyment005": {
+      "ja": "そなた様とは互いに支え合い教え合う間柄じゃの。なんとも不思議な関係じゃな。ん?それがめおとというもの?良いのかの、そんなことを言って。わっちは本気にするぞ。責任を取ってもらわないとじゃの。",
+      "zhCN": "咱和您算是彼此扶持、互相指教的关系呢。真是种奇妙的缘分呀。嗯？您说这就是夫妻？说这种话真的好吗？咱可是会当真的哦。到时候可得请您负起责任呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment005.mp3"
+    },
+    "c/150815/fkg_enjoyment006": {
+      "ja": "ずいぶんと粋ずいぶんと戦った。後はもう若いものを支えていければ良いと思っていたが今更と違いもなく意欲が出てきてしまった。わっちはなそなた様のそばにいや隣に少しでも長く立っていたいのじゃ。",
+      "zhCN": "咱活了许久，也战斗了许久。原以为往后只要能扶持年轻一辈便好，可事到如今，竟一把年纪了又生出干劲来。咱啊，想在您身边……不，是站在您的身旁，哪怕能多留一刻也好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_enjoyment006.mp3"
+    },
+    "c/150815/fkg_present003": {
+      "ja": "この格好でプレゼントをもらうのはおかしくないかの。何。子供だと思えば不思議ではないじゃとお。え、年よりはからかうでないのじゃい。",
+      "zhCN": "穿成这副模样收礼物，会不会有些奇怪呀？什么？当成小孩子看就不奇怪了？喂，不许拿老人家打趣啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_present003.mp3"
+    },
+    "c/150815/fkg_present004": {
+      "ja": "綺麗なものじゃな。この年になってもときめいてしまうの。言っておくが石が好きだからではなくえ、貴方様のプレゼントだからじゃとお。",
+      "zhCN": "真是件漂亮的东西呀。都这把年纪了，竟然还是会心动呢。先说好，可不是因为咱喜欢宝石……而是因为这是您送的礼物哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_present004.mp3"
+    },
+    "c/150815/fkg_newyear001": {
+      "ja": "おお、ちょうどいいところに今豆の料理を作ってきての。豆という言葉にはそもそも健康丈夫という意味もあるのじゃあ。今年も団長様には健康に過ごしてほしいからの。ほれ。",
+      "zhCN": "哦，您来得正好。咱刚做了豆子料理呢。「豆」这个词本来就有健康、结实的意思哦。因为咱希望团长大人今年也能健健康康的呀。喏。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_newyear001.mp3"
+    },
+    "c/150815/fkg_newyear002": {
+      "ja": "新年明けましておめでとうじゃの。貴方様から見て昨年のわっちは良い子にしてたかの。それなら何かくれると嬉しいの。冗談じゃよ。",
+      "zhCN": "新年快乐哦。在您看来，咱去年可算是个好孩子呀？若是如此，能赏点什么就更好啦。玩笑罢了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_newyear002.mp3"
+    },
+    "c/150815/fkg_valentine001": {
+      "ja": "団長様チョコケーキはいかがかの。疲労回復の効果のあるチョコを使って作ったのじゃあ。肌にも良いらしいのじゃがそれは貴方様には関係ないかの。",
+      "zhCN": "团长大人，来块巧克力蛋糕如何呀？咱是用能缓解疲劳的巧克力做的哦。听说对皮肤也好，不过这对您倒没什么干系吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_valentine001.mp3"
+    },
+    "c/150815/fkg_valentine002": {
+      "ja": "思いを込めてチョコレートを送る良い習慣じゃの。心を込めて作ったケーキやパンはやっぱり美味しいからの。わっちはもちろんいつも貴方様のことを思って作っておるぞ。",
+      "zhCN": "饱含心意赠送巧克力，真是好习俗呢。用心做出来的蛋糕和面包，果然格外美味嘛。咱自然也是时刻想着您做的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_valentine002.mp3"
+    },
+    "c/150815/fkg_whiteday001": {
+      "ja": "何。この間の礼をくれるのか。おお、なんと可愛らしいケーキ。とっても嬉しいの。普段は貴方様に食べさせるために作るからの。ありがたく頂くのじゃあ。",
+      "zhCN": "什么？这是前几天的回礼吗？哦呀，多可爱的蛋糕呀，咱真是太开心了。平日里咱都是做给您吃的呢，那就心怀感激地收下享用吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_whiteday001.mp3"
+    },
+    "c/150815/fkg_whiteday002": {
+      "ja": "気持ちを込めたプレゼントに気持ちの込めた礼を返す。とっても良き習慣じゃの。皆の気持ちが改めて形になって見えるということは素敵なことじゃな。",
+      "zhCN": "收到饱含心意的礼物，再回以同样用心的谢礼，真是顶好的习俗呢。大家的心意能再次化作看得见的形状，真是件美好的事呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_whiteday002.mp3"
+    },
+    "c/150815/fkg_spring001": {
+      "ja": "ピクニックに持って行けるようにパンを用意しておいたぞ。何かを挟んで食べるもよしそのまま食べるもよしなのじゃあ。皆で食べられるくらいたくさんあるからたんとお食べ。",
+      "zhCN": "咱提前备好了野餐能带上的面包哦。夹点什么吃也行，直接吃也行。够大家一块儿分着吃呢，尽管多吃些吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_spring001.mp3"
+    },
+    "c/150815/fkg_spring002": {
+      "ja": "温かくなってくるとお昼寝したくなることはないかの。眠くなったらわっちが添い寝してあげるのじゃあ。大丈夫じゃあ。仕事は後で一緒に手伝ってあげるからの。",
+      "zhCN": "天一暖和起来，您会不会想睡个午觉呢？要是困了，咱来陪您一同躺会儿吧。没事的，工作等醒了咱再陪您一起做完就是。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_spring002.mp3"
+    },
+    "c/150815/fkg_tanabata001": {
+      "ja": "七夕をイメージしたパンケーキを作ってみたのじゃあ。短冊のような色とりどりのお菓子が乗っておって綺麗じゃろ。ちょっと自信作なのじゃあ。あ、ほれ遠慮なくお食べ。あ、ほれ。",
+      "zhCN": "咱试着做了七夕主题的松饼哦。上面点缀着像许愿签一样五颜六色的糖果点心，挺漂亮的吧？这可是咱挺得意之作呢。啊，来，别客气，快吃吧。啊——",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tanabata001.mp3"
+    },
+    "c/150815/fkg_tanabata002": {
+      "ja": "もし団長様と年に1度しか会えなかったらそれでもわっちは貴方様を支え続けると思うのじゃあ。年に1度でも会えることに幸せを感じてな。もちろん支え続けられる今が1番幸せではあるがの。",
+      "zhCN": "若是与团长大人一年只能相见一次，咱想自己也依然会一直支持您吧。哪怕一年只见一次，也会为能见上一面而感到幸福呢。当然啦，能一直支持着您的现在，才是最幸福的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tanabata002.mp3"
+    },
+    "c/150815/fkg_summer001": {
+      "ja": "すっかり暑くなってきたの。そこで冷やしパンケーキを作ってみたのじゃあ。意外といけると思うのじゃがどうかの。",
+      "zhCN": "天已经热得很了呢。于是咱试着做了冰镇松饼哦。味道意外地还不错，您觉得如何呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_summer001.mp3"
+    },
+    "c/150815/fkg_summer002": {
+      "ja": "団長様お疲れ様なのじゃあ。うちわなるものをもらったからあおいで見るぞ。父ちゃん涼しいか。それは良かったのじゃあ。",
+      "zhCN": "团长大人辛苦啦。咱得了把叫做团扇的东西，给您扇扇看哦。如何，凉快吗？那就太好了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_summer002.mp3"
+    },
+    "c/150815/fkg_tsukimi001": {
+      "ja": "月は良いの。太陽ほどは強く輝かずどこか優しく照らしてくれる。目立たず皆を支えたい。わっちとしては少し共感するところがあるのじゃあ。貴方様は月は好きかの。",
+      "zhCN": "月亮真好呀。它不像太阳那样耀眼夺目，却总能温柔地照亮万物。对于想默默在背后支持大家的咱来说，倒颇有几分共鸣呢。您喜欢月亮吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tsukimi001.mp3"
+    },
+    "c/150815/fkg_tsukimi002": {
+      "ja": "団長様手作りの月見ドーナツはいかがかの。今回はちょっとふわっとした食感にしてみたのじゃあ。こういう風変わりなお月見もたまにはいいじゃろ。",
+      "zhCN": "团长大人，来尝尝咱亲手做的赏月甜甜圈如何？这次咱特意做成了松软些的口感哦。偶尔来一场这样别致的赏月也不错吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tsukimi002.mp3"
+    },
+    "c/150815/fkg_autumn001": {
+      "ja": "だいぶ涼しくなってきて過ごしやすくなってきたの。んじゃが夜に冷えすぎて体調を崩さないようにすることが重要じゃの。ぬるめの風呂に長く浸かると疲れが取れて良いのじゃよ。",
+      "zhCN": "天凉快了许多，舒服了不少呢。不过也要多留心，别在夜里着凉弄坏了身子呀。在偏温的澡水里多泡一会儿，很解乏的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_autumn001.mp3"
+    },
+    "c/150815/fkg_autumn002": {
+      "ja": "さなた様はよく本を読んでおられるの。何か欲しい本があったらわっちが探して買ってくるぞ。遠慮せんで良いのじゃあ。意外と探し物は得意じゃからの。本当じゃぞ。",
+      "zhCN": "您平日里常看书呢。要是有什么想要的书，尽管让咱去寻来买给您吧。不用客气呀，咱找东西意外地很拿手呢，真的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_autumn002.mp3"
+    },
+    "c/150815/fkg_halloween001": {
+      "ja": "ハロウィン用のパンを作ってみたのじゃあ。あのちょっと可愛らしいランプを真似してみたのじゃがん、どうじゃあ。外見はユニークじゃが味は自信ありじゃよ。",
+      "zhCN": "咱试着做了万圣节的面包哦。是照着那种颇为可爱的灯笼捏的，嗯，您看怎么样？模样虽奇特了点，味道咱可是很有信心的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_halloween001.mp3"
+    },
+    "c/150815/fkg_halloween002": {
+      "ja": "貴方様が子供たちに悪戯されぬようわっちがお菓子をたんと用意したので配っていくぞ。まさか悪戯されたいなどとは言わぬよな。なんての。",
+      "zhCN": "免得您被孩子们捣蛋，咱备好了好多点心，这就挨个发下去哦。您该不会说自己反而想被捣蛋吧？开个玩笑啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_halloween002.mp3"
+    },
+    "c/150815/fkg_winter001": {
+      "ja": "寒くて体調を崩して喉が痛いと感じたらすぐに言うのじゃぞ。喉の痛みに効く蜂蜜を用意してあるのじゃあ。もちろんその時は看病もしてあげるからの。",
+      "zhCN": "天冷若是身子不适、觉得嗓子疼了，可要立刻告诉咱哦。咱备着缓解喉咙痛的蜂蜜呢。当然，真到那时候咱也会好生照料您的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_winter001.mp3"
+    },
+    "c/150815/fkg_winter002": {
+      "ja": "寒い朝は年寄りにはなかなかきついの。そんな時は体操をしてみるとな結構体が温まるのじゃあ。今度貴方様も一緒にやってみるかの。",
+      "zhCN": "寒冷的早晨，对老人家来说可真不好受呢。这种时候做套体操，身子很快就会暖和起来哦。下次您也跟咱一块儿试试吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_winter002.mp3"
+    },
+    "c/150815/fkg_tanabata003": {
+      "ja": "貴方様はどんな願い事を短冊に書いたのかの。わっちの願いはそれを叶えることじゃあ。だから遠慮なく願っておくれ。さあさあ。",
+      "zhCN": "您在许愿签上写了什么心愿呀？咱的心愿便是帮您实现它哦。所以尽管许愿便是，来吧来吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tanabata003.mp3"
+    },
+    "c/150815/fkg_summer003": {
+      "ja": "さっきわっちの部屋が暑すぎて裸でだらけていったら突然遊びに来た他のフラワーナイトたちに怒られてしまったのじゃあ。人前に出る時はわっちだってちゃんと服を着るから良いではないか。",
+      "zhCN": "方才咱屋里实在太热，就光着身子懒洋洋地待着，结果被突然来串门的其他花骑士给训斥了一顿呢。出门见人时咱当然会好好穿衣服，这不就行了吗。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_summer003.mp3"
+    },
+    "c/150815/fkg_tsukimi003": {
+      "ja": "あの丸い月を見ていったらちょっとパンケーキが食べたくなったのじゃあ。貴方様の分も一緒に作るから少しだけ時間をくれるかの。いつも下ごしらえはしてあるからすぐ作って戻ってくるのじゃあ。",
+      "zhCN": "看着那轮圆月，咱倒有点想吃松饼了呢。咱连您的份儿一起做，能稍等咱一会儿吗？食材平日都备妥着，很快就能做好端回来哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tsukimi003.mp3"
+    },
+    "c/150815/fkg_autumn003": {
+      "ja": "収穫されたばかりの食材を使ったパンケーキを持ってきたのじゃあ。貴方様のためにたくさん作りたかったところじゃが食べすぎにならぬようちゃんと適量に抑えたのじゃあ。",
+      "zhCN": "咱端来了用刚收获的食材做的松饼哦。本想给您多做些的，可为了不让您吃撑着，咱特意控制在恰当的分量了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_autumn003.mp3"
+    },
+    "c/150815/fkg_halloween003": {
+      "ja": "部屋にハロウィン用の飾りつけしておいたのじゃあ。のこのこ可愛くできたと思うのじゃがいかがかの。片付け。あ、そうじゃな。ちゃんとするぞ。安心せえ。",
+      "zhCN": "咱已经把房间做上了万圣节的装饰哦。自认弄得还挺可爱的，您觉得如何呀？收拾？啊，是哦，咱会好好收拾的，您放心吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_halloween003.mp3"
+    },
+    "c/150815/fkg_winter003": {
+      "ja": "ふう。この季節はやっぱりホットココアが1番じゃの。もちろん貴方様の分も用意しておるぞ。む、今ひらめいたぞ。このココアを利用して何か新作パンが作れないかの。",
+      "zhCN": "呼，这个季节果然还是热可可最惬意呢。当然，咱也备好了您的那份哦。嗯，咱刚想到个主意——能不能用这可可做出什么新款面包呀？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_winter003.mp3"
+    },
+    "c/150815/fkg_newyear004": {
+      "ja": "なに。年の暮れの部屋の大掃除は済んだのか。ちゃと。え、それはなかなか厳しい質問じゃの。料理の準備は済ませてあるのじゃ。さあ、担当食べ。",
+      "zhCN": "什么？您问咱年底房间的大扫除做完了没有？哎，这问题可真尖锐呢。菜都已经备妥啦，来，尽管多吃些吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_newyear004.mp3"
+    },
+    "c/150815/fkg_valentine004": {
+      "ja": "他のフラワーナイトたちにチョコケーキの作り方を教えてと頼まれての。貴方様を支えるフラワーナイトたちを支えるのもまたわっちの役目なのじゃ。ただ団長様はたくさんもらったからって食べ過ぎはダメじゃぞ。",
+      "zhCN": "其他花骑士托咱教她们怎么做巧克力蛋糕呢。支持那些支持着您的花骑士们，同样也是咱的职责呀。不过团长大人，可不许仗着收得多就吃过头了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_valentine004.mp3"
+    },
+    "c/150815/fkg_whiteday004": {
+      "ja": "こういう時期はお店にもいろいろなお菓子があって見ているだけで楽しくなってくるの。もちろんわっちの手作りも負けてはおらんのじゃ。",
+      "zhCN": "每逢这种时候，店里都会摆出琳琅满目的点心，光是看着就觉得开心呢。当然，咱亲手做的也绝不会输给它们哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_whiteday004.mp3"
+    },
+    "c/150815/fkg_spring004": {
+      "ja": "お花見には団子というから団子作りにも挑戦してみての。粉から作ったから大変じゃったがうまくできたと思うのじゃ。貴方様に最初に食べてほしいのじゃがよいかの。",
+      "zhCN": "听说赏花少不了团子，咱便也试着做了些。从揉粉开始做起可费了不少工夫，不过咱觉得做得还挺成功的哦。咱想第一个拿给您尝尝，可以吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_spring004.mp3"
+    },
+    "c/150815/fkg_tanabata004": {
+      "ja": "あの色とりどりの星は一体何でできていると思うかの。わっちはあれは皆の願いの集まりと思うのじゃ。数多くの願いが叶うようなそんな世界になればいいの。",
+      "zhCN": "您觉得那些五颜六色的星星，究竟是由什么构成的呀？咱总觉得，那是大家许下的心愿汇聚而成的呢。但愿这世界能变成让无数心愿都得以实现的样子吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tanabata004.mp3"
+    },
+    "c/150815/fkg_summer004": {
+      "ja": "団長様ちょっと首筋を見せてくれるかの。ほれ、氷入りの袋じゃ。冷たいだろう。首や脇の下を冷やすと特に涼しくなるのじゃ。",
+      "zhCN": "团长大人，把后颈稍微凑过来点好吗？喏，这是装了冰块的袋子。很凉快吧？冰敷脖颈和腋下，格外能解暑哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_summer004.mp3"
+    },
+    "c/150815/fkg_tsukimi004": {
+      "ja": "長く月を見上げていたら首や肩が疲れたじゃろ。ほれ、肩を揉んであげるのじゃ。意外と重いのじゃぞ。うん、しょ。よいしょ。どうじゃ。気持ちいいかの。",
+      "zhCN": "抬头望了这么久月亮，脖子和肩膀都酸了吧？来，咱替您捏捏肩哦。没想到还挺沉的呢。嘿咻，嘿咻。怎么样，舒服吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tsukimi004.mp3"
+    },
+    "c/150815/fkg_autumn004": {
+      "ja": "運動の競技会が開かれる季節じゃ。出場するフラワーナイトたちの応援や差し入れの準備をせねばならぬの。頑張る皆を支えられる機会とっても待ち遠しいのじゃ。",
+      "zhCN": "又到了举办运动竞技会的季节呢。咱得给参赛的花骑士们加油打气，还得备好慰问品呀。能有机会支持努力的大家，咱真是期待得很呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_autumn004.mp3"
+    },
+    "c/150815/fkg_halloween004": {
+      "ja": "いつもいい子のわっちじゃがハロウィンくらいは悪い子になってみようかな。お菓子をもらえなければ貴方様に悪戯できるのじゃろ。なんてな。",
+      "zhCN": "平日里咱一向是个好孩子，不过也就万圣节这一回，试试当个坏孩子也不错呢。要是没讨到糖果，就能对您捣蛋了吧？开玩笑的啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_halloween004.mp3"
+    },
+    "c/150815/fkg_winter004": {
+      "ja": "知っておるか。この季節は特に星星が輝いて見えるのじゃよ。ただ体が冷えないよう服や飲み物は準備しておかないといかんがの。星が見たくなったら言っておくれ。わっちのガイド付きじゃぞ。",
+      "zhCN": "您知道吗？这个季节的星星看起来格外璀璨哦。只是得先把防寒衣物和热饮备妥，免得着凉呢。要是哪天想看星星了，尽管告诉咱，咱亲自为您导览哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_winter004.mp3"
+    },
+    "c/150815/fkg_holychristmas004": {
+      "ja": "今年のクリスマスにほしいものかの。本当のことを言うと特にはないのじゃ。わっちはこうして団長様を支えて過ごせる時間が一番幸せじゃからの。",
+      "zhCN": "您问咱今年圣诞节想要什么吗？说实话，倒没什么特别想要的呢。能像这样支持着团长大人、一同度过的时光，对咱而言就已经是最幸福的事了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_holychristmas004.mp3"
+    },
+    "c/150815/fkg_newyear005": {
+      "ja": "新しい年の始まりは気持ちを新しくするには良いものじゃの。貴方様はしっかりしておると思うがどうしても気の緩みは出るからの。わっちも気を引き締めて今年もそんな団長様を影から支える所存じゃ。",
+      "zhCN": "新的一年伊始，正适合重整心情呢。您平日固然可靠，可难免也会有松懈的时候嘛。咱也会打起精神，今年继续在背后支持着团长大人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_newyear005.mp3"
+    },
+    "c/150815/fkg_valentine005": {
+      "ja": "今年の新作はほれ、チョコドーナツじゃ。いろいろと工夫を凝らしたからのほんのり大人の味わいじゃぞ。さあさあ遠慮せず食べておくれ。わっちは貴方様の美味しそうに食べる顔を見られるのが一番幸せなのじゃ。",
+      "zhCN": "瞧，今年的新作是巧克力甜甜圈哦。咱花了不少心思琢磨，尝起来带着一丝成熟的风味呢。来来，别客气，快尝尝吧。能瞧见您吃得香甜的模样，咱最幸福了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_valentine005.mp3"
+    },
+    "c/150815/fkg_whiteday005": {
+      "ja": "わっちは貴方様を支えることが何よりも大切じゃからお礼などなくてもよいと思っておったがやはりもらえると心が温かくなるの。お礼をくれてほんねありがとうなのじゃ。",
+      "zhCN": "对咱而言，支持您比什么都重要，原以为有没有回礼都无妨，可真收到了，心里还是暖暖的呢。这份回礼，真是太谢谢您啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_whiteday005.mp3"
+    },
+    "c/150815/fkg_spring005": {
+      "ja": "今年もまた岸学校から新たなフラワーナイトたちが誕生するのかの。若い子らが危険な戦地に送り出されるのじゃから少し複雑な気持ちじゃの。貴方様と共に早く平和な世界を取り戻したいものじゃな。",
+      "zhCN": "今年骑士学校又要走出新的花骑士了吗……看着年轻孩子们被送往危险的战场，心里难免有些五味杂陈呢。咱真希望能与您一道，早日夺回和平的世界呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_spring005.mp3"
+    },
+    "c/150815/fkg_tanabata005": {
+      "ja": "団長様一緒に星星を眺めてもよいかの。そうじゃ。空がよく見えるよう膝枕してあげるぞ。遠慮せんでほれ、早く座るのじゃ。恥ずかしいのかの。",
+      "zhCN": "团长大人，咱能和您一块儿看星星吗？对了，为了方便您看清夜空，咱给您当膝枕吧。别客气啦，快坐过来呀。怎么，害羞了吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tanabata005.mp3"
+    },
+    "c/150815/fkg_summer005": {
+      "ja": "白い色の服は光を反射するのじゃ。だからわっちは見た目より涼しいはずなのじゃがやっぱり熱いものは熱いの。",
+      "zhCN": "白色的衣裳能反射阳光，按理说咱这身该比看着凉快些才对……可天热终究还是热呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_summer005.mp3"
+    },
+    "c/150815/fkg_tsukimi005": {
+      "ja": "もう長く毎年お月見をしておるが昔から月は変わらぬな。じゃが実は見えないところで何か変わっておるのかもしれぬ。わっちもそうじゃからな。何が変わったのか。それは秘密じゃ。",
+      "zhCN": "虽然年年赏月过了这么久，月亮似乎从前到现在都没什么变化呢。可或许在看不见的地方，也悄悄变了什么吧。咱自己也是如此呀。至于变了什么？那可是秘密哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_tsukimi005.mp3"
+    },
+    "c/150815/fkg_autumn005": {
+      "ja": "涼しくなっていろいろと動きたくなる季節じゃの。貴方様はこの秋はどんなことがしたいのじゃ。サポートはわっちがするから遠慮なく相談してほしいのじゃ。",
+      "zhCN": "天一凉快，就到了想四处走动、做点什么的季节呢。您今年秋天想做些什么呀？有咱在背后帮衬着，尽管跟咱商量便是。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_autumn005.mp3"
+    },
+    "c/150815/fkg_halloween005": {
+      "ja": "こういったお祭りで子供たちが笑顔になるのを見るのはよいの。わっちも準備を手伝った甲斐があるというものじゃ。後は貴方様の笑顔が見たいのじゃが何か望みはあるかの。",
+      "zhCN": "看到孩子们在这样的节庆里展露笑颜，真是让人欣慰呢。咱帮忙筹备也算没白费工夫了。接下来咱还想看看您的笑容，您可有什么愿望吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_halloween005.mp3"
+    },
+    "c/150815/fkg_winter005": {
+      "ja": "寒いのは苦手じゃがこの季節の厳かな雰囲気は嫌いではないのじゃ。身が引き締まるというか心が現れるような感じがするじゃろ。そんな時貴方様のために何ができるか改めて考えることができるのじゃ。",
+      "zhCN": "咱虽怕冷，却不讨厌这个季节庄重的氛围呢。让人精神一振，又像是心灵得到了洗涤似的吧？在这种时候，咱便能静下来重新想想，还能为您做些什么。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_winter005.mp3"
+    },
+    "c/150815/fkg_holychristmas005": {
+      "ja": "きらびやかなクリスマスツリーに照らされるととても前向きな気持ちになれるのじゃ。わっちはあのように色とりどりで華やかな感じではないが貴方様を前向きにさせられるようにこれからも支えていきたいの。",
+      "zhCN": "被光彩夺目的圣诞树照亮时，心情也会变得格外积极向上呢。虽说咱不像它那样五彩斑斓、耀眼华丽，但今后也想支持着您，让您能一直积极向前呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 150815-fkg_holychristmas005.mp3"
+    }
+  }
+}

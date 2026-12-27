@@ -10,21 +10,6 @@
     "すれ違う少女": "擦肩而过的少女",
     "すれ違う少女(専用)": "擦肩而过的少女(专用)"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        136905001
-      ],
-      "audioResource": "c/136905/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "いつもありがとう、団長様！これ、頑張ってくれてるお礼よ。",
-        "zhCN": "一直以来谢谢你啦，团长大人！\n你这么辛苦，这是我的一点心意。"
-      }
-    }
-  ],
   "entries": {
     "すれ違う少女": "擦肩而过的少女",
     "(すれ違う少女)": "(擦肩而过的少女)",

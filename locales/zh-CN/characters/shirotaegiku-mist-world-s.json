@@ -9,21 +9,6 @@
   "skinNames": {
     "霧の世界S": "雾世界S"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        150809004
-      ],
-      "audioResource": "c/150809/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "おお！これは良きものじゃのう！",
-        "zhCN": "哦哦！这可是好东西呀！"
-      }
-    }
-  ],
   "entries": {
     "霧の世界S": "雾世界S",
     "(霧の世界S)": "(雾世界S)",

@@ -17,21 +17,6 @@
   "skinNames": {
     "水着　セクシー": "泳装　性感"
   },
-  "loginBonusReview": [
-    {
-      "clip": 6,
-      "characterOrSkinIds": [
-        120851001
-      ],
-      "audioResource": "c/120851/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "最近の団長さんの行動を分析して、本日の活動で必要とされる物資を用意しました。ぜひお使いください。",
-        "zhCN": "我分析了团长最近的行动，\n备齐了今天活动所需的物资。\n请务必用上。"
-      }
-    }
-  ],
   "entries": {
     "水着　セクシー": "泳装　性感",
     "(水着　セクシー)": "(泳装　性感)",

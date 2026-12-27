@@ -1,0 +1,235 @@
+{
+  "characterVersion": "卡特兰(成熟魅力的新娘)",
+  "voices": {
+    "c/112845/fkg_holychristmas001": {
+      "ja": "私が待ってるのはサンタじゃなくて、花嫁様なの。まあ、今日は特別に赤い衣装でも構わないわ。仲人の反りでハネムーンも面白そうだし。",
+      "zhCN": "我在等的不是圣诞老人，而是新郎大人呢。不过，今天破例穿红色衣服也无妨。坐驯鹿雪橇去度蜜月，好像也挺有趣的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_holychristmas001.mp3"
+    },
+    "c/112845/fkg_gachaget": {
+      "ja": "あ……あんまりじろじろ見ないで。そうよ、ウェディングドレスよ。まさか、相手は誰だなんて言わないわよね？これでも私……かなりドキドキしてるんだから",
+      "zhCN": "啊……别这么一直盯着我看啦。没错，这是婚纱哦。你该不会要问对象是谁吧？我这样……心里其实紧张得不得了呢",
+      "source": "初入手/换装剧情（new_112845）复用"
+    },
+    "c/112845/fkg_battlestart001": {
+      "ja": "神父の入場よ。",
+      "zhCN": "新娘入场啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_battlestart001.mp3"
+    },
+    "c/112845/fkg_generalvoice001": {
+      "ja": "もちろん誓うわ。",
+      "zhCN": "当然，我发誓。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_generalvoice001.mp3"
+    },
+    "c/112845/fkg_normalattack001": {
+      "ja": "愛の力よ。",
+      "zhCN": "爱的力量哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_normalattack001.mp3"
+    },
+    "c/112845/fkg_generalvoice003": {
+      "ja": "いいの。もう。",
+      "zhCN": "行啦，真是的……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_generalvoice003.mp3"
+    },
+    "c/112845/fkg_skillattack001": {
+      "ja": "これが私の誓い。",
+      "zhCN": "这就是我的誓言。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_skillattack001.mp3"
+    },
+    "c/112845/fkg_generalvoice002": {
+      "ja": "邪魔はさせない。",
+      "zhCN": "别想来打扰。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_generalvoice002.mp3"
+    },
+    "c/112845/fkg_damage001": {
+      "ja": "ドレスを汚さないで。",
+      "zhCN": "别弄脏我的婚纱！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_damage001.mp3"
+    },
+    "c/112845/fkg_damagetrap001": {
+      "ja": "ドレスって歩きづらいわね。",
+      "zhCN": "穿婚纱真不好走路呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_damagetrap001.mp3"
+    },
+    "c/112845/fkg_dead001": {
+      "ja": "これからなのに。",
+      "zhCN": "明明才刚刚开始……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_dead001.mp3"
+    },
+    "c/112845/fkg_generalvoice004": {
+      "ja": "あなた。",
+      "zhCN": "你……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_generalvoice004.mp3"
+    },
+    "c/112845/fkg_victory001": {
+      "ja": "私愛されているから。",
+      "zhCN": "因为我是被爱着的呀。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_victory001.mp3"
+    },
+    "c/112845/fkg_bootmypagetalk001": {
+      "ja": "お帰りなさい。あ、てこの格好で言うとなんだか夫婦みたいね。照れてなんかいないわよ。なんならお帰りなさいのキスもしてあげてもいいわよ。",
+      "zhCN": "欢迎回来。……啊，穿成这样说这话，总觉得像夫妻一样呢。我、我才没有害羞呢！要是想的话，给你一个「欢迎回来」的亲亲也可以哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_bootmypagetalk001.mp3"
+    },
+    "c/112845/fkg_existence001": {
+      "ja": "邪魔者は消えてもらうわ。",
+      "zhCN": "碍事的家伙就给我消失吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_existence001.mp3"
+    },
+    "c/112845/fkg_bootmypagetalk002": {
+      "ja": "あなたがしたいならしてあげてもいいわよ。お出迎えのハグとキス。",
+      "zhCN": "如果你想的话，我也可以给你哦。迎接的拥抱和亲吻。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_bootmypagetalk002.mp3"
+    },
+    "c/112845/fkg_defeat001": {
+      "ja": "余興にもならないわ。",
+      "zhCN": "连助兴节目都算不上呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_defeat001.mp3"
+    },
+    "c/112845/fkg_bootmypagetalk003": {
+      "ja": "やっぱり私あなたがいないとなんだか調子が出ないみたい。あなたの顔を見るとほっとするし心が温かくなるの。だからその来てくれて嬉しいわ。",
+      "zhCN": "果然没有你的话，我好像就提不起状态呢。一看到你的脸就会安心下来，心里也暖暖的。所以、那个……你能来我很高兴。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_bootmypagetalk003.mp3"
+    },
+    "c/112845/fkg_finddoor001": {
+      "ja": "二次会会場ってところかしら？",
+      "zhCN": "这里算是续场的会场吗？",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/112845/fkg_findout001": {
+      "ja": "これが引き出物。そんなわけないわよね。",
+      "zhCN": "这是婚礼回礼？怎么可能呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_findout001.mp3"
+    },
+    "c/112845/fkg_enjoyment001": {
+      "ja": "こんなドレスを着てあなたの隣に立つとなんだか本当に結婚するみたいでそのちょっとムズムズしちゃうわね。べ、別に嫌とは言ってないわよ。",
+      "zhCN": "穿着这样的婚纱站在你身旁，总觉得像真的要结婚了一样，那个……让人心里有点痒痒的呢。我、我可没说讨厌哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_enjoyment001.mp3"
+    },
+    "c/112845/fkg_ptselect001": {
+      "ja": "一緒に行きましょう。",
+      "zhCN": "我们一起去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_ptselect001.mp3"
+    },
+    "c/112845/fkg_equipchange001": {
+      "ja": "気に入ってるのに。",
+      "zhCN": "明明我挺喜欢的呢……",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_equipchange001.mp3"
+    },
+    "c/112845/fkg_enjoyment002": {
+      "ja": "私の気持ちあなたならわかるでしょ。言葉にするのはもう少しだけ待って。あなたと私しかいない場所で言うから。",
+      "zhCN": "我的心意，你的话应该明白吧。至于说出口，就再稍等一下吧。等到了只有你和我的地方，我再告诉你。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_enjoyment002.mp3"
+    },
+    "c/112845/fkg_charalevelup001": {
+      "ja": "あなたの隣に立つために",
+      "zhCN": "为了能站在你身旁。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_charalevelup001.mp3"
+    },
+    "c/112845/fkg_evolut001": {
+      "ja": "ここまで一緒に歩んでくれてありがとう。受け入れるわ。あなたの全てを。",
+      "zhCN": "谢谢你陪我一路走到这里。我愿意接受，你的全部。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_evolut001.mp3"
+    },
+    "c/112845/fkg_mypagetalk001": {
+      "ja": "うん。こんなドレスを着てるせいかしらなんだかいつも以上に肩が凝るわね。あなたちょっと揉んで。うん。やっぱりいいわ。",
+      "zhCN": "唔，是因为穿着这身婚纱的关系吗，总觉得肩膀比平时更酸了。你来帮我揉一下……算了，还是不用了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_mypagetalk001.mp3"
+    },
+    "c/112845/fkg_enjoyment003": {
+      "ja": "私の手を取る覚悟はできた。さあ、もっと胸を張って私をエスコートして頂戴。これからの人生ずっと",
+      "zhCN": "做好牵起我手的觉悟了吗？来，再挺起胸膛，好好挽着我走吧。今后的人生，一直都要如此。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_enjoyment003.mp3"
+    },
+    "c/112845/fkg_mypagetalk002": {
+      "ja": "ブラックバッカラがこの衣装を着た私を見て目頭を押さえてたのよね。私どんな顔をしていいかわからなかったけどその悪い気持ちじゃなかったわ。",
+      "zhCN": "黑巴卡拉看到我穿上这身衣服，还抬手按住眼角呢。我当时虽然不知道该露出什么表情，不过……那个，心情倒是不坏。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_mypagetalk002.mp3"
+    },
+    "c/112845/fkg_mypagetalk003": {
+      "ja": "ねえこのドレスを着た私を見て何か言うことがあるんじゃない。褒め言葉はね何度聞いてもいいものなのよ。特にあなたからの言葉は",
+      "zhCN": "喂，看到我穿上这身婚纱，你难道没什么话要说吗？夸奖的话啊，听多少遍都不嫌多呢。尤其是从你口中说出来的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_mypagetalk003.mp3"
+    },
+    "c/112845/fkg_mypageignore": {
+      "ja": "久しぶりにあなたの顔を見たからで嬉しいのって思ってないんだから。もう。",
+      "zhCN": "才、才没有因为好久没看到你的脸就觉得开心呢！真是的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_mypageignore.mp3"
+    },
+    "c/112845/fkg_present001": {
+      "ja": "大切にするわ。あなたがくれたものだから。",
+      "zhCN": "我会好好珍惜的。毕竟是你送给我的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_present001.mp3"
+    },
+    "c/112845/fkg_present002": {
+      "ja": "さすがね。私が喜ぶ壺をちゃんと心得てる。こういう心遣いが夫婦円満のコツなんでしょうね。",
+      "zhCN": "真有一套呢，很懂得怎么讨我开心嘛。这种体贴，大概就是夫妻和睦的秘诀吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_present002.mp3"
+    },
+    "c/112845/fkg_stagestart001": {
+      "ja": "裾を踏まないように。",
+      "zhCN": "小心别踩到裙摆哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_stagestart001.mp3"
+    },
+    "c/112845/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_title001.mp3"
+    },
+    "c/112845/fkg_loginbonus": {
+      "ja": "はい、今日もお仕事、ご苦労様。い、今のは、夫婦っぽかったかしら？",
+      "zhCN": "来，今天工作也辛苦了。\n刚、刚才那样，有没有一点夫妻的感觉？",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/112845/fkg_newyear001": {
+      "ja": "あなたと一緒に迎える信念は特別な気がするの。新しい年もその次の年もずっとあなたと一緒にいられたらいいわね。いられるように頑張りましょう。",
+      "zhCN": "总觉得和你一起迎来的新年特别不一样呢。新的一年，再下一年，如果能一直和你在一起就好了。为了能一直在一起，一起加油吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_newyear001.mp3"
+    },
+    "c/112845/fkg_valentine001": {
+      "ja": "いい?このチョコレートは特別なの。材料からしっかり選んで私が作ってラッピングしてつまり私の分身みたいなもの。心して食べなさいよね。",
+      "zhCN": "听好了？这块巧克力很特别哦。从材料开始精心挑选，由我亲手做好再包装起来，也就是说，几乎就像我的分身一样。给我怀着敬意吃掉哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_valentine001.mp3"
+    },
+    "c/112845/fkg_whiteday001": {
+      "ja": "待ってたわ。あなたからのお返し。信じてたけどなんだかこの日が近づくとドキドキして落ち着かなくって。無事にもらえてほっとした。うん。嘘。やっぱりドキドキしてる。",
+      "zhCN": "我一直在等你给我的回礼呢。虽然一直相信着，但一临近这天还是紧张得静不下心来。顺利收到真是松了口气。嗯，骗你的……其实还是心跳个不停。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_whiteday001.mp3"
+    },
+    "c/112845/fkg_spring001": {
+      "ja": "大丈夫。泣いていたわけじゃないの。花粉か何かで目がムズムズしてかゆかっただけ。でもそんなに私のこと心配してくれるなんて。あなた私のことが好きなのね。",
+      "zhCN": "没事的，我不是在哭。只是花粉之类的东西弄得眼睛发痒而已。不过你这么担心我……你果然很喜欢我呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_spring001.mp3"
+    },
+    "c/112845/fkg_tanabata001": {
+      "ja": "見て。今日は晴れたから星が綺麗。空の恋人たちもこれなら会えているわよね。私もあなたに会えないのは辛いから会えていてほしいわ。",
+      "zhCN": "你看，今天放晴了，星星真漂亮。这样天上的恋人也能相会了吧。我也受不了见不到你，所以希望他们能如愿见面呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_tanabata001.mp3"
+    },
+    "c/112845/fkg_summer001": {
+      "ja": "もう。暑くてドレスが汗で濡れちゃう。この格好じゃ泳ぎに行くわけにもいかないし。嫌よ。脱がないわ。せっかくのウェディングドレスなんだもの。どんなに暑くてもこの格好でいるわよ。",
+      "zhCN": "真是的，热得婚纱都要被汗打湿了。穿成这样也没法去游泳。不要，我才不脱呢。好不容易穿上的婚纱，不管多热我都要一直穿着。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_summer001.mp3"
+    },
+    "c/112845/fkg_tsukimi001": {
+      "ja": "つ月が綺麗だねって。あなた。いえ。そうよね。別にそのまんまの意味よね。私たらあなたの言葉につい反応しちゃって。え?そういう意味?",
+      "zhCN": "你、你说月色真美……你这家伙！不、不是啦，就字面上的意思吧。我真是的，一听你说这话就忍不住想多了……咦？是、是那个意思？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_tsukimi001.mp3"
+    },
+    "c/112845/fkg_autumn001": {
+      "ja": "このドレスはねきっちり採寸して私の体ぴったりに作ってあるの。だから美味しいものがいっぱいあっても食べすぎるわけにはいかないの。",
+      "zhCN": "这身婚纱可是精确量好尺寸、完全贴合我的身材定做的。所以就算有很多好吃的，也不能吃太多。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_autumn001.mp3"
+    },
+    "c/112845/fkg_halloween001": {
+      "ja": "トリックオアトリートね。この格好の場合お菓子よりブーケを投げる方がいいかしら。ライスシャワーは投げられる側だものね。",
+      "zhCN": "不给糖就捣蛋呢。穿成这样的话，比起糖果，扔捧花会不会更好点？毕竟撒米礼可是站在被撒的那一边嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_halloween001.mp3"
+    },
+    "c/112845/fkg_winter001": {
+      "ja": "寒いわね。とっても寒い。寒さに震える花嫁を温めるのは誰の役目かしら。そう。そのままぎゅっとする方。いいわね。",
+      "zhCN": "好冷啊，真的好冷。温暖冷得发抖的新娘，是谁的职责呢……嗯，就是像这样紧紧抱住我的那位。真好呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112845-fkg_winter001.mp3"
+    }
+  }
+}

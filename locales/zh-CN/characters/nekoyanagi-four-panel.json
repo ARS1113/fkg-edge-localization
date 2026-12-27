@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusVoiceRef": "c/130015/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "clip": 4,
-      "characterOrSkinIds": [
-        130015001
-      ],
-      "audioResource": "c/130015/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "うわ～、しょぼっ。本当にこれでいいの？団長さん。贅沢は言えないかもだけど……まあいっか！もらうのは私じゃないし！ほーら、投げるよ～！受け取れ～！",
-        "zhCN": "哇～好寒酸。这样就行啦，团长？\n虽说也不能太挑……算啦！\n反正领东西的又不是我！\n来，我要扔喽～！接着～！"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

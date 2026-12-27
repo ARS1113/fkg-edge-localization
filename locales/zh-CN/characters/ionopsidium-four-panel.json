@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusVoiceRef": "c/110307/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        110307001
-      ],
-      "audioResource": "c/110307/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "愛の深さは人それぞれ。その形も様々。これが今日の、ボクの愛です。",
-        "zhCN": "爱的深浅因人而异。\n爱的模样也千姿百态。\n这就是今天……我给你的爱。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

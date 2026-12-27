@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusVoiceRef": "c/166709/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        166709001
-      ],
-      "audioResource": "c/166709/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "ボーナスのお届けだそうです！すごいです！団長さんの活躍のおかげですね！",
-        "zhCN": "听说是来送奖励的！\n好厉害！这都是团长大显身手的功劳呢！"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

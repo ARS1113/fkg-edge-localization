@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        141901001
-      ],
-      "audioResource": "c/141901/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "ボクちゃん、今日も来てくれたのね。明日もその次も、ずーっと来てくれると嬉しいなぁ。",
-        "zhCN": "小家伙，今天也来啦。\n明天、后天，往后每一天都能见到你，\n我就开心啦～"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/141901/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

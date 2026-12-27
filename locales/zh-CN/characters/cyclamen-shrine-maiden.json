@@ -9,21 +9,6 @@
   "skinNames": {
     "巫女": "巫女"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        140901002
-      ],
-      "audioResource": "c/140901/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "お待ちしてました、団長さん。来てくださって、私……その……嬉しいんです。",
-        "zhCN": "一直在等您呢，团长。\n您能来，我……那个……真的很开心。"
-      }
-    }
-  ],
   "entries": {
     "巫女": "巫女",
     "(巫女)": "(巫女)",

@@ -1,0 +1,75 @@
+{
+  "characterVersion": "仙客来(女仆)",
+  "voices": {
+    "c/140901001/fkg_costumeepisode001": {
+      "ja": "この服に袖を通したら、私は花騎士であると同時に、団長さんの……専属メイド、です。なんなりとご用件をお申し付けください。私が、なんでもしてさしあげます……私だけの、ご主人さま、えへへ",
+      "zhCN": "一旦穿上这身衣服，我既是花骑士，也是团长的……专属女仆。有什么吩咐请尽管开口。无论什么我都会为您效劳……只属于我的主人，诶嘿嘿。",
+      "source": "初入手剧情BIN复用"
+    },
+    "c/140901001/fkg_generalvoice001": {
+      "ja": "ありがとうございます。",
+      "zhCN": "非常感谢您。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_generalvoice001.mp3"
+    },
+    "c/140901001/fkg_generalvoice003": {
+      "ja": "お仕置きですか。",
+      "zhCN": "这是要惩罚我吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_generalvoice003.mp3"
+    },
+    "c/140901001/fkg_generalvoice002": {
+      "ja": "もういけないご主人様です。",
+      "zhCN": "真是的，真是个坏主人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_generalvoice002.mp3"
+    },
+    "c/140901001/fkg_generalvoice004": {
+      "ja": "もうそんなに惑わさないでください。",
+      "zhCN": "真是的，请不要这么迷惑我了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_generalvoice004.mp3"
+    },
+    "c/140901001/fkg_bootmypagetalk001": {
+      "ja": "お帰りなさいませ、ご主人様。やっぱりまだちょっと恥ずかしいです。",
+      "zhCN": "欢迎您回来，主人。……果然还是有点害羞呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_bootmypagetalk001.mp3"
+    },
+    "c/140901001/fkg_bootmypagetalk002": {
+      "ja": "お疲れ様です、ご主人様。デスク周りの書類を片付けておきましたよ。",
+      "zhCN": "您辛苦了，主人。书桌周围的文件我已经帮您整理好了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_bootmypagetalk002.mp3"
+    },
+    "c/140901001/fkg_bootmypagetalk003": {
+      "ja": "お疲れじゃないですか。よければマッサージしますよ。え。え。ベッドにはいきません。座ったままで大丈夫ですよ。",
+      "zhCN": "您累了吗？如果不介意的话，我来帮您按摩吧。诶……？我、我才不去床上呢！您坐着就可以了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_bootmypagetalk003.mp3"
+    },
+    "c/140901001/fkg_finddoor001": {
+      "ja": "えと、こっちにも進めるみたいです。えと、団長さ……いえ、ご主人さま、どうしますか？",
+      "zhCN": "那个，好像也能往这边走。那个，团长……不，主人，您打算怎么办呢？",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/140901001/fkg_mypagetalk001": {
+      "ja": "うう。私なんかがこんな格好をして本当にいいんでしょうか。逆におめ汚しになるんじゃ。不安です。",
+      "zhCN": "呜呜……像我这样的人穿成这样，真的可以吗？会不会反而污了您的眼睛呢……好不安。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_mypagetalk001.mp3"
+    },
+    "c/140901001/fkg_mypagetalk002": {
+      "ja": "この格好をしている時は団長さんは私のご主人様です。ですのでなんでもお申し付けください、ご主人様。",
+      "zhCN": "穿着这身打扮的时候，团长就是我的主人。所以有什么事请尽管吩咐我，主人。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_mypagetalk002.mp3"
+    },
+    "c/140901001/fkg_mypagetalk003": {
+      "ja": "私は団長さんだけの専属のメイドです。たくさんたくさんご奉仕させてくださいね、ご主人様。喜んでいるお顔いっぱい見たいです。",
+      "zhCN": "我是只属于团长一个人的专属女仆。请让我多多、多多地侍奉您吧，主人。我想看到好多好多您开心的表情。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_mypagetalk003.mp3"
+    },
+    "c/140901001/fkg_mypageignore": {
+      "ja": "団長さんがいない間にお部屋のお掃除をしておかないと",
+      "zhCN": "得趁团长不在的时候把房间打扫干净才行。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901001-fkg_mypageignore.mp3"
+    },
+    "c/140901001/fkg_loginbonus": {
+      "ja": "さすが私のご主人様です！いつもみんなのために、ありがとうございます。これを、どうぞ受け取ってください。",
+      "zhCN": "不愧是我的主人！\n谢谢您一直为大家操劳。\n这个……请您收下吧。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    }
+  }
+}

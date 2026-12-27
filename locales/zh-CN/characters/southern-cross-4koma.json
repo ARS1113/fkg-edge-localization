@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 3,
-      "characterOrSkinIds": [
-        133001001
-      ],
-      "audioResource": "c/133001/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "毎日のボーナス。何か力になればいいな。",
-        "zhCN": "这是每日奖励。\n希望能帮上你一点忙。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/133001/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

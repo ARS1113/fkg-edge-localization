@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        124307001
-      ],
-      "audioResource": "c/124307/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "団長さん、毎日お仕事、大変だと思ったから、役に立ちそうなもの持ってきました。はぅ……う、褒められることじゃないですから、その、気にしないでください！",
-        "zhCN": "团长，我想您每天工作一定很辛苦，\n就带了些您可能用得上的东西来。\n啊呜……唔，这没什么值得夸奖的，\n那个，请别放在心上！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/124307/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

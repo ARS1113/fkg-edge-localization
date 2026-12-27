@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 9,
-      "characterOrSkinIds": [
-        131905001
-      ],
-      "audioResource": "c/131905/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "ようやく来たわね、団長さん。あなたがいないと、私の力が証明できないんだから。さあ、さっさと行くわよ。",
-        "zhCN": "你总算来了，团长先生。\n你不在，我可没法证明自己的实力。\n好了，赶紧走吧。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/131905/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

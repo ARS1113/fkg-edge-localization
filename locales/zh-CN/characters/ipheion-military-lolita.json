@@ -9,21 +9,6 @@
   "skinNames": {
     "ミリロリ": "军装洛丽塔"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        132005001
-      ],
-      "audioResource": "c/132005/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "これ、ただの義務だから。渡したくて渡してるわけじゃない。感謝もいらないから。",
-        "zhCN": "给你。我只是在尽义务。\n又不是我自己想给你的。\n也不用谢我。"
-      }
-    }
-  ],
   "entries": {
     "ミリロリ": "军装洛丽塔",
     "(ミリロリ)": "(军装洛丽塔)",

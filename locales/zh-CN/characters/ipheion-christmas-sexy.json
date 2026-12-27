@@ -12,21 +12,6 @@
   "skinNames": {
     "クリスマス　セクシー": "圣诞　性感"
   },
-  "loginBonusReview": [
-    {
-      "clip": 8,
-      "characterOrSkinIds": [
-        132015001
-      ],
-      "audioResource": "c/132015/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "団長が喜ぶもの、わたしが選んできた。今度は勘違いじゃない……はず。だから、早く確認してみて。",
-        "zhCN": "我去挑了件团长会喜欢的东西。\n这次……应该没会错意。\n所以，快打开看看吧。"
-      }
-    }
-  ],
   "entries": {
     "クリスマス　セクシー": "圣诞　性感",
     "(クリスマス　セクシー)": "(圣诞　性感)",

@@ -1,0 +1,34 @@
+{
+  "baseName": "ヒヨコマメ",
+  "variant": "別バージョン",
+  "displayName": "鹰嘴豆(其他版本)",
+  "rarity": 6,
+  "bonusStageEntries": {
+    "隠しステージを発見しました。何事も経験です！突入してみましょう、団長さん！": "发现了隐藏关卡。\n凡事都是经验！\n我们冲进去试试吧，团长！"
+  },
+  "masterCharacterIds": [
+    120041000
+  ],
+  "skinNames": {
+    "別バージョン": "其他版本"
+  },
+  "loginBonusVoiceRef": "c/120041/fkg_loginbonus",
+  "loginBonusReview": [
+    {
+      "clip": 5,
+      "characterOrSkinIds": [
+        120041000
+      ],
+      "audioResource": "c/120041/fkg_loginbonus",
+      "association": "client-resolved-audio",
+      "status": "客户端已确认绑定，听写已复核，待核对游戏气泡"
+    }
+  ],
+  "entries": {
+    "別バージョン": "其他版本",
+    "(別バージョン)": "(其他版本)",
+    "（別バージョン）": "（其他版本）",
+    "[別バージョン]": "[其他版本]",
+    "［別バージョン］": "［其他版本］"
+  }
+}

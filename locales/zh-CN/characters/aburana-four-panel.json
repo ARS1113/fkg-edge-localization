@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 11,
-      "characterOrSkinIds": [
-        130301001
-      ],
-      "audioResource": "c/130301/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "ふーん、来てくれたんだ。準備は大丈夫なわけ？",
-        "zhCN": "哼～你来啦。都准备好了吗？"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

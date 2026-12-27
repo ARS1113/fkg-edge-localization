@@ -11,23 +11,6 @@
   "skinNames": {
     "パラレル学園": "平行学园"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        121301001,
-        121301002,
-        121301003
-      ],
-      "audioResource": "c/121301/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "おめでとうございます、ご主人様。ボーナスですよ。",
-        "zhCN": "恭喜您，主人。这是您的奖励。"
-      }
-    }
-  ],
   "entries": {
     "パラレル学園": "平行学园",
     "(パラレル学園)": "(平行学园)",

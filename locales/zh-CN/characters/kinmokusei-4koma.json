@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        142401001
-      ],
-      "audioResource": "c/142401/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "はい、お待ちしておりました、団長殿。他の方々も待ちわびていましたよ。",
-        "zhCN": "是，恭候多时了，团长阁下。\n其他人也都盼着您来呢。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/142401/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

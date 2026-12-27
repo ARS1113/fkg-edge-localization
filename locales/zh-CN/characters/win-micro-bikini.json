@@ -8,21 +8,6 @@
   "skinNames": {
     "マイクロビキニ": "迷你比基尼"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        110021003
-      ],
-      "audioResource": "c/110021/fkg_loginbonus.mp3",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "騎士団長に、物資の支給がありましたよ。私が中身を改めましたが、危険物ではないようです。安心して受け取ってください。",
-        "zhCN": "骑士团长，您的补给送到了。\n我已经查看过内容，似乎没有危险品。\n请放心收下吧。"
-      }
-    }
-  ],
   "entries": {
     "ウィン「マイクロビキニ」スキン<br/>常設パック": "Win「迷你比基尼」皮肤<br/>常驻礼包",
     "ウィン「マイクロビキニ」スキン\n常設パック": "Win「迷你比基尼」皮肤\n常驻礼包",

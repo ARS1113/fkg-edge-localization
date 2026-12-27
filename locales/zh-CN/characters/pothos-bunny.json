@@ -9,22 +9,6 @@
   "skinNames": {
     "バニー": "兔女郎"
   },
-  "loginBonusVoiceRef": "c/153405/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        153405003
-      ],
-      "audioResource": "c/153405/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "出勤しただけでボーナスが出る！素晴らしい制度です！ぜひ国家規模で取り入れましょう！",
-        "zhCN": "只要来上班就有奖金拿！\n这制度太棒了！\n咱们一定要在全国推广！"
-      }
-    }
-  ],
   "entries": {
     "バニー": "兔女郎",
     "(バニー)": "(兔女郎)",

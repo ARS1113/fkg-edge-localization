@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        145601001
-      ],
-      "audioResource": "c/145601/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "今日の支給品、欲しい？ふーん、欲しいんだ。あげよっかな～、どうしよっかな～。っててて、ちょちょ、ちょっとぉ！勝手に持ってくなよ～！",
-        "zhCN": "今天的配给品，想要吗？哼～想要呀。\n要不要给你呢～怎么办好呢～\n哎、哎哎，等、等、等等啊！\n不许自己拿走啦～！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/145601/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

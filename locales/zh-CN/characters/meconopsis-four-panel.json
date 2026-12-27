@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        136905002
-      ],
-      "audioResource": "c/136905/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "いつもありがとう、団長様！これ、頑張ってくれてるお礼よ。",
-        "zhCN": "一直以来谢谢你啦，团长大人！\n你这么辛苦，这是我的一点心意。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

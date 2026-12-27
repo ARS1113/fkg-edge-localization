@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 8,
-      "characterOrSkinIds": [
-        130501001
-      ],
-      "audioResource": "c/130501/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "あ、ごめんなさい。ちょっとぼんやりしちゃってて……でも、お待ちしてたんですよ、団長さんのこと。",
-        "zhCN": "啊，对不起，我刚才有点儿走神了……\n不过，人家可一直在等您来哦，团长。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

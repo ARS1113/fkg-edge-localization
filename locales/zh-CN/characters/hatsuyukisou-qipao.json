@@ -9,21 +9,6 @@
   "skinNames": {
     "チーパオ": "旗袍"
   },
-  "loginBonusReview": [
-    {
-      "clip": 3,
-      "characterOrSkinIds": [
-        116003002
-      ],
-      "audioResource": "c/116003/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "団長さーん！持ってきました！お役に立つもの！さっ、使っちゃってくださいね！",
-        "zhCN": "团长～！我给您带来啦！\n是能帮上您忙的好东西！\n来，快用吧！"
-      }
-    }
-  ],
   "entries": {
     "チーパオ": "旗袍",
     "(チーパオ)": "(旗袍)",

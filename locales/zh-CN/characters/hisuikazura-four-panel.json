@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        122405001
-      ],
-      "audioResource": "c/122405/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "これ、あなたに渡してほしいって頼まれた。コウモリさんのこと、みんな信頼してるみたい。きっとあなたは、誰にも忘れられない人、だね。",
-        "zhCN": "有人托我把这个交给你。\n大家好像都很信任蝙蝠先生呢。\n你一定是个……\n谁都忘不了的人吧。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/122405/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

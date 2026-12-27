@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 10,
-      "characterOrSkinIds": [
-        100001001
-      ],
-      "audioResource": "c/100001/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "今日の支給品だって。宮仕えってのは、時代が下っても変わんないみたい。大変だね。同情するよ。",
-        "zhCN": "听说是今天的补给。\n宫里当差这回事，好像过了多少年都没变。真累啊，同情你。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

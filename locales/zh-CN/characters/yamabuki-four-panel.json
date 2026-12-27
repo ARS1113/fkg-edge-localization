@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 4,
-      "characterOrSkinIds": [
-        161901001
-      ],
-      "audioResource": "c/161901/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "これあげる。まあ、いつも頑張ってるみたいだしな。",
-        "zhCN": "这个给你。\n嗯，看你平时也挺努力的。"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/161901/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

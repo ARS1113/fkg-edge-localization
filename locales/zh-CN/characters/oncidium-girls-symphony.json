@@ -17,21 +17,6 @@
   "skinNames": {
     "ガールズシンフォニー": "少女交响曲"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        112801001
-      ],
-      "audioResource": "c/112801/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "いいな、いいな～！ご褒美いいな～！",
-        "zhCN": "真好，真好～！有奖励真好呀～！"
-      }
-    }
-  ],
   "entries": {
     "ガールズシンフォニー": "少女交响曲",
     "(ガールズシンフォニー)": "(少女交响曲)",

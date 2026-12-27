@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 9,
-      "characterOrSkinIds": [
-        121303001
-      ],
-      "audioResource": "c/121303/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "団長さんが、私に会いに来てくれた？う、嘘だ。これもきっと何かの陰謀……！",
-        "zhCN": "团长先生特地来看我了？\n骗、骗人的。\n这一定也是什么阴谋……！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/121303/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

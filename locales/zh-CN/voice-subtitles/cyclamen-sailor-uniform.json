@@ -1,0 +1,75 @@
+{
+  "characterVersion": "仙客来(水手服)",
+  "voices": {
+    "c/140901000/fkg_costume_001": {
+      "ja": "騎士学校の宣伝の為とはいえ、また制服を着るとは思いませんでした。この服を着ると……上手くいかなくて、泣いていた頃を思い出します。でも、もう泣きません。それに……堂々と袖を通すことができます……！……とは言っても……、うぅ……やっぱりちょっと恥ずかしいですぅ～……",
+      "zhCN": "虽说是为了给骑士学校做宣传，没想到还会再穿制服。穿上这身衣服，就会想起以前诸事不顺爱哭鼻子的时候。但我不会再哭了，也能堂堂正正地穿上它了……！……话虽如此……呜呜……果然还是有点害羞呀～……",
+      "source": "初入手剧情BIN复用"
+    },
+    "c/140901000/fkg_generalvoice001": {
+      "ja": "やりました。これなら合格ですよね。",
+      "zhCN": "太好了！这样的话就及格了吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_generalvoice001.mp3"
+    },
+    "c/140901000/fkg_generalvoice003": {
+      "ja": "ひどいです。",
+      "zhCN": "太过分了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_generalvoice003.mp3"
+    },
+    "c/140901000/fkg_generalvoice002": {
+      "ja": "からかわないでください。",
+      "zhCN": "请不要捉弄我了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_generalvoice002.mp3"
+    },
+    "c/140901000/fkg_generalvoice004": {
+      "ja": "いいですね。",
+      "zhCN": "真不错呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_generalvoice004.mp3"
+    },
+    "c/140901000/fkg_bootmypagetalk001": {
+      "ja": "おかえりなさい。制服を着ると身が引き締まります。だから学生の頃を思い出して基礎から勉強してました。",
+      "zhCN": "欢迎回来。一穿上制服就觉得整个人都精神起来了，所以我回想起学生时代，正从基础开始学习呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_bootmypagetalk001.mp3"
+    },
+    "c/140901000/fkg_bootmypagetalk002": {
+      "ja": "この学校で人前に立つのは少し勇気がいりますね。恥ずかしいです。あんまりじっと見ないで。ください。",
+      "zhCN": "穿着这身打扮站到人前，还是需要一点勇气的呢。……呜呜……好害羞。请不要一直盯着我……看。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_bootmypagetalk002.mp3"
+    },
+    "c/140901000/fkg_bootmypagetalk003": {
+      "ja": "先輩。今日も1日お疲れ様です。すみません。団長さんのこと先輩って呼んでみたくてでも変でしたよね。ごめんなさい。",
+      "zhCN": "前辈，今天一天您辛苦了。……对不起，我想试着叫团长一声「前辈」，果然还是很奇怪吧。抱歉。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_bootmypagetalk003.mp3"
+    },
+    "c/140901000/fkg_finddoor001": {
+      "ja": "か、課外授業ですか。き……緊張しますけど、い、今の私ならやり遂げられると思いま……やり遂げます！だから団長さん、送り出して……ください！",
+      "zhCN": "课、课外教学吗？虽……虽然有点紧张，可、可是我想现在的我应该能做……我一定会做到的！所以，团长，请您……送我出发吧！",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/140901000/fkg_mypagetalk001": {
+      "ja": "私の制服姿どうでしょうか。似合ってるってありがとうございます。恥ずかしいですけど嬉しいです。",
+      "zhCN": "您觉得我穿制服的样子怎么样呢？说我很适合吗……谢谢您。虽然很害羞，但我好开心。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_mypagetalk001.mp3"
+    },
+    "c/140901000/fkg_mypagetalk002": {
+      "ja": "学生の頃に思い描いていた私に慣れているのでしょうか。この学校をしているとそんな風に思ってもっと頑張らなくちゃですね。",
+      "zhCN": "现在的我，有成为学生时代憧憬的那个自己吗？穿着这身打扮，就不禁会这么想……看来得更加努力才行呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_mypagetalk002.mp3"
+    },
+    "c/140901000/fkg_mypagetalk003": {
+      "ja": "制服少し小さくなった気がします。特にその胸のあたりが私もまだ成長しているってことだと嬉しいです。",
+      "zhCN": "总觉得制服好像变小了一点。特别是……那个，胸口那里。如果这意味着我还在成长的话，我会很开心的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_mypagetalk003.mp3"
+    },
+    "c/140901000/fkg_mypageignore": {
+      "ja": "団長さん私居残りですか。1人は寂しいので早く来てほしいです。",
+      "zhCN": "团长，我是被留堂了吗？一个人好寂寞，希望您快点过来。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 140901000-fkg_mypageignore.mp3"
+    },
+    "c/140901000/fkg_loginbonus": {
+      "ja": "受け取ってください。ふふっ、宿題じゃありませんよ。",
+      "zhCN": "请收下吧。呵呵，这可不是作业哦。",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    }
+  }
+}

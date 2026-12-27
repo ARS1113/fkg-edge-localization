@@ -8,17 +8,6 @@
   "skinNames": {
     "ナース": "护士"
   },
-  "loginBonusVoiceRef": "c/112901/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "characterOrSkinIds": [
-        112901001
-      ],
-      "audioResource": "c/112901/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "客户端路由返回皮肤 ID，独立音频请求为 403。旧档普通台词与绑定版本语音字幕一致，暂按绑定版本推定，待自然签到核实。"
-    }
-  ],
   "entries": {
     "★5トリカブト[ナース]": "★5乌头[护士]",
     "★5トリカブト［ナース］": "★5乌头［护士］",

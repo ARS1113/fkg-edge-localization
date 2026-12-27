@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        110017001
-      ],
-      "audioResource": "c/110017/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "はあ～？出勤しただけでボーナス～？だったらあたしにもくださいよ。不公平でしょうが。",
-        "zhCN": "哈～？来上个班就有奖金拿～？\n那也给我一份啊。\n这也太不公平了吧！"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

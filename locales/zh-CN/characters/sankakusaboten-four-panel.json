@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 4,
-      "characterOrSkinIds": [
-        141003001
-      ],
-      "audioResource": "c/141003/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "お前さん、今日も来たんですね！はい、これをどうぞ。",
-        "zhCN": "你呀，今天也来啦！\n喏，这个给你。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

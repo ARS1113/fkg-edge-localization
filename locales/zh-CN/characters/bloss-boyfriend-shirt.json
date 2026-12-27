@@ -9,22 +9,6 @@
   "skinNames": {
     "彼シャツ": "男友衬衫"
   },
-  "loginBonusReview": [
-    {
-      "clip": 8,
-      "characterOrSkinIds": [
-        130049002,
-        130049003
-      ],
-      "audioResource": "c/130049/fkg_loginbonus.mp3",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "うわー！何これ、何これー！団長ちゃんにプレゼントだって！いいなー！",
-        "zhCN": "哇！这是什么，这是什么呀！\n说是给团长亲的礼物呢！真好呀！"
-      }
-    }
-  ],
   "entries": {
     "ブロス　彼シャツスキン": "布洛丝　男友衬衫皮肤",
     "ブロス「彼シャツ」スキン<br/>常設パック": "布洛丝「男友衬衫」皮肤<br/>常驻礼包",

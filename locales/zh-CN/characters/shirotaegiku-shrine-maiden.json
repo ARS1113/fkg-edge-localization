@@ -13,21 +13,6 @@
   "bonusStageEntries": {
     "ふむ。この場所には、良き出会いがありそうじゃのう。": "唔，看来在这儿能有段好缘分呢。"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        150809001
-      ],
-      "audioResource": "c/150809/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "おお！これは良きものじゃのう！",
-        "zhCN": "哦哦！这可是好东西呀！"
-      }
-    }
-  ],
   "entries": {
     "巫女": "巫女",
     "(巫女)": "(巫女)",

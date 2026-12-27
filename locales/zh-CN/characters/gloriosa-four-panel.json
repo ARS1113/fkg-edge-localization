@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 3,
-      "characterOrSkinIds": [
-        122717001
-      ],
-      "audioResource": "c/122717/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定原版回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "世界花からの贈り物です！どうぞ受け取ってください！",
-        "zhCN": "这是世界花送来的礼物！\n请您收下吧！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/122717/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

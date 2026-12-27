@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        113001001
-      ],
-      "audioResource": "c/113001/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "団長さま、お疲れさまです！よかったらこれ、どうぞ！",
-        "zhCN": "团长大人，辛苦啦！\n不嫌弃的话，请收下这个！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/113001/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

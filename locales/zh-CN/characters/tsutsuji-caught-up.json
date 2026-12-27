@@ -11,22 +11,6 @@
     "巻き込まれた少女": "卷入风波的少女",
     "巻き込まれた少女(専用)": "卷入风波的少女(专用)"
   },
-  "loginBonusReview": [
-    {
-      "clip": 2,
-      "characterOrSkinIds": [
-        134203001,
-        134203002
-      ],
-      "audioResource": "c/134203/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "おかえりなさい、団長様！贈り物が届いていましたよ。",
-        "zhCN": "欢迎回来，团长大人！\n有礼物送来了哦。"
-      }
-    }
-  ],
   "entries": {
     "巻き込まれた少女": "卷入风波的少女",
     "(巻き込まれた少女)": "(卷入风波的少女)",

@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        140807001
-      ],
-      "audioResource": "c/140807/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "だーんちょ、これ、いつも頑張ってるから。お礼っていうか、ご褒美っていうか……プレゼント。",
-        "zhCN": "团～长，这个给你。你一直都这么努力，\n算是谢礼吧，或者说是奖励……\n总之，是送你的礼物。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

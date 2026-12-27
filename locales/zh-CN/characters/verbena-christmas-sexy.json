@@ -12,21 +12,6 @@
   "skinNames": {
     "クリスマス　セクシー": "圣诞　性感"
   },
-  "loginBonusReview": [
-    {
-      "clip": 9,
-      "characterOrSkinIds": [
-        155511001
-      ],
-      "audioResource": "c/155511/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "贈り物が届いてますよ！プレゼントって、いつもワクワクしますよね！",
-        "zhCN": "礼物送到了哦！\n每次收到礼物，都会让人好期待呢！"
-      }
-    }
-  ],
   "entries": {
     "クリスマス　セクシー": "圣诞　性感",
     "(クリスマス　セクシー)": "(圣诞　性感)",

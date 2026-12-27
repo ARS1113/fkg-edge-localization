@@ -9,22 +9,6 @@
   "skinNames": {
     "バナナ": "香蕉"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        111501000
-      ],
-      "audioResource": "c/111501/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "頑張った人にはご褒美をあげちゃいます！はい、どうぞ！",
-        "zhCN": "努力过的人有奖励哦！\n来，请收下！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/111501/fkg_loginbonus",
   "entries": {
     "バナナ": "香蕉",
     "(バナナ)": "(香蕉)",

@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 10,
-      "characterOrSkinIds": [
-        110407001
-      ],
-      "audioResource": "c/110407/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "団長様、補充物資が届いているようですよ～。確認してみてはどうですか～？",
-        "zhCN": "团长大人，补给物资好像送到了哦～\n要不要去确认一下呀～？"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

@@ -12,22 +12,6 @@
   "skinNames": {
     "クリスマス　セクシー": "圣诞　性感"
   },
-  "loginBonusReview": [
-    {
-      "clip": 4,
-      "characterOrSkinIds": [
-        144425001
-      ],
-      "audioResource": "c/144425/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "物じゃなくて、痛みをプレゼントしたら、あなたは一体どんな顔をするのかしら。すっごく興味が湧くわぁ！",
-        "zhCN": "要是我不送你什么物件，\n改送你疼痛，你会露出什么表情呢？\n我可太想看了！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/144425/fkg_loginbonus",
   "entries": {
     "クリスマス　セクシー": "圣诞　性感",
     "(クリスマス　セクシー)": "(圣诞　性感)",

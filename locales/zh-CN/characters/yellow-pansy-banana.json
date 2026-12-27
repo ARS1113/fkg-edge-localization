@@ -9,22 +9,6 @@
   "skinNames": {
     "バナナ": "香蕉"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        111503000
-      ],
-      "audioResource": "c/111503/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "なんで団長だけご褒美をもらえるんだ？ずるいぞ！",
-        "zhCN": "为什么只有团长能拿奖励啊？\n太狡猾了！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/111503/fkg_loginbonus",
   "entries": {
     "バナナ": "香蕉",
     "(バナナ)": "(香蕉)",

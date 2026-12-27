@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 2,
-      "characterOrSkinIds": [
-        160015001
-      ],
-      "audioResource": "c/160015/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "毎日頑張ってる団長さんに、これあげる！有効に使ってくれると嬉しいな！",
-        "zhCN": "团长每天都这么努力，这个送给你！\n要是能派上用场，我就开心啦！"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

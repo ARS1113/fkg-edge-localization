@@ -9,21 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 10,
-      "characterOrSkinIds": [
-        152001001
-      ],
-      "audioResource": "c/152001/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "ご主人様のこと、待ってた。ん？ずっと待ってたよ。",
-        "zhCN": "主人，我在等你。嗯？\n一直在等你哦。"
-      }
-    }
-  ],
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

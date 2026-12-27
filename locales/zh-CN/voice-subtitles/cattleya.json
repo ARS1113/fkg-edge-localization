@@ -1,0 +1,550 @@
+{
+  "characterVersion": "卡特兰",
+  "voices": {
+    "c/112807/fkg_holychristmas003": {
+      "ja": "ご馳走に。綺麗な飾りに。いろんな人の笑顔に。星矢とはよく言ったものだわ。こんなキラキラした夜。私の魔法でも作り出せない。ちょっぴり悔しいくらいよ。",
+      "zhCN": "丰盛的佳肴、漂亮的装饰，还有许许多多人的笑容。叫它「圣夜」还真不是没有道理呢。如此璀璨的夜晚，连我的魔法都变不出来。真是有点让人不甘心呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_holychristmas003.mp3"
+    },
+    "c/112807/fkg_holychristmas001": {
+      "ja": "メリークリスマス。今年のクリスマスは少し静かね。天気があまり良くないからかしら。大丈夫。このくらいの雪ならへっちゃらよ。だからもう少し外にいましょう。いいの。寒いくらいがちょうどいいのよ。あなたとずっとくっついていられるもの。",
+      "zhCN": "圣诞快乐。今年的圣诞节有点安静呢。是因为天气不太好吗？没关系，这点雪根本不在话下。所以再在外面待一会儿吧。没事，冷一点正好。这样就能一直和你贴在一起了嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_holychristmas001.mp3"
+    },
+    "c/112807/fkg_holychristmas002": {
+      "ja": "手作りのケーキ？このキャンドルデンドロビウムだわ。オンシジウムにシンビジウムもいる。これは私ね。あなたも手の込んだことをするのね。嬉しいわ。ねえ。ねえってば。こっち向きなさいよ。私が呼んでるのよ。キスだけじゃいや。あなたの心とあなたのぬくもり全部感じさせなさい。",
+      "zhCN": "亲手做的蛋糕？这根蜡烛是石斛兰啊。文心兰和大花蕙兰也在。这个是我吧。你也挺费心思的嘛，我很高兴。喂，喂，我说你呢，看着这边啦。我在叫你呢。光亲一下可不够，把你的心意和你的温暖，全都让我感受到吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_holychristmas002.mp3"
+    },
+    "c/112807/fkg_gachaget": {
+      "ja": "あなたがこれから私の主になる人？　ふんっ冴えない顔をしてるわねぇ。ええと、最初に言っておくけど私、人に干渉されるの嫌いだから。つまり命令するなってことよ。戦闘には気が向いたときに参加してあげる。わかった？",
+      "zhCN": "你就是今后要成为我主人的人？哼，看起来真不起眼呢。嗯，先说好，我最讨厌被人干涉了。也就是说，别对我发号施令。战斗嘛，等我心情好的时候会帮你参加的。明白了吗？",
+      "source": "初入手/换装剧情（new_112807）复用"
+    },
+    "c/112807/fkg_battlestart001": {
+      "ja": "はあ。面倒くさい。",
+      "zhCN": "唉，真麻烦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_battlestart001.mp3"
+    },
+    "c/112807/fkg_generalvoice001": {
+      "ja": "いい感じだわ。",
+      "zhCN": "感觉不错呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_generalvoice001.mp3"
+    },
+    "c/112807/fkg_battlestart002": {
+      "ja": "暇だから相手してあげるわ。",
+      "zhCN": "反正闲着，就陪你玩玩吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_battlestart002.mp3"
+    },
+    "c/112807/fkg_normalattack001": {
+      "ja": "ほら、吹き飛んぜ。",
+      "zhCN": "看招，飞出去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_normalattack001.mp3"
+    },
+    "c/112807/fkg_normalattack002": {
+      "ja": "おとなしくくらいなさい。",
+      "zhCN": "老实接招吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_normalattack002.mp3"
+    },
+    "c/112807/fkg_generalvoice003": {
+      "ja": "ふんっ",
+      "zhCN": "哼。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_generalvoice003.mp3"
+    },
+    "c/112807/fkg_skillattack001": {
+      "ja": "さっきから図が高いのよ。",
+      "zhCN": "你从刚才起就太嚣张了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_skillattack001.mp3"
+    },
+    "c/112807/fkg_skillattack002": {
+      "ja": "そんなに世界の力を知りたいのね。",
+      "zhCN": "你就这么想见识一下世界的力量吗？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_skillattack002.mp3"
+    },
+    "c/112807/fkg_skillattack003": {
+      "ja": "馬鹿ね。調子に乗りすぎよ。",
+      "zhCN": "真蠢，太得意忘形了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_skillattack003.mp3"
+    },
+    "c/112807/fkg_skillattack004": {
+      "ja": "もう手加減できないわよ。",
+      "zhCN": "我可没法再手下留情了哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_skillattack004.mp3"
+    },
+    "c/112807/fkg_generalvoice002": {
+      "ja": "何その態度。",
+      "zhCN": "你那什么态度。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_generalvoice002.mp3"
+    },
+    "c/112807/fkg_damage001": {
+      "ja": "調子に乗るな。",
+      "zhCN": "别得意忘形。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_damage001.mp3"
+    },
+    "c/112807/fkg_damagetrap001": {
+      "ja": "わざと引っかかってあげたのよ。",
+      "zhCN": "我是故意中招的哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_damagetrap001.mp3"
+    },
+    "c/112807/fkg_criticaldamage001": {
+      "ja": "痛くも痒くもないわ。",
+      "zhCN": "不痛不痒。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_criticaldamage001.mp3"
+    },
+    "c/112807/fkg_dead001": {
+      "ja": "これで本当に1人きりになるわけね。",
+      "zhCN": "这样一来，我就真的孤身一人了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_dead001.mp3"
+    },
+    "c/112807/fkg_generalvoice004": {
+      "ja": "まあまあね。",
+      "zhCN": "还行吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_generalvoice004.mp3"
+    },
+    "c/112807/fkg_victory001": {
+      "ja": "まあ当然ね。",
+      "zhCN": "嗯，理所当然呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_victory001.mp3"
+    },
+    "c/112807/fkg_narrowvictory001": {
+      "ja": "油断しただけよ。",
+      "zhCN": "我只是大意了而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_narrowvictory001.mp3"
+    },
+    "c/112807/fkg_bootmypagetalk001": {
+      "ja": "ふん。何しに来たのよ。",
+      "zhCN": "哼，你来干嘛的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_bootmypagetalk001.mp3"
+    },
+    "c/112807/fkg_easyvictory001": {
+      "ja": "世界に愛される私に負けの2文字はないわ。",
+      "zhCN": "受世界眷爱的本小姐，字典里没有「失败」两个字。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_easyvictory001.mp3"
+    },
+    "c/112807/fkg_existence001": {
+      "ja": "生意気よ。",
+      "zhCN": "真嚣张。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_existence001.mp3"
+    },
+    "c/112807/fkg_existence002": {
+      "ja": "やるじゃない。もっと痛い目に合わせてあげるわ。",
+      "zhCN": "挺能干的嘛。我会让你吃更多苦头的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_existence002.mp3"
+    },
+    "c/112807/fkg_bootmypagetalk002": {
+      "ja": "また来たの。あなたも暇人ね。",
+      "zhCN": "又来了啊，你也真是够闲的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_bootmypagetalk002.mp3"
+    },
+    "c/112807/fkg_defeat001": {
+      "ja": "暇つぶしにもならなかったわね。",
+      "zhCN": "连打发时间都不够格呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_defeat001.mp3"
+    },
+    "c/112807/fkg_defeat002": {
+      "ja": "もう終わっちゃったの。つまらないわね。",
+      "zhCN": "这就结束了吗？真没意思。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_defeat002.mp3"
+    },
+    "c/112807/fkg_bootmypagetalk003": {
+      "ja": "ちょっとお昼寝の邪魔をしないでよ。",
+      "zhCN": "喂，别打扰我午睡啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_bootmypagetalk003.mp3"
+    },
+    "c/112807/fkg_finddoor001": {
+      "ja": "なにここ？ステージ？",
+      "zhCN": "这是什么地方？关卡吗？",
+      "source": "角色基础JSON（bonusStageEntries）复用"
+    },
+    "c/112807/fkg_findout001": {
+      "ja": "他のフラワーナイト気をつけないと。",
+      "zhCN": "其他花骑士……得小心点了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_findout001.mp3"
+    },
+    "c/112807/fkg_enjoyment001": {
+      "ja": "私小さい頃からずっと屋敷に幽閉されてたのよ。この強すぎる魔力のせいでね。そのことを恨んだこともあったけどだんだんどうでも良くなっていったわ。おかげで面倒くさい人付き合いをしなくて済んだしね。",
+      "zhCN": "我从小就一直被幽禁在宅邸里哦。因为这股过强的魔力呢。虽然也曾经怨恨过这件事，但渐渐地就无所谓了。多亏了那样，也省去了麻烦的人际交往呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment001.mp3"
+    },
+    "c/112807/fkg_ptselect001": {
+      "ja": "はあ、私面倒くさいわね。",
+      "zhCN": "唉，我……真是嫌麻烦呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_ptselect001.mp3"
+    },
+    "c/112807/fkg_ptselect002": {
+      "ja": "ちょうど暇だったしついていってあげるわ。",
+      "zhCN": "反正刚好闲着，就跟你一起去吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_ptselect002.mp3"
+    },
+    "c/112807/fkg_equipchange001": {
+      "ja": "悪くないわね。",
+      "zhCN": "还不赖呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_equipchange001.mp3"
+    },
+    "c/112807/fkg_enjoyment002": {
+      "ja": "私が1番嫌いなのは私のことを分かった気になって近づいてくるやつよ。自分のことは自分にしか分からないっていうのに間抜けな話だわ。だからあなたも私に嫌われたくなかったら知ったような口を聞かないことね。",
+      "zhCN": "我最讨厌的，就是自以为很了解我而凑过来的家伙。明明自己的事情只有自己才知道，真是蠢透了。所以你如果不想被我讨厌，就别摆出一副自以为是的口气。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment002.mp3"
+    },
+    "c/112807/fkg_charalevelup001": {
+      "ja": "また世界から愛されてしまったわね。",
+      "zhCN": "又受世界眷爱了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_charalevelup001.mp3"
+    },
+    "c/112807/fkg_evolut001": {
+      "ja": "人との繋がりで強くなれるものなのね。",
+      "zhCN": "原来人与人之间的羁绊，也能让人变强啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_evolut001.mp3"
+    },
+    "c/112807/fkg_flowering001": {
+      "ja": "私は世界に愛されている。当然の結果ね。だけどこの力は世界のためになんか使ってあげない。私が力を振るうのはあなたのためだっけ。太陽が消えるその時まであなただけのために戦ってあげるわ。",
+      "zhCN": "我受世界眷爱，这也是理所当然的结果。不过，我才不会把这股力量用在什么世界身上。我挥舞力量，只为了你。直到太阳熄灭的那一刻，我都只为你而战。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_flowering001.mp3"
+    },
+    "c/112807/fkg_freegachaplay": {
+      "ja": "また面倒くさいやつが増えそうね。",
+      "zhCN": "感觉又要多出麻烦的家伙了呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_freegachaplay.mp3"
+    },
+    "c/112807/fkg_mypagetalk001": {
+      "ja": "暖かいスープが飲みたいわね。",
+      "zhCN": "想喝碗热汤呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk001.mp3"
+    },
+    "c/112807/fkg_enjoyment003": {
+      "ja": "屋敷にいた間いろいろな書物を読んでそこに描かれてる風景や人との繋がりを想像してたわ。その想像があなたが屋敷の外に連れ出してくれたおかげで今現実のものになってる。ほんの少しだけど感謝してるわ。ありがたく思いなさい。",
+      "zhCN": "待在宅邸里的那段日子，我读了各种各样的书，想象着书里描绘的风景和人与人之间的羁绊。而多亏你把我带出了宅邸，那些想象如今正在变成现实。虽然只有一点点，但我还是挺感激你的。好好受着这份感激吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment003.mp3"
+    },
+    "c/112807/fkg_mypagetalk002": {
+      "ja": "私を愛してくれるのは世界だけよ。",
+      "zhCN": "会爱着我的，只有世界而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk002.mp3"
+    },
+    "c/112807/fkg_staminamax": {
+      "ja": "元々最強だけど今の私は蝶がつくほど最強よ。",
+      "zhCN": "我本来就是最强，但现在的我可是前面能加个「超」字的最强哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_staminamax.mp3"
+    },
+    "c/112807/fkg_mypagetalk003": {
+      "ja": "はい。うん。誰か私のことを話してるわね。",
+      "zhCN": "阿嚏……嗯，一定是谁在说我呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk003.mp3"
+    },
+    "c/112807/fkg_mypageignore": {
+      "ja": "何よ今更のこの子。うん。",
+      "zhCN": "干嘛啊，事到如今还慢悠悠地晃过来……哼。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypageignore.mp3"
+    },
+    "c/112807/fkg_present001": {
+      "ja": "つまらなそうなものだけど受け取ってあげるわ。",
+      "zhCN": "虽然看起来没什么意思，但我就收下吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_present001.mp3"
+    },
+    "c/112807/fkg_present002": {
+      "ja": "ま、まあせっかくだからもらってあげるわ。",
+      "zhCN": "既、既然你这么有心，那我就收下吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_present002.mp3"
+    },
+    "c/112807/fkg_stagestart001": {
+      "ja": "はあ。歩きたくない。",
+      "zhCN": "唉，不想走路。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_stagestart001.mp3"
+    },
+    "c/112807/fkg_stagestart002": {
+      "ja": "グズグズしないで行くわ。",
+      "zhCN": "别磨蹭了，出发吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_stagestart002.mp3"
+    },
+    "c/112807/fkg_title001": {
+      "ja": "フラワーナイトガール。",
+      "zhCN": "美少女花骑士",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_title001.mp3"
+    },
+    "c/112807/fkg_loginbonus": {
+      "ja": "まあ、よくやってるんじゃない？",
+      "zhCN": "嗯，干得还不错嘛？",
+      "source": "角色基础JSON（loginBonusVoiceEntries）复用 + 原音核对"
+    },
+    "c/112807/fkg_mypagetalk004": {
+      "ja": "はあ、退屈だわ。人暴れしたい気分。ほらこの私が珍しくやる気になってるのよ。どこかに連れ出したらどう",
+      "zhCN": "唉，好无聊啊，真想大闹一场。喏，本小姐难得这么有干劲呢，带我去哪儿逛逛怎么样？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk004.mp3"
+    },
+    "c/112807/fkg_mypagetalk005": {
+      "ja": "昨日からくしゃみが全然止まんないわ。世界中で噂されてる気分。",
+      "zhCN": "从昨天开始喷嚏就完全停不下来了，感觉全世界都在议论我一样。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk005.mp3"
+    },
+    "c/112807/fkg_mypagetalk006": {
+      "ja": "定期的に言わないと忘れられそうだから言っておくけど面倒くさいことは今も嫌いよ。そこんとか忘れないように。",
+      "zhCN": "感觉不定期说一遍你就要忘了，所以我再提醒你一次：我现在也一样讨厌麻烦的事。这一点可别忘了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_mypagetalk006.mp3"
+    },
+    "c/112807/fkg_enjoyment004": {
+      "ja": "辛いことも悲しいことも何もかもが新鮮よ。昔はそういうのも全部本でしか読んだことがなかったの。そりゃきついことはきついけど何もないより100倍ましよ。",
+      "zhCN": "无论是痛苦的事还是悲伤的事，一切都好新鲜。以前这些事我全都只在书里读到过。虽说难受确实是难受，但比什么都没有强上一百倍。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment004.mp3"
+    },
+    "c/112807/fkg_enjoyment005": {
+      "ja": "あなたと出会えたこと感謝するべきでしょうね。いろいろな経験ができているのはあなたのおかげだし。その意外そうな顔は何よ。もう私だってお礼くらい普通にするの。",
+      "zhCN": "能遇见你，确实应该表示感谢呢。能有这么多经历，也都是多亏了你。你那一脸意外的表情是怎么回事？真是的，就算是我，也是会好好道谢的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment005.mp3"
+    },
+    "c/112807/fkg_enjoyment006": {
+      "ja": "今まで私は世界に愛されてきたわ。次は私が世界を愛してあげる番なのかも。こんな風に思うなんて私も変わったわね。一体誰のせいかしら。",
+      "zhCN": "至今为止，一直是世界在爱着我。接下来，或许该轮到我来爱这个世界了。我居然会有这种想法，真是变了不少呢。到底是拜谁所赐呢？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_enjoyment006.mp3"
+    },
+    "c/112807/fkg_present003": {
+      "ja": "相変わらず小細工が好きな男ね。ま、受け取ってあげるわ。",
+      "zhCN": "还是那么喜欢耍小把戏的男人呢。算了，我就收下吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_present003.mp3"
+    },
+    "c/112807/fkg_present004": {
+      "ja": "と、取り乱したわ。しかしあなたのセンスも少しはましになったようね。評価してあげる。",
+      "zhCN": "我、我失态了。不过，你的品味好像也稍微长进了一点呢。我就夸夸你吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_present004.mp3"
+    },
+    "c/112807/fkg_newyear001": {
+      "ja": "新年早々遅刻とかいい度胸ね。せっかく早起きしていろいろと準備したのに。何ニヤニヤしてるのよ。着付けとかヘアメイクとかもいろいろあるでしょ。それでいつもより早く起きただけなんだから。",
+      "zhCN": "新年伊始就迟到，胆子不小嘛。亏我特意早起做了各种准备。你傻笑什么啊？穿和服、做发型化妆之类的，本来就有很多事要做吧？我只是因此比平时起早了点而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_newyear001.mp3"
+    },
+    "c/112807/fkg_newyear002": {
+      "ja": "おみくじこんなの信じるなんて馬鹿みたい。子供じゃないんだから。あなたは大吉。そう。私は大うん。もう一回引いてくるわ。",
+      "zhCN": "御神签？信这种东西简直像个笨蛋，又不是小孩子了。你抽到的是大吉？是吗。我抽到的是大……嗯，我再去抽一次。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_newyear002.mp3"
+    },
+    "c/112807/fkg_valentine001": {
+      "ja": "はい、これ。バレンタインのチョコよ。ありがたく受け取りなさい。別に大したことないわよ。このくらい魔法を使えば楽勝なんだから。あ、こ、この怪我はなんでもないの。ちょっと犬に噛まれただけよ。言っておくけどデンドロビウムの手は借りてないからね。",
+      "zhCN": "喏，这个。情人节的巧克力哦，怀着感激收下吧。也没什么大不了的啦，这种程度只要用点魔法还不是小菜一碟。啊，这、这点伤没什么啦，只是稍微被狗咬了一下而已。先说好，我可没有找石斛兰帮忙哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_valentine001.mp3"
+    },
+    "c/112807/fkg_valentine002": {
+      "ja": "ねえここに置いてあったチョコ知らない。あれ、練習用に作った失敗作なんだけど。は、食べた。あ、す、そう。練習用だからあまり美味しくないと思うんだけど。う、それとあのハートマークはふざけて書いただけなんだからね。",
+      "zhCN": "喂，你知不知道放在这里的巧克力去哪儿了？那个是我拿来练习的失败作……啊，你吃了？这、这样啊……因为是练习作，我想味道应该不怎么样……唔，还有那个爱心图案，我只是闹着玩随便画上去的而已！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_valentine002.mp3"
+    },
+    "c/112807/fkg_whiteday001": {
+      "ja": "屋敷に大きな箱が届いたんだけどこれ送り主はあなたよね。まだ中身は見てないわ。だって怪しいんですもの。中にオンシジュームとか入ってないでしょうね。いいから開けてみろって。分かってるわよそんなこと。そのためにあなたを呼んだんだから。",
+      "zhCN": "宅邸里送来了一个大箱子，寄件人是你对吧？我还没看里面呢，因为总觉得很可疑嘛。里面该不会装着文心兰之类的吧？「别废话快打开看看」？我知道啦，那种事用不着你说，我就是为此才叫你过来的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_whiteday001.mp3"
+    },
+    "c/112807/fkg_whiteday002": {
+      "ja": "待って、デンドロビウム。今手が離せないの。リボンがうまく決まらなくて。ねえ、食事に行くならどっちの色があ、手。来たなら来たって言いなさいよ。もう今夜のデートは高くつくわよ。お返しなんてものじゃ済ませないんだから。",
+      "zhCN": "等等，石斛兰，我现在腾不开手。蝴蝶结怎么都系不好。喂，要是去吃饭的话，哪种颜色……啊、诶！来了就说一声啊！真是的，今晚的约会可要让你破费了，光靠回礼可不够糊弄过去的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_whiteday002.mp3"
+    },
+    "c/112807/fkg_spring001": {
+      "ja": "眠い。なんで春ってこんなに眠いのかしら。ねえ、ちょっと休みましょうよ。そんなに急がなくたっていいでしょ。私寝るからあなたはそこに座って。そ、そこ。我慢しなさいよね。私枕がないと眠れないんだから。",
+      "zhCN": "好困。为什么春天会这么困呢？喂，稍微休息一下嘛，也不用那么赶吧。我要睡了，你坐到那边去。对，就是那里。给我忍着点啊，没有枕头我可睡不着。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_spring001.mp3"
+    },
+    "c/112807/fkg_spring002": {
+      "ja": "こんな風の強い日に外に出るなんて馬鹿じゃないの。私はいいわよ。お花見ならまた今度ね。しつこいわね。今風呂をしたばかりなんだからお外はやだって言ってるの。",
+      "zhCN": "在风这么大的日子出门，是不是傻啊？我才不要呢。赏花什么的下次再说吧。真缠人呢。我都说了我刚吹好头发，不想出门！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_spring002.mp3"
+    },
+    "c/112807/fkg_tanabata001": {
+      "ja": "短冊にお願い事なんてなかなか面白いことを考えるじゃない。あれねえ、ちょっとここがうまく結べないわ。いやよ。一番高いところに付けたいの。あなた踏み台になって頂戴。こら、下向いてなさいよ、下。スカートの中覗いたら川に流すからね。",
+      "zhCN": "在许愿签上写愿望，想法倒挺有趣的嘛。哎呀，喂，这里我不太会系。我不要，我就想挂在最高的地方。你来给我当垫脚凳吧。喂，给我低着头，看着下面！要是敢偷看我裙底，我就把你扔到河里冲走！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tanabata001.mp3"
+    },
+    "c/112807/fkg_tanabata002": {
+      "ja": "天の川を挟んで暮らす2人には友達はいるのかしら。1年に1度しか恋人に会えないのは悲しいけどその間ずっと1人でいる方が寂しいと思うのよね。私は別に寂しくないわ。だって私は1人じゃないもの。今も昔もね。",
+      "zhCN": "隔着银河生活的两个人，他们有朋友吗？一年只能见恋人一次固然难过，但在那期间一直独自一人，我觉得才更寂寞呢。我倒没什么好寂寞的，因为我并不是一个人。无论现在，还是过去。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tanabata002.mp3"
+    },
+    "c/112807/fkg_summer001": {
+      "ja": "暑い。ちょっとあんまりくっつかないでくれる。海にまで来てベタベタするとか本当信じられない。1人用のパラソルなんだから仕方ないって。これ私のなんだからね。",
+      "zhCN": "好热。喂，能不能别贴我这么近？都跑到海边来了还黏黏糊糊的，真让人受不了。你说「这是单人遮阳伞，没办法」？这明明是我的好不好。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_summer001.mp3"
+    },
+    "c/112807/fkg_summer002": {
+      "ja": "ねえあなたプールって行ったことある。海と違ってね大きな箱に水をためて日焼けしないで水遊びができるのよ。デンドロビウムがそのチケットをくれたんだけど興味はあるかしら。あなたがどうしても行きたいって言うなら付き合ってあげてもいいわ。ねえ、行きたい。行きたいでしょ。",
+      "zhCN": "喂，你去过游泳池吗？和海边不一样，那是往大箱子里蓄满水，不用晒太阳也能玩水的地方哦。石斛兰给了我那里的门票，你有兴趣吗？要是你非想去不可的话，陪你去倒也行。喂，你想去吗？肯定想去的吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_summer002.mp3"
+    },
+    "c/112807/fkg_tsukimi001": {
+      "ja": "何よ。月ばっかりに夢中になっちゃって。私が本気を出せば月を落とすくらいわけないんだからね。た、試したことないからできるかわからないけどもうちょっとは私のことも見なさいよ。",
+      "zhCN": "干嘛啊，光顾着盯着月亮看。要是本小姐认真起来，把月亮拽下来都不在话下哦。虽、虽然没试过不知道行不行，但你也稍微多看看我嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tsukimi001.mp3"
+    },
+    "c/112807/fkg_tsukimi002": {
+      "ja": "屋敷のバルコニーから見る月もなかなかのものでしょう。それにしてもお月見の季節になるとみんなして月を見るだなんて不思議だわ。月なんて子供の頃からしょっちゅう見ていたからもう見飽きちゃったわよ。話し相手がいる人は1人で月を見る必要なんてないのかもしれないわね。",
+      "zhCN": "从宅邸阳台看到的月亮，也挺不错的吧？话说回来，一到赏月的季节大家就都去看月亮，真是奇怪。月亮这种东西我从小就看了无数次，早就看腻了。有说话对象的人，或许根本没必要一个人去看月亮吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tsukimi002.mp3"
+    },
+    "c/112807/fkg_autumn001": {
+      "ja": "全く。ダイエットだなんて情けないわよ。食欲の秋とかなんとか言って好き勝手に食べるからそうなるの。私うん、そういえば胸が少しきつくなったけどと、特に変わってないわ。変わってないわよね。変わってないでしょ。ちょっとなんとか言いなさいよ。",
+      "zhCN": "真是的，居然要减肥，真没出息。就是因为嚷嚷着什么食欲之秋，想吃什么就吃什么，才会变成这样。我？嗯，这么说来胸口是稍微紧了点，不过、不过没什么变化哦！没变对吧？没变吧？喂，快说点什么啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_autumn001.mp3"
+    },
+    "c/112807/fkg_autumn002": {
+      "ja": "すっかり日が短くなったわね。外で遊んでいる子供たちも家に帰るのが早くなったわ。で、別に寂しくなんてないわよ。ただすぐ暗くなるから帰り道が心配なだけなんだから。面倒くさい。なんで私がおばけ屋敷",
+      "zhCN": "白天已经变得很短了呢。在外面玩的孩子们也回家得更早了。我、我才没有觉得寂寞呢。只是天黑得太快，有点担心他们回家的路而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_autumn002.mp3"
+    },
+    "c/112807/fkg_halloween001": {
+      "ja": "はあ、だなんてくだらない遊びに付き合わなきゃならないのよ。ちょっとそこ。出てくるタイミング早いわよ。私が脅かしてから飛び出すの。もう一度やり直して。全く。どいつもこいつも屋敷をなめすぎなのよ。",
+      "zhCN": "唉，真麻烦。为什么我非得陪着玩鬼屋这么无聊的游戏不可啊？喂，那边的！你出来的时机太早了啦！要等我吓完人再蹦出来。重来一次！真是的，一个个都太小看这座宅邸了。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_halloween001.mp3"
+    },
+    "c/112807/fkg_halloween002": {
+      "ja": "ねえ、いい加減子供たちの相手するの疲れたんだけど大体なんで私が魔女役なのよ。どうせなら女王様とかお姫様にしなさいよね。な、また言いわばれてる。しょうがないわね。子供って本当単純。何よその目。言っておくけど楽しんでなんかないんだからね。",
+      "zhCN": "喂，陪小孩子玩我已经差不多累了。说到底，为什么是我来演魔女啊？要演也该让我演女王或者公主才对嘛。啊……又在叫我了。真是没办法，小孩子果然单纯。你那是什么眼神？先说好，我才没有玩得很开心呢！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_halloween002.mp3"
+    },
+    "c/112807/fkg_winter001": {
+      "ja": "へっくち。うん、ふぶいてきたわね。街に戻るまでの間なら私の魔法でなんとか抑えることはできるわ。でも今日の私はちょっと体調が悪いの。だからね。わかるでしょ。はあ、わからない。と、止まって行きなさいって言ってるの。",
+      "zhCN": "阿嚏……嗯，刮起暴风雪了呢。如果只是坚持到回城里为止，用我的魔法倒还能勉强压住。不过今天的我身体有点不太舒服。所以嘛……你懂的吧？唉，听不懂吗？我、我是叫你留宿一晚再走啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_winter001.mp3"
+    },
+    "c/112807/fkg_winter002": {
+      "ja": "お鍋が食べたいわ。あなたちょっと作ってくれない。作れないわけじゃないけどたまには私のために料理するっていうのも悪くないでしょ。ねえ、聞いてる。ねえってばあ。",
+      "zhCN": "我想吃火锅了。你能不能帮我做一下？也不是我自己不会做，不过偶尔为我下厨也不错吧？喂，你在听吗？喂，我说你啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_winter002.mp3"
+    },
+    "c/112807/fkg_tanabata003": {
+      "ja": "ふむふむ。人の短冊を読むのも楽しいわね。デンドロビウムは何を書いてるのかしら。気になるわ。あなたも探すのを手伝いなさい。",
+      "zhCN": "嗯嗯，看看别人的许愿签也挺有意思的呢。石斛兰会写些什么呢？真让人好奇。你也来帮我找找。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tanabata003.mp3"
+    },
+    "c/112807/fkg_summer003": {
+      "ja": "それにしても今日も暑いわね。はあ。これだけ暑いなら水着でもいいくらいだわ。お何を期待してるのよ。さすがに今から着替えたりはしないわよ。",
+      "zhCN": "话说今天也真热呢。唉，这么热的话穿泳装都不为过呢。啊、你在期待什么啊？我当然不会现在就去换啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_summer003.mp3"
+    },
+    "c/112807/fkg_tsukimi003": {
+      "ja": "ほら。柔らかくて弾力もあって美味しいでしょ。はあ。ちょっと大きすぎですって。贅沢言わないの。お団子なんて初めて作ったんだから。",
+      "zhCN": "喏，又软又有嚼劲，很好吃吧？哈？「稍微有点太大了」？别挑剔啦，我这可是第一次做团子呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tsukimi003.mp3"
+    },
+    "c/112807/fkg_autumn003": {
+      "ja": "うう。体のサイズを測るのは憂鬱ね。デンドロビウムに不用品を買いに行ってもらわないといけないし仕方ないのはわかるんだけど。",
+      "zhCN": "唔……量身体尺寸真是让人郁闷呢。虽然知道得让石斛兰去帮我买冬装，也是没办法的事啦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_autumn003.mp3"
+    },
+    "c/112807/fkg_halloween003": {
+      "ja": "今夜はハロウィンよ。覚悟しなさい。あなたにはオンシジューム直々の悪戯をしてあげる。部屋で1人で待ってなさい。1人よ。約束よ。",
+      "zhCN": "今晚可是万圣节哦，做好心理准备吧。我要对你使出文心兰亲传的恶作剧。你一个人乖乖待在房间里等着吧。要一个人哦，说好了！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_halloween003.mp3"
+    },
+    "c/112807/fkg_winter003": {
+      "ja": "私の魔法を使えば団を取ることができるわ。でも大事な人と毛布にくるまる方が体だけじゃなくて心も温まると思うの。だからえ、え、くち。うん。ほら早くお布団に入りましょう。あなたに言ってるの。さっさとしなさいよ。もう。",
+      "zhCN": "用我的魔法确实能取暖。不过我觉得，和重要的人一起裹在毛毯里，不光身体，连心里也能暖起来。所以，啊、阿嚏！……嗯，好啦，快点钻进被窝吧。说的就是你，动作快点啦，真是的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_winter003.mp3"
+    },
+    "c/112807/fkg_newyear004": {
+      "ja": "あけましておめでとうございます。今年もよろしくお願いします。なによ。私が敬語で挨拶するのが変かしら。新年の挨拶なんだし普通のことでしょ。",
+      "zhCN": "新年快乐，今年也请多指教。干嘛啊，我用敬语打招呼很奇怪吗？这可是新年问候，很正常吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_newyear004.mp3"
+    },
+    "c/112807/fkg_valentine004": {
+      "ja": "この私がチョコレートをあげたんだからそれ相応のお礼は期待するわよ。最低でも直接私にきなさい。いいわね。それでそのよければそのまま1日付き合うとかそれくらいしなさいよ。",
+      "zhCN": "既然本小姐送了你巧克力，那我可是很期待你给出相应的回礼哦。至少也要亲自拿来给我，听见了吗？然后嘛，那个……要是可以的话，就那样陪我一整天什么的，做到这点程度总行吧！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_valentine004.mp3"
+    },
+    "c/112807/fkg_whiteday004": {
+      "ja": "お返しでも何でもプレゼントを渡す時には言うことがあるでしょ。受け取ってとかそういうのと一緒にほらあれよ。その気持ちとかそういうのを言葉にするとかそういうもう察しなさいよ。",
+      "zhCN": "不管是回礼还是什么，送礼物的时候总有该说的话吧？和「收下吧」之类的话一起，喏，就是那个啊，把心意之类的用语言表达出来什么的……真是的，你自己体会啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_whiteday004.mp3"
+    },
+    "c/112807/fkg_spring004": {
+      "ja": "あなた夜にお花見をしたことある。昼間とは違った良さがあるわよ。よかったら私と一緒に今夜出かけてみない。あそうそうデンドロビウムには内緒よ。",
+      "zhCN": "你晚上赏过花吗？和白天比起来，别有一番风味哦。要是愿意的话，今晚要不要和我一起出门看看？啊，对了，要瞒着石斛兰哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_spring004.mp3"
+    },
+    "c/112807/fkg_tanabata004": {
+      "ja": "ねねえ天の川と私どっちがきれい。即答しなきゃだめでしょ。恥をしのんで聞いたんだから気を利かせなさいよ。バカ。",
+      "zhCN": "喂、喂，银河和我哪个更好看？这种问题不是应该马上回答吗！我可是强忍着羞耻才问的，你倒是机灵点啊，笨蛋。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tanabata004.mp3"
+    },
+    "c/112807/fkg_summer004": {
+      "ja": "いつか私も夏祭り行ってみたいわ。オンシジュームやシンビジュームとそのついでにあなたとももちろん人がたくさんいる場所は無理だってわかってる。わかってるけどそう思うの。もうそんな顔しないで行ってみただけよ。",
+      "zhCN": "真希望有一天我也能去夏日祭看看。和文心兰、大花蕙兰一起，顺便也带上你。……我当然知道，人多的地方我去不了。我知道的，可还是会这么想。真是的，别露出那种表情嘛，我只是随口说说而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_summer004.mp3"
+    },
+    "c/112807/fkg_tsukimi004": {
+      "ja": "今更月なんか見てもって思ったけどあなたと一緒だとなんか新鮮ね。あなたひょっとして魔法でも使った。",
+      "zhCN": "本来还觉得事到如今看月亮有什么意思，可和你在一起，总觉得还挺新鲜的。你该不会偷偷用了什么魔法吧？",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tsukimi004.mp3"
+    },
+    "c/112807/fkg_autumn004": {
+      "ja": "秋の夜は長いから退屈で嫌いだったの。でも今はもう平気。あなたと出会ったから私たらつい口が滑ったわ。暇つぶしの相手って意味よ。本当にそれだけなんだから。",
+      "zhCN": "秋天的夜晚很漫长，所以我以前讨厌它无聊。不过现在已经不要紧了，因为遇见了你……哎呀，我一不小心说漏嘴了。我是说你是个打发时间的对象，真的只是这样而已。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_autumn004.mp3"
+    },
+    "c/112807/fkg_halloween004": {
+      "ja": "私に似合うのはやっぱり女王様やお姫様役の仮想よね。そうなるとあなたは馬がいいかしら。この私の愛馬ってことよ。光栄に思いなさい。",
+      "zhCN": "适合我的装扮，果然还是女王或者公主的角色呢。这样一来，你就扮马好了。也就是本小姐的爱马哦，感到光荣吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_halloween004.mp3"
+    },
+    "c/112807/fkg_winter004": {
+      "ja": "うう寒い寒い。こんな日にも討伐に出るわけ。もうこうなったら害虫に八つ当たりしてやるわ。なんでこんな寒いのよってね。見てなさい。",
+      "zhCN": "唔，好冷好冷。这种日子也要出门讨伐吗？既然这样，我就拿害虫撒气好了，质问它们干嘛这么冷。你就瞧好吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_winter004.mp3"
+    },
+    "c/112807/fkg_holychristmas004": {
+      "ja": "あなたクリスマスに欲しいものとかないの。叶えられる範囲なら叶えてあげる。その代わり私の欲しいものも頂戴。あのねあなたにたった一言だけ言って欲しい言葉があるの。",
+      "zhCN": "你圣诞节没有什么想要的东西吗？只要在我力所能及的范围内，我都帮你实现。作为交换，也要把我要的东西给我。那个呢，我想让你对我说一句话，就一句话。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_holychristmas004.mp3"
+    },
+    "c/112807/fkg_newyear005": {
+      "ja": "あなたもしかしてお正月から害虫討伐に出かける気。まさに仕事の虫ね。しょうがない。私も付き合ってあげる。出かける時はいつでも言いなさい。",
+      "zhCN": "你该不会打算正月里就去讨伐害虫吧？真是个工作狂呢。真没办法，我也陪你一起去吧。要出门的时候随时叫我。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_newyear005.mp3"
+    },
+    "c/112807/fkg_valentine005": {
+      "ja": "チョコレート以外にもおまけがあるの。はい。お手紙。言っておくけど普通の手紙だから。日頃の不満とか直して欲しい癖とかおお礼とか思ってることとかそういうのを書いただけ。書いてあるのは全部本音よ。",
+      "zhCN": "除了巧克力之外还有附赠品哦。喏，信。先说好，这只是普通的信而已。我只是把平时对你的不满啊、希望你改掉的习惯啊，还有道、道谢啦、心里的想法之类的写了上去而已。写在上面的全都是真心话哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_valentine005.mp3"
+    },
+    "c/112807/fkg_whiteday005": {
+      "ja": "大事な人から贈り物をもらうのって結構嬉しいものね。なんでもないわ。独り言よ。さあ今日は1日私に尽くしてもらうわよ。",
+      "zhCN": "收到重要的人送的礼物，还真是挺令人开心的呢。……没什么，我自言自语呢。好了，今天一整天你都得好好伺候我哦。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_whiteday005.mp3"
+    },
+    "c/112807/fkg_spring005": {
+      "ja": "春は出会いの季節感。何かと面倒が多いけどあなたと出会ってわかったことが1つあるわ。面倒だけど何もないよりマシってこと。",
+      "zhCN": "春天是邂逅的季节啊。虽然各种麻烦事不少，但遇见你之后我明白了一件事：虽然麻烦，可总比什么都没有强。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_spring005.mp3"
+    },
+    "c/112807/fkg_tanabata005": {
+      "ja": "もしもあなたと私が夜空で引き離されたら答えは決まってるわよね。あなたは私のあるじなんだから天の川くらい根性で渡ってきなさい。",
+      "zhCN": "如果我和你在夜空中被分开了，答案不是早就定好了吗？你既然是我的主人，区区银河，给我凭毅力跨过来啊！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tanabata005.mp3"
+    },
+    "c/112807/fkg_summer005": {
+      "ja": "ほら見て見て。こんなに肌が焼けちゃった。雪焼けには慣れてるんだけど。ちょっと触っちゃだめよ。ピリピリするんだから。",
+      "zhCN": "你看你看，皮肤都晒成这样了。雪地晒伤我倒是习惯了。喂，不准碰哦，刺痛着呢。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_summer005.mp3"
+    },
+    "c/112807/fkg_tsukimi005": {
+      "ja": "せっかく綺麗な私と綺麗な月夜に2人きりなのよ。何か気の利いたことを言ったりしないわけ。いくらでも言うことはあるでしょ。全くそういうところがもう黙って見つめられるのが1番照れるのよ。",
+      "zhCN": "难得漂亮的本小姐和你在美丽的月夜里两人独处，你难道就不会说句好听的话吗？能说的话明明多得是吧？真是的，你就是这样……光是被你默默盯着看，才最让人害羞的啊。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_tsukimi005.mp3"
+    },
+    "c/112807/fkg_autumn005": {
+      "ja": "過ごしやすくなってきたしあなたも運動してみたら。そうだ。私とデンドロビウムで稽古をつけてあげるわ。私たち2人を同時に相手にできるなんて貴重な経験よ。安全は保証できないけど。ほらやるわよ。",
+      "zhCN": "天气变得舒服多了，你也稍微运动一下怎么样？对了，我和石斛兰来陪你切磋吧。能同时应付我们两个人，这可是很难得的经验哦。虽然没法保证你的安全就是了。好，开始啦！",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_autumn005.mp3"
+    },
+    "c/112807/fkg_halloween005": {
+      "ja": "いやあおばけ怖い。ほらあなたもこんな風に本気で怖がりなさいよ。せっかくみんなが仮装してくるんだから練習しとかないと本番でしくじるわよ。",
+      "zhCN": "呀啊，鬼好可怕！喂，你也要像这样真心害怕一下嘛。难得大家都精心变装过来，不先练习一下，到了正式上场可是会搞砸的。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_halloween005.mp3"
+    },
+    "c/112807/fkg_winter005": {
+      "ja": "ウィンターローズ出身でも寒いものは寒いの。冬は暖かくして屋敷にいるのが1番よ。あなたも好きにくつろぎなさい。",
+      "zhCN": "就算是冬之蔷薇出身，冷就是冷嘛。冬天还是暖暖和和地待在宅邸里最舒服了。你也随便放松吧。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_winter005.mp3"
+    },
+    "c/112807/fkg_holychristmas005": {
+      "ja": "雪が降り始めたわね。まるでお祝いの紙吹雪みたい。やっぱり世界は私をうん私たちを愛してくれてるのかしら。きっとそうよね。私と一緒なら祝福されて当然よ。ホワイトクリスマスなんて世界も気が利くじゃない。",
+      "zhCN": "开始下雪了呢，就像庆祝用的纸屑一样。果然世界还是眷爱着我……不，眷爱着我们的吧？一定是这样。只要和我在一起，受到祝福也是理所当然的。居然准备了白色圣诞节，这个世界还挺懂事嘛。",
+      "source": "Google AI Studio Gemini 3.5 Transcribe · 112807-fkg_holychristmas005.mp3"
+    }
+  }
+}

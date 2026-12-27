@@ -9,22 +9,6 @@
   "skinNames": {
     "4コマ劇場": "4格剧场"
   },
-  "loginBonusReview": [
-    {
-      "clip": 7,
-      "characterOrSkinIds": [
-        132003001
-      ],
-      "audioResource": "c/132003/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "未取得皮肤独立音频，按绑定版本回退，听写已复核，待核对游戏气泡",
-      "candidate": {
-        "ja": "ほら、これ！べ、別に私からじゃないわよ！支給品だから！",
-        "zhCN": "喏，给你！才、才不是我送的呢！\n这是发给你的补给品！"
-      }
-    }
-  ],
-  "loginBonusVoiceRef": "c/132003/fkg_loginbonus",
   "entries": {
     "4コマ劇場": "4格剧场",
     "(4コマ劇場)": "(4格剧场)",

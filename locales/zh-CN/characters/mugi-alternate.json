@@ -1,0 +1,34 @@
+{
+  "baseName": "ムギ",
+  "variant": "別バージョン",
+  "displayName": "麦(其他版本)",
+  "rarity": 5,
+  "masterCharacterIds": [
+    163505000
+  ],
+  "skinNames": {
+    "別バージョン": "其他版本"
+  },
+  "bonusStageEntries": {
+    "追加オーダー入りまーす。この先、ご新規の害虫さんがいそうだよー": "有客人加单啦～。\n前面好像有初次光临的害虫客人哦～"
+  },
+  "loginBonusVoiceRef": "c/163505/fkg_loginbonus",
+  "loginBonusReview": [
+    {
+      "clip": 7,
+      "characterOrSkinIds": [
+        163505000
+      ],
+      "audioResource": "c/163505/fkg_loginbonus",
+      "association": "client-resolved-audio",
+      "status": "客户端已确认语音回退，听写已复核，待核对游戏气泡"
+    }
+  ],
+  "entries": {
+    "別バージョン": "其他版本",
+    "(別バージョン)": "(其他版本)",
+    "（別バージョン）": "（其他版本）",
+    "[別バージョン]": "[其他版本]",
+    "［別バージョン］": "［其他版本］"
+  }
+}

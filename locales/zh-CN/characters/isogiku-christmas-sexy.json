@@ -12,21 +12,6 @@
   "skinNames": {
     "クリスマス　セクシー": "圣诞　性感"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        160829001
-      ],
-      "audioResource": "c/160829/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "はい、いい子の団長さんに、わたしからプレゼントですよ！",
-        "zhCN": "来，这是我送给乖孩子团长的礼物哦！"
-      }
-    }
-  ],
   "entries": {
     "クリスマス　セクシー": "圣诞　性感",
     "(クリスマス　セクシー)": "(圣诞　性感)",

@@ -9,21 +9,6 @@
   "skinNames": {
     "霧の世界SS": "雾世界SS"
   },
-  "loginBonusReview": [
-    {
-      "clip": 1,
-      "characterOrSkinIds": [
-        120047003
-      ],
-      "audioResource": "c/120047/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "騎士団の支給品、もっと豪華でもいいと思わない？みんな、命を懸けた戦場に向かうんだからさ。それとなく先生に相談したら、改善されたりするのかなぁ。",
-        "zhCN": "骑士团发的东西，再丰厚点也不为过吧？\n大家可都是要上战场拼命的呀。\n要是找老师旁敲侧击地提一提，\n会不会有所改善呢？"
-      }
-    }
-  ],
   "entries": {
     "霧の世界SS": "雾世界SS",
     "(霧の世界SS)": "(雾世界SS)",

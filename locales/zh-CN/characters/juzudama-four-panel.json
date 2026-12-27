@@ -7,16 +7,5 @@
   ],
   "skinNames": {
     "4コマ劇場": "4格剧场"
-  },
-  "loginBonusVoiceRef": "c/103501/fkg_loginbonus",
-  "loginBonusReview": [
-    {
-      "characterOrSkinIds": [
-        103501001
-      ],
-      "audioResource": "c/103501/fkg_loginbonus",
-      "association": "assumed-base-fallback",
-      "status": "客户端路由返回皮肤 ID，独立音频请求为 403。旧档普通台词与绑定版本语音字幕一致，暂按绑定版本推定，待自然签到核实。"
-    }
-  ]
+  }
 }

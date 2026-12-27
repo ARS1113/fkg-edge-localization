@@ -9,21 +9,6 @@
   "skinNames": {
     "霧の世界A": "雾世界A"
   },
-  "loginBonusReview": [
-    {
-      "clip": 5,
-      "characterOrSkinIds": [
-        121301005
-      ],
-      "audioResource": "c/121301/fkg_loginbonus",
-      "association": "candidate-base-fallback",
-      "status": "待确认皮肤语音回退",
-      "candidate": {
-        "ja": "おめでとうございます、ご主人様。ボーナスですよ。",
-        "zhCN": "恭喜您，主人。这是您的奖励。"
-      }
-    }
-  ],
   "entries": {
     "霧の世界A": "雾世界A",
     "(霧の世界A)": "(雾世界A)",
