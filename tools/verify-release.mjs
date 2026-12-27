@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { buildReleaseLocales } from "./build-release-locales.mjs";
 import { auditSpeakers, collectSpeakerTables, storyMetaFiles } from "./story-speakers.mjs";
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -40,6 +42,7 @@ const requiredRepoTools = [
   "tools/story-speakers.mjs",
   "tools/verify-story-speakers.mjs",
   "tools/verify-locale-schema.mjs",
+  "tools/build-release-locales.mjs",
   "tools/verify-migration-baseline.mjs",
   "tools/verify-release.mjs",
   "tools/fixtures/standard-battle-skills.json",
@@ -100,6 +103,7 @@ errors.push(...speakerAudit.errors);
 // 3. Stage an isolated user-package directory (excluding tools/, .git/, docs) and boot buildCatalog from it
 const stagingDir = mkdtempSync(join(tmpdir(), "fkg-edge-release-check-"));
 let archiveCatalogSummary = null;
+let bundleSummary = null;
 try {
   for (const entry of userPackageEntries) {
     const src = join(repoRoot, entry);
@@ -176,6 +180,49 @@ try {
     itemPatterns: catalog.ui.itemPatterns.length,
     storyBins: bins.size,
   };
+
+  // 4. Build isolated compact runtime bundles and verify manifest + 100% buildCatalog equivalence
+  const bundleOutDir = join(stagingDir, "release-locales");
+  const bundleManifest = buildReleaseLocales({
+    repoRoot,
+    outDir: bundleOutDir,
+    includeStories: false,
+  });
+  const manifestDiskPath = join(bundleOutDir, "catalog-manifest.json");
+  assert.ok(existsSync(manifestDiskPath), "缺少 catalog-manifest.json");
+  for (const item of bundleManifest.files) {
+    const absPath = join(bundleOutDir, item.path);
+    assert.ok(existsSync(absPath), "分包清单文件不存在: " + item.path);
+    const buf = readFileSync(absPath);
+    assert.equal(buf.length, item.bytes, "分包文件大小与清单不一致: " + item.path);
+    assert.equal(createHash("sha256").update(buf).digest("hex"), item.sha256, "分包文件哈希与清单不一致: " + item.path);
+    assert.ok(buf.length < 2 * 1024 * 1024, "运行词库单文件超过 2 MiB 硬上限: " + item.path);
+  }
+  const bundledLocaleRoot = join(bundleOutDir, "zh-CN");
+  const bundledFolders = Object.fromEntries([
+    ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
+    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
+  ].map(([key, dir]) => [
+    key,
+    {
+      json: Object.fromEntries(
+        listJsonRecursive(join(bundledLocaleRoot, dir)).map(name => [
+          name,
+          JSON.parse(readFileSync(join(bundledLocaleRoot, dir, name), "utf8").replace(/^\uFEFF/u, "")),
+        ])
+      ),
+    },
+  ]));
+  const bundledCatalog = bg.buildCatalog(bundledFolders);
+  const cloneCatalog = (c) => JSON.parse(JSON.stringify(c));
+  assert.deepEqual(cloneCatalog(bundledCatalog), cloneCatalog(catalog), "运行分包与维护词库的 buildCatalog 输出不一致");
+  bundleSummary = {
+    counts: bundleManifest.counts,
+    totals: bundleManifest.totals,
+    characterBundles: bundleManifest.bundles.characters.map(({ path, bytes, variants }) => ({ path, bytes, variants })),
+    voiceBundles: bundleManifest.bundles["voice-subtitles"].map(({ path, bytes, keys }) => ({ path, bytes, keys })),
+  };
 } finally {
   rmSync(stagingDir, { recursive: true, force: true });
 }
@@ -224,6 +271,7 @@ console.log(JSON.stringify({
   manifestFileCount: manifestFiles.size,
   userPackageEntries,
   archiveCatalogSummary,
+  bundleSummary,
   gitReport,
   errors: errors.length,
   warnings: warnings.length,
