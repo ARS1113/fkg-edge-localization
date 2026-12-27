@@ -219,33 +219,40 @@ const sampleCleaned = [];
 function processAbilityFile(relPath, fieldName) {
   const fullPath = join(repoRoot, relPath);
   const data = JSON.parse(readFileSync(fullPath, "utf8").replace(/^\uFEFF/u, ""));
-  const rows = data[fieldName];
-  if (!Array.isArray(rows) || !rows.length) return;
-  stats.filesScanned++;
+  const rowContainers = fieldName === "abilities" && data?.schemaVersion === 2 && Array.isArray(data.variants)
+    ? data.variants.map((v, i) => ({ rows: v?.abilities, label: `${relPath}#v${i}` }))
+    : [{ rows: data[fieldName], label: relPath }];
+  let scannedAny = false;
   let modified = false;
-  for (const row of rows) {
-    if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
-    stats.rowsScanned++;
-    const res = auditRow(ns, keywordsMap, row[0], row[1]);
-    stats.totalMarks += res.totalMarks;
-    stats.removableMarks += res.removableMarks;
-    stats.keptMarks += res.keptMarks;
-    stats.keptKeyword += res.reasons.keyword ?? 0;
-    stats.keptHyphenLine += res.reasons.hyphenLine ?? 0;
-    stats.keptRenderDiff += res.reasons.renderDiff ?? 0;
-    stats.jointAborted += res.reasons.jointAborted ?? 0;
-    if (res.reasons.renderDiff && sampleKeptRenderDiff.length < 15) {
-      sampleKeptRenderDiff.push({ file: relPath, zh: row[1].slice(0, 100) });
-    }
-    if (res.removableMarks > 0 && res.cleaned !== row[1]) {
-      stats.rowsModified++;
-      if (sampleCleaned.length < 10) {
-        sampleCleaned.push({ file: relPath, before: row[1], after: res.cleaned });
+  for (const container of rowContainers) {
+    const rows = container.rows;
+    if (!Array.isArray(rows) || !rows.length) continue;
+    scannedAny = true;
+    for (const row of rows) {
+      if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
+      stats.rowsScanned++;
+      const res = auditRow(ns, keywordsMap, row[0], row[1]);
+      stats.totalMarks += res.totalMarks;
+      stats.removableMarks += res.removableMarks;
+      stats.keptMarks += res.keptMarks;
+      stats.keptKeyword += res.reasons.keyword ?? 0;
+      stats.keptHyphenLine += res.reasons.hyphenLine ?? 0;
+      stats.keptRenderDiff += res.reasons.renderDiff ?? 0;
+      stats.jointAborted += res.reasons.jointAborted ?? 0;
+      if (res.reasons.renderDiff && sampleKeptRenderDiff.length < 15) {
+        sampleKeptRenderDiff.push({ file: container.label, zh: row[1].slice(0, 100) });
       }
-      row[1] = res.cleaned;
-      modified = true;
+      if (res.removableMarks > 0 && res.cleaned !== row[1]) {
+        stats.rowsModified++;
+        if (sampleCleaned.length < 10) {
+          sampleCleaned.push({ file: container.label, before: row[1], after: res.cleaned });
+        }
+        row[1] = res.cleaned;
+        modified = true;
+      }
     }
   }
+  if (scannedAny) stats.filesScanned++;
   if (fieldName === "sharedAbilities" && Array.isArray(data.sharedAbilityGroups)) {
     for (const group of data.sharedAbilityGroups) {
       if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;

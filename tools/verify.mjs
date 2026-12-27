@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import vm from "node:vm";
 import { storyMetaFiles } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const localeSchema = require("../src/shared/locale-schema.js");
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name,root),"utf8").replace(/^\uFEFF/u,"");
@@ -369,8 +373,10 @@ const speakerNames = file => catalog.storySpeakerGroups.find(group=>group.files.
   assert.equal(groupB.names["コルベット"], undefined);
   assert.equal(multiCatalog.storySpeakerGroups.find(g => g.files.includes(binMixed)), undefined);
 }
-for (const {voices} of Object.values(folders["voice-subtitles"].json)) {
-  for (const [key, line] of Object.entries(voices)) assert.equal(catalog.voiceSubtitles[key], line.zhCN);
+for (const [fileName, doc] of Object.entries(folders["voice-subtitles"].json)) {
+  const parsed = localeSchema.extractVoiceEntriesFromFile(doc, fileName);
+  assert.ok(parsed.valid, "invalid voice-subtitles file: " + fileName);
+  for (const item of parsed.entries) assert.equal(catalog.voiceSubtitles[item.resource], item.zhCN);
 }
 const additionalFourPanelIds = new Set([103501001, 145101001]);
 const additionalFourPanelCount = catalog.characters.filter(({ masterCharacterIds }) =>

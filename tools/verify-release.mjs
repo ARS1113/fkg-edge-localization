@@ -36,8 +36,10 @@ const requiredSharedLocales = [
 ];
 
 const requiredRepoTools = [
+  "src/shared/locale-schema.js",
   "tools/story-speakers.mjs",
   "tools/verify-story-speakers.mjs",
+  "tools/verify-locale-schema.mjs",
   "tools/verify-migration-baseline.mjs",
   "tools/verify-release.mjs",
   "tools/fixtures/standard-battle-skills.json",

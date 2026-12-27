@@ -2,9 +2,12 @@
 // node tools/audit-translation-rules.mjs [baseline.json [candidate.json]]
 // Each JSON array contains {id, source, output, hit, protected, rule, entityId, template}.
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const localeSchema = require('../src/shared/locale-schema.js');
 const root = fileURLToPath(new URL('../locales/zh-CN/', import.meta.url));
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -20,15 +23,22 @@ for (const name of fs.readdirSync(root, {recursive:true}).filter(x => x.endsWith
   files.push({file, bytes:data.length, sha256:hash(data)});
   const obj = JSON.parse(data.toString().replace(/^\uFEFF/, ''));
   const character = file.startsWith('characters/');
-  if (character) counts.characters = (counts.characters ?? 0) + 1;
-  for (const key of Object.keys(obj.entries ?? {})) {
-    if (character) {
-      counts.entries = (counts.entries ?? 0) + 1;
-      if (key.includes('の花騎士が装備したときのみ')) add(file,'entries',key,'power');
-      if (/※.*のみ装備可|^戦闘中、/u.test(key)) add(file,'entries',key,'restrictionOrBattlePrefix');
-      if (key.includes('{1}')) add(file,'entries',key,'skillSlot');
-    } else if (/\/(item-dialogs|layout|general-menus)\.json$/.test(file) && key.includes('{0}')) {
-      add(file,'entries',key,'literalSlot');
+  if (character) {
+    const records = localeSchema.extractCharactersFromFile(obj);
+    counts.characters = (counts.characters ?? 0) + records.length;
+    for (const rec of records) {
+      for (const key of Object.keys(rec.entries ?? {})) {
+        counts.entries = (counts.entries ?? 0) + 1;
+        if (key.includes('の花騎士が装備したときのみ')) add(file,'entries',key,'power');
+        if (/※.*のみ装備可|^戦闘中、/u.test(key)) add(file,'entries',key,'restrictionOrBattlePrefix');
+        if (key.includes('{1}')) add(file,'entries',key,'skillSlot');
+      }
+    }
+  } else {
+    for (const key of Object.keys(obj.entries ?? {})) {
+      if (/\/(item-dialogs|layout|general-menus)\.json$/.test(file) && key.includes('{0}')) {
+        add(file,'entries',key,'literalSlot');
+      }
     }
   }
   if (file.endsWith('/item-dialogs.json')) {

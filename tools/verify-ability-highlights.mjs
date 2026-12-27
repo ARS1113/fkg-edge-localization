@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import vm from "node:vm";
 import { storyMetaFiles } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const localeSchema = require("../src/shared/locale-schema.js");
 
 const root = new URL("../", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8").replace(/^\uFEFF/u, "");
@@ -148,9 +152,9 @@ function collectAllAbilityRows(folders) {
       rows.push({ src: "skills/ability-shared.json", ja: fill(group.ja), zh: fill(group.zh), width: group.width ?? null });
     }
   }
-  for (const [file, data] of Object.entries(folders.characters.json)) {
-    for (const row of data.abilities ?? []) {
-      rows.push({ src: `characters/${file}`, ja: row[0], zh: row[1], width: row[2] ?? null });
+  for (const item of localeSchema.extractCharacterEntriesFromFiles(folders.characters.json)) {
+    for (const row of item.record.abilities ?? []) {
+      rows.push({ src: `characters/${item.label}`, ja: row[0], zh: row[1], width: row[2] ?? null });
     }
   }
   return rows;

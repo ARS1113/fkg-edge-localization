@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import { performance } from "node:perf_hooks";
 import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 import { storyMetaFiles } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const localeSchema = require("../src/shared/locale-schema.js");
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8").replace(/^\uFEFF/u, "");
@@ -251,14 +255,15 @@ export function evaluateBaseline({ extraCharacterPatterns = [], extraSkillKeys =
   const folders = loadFolders();
   let diskEntryCount = 0;
   let diskNameCount = 0;
-  const rawNamesByFile = new Map();
-  for (const [file, rawProfile] of Object.entries(folders.characters.json)) {
+  const rawNamesByIndex = [];
+  const rawCharEntries = localeSchema.extractCharacterEntriesFromFiles(folders.characters.json);
+  for (const { record: rawProfile } of rawCharEntries) {
     diskEntryCount += Object.keys(rawProfile.entries ?? {}).length;
     diskNameCount += (rawProfile.names ?? []).length;
-    rawNamesByFile.set(file, new Set(rawProfile.names ?? []));
+    rawNamesByIndex.push(new Set(rawProfile.names ?? []));
   }
   const { ns, catalog, metrics } = bootRuntime(folders, { extraCharacterPatterns });
-  const charProfiles = Object.values(folders.characters.json);
+  const charProfiles = catalog.characters;
 
   // Collect all unique keys across character JSONs
   const uniqueCharEntries = new Set();
@@ -497,8 +502,9 @@ export function evaluateBaseline({ extraCharacterPatterns = [], extraSkillKeys =
   let derivedOwnerMismatches = 0;
   let derivedBaseNameOverlaps = 0;
   let idempotencyFailures = 0;
-  for (const [file, p] of Object.entries(folders.characters.json)) {
-    const rawSet = rawNamesByFile.get(file) ?? new Set();
+  for (let idx = 0; idx < charProfiles.length; idx++) {
+    const p = charProfiles[idx];
+    const rawSet = rawNamesByIndex[idx] ?? new Set();
     for (const name of p.names ?? []) {
       if (rawSet.has(name)) continue;
       derivedAliasCount++;

@@ -1,8 +1,16 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import validateStoryPaths from "../story-paths.js";
 import { auditSpeakers, storyMetaFiles, checkSpeakerCategory, collectSpeakerTables } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const localeSchema = require("../src/shared/locale-schema.js");
+const v2CharacterTopKeys = new Set(["schemaVersion", "samePersonId", "baseName", "variants"]);
+const v2VoiceTopKeys = new Set(["schemaVersion", "samePersonId", "baseName", "variants"]);
+const bundleVoiceTopKeys = new Set(["schemaVersion", "bundle", "voices"]);
+const bundleCharTopKeys = new Set(["schemaVersion", "bundle", "characters"]);
 
 const root = fileURLToPath(new URL("../locales/zh-CN/", import.meta.url));
 const standaloneMenus = new Set(["character-menu.json", "equipment-menu.json", "additional-menus.json"]);
@@ -121,18 +129,61 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
       if (directory !== "story-meta") errors.push(relative + " 说话人映射须放在 story-meta");
       else collectSpeakerTables(relative, data, speakerTables);
     }
-    if (directory === "characters") characterProfiles.set(relative, data);
+    if (directory === "characters") {
+      const parsedChars = localeSchema.extractCharacterEntriesFromFile(data, relative);
+      if (!parsedChars.valid) {
+        errors.push(relative + " 角色词库格式无效");
+        continue;
+      }
+      if (parsedChars.kind === "v2") {
+        const extraKeys = Object.keys(data).filter(k => !v2CharacterTopKeys.has(k));
+        if (extraKeys.length) errors.push(relative + " v2 角色文件包含未允许顶层字段 " + extraKeys.join(", "));
+      } else if (parsedChars.kind === "bundle") {
+        const extraKeys = Object.keys(data).filter(k => !bundleCharTopKeys.has(k));
+        if (extraKeys.length) errors.push(relative + " 角色分包包含未允许顶层字段 " + extraKeys.join(", "));
+      }
+      for (const item of parsedChars.entries) {
+        const profile = item.record;
+        const label = item.label;
+        characterProfiles.set(label, profile);
+        const scope = label + ".";
+        for (const field of ["entries", "materialEntries", "equipmentLevelBases", "htmlEntries", "bookProfileEntries", "giftEntries", "gardenItemEntries", "bonusStageEntries", "loginBonusEntries", "skinNames"]) {
+          for (const [source, target] of Object.entries(profile[field] ?? {})) register(scope + field, source, target, label);
+        }
+        for (const field of ["patterns", "itemPatterns", "htmlPatterns", "itemRichPatterns", "missionPatterns", "whalePatterns"]) {
+          for (const row of profile[field] ?? []) pattern(row, scope + field, label);
+        }
+      }
+      continue;
+    }
     if (directory === "voice-subtitles") {
       const nonempty = value => typeof value === "string" && value.trim().length > 0;
-      if (!nonempty(data.characterVersion) || !data.voices || Array.isArray(data.voices) ||
-          typeof data.voices !== "object") {
+      const parsedVoices = localeSchema.extractVoiceEntriesFromFile(data, relative);
+      if (!parsedVoices.valid) {
         errors.push(relative + " 字幕词库格式无效");
         continue;
       }
-      for (const [key, line] of Object.entries(data.voices)) {
-        if (!/^[cf]\/[1-9]\d*\/[a-z0-9_]+$/u.test(key) || !line ||
-            ![line.ja, line.zhCN, line.source].every(nonempty)) errors.push(relative + " 字幕条目无效 " + key);
-        if (voiceResources.has(key)) errors.push(relative + " 语音资源重复 " + key);
+      if (parsedVoices.kind === "v1") {
+        if (!nonempty(data.characterVersion)) {
+          errors.push(relative + " 字幕词库格式无效");
+          continue;
+        }
+      } else if (parsedVoices.kind === "v2") {
+        const extraKeys = Object.keys(data).filter(k => !v2VoiceTopKeys.has(k));
+        if (extraKeys.length) errors.push(relative + " v2 字幕文件包含未允许顶层字段 " + extraKeys.join(", "));
+      } else if (parsedVoices.kind === "bundle") {
+        const extraKeys = Object.keys(data).filter(k => !bundleVoiceTopKeys.has(k));
+        if (extraKeys.length) errors.push(relative + " 字幕分包包含未允许顶层字段 " + extraKeys.join(", "));
+      }
+      for (const item of parsedVoices.entries) {
+        const key = item.resource;
+        const validLine = parsedVoices.kind === "bundle"
+          ? nonempty(item.zhCN)
+          : [item.ja, item.zhCN, item.source].every(nonempty);
+        if (!localeSchema.VOICE_RESOURCE_PATTERN.test(key) || !validLine) {
+          errors.push(item.label + " 字幕条目无效 " + key);
+        }
+        if (voiceResources.has(key)) errors.push(item.label + " 语音资源重复 " + key);
         voiceResources.add(key);
       }
       continue;
@@ -635,6 +686,13 @@ for (const [file, { baseName, loginBonusVoiceRef: ref }] of characterProfiles) {
   if (ref !== undefined && !loginDefinitions.has(JSON.stringify([baseName, ref]))) {
     errors.push(file + " 缺少同角色登录语音定义 " + ref);
   }
+}
+
+const masterIdAudit = localeSchema.auditCharacterMasterIds(
+  [...characterProfiles.entries()].map(([label, record]) => ({ label, record }))
+);
+for (const dup of masterIdAudit.duplicates) {
+  errors.push("角色 masterCharacterIds 重复 " + dup.id + " (" + dup.first + " / " + dup.second + ")");
 }
 
 const speakers = auditSpeakers(bins,speakerTables,file => readFileSync(join(root,file)));

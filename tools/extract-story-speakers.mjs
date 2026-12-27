@@ -1,10 +1,14 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   auditSpeakers, extractSpeakers, storyMetaFiles, checkSpeakerCategory,
   collectSpeakerTables, resolveCharacterSpeakerTarget,
 } from "./story-speakers.mjs";
+
+const require = createRequire(import.meta.url);
+const localeSchema = require("../src/shared/locale-schema.js");
 
 const args = process.argv.slice(2);
 const root = fileURLToPath(new URL("../locales/zh-CN/",import.meta.url));
@@ -16,7 +20,10 @@ if (characterFlag >= 0) {
   if (binArgs.includes("--missing")) throw new Error("--character 不能与 --missing 同时使用");
   const characterDir = join(root, "characters");
   const profiles = readdirSync(characterDir).filter(name => name.endsWith(".json")).sort()
-    .map(name => ["characters/" + name, JSON.parse(readFileSync(join(characterDir, name), "utf8").replace(/^\uFEFF/u, ""))]);
+    .flatMap(name => {
+      const data = JSON.parse(readFileSync(join(characterDir, name), "utf8").replace(/^\uFEFF/u, ""));
+      return localeSchema.extractCharactersFromFile(data).map(record => ["characters/" + name, record]);
+    });
   const target = resolveCharacterSpeakerTarget(query, profiles);
   const records = binArgs.map(file => ({ file, counts: Object.fromEntries(extractSpeakers(readFileSync(file))) }));
   console.log(JSON.stringify(binArgs.length ? { ...target, records } : target, null, 2));
