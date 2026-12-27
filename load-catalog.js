@@ -54,9 +54,11 @@
     try {
       const response = await fetch(chrome.runtime.getURL("locales/zh-CN/stories/" + pack));
       if (!response.ok) throw new Error("HTTP " + response.status);
-      const data = JSON.parse((await response.text()).replace(/^\uFEFF/u, ""));
+      const rawText = await response.text();
+      const bytes = typeof TextEncoder !== "undefined" ? new TextEncoder().encode(rawText).length : rawText.length;
+      const data = JSON.parse(rawText.replace(/^\uFEFF/u, ""));
       if (!data || Array.isArray(data) || typeof data !== "object") throw new Error("剧情分包必须是 JSON 对象");
-      send({ type: "story-pack-response", requestId, pack, data });
+      send({ type: "story-pack-response", requestId, pack, data, bytes });
     } catch (error) {
       send({ type: "story-pack-response", requestId, pack, error: String(error) });
     }

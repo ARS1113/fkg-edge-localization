@@ -346,6 +346,7 @@
         }
         const storyIndex = message.storyIndex ?? null;
         ns.state.storyIndex = storyIndex;
+        ns.api.clearStoryPackCache?.();
         ns.state.catalog = { ui, characters, character, loginVoices, characterMenu, equipmentMenu, additionalMenus, generalMenus, flowerMemory,
           voiceSubtitles: ns.state.voiceSubtitles,
           storySpeakers,

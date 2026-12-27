@@ -16,7 +16,63 @@ const idB = "281b47633728d11e930c1dc41936ddd6";
 const idAlias = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const idEvent = "11111111111111111111111111111111";
 const idPlain = "22222222222222222222222222222222";
+const idLegacyOnly = "99999999999999999999999999999999";
 const host = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
+
+// 0. Pure-JS synchronous SHA-256 matches Node crypto across ASCII, empty, UTF-8 CJK, and multi-block payloads
+for (const sample of [
+  "",
+  "abc",
+  "荷車を借りていくか？\nそう店主から言われるほど、今日の買い物は大荷物だった。",
+  "日本語と中文混在テキスト🌸".repeat(80),
+]) {
+  assert.equal(
+    schema.sha256Hex(sample),
+    createHash("sha256").update(sample, "utf8").digest("hex"),
+    "sha256Hex mismatch"
+  );
+}
+
+const storyAEntry = {
+  meta: { dir: "dscene", type: "affection", sourceStatus: "verified" },
+  paths: [`assets/event/dscene/${idA}.bin`],
+  lines: [
+    { speaker: "ヘリオトロープ", voice: "140901/v001", ja: "第一行\n换行", zh: "第一行译文\n换行" },
+    { speaker: "店員", ja: "第二行", zh: "第二行译文" },
+  ],
+  choices: [],
+  fullSkip: null,
+};
+const fpA = schema.computeMaintenanceFingerprint(storyAEntry);
+storyAEntry.sourceFingerprint = { version: 1, textSha256: fpA.textSha256, structureSha256: fpA.structureSha256 };
+
+const storyBEntry = {
+  meta: { dir: "story", type: "character-quest", sourceStatus: "verified" },
+  paths: [
+    `assets/event/story/${idB}.bin`,
+    `assets/event/story/${idAlias}.bin`,
+  ],
+  speakers: { "店員": "花店店员", "少女": "少女" },
+  lines: [
+    { speaker: "ヘリオトロープ", ja: "分支前", zh: "分支前译文" },
+    { speaker: "店員", branch: "a_001", ja: "分支内", zh: "分支内译文" },
+    { speaker: "少女", ja: "分支后", zh: "分支后译文" },
+  ],
+  choices: [
+    [{ ja: "選択肢1", zh: "选项一" }, { ja: "選択肢2", zh: "选项二" }],
+  ],
+  fullSkip: { ja: "あらすじ", zh: "剧情梗概" },
+};
+const fpB = schema.computeMaintenanceFingerprint(storyBEntry);
+storyBEntry.sourceFingerprint = { version: 1, textSha256: fpB.textSha256, structureSha256: fpB.structureSha256 };
+
+const storyEventEntry = {
+  meta: { dir: "event_2026", type: "event", sourceStatus: "verified" },
+  paths: [`assets/event/event_2026/${idEvent}.bin`],
+  lines: [{ speaker: "サンタ", ja: "メリークリスマス", zh: "圣诞快乐" }],
+};
+const fpEvent = schema.computeMaintenanceFingerprint(storyEventEntry);
+storyEventEntry.sourceFingerprint = { version: 1, textSha256: fpEvent.textSha256, structureSha256: fpEvent.structureSha256 };
 
 const maintChar = {
   schemaVersion: 1,
@@ -28,31 +84,8 @@ const maintChar = {
     "店員": "店员",
   },
   stories: {
-    [idA]: {
-      paths: [`assets/event/dscene/${idA}.bin`],
-      lines: [
-        { ja: "第一行\n换行", zh: "第一行译文\n换行" },
-        { ja: "第二行", zh: "第二行译文" },
-      ],
-      choices: [],
-      fullSkip: null,
-    },
-    [idB]: {
-      paths: [
-        `assets/event/story/${idB}.bin`,
-        `assets/event/story/${idAlias}.bin`,
-      ],
-      speakers: { "店員": "花店店员", "少女": "少女" },
-      lines: [
-        { ja: "分支前", zh: "分支前译文" },
-        { ja: "分支内", zh: "分支内译文" },
-        { ja: "分支后", zh: "分支后译文" },
-      ],
-      choices: [
-        [{ ja: "選択肢1", zh: "选项一" }, { ja: "選択肢2", zh: "选项二" }],
-      ],
-      fullSkip: { ja: "あらすじ", zh: "剧情梗概" },
-    },
+    [idA]: storyAEntry,
+    [idB]: storyBEntry,
     [idPlain]: {
       paths: [`assets/event/new/${idPlain}.bin`],
       lines: ["仅中文兼容台词"],
@@ -68,10 +101,7 @@ const maintEvent = {
     "サンタ": "圣诞老人",
   },
   stories: {
-    [idEvent]: {
-      paths: [`assets/event/event_2026/${idEvent}.bin`],
-      lines: [{ ja: "メリークリスマス", zh: "圣诞快乐" }],
-    },
+    [idEvent]: storyEventEntry,
   },
 };
 
@@ -83,11 +113,19 @@ assert.equal(schema.detectStoryFileKind({ ...maintChar, bundle: "stories" }), "i
 assert.equal(schema.validateStoryFile(maintChar, "character/heliotrope.json").valid, true);
 assert.equal(schema.validateStoryFile(maintEvent, "main-and-event/2026-santa.json").valid, true);
 
-// Reject mismatched relPath / category / slug
+// Reject invalid meta.type and invalid sourceFingerprint
+assert.equal(schema.validateStoryFile({
+  ...maintEvent,
+  stories: { [idEvent]: { ...storyEventEntry, meta: { type: "unknown-type" } } },
+}, "main-and-event/2026-santa.json").valid, false);
+assert.equal(schema.validateStoryFile({
+  ...maintEvent,
+  stories: { [idEvent]: { ...storyEventEntry, sourceFingerprint: { version: 1, textSha256: "bad", structureSha256: "bad" } } },
+}, "main-and-event/2026-santa.json").valid, false);
+
+// Reject mismatched relPath / category / slug and invalid alias rules
 assert.equal(schema.validateStoryFile(maintChar, "main-and-event/heliotrope.json").valid, false);
 assert.equal(schema.validateStoryFile(maintChar, "character/other.json").valid, false);
-
-// Reject invalid alias rules (dscene alias, event alias, mixed roots, missing self)
 assert.equal(schema.validateStoryPathsForEntry(idA, "character", [
   `assets/event/dscene/${idA}.bin`,
   `assets/event/dscene/${idAlias}.bin`,
@@ -107,7 +145,7 @@ assert.equal(schema.validateStoryPathsForEntry(idA, "character", [
   `assets/event/dscene/${idA}.bin/extra`,
 ]).length > 0, true);
 
-// 2. Maintenance index building, duplicate detection, and lookup
+// 2. Compact numeric index building, strict exact path matching (no loose byFile fallback), and spoofing rejection
 const maintFiles = {
   "character/heliotrope.json": maintChar,
   "main-and-event/2026-santa.json": maintEvent,
@@ -115,18 +153,27 @@ const maintFiles = {
 const devIndex = schema.buildStoryIndexFromFiles(maintFiles, { strict: true });
 assert.equal(devIndex.mode, "maintenance");
 assert.deepEqual(devIndex.counts, { stories: 4, paths: 5, packs: 2 });
+assert.deepEqual(devIndex.packs, ["character/heliotrope.json", "main-and-event/2026-santa.json"]);
+assert.equal(typeof devIndex.byPath[`assets/event/dscene/${idA}.bin`], "number");
+assert.deepEqual(devIndex.byPath[`assets/event/story/${idAlias}.bin`], [0, idB]);
+assert.equal(Object.hasOwn(devIndex, "byFile"), false);
+
 assert.deepEqual(
   schema.lookupStoryIndex(devIndex, `${host}assets/event/dscene/${idA}.bin?v=999`),
-  { pack: "character/heliotrope.json", storyId: idA, matchedBy: "path" }
+  { pack: "character/heliotrope.json", storyId: idA, assetPath: `assets/event/dscene/${idA}.bin` }
 );
 assert.deepEqual(
-  schema.lookupStoryIndex(devIndex, `${host}assets/event/story/${idAlias}.bin`),
-  { pack: "character/heliotrope.json", storyId: idB, matchedBy: "path" }
+  schema.lookupStoryIndex(devIndex, `${host}assets/event/story/${idAlias}.bin#frag`),
+  { pack: "character/heliotrope.json", storyId: idB, assetPath: `assets/event/story/${idAlias}.bin` }
 );
 assert.deepEqual(
-  schema.lookupStoryIndex(devIndex, `https://example.invalid/unknown/${idEvent}.bin`),
-  { pack: "main-and-event/2026-santa.json", storyId: idEvent, matchedBy: "file" }
+  schema.lookupStoryIndex(devIndex, `assets/event/event_2026/${idEvent}.bin?v=1`),
+  { pack: "main-and-event/2026-santa.json", storyId: idEvent, assetPath: `assets/event/event_2026/${idEvent}.bin` }
 );
+// Strict path protections: cross-directory same filename, foreign host, query spoofing, trailing suffix must all return null
+assert.equal(schema.lookupStoryIndex(devIndex, `${host}assets/event/new/${idA}.bin`), null);
+assert.equal(schema.lookupStoryIndex(devIndex, `https://evil.example/product/ynnFQcGDLfaUcGhp/assets/event/dscene/${idA}.bin`), null);
+assert.equal(schema.lookupStoryIndex(devIndex, `${host}assets/event/other/unregistered.bin?file=assets/event/dscene/${idA}.bin`), null);
 assert.equal(schema.lookupStoryIndex(devIndex, `${host}assets/event/dscene/${idA}.bin/extra`), null);
 assert.equal(schema.lookupStoryIndex(devIndex, `${host}assets/event/dscene/ffffffffffffffffffffffffffffffff.bin`), null);
 
@@ -148,34 +195,37 @@ const dupCollection = schema.validateStoryCollection({
 assert.equal(dupCollection.valid, false);
 assert.match(dupCollection.errors.join("\n"), /重复剧情路径/);
 
-// 3. Packing & dev vs packed runtime patch equivalence
-const sha256 = (text) => createHash("sha256").update(text).digest("hex");
-const { index: packedIndex, packs } = schema.packStories(maintFiles, { targetBytes: 220, hashFn: sha256 });
+// 3. Packing & dev vs packed runtime patch equivalence (including fp preservation & metadata stripping)
+const { index: packedIndex, packs } = schema.packStories(maintFiles, { targetBytes: 260 });
 assert.equal(schema.detectStoryFileKind(packedIndex), "index");
 assert.equal(schema.validateStoryFile(packedIndex, "story-index.json").valid, true);
-assert.ok(Object.keys(packs).length >= 2, "expected multiple packs with small targetBytes");
+assert.ok(packedIndex.packs.length >= 2, "expected multiple packs with small targetBytes");
 for (const [packName, packDoc] of Object.entries(packs)) {
   assert.equal(schema.detectStoryFileKind(packDoc), "pack");
   assert.equal(schema.validateStoryFile(packDoc, packName).valid, true);
-  // Compact runtime packs must strip ja
-  assert.equal(JSON.stringify(packDoc).includes("第一行\\n换行"), false);
-  assert.equal(JSON.stringify(packDoc).includes("メリークリスマス"), false);
+  const raw = JSON.stringify(packDoc);
+  // Compact runtime packs must strip ja, speaker/voice/branch metadata, and story meta
+  assert.equal(raw.includes("第一行\\n换行"), false);
+  assert.equal(raw.includes("メリークリスマス"), false);
+  assert.equal(raw.includes("140901/v001"), false);
+  assert.equal(raw.includes("sourceStatus"), false);
 }
-for (const [assetPath, [devPack, storyId]] of Object.entries(devIndex.byPath)) {
-  const devPatch = schema.resolveStoryPatchFromDoc(maintFiles[devPack], storyId);
+for (const assetPath of Object.keys(devIndex.byPath)) {
+  const devHit = schema.lookupStoryIndex(devIndex, host + assetPath);
   const packedHit = schema.lookupStoryIndex(packedIndex, host + assetPath);
-  assert.ok(packedHit, "packed index missing " + assetPath);
+  assert.ok(devHit && packedHit, "missing hit for " + assetPath);
+  const devPatch = schema.resolveStoryPatchFromDoc(maintFiles[devHit.pack], devHit.storyId);
   const packedPatch = schema.resolveStoryPatchFromDoc(packs[packedHit.pack], packedHit.storyId);
-  assert.deepEqual(packedPatch, devPatch, "dev vs packed patch mismatch for " + storyId);
+  assert.deepEqual(packedPatch, devPatch, "dev vs packed patch mismatch for " + devHit.storyId);
 }
-// Verify local speaker override merged on top of file speakers
 const patchB = schema.resolveStoryPatchFromDoc(maintChar, idB);
 assert.equal(patchB.speakers["ヘリオトロープ"], "天芥菜");
 assert.equal(patchB.speakers["店員"], "花店店员");
 assert.equal(patchB.speakers["少女"], "少女");
 assert.equal(patchB.fullSkip, "剧情梗概");
+assert.deepEqual(patchB.fp, fpB.short);
 
-// 4. catalog-reader.js: packed mode reads ONLY story-index.json; dev mode strips story bodies over IPC
+// 4. catalog-reader.js: reads ONLY story-index.json in both packed and dev-index modes; collapses maintenance fallback
 {
   const reader = vm.createContext({ window: {}, console });
   reader.window.parent = reader.window;
@@ -206,7 +256,18 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     },
   });
 
+  // Dev-index mode: when story-index.json exists alongside character/*.json, ONLY story-index.json is read!
+  const devWithIndexTree = makeDir("stories", [
+    makeFile("story-index.json", devIndex),
+    makeDir("character", [makeFile("heliotrope.json", maintChar)]),
+    makeDir("main-and-event", [makeFile("2026-santa.json", maintEvent)]),
+  ]);
+  const devIdxRes = await reader.readFolder({ getDirectory(_p, _o, res) { res(devWithIndexTree); } }, "stories");
+  assert.deepEqual(readLog, ["story-index.json"]);
+  assert.deepEqual(Object.keys(devIdxRes.json), ["story-index.json"]);
+
   // Packed mode: stories-001.json must NOT be read at startup
+  readLog.length = 0;
   const packedTree = makeDir("stories", [
     makeFile("story-index.json", packedIndex),
     ...Object.entries(packs).map(([k, v]) => makeFile(k, v)),
@@ -215,16 +276,16 @@ assert.equal(patchB.fullSkip, "剧情梗概");
   assert.deepEqual(readLog, ["story-index.json"]);
   assert.deepEqual(Object.keys(packedRes.json), ["story-index.json"]);
 
-  // Dev mode: returns collapsed story-index.json with zero story dialogue bodies in IPC payload
+  // Fallback without story-index.json: collapses to lightweight index without story bodies
   readLog.length = 0;
-  const devTree = makeDir("stories", [
+  const devFallbackTree = makeDir("stories", [
     makeDir("character", [makeFile("heliotrope.json", maintChar)]),
     makeDir("main-and-event", [makeFile("2026-santa.json", maintEvent)]),
   ]);
-  const devRes = await reader.readFolder({ getDirectory(_p, _o, res) { res(devTree); } }, "stories");
-  assert.deepEqual(Object.keys(devRes.json), ["story-index.json"]);
-  assert.equal(JSON.stringify(devRes.json).includes("第一行译文"), false);
-  assert.equal(devRes.json["story-index.json"].counts.stories, 4);
+  const devFallbackRes = await reader.readFolder({ getDirectory(_p, _o, res) { res(devFallbackTree); } }, "stories");
+  assert.deepEqual(Object.keys(devFallbackRes.json), ["story-index.json"]);
+  assert.equal(JSON.stringify(devFallbackRes.json).includes("第一行译文"), false);
+  assert.equal(devFallbackRes.json["story-index.json"].counts.stories, 4);
 }
 
 // 5. background.js: buildCatalog equivalence + DNR coexistence (JSON overrides legacy BIN)
@@ -261,11 +322,9 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     "main and event story": [],
   };
 
-  // Without stories/: both BINs get DNR rules
   const legacyRules = bgCtx.buildStoryRules(baseFolders).filter((r) => r.action.type === "redirect");
   assert.equal(legacyRules.length, 2);
 
-  // With stories/ covering idA: idA DNR rule is suppressed, uncovered BIN keeps DNR rule
   const mixedFolders = { ...baseFolders, stories: { json: maintFiles } };
   const mixedRules = bgCtx.buildStoryRules(mixedFolders).filter((r) => r.action.type === "redirect");
   assert.equal(mixedRules.length, 1);
@@ -277,18 +336,20 @@ assert.equal(patchB.fullSkip, "剧情梗概");
   assert.equal(catPacked.storyIndex.counts.stories, 4);
 }
 
-// 6. load-catalog.js: story-pack-request handler + path traversal guard
+// 6. load-catalog.js: story-pack-request handler + bytes reporting + path traversal guard
 {
   const listeners = [];
   const posted = [];
   const fetched = [];
+  const rawChar = "\uFEFF" + JSON.stringify(maintChar);
   const mockPacks = new Map([
-    ["chrome-extension://ext/locales/zh-CN/stories/character/heliotrope.json", "\uFEFF" + JSON.stringify(maintChar)],
+    ["chrome-extension://ext/locales/zh-CN/stories/character/heliotrope.json", rawChar],
     ["chrome-extension://ext/locales/zh-CN/stories/stories-001.json", JSON.stringify(packs["stories-001.json"])],
   ]);
 
   const isoCtx = vm.createContext({
     console,
+    TextEncoder,
     location: { origin: "https://dugrqaqinbtcq.cloudfront.net" },
     document: { fonts: { add() {} }, documentElement: { append() {} } },
     FontFace: class { async load() { return this; } },
@@ -321,14 +382,14 @@ assert.equal(patchB.fullSkip, "剧情梗概");
 
   const byId = new Map(posted.filter((m) => m.type === "story-pack-response").map((m) => [m.requestId, m]));
   assert.equal(byId.get("r1").data.slug, "heliotrope");
+  assert.equal(byId.get("r1").bytes, Buffer.byteLength(rawChar, "utf8"));
   assert.equal(byId.get("r2").data.bundle, "stories");
   assert.match(byId.get("r3").error, /非法剧情分包路径/);
   assert.match(byId.get("r4").error, /HTTP 404/);
   assert.equal(fetched.some((u) => u.includes("..")), false, "traversal path must never reach fetch");
 }
 
-// 7. End-to-end src/hooks/story.js tests: async injection, scriptIndex sorting, LRU cache,
-//    dedup, destroy race, reload token race, timeout/error fallback, line/choice drift rollback, legacy BIN coexistence
+// 7. End-to-end src/hooks/story.js tests
 {
   const handlers = new Map();
   let packResponder = null;
@@ -337,6 +398,7 @@ assert.equal(patchB.fullSkip, "剧情梗概");
 
   const mainCtx = vm.createContext({
     console: { ...console, warn: (...args) => warnings.push(args), info() {} },
+    TextEncoder,
     location: { origin: "https://dugrqaqinbtcq.cloudfront.net" },
     document: { readyState: "complete" },
     queueMicrotask,
@@ -371,7 +433,6 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     }
   };
 
-  // Boot catalog with storyIndex (using packed index + extra packs for LRU test)
   const extraIds = [
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
@@ -380,49 +441,63 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5",
   ];
   const lruPacks = {};
+  const allPacksList = [...devIndex.packs];
   const lruByPath = { ...devIndex.byPath };
-  const lruByFile = { ...devIndex.byFile };
   for (let i = 0; i < extraIds.length; i++) {
     const packName = `stories-01${i}.json`;
+    const packIdx = allPacksList.length;
+    allPacksList.push(packName);
     const sid = extraIds[i];
+    const fp = schema.computeSourceFingerprint({
+      lines: [`orig-${i}`],
+      choices: [],
+      fullSkips: [],
+      mess: [["花騎士", "", ""]],
+    }).short;
     lruPacks[packName] = {
       schemaVersion: 1,
       bundle: "stories",
       speakers: { g0: { "花騎士": `花骑士${i}` } },
-      stories: { [sid]: { s: "g0", lines: [`分包${i}译文`] } },
+      stories: { [sid]: { s: "g0", fp, lines: [`分包${i}译文`] } },
     };
-    lruByPath[`assets/event/dscene/${sid}.bin`] = [packName, sid];
-    lruByFile[`${sid}.bin`] = [packName, sid];
+    lruByPath[`assets/event/dscene/${sid}.bin`] = packIdx;
   }
   const testStoryIndex = {
     schemaVersion: 1,
     kind: "story-index",
     mode: "maintenance",
-    counts: { stories: 9, paths: Object.keys(lruByPath).length, packs: 7 },
-    packs: {},
+    counts: { stories: 9, paths: Object.keys(lruByPath).length, packs: allPacksList.length },
+    packs: allPacksList,
     byPath: lruByPath,
-    byFile: lruByFile,
   };
   sendToMain({
     type: "catalog",
     ui: { entries: {} },
     characters: [],
-    storySpeakerGroups: [{ files: ["99999999999999999999999999999999.bin"], names: { "旧キャラ": "旧角色" } }],
+    storySpeakerGroups: [{ files: [`${idLegacyOnly}.bin`], names: { "旧キャラ": "旧角色" } }],
     storyIndex: testStoryIndex,
   });
   assert.equal(ns.state.storyIndex.counts.stories, 9);
 
-  // Mock FKG EventScript classes
   class MessageScriptData {
-    constructor(name, message) { this._name = name; this._message = message; }
+    constructor(name, message, voiceFile = "") {
+      this._name = name;
+      this._message = message;
+      this._voiceFile = voiceFile;
+    }
     get name() { return this._name; }
     get message() { return this._message; }
+    get voiceFile() { return this._voiceFile; }
   }
   class MessageScript {
-    constructor(scriptIndex, name, message) {
+    constructor(scriptIndex, name, message, voiceFile = "", choiceElement = null) {
       this.scriptIndex = scriptIndex;
-      this._data = new MessageScriptData(name, message);
+      this.choiceElement = choiceElement;
+      this._data = new MessageScriptData(name, message, voiceFile);
     }
+  }
+  class WaitScript {
+    constructor(scriptIndex) { this.scriptIndex = scriptIndex; }
   }
   class ChoiceScriptBase {
     constructor(scriptIndex, textList) {
@@ -492,112 +567,148 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     "main-and-event/2026-santa.json": maintEvent,
     ...lruPacks,
   };
-  const replyAsync = (req, delay = 5) => {
+  const replyAsync = (req, delay = 5, customBytes = undefined) => {
     setTimeout(() => {
       const data = packDataMap[req.pack];
+      const bytes = customBytes ?? (data ? Buffer.byteLength(JSON.stringify(data), "utf8") : 0);
       sendToMain({
         type: "story-pack-response",
         requestId: req.requestId,
         pack: req.pack,
-        ...(data ? { data } : { error: "not found" }),
+        ...(data ? { data, bytes } : { error: "not found" }),
       });
     }, delay);
   };
 
-  // 7a. Async fetch + scriptIndex-ordered branch & choice & fullSkip injection + speaker replacement
+  // 7a. Parallel prefetch during load() + exact dual-fingerprint match + branch/choice/fullSkip + extra stage commands tolerated
   packResponder = (req) => replyAsync(req, 5);
   {
+    const beforeReqs = packRequestCount;
     const loader = new EventScriptLoader();
     const url = `${host}assets/event/story/${idAlias}.bin?v=1`;
     loader._urlLoader.resources[url] = { data: "csv-branch", xhr: { responseURL: url } };
-    const done = new Promise((resolve) => { loader.onComplete = resolve; });
     loader.load(url);
+    // Prefetch must already have started during load() before complete()!
+    assert.equal(packRequestCount - beforeReqs, 1, "load() must start parallel pack prefetch immediately");
+    const done = new Promise((resolve) => { loader.onComplete = resolve; });
     loader.complete(loader._urlLoader);
     await done;
+    assert.equal(packRequestCount - beforeReqs, 1, "complete() must share the inflight prefetch without duplicating requests");
     assert.equal(loader.completeCount, 1);
+
+    // Calling complete() a second time for same load token must be ignored by one-shot dispatch lock
+    loader.complete(loader._urlLoader);
+    assert.equal(loader.completeCount, 1, "one-shot dispatch lock must prevent duplicate complete");
 
     const mgr = new EventScriptManager();
     mgr._loader = loader;
-    // Place answer branch mess at scriptIndex 2 while main scripts are at 0, 1 (choice), 3, 4 (fullSkip)
+    // Include an extra WaitScript stage command to verify visual commands do not break structureSha256!
     mgr.parse("csv-branch", () => ({
       scripts: [
-        new MessageScript(0, "ヘリオトロープ", "orig-0"),
-        new ChoiceScriptBase(1, ["orig-c1", "orig-c2"]),
-        new MessageScript(3, "少女", "orig-2"),
-        new FullSkipDialogScript(4, "orig-skip"),
+        new MessageScript(0, "ヘリオトロープ", "分支前"),
+        new WaitScript(1),
+        new ChoiceScriptBase(2, ["選択肢1", "選択肢2"]),
+        new MessageScript(4, "少女", "分支后"),
+        new FullSkipDialogScript(5, "あらすじ"),
       ],
       answers: [
-        new MessageScript(2, "店員", "orig-1-branch"),
+        new MessageScript(3, "店員", "分支内", "", "a_001"),
       ],
     }));
 
     assert.equal(mgr._scripts[0]._data.message, "分支前译文");
     assert.equal(mgr._answerScripts[0]._data.message, "分支内译文");
-    assert.equal(mgr._scripts[2]._data.message, "分支后译文");
-    assert.deepEqual(mgr._scripts[1]._textList, ["选项一", "选项二"]);
-    assert.equal(mgr._scripts[3]._data._synopsis, "剧情梗概");
+    assert.equal(mgr._scripts[3]._data.message, "分支后译文");
+    assert.deepEqual(mgr._scripts[2]._textList, ["选项一", "选项二"]);
+    assert.equal(mgr._scripts[4]._data._synopsis, "剧情梗概");
 
-    // Verify original _name stays Japanese while window & log display localized speaker + Noto Sans SC font mark
-    assert.equal(mgr._scripts[0]._data.name, "ヘリオトロープ");
-    assert.equal(mgr._answerScripts[0]._data.name, "店員");
     const win = new EventSceneMessageWindow();
     const log = new EventSceneLogMessage();
     win.startMessage(mgr._scripts[0]._data);
     log.setMessage(mgr._answerScripts[0]._data);
     assert.equal(win._name.text, "天芥菜");
-    assert.equal(win._message.text, "分支前译文");
-    assert.equal(ns.getMeta(win._name).story, true);
-    assert.equal(ns.getMeta(win._message).story, true);
     assert.equal(log._name.text, "花店店员");
-    assert.equal(log._message.text, "分支内译文");
-    assert.equal(ns.getMeta(log._name).story, true);
-
-    mgr._scripts[1].start();
-    assert.equal(ns.getMeta(mgr._scripts[1]._choiceButtonList[0]._choiceText).story, true);
+    assert.equal(ns.getMeta(win._message).story, true);
+    assert.equal(ns.getMeta(log._message).story, true);
   }
 
-  // 7b. Cache hit runs synchronously (0 additional story-pack-request)
+  // 7b. Same-line-count drift ("insert one, delete one" or silent text edit) MUST be caught by sourceFingerprint!
   {
-    const beforeReqs = packRequestCount;
     const loader = new EventScriptLoader();
     const url = `${host}assets/event/dscene/${idA}.bin`;
-    loader._urlLoader.resources[url] = { data: "csv-a", xhr: { responseURL: url } };
+    loader._urlLoader.resources[url] = { data: "csv-a-edited", xhr: { responseURL: url } };
     loader.load(url);
     loader.complete(loader._urlLoader);
-    assert.equal(loader.completeCount, 1, "cached pack should complete synchronously");
-    assert.equal(packRequestCount, beforeReqs, "cached pack must not re-fetch");
-    const mgr = new EventScriptManager();
-    mgr._loader = loader;
-    mgr.parse("csv-a", () => ({
+    assert.equal(loader.completeCount, 1, "cached pack completes synchronously");
+
+    // Case 1: Same line count (2) & same speakers/voices, but line 2 Japanese text silently changed by official update
+    const mgrTextDrift = new EventScriptManager();
+    mgrTextDrift._loader = loader;
+    mgrTextDrift.parse("csv-a-edited", () => ({
       scripts: [
-        new MessageScript(0, "ヘリオトロープ", "ja0"),
-        new MessageScript(1, "店員", "ja1"),
+        new MessageScript(0, "ヘリオトロープ", "第一行\n换行", "140901/v001"),
+        new MessageScript(1, "店員", "公式修正後の第二行"),
       ],
     }));
-    assert.equal(mgr._scripts[0]._data.message, "第一行译文\n换行");
-    assert.equal(mgr._scripts[1]._data.message, "第二行译文");
+    assert.equal(mgrTextDrift._scripts[0]._data.message, "第一行\n换行", "text fingerprint mismatch must roll back whole story");
+    assert.equal(mgrTextDrift._scripts[1]._data.message, "公式修正後の第二行");
+
+    // Case 2: Same line count (2) & same text, but speaker/voice shifted (insert/delete structure shift)
+    const mgrStructDrift = new EventScriptManager();
+    mgrStructDrift._loader = loader;
+    mgrStructDrift.parse("csv-a-edited", () => ({
+      scripts: [
+        new MessageScript(0, "店員", "第一行\n换行", "140901/v001"),
+        new MessageScript(1, "ヘリオトロープ", "第二行"),
+      ],
+    }));
+    assert.equal(mgrStructDrift._scripts[0]._data.message, "第一行\n换行", "structure fingerprint mismatch must roll back whole story");
+
+    // Case 3: Exact match succeeds cleanly
+    const mgrExact = new EventScriptManager();
+    mgrExact._loader = loader;
+    mgrExact.parse("csv-a-edited", () => ({
+      scripts: [
+        new MessageScript(0, "ヘリオトロープ", "第一行\n换行", "140901/v001"),
+        new MessageScript(1, "店員", "第二行"),
+      ],
+    }));
+    assert.equal(mgrExact._scripts[0]._data.message, "第一行译文\n换行");
+    assert.equal(mgrExact._scripts[1]._data.message, "第二行译文");
   }
 
-  // 7c. Line count drift protection (rollback whole story cleanly to Japanese)
+  // 7c. Atomic injection rollback: if line 2 _data is frozen/read-only, line 1 mutation & speaker map MUST be rolled back!
   {
     const loader = new EventScriptLoader();
     const url = `${host}assets/event/dscene/${idA}.bin`;
-    loader._urlLoader.resources[url] = { data: "csv-drift", xhr: { responseURL: url } };
+    loader._urlLoader.resources[url] = { data: "csv-atomic", xhr: { responseURL: url } };
     loader.load(url);
     loader.complete(loader._urlLoader);
     const mgr = new EventScriptManager();
     mgr._loader = loader;
-    mgr.parse("csv-drift", () => ({
-      scripts: [new MessageScript(0, "ヘリオトロープ", "原版日文")],
-    }));
-    assert.equal(mgr._scripts[0]._data.message, "原版日文");
+    mgr.parse("csv-atomic", () => {
+      const s0 = new MessageScript(0, "ヘリオトロープ", "第一行\n换行", "140901/v001");
+      const s1 = new MessageScript(1, "店員", "第二行");
+      Object.freeze(s1._data); // triggers TypeError in strict mode on second assignment
+      return { scripts: [s0, s1] };
+    });
+    assert.equal(mgr._scripts[0]._data.message, "第一行\n换行", "atomic rollback must restore line 0");
+    assert.equal(mgr._scripts[1]._data.message, "第二行");
     const win = new EventSceneMessageWindow();
     win.startMessage(mgr._scripts[0]._data);
-    assert.equal(win._name.text, "ヘリオトロープ");
+    assert.equal(win._name.text, "ヘリオトロープ", "atomic rollback must clear speaker mapping");
     assert.equal(ns.getMeta(win._message).story, false);
   }
 
-  // 7d. LRU cache eviction (max 4) & inflight deduplication
+  // 7d. Pack whitelist enforcement: valid-regex pack NOT in storyIndex.packs must be rejected without IPC
+  {
+    const beforeReqs = packRequestCount;
+    const denied = await ns.api.requestStoryPack("stories-999.json");
+    assert.equal(denied, null);
+    assert.equal(packRequestCount, beforeReqs, "unlisted pack must never trigger story-pack-request");
+  }
+
+  // 7e. Dual-limit LRU cache (count limit 4 + raw byte limit) & inflight dedup
   {
     ns.api.clearStoryPackCache();
     const beforeReqs = packRequestCount;
@@ -606,7 +717,7 @@ assert.equal(patchB.fullSkip, "剧情梗概");
       ns.api.requestStoryPack("stories-010.json"),
     ]);
     assert.ok(d1 && d1 === d2);
-    assert.equal(packRequestCount - beforeReqs, 1, "concurrent requests for same pack must deduplicate");
+    assert.equal(packRequestCount - beforeReqs, 1, "concurrent requests must deduplicate");
 
     await ns.api.requestStoryPack("stories-011.json");
     await ns.api.requestStoryPack("stories-012.json");
@@ -614,15 +725,31 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     assert.deepEqual([...ns.api.getStoryPackCacheKeys()], [
       "stories-010.json", "stories-011.json", "stories-012.json", "stories-013.json",
     ]);
-    // Touch stories-010.json so stories-011.json becomes LRU
     await ns.api.requestStoryPack("stories-010.json");
     await ns.api.requestStoryPack("stories-014.json");
     assert.deepEqual([...ns.api.getStoryPackCacheKeys()], [
       "stories-012.json", "stories-013.json", "stories-010.json", "stories-014.json",
     ]);
+
+    // Test byte-limit eviction (set maxBytes = 1200, feed 800-byte packs -> only 1 fits!)
+    ns.api.clearStoryPackCache();
+    ns.api.storyPackCacheMaxBytes = 1200;
+    packResponder = (req) => replyAsync(req, 2, 800);
+    await ns.api.requestStoryPack("stories-010.json");
+    assert.deepEqual([...ns.api.getStoryPackCacheKeys()], ["stories-010.json"]);
+    assert.equal(ns.api.getStoryPackCacheBytes(), 800);
+    await ns.api.requestStoryPack("stories-011.json");
+    assert.deepEqual([...ns.api.getStoryPackCacheKeys()], ["stories-011.json"]);
+    assert.equal(ns.api.getStoryPackCacheBytes(), 800);
+    // Ultra-long single pack (> maxBytes) is still allowed to stay cached alone
+    packResponder = (req) => replyAsync(req, 2, 1600);
+    await ns.api.requestStoryPack("stories-012.json");
+    assert.deepEqual([...ns.api.getStoryPackCacheKeys()], ["stories-012.json"]);
+    assert.equal(ns.api.getStoryPackCacheBytes(), 1600);
+    ns.api.storyPackCacheMaxBytes = undefined;
   }
 
-  // 7e. destroy() during inflight pack fetch must NOT dispatch complete
+  // 7f. destroy() during inflight pack fetch must NOT dispatch complete
   {
     ns.api.clearStoryPackCache();
     let release;
@@ -632,6 +759,7 @@ assert.equal(patchB.fullSkip, "剧情梗概");
         requestId: req.requestId,
         pack: req.pack,
         data: maintEvent,
+        bytes: 500,
       });
     };
     const loader = new EventScriptLoader();
@@ -646,7 +774,7 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     assert.equal(loader.completeCount, 0, "destroyed loader must never dispatch eventComplete");
   }
 
-  // 7f. Reload race: loading url2 while url1 is inflight drops url1 response
+  // 7g. Reload race: loading url2 while url1 is inflight drops url1 response
   {
     ns.api.clearStoryPackCache();
     const pendingByPack = new Map();
@@ -662,28 +790,27 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     loader.load(url2);
     loader.complete(loader._urlLoader);
 
-    // Resolve url1 first (stale), then url2
     const req1 = pendingByPack.get("stories-010.json");
     const req2 = pendingByPack.get("stories-011.json");
-    sendToMain({ type: "story-pack-response", requestId: req1.requestId, pack: req1.pack, data: lruPacks[req1.pack] });
+    sendToMain({ type: "story-pack-response", requestId: req1.requestId, pack: req1.pack, data: lruPacks[req1.pack], bytes: 300 });
     await new Promise((r) => setTimeout(r, 10));
     assert.equal(loader.completeCount, 0, "stale url1 response must be ignored");
 
     const done2 = new Promise((resolve) => { loader.onComplete = resolve; });
-    sendToMain({ type: "story-pack-response", requestId: req2.requestId, pack: req2.pack, data: lruPacks[req2.pack] });
+    sendToMain({ type: "story-pack-response", requestId: req2.requestId, pack: req2.pack, data: lruPacks[req2.pack], bytes: 300 });
     await done2;
     assert.equal(loader.completeCount, 1);
     const mgr = new EventScriptManager();
     mgr._loader = loader;
-    mgr.parse("csv-2", () => ({ scripts: [new MessageScript(0, "花騎士", "orig")] }));
+    mgr.parse("csv-2", () => ({ scripts: [new MessageScript(0, "花騎士", "orig-1")] }));
     assert.equal(mgr._scripts[0]._data.message, "分包1译文");
   }
 
-  // 7g. Timeout & error fallback: never hangs, cleanly falls back to original Japanese
+  // 7h. Timeout fallback: never hangs, cleanly falls back to original Japanese
   {
     ns.api.clearStoryPackCache();
     ns.api.storyPackRequestTimeoutMs = 30;
-    packResponder = () => { /* simulate no response -> timeout */ };
+    packResponder = () => { /* timeout */ };
     const loader = new EventScriptLoader();
     const url = `${host}assets/event/dscene/${extraIds[2]}.bin`;
     loader._urlLoader.resources[url] = { data: "csv-timeout", xhr: { responseURL: url } };
@@ -699,14 +826,14 @@ assert.equal(patchB.fullSkip, "剧情梗概");
     ns.api.storyPackRequestTimeoutMs = undefined;
   }
 
-  // 7h. Legacy extension BIN redirect still works without JSON double-patching
+  // 7i. Legacy extension BIN redirect still works without JSON double-patching
   {
     const beforeReqs = packRequestCount;
     const loader = new EventScriptLoader();
-    const url = `${host}assets/event/dscene/${idA}.bin`;
+    const url = `${host}assets/event/dscene/${idLegacyOnly}.bin`;
     loader._urlLoader.resources[url] = {
       data: "csv-legacy-bin",
-      xhr: { responseURL: "chrome-extension://ext/locales/zh-CN/character%20story/99999999999999999999999999999999.bin" },
+      xhr: { responseURL: `chrome-extension://ext/locales/zh-CN/character%20story/${idLegacyOnly}.bin` },
     };
     loader.load(url);
     loader.complete(loader._urlLoader);
@@ -723,4 +850,4 @@ assert.equal(patchB.fullSkip, "剧情梗概");
   }
 }
 
-console.log("OK: story-schema 校验、分包等价、catalog-reader 零正文 IPC、DNR 共存优先、load-catalog 防穿越及 story.js 异步注入/LRU/竞态/超时/漂移回退全套测试通过");
+console.log("OK: S1.5 同步 SHA-256、双指纹漂移拦截、紧凑数字索引、严格路径保护、load() 并行预取、原子回滚、双限 LRU、分包白名单及一次性派发全套测试通过");

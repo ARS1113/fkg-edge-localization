@@ -10,16 +10,111 @@
   "use strict";
 
   const SCHEMA_VERSION = 1;
+  const FINGERPRINT_VERSION = 1;
+  const FINGERPRINT_SHORT_LEN = 16;
+  const GAME_PRODUCT_PREFIX = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
   const STORY_ID_PATTERN = /^[a-f0-9]{32}$/u;
   const STORY_BIN_FILE_PATTERN = /^([a-f0-9]{32})\.bin$/u;
   const STORY_PATH_PATTERN = /^assets\/event\/(?:[a-zA-Z0-9_-]+\/)*[a-f0-9]{32}\.bin$/u;
-  const STORY_URL_ASSET_PATTERN = /(?:^|\/)(assets\/event\/(?:[a-zA-Z0-9_-]+\/)*([a-f0-9]{32}\.bin))$/u;
+  const RELATIVE_STORY_PATH_PATTERN = /^(?:\.?\/)?(assets\/event\/(?:[a-zA-Z0-9_-]+\/)*[a-f0-9]{32}\.bin)$/u;
   const STORY_SLUG_PATTERN = /^[a-z0-9][a-z0-9_-]*$/u;
   const PACK_REL_PATH_PATTERN = /^(?:stories-\d{3}|(?:character|main-and-event)\/[a-z0-9][a-z0-9_-]*)\.json$/u;
+  const SHA256_FULL_PATTERN = /^[a-f0-9]{64}$/u;
+  const SHA256_SHORT_PATTERN = /^[a-f0-9]{16}$/u;
   const STORY_CATEGORIES = new Set(["character", "main-and-event"]);
   const SHARED_PATH_ROOTS = new Set(["assets/event/new/", "assets/event/story/"]);
+  const STORY_META_TYPES = new Set([
+    "new",
+    "date",
+    "affection",
+    "affection-saku",
+    "blessing",
+    "character-quest",
+    "character-extra",
+    "main",
+    "event",
+    "side",
+    "collaboration",
+  ]);
   const DEFAULT_PACK_TARGET_BYTES = 512 * 1024;
   const PACK_HARD_LIMIT_BYTES = 2 * 1024 * 1024;
+
+  // Pure-JS synchronous SHA-256 (FIPS 180-4) over UTF-8 bytes so MAIN world,
+  // Service Worker, Android WebView, and Node share identical fingerprints.
+  const SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]);
+  const utf8Encoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+
+  function toUtf8Bytes(str) {
+    if (utf8Encoder) return utf8Encoder.encode(str);
+    if (typeof Buffer !== "undefined") return Uint8Array.from(Buffer.from(str, "utf8"));
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        const next = str.charCodeAt(++i);
+        c = 0x10000 + (((c & 0x3ff) << 10) | (next & 0x3ff));
+        out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function sha256Hex(input) {
+    const data = input instanceof Uint8Array ? input : toUtf8Bytes(String(input));
+    const bitLenHi = Math.floor((data.length * 8) / 0x100000000);
+    const bitLenLo = (data.length * 8) >>> 0;
+    const paddedLen = ((data.length + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(data);
+    buf[data.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, bitLenHi, false);
+    view.setUint32(paddedLen - 4, bitLenLo, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+
+    const words = [h0, h1, h2, h3, h4, h5, h6, h7];
+    let hex = "";
+    for (let i = 0; i < 8; i++) hex += words[i].toString(16).padStart(8, "0");
+    return hex;
+  }
 
   function isPlainObject(value) {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -35,6 +130,11 @@
 
   function isSafePackPath(pack) {
     return typeof pack === "string" && PACK_REL_PATH_PATTERN.test(pack);
+  }
+
+  function isAllowedPackInIndex(storyIndex, pack) {
+    if (!isSafePackPath(pack) || !isPlainObject(storyIndex)) return false;
+    return Array.isArray(storyIndex.packs) && storyIndex.packs.includes(pack);
   }
 
   function sortedEntries(map) {
@@ -67,13 +167,23 @@
 
   function extractLineZh(item) {
     if (typeof item === "string") {
-      return { ok: true, zh: item, ja: undefined };
+      return { ok: true, zh: item, ja: undefined, speaker: undefined, voice: undefined, branch: undefined };
     }
     if (isPlainObject(item) && typeof item.zh === "string" &&
-        (item.ja === undefined || typeof item.ja === "string")) {
-      return { ok: true, zh: item.zh, ja: item.ja };
+        (item.ja === undefined || typeof item.ja === "string") &&
+        (item.speaker === undefined || (typeof item.speaker === "string" && item.speaker.length > 0)) &&
+        (item.voice === undefined || isNonEmptyString(item.voice)) &&
+        (item.branch === undefined || isNonEmptyString(item.branch))) {
+      return {
+        ok: true,
+        zh: item.zh,
+        ja: item.ja,
+        speaker: item.speaker,
+        voice: item.voice,
+        branch: item.branch,
+      };
     }
-    return { ok: false, zh: "", ja: undefined };
+    return { ok: false, zh: "", ja: undefined, speaker: undefined, voice: undefined, branch: undefined };
   }
 
   function extractChoicesZh(choices) {
@@ -124,6 +234,144 @@
     return { ok: false, fullSkip: null };
   }
 
+  function extractFullSkipJaList(fullSkip) {
+    if (fullSkip === undefined || fullSkip === null) return [];
+    if (Array.isArray(fullSkip)) {
+      const out = [];
+      for (const item of fullSkip) {
+        const sub = extractFullSkipJaList(item);
+        if (!sub) return null;
+        out.push(...sub);
+      }
+      return out;
+    }
+    if (isPlainObject(fullSkip)) {
+      const target = Object.hasOwn(fullSkip, "synopsis") ? fullSkip.synopsis : fullSkip;
+      if (isPlainObject(target) && typeof target.ja === "string") return [target.ja];
+    }
+    return null;
+  }
+
+  function computeSourceFingerprint({ lines, choices = [], fullSkips = [], mess }) {
+    const textPayload = JSON.stringify({
+      v: FINGERPRINT_VERSION,
+      lines,
+      choices,
+      fullSkips,
+    });
+    const structurePayload = JSON.stringify({
+      v: FINGERPRINT_VERSION,
+      mess,
+      choices: choices.map((group) => group.length),
+      fullSkips: fullSkips.length,
+    });
+    const textSha256 = sha256Hex(textPayload);
+    const structureSha256 = sha256Hex(structurePayload);
+    return {
+      version: FINGERPRINT_VERSION,
+      textSha256,
+      structureSha256,
+      short: [
+        textSha256.slice(0, FINGERPRINT_SHORT_LEN),
+        structureSha256.slice(0, FINGERPRINT_SHORT_LEN),
+      ],
+    };
+  }
+
+  function computeMaintenanceFingerprint(entry) {
+    if (!isPlainObject(entry) || !Array.isArray(entry.lines)) return null;
+    const lines = [];
+    const mess = [];
+    for (let i = 0; i < entry.lines.length; i++) {
+      const item = entry.lines[i];
+      if (!isPlainObject(item) || typeof item.ja !== "string") return null;
+      lines.push(item.ja);
+      mess.push([
+        typeof item.speaker === "string" ? item.speaker : "",
+        typeof item.voice === "string" ? item.voice : "",
+        typeof item.branch === "string" ? item.branch : "",
+      ]);
+    }
+    const choices = [];
+    if (Array.isArray(entry.choices)) {
+      for (let i = 0; i < entry.choices.length; i++) {
+        const group = entry.choices[i];
+        if (!Array.isArray(group)) return null;
+        const jaGroup = [];
+        for (let j = 0; j < group.length; j++) {
+          const opt = group[j];
+          if (!isPlainObject(opt) || typeof opt.ja !== "string") return null;
+          jaGroup.push(opt.ja);
+        }
+        choices.push(jaGroup);
+      }
+    }
+    const fullSkips = extractFullSkipJaList(entry.fullSkip);
+    if (fullSkips === null) return null;
+    return computeSourceFingerprint({ lines, choices, fullSkips, mess });
+  }
+
+  function computeRuntimeFingerprint(messScripts, choiceScripts, fullSkipScripts) {
+    const lines = [];
+    const mess = [];
+    for (let i = 0; i < messScripts.length; i++) {
+      const script = messScripts[i];
+      const data = script?._data;
+      lines.push(String(data?._message ?? data?.message ?? ""));
+      mess.push([
+        String(data?._name ?? data?.name ?? ""),
+        String(data?._voiceFile ?? data?.voiceFile ?? ""),
+        script?.choiceElement ? String(script.choiceElement) : "",
+      ]);
+    }
+    const choices = [];
+    for (let i = 0; i < choiceScripts.length; i++) {
+      const list = choiceScripts[i]?._textList ?? [];
+      const row = [];
+      for (let j = 0; j < list.length; j++) row.push(String(list[j] ?? ""));
+      choices.push(row);
+    }
+    const fullSkips = [];
+    for (let i = 0; i < fullSkipScripts.length; i++) {
+      const data = fullSkipScripts[i]?._data;
+      fullSkips.push(String(data?._synopsis ?? data?.synopsis ?? ""));
+    }
+    return computeSourceFingerprint({ lines, choices, fullSkips, mess });
+  }
+
+  function validateSourceFingerprint(fp) {
+    return isPlainObject(fp) &&
+      fp.version === FINGERPRINT_VERSION &&
+      typeof fp.textSha256 === "string" && SHA256_FULL_PATTERN.test(fp.textSha256) &&
+      typeof fp.structureSha256 === "string" && SHA256_FULL_PATTERN.test(fp.structureSha256);
+  }
+
+  function validateCompactFp(fp) {
+    return Array.isArray(fp) && fp.length === 2 &&
+      typeof fp[0] === "string" && SHA256_SHORT_PATTERN.test(fp[0]) &&
+      typeof fp[1] === "string" && SHA256_SHORT_PATTERN.test(fp[1]);
+  }
+
+  function extractShortFp(entry) {
+    if (!isPlainObject(entry)) return null;
+    if (validateCompactFp(entry.fp)) return [entry.fp[0], entry.fp[1]];
+    if (validateSourceFingerprint(entry.sourceFingerprint)) {
+      return [
+        entry.sourceFingerprint.textSha256.slice(0, FINGERPRINT_SHORT_LEN),
+        entry.sourceFingerprint.structureSha256.slice(0, FINGERPRINT_SHORT_LEN),
+      ];
+    }
+    return null;
+  }
+
+  function validateStoryMeta(meta) {
+    if (!isPlainObject(meta)) return false;
+    if (meta.type !== undefined && (typeof meta.type !== "string" || !STORY_META_TYPES.has(meta.type))) {
+      return false;
+    }
+    return true;
+  }
+
   function detectStoryFileKind(doc) {
     if (!isPlainObject(doc)) return "invalid";
     if (doc.schemaVersion !== SCHEMA_VERSION) return "invalid";
@@ -134,8 +382,8 @@
 
     if (hasKind) {
       if (doc.kind !== "story-index" || hasBundle || hasCategory || hasSlug) return "invalid";
-      if (!isPlainObject(doc.byPath) || !isPlainObject(doc.byFile)) return "invalid";
-      if (doc.packs !== undefined && !isPlainObject(doc.packs)) return "invalid";
+      if (!Array.isArray(doc.packs) || !isPlainObject(doc.byPath)) return "invalid";
+      if (doc.packMeta !== undefined && !isPlainObject(doc.packMeta)) return "invalid";
       if (doc.counts !== undefined && !isPlainObject(doc.counts)) return "invalid";
       return "index";
     }
@@ -226,6 +474,12 @@
           errors.push(`${label}#${storyId} 剧情条目必须是对象`);
           continue;
         }
+        if (entry.meta !== undefined && !validateStoryMeta(entry.meta)) {
+          errors.push(`${label}#${storyId} meta 元数据无效`);
+        }
+        if (entry.sourceFingerprint !== undefined && !validateSourceFingerprint(entry.sourceFingerprint)) {
+          errors.push(`${label}#${storyId} sourceFingerprint 格式无效`);
+        }
         errors.push(...validateStoryPathsForEntry(storyId, doc.category, entry.paths));
         if (!Array.isArray(entry.lines)) {
           errors.push(`${label}#${storyId} 缺少 lines 数组`);
@@ -271,6 +525,9 @@
         if (entry.s !== undefined && (typeof entry.s !== "string" || !Object.hasOwn(speakerGroups, entry.s))) {
           errors.push(`${label}#${storyId} 引用了不存在的说话人分组 ${JSON.stringify(entry.s)}`);
         }
+        if (entry.fp !== undefined && !validateCompactFp(entry.fp)) {
+          errors.push(`${label}#${storyId} 分包 fp 指纹格式无效`);
+        }
         if (entry.speakers !== undefined && !validateSpeakerMap(entry.speakers)) {
           errors.push(`${label}#${storyId} 局部 speakers 映射无效`);
         }
@@ -292,37 +549,42 @@
         }
       }
     } else if (kind === "index") {
-      const hasPackMeta = isPlainObject(doc.packs) && Object.keys(doc.packs).length > 0;
-      const checkRef = (tableName, key, ref) => {
-        if (!Array.isArray(ref) || ref.length !== 2 || !isSafePackPath(ref[0]) || !STORY_ID_PATTERN.test(ref[1])) {
-          errors.push(`${label} ${tableName}[${JSON.stringify(key)}] 引用无效`);
-          return;
+      const seenPacks = new Set();
+      for (let i = 0; i < doc.packs.length; i++) {
+        const packName = doc.packs[i];
+        if (!isSafePackPath(packName)) {
+          errors.push(`${label} packs[${i}] 路径非法 ${JSON.stringify(packName)}`);
+        } else if (seenPacks.has(packName)) {
+          errors.push(`${label} packs 存在重复项 ${packName}`);
+        } else {
+          seenPacks.add(packName);
         }
-        if (hasPackMeta && !Object.hasOwn(doc.packs, ref[0])) {
-          errors.push(`${label} ${tableName}[${JSON.stringify(key)}] 指向未登记分包 ${ref[0]}`);
+      }
+      const hasPackMeta = isPlainObject(doc.packMeta) && Object.keys(doc.packMeta).length > 0;
+      if (hasPackMeta) {
+        for (const [packName, meta] of Object.entries(doc.packMeta)) {
+          if (!seenPacks.has(packName) || !isPlainObject(meta) ||
+              !Number.isInteger(meta.bytes) || meta.bytes <= 0 ||
+              !Number.isInteger(meta.stories) || meta.stories <= 0) {
+            errors.push(`${label} packMeta[${JSON.stringify(packName)}] 元信息无效`);
+          }
         }
-      };
+      }
       for (const [assetPath, ref] of Object.entries(doc.byPath)) {
         if (!STORY_PATH_PATTERN.test(assetPath)) {
           errors.push(`${label} byPath 键非法 ${JSON.stringify(assetPath)}`);
           continue;
         }
-        checkRef("byPath", assetPath, ref);
-      }
-      for (const [fileName, ref] of Object.entries(doc.byFile)) {
-        if (!STORY_BIN_FILE_PATTERN.test(fileName)) {
-          errors.push(`${label} byFile 键非法 ${JSON.stringify(fileName)}`);
-          continue;
-        }
-        checkRef("byFile", fileName, ref);
-      }
-      if (hasPackMeta) {
-        for (const [packName, meta] of Object.entries(doc.packs)) {
-          if (!isSafePackPath(packName) || !isPlainObject(meta) ||
-              !Number.isInteger(meta.bytes) || meta.bytes <= 0 ||
-              !Number.isInteger(meta.stories) || meta.stories <= 0) {
-            errors.push(`${label} packs[${JSON.stringify(packName)}] 元信息无效`);
+        if (Number.isInteger(ref)) {
+          if (ref < 0 || ref >= doc.packs.length) {
+            errors.push(`${label} byPath[${JSON.stringify(assetPath)}] 分包索引越界 ${ref}`);
           }
+        } else if (Array.isArray(ref) && ref.length === 2 && Number.isInteger(ref[0]) && STORY_ID_PATTERN.test(ref[1])) {
+          if (ref[0] < 0 || ref[0] >= doc.packs.length) {
+            errors.push(`${label} byPath[${JSON.stringify(assetPath)}] 分包索引越界 ${ref[0]}`);
+          }
+        } else {
+          errors.push(`${label} byPath[${JSON.stringify(assetPath)}] 引用格式无效`);
         }
       }
     }
@@ -359,6 +621,7 @@
 
     return {
       storyId,
+      fp: extractShortFp(entry),
       lines,
       choices: choicesRes.choices,
       fullSkip: fullSkipRes.fullSkip,
@@ -372,31 +635,34 @@
       return { valid: true, mode: "empty", index: null, errors: [], warnings: [] };
     }
 
-    // Release / prebuilt index mode takes priority when story-index.json is present.
     if (Object.hasOwn(filesMap, "story-index.json")) {
       const indexDoc = filesMap["story-index.json"];
       const check = validateStoryFile(indexDoc, "story-index.json");
       if (!check.valid) {
-        return { valid: false, mode: "pack", index: null, errors: check.errors, warnings: [] };
+        return { valid: false, mode: "index", index: null, errors: check.errors, warnings: [] };
       }
+      const mode = indexDoc.packs.some((p) => p.includes("/")) ? "maintenance" : "pack";
       const counts = isPlainObject(indexDoc.counts)
         ? indexDoc.counts
         : {
-          stories: new Set(Object.values(indexDoc.byPath).map((r) => r[1])).size,
+          stories: new Set(Object.entries(indexDoc.byPath).map(([assetPath, ref]) =>
+            Array.isArray(ref) ? ref[1] : assetPath.slice(-36, -4))).size,
           paths: Object.keys(indexDoc.byPath).length,
-          packs: isPlainObject(indexDoc.packs) ? Object.keys(indexDoc.packs).length : 0,
+          packs: indexDoc.packs.length,
         };
       return {
         valid: true,
-        mode: "pack",
+        mode,
         index: {
           schemaVersion: SCHEMA_VERSION,
           kind: "story-index",
-          mode: "pack",
+          mode,
           counts,
-          packs: indexDoc.packs ?? {},
+          packs: [...indexDoc.packs],
+          ...(isPlainObject(indexDoc.packMeta) && Object.keys(indexDoc.packMeta).length
+            ? { packMeta: indexDoc.packMeta }
+            : {}),
           byPath: indexDoc.byPath,
-          byFile: indexDoc.byFile,
         },
         errors: [],
         warnings: [],
@@ -405,10 +671,10 @@
 
     const errors = [];
     const warnings = [];
+    const packs = [];
+    const packIndexMap = new Map();
     const byPath = Object.create(null);
-    const byFileCandidates = new Map();
     const storyOwners = new Map();
-    const packFiles = new Set();
 
     for (const [relPath, doc] of entries) {
       if (!isSafePackPath(relPath)) {
@@ -424,40 +690,38 @@
         errors.push(...check.errors);
         continue;
       }
-      packFiles.add(relPath);
+      let packIdx = packIndexMap.get(relPath);
+      if (packIdx === undefined) {
+        packIdx = packs.length;
+        packs.push(relPath);
+        packIndexMap.set(relPath, packIdx);
+      }
       for (const [storyId, entry] of sortedEntries(doc.stories)) {
         if (storyOwners.has(storyId)) {
           errors.push(`重复剧情哈希 ${storyId}: ${storyOwners.get(storyId)} / ${relPath}`);
           continue;
         }
         storyOwners.set(storyId, relPath);
-        const ref = [relPath, storyId];
+        const selfFile = storyId + ".bin";
         for (const assetPath of [...entry.paths].sort()) {
           if (Object.hasOwn(byPath, assetPath)) {
-            errors.push(`重复剧情路径 ${assetPath}: ${byPath[assetPath][0]}#${byPath[assetPath][1]} / ${relPath}#${storyId}`);
+            const existing = byPath[assetPath];
+            const ownerPack = packs[Array.isArray(existing) ? existing[0] : existing];
+            const ownerId = Array.isArray(existing) ? existing[1] : assetPath.slice(-36, -4);
+            errors.push(`重复剧情路径 ${assetPath}: ${ownerPack}#${ownerId} / ${relPath}#${storyId}`);
             continue;
           }
-          byPath[assetPath] = ref;
-          const fileName = assetPath.slice(assetPath.lastIndexOf("/") + 1);
-          if (!byFileCandidates.has(fileName)) {
-            byFileCandidates.set(fileName, ref);
-          } else {
-            const prev = byFileCandidates.get(fileName);
-            if (prev && (prev[0] !== ref[0] || prev[1] !== ref[1])) {
-              byFileCandidates.set(fileName, null);
-            }
-          }
+          const remoteFile = assetPath.slice(assetPath.lastIndexOf("/") + 1);
+          byPath[assetPath] = remoteFile === selfFile ? packIdx : [packIdx, storyId];
         }
       }
     }
 
-    const byFile = Object.create(null);
-    for (const [fileName, ref] of [...byFileCandidates.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-      if (ref) byFile[fileName] = ref;
-    }
+    const sortedByPath = Object.create(null);
+    for (const key of Object.keys(byPath).sort()) sortedByPath[key] = byPath[key];
 
     const storyCount = storyOwners.size;
-    const pathCount = Object.keys(byPath).length;
+    const pathCount = Object.keys(sortedByPath).length;
     const index = storyCount > 0 ? {
       schemaVersion: SCHEMA_VERSION,
       kind: "story-index",
@@ -465,11 +729,10 @@
       counts: {
         stories: storyCount,
         paths: pathCount,
-        packs: packFiles.size,
+        packs: packs.length,
       },
-      packs: {},
-      byPath,
-      byFile,
+      packs,
+      byPath: sortedByPath,
     } : null;
 
     return { valid: errors.length === 0, mode: "maintenance", index, errors, warnings };
@@ -483,45 +746,46 @@
     return res.index;
   }
 
-  function extractStoryLookupKeys(url) {
+  function extractStoryAssetPath(url) {
     if (typeof url !== "string" || !url) return null;
     const clean = url.split(/[?#]/u, 1)[0];
-    const match = STORY_URL_ASSET_PATTERN.exec(clean);
-    if (match) {
-      return { assetPath: match[1], fileName: match[2] };
+    if (/^https?:\/\//iu.test(clean)) {
+      if (!clean.startsWith(GAME_PRODUCT_PREFIX)) return null;
+      const rel = clean.slice(GAME_PRODUCT_PREFIX.length);
+      return STORY_PATH_PATTERN.test(rel) ? rel : null;
     }
-    const lastSlash = clean.lastIndexOf("/");
-    const tail = lastSlash >= 0 ? clean.slice(lastSlash + 1) : clean;
-    if (STORY_BIN_FILE_PATTERN.test(tail)) {
-      return { assetPath: null, fileName: tail };
-    }
-    return null;
+    const relMatch = RELATIVE_STORY_PATH_PATTERN.exec(clean);
+    return relMatch ? relMatch[1] : null;
   }
 
   function lookupStoryIndex(storyIndex, url) {
-    if (!isPlainObject(storyIndex)) return null;
-    const keys = extractStoryLookupKeys(url);
-    if (!keys) return null;
-    if (keys.assetPath && isPlainObject(storyIndex.byPath) && Object.hasOwn(storyIndex.byPath, keys.assetPath)) {
-      const ref = storyIndex.byPath[keys.assetPath];
-      if (Array.isArray(ref) && ref.length === 2 && isSafePackPath(ref[0]) && STORY_ID_PATTERN.test(ref[1])) {
-        return { pack: ref[0], storyId: ref[1], matchedBy: "path" };
-      }
+    if (!isPlainObject(storyIndex) || !Array.isArray(storyIndex.packs) || !isPlainObject(storyIndex.byPath)) {
+      return null;
     }
-    if (keys.fileName && isPlainObject(storyIndex.byFile) && Object.hasOwn(storyIndex.byFile, keys.fileName)) {
-      const ref = storyIndex.byFile[keys.fileName];
-      if (Array.isArray(ref) && ref.length === 2 && isSafePackPath(ref[0]) && STORY_ID_PATTERN.test(ref[1])) {
-        return { pack: ref[0], storyId: ref[1], matchedBy: "file" };
-      }
+    const assetPath = extractStoryAssetPath(url);
+    if (!assetPath || !Object.hasOwn(storyIndex.byPath, assetPath)) return null;
+    const ref = storyIndex.byPath[assetPath];
+    let packIdx;
+    let storyId;
+    if (Number.isInteger(ref)) {
+      packIdx = ref;
+      storyId = assetPath.slice(-36, -4);
+    } else if (Array.isArray(ref) && ref.length === 2 && Number.isInteger(ref[0]) && typeof ref[1] === "string") {
+      packIdx = ref[0];
+      storyId = ref[1];
+    } else {
+      return null;
     }
-    return null;
+    const pack = storyIndex.packs[packIdx];
+    if (!isSafePackPath(pack) || !STORY_ID_PATTERN.test(storyId)) return null;
+    return { pack, storyId, assetPath };
   }
 
   function utf8ByteLength(text) {
     if (typeof Buffer !== "undefined" && typeof Buffer.byteLength === "function") {
       return Buffer.byteLength(text, "utf8");
     }
-    return new TextEncoder().encode(text).length;
+    return toUtf8Bytes(text).length;
   }
 
   function canonicalSpeakerKey(map) {
@@ -538,7 +802,7 @@
     const hardLimitBytes = Number.isInteger(options.hardLimitBytes) && options.hardLimitBytes > 0
       ? options.hardLimitBytes
       : PACK_HARD_LIMIT_BYTES;
-    const hashFn = typeof options.hashFn === "function" ? options.hashFn : null;
+    const hashFn = typeof options.hashFn === "function" ? options.hashFn : sha256Hex;
 
     const validation = validateStoryCollection(maintenanceFilesMap);
     if (!validation.valid || validation.mode === "pack") {
@@ -555,12 +819,14 @@
         const localSpeakers = isPlainObject(entry.speakers) && Object.keys(entry.speakers).length
           ? entry.speakers
           : null;
+        const fp = extractShortFp(entry);
         items.push({
           relPath,
           storyId,
           paths: [...entry.paths].sort(),
           fileSpeakers,
           localSpeakers,
+          fp,
           lines,
           choices,
           fullSkip,
@@ -569,9 +835,9 @@
     }
 
     const packs = Object.create(null);
+    const packNames = [];
     const packMeta = Object.create(null);
     const byPath = Object.create(null);
-    const byFileCandidates = new Map();
 
     let packNo = 1;
     let currentSpeakers = Object.create(null);
@@ -596,9 +862,10 @@
         throw new Error(`剧情分包 ${packName} 体积 ${bytes} B 超过硬上限 ${hardLimitBytes} B`);
       }
       packs[packName] = doc;
+      packNames.push(packName);
       packMeta[packName] = {
         bytes,
-        ...(hashFn ? { sha256: hashFn(serialized) } : {}),
+        sha256: hashFn(serialized),
         stories: currentStoryCount,
       };
       packNo++;
@@ -622,6 +889,7 @@
     const makeCompactStory = (item, groupId) => {
       const compact = {};
       if (groupId !== undefined) compact.s = groupId;
+      if (item.fp) compact.fp = item.fp;
       if (item.localSpeakers) {
         const sortedLocal = {};
         for (const k of Object.keys(item.localSpeakers).sort()) sortedLocal[k] = item.localSpeakers[k];
@@ -653,27 +921,14 @@
       currentStories[item.storyId] = makeCompactStory(item, groupId);
       currentStoryCount++;
 
-      const packName = `stories-${String(packNo).padStart(3, "0")}.json`;
-      const ref = [packName, item.storyId];
+      const packIdx = packNo - 1;
+      const selfFile = item.storyId + ".bin";
       for (const assetPath of item.paths) {
-        byPath[assetPath] = ref;
-        const fileName = assetPath.slice(assetPath.lastIndexOf("/") + 1);
-        if (!byFileCandidates.has(fileName)) {
-          byFileCandidates.set(fileName, ref);
-        } else {
-          const prev = byFileCandidates.get(fileName);
-          if (prev && (prev[0] !== ref[0] || prev[1] !== ref[1])) {
-            byFileCandidates.set(fileName, null);
-          }
-        }
+        const remoteFile = assetPath.slice(assetPath.lastIndexOf("/") + 1);
+        byPath[assetPath] = remoteFile === selfFile ? packIdx : [packIdx, item.storyId];
       }
     }
     flushPack();
-
-    const byFile = Object.create(null);
-    for (const [fileName, ref] of [...byFileCandidates.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-      if (ref) byFile[fileName] = ref;
-    }
 
     const sortedByPath = Object.create(null);
     for (const k of Object.keys(byPath).sort()) sortedByPath[k] = byPath[k];
@@ -684,11 +939,11 @@
       counts: {
         stories: items.length,
         paths: Object.keys(sortedByPath).length,
-        packs: Object.keys(packs).length,
+        packs: packNames.length,
       },
-      packs: packMeta,
+      packs: packNames,
+      packMeta,
       byPath: sortedByPath,
-      byFile,
     };
 
     return { index, packs };
@@ -696,6 +951,9 @@
 
   return {
     SCHEMA_VERSION,
+    FINGERPRINT_VERSION,
+    FINGERPRINT_SHORT_LEN,
+    GAME_PRODUCT_PREFIX,
     STORY_ID_PATTERN,
     STORY_BIN_FILE_PATTERN,
     STORY_PATH_PATTERN,
@@ -703,21 +961,32 @@
     PACK_REL_PATH_PATTERN,
     STORY_CATEGORIES,
     SHARED_PATH_ROOTS,
+    STORY_META_TYPES,
     DEFAULT_PACK_TARGET_BYTES,
     PACK_HARD_LIMIT_BYTES,
+    sha256Hex,
+    utf8ByteLength,
     isSafePackPath,
+    isAllowedPackInIndex,
     detectStoryFileKind,
     validateSpeakerMap,
     mergeSpeakers,
     extractLineZh,
     extractChoicesZh,
     extractFullSkipZh,
+    computeSourceFingerprint,
+    computeMaintenanceFingerprint,
+    computeRuntimeFingerprint,
+    validateSourceFingerprint,
+    validateCompactFp,
+    extractShortFp,
+    validateStoryMeta,
     validateStoryPathsForEntry,
     validateStoryFile,
     resolveStoryPatchFromDoc,
     validateStoryCollection,
     buildStoryIndexFromFiles,
-    extractStoryLookupKeys,
+    extractStoryAssetPath,
     lookupStoryIndex,
     packStories,
   };

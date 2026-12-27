@@ -180,7 +180,9 @@ function buildStoryRules(folders) {
   validateStoryPaths(pathIndex, destinations);
   const storyIndex = FKGStorySchema.buildStoryIndexFromFiles(folders.stories?.json ?? {});
   const jsonByPath = storyIndex?.byPath ?? null;
-  const jsonByFile = storyIndex?.byFile ?? null;
+  const jsonCoveredFiles = jsonByPath
+    ? new Set(Object.keys(jsonByPath).map(path => path.slice(path.lastIndexOf("/") + 1)))
+    : null;
   const rules = [];
   for (const [file, directory] of [...destinations].sort(([a], [b]) => a.localeCompare(b))) {
     const paths = [...(pathIndex[file] ?? [])].sort();
@@ -188,7 +190,7 @@ function buildStoryRules(folders) {
     if (paths.length) {
       const remaining = jsonByPath ? paths.filter(path => !Object.hasOwn(jsonByPath, path)) : paths;
       filters = remaining.map(path => ({ urlFilter: "|" + product + path + "^" }));
-    } else if (jsonByFile && Object.hasOwn(jsonByFile, file)) {
+    } else if (jsonCoveredFiles && jsonCoveredFiles.has(file)) {
       filters = [];
     } else {
       filters = [{ regexFilter: "^" + escapeRegex(product + eventRoot) + "(?:[^/?#]+/)*" + escapeRegex(file) + "(?:\\?[^#]*)?$" }];
