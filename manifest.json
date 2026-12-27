@@ -68,6 +68,8 @@
     {
       "resources": [
         "catalog-reader.html",
+        "locales/zh-CN/stories/*.json",
+        "locales/zh-CN/stories/*/*.json",
         "locales/zh-CN/character%20story/*.bin",
         "locales/zh-CN/main%20and%20event%20story/*.bin",
         "fonts/NotoSansSC.ttf"

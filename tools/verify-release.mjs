@@ -63,9 +63,16 @@ for (const cs of manifest.content_scripts ?? []) {
   for (const f of cs.js ?? []) manifestFiles.add(f);
   for (const f of cs.css ?? []) manifestFiles.add(f);
 }
+const warResources = new Set();
 for (const war of manifest.web_accessible_resources ?? []) {
   for (const res of war.resources ?? []) {
+    warResources.add(res);
     if (!res.includes("*")) manifestFiles.add(decodeURIComponent(res));
+  }
+}
+for (const requiredWar of ["locales/zh-CN/stories/*.json", "locales/zh-CN/stories/*/*.json"]) {
+  if (!warResources.has(requiredWar)) {
+    errors.push("manifest.json web_accessible_resources 缺少剧情分包匹配规则: " + requiredWar);
   }
 }
 const bgSource = readFileSync(join(repoRoot, "background.js"), "utf8");
