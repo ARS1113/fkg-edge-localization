@@ -32,6 +32,12 @@ assert.equal(background.buildStoryRules, undefined);
 assert.equal(background.updateStoryRedirects, undefined);
 const catalog = background.buildCatalog(folders);
 assert.ok(catalog.storyIndex && catalog.storyIndex.counts.stories >= 962);
+assert.equal(catalog.characters.some((p) => Object.hasOwn(p, "loginBonusEntries") || Object.hasOwn(p, "loginBonusReview")), false);
+const maintenanceCharacters = localeSchema.extractCharactersFromFiles(folders.characters.json);
+assert.equal(maintenanceCharacters.length, catalog.characters.length);
+const reviewProfileKey = (p) => `${p?.baseName ?? ""}\0${p?.variant ?? ""}\0${p?.displayName ?? ""}\0${(p?.masterCharacterIds ?? []).join(",")}`;
+const maintenanceReviewByKey = new Map(maintenanceCharacters.map((p) => [reviewProfileKey(p), p]));
+const reviewOf = (p) => maintenanceReviewByKey.get(reviewProfileKey(p)) ?? p;
 {
   // Exercise the extension's paginated DirectoryEntry API, global concurrency cap,
   // voice-subtitle IPC stripping, and repeated basenames.
@@ -84,6 +90,30 @@ assert.ok(catalog.storyIndex && catalog.storyIndex.counts.stories >= 962);
   assert.equal(strippedPayload.includes("こんにちは"), false);
   assert.equal(voiceResult.json["hanamomo.json"].bundle, "voice-subtitles");
   assert.equal(voiceResult.json["hanamomo.json"].voices["c/131913/fkg_generalvoice001"], "你好");
+
+  // Verify character IPC stripping drops loginBonusEntries/loginBonusReview while keeping runtime voice entries
+  const charTree = directory("characters", [
+    file("suiren.json", {
+      schemaVersion: 2,
+      samePersonId: 123,
+      baseName: "スイレン",
+      variants: [{
+        variant: "",
+        displayName: "睡莲",
+        masterCharacterIds: [121301],
+        entries: { "スイレン": "睡莲" },
+        loginBonusVoiceEntries: { "c/121301/fkg_loginbonus": "欢迎回来" },
+        loginBonusEntries: { "おかえりなさい": "欢迎回来" },
+        loginBonusReview: [{ audioResource: "c/121301/fkg_loginbonus", association: "direct-audio" }],
+      }],
+    }),
+  ]);
+  const charResult = await reader.readFolder({getDirectory(path,options,resolve){resolve(charTree);}},"characters");
+  const strippedCharPayload = JSON.stringify(charResult.json);
+  assert.equal(strippedCharPayload.includes("loginBonusEntries"), false);
+  assert.equal(strippedCharPayload.includes("loginBonusReview"), false);
+  assert.equal(charResult.json["suiren.json"].bundle, "characters");
+  assert.equal(charResult.json["suiren.json"].characters[0].loginBonusVoiceEntries["c/121301/fkg_loginbonus"], "欢迎回来");
 }
 for (const [fileName, doc] of Object.entries(folders["voice-subtitles"].json)) {
   const parsed = localeSchema.extractVoiceEntriesFromFile(doc, fileName);
@@ -112,32 +142,32 @@ for (const [ja, zh] of [["槍", "枪"], ["斧", "斧"]]) {
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => !skinNames).length, 17);
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => skinNames).length, 2);
 assert.equal(new Set(ancientKnightProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 53);
-assert.equal(ancientKnightProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 20);
+assert.equal(ancientKnightProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 20);
 const cattleyaProfiles = catalog.characters.filter(({ baseName }) => baseName === "カトレア");
 assert.equal(cattleyaProfiles.filter(({ skinNames }) => !skinNames).length, 8);
 assert.equal(cattleyaProfiles.filter(({ skinNames }) => skinNames).length, 5);
 assert.equal(new Set(cattleyaProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 30);
-assert.equal(cattleyaProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 11);
+assert.equal(cattleyaProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 11);
 const shirotaegikuProfiles = catalog.characters.filter(({ baseName }) => baseName === "シロタエギク");
 assert.equal(shirotaegikuProfiles.filter(({ skinNames }) => !skinNames).length, 7);
 assert.equal(shirotaegikuProfiles.filter(({ skinNames }) => skinNames).length, 4);
 assert.equal(new Set(shirotaegikuProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 25);
-assert.equal(shirotaegikuProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 8);
+assert.equal(shirotaegikuProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 8);
 const cyclamenProfiles = catalog.characters.filter(({ baseName }) => baseName === "シクラメン");
 assert.equal(cyclamenProfiles.filter(({ skinNames }) => !skinNames).length, 7);
 assert.equal(cyclamenProfiles.filter(({ skinNames }) => skinNames).length, 5);
 assert.equal(new Set(cyclamenProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 29);
-assert.equal(cyclamenProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 10);
+assert.equal(cyclamenProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 10);
 const higanbanaProfiles = catalog.characters.filter(({ baseName }) => baseName === "ヒガンバナ");
 assert.equal(higanbanaProfiles.filter(({ skinNames }) => !skinNames).length, 6);
 assert.equal(higanbanaProfiles.filter(({ skinNames }) => skinNames).length, 1);
 assert.equal(new Set(higanbanaProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 19);
-assert.equal(higanbanaProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 7);
+assert.equal(higanbanaProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 7);
 const enoteraProfiles = catalog.characters.filter(({ baseName }) => baseName === "エノテラ");
 assert.equal(enoteraProfiles.filter(({ skinNames }) => !skinNames).length, 9);
 assert.equal(enoteraProfiles.filter(({ skinNames }) => skinNames).length, 6);
 assert.equal(new Set(enoteraProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 36);
-assert.equal(enoteraProfiles.flatMap(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {})).length, 13);
+assert.equal(enoteraProfiles.flatMap((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, 13);
 const manryouProfiles = catalog.characters.filter(({ baseName }) => baseName === "マンリョウ");
 const snowdropProfiles = catalog.characters.filter(({ baseName }) => baseName === "スノードロップ");
 const lavenderProfiles = catalog.characters.filter(({ baseName }) => baseName === "ラベンダー");
@@ -336,7 +366,7 @@ for (const [profiles, versions, skins, ids, loginLines] of [
   assert.equal(profiles.filter(p => !p.skinNames).length, versions);
   assert.equal(profiles.filter(p => p.skinNames).length, skins);
   assert.equal(new Set(profiles.flatMap(p => p.masterCharacterIds)).size, ids);
-  assert.equal(profiles.flatMap(p => Object.keys(p.loginBonusEntries ?? {})).length, loginLines);
+  assert.equal(profiles.flatMap(p => Object.keys(reviewOf(p).loginBonusEntries ?? {})).length, loginLines);
 }
 const firstTierProfiles = [anemoneProfiles, nemunokiProfiles, ancientKnightProfiles, cattleyaProfiles,
   shirotaegikuProfiles, cyclamenProfiles, higanbanaProfiles, enoteraProfiles, manryouProfiles, snowdropProfiles,
@@ -595,7 +625,7 @@ for (const [name, personId, versions] of [
     const keys = ["c/" + ids[0] + "/fkg_loginbonus"];
     if (ids === versions[0] && ![4, 12, 13, 15, 17, 19, 31, 34, 120, 122, 141, 161, 170, 238, 240, 246, 248, 249, 251, 253, 255, 257, 283, 287, 289, 308, 331, 333, 360, 372, 382, 402, 416, 443, 462, 547, 597, 630, 638, 648, 714, 726, 751, 752, 759, 775, 791, 792, 795, 841, 846, 184, 298, 453, 516, 522, 580, 596, 601, 605, 618, 621, 625, 723, 241, 288, 339, 351, 371, 425, 447, 449, 450, 454, 492, 519, 531, 548, 550, 566, 595, 598, 608, 622, 628, 687, 690, 697, 710, 721, 724, 738, 777, 95, 98, 45, 46, 47, 62, 54, 703, 322, 362, 378, 421, 440, 565, 573, 615, 653, 669, 674, 683, 688, 725, 783, 805, 810, 813].includes(personId)) keys.push("f/" + personId + "/fkg_" + String(personId).padStart(6, "0") + "_loginbonus_forever");
     assert.deepEqual(Object.keys(profile.loginBonusVoiceEntries).sort(), keys);
-    assert.deepEqual(Object.values(profile.loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
+    assert.deepEqual(Object.values(reviewOf(profile).loginBonusEntries).sort(), Object.values(profile.loginBonusVoiceEntries).sort());
   }
 }
 // Verified against GetVerSkin: no skin text table and no designated version.
@@ -629,7 +659,7 @@ for (const skin of catalog.characters.filter(p => p.skinNames)) {
   // A skin-specific garden line does not establish ownership of a login voice.
   if (!skin.variant.includes("別バージョン")) {
     assert.equal(skin.loginBonusVoiceRef, undefined, skin.displayName);
-    assert.ok(!skin.loginBonusReview?.some(row => row.association.endsWith("-base-fallback")), skin.displayName);
+    assert.ok(!reviewOf(skin).loginBonusReview?.some(row => row.association.endsWith("-base-fallback")), skin.displayName);
   }
   if (skin.masterCharacterIds.every(id => sharedDoorSkinIds.has(id))) {
     assert.equal(skin.bonusStageEntries, undefined, skin.displayName);
@@ -726,15 +756,15 @@ for (const [ids, base, dress, label] of [
     assert.equal(skin.bonusStageEntries[line + "。"], original.bonusStageEntries[line]);
   } else if (!sharedDoorSkinIds.has(id)) assert.deepEqual(skin.bonusStageEntries, original.bonusStageEntries);
   if (!skin.variant.includes("別バージョン")) continue;
-  assert.equal(skin.loginBonusReview[0].association, "client-resolved-audio");
+  assert.equal(reviewOf(skin).loginBonusReview[0].association, "client-resolved-audio");
   assert.equal(skin.loginBonusVoiceRef, "c/" + base + "/fkg_loginbonus");
   assert.ok(original.loginBonusVoiceEntries[skin.loginBonusVoiceRef]);
-  assert.equal(skin.loginBonusEntries, undefined);
+  assert.equal(reviewOf(skin).loginBonusEntries, undefined);
 }
 const ricoStar = thirdTierProfiles.find(p => p.masterCharacterIds.includes(170009));
 for (const name of ["反転せしラディエル", "終焉を謡うカセクション", "星骸のアナセリス"]) assert.ok(ricoStar.entries[name]);
 const lotusSkin = thirdTierProfiles.find(p => p.masterCharacterIds.includes(169703000));
-assert.equal(lotusSkin.loginBonusReview[0].association, "client-resolved-audio");
+assert.equal(reviewOf(lotusSkin).loginBonusReview[0].association, "client-resolved-audio");
 assert.equal(lotusSkin.loginBonusVoiceRef, "c/169703/fkg_loginbonus");
 const newYearProfiles = [
   ["蒲苇",[143507,143508,443507,443508],"フレイムランペイジ","烈焰狂袭"],
@@ -761,10 +791,10 @@ const outerKnightNames = new Set(["ナイドホグル", "ミズウォルム", "�
 const outerKnightProfiles = catalog.characters.filter(({ baseName }) => outerKnightNames.has(baseName));
 assert.equal(outerKnightProfiles.length, 9);
 assert.equal(new Set(outerKnightProfiles.flatMap(({ masterCharacterIds }) => masterCharacterIds)).size, 25);
-assert.equal(outerKnightProfiles.filter(({ loginBonusEntries }) => Object.keys(loginBonusEntries ?? {}).length === 1).length, 8);
+assert.equal(outerKnightProfiles.filter((p) => Object.keys(reviewOf(p).loginBonusEntries ?? {}).length === 1).length, 8);
 const nidhoggFourPanel = outerKnightProfiles.find(({ masterCharacterIds }) => masterCharacterIds.includes(180001001));
-assert.equal(nidhoggFourPanel.loginBonusEntries, undefined);
-assert.equal(nidhoggFourPanel.loginBonusReview, undefined);
+assert.equal(reviewOf(nidhoggFourPanel).loginBonusEntries, undefined);
+assert.equal(reviewOf(nidhoggFourPanel).loginBonusReview, undefined);
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["天雷の使徒"], "天雷使徒");
 assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["ほっぺちゃん"], "脸颊酱");
 const worldFlowerNames = new Set(["ブロス", "ウィン", "ベル", "サン", "リリ", "レン", "アマル", "アルカ"]);
@@ -964,20 +994,20 @@ for (const type of ["A", "S"]) {
 assert.equal(ns.api.getItemTranslation("メコノプシス　すれ違う少女スキン"), "绿绒蒿　擦肩而过的少女皮肤");
 for (const id of [136905001, 136905002]) {
   const skin = meconopsisProfiles.find(p => p.masterCharacterIds.includes(id));
-  assert.equal(skin.loginBonusReview, undefined);
-  assert.equal(skin.loginBonusEntries, undefined);
+  assert.equal(reviewOf(skin).loginBonusReview, undefined);
+  assert.equal(reviewOf(skin).loginBonusEntries, undefined);
 }
 assert.equal(ns.api.getItemTranslation("クコ(不死のあやかし)"), "枸杞(不死妖灵)");
 const kukoSpirit = kukoProfiles.find(p => p.masterCharacterIds.includes(165601001));
-assert.equal(kukoSpirit.loginBonusReview[0].association, "direct-audio");
+assert.equal(reviewOf(kukoSpirit).loginBonusReview[0].association, "direct-audio");
 const inushoumaAlt = inushoumaProfiles.find(p => p.masterCharacterIds.includes(142913000));
-assert.equal(inushoumaAlt.loginBonusReview[0].audioResource, "c/142913/fkg_loginbonus");
-assert.equal(inushoumaAlt.loginBonusEntries, undefined);
+assert.equal(reviewOf(inushoumaAlt).loginBonusReview[0].audioResource, "c/142913/fkg_loginbonus");
+assert.equal(reviewOf(inushoumaAlt).loginBonusEntries, undefined);
 assert.deepEqual(Array.from(suirenProfiles.find(p => p.variant === "パラレル学園").masterCharacterIds), [121301001, 121301002, 121301003]);
 for (const [skinId, baseId] of [[121310000, 121309], [121314000, 121313]]) {
   const alt = suirenProfiles.find(p => p.masterCharacterIds.includes(skinId));
-  assert.equal(alt.loginBonusReview[0].audioResource, "c/" + baseId + "/fkg_loginbonus");
-  assert.equal(alt.loginBonusEntries, undefined);
+  assert.equal(reviewOf(alt).loginBonusReview[0].audioResource, "c/" + baseId + "/fkg_loginbonus");
+  assert.equal(reviewOf(alt).loginBonusEntries, undefined);
 }
 assert.equal(ns.api.getItemTranslation("ワレモコウ(4コマ劇場)"), "地榆(4格剧场)");
 assert.equal(ns.api.getItemTranslation("アプリコット　4コマ劇場スキン"), "杏　4格剧场皮肤");
@@ -985,8 +1015,8 @@ assert.equal(ns.api.getItemTranslation("ツツジ　巻き込まれた少女ス�
 assert.equal(ns.api.getItemTranslation("シュウメイギク「ハロウィン　<br/>セクシー」スキンパック"), "秋明菊「万圣节　<br/>性感」皮肤礼包");
 const tsutsujiSkin = tsutsujiProfiles.find(p => p.masterCharacterIds.includes(134203001));
 assert.deepEqual(Array.from(tsutsujiSkin.masterCharacterIds), [134203001, 134203002]);
-assert.equal(tsutsujiSkin.loginBonusReview, undefined);
-assert.equal(tsutsujiSkin.loginBonusEntries, undefined);
+assert.equal(reviewOf(tsutsujiSkin).loginBonusReview, undefined);
+assert.equal(reviewOf(tsutsujiSkin).loginBonusEntries, undefined);
 assert.equal(ns.api.getItemTranslation("ガンライコウ(4コマ劇場)"), "雁来红(4格剧场)");
 assert.equal(ns.api.getItemTranslation("スターグラス(4コマ劇場)"), "星光草(4格剧场)");
 assert.equal(ns.api.getItemTranslation("スターグラス(霧の世界A)"), "星光草(雾世界A)");
@@ -1103,7 +1133,7 @@ assert.equal(ns.api.getItemTranslation("タラゴンの技花"), "龙蒿的技�
 assert.equal(ns.api.getItemTranslation("タラゴンの装花"), "龙蒿的装花");
 assert.equal(ns.api.getItemTranslation("カルダミネ・リラタの技花"), "水田碎米荠的技花");
 assert.equal(ns.api.getItemTranslation("カルダミネ・リラタの装花"), "水田碎米荠的装花");
-assert.equal(hoshikujakuProfiles.find(p => p.skinNames).loginBonusReview[0].association, "client-resolved-audio");
+assert.equal(reviewOf(hoshikujakuProfiles.find(p => p.skinNames)).loginBonusReview[0].association, "client-resolved-audio");
 assert.equal(ns.api.getItemTranslation("パープルパンジー　バナナスキン"), "紫花三色堇　香蕉皮肤");
 assert.equal(ns.api.getItemTranslation("パープルパンジー(4コマ劇場)"), "紫花三色堇(4格剧场)");
 assert.equal(ns.api.getItemTranslation("ジャスミン(4コマ劇場)"), "茉莉(4格剧场)");
@@ -1152,7 +1182,7 @@ assert.equal(ns.api.getItemTranslation("アルテミシア(クリスマス)の�
 assert.equal(ns.api.getItemTranslation("アルテミシア(クリスマス)の装花"), "艾蒿(圣诞节)的装花");
 for (const id of [125611000, 125612000]) {
   const skin = warunasubiProfiles.find(p => p.masterCharacterIds.includes(id));
-  assert.equal(skin.loginBonusReview[0].association, "client-resolved-audio");
+  assert.equal(reviewOf(skin).loginBonusReview[0].association, "client-resolved-audio");
   assert.equal(skin.loginBonusVoiceRef, "c/125611/fkg_loginbonus");
 }
 assert.equal(ns.api.getItemTranslation("ビバーナムの技花"), "荚蒾的技花");
@@ -1222,33 +1252,33 @@ assert.equal(ns.api.getItemTranslation("イオノプシジウム(4コマ劇場)"
 assert.equal(ns.api.getItemTranslation("ゴデチア(4コマ劇場)"), "别春花(4格剧场)");
 assert.equal(ns.api.getItemTranslation("グロリオサ　4コマ劇場"), "嘉兰　4格剧场");
 for (const skin of [...viburnumProfiles, ...verbenaProfiles].filter(p => p.skinNames)) {
-  assert.equal(skin.loginBonusReview, undefined);
+  assert.equal(reviewOf(skin).loginBonusReview, undefined);
   assert.equal(skin.loginBonusVoiceEntries, undefined);
 }
 const plumeriaAlt = plumeriaProfiles.find(p => p.masterCharacterIds.includes(125007000));
-assert.equal(plumeriaAlt.loginBonusReview[0].audioResource, "c/125007/fkg_loginbonus");
-assert.equal(plumeriaAlt.loginBonusEntries, undefined);
+assert.equal(reviewOf(plumeriaAlt).loginBonusReview[0].audioResource, "c/125007/fkg_loginbonus");
+assert.equal(reviewOf(plumeriaAlt).loginBonusEntries, undefined);
 const dressedUpSnow = hatsuyukisouProfiles.find(p => p.masterCharacterIds.includes(116003000));
-assert.equal(dressedUpSnow.loginBonusReview[0].audioResource, "c/116003000/fkg_loginbonus");
-assert.equal(dressedUpSnow.loginBonusReview[0].association, "direct-audio");
+assert.equal(reviewOf(dressedUpSnow).loginBonusReview[0].audioResource, "c/116003000/fkg_loginbonus");
+assert.equal(reviewOf(dressedUpSnow).loginBonusReview[0].association, "direct-audio");
 assert.equal(ns.api.getItemTranslation("ハツユキソウ(おめかし)"), "初雪草(盛装)");
 assert.equal(ns.api.getItemTranslation("ハツユキソウ ウェディングドレススキン"), "初雪草 婚纱皮肤");
 assert.equal(ns.api.getItemTranslation("ハツユキソウ(チーパオ)"), "初雪草(旗袍)");
 const koonitabirakoAlternate = koonitabirakoProfiles.find(p => p.masterCharacterIds.includes(160825000));
-assert.equal(koonitabirakoAlternate.loginBonusReview[0].audioResource, "c/160825/fkg_loginbonus");
-assert.equal(koonitabirakoAlternate.loginBonusEntries, undefined);
+assert.equal(reviewOf(koonitabirakoAlternate).loginBonusReview[0].audioResource, "c/160825/fkg_loginbonus");
+assert.equal(reviewOf(koonitabirakoAlternate).loginBonusEntries, undefined);
 assert.equal(ns.api.getItemTranslation("イフェイオン(ミリロリ)"), "春星韭(军装洛丽塔)");
 const ipheionChristmasSkin = ipheionProfiles.find(p => p.masterCharacterIds.includes(132015001));
-assert.equal(ipheionChristmasSkin.loginBonusReview, undefined);
-assert.equal(ipheionChristmasSkin.loginBonusEntries, undefined);
+assert.equal(reviewOf(ipheionChristmasSkin).loginBonusReview, undefined);
+assert.equal(reviewOf(ipheionChristmasSkin).loginBonusEntries, undefined);
 assert.ok(ipheionChristmasSkin.entries["パテシア・オブ・ホーリス"]);
 assert.ok(ipheionProfiles.find(p => p.masterCharacterIds.includes(132015)).entries["高速回転ラディアカット"]);
 assert.deepEqual(Array.from(saffronProfiles.find(p => p.variant === "私服").masterCharacterIds), [110403001,110403002]);
 for (const id of [162909000,462909000]) {
   const skin = kitsunenobotanProfiles.find(p => p.masterCharacterIds.includes(id));
   assert.equal(skin.displayName, "狐牡丹(情人节·其他版本)");
-  assert.equal(skin.loginBonusReview[0].audioResource, "c/162909/fkg_loginbonus");
-  assert.equal(skin.loginBonusEntries, undefined);
+  assert.equal(reviewOf(skin).loginBonusReview[0].audioResource, "c/162909/fkg_loginbonus");
+  assert.equal(reviewOf(skin).loginBonusEntries, undefined);
 }
 for (const suffix of ["技花", "装花"]) {
   assert.equal(ns.api.getItemTranslation("アキレア(監獄島)の" + suffix), "蓍草(监狱岛)的" + suffix);
@@ -2281,8 +2311,9 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   const { characters: loginProfiles, loginVoices } = ns.state.catalog;
   const reviewedBlessings = new Map();
   for (const profile of loginProfiles) {
+    const maint = reviewOf(profile);
     const voices = Object.entries(profile.loginBonusVoiceEntries ?? {});
-    for (const source of Object.keys(profile.loginBonusEntries ?? {})) {
+    for (const source of Object.keys(maint.loginBonusEntries ?? {})) {
       const id = profile.masterCharacterIds[0];
       assert.equal(renderLogin(id, "", false, source, id, null), source, profile.displayName);
     }
@@ -2302,7 +2333,7 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
         assert.equal(renderLogin(id, "event.mp3", true), variant);
       }
     }
-    for (const row of profile.loginBonusReview ?? []) {
+    for (const row of maint.loginBonusReview ?? []) {
       if (row.association === "candidate-base-fallback") {
         assert.equal(ref, undefined);
         for (const id of profile.masterCharacterIds) assert.equal(renderLogin(id), variant);
@@ -2322,8 +2353,8 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
       assert.match(key, /^(?:c\/[1-9]\d*\/fkg_loginbonus|f\/[1-9]\d*\/fkg_\d{6}_loginbonus_forever)$/);
       if (kind === "f") assert.equal(name, "fkg_" + id.padStart(6, "0") + "_loginbonus_forever");
       assert.ok(line && line.split("\n").length <= 4);
-      const reviewed = Object.values(profile.loginBonusEntries ?? {}).includes(line) ||
-        profile.loginBonusReview?.some(row => row.audioResource === key && row.candidate?.zhCN === line);
+      const reviewed = Object.values(maint.loginBonusEntries ?? {}).includes(line) ||
+        maint.loginBonusReview?.some(row => row.audioResource === key && row.candidate?.zhCN === line);
       if (kind === "f") {
         const group = JSON.stringify([profile.baseName, key]);
         reviewedBlessings.set(group, (reviewedBlessings.get(group) ?? 0) + Number(!!reviewed));
@@ -2351,8 +2382,8 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(renderLogin(144427, "", false, variant, 144405001), resources.get("c/144427/fkg_loginbonus"));
   for (const skin of loginProfiles.filter(p => p.skinNames && !p.variant.includes("別バージョン") && !p.loginBonusVoiceEntries)) {
     if (skin.baseName === "団長補佐ナズナ") continue;
-    assert.equal(skin.loginBonusReview, undefined);
-    assert.equal(skin.loginBonusEntries, undefined);
+    assert.equal(reviewOf(skin).loginBonusReview, undefined);
+    assert.equal(reviewOf(skin).loginBonusEntries, undefined);
     const wearers = loginProfiles.filter(p => !p.skinNames && p.baseName === skin.baseName);
     assert.ok(wearers.length, skin.displayName);
     for (const id of skin.masterCharacterIds) {
@@ -2482,7 +2513,7 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   const newYearLoginIds = [143507, 143509, 125013, 170017, 142019, 126407];
   for (const [index, profile] of newYearProfiles.entries()) {
     const key = "c/" + newYearLoginIds[index] + "/fkg_loginbonus";
-    const [review] = profile.loginBonusReview;
+    const [review] = reviewOf(profile).loginBonusReview;
     assert.equal(review.audioResource, key);
     assert.deepEqual(review.characterOrSkinIds, profile.masterCharacterIds);
     assert.ok(resources.get(key));
@@ -2495,7 +2526,9 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
   assert.equal(renderLogin(143507, "143509", true), resources.get("c/143509/fkg_loginbonus"));
   assert.equal(renderLogin(143509, "142019", true), variant);
   loginPrefs.loginBonusCharacter = false;
-  for (const { baseName, masterCharacterIds, loginBonusReview, loginBonusEntries, loginBonusVoiceRef } of worldFlowerProfiles) {
+  for (const wfProfile of worldFlowerProfiles) {
+    const { baseName, masterCharacterIds, loginBonusVoiceRef } = wfProfile;
+    const { loginBonusReview, loginBonusEntries } = reviewOf(wfProfile);
     if (masterCharacterIds.every(id => sharedDoorSkinIds.has(id))) continue;
     assert.ok(loginBonusReview?.length);
     for (const row of loginBonusReview) {
@@ -2503,7 +2536,7 @@ delete ns.state.catalog.character.entries["テスト用の長い技名"];
       const key = row.audioResource.replace(/\.mp3$/, "");
       const owner = loginBonusVoiceRef && loginProfiles.find(p => p.baseName === baseName && p.loginBonusVoiceEntries?.[key]);
       const [source, expected] = row.candidate ? [row.candidate.ja, row.candidate.zhCN] :
-        Object.entries(owner?.loginBonusEntries ?? loginBonusEntries ?? {}).find(([, line]) => line === resources.get(key)) ?? [];
+        Object.entries((owner ? reviewOf(owner).loginBonusEntries : undefined) ?? loginBonusEntries ?? {}).find(([, line]) => line === resources.get(key)) ?? [];
       assert.ok(source && expected && expected.split("\n").length <= 4);
       if (row.candidate) assert.equal(loginBonusEntries,undefined);
       for (const id of row.characterOrSkinIds) {

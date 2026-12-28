@@ -11,6 +11,7 @@
 
   const SCHEMA_VERSION = 2;
   const VOICE_RESOURCE_PATTERN = /^[cf]\/[1-9]\d*\/[a-z0-9_]+$/u;
+  const CHARACTER_REVIEW_FIELDS = new Set(["loginBonusEntries", "loginBonusReview"]);
 
   function isPlainObject(value) {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -63,13 +64,28 @@
       isNonEmptyString(record.displayName);
   }
 
-  function stripWrapperMeta(record) {
+  function stripWrapperMeta(record, stripReview = false) {
     const out = {};
     for (const key of Object.keys(record)) {
       if (key === "schemaVersion" || key === "samePersonId") continue;
+      if (stripReview && CHARACTER_REVIEW_FIELDS.has(key)) continue;
       out[key] = record[key];
     }
     return out;
+  }
+
+  function stripCharacterForRuntime(record) {
+    return isPlainObject(record) ? stripWrapperMeta(record, true) : record;
+  }
+
+  function stripCharacterFileForRuntime(doc) {
+    const res = extractCharacterEntriesFromFile(doc);
+    if (!res.valid) return null;
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      bundle: "characters",
+      characters: res.entries.map((item) => stripCharacterForRuntime(item.record)),
+    };
   }
 
   function extractCharacterEntriesFromFile(doc, fileName = "") {
@@ -129,12 +145,14 @@
     return res.valid ? res.entries.map((item) => item.record) : [];
   }
 
-  function extractCharactersFromFiles(filesMap) {
+  function extractCharactersFromFiles(filesMap, { stripReview = false } = {}) {
     const out = [];
     for (const [fileName, doc] of sortedEntries(filesMap)) {
       const res = extractCharacterEntriesFromFile(doc, fileName);
       if (!res.valid) continue;
-      for (const item of res.entries) out.push(item.record);
+      for (const item of res.entries) {
+        out.push(stripReview ? stripCharacterForRuntime(item.record) : item.record);
+      }
     }
     return out;
   }
@@ -319,6 +337,8 @@
     isValidSamePersonId,
     detectCharacterFileKind,
     isValidCharacterRecord,
+    stripCharacterForRuntime,
+    stripCharacterFileForRuntime,
     extractCharacterEntriesFromFile,
     extractCharactersFromFile,
     extractCharactersFromFiles,

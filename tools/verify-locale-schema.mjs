@@ -109,6 +109,35 @@ assert.deepEqual(fromV2Chars.map((x) => x.masterCharacterIds[0]), [121301, 12131
 assert.equal(Object.hasOwn(fromV2Chars[0], "schemaVersion"), false);
 assert.equal(Object.hasOwn(fromV2Chars[0], "samePersonId"), false);
 
+// Runtime character stripping drops loginBonusEntries/loginBonusReview while preserving runtime voice fields
+const v2WithReview = {
+  schemaVersion: 2,
+  samePersonId: 123,
+  baseName: "スイレン",
+  variants: [
+    {
+      variant: "",
+      displayName: "睡莲",
+      rarity: 6,
+      masterCharacterIds: [121301],
+      entries: { "スイレン": "睡莲" },
+      loginBonusVoiceEntries: { "c/121301/fkg_loginbonus": "欢迎回来" },
+      loginBonusEntries: { "おかえりなさい": "欢迎回来" },
+      loginBonusReview: [{ audioResource: "c/121301/fkg_loginbonus", association: "direct-audio" }],
+    },
+  ],
+};
+const strippedChars = schema.extractCharactersFromFiles({ "suiren.json": v2WithReview }, { stripReview: true });
+assert.equal(strippedChars.length, 1);
+assert.equal(Object.hasOwn(strippedChars[0], "loginBonusEntries"), false);
+assert.equal(Object.hasOwn(strippedChars[0], "loginBonusReview"), false);
+assert.deepEqual(strippedChars[0].loginBonusVoiceEntries, { "c/121301/fkg_loginbonus": "欢迎回来" });
+const strippedCharFile = schema.stripCharacterFileForRuntime(v2WithReview);
+assert.equal(strippedCharFile.bundle, "characters");
+assert.equal(JSON.stringify(strippedCharFile).includes("loginBonusEntries"), false);
+assert.equal(JSON.stringify(strippedCharFile).includes("loginBonusReview"), false);
+assert.deepEqual(schema.extractCharactersFromFile(strippedCharFile), strippedChars);
+
 // Duplicate masterCharacterIds detection
 const dupAudit = schema.auditCharacterMasterIds([
   { label: "a.json", record: v1CharA },

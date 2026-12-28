@@ -61,6 +61,9 @@ async function readFolder(root, name) {
       if (name === "voice-subtitles" && globalThis.FKGLocaleSchema) {
         const stripped = globalThis.FKGLocaleSchema.stripVoiceSubtitlesFile(value);
         if (stripped) json[relative] = stripped;
+      } else if (name === "characters" && globalThis.FKGLocaleSchema?.stripCharacterFileForRuntime) {
+        const stripped = globalThis.FKGLocaleSchema.stripCharacterFileForRuntime(value);
+        json[relative] = stripped ?? value;
       } else {
         json[relative] = value;
       }

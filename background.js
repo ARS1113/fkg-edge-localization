@@ -75,7 +75,7 @@ function buildCatalog(folders) {
   for (const [source, text] of Object.entries(ui.equipmentLevelBases)) {
     if (!Object.hasOwn(ui.materialEntries, source)) ui.materialEntries[source] = text;
   }
-  const characters = FKGLocaleSchema.extractCharactersFromFiles(folders.characters?.json ?? {});
+  const characters = FKGLocaleSchema.extractCharactersFromFiles(folders.characters?.json ?? {}, { stripReview: true });
   ui.patterns.push(...characters.flatMap((file) => rowsOf(file.patterns, "patterns")));
   ui.worldSearch = files["world-search.json"]?.worldSearch;
   ui.enchant = files["equipment-enchant.json"]?.enchant;

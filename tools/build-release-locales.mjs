@@ -178,7 +178,7 @@ export function buildReleaseLocales({
     }
     charFilesMap[rel] = doc;
   }
-  const characterRecords = localeSchema.extractCharactersFromFiles(charFilesMap);
+  const characterRecords = localeSchema.extractCharactersFromFiles(charFilesMap, { stripReview: true });
   const masterIdAudit = localeSchema.auditCharacterMasterIds(characterRecords);
   assert.equal(masterIdAudit.duplicates.length, 0, `存在重复 masterCharacterIds: ${JSON.stringify(masterIdAudit.duplicates.slice(0, 5))}`);
   const charBundles = packCharacters(characterRecords, targetBytes, hardMaxBytes);

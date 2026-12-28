@@ -264,6 +264,8 @@ try {
     return copy;
   };
   assert.deepEqual(cloneWithoutStoryIndex(bundledCatalog), cloneWithoutStoryIndex(catalog), "运行分包与维护词库的 buildCatalog 输出不一致");
+  assert.equal(bundledCatalog.characters.some((c) => Object.hasOwn(c, "loginBonusEntries") || Object.hasOwn(c, "loginBonusReview")), false, "运行分包不应包含仅复核字段 loginBonusEntries/loginBonusReview");
+  assert.equal(catalog.characters.some((c) => Object.hasOwn(c, "loginBonusEntries") || Object.hasOwn(c, "loginBonusReview")), false, "运行时 buildCatalog 不应包含仅复核字段 loginBonusEntries/loginBonusReview");
   assert.equal(bundledCatalog.storyIndex.mode, "pack", "运行分包剧情索引 mode 须为 pack");
   assert.equal(bundledCatalog.storyIndex.counts.stories, catalog.storyIndex.counts.stories, "运行分包与维护词库剧情总数不一致");
   assert.equal(bundledCatalog.storyIndex.counts.paths, catalog.storyIndex.counts.paths, "运行分包与维护词库剧情路径数不一致");
