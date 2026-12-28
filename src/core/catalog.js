@@ -43,6 +43,15 @@
     if (!variant) {
       derivedNames = [baseName];
       merged[baseName] = baseZh;
+      const rawRarity = profile.rarity;
+      if (rawRarity !== undefined) {
+        const rarities = Array.isArray(rawRarity) ? rawRarity : [rawRarity];
+        for (let i = 0; i < rarities.length; i++) {
+          const r = rarities[i];
+          if (!Number.isInteger(r) || r < 1 || r > 6) continue;
+          merged[`★${r}${baseName}`] = `★${r}${baseZh}`;
+        }
+      }
     } else {
       derivedNames = [
         `${baseName}(${variant})`,
@@ -57,6 +66,11 @@
       merged[derivedNames[2]] = `${baseZh}[${variantZh}]`;
       merged[derivedNames[3]] = `${baseZh}［${variantZh}］`;
       merged[derivedNames[5]] = `${baseZh}　${variantZh}`;
+      merged[variant] = variantZh;
+      merged[`(${variant})`] = `(${variantZh})`;
+      merged[`（${variant}）`] = `（${variantZh}）`;
+      merged[`[${variant}]`] = `[${variantZh}]`;
+      merged[`［${variant}］`] = `［${variantZh}］`;
       const rawRarity = profile.rarity;
       if (rawRarity !== undefined) {
         const rarities = Array.isArray(rawRarity) ? rawRarity : [rawRarity];
@@ -268,8 +282,14 @@
             if (ja && zh) addUnambiguous(abilities, ns.api.abilityKey(ja), [zh, width]);
           }
         }
+        const derivedGlobalSuffixes = new Map();
         for (const profile of characters) {
+          const rawEntries = profile.entries && typeof profile.entries === "object" ? profile.entries : null;
           expandCharacterProfile(profile);
+          const variant = typeof profile.variant === "string" ? profile.variant : "";
+          const suffixKeys = variant
+            ? new Set([variant, `(${variant})`, `（${variant}）`, `[${variant}]`, `［${variant}］`])
+            : null;
           // Index definitions only. References and review notes never create resources.
           if (profile.baseName && profile.loginBonusVoiceEntries) {
             const voices = loginVoices.get(profile.baseName) ?? new Map();
@@ -282,6 +302,12 @@
           for (const name of profile.names) addUnambiguous(character.nameLabels, ns.api.compact(name.normalize("NFKC")), profile.displayName);
           for (const [key, value] of Object.entries(profile.entries ?? {})) {
             if (typeof value !== "string" || !value.trim()) continue;
+            if (suffixKeys?.has(key) && (!rawEntries || !Object.hasOwn(rawEntries, key))) {
+              let values = derivedGlobalSuffixes.get(key);
+              if (!values) derivedGlobalSuffixes.set(key, values = new Set());
+              values.add(value);
+              continue;
+            }
             addUnambiguous(exact, key, value);
             addUnambiguous(character.normalizedEntries, ns.api.compact(key.normalize("NFKC")), value);
           }
@@ -310,6 +336,13 @@
             if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
             addUnambiguous(abilities, ns.api.abilityKey(row[0]), [row[1], row[2]]);
           }
+        }
+        for (const [key, values] of derivedGlobalSuffixes) {
+          if (values.size !== 1) continue;
+          const [onlyValue] = values;
+          if (exact.has(key) && exact.get(key) !== onlyValue) continue;
+          addUnambiguous(exact, key, onlyValue);
+          addUnambiguous(character.normalizedEntries, ns.api.compact(key.normalize("NFKC")), onlyValue);
         }
         for (const profile of characters) {
           if (typeof profile.baseName === "string" && profile.baseName && !profile.variant && typeof profile.displayName === "string") {

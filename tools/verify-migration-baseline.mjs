@@ -259,11 +259,13 @@ export function evaluateBaseline({ extraCharacterPatterns = [], extraSkillKeys =
   let diskEntryCount = 0;
   let diskNameCount = 0;
   const rawNamesByIndex = [];
+  const rawEntryKeysByIndex = [];
   const rawCharEntries = localeSchema.extractCharacterEntriesFromFiles(folders.characters.json);
   for (const { record: rawProfile } of rawCharEntries) {
     diskEntryCount += Object.keys(rawProfile.entries ?? {}).length;
     diskNameCount += (rawProfile.names ?? []).length;
     rawNamesByIndex.push(new Set(rawProfile.names ?? []));
+    rawEntryKeysByIndex.push(new Set(Object.keys(rawProfile.entries ?? {})));
   }
   const { ns, catalog, metrics } = bootRuntime(folders, { extraCharacterPatterns });
   const charProfiles = catalog.characters;
@@ -481,11 +483,36 @@ export function evaluateBaseline({ extraCharacterPatterns = [], extraSkillKeys =
 
   // 4-way Normalization Conflict Audit (A: format-only, B: layout-only, C: known identity exceptions, D: unknown semantic)
   const uiItemPairs = Object.entries({ ...ns.state.catalog.ui.materialEntries, ...ns.state.catalog.ui.giftEntries });
-  const charEntryPairs = [
+  const globalCharEntryPairs = [
     ...Object.entries(folders.ui.json["character-common.json"]?.characterEntries ?? {}),
     ...Object.entries(folders.skills.json["battle-skill-templates.json"]?.battleSkills?.characterEntries ?? {}),
-    ...charProfiles.flatMap(p => Object.entries(p.entries ?? {})),
   ];
+  const derivedGlobalSuffixes = new Map();
+  for (let idx = 0; idx < charProfiles.length; idx++) {
+    const p = charProfiles[idx];
+    const rawKeys = rawEntryKeysByIndex[idx] ?? new Set();
+    const variant = typeof p.variant === "string" ? p.variant : "";
+    const suffixKeys = variant
+      ? new Set([variant, `(${variant})`, `（${variant}）`, `[${variant}]`, `［${variant}］`])
+      : null;
+    for (const [key, value] of Object.entries(p.entries ?? {})) {
+      if (suffixKeys?.has(key) && !rawKeys.has(key)) {
+        let vals = derivedGlobalSuffixes.get(key);
+        if (!vals) derivedGlobalSuffixes.set(key, vals = new Set());
+        vals.add(value);
+      } else {
+        globalCharEntryPairs.push([key, value]);
+      }
+    }
+  }
+  const existingGlobalKeys = new Map(globalCharEntryPairs);
+  for (const [key, vals] of derivedGlobalSuffixes) {
+    if (vals.size !== 1) continue;
+    const [onlyVal] = vals;
+    if (existingGlobalKeys.has(key) && existingGlobalKeys.get(key) !== onlyVal) continue;
+    globalCharEntryPairs.push([key, onlyVal]);
+  }
+  const charEntryPairs = globalCharEntryPairs;
   const charNamePairs = charProfiles.flatMap(p => (p.names ?? []).map(n => [n, p.displayName]));
   const uiNormBlocked = new Set(ns.state.catalog.ui.normalizedBlocklist ?? []);
   const uiEntryPairs = Object.entries(ns.state.catalog.ui.entries)

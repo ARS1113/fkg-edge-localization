@@ -546,11 +546,52 @@ function checkAbilityHighlights(file, ja, zh, width) {
     }
   }
 }
+function parseCharacterDisplayName(profile) {
+  if (typeof profile?.baseName !== "string" || !profile.baseName ||
+      typeof profile.displayName !== "string" || !profile.displayName) {
+    return null;
+  }
+  const variant = typeof profile.variant === "string" ? profile.variant : "";
+  if (!variant) return { baseZh: profile.displayName, variantZh: "" };
+  const open = profile.displayName.indexOf("(");
+  if (open <= 0 || !profile.displayName.endsWith(")")) return null;
+  const baseZh = profile.displayName.slice(0, open);
+  const variantZh = profile.displayName.slice(open + 1, -1);
+  if (!baseZh || !variantZh) return null;
+  if (profile.skinNames && Object.hasOwn(profile.skinNames, variant) && profile.skinNames[variant] !== variantZh) {
+    return null;
+  }
+  return { baseZh, variantZh };
+}
+
 for (const [file, profile] of characterProfiles) {
+  const parsedName = parseCharacterDisplayName(profile);
   if (Object.hasOwn(profile, "rarity")) {
     const list = Array.isArray(profile.rarity) ? profile.rarity : [profile.rarity];
     if (!list.length || list.some(r => !Number.isInteger(r) || r < 1 || r > 6) || new Set(list).size !== list.length) {
       errors.push(file + " rarity 格式无效，须为 1..6 整数或去重整数数组");
+    } else if (!profile.variant && parsedName && profile.entries) {
+      for (const r of list) {
+        const starKey = `★${r}${profile.baseName}`;
+        if (profile.entries[starKey] === `★${r}${parsedName.baseZh}`) {
+          errors.push(file + " 重复收录可由 rarity 自动派生的原版星级名 " + JSON.stringify(starKey));
+        }
+      }
+    }
+  }
+  if (profile.variant && parsedName && profile.entries) {
+    const { variant } = profile;
+    const { variantZh } = parsedName;
+    for (const [k, dz] of [
+      [variant, variantZh],
+      [`(${variant})`, `(${variantZh})`],
+      [`（${variant}）`, `（${variantZh}）`],
+      [`[${variant}]`, `[${variantZh}]`],
+      [`［${variant}］`, `［${variantZh}］`],
+    ]) {
+      if (profile.entries[k] === dz) {
+        errors.push(file + " 重复收录可由 displayName 自动派生的衣装后缀 " + JSON.stringify(k));
+      }
     }
   }
   for (const [source, translation] of Object.entries(profile.entries ?? {})) {
@@ -642,8 +683,7 @@ for (const [file, profile] of characterProfiles) {
   if (!base) continue;
   const [baseFile, baseProfile] = base;
   for (const [source, line] of Object.entries(profile.entries ?? {})) {
-    if (source === profile.baseName || source === profile.variant ||
-        source.includes(profile.baseName) || source.includes(profile.variant)) continue;
+    if (source === profile.baseName || source === profile.variant) continue;
     if (baseProfile.entries?.[source] === line) {
       errors.push(file + " 换装档案重复收录原版 entries " + JSON.stringify(source) + "，已有定义 " + baseFile);
     }

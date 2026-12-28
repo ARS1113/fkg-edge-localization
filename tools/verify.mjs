@@ -5837,6 +5837,27 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(ns.api.transform("クコ［イースター］"), "枸杞［复活节］");
     assert.equal(ns.api.transform("★6クコ[イースター]"), "★6枸杞[复活节]");
 
+    // 1B: Base rarity star derivation + local-only conflicting suffix isolation + explicit suffix override preservation.
+    const rawKukoBase = localeSchema.extractCharactersFromFile(parse(catalogRoot + "characters/kuko.json")).find((p) => p.variant === "");
+    assert.equal(rawKukoBase.rarity, 6);
+    assert.equal(rawKukoBase.entries["★6クコ"], undefined);
+    const expandedKukoBase = firstCatalog.characters.find((p) => p.baseName === "クコ" && p.variant === "");
+    assert.equal(expandedKukoBase.entries["★6クコ"], "★6枸杞");
+    assert.equal(ns.api.transform("★6クコ"), "★6枸杞");
+    assert.equal(rawKukoEaster.entries["イースター"], undefined);
+    assert.equal(expandedKuko.entries["イースター"], "复活节");
+    assert.equal(expandedKuko.entries["（イースター）"], "（复活节）");
+    assert.equal(ns.state.catalog.character.entries["イースター"], "复活节");
+    // Conflicting suffix 別バージョン stays canonical globally ("其他版本") while Amal's skin derives "另一版本" locally.
+    assert.equal(ns.state.catalog.character.entries["別バージョン"], "其他版本");
+    const amalAltSkin = firstCatalog.characters.find((p) => p.baseName === "アマル" && p.variant === "別バージョン");
+    assert.equal(amalAltSkin.entries["別バージョン"], "另一版本");
+    assert.equal(amalAltSkin.entries["（別バージョン）"], "（另一版本）");
+    // Explicit override (Cattleya displayName "卡特兰(圣诞)" with canonical suffix "圣诞节") wins over derived suffix.
+    const cattleyaXmas = firstCatalog.characters.find((p) => p.baseName === "カトレア" && p.variant === "クリスマス");
+    assert.equal(cattleyaXmas.entries["クリスマス"], "圣诞节");
+    assert.equal(ns.state.catalog.character.entries["クリスマス"], "圣诞节");
+
     // Compound alternate skins with skinNames[variant] !== displayName parens keep explicit translations without clobbering.
     assert.equal(ns.api.transform("エルダーフラワー(別バージョン)"), "接骨木花(其他版本)");
     assert.equal(ns.api.transform("エルダーフラワー(クリスマス・別バージョン)"), "接骨木花(圣诞节·其他版本)");
