@@ -21,6 +21,7 @@ const aliases = new Map();
 const normalized = value => value.normalize("NFKC").replace(/\s/gu, "");
 const markup = value => (value.match(/<\/?[A-Za-z][^<>]*>/gu) ?? []).join("\n");
 const numbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>/gu, "").normalize("NFKC").match(/\d+(?:[.,]\d+)*/gu) ?? []).join("|");
+const fixedNumbers = value => numbers(value.replace(/\{\d+\}/gu, ""));
 const sortedNumbers = value => (value.replace(/<\/?[A-Za-z][^<>]*>/gu, "").normalize("NFKC").match(/\d+(?:[.,]\d+)*/gu) ?? []).sort().join("|");
 const normalizeAbilityRow = row => (Array.isArray(row) && row.length === 3 && row[2] === null ? [row[0], row[1]] : row);
 const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
@@ -445,7 +446,7 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         "literal", "fixed", "fixed:country", "fixed:duration", "fixed:deadline", "count", "price", "rich", "rich:sugorokuList",
       ]);
       for (const [source, target] of Object.entries(data.sourceTemplates ?? {})) {
-        if (placeholders(source) !== placeholders(target) || markup(source) !== markup(target) || numbers(source) !== numbers(target)) {
+        if (placeholders(source) !== placeholders(target) || markup(source) !== markup(target) || fixedNumbers(source) !== fixedNumbers(target)) {
           errors.push("sourceTemplates 槽位、固定数字或标签不匹配 " + JSON.stringify(source).slice(0, 60));
         }
       }

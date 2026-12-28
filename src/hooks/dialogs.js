@@ -398,10 +398,7 @@
     ns.patchProto(scenes?.SceneDialogRaidPointRecovery, "onLayouterComplete", "utility-screens:onLayouterComplete", (original) => function (...args) {
       const result = original.apply(this, args);
       const layout = this._layouter;
-      const message = layout.getText("message");
-      const cost = /^(?:華霊石|华灵石)を\s*([\d,]+)\s*個消費してレイドポイントを全回復しますか[？?]?$/u.exec(message?.text ?? "");
-      if (cost) message.text = ns.api.template("raidFullRecovery", cost[1]);
-      ns.api.placeUtilityText(message, 176, 156, 784, 38);
+      ns.api.placeUtilityText(layout.getText("message"), 176, 156, 784, 38);
       for (const [key, top] of [["sum", 226], ["pay", 266], ["free", 296]]) {
         ns.api.placeUtilityText(layout.getText(`${key}_stone_before`), 535, top, 120, 35, "right");
         ns.api.placeUtilityText(layout.getText(`${key}_stone_after`), 700, top, 200, 35, "left");

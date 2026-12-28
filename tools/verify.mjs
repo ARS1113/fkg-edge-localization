@@ -1983,6 +1983,10 @@ assert.equal(StringUtil.substitute(templateFixture.BOOK_UNLOCKED_COUNT_TEXT, "12
 assert.equal(StringUtil.substitute(templateFixture.STAGE_LOG_CANNON, "3"), "炮击格击中了3名敌人！");
 assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "5"), "【5次】完成探索，获得以下奖励。");
 assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "2"), "【2次】完成探索，获得以下奖励。");
+assert.equal(StringUtil.substitute("{0}を{1}個消費してレイドポイントを全回復しますか", "華霊石", "2"), "消耗 2 个华灵石，完全恢复突袭点数吗？");
+assert.equal(StringUtil.substitute("交換制限:{0} ", "10回"), "交換制限:10回 ");
+assert.equal(ns.api.transform("交換制限:10回 "), "兑换上限：10 次 ");
+assert.equal(ns.api.transform("交換制限:無制限"), "兑换上限：不限");
 // PC live verification regressions (01 mission completion, 02 maintenance countdown, 03 exchange event currency, 07 minigame quests)
 assert.equal(StringUtil.substitute(templateFixture.MISSION_FINISH_MESSAGE_DAILY, "害虫討伐要請 1/4"),
   "「害虫讨伐委托 1/4」已完成\n恭喜！\n今日的每日任务积分\n已直接发放。");
