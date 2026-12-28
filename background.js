@@ -15,7 +15,7 @@ function mergeEntries(target, value) {
 function rowsOf(value, field) {
   return (Array.isArray(value) ? value : []).filter((row) => {
     if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") return false;
-    if (["patterns", "itemPatterns", "itemRichPatterns", "whalePatterns", "missionPatterns", "htmlPatterns"].includes(field)) {
+    if (["patterns", "itemPatterns", "itemRichPatterns", "whalePatterns", "missionPatterns", "storyTitlePatterns", "htmlPatterns"].includes(field)) {
       try {
         new RegExp(row[0], "u");
         if (row[2] !== undefined && !Array.isArray(row[2])) return false;
@@ -121,6 +121,18 @@ function buildCatalog(folders) {
   ui.normalizedBlocklist = files['locale-policies.json']?.normalizedBlocklist ?? [];
   const templates = files["text-templates.json"];
   for (const field of ["itemDialogTemplates", "sourceTemplates", "dynamicTemplates", "templateArguments", "contextualTemplates", "templateArgEntries"]) ui[field] = templates?.[field];
+  const stories = files["stage-story-titles.json"];
+  // Only title sources and explicitly shared names may fill album templates.
+  ui.storyTitleKeys = Object.entries(folders.stages?.json ?? {})
+    .filter(([name]) => /^stage-(?:album-|main-|event-and-limited\.|substory\.|whale\.)/u.test(name))
+    .flatMap(([, file]) => Object.keys(file.entries ?? {}));
+  for (const file of Object.values(folders["story-meta"]?.json ?? {})) {
+    ui.storyTitleKeys.push(...Object.keys(file.entries ?? {}));
+  }
+  if (Array.isArray(stories?.storyTitleBases)) {
+    ui.storyTitleKeys.push(...stories.storyTitleBases.filter(key => typeof key === "string" && key.trim()));
+  }
+  ui.storyTitlePatterns = rowsOf(stories?.storyTitlePatterns, "storyTitlePatterns");
   const missions = files["missions.json"];
   ui.missions = { entries: Object.fromEntries(entriesOf(missions?.missionEntries)),
     rewards: Object.fromEntries(entriesOf(missions?.missionRewardEntries)),

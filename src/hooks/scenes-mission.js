@@ -4,7 +4,9 @@
 
   function getMissionEntry(source) {
     const key = ns.api.compact(source.normalize("NFKC"));
-    return ns.state.catalog.ui.missions.entries.get(key) ?? ns.state.catalog.ui.entries[source] ?? ns.state.catalog.ui.normalizedEntries.get(key);
+    const ui = ns.state.catalog.ui;
+    return ui.missions.entries.get(key) ?? ui.entries[source] ?? ui.normalizedEntries.get(key) ??
+      ns.api.translateAlbumText(source);
   }
 
   function translateMissionText(source) {

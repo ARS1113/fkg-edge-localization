@@ -2748,6 +2748,9 @@ rewardGame.net={constant:{Common:{ITEM_CATEGORY_ID_CHARACTER:1,ITEM_CATEGORY_ID_
   const eventRewards = new ClaimAllDialog(["バウンティマネー × 150", "大物害虫の手配書 × 25",
     "スキップチケット × 3", "強化精霊召喚キー × 10", "スキップチケット × 5", "水影の秘石の欠片 × 6"]);
   eventRewards.initialList();
+  const nazunaRewards = new ClaimAllDialog(["ナズナ特製ケーキ × 7", "団長メダル × 2", "★6水影の秘石 × 7"]);
+  nazunaRewards.initialList();
+  assert.deepEqual(nazunaRewards.list.rows.map(row => row.text), ["荠菜特制蛋糕 × 7", "团长勋章 × 2", "★6 水影秘石 × 7"]);
   assert.deepEqual(eventRewards.list.rows.map(row => row.text), ["赏金 × 150", "大型害虫通缉令 × 25",
     "扫荡券 × 3", "强化精灵召唤钥匙 × 10", "扫荡券 × 5", "水影秘石碎片 × 6"]);
 }
@@ -3325,6 +3328,40 @@ for (const get of [
     draw.onLayouterComplete();
     const translate = field => ns.getMeta(field).scope.translate(field.text);
     assert.equal(ns.state.gachaTextMode(), "original");
+    const name = "覚醒竜 センティ";
+    const description = "キャラクターの「レベル上限突破」に使用します";
+    const tooltip = name + "\r\n(" + description + ")";
+    const hover = new AutoCenteringText(tooltip);
+    const mouse = { _mouseOverText: hover };
+    gachaGame.ui = { layout: { MouseOverText: mouse } };
+    const arca = { ItemID: 170017, Fullname: "アルカ(初夢)" };
+    const paidPool = "【有償限定】特別キャラピックアップガチャ アルカ(初夢)";
+    const centy = { ItemID: 15000, Fullname: name, samePersonId: 0 };
+    gachaGame.masterdata = { MasterData: { Instance: { MasterCharacterList: { DataList: [arca, centy] }, MasterItemList: { DataList: [
+      { strName: arca.Fullname, iMasterItemID: arca.ItemID }, { strName: paidPool, iMasterItemID: 4157 },
+      { strName: name, iMasterItemID: centy.ItemID, Description: description }, { strName: "未収録のアイテム", Description: description },
+    ] } } } };
+    const showTooltip = source => {
+      hover._text = hover._textField.text = source;
+      hover.autoFitFontSize();
+      assert.equal(hover._text, source);
+      return hover._textField.updateText(false);
+    };
+    assert.equal(showTooltip(tooltip), "觉醒龙 森蒂\r\n(用于突破角色等级上限。)");
+    assert.equal(hover.layoutFont, ns.api.chineseFont);
+    assert.equal(showTooltip(name), "觉醒龙 森蒂");
+    ns.api.getCharacterProfile = row => row === arca ? { displayName: "阿尔卡(初梦)" } : undefined;
+    assert.equal(showTooltip(arca.Fullname), "阿尔卡(初梦)");
+    assert.equal(showTooltip(paidPool), paidPool);
+    assert.equal(ns.api.transform(arca.Fullname), arca.Fullname);
+    ns.api.getCharacterProfile = savedGetCharacterProfile;
+    assert.equal(showTooltip(description), description);
+    for (const source of ["未収録のアイテム\r\n(" + description + ")", name + "\r\n(期間限定)", "ガチャ", "確認"]) {
+      assert.equal(showTooltip(source), source);
+    }
+    mouse._mouseOverText = null;
+    assert.equal(showTooltip(tooltip), tooltip);
+    assert.equal(ns.api.transform(name), name);
     assert.equal(ns.state.gachaTextMode(draw.fields.message), "local");
     assert.equal(translate(draw.fields.message), "要抽取期間限定ガチャ 12吗？");
     assert.equal(translate(draw.fields.sum_item), "华灵石持有量");
@@ -3958,12 +3995,102 @@ const stageCases = [
   ["二話　どきどきの、めんせつ【後編】", "第二话　令人紧张的面试【后篇】"],
   ["三話　ひつような、かくご【前編】", "第三话　必要的觉悟【前篇】"],
   ["三話　ひつような、かくご【後編】", "第三话　必要的觉悟【后篇】"],
+  ["特殊任務　水影の騎士", "特殊任务　水影骑士"],
+  ["最上級　エピローグ", "最上级　结语"],
+  ["ある日のパトロール日誌　序章【前編】", "某日巡逻日志　序章【前篇】"],
+  ["特殊任務　巻き込まれた少女の日記", "特殊任务　卷入风波的少女日记"],
+  ["ある日のパトロール日誌　序章【後編】", "某日巡逻日志　序章【后篇】"],
+  ["巻き込まれた少女の日記　第1章【前編】", "卷入风波的少女日记　第1章【前篇】"],
+  ["巻き込まれた少女の日記　第1章【後編】", "卷入风波的少女日记　第1章【后篇】"],
+  ["巻き込まれた少女の日記　第2章【前編】", "卷入风波的少女日记　第2章【前篇】"],
+  ["巻き込まれた少女の日記　第2章【後編】", "卷入风波的少女日记　第2章【后篇】"],
+  ["巻き込まれた少女の日記　第3章【前編】", "卷入风波的少女日记　第3章【前篇】"],
+  ["巻き込まれた少女の日記　第3章【後編】", "卷入风波的少女日记　第3章【后篇】"],
+  ["特殊任務　水影の騎士　第三章", "特殊任务　水影骑士　第三章"],
+  ["巻き込まれた少女の日記　第4章【前編】", "卷入风波的少女日记　第4章【前篇】"],
+  ["巻き込まれた少女の日記　第4章【後編】", "卷入风波的少女日记　第4章【后篇】"],
+  ["巻き込まれた少女の日記　第5章【前編】", "卷入风波的少女日记　第5章【前篇】"],
+  ["巻き込まれた少女の日記　第5章【後編】", "卷入风波的少女日记　第5章【后篇】"],
+  ["特殊任務　水影の騎士　第四章", "特殊任务　水影骑士　第四章"],
+  ["巻き込まれた少女の日記　最終章【前編】", "卷入风波的少女日记　最终章【前篇】"],
+  ["巻き込まれた少女の日記　最終章【後編】", "卷入风波的少女日记　最终章【后篇】"],
+  ["特殊任務　水影の騎士　第五章", "特殊任务　水影骑士　第五章"],
+  ["特殊任務　水影の騎士　第六章", "特殊任务　水影骑士　第六章"],
+  ["第1話 フィユル川の究極鮭カレー【前編】", "第1话　菲尤尔河的极品鲑鱼咖喱【前篇】"],
+  ["第1話 フィユル川の究極鮭カレー【後編】", "第1话　菲尤尔河的极品鲑鱼咖喱【后篇】"],
+  ["アルテミシア・ニゲラ", "艾蒿·黑种草"],
+  ["エニシダ・ブルーエルフィン", "金雀花·蓝蝴蝶"],
+  ["第2話 マグナホルクの貴族焼き【前編】", "第2话　马格纳霍尔克的贵族煎蛋卷【前篇】"],
+  ["第2話 マグナホルクの貴族焼き【後編】", "第2话　马格纳霍尔克的贵族煎蛋卷【后篇】"],
+  ["第3話 優勝VS最高！　丼対決！【前編】", "第3话　冠军对最佳！盖饭对决！【前篇】"],
+  ["第3話 優勝VS最高！　丼対決！【後編】", "第3话　冠军对最佳！盖饭对决！【后篇】"],
+  ["第4話 エムオン島の茹で蟹【前編】", "第4话　埃姆翁岛的水煮蟹【前篇】"],
+  ["第4話 エムオン島の茹で蟹【後編】", "第4话　埃姆翁岛的水煮蟹【后篇】"],
+  ["第5話 深き森のフルーツタルト【前編】", "第5话　深林的水果挞【前篇】"],
+  ["第5話 深き森のフルーツタルト【後編】", "第5话　深林的水果挞【后篇】"],
+  ["エピローグ【前編】", "结语【前篇】"],
+  ["エピローグ【後編】", "结语【后篇】"],
+  ["水鏡方陣", "水镜方阵"],
+  ["賢人の後悔", "贤者的悔恨"],
+  ["すれ違う少女の手紙　第2章【前編】", "擦肩而过的少女来信　第2章【前篇】"],
+  ["すれ違う少女の手紙　第2章【後編】", "擦肩而过的少女来信　第2章【后篇】"],
+  ["最上級　エピローグ　", "最上级　结语　"],
+  ["すれ違う少女の手紙　第3章【前編】", "擦肩而过的少女来信　第3章【前篇】"],
+  ["すれ違う少女の手紙　第3章【後編】", "擦肩而过的少女来信　第3章【后篇】"],
+  ["すれ違う少女の手紙　第4章【前編】", "擦肩而过的少女来信　第4章【前篇】"],
+  ["すれ違う少女の手紙　第4章【後編】", "擦肩而过的少女来信　第4章【后篇】"],
+  ["すれ違う少女の手紙　第5章【前編】", "擦肩而过的少女来信　第5章【前篇】"],
+  ["すれ違う少女の手紙　第5章【後編】", "擦肩而过的少女来信　第5章【后篇】"],
+  ["すれ違う少女の手紙　第6章【前編】", "擦肩而过的少女来信　第6章【前篇】"],
+  ["すれ違う少女の手紙　第6章【後編】", "擦肩而过的少女来信　第6章【后篇】"],
+  ["すれ違う少女の手紙　最終章【前編】", "擦肩而过的少女来信　最终章【前篇】"],
+  ["すれ違う少女の手紙　最終章【後編】", "擦肩而过的少女来信　最终章【后篇】"],
+  ["魔女の四姉妹　第1話【前編】", "魔女四姐妹　第1话【前篇】"],
+  ["魔女の四姉妹　第1話【後編】", "魔女四姐妹　第1话【后篇】"],
+  ["魔女の四姉妹　第2話【前編】", "魔女四姐妹　第2话【前篇】"],
+  ["魔女の四姉妹　第2話【後編】", "魔女四姐妹　第2话【后篇】"],
+  ["魔女の四姉妹　第3話【前編】", "魔女四姐妹　第3话【前篇】"],
+  ["魔女の四姉妹　第3話【中編】", "魔女四姐妹　第3话【中篇】"],
+  ["魔女の四姉妹　第3話【後編】", "魔女四姐妹　第3话【后篇】"],
+  ["軍師と忍と月見の伝説　第1話【前編】", "军师、忍者与赏月传说　第1话【前篇】"],
+  ["軍師と忍と月見の伝説　第1話【後編】", "军师、忍者与赏月传说　第1话【后篇】"],
+  ["軍師と忍と月見の伝説　第2話【前編】", "军师、忍者与赏月传说　第2话【前篇】"],
+  ["軍師と忍と月見の伝説　第2話【後編】", "军师、忍者与赏月传说　第2话【后篇】"],
+  ["軍師と忍と月見の伝説 第3話【前編】", "军师、忍者与赏月传说　第3话【前篇】"],
+  ["軍師と忍と月見の伝説 第3話【後編】", "军师、忍者与赏月传说　第3话【后篇】"],
+  ["桃源郷と忘れじの都 第1話【前編】", "桃源乡与难忘之都　第1话【前篇】"],
+  ["桃源郷と忘れじの都 第1話【後編】", "桃源乡与难忘之都　第1话【后篇】"],
+  ["桃源郷と忘れじの都 第2話【前編】", "桃源乡与难忘之都　第2话【前篇】"],
+  ["桃源郷と忘れじの都 第2話【後編】", "桃源乡与难忘之都　第2话【后篇】"],
+  ["桃源郷と忘れじの都 第3話【前編】", "桃源乡与难忘之都　第3话【前篇】"],
+  ["桃源郷と忘れじの都 第3話【後編】", "桃源乡与难忘之都　第3话【后篇】"],
+  ["サイドストーリー『惑い火より出づる神』", "支线故事『自迷惘之火显现的神』"],
+  ["サイドストーリー『ミステリアス・アクター』", "支线故事『神秘演员』"],
+  ["サイドストーリー『峡谷のサロウ・クローラ』", "支线故事『峡谷的哀伤爬行者』"],
+  ["サイドストーリー『蒼海のサニー・リース』", "支线故事『苍海的晴阳花环』"],
+  ["サイドストーリー『星統べる魔女の後継者』", "支线故事『统御群星的魔女之继承者』"],
+  ["サイドストーリー『暗渠より希う神』", "支线故事『自暗渠企盼的神』"],
+  ["サイドストーリー『森羅のマザー・ブランチ』", "支线故事『森罗之母枝』"],
+  ["サイドストーリー『雷霆より眺む神』", "支线故事『自雷霆俯瞰的神』"],
+  ["一話　謎のたまごの正体は？", "第一话　神秘的蛋究竟是什么？"],
+  ["腹ペコ花ペコ堕天旅", "花骑士与堕天使的饥饿之旅"],
+  ["二話　ようこそ堕天使ご一行！", "第二话　欢迎各位堕天使！"],
+  ["三話　苦みと卵のハーモニー", "第三话　苦味与鸡蛋的和谐搭配"],
+  ["四話　天使のアンかけチャーハン", "第四话　天使的浇汁炒饭"],
+  ["五話　焔で焼かれし肉の宴", "第五话　烈焰烤肉盛宴"],
+  ["六話　ホイル蒸しがたべたーい！", "第六话　好想吃锡纸蒸菜啊！"],
+  ["七話　山葵とお米と信仰と", "第七话　山葵、稻米与信仰"],
+  ["八話　腹ペコ花ペコ堕天旅", "第八话　花骑士与堕天使的饥饿之旅"],
   ["いざ桃源郷！", "出发，去桃源乡！"],
   ["【お試しCQ1】プルメリア", "【试看CQ1】鸡蛋花"],
   ["【お試しCQ1】パンパスグラス", "【试看CQ1】蒲苇"],
   ["【お試しCQ1】ネリネ", "【试看CQ1】娜丽花"],
   ["ゆったりゆっくり年越しの湯", "悠闲自在的跨年温泉"],
   ["緊急任務　ゆったりゆっくり年越しの湯(年末年始)", "紧急任务　悠闲自在的跨年温泉(年末年初)"],
+  // DungeonBanner.setEmergencyDungeon splits at U+3000 and renders two separate PIXI.Text fields.
+  ["緊急任務", "紧急任务"],
+  ["　ゆったりゆっくり年越しの湯(年末年始)", "　悠闲自在的跨年温泉(年末年初)"],
+  ["　未登録の物語(年末年始)", "　未登録の物語(年末年始)"],
   ["アルカの年越し", "阿尔卡的跨年夜"],
   ["人世一夜の大晦日", "人世一夜的除夕"],
   ["イソガシ年始のご挨拶", "忙碌幼虫来拜年"],
@@ -3976,6 +4103,88 @@ const stageCases = [
   ["Lv.250  未収録の害虫", "Lv.250  未収録の害虫"],
 ];
 for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source),expected,source);
+// Exercise unseen chapters, not just the entrances already present in master data.
+{
+  const composed = "巻き込まれた少女の日記　第99章【前編】";
+  const expected = "卷入风波的少女日记　第99章【前篇】";
+  const entries = ns.state.catalog.ui.entries;
+  assert(!Object.hasOwn(entries, composed));
+  for (const [source, translated] of [
+    [composed, expected],
+    [composed.replace("　", ""), expected],
+    ["<b>" + composed + "</b>", "<b>" + expected + "</b>"],
+    [" 魔女の四姉妹 第９話【中編】 ", " 魔女四姐妹　第９话【中篇】 "],
+    ["特殊任務　水影の騎士　第17章【後編】", "特殊任务　水影骑士　第17章【后篇】"],
+    ["【お試しCQ2】ネリネ", "【试看CQ2】娜丽花"],
+    ["サイドストーリー『氷霜のリトル・ソーン』", "支线故事『冰霜的小荆棘』"],
+    ["サイドストーリー『精霊禁書の後継者』", "支线故事『精灵禁书的继承者』"],
+    ["特殊任務　巻き込まれた少女の日記 " + composed + "　の読了", "已读特殊任务　卷入风波的少女日记 " + expected],
+    ["メインストーリー第1部 任務2 一話　初仕事　の読了", "已读主线故事第1部　任务2 一话　初次任务"],
+    ["メモリーストーリー", "花之记忆剧情"],
+    ["プロジェクトＦＭ　前半", "花之记忆计划　前半"],
+    ["プロジェクトＦＭ　後半", "花之记忆计划　后半"],
+    ["メモリーストーリー プロジェクトＦＭ　前半　の読了", "已读花之记忆剧情 花之记忆计划　前半"],
+    ["メモリーストーリー プロジェクトＦＭ　後半　の読了", "已读花之记忆剧情 花之记忆计划　后半"],
+    ["任務1 　襲来、古代害虫！ 1.ノリと！勢いと！あとは遊び心で　の読了", "已读任务1　古代害虫来袭！ 1.靠兴致！靠气势！再加上一点玩心"],
+    ["任務11　クジラ艇、再び！ 2.世界一周大作戦　の読了", "已读任务11　鲸鱼艇再度出击！ 2.环游世界大作战"],
+    ["任務13　迫る危機、深まる謎 1.お友達みたいに　の読了", "已读任务13　危机逼近，谜团加深 1.像朋友一样"],
+    ["任務31　持新しい仲間、未知なる異変 1.即実戦になるとは　の読了", "已读任务31　新伙伴，未知的异变 1.没想到马上就上实战"],
+    ["任務34　天才による人災 2.蓬莱花　の読了", "已读任务34　天才酿成的人祸 2.蓬莱花"],
+    ["任務37　飛花落葉の時 2.いずれ、こうなる運命　の読了", "已读任务37　飞花落叶之时 2.迟早会走到这一步"],
+  ]) assert.equal(ns.api.transform(source), translated, source);
+  for (const raw of ["未登録の物語　第7章【前編】", "【お試しCQ2】未登録の花騎士", "装備【前編】",
+    "サイドストーリー『設定』", "特殊任務　水影の騎士 未登録の物語　の読了", "未登録の物語 " + composed + "　の読了",
+    "任務99　未登録の任務 1.凶兆は二つ　の読了", "任務2　適格者たち 1.未登録の物語　の読了",
+    "メモリーストーリー 未登録の物語　の読了"]) {
+    assert.equal(ns.api.transform(raw), raw);
+  }
+  assert.equal(ns.api.transform(composed, undefined, false, false, "original"), composed);
+  assert.equal(ns.api.transform("メモリーストーリー プロジェクトＦＭ　前半　の読了", undefined, false, false, "original"),
+    "メモリーストーリー プロジェクトＦＭ　前半　の読了");
+  assert.equal(ns.api.transform("任務1 　襲来、古代害虫！ 1.ノリと！勢いと！あとは遊び心で　の読了", undefined, false, false, "original"),
+    "任務1 　襲来、古代害虫！ 1.ノリと！勢いと！あとは遊び心で　の読了");
+  assert.equal(ns.api.getMissionEntry("巻き込まれた少女の日記第1章【前編】"), "卷入风波的少女日记　第1章【前篇】");
+  assert.equal(ns.api.getMissionEntry("未登録の物語第1章【前編】"), undefined);
+  try {
+    entries[composed] = "特别篇　第99章";
+    assert.equal(ns.api.transform(composed), entries[composed]);
+  } finally {
+    delete entries[composed];
+  }
+}
+// Optional check against a fresh MasterAlbumDungeonList export. Keep each entrance
+// even if it shares a script, and flag unchanged kanji-only titles for review.
+// node tools/verify.mjs --story-titles path/to/album.json
+const albumArg = process.argv.indexOf("--story-titles");
+if (albumArg !== -1) {
+  const snapshot = JSON.parse(readFileSync(process.argv[albumArg + 1], "utf8").replace(/^\uFEFF/u, ""));
+  const rows = Object.values(snapshot._table ?? snapshot);
+  assert(rows.length, "Empty story title export");
+  const misses = [];
+  let checked = 0, conditions = 0;
+  for (const { storyId, storyValue, storyTitle, dungeonTitle } of rows) {
+    assert(storyId != null && typeof storyTitle === "string", "Expected storyId and storyTitle");
+    for (const [field, ja] of Object.entries({ storyTitle, dungeonTitle })) {
+      if (!ja || !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(ja)) continue;
+      const zh = ns.api.transform(ja);
+      checked++;
+      if (!zh || ja === zh || /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(zh)) {
+        misses.push({ storyId, storyValue, field, ja, zh });
+      }
+    }
+    // Synthetic condition using the same separators as the PIXI reading prerequisite.
+    if (storyTitle && dungeonTitle) {
+      const ja = dungeonTitle + " " + storyTitle + "　の読了";
+      const zh = ns.api.transform(ja);
+      const expected = "已读" + ns.api.transform(dungeonTitle).trim() + " " + ns.api.transform(storyTitle).trim();
+      conditions++;
+      if (zh.trim() !== expected) misses.push({ storyId, storyValue, field: "readCondition", ja, zh, expected });
+    }
+  }
+  console.log("Story titles:", { rows: rows.length, checked, conditions, review: misses.length });
+  for (const miss of misses) console.warn(JSON.stringify(miss));
+  assert(checked > 0 && !misses.length, "Review untranslated story titles");
+}
 for (const name of ["イチネンハエー", "パーリィピューパー"]) {
   assert.equal(ns.api.transform(`Lv.80 ${name}`), `Lv.80 ${catalog.ui.scopedEntries.insectBookName[name]}`);
 }
@@ -4033,7 +4242,38 @@ class CampaignMissionRow {
   }
 }
 ns.api.installMissionText({ UIcomponent: { MissionListItem: CampaignMissionRow } });
+// Only the updated full-HP effects expire at the end of the turn.
+{
+  const start = "[5人]ターン開始時、自身の【HPが最大】なら、";
+  const cn = "[5人]回合开始时，若自身HP达到上限，";
+  for (const [effect, expected] of [
+    ["スキル発動率:2倍", "技能发动率:2倍"],
+    ["【クリティカル】率上昇:80%", "暴击率提升:80%"],
+    ["【被ダメージ低下】:40%", "受到的伤害降低40%"],
+    ["【クリティカル】率上昇:5%", "暴击率提升:5%"],
+    ["【クリティカル】ダメージ上昇:20%", "暴击伤害提升:20%"],
+    ["攻撃力上昇:20%", "攻击力提升:20%"],
+    ["【追撃】100%", "追击100%"],
+  ]) {
+    const timed = start + "ターン終了まで" + effect + "(累積なし)";
+    assert.equal(ns.api.transform(timed), cn + expected + "，持续至回合结束(不叠加)");
+  }
+  assert.equal(ns.api.transform(start + "スキル発動率:2倍(累積なし)"), cn + "技能发动率:2倍(不叠加)");
+  assert.equal(ns.api.transform(start + "【クリティカル】率上昇:80%(累積なし)"), cn + "暴击率提升:80%(不叠加)");
+  assert.equal(ns.api.transform("[自身]自身以外が【参戦】中、【無敵】"), "[自身]自身以外有友方参战期间，无敌");
+}
 const campaignMissionRow = new CampaignMissionRow();
+// Panel 188 uses the same clearComment for 1871–1879, with a separate final message.
+assert.equal(ns.api.transform("団長様、ミッションクリア、お疲れ様です！\n全てクリアするまで、あともう少し、私と一緒に頑張りましょう♪\nクリア報酬はプレゼントボックスを確認してくださいね！"),
+  "团长，完成任务辛苦了！\n离全部完成只差一点了，和我一起加油吧♪\n记得去礼物箱查看任务奖励哦！");
+assert.equal(ns.api.transform("団長様！全ミッションクリア、本当にお疲れさまでした！"), "团长！所有任务都完成了，辛苦了！");
+for (const [i, times] of [5, 10, 15, 20, 30, 40, 50].entries()) {
+  campaignMissionRow.createTitle({ name: "ナズナの特別クエスト " + (i + 1) + "/7" });
+  campaignMissionRow.createCondition({ description: "討伐に" + times + "回出撃してクリアする" });
+  const [title, condition] = campaignMissionRow._container.children.slice(-2);
+  assert.equal(title.updateText(false), "荠菜的特别任务 " + (i + 1) + "/7");
+  assert.equal(condition.updateText(false), "出击并通关讨伐关卡 " + times + " 次");
+}
 for (const [name, description, title, condition] of [
   ["討伐へ行こう 6/6", "討伐に120回出撃してクリアする", "出击讨伐 6/6", "完成 120 次讨伐"],
   ["レイドボスと戦おう 4/5", "レイドボスと10回戦闘する", "挑战突袭首领 4/5", "与突袭首领战斗 10 次"],
@@ -4986,6 +5226,7 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.ok(raidPoint.includes("※可获得与消耗点数相应倍率的奖励<br>※消耗点数不影响攻击倍率"), raidPoint);
 
   // Combined MOVIE_WARNING entry.
+  assert.equal(ns.api.transform("ムービーをスキップしますか？"), "是否要跳过影片？");
   const movieWarning = "ムービーを再生しますか？\n通信環境によっては読み込みに時間がかかる場合があります。\n※データ量があるため、Wi-Fi接続時に再生されることを推奨します";
   assert.equal(ns.api.transform(movieWarning), "要播放影片吗？\n加载时间因网络环境而异。\n※数据量较大，建议连接 Wi-Fi 后播放。");
 

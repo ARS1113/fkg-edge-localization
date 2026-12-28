@@ -155,6 +155,8 @@
         ui.compiledItemRichPatterns = compile(ui.itemRichPatterns);
         ui.compiledWhalePatterns = compile(ui.whalePatterns);
         ui.compiledMissionPatterns = compile(ui.missions?.patterns);
+        ui.compiledStoryTitlePatterns = compile(ui.storyTitlePatterns);
+        ui.storyTitleKeys = new Set(Array.from(ui.storyTitleKeys ?? [], key => ns.api.compact(key.normalize("NFKC"))));
         ui.missions ??= {};
         ui.missions.entries = new Map(Object.entries(ui.missions.entries ?? {})
           .map(([key, value]) => [ns.api.compact(key.normalize("NFKC")), value]));

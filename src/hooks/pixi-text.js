@@ -78,6 +78,33 @@
     ns.markPatched(prototype, "paddingPatched");
   }
 
+  // MouseOverText attaches to the scene only after measuring the popup. Match
+  // the live popup and the complete native item string, never a gacha label.
+  function gachaItemText(owner, source) {
+    const game = ns.state.gachaScopeGame;
+    if (game?.ui?.layout?.MouseOverText?._mouseOverText !== owner) return;
+    const name = source.split(/\r?\n/u, 1)[0];
+    const master = game.masterdata?.MasterData?.Instance;
+    const item = master?.MasterItemList?.DataList?.find(row => row.strName === name &&
+      (source === name || (row.Description && source === name + "\r\n(" + row.Description + ")")));
+    if (!item || ns.api.untranslatedExclusiveEquipment(item)) return;
+    // Character rewards share the item tooltip but use the character catalog.
+    // Do not substitute a character name inside a pool title or promotion.
+    // Enhancement materials also have character rows, but no character profile.
+    let title = ns.api.getItemTranslation(name);
+    if (!title) {
+      const character = master.MasterCharacterList?.DataList?.find(row =>
+        row.ItemID === item.iMasterItemID && row.Fullname === name);
+      if (character) title = ns.api.getCharacterProfile(character)?.displayName;
+    }
+    if (!title || title === name || !ns.api.sameTags(name, title) || ns.api.numbers(name) !== ns.api.numbers(title)) return;
+    if (source === name) return title;
+    const body = item.Description;
+    const zh = ns.api.getItemTranslation(body);
+    const description = zh && ns.api.sameTags(body, zh) && ns.api.numbers(body) === ns.api.numbers(zh) ? zh : body;
+    return title + "\r\n(" + description + ")";
+  }
+
   function installAutoFit(prototype, anchors) {
     if (!prototype || ns.hasPatch(prototype, "installAutoFit") || typeof prototype.autoFitFontSize !== "function") return;
     const original = prototype.autoFitFontSize;
@@ -87,15 +114,18 @@
       if (field) ns.ensureMeta(field).fitted = { owner: this, source, revision: ns.state.revision };
       if ((ns.getMeta(this).literal !== undefined)) ns.api.protectText(this);
       const gachaMode = ns.state.gachaTextMode(this);
-      if (!ns.state.catalog || !ns.state.fontReady || gachaMode === "original" ||
+      if (!ns.state.catalog || !ns.state.fontReady ||
           (ns.getMeta(field).literal !== undefined) || !field?._style?.clone || typeof source !== "string" || !source.trim()) {
         return original.apply(this, args);
       }
+      const itemText = gachaMode === "original" ? gachaItemText(this, source) : undefined;
+      if (gachaMode === "original" && !itemText) return original.apply(this, args);
       const meta = ns.getMeta(this);
       const preview = ns.state.catalog?.ui.graphicPreview?.[meta.graphicPreview];
       const scope = meta.scope;
       const scopedOutput = scope?.translate(source);
-      const result = preview !== undefined ? { output: preview, localized: true } : scope ?
+      const result = itemText ? { output: itemText, localized: true } :
+        preview !== undefined ? { output: preview, localized: true } : scope ?
         { output: scopedOutput, localized: scopedOutput !== source || scope.isLocalized?.(source, scopedOutput) } :
         ns.api.transformDetailed(source, false, false, false, gachaMode ?? null);
       const output = result.output;
@@ -117,7 +147,7 @@
         field.style = originalStyle;
         // The game may insert a line break to keep punctuation off a line start.
         const fitted = field.text;
-        ns.ensureMeta(field).fitted = { owner: this, source, output: fitted, revision: ns.state.revision };
+        ns.ensureMeta(field).fitted = { owner: this, source, output: fitted, revision: ns.state.revision, gachaItem: Boolean(itemText) };
         field.text = source;
         this._text = source;
         ns.clearMeta(field, "fitting");
@@ -197,7 +227,9 @@
       const skillField = meta.skill;
       const skill = !literal && scene === undefined && typeof source === "string" ?
         ns.api.translateBattleSkillField(source, skillField) : undefined;
-      if ((gachaMode === "original") ||
+      const itemPopup = meta.fitted?.gachaItem && meta.fitted.source === source &&
+        meta.fitted.owner === ns.state.gachaScopeGame?.ui?.layout?.MouseOverText?._mouseOverText;
+      if ((gachaMode === "original" && !itemPopup) ||
           (skillField?.nativeName && (skill === undefined || skill === source)) ||
           (meta.skill && !ns.state.entityReady)
           || (meta.equipmentItem && ns.api.untranslatedExclusiveEquipment(meta.equipmentItem))

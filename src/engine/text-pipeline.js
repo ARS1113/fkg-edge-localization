@@ -648,7 +648,7 @@
       const match = source.match(pattern);
       if (!match) continue;
       const mission = rules === ns.state.catalog.ui.compiledMissionPatterns;
-      let missingMissionTerm = false;
+      let missingTerm = false;
       const result = format(replacement).replace(/\$(\d+)/gu, (_, index) => {
         const captureIndex = Number(index);
         const capture = match[captureIndex] ?? "";
@@ -656,13 +656,16 @@
         const key = ns.api.normalize(capture);
         if (mission) {
           const translated = ns.api.getMissionEntry(key);
-          if (!translated) missingMissionTerm = true;
+          if (!translated) missingTerm = true;
           return translated ?? capture;
         }
         if (translateCapture) {
           const translated = translateCapture(key);
-          return translated && ns.api.sameTags(capture, translated) && ns.api.numbers(capture) === ns.api.numbers(translated) ?
-            translated : capture;
+          if (translated && ns.api.sameTags(capture, translated) && ns.api.numbers(capture) === ns.api.numbers(translated)) {
+            return translated;
+          }
+          if (rules === ns.state.catalog.ui.compiledStoryTitlePatterns) missingTerm = true;
+          return capture;
         }
         const knownCapture = (rules === ns.state.catalog.ui.compiledGachaPatterns ? getGachaEntry(key) : undefined) ??
           ns.state.catalog.ui.templateArgEntries?.[key] ??
@@ -676,7 +679,46 @@
         return format(typeof knownCapture === "string" && ns.api.numbers(capture) === ns.api.numbers(knownCapture) &&
           ns.api.sameTags(capture, knownCapture) ? knownCapture : capture);
       });
-      if (!missingMissionTerm && ns.api.sameTags(source, result) && ns.api.numbers(source) === ns.api.numbers(result)) return result;
+      if (!missingTerm && ns.api.sameTags(source, result) && ns.api.numbers(source) === ns.api.numbers(result)) return result;
+    }
+    return undefined;
+  }
+
+  // Album rows contain full titles. Only recurse into known titles, never into
+  // the general UI pipeline. Three layers cover part + group + chapter.
+  function translateStoryTitle(source, depth = 0) {
+    const ui = ns.state.catalog.ui;
+    const key = ns.api.compact(source.normalize("NFKC"));
+    if (ui.storyTitleKeys.has(key)) {
+      const title = own(ui.entries, source) ?? ui.normalizedEntries.get(key) ?? getItemTranslation(source);
+      if (title) return title;
+    }
+    // Some album parts omit 第 from the stage's 第一話 / 第二話 label.
+    if (depth && /^[一二三四五六七八九十]+話/u.test(source) && ui.storyTitleKeys.has("第" + key)) {
+      return ui.normalizedEntries.get("第" + key);
+    }
+    if (depth >= 3) return undefined;
+    const trial = source.startsWith("【お試しCQ");
+    return translatePattern(source, ui.compiledStoryTitlePatterns, undefined, body => {
+      if (trial) return resolveCharacterName(body, { mode: "exactLabel" });
+      return translateStoryTitle(body, depth + 1);
+    });
+  }
+
+  function translateAlbumText(source) {
+    if (source.length > 256 || /[\r\n<>]/u.test(source)) return undefined;
+    if (!source.endsWith("　の読了")) {
+      if (!/(?:【[前中後]編】$|年末年始[)）]$|[章話]$|^特殊任務|^サイドストーリー『|^【お試しCQ|^メインストーリー第)/u.test(source)) return undefined;
+      return translateStoryTitle(source);
+    }
+    // The game joins two fields with a space, which can also occur inside either field.
+    const pair = source.slice(0, -"　の読了".length);
+    for (let i = pair.indexOf(" "); i !== -1; i = pair.indexOf(" ", i + 1)) {
+      const group = translateStoryTitle(pair.slice(0, i).trim());
+      if (!group) continue;
+      const body = pair.slice(i + 1).trim();
+      const title = translateStoryTitle(body) ?? resolveCharacterName(body, { mode: "exactLabel" });
+      if (title) return ns.api.template("storyReadCondition", group, title);
     }
     return undefined;
   }
@@ -868,6 +910,10 @@
     if (typeof direct === "string" && ns.api.sameTags(source, direct)) {
       return matched(replaceBody(direct));
     }
+    const album = translateAlbumText(source);
+    if (album && ns.api.sameTags(source, album) && ns.api.numbers(source) === ns.api.numbers(album)) {
+      return matched(replaceBody(album));
+    }
     const equipmentDescription = translateEquipmentDescription(source, getKnown);
     if (equipmentDescription !== undefined) return matched(replaceBody(equipmentDescription));
     if (/※[^\n]*(?:のみ装備可|には装備できません)/u.test(source)) return unchanged;
@@ -960,7 +1006,7 @@
           translateEnchantAbility(normalized) ?? translateExchangeDescription(normalized);
         if (!item && ns.api.otherEntityText.has(normalized) && !ns.api.characterText.has(normalized) &&
             !Object.hasOwn(character.entries, normalized)) return span;
-        const result = item ?? getKnown(normalized);
+        const result = item ?? getKnown(normalized) ?? (normalized !== source ? translateAlbumText(normalized) : undefined);
         if (typeof result === "string" && ns.api.sameTags(span, result) && ns.api.numbers(span) === ns.api.numbers(result)) {
           return span.replace(normalized, () => result);
         }
@@ -990,7 +1036,7 @@
     resolveCharacterName, resolveCharacterNameDetailed, resolveEquipmentName, resolveEquipmentNameDetailed,
     resolveBattleSkillName, resolveBattleSkillNameDetailed, resolveEntityName, resolveEntityNameDetailed,
     getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
-    translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy,
+    translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy, translateAlbumText,
     translateBattleSkillDescription, translateBattleSkillField, translateEquipmentDescription,
     translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });
 })();

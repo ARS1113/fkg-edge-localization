@@ -319,6 +319,19 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         }
       }
     }
+    if (file === "stage-story-titles.json") {
+      const bases = data.storyTitleBases;
+      if (!Array.isArray(bases) || bases.some(key => typeof key !== "string" || !key.trim()) ||
+          new Set(bases).size !== bases.length) errors.push(relative + " 剧情共用名称无效或重复");
+      const rules = data.storyTitlePatterns;
+      if (!Array.isArray(rules) || !rules.length) errors.push(relative + " 缺少剧情标题规则");
+      else for (const row of rules) {
+        pattern(row, "storyTitlePatterns", relative);
+        if (typeof row?.[0] === "string" && (!row[0].startsWith("^") || !row[0].endsWith("$"))) {
+          errors.push(relative + " 剧情标题规则须匹配完整原文 " + row[0]);
+        }
+      }
+    }
     for (const field of ["patterns","itemPatterns","htmlPatterns","itemRichPatterns","missionPatterns","whalePatterns"]) {
       for (const row of data[field] ?? []) pattern(row,scope + field,relative);
     }
