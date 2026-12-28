@@ -161,6 +161,9 @@
   }
 
   function expandParameterizedEntries(groups, target) {
+    const onEntry = typeof target === "function" ? target : (ja, zh) => {
+      if (!Object.hasOwn(target, ja)) target[ja] = zh;
+    };
     for (const group of Array.isArray(groups) ? groups : []) {
       if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
       for (const raw of group.values) {
@@ -169,7 +172,7 @@
           Object.hasOwn(params, name) ? String(params[name]) : m);
         const ja = fill(group.ja);
         const zh = fill(group.zh);
-        if (ja && zh && !Object.hasOwn(target, ja)) target[ja] = zh;
+        if (ja && zh) onEntry(ja, zh, group);
       }
     }
   }
@@ -211,15 +214,20 @@
           if (!Object.hasOwn(ui.entries, ja)) ui.entries[ja] = zh;
           keywordDerivedCharEntries[ja] = zh;
         }
+        const addUnambiguous = (map, key, value) => {
+          if (!map.has(key)) { map.set(key, value); return; }
+          const prev = map.get(key);
+          if (prev === value || prev === undefined) return;
+          if (Array.isArray(prev) && Array.isArray(value) && prev[0] === value[0] && (prev[1] ?? null) === (value[1] ?? null)) return;
+          map.set(key, undefined);
+        };
         ui.staticTextTemplates = Object.create(null);
         ui.normalizedEntries = new Map();
         const blocked = new Set(ui.normalizedBlocklist ?? []);
         for (const [key, value] of Object.entries(ui.entries)) {
           if (ns.api.tags(key).length || key.length < 2) continue;
           const normalized = ns.api.compact(key.normalize("NFKC"));
-          if (blocked.has(normalized)) continue;
-          if (!ui.normalizedEntries.has(normalized)) ui.normalizedEntries.set(normalized, value);
-          else if (ui.normalizedEntries.get(normalized) !== value) ui.normalizedEntries.set(normalized, undefined);
+          if (!blocked.has(normalized)) addUnambiguous(ui.normalizedEntries, normalized, value);
         }
         const compile = (rules) => (rules ?? []).flatMap(([pattern, replacement, literalCaptures]) => {
           try { return [[new RegExp(pattern, 'u'), replacement, literalCaptures]]; }
@@ -261,17 +269,13 @@
         for (const [key, value] of Object.entries(ui.equipmentLevelBases)) {
           if (typeof value !== "string" || !value.trim()) continue;
           if (!Object.hasOwn(ui.materialEntries, key)) ui.materialEntries[key] = value;
-          const normalized = ns.api.compact(key.normalize("NFKC"));
-          if (!ui.normalizedEquipmentLevelBases.has(normalized)) ui.normalizedEquipmentLevelBases.set(normalized, value);
-          else if (ui.normalizedEquipmentLevelBases.get(normalized) !== value) ui.normalizedEquipmentLevelBases.set(normalized, undefined);
+          addUnambiguous(ui.normalizedEquipmentLevelBases, ns.api.compact(key.normalize("NFKC")), value);
         }
         expandEquipmentSeriesBases(ui.equipmentSeriesBases, ui.materialEntries);
         expandCharacterDerivedItems(characters, ui.materialEntries);
         ui.normalizedItemEntries = new Map();
         for (const [key, value] of Object.entries({ ...ui.materialEntries, ...ui.giftEntries })) {
-          const normalized = ns.api.compact(key.normalize("NFKC"));
-          if (!ui.normalizedItemEntries.has(normalized)) ui.normalizedItemEntries.set(normalized, value);
-          else if (ui.normalizedItemEntries.get(normalized) !== value) ui.normalizedItemEntries.set(normalized, undefined);
+          addUnambiguous(ui.normalizedItemEntries, ns.api.compact(key.normalize("NFKC")), value);
         }
         if (ui.enchant?.prefixes && ui.enchant.templates) {
           ui.enchant.sortedPrefixes = Object.keys(ui.enchant.prefixes).sort((a, b) => b.length - a.length);
@@ -279,13 +283,6 @@
         const character = { entries: Object.create(null), normalizedEntries: new Map(), nameLabels: new Map(),
           baseNameLabels: new Map(), keywords: Object.create(null), normalizedKeywords: new Map(), names: [], skinNames: new Map() };
         const abilities = new Map();
-        const addUnambiguous = (map, key, value) => {
-          if (!map.has(key)) { map.set(key, value); return; }
-          const prev = map.get(key);
-          if (prev === value || prev === undefined) return;
-          if (Array.isArray(prev) && Array.isArray(value) && prev[0] === value[0] && (prev[1] ?? null) === (value[1] ?? null)) return;
-          map.set(key, undefined);
-        };
         ui.normalizedGardenEntries = new Map();
         for (const [key, value] of Object.entries(ui.gardenItemEntries)) {
           if (!ns.api.tags(key).length) addUnambiguous(ui.normalizedGardenEntries, ns.api.compact(key.normalize("NFKC")), value);
@@ -337,18 +334,10 @@
           if (!Array.isArray(row) || typeof row[0] !== "string" || typeof row[1] !== "string") continue;
           addUnambiguous(abilities, ns.api.abilityKey(row[0]), [row[1], row[2]]);
         }
-        for (const group of Array.isArray(characterShared?.abilityGroups) ? characterShared.abilityGroups : []) {
-          if (typeof group?.ja !== "string" || typeof group?.zh !== "string" || !Array.isArray(group.values)) continue;
+        expandParameterizedEntries(characterShared?.abilityGroups, (ja, zh, group) => {
           const width = typeof group.width === "number" && Number.isFinite(group.width) ? group.width : undefined;
-          for (const raw of group.values) {
-            const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
-            const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
-              Object.hasOwn(params, name) ? String(params[name]) : m);
-            const ja = fill(group.ja);
-            const zh = fill(group.zh);
-            if (ja && zh) addUnambiguous(abilities, ns.api.abilityKey(ja), [zh, width]);
-          }
-        }
+          addUnambiguous(abilities, ns.api.abilityKey(ja), [zh, width]);
+        });
         const derivedGlobalSuffixes = new Map();
         for (const profile of characters) {
           const rawEntries = profile.entries && typeof profile.entries === "object" ? profile.entries : null;

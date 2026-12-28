@@ -1,94 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { performance } from "node:perf_hooks";
-import vm from "node:vm";
+import { readFileSync, writeFileSync } from "node:fs";
+import { bootOfflineRuntime, loadLocaleFolders } from "./lib/locale-loader.mjs";
 
-const root = new URL("../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8").replace(/^\uFEFF/u, "");
-const parse = (name) => JSON.parse(read(name));
-const catalogRoot = "locales/zh-CN/";
-
-function loadFolders() {
-  const folders = Object.fromEntries([
-    ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
-    ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
-  ].map(([key, dir]) => [
-    key,
-    {
-      json: Object.fromEntries(
-        readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
-          .map((n) => [n, parse(catalogRoot + dir + "/" + n)])
-      ),
-    },
-  ]));
-  for (const dir of ["character story", "main and event story"]) {
-    const dirUrl = new URL(catalogRoot + dir + "/", root);
-    folders[dir] = existsSync(dirUrl)
-      ? readdirSync(dirUrl).filter((n) => n.endsWith(".bin")).sort()
-      : [];
-  }
-  return folders;
-}
-
-function bootRuntime(folders) {
-  const noop = { addListener() {} };
-  const bgCtx = vm.createContext({
-    chrome: {
-      runtime: {
-        getURL: (p) => "chrome-extension://test/" + p.replace(/^\/+/, ""),
-        onMessage: noop, onInstalled: noop, onStartup: noop,
-      },
-      declarativeNetRequest: {
-        getDynamicRules: async () => [],
-        updateDynamicRules: async () => {},
-        MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES: 30000,
-        MAX_NUMBER_OF_REGEX_RULES: 1000,
-      },
-    },
-    importScripts: (file) => vm.runInContext(read(file), bgCtx, { filename: file }),
-    console, URL,
-  });
-  vm.runInContext(read("background.js") + "\nglobalThis.__bg = { buildCatalog };", bgCtx, { filename: "background.js" });
-  const t0 = performance.now();
-  const catalog = bgCtx.__bg.buildCatalog(folders);
-  const buildMs = +(performance.now() - t0).toFixed(2);
-  const payloadBytes = Buffer.byteLength(JSON.stringify(catalog));
-
-  const handlers = new Map();
-  const context = vm.createContext({
-    console,
-    location: { origin: "https://dugrqaqinbtcq.cloudfront.net" },
-    document: { readyState: "complete" },
-    queueMicrotask,
-    setInterval() { return 1; },
-    clearInterval() {},
-    postMessage() {},
-    addEventListener(name, cb) {
-      if (!handlers.has(name)) handlers.set(name, []);
-      handlers.get(name).push(cb);
-    },
-  });
-  vm.runInContext("window=globalThis", context);
-  const manifest = parse("manifest.json");
-  for (const file of manifest.content_scripts.filter((s) => s.world === "MAIN").flatMap((s) => s.js)) {
-    vm.runInContext(read(file), context, { filename: file });
-  }
-  const ns = context.__FKG_L10N__;
-  const windowRef = vm.runInContext("window", context);
-  const t1 = performance.now();
-  for (const handler of handlers.get("message") ?? []) {
-    handler({
-      source: windowRef,
-      origin: context.location.origin,
-      data: { channel: "fkg-localization-v1", type: "catalog", ...catalog },
-    });
-  }
-  const indexMs = +(performance.now() - t1).toFixed(2);
-  ns.state.fontReady = true;
-  ns.state.entityReady = true;
-  return { ns, catalog, metrics: { buildMs, indexMs, payloadBytes } };
-}
+const loadFolders = () => loadLocaleFolders({ includeLegacyBins: true });
+const bootRuntime = (folders) => bootOfflineRuntime(folders, { ready: true });
 
 function snapshot(ns, folders, metrics) {
   const cat = ns.state.catalog;

@@ -1,96 +1,17 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import vm from "node:vm";
+import { bootOfflineRuntime, loadLocaleFolders, parseRepoJson as parse } from "./lib/locale-loader.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
 
-const root = new URL("../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8").replace(/^\uFEFF/u, "");
-const parse = (name) => JSON.parse(read(name));
-const catalogRoot = "locales/zh-CN/";
-
 // Game's original ConstAbility.COLOR_PATTERN from index.js
 const GAME_COLOR_PATTERN = /敵数|自身|([斬打突魔](?:属性)*)|([x0-9次.]+ターン)|([0-9.]+～[0-9.]+)|([0-9敵全x.\n]+[倍人体回個%])/gu;
 
-function loadFolders() {
-  const folders = Object.fromEntries([
-    ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
-    ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
-  ].map(([key, dir]) => [
-    key,
-    {
-      json: Object.fromEntries(
-        readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
-          .map((n) => [n, parse(catalogRoot + dir + "/" + n)])
-      ),
-    },
-  ]));
-  for (const dir of ["character story", "main and event story"]) {
-    const dirUrl = new URL(catalogRoot + dir + "/", root);
-    folders[dir] = existsSync(dirUrl)
-      ? readdirSync(dirUrl).filter((n) => n.endsWith(".bin")).sort()
-      : [];
-  }
-  return folders;
-}
-
-function bootRuntime(folders) {
-  const noop = { addListener() {} };
-  const bgCtx = vm.createContext({
-    chrome: {
-      runtime: {
-        getURL: (p) => "chrome-extension://test/" + p.replace(/^\/+/, ""),
-        onMessage: noop, onInstalled: noop, onStartup: noop,
-      },
-      declarativeNetRequest: {
-        getDynamicRules: async () => [],
-        updateDynamicRules: async () => {},
-        MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES: 30000,
-        MAX_NUMBER_OF_REGEX_RULES: 1000,
-      },
-    },
-    importScripts: (file) => vm.runInContext(read(file), bgCtx, { filename: file }),
-    console, URL,
-  });
-  vm.runInContext(read("background.js") + "\nglobalThis.__bg = { buildCatalog };", bgCtx, { filename: "background.js" });
-  const catalog = bgCtx.__bg.buildCatalog(folders);
-
-  const handlers = new Map();
-  const context = vm.createContext({
-    console,
-    location: { origin: "https://dugrqaqinbtcq.cloudfront.net" },
-    document: { readyState: "complete" },
-    queueMicrotask,
-    setInterval() { return 1; },
-    clearInterval() {},
-    postMessage() {},
-    addEventListener(name, cb) {
-      if (!handlers.has(name)) handlers.set(name, []);
-      handlers.get(name).push(cb);
-    },
-  });
-  vm.runInContext("window=globalThis", context);
-  const manifest = parse("manifest.json");
-  for (const file of manifest.content_scripts.filter((s) => s.world === "MAIN").flatMap((s) => s.js)) {
-    vm.runInContext(read(file), context, { filename: file });
-  }
-  const ns = context.__FKG_L10N__;
-  const windowRef = vm.runInContext("window", context);
-  for (const handler of handlers.get("message") ?? []) {
-    handler({
-      source: windowRef,
-      origin: context.location.origin,
-      data: { channel: "fkg-localization-v1", type: "catalog", ...catalog },
-    });
-  }
-  ns.state.fontReady = true;
-  ns.state.entityReady = true;
-  return { ns, catalog };
-}
+const loadFolders = () => loadLocaleFolders({ includeLegacyBins: true });
+const bootRuntime = (folders) => bootOfflineRuntime(folders, { ready: true });
 
 function simulateNativeTagged(ja, kwIdMap) {
   const styles = { default: { fill: "#FFFFED" }, other: { fill: "#00FF00" } };

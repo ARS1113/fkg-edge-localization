@@ -43,6 +43,7 @@ const requiredSharedLocales = [
 const requiredRepoTools = [
   "src/shared/locale-schema.js",
   "src/shared/story-schema.js",
+  "tools/lib/locale-loader.mjs",
   "tools/story-speakers.mjs",
   "tools/verify-story-speakers.mjs",
   "tools/verify-locale-schema.mjs",
