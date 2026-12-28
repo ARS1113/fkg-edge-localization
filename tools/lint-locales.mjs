@@ -3,7 +3,6 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lintStories } from "./lint-stories.mjs";
-import { storyMetaFiles } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
@@ -97,7 +96,7 @@ function pattern(row, field, file) {
   }
 }
 
-for (const retired of ["character story", "main and event story", "story-meta/story-paths.json", "story-meta/speakers",
+for (const retired of ["character story", "main and event story", "story-meta",
   "ui and others/character-menu.json", "ui and others/equipment-menu.json", "ui and others/additional-menus.json", "ui and others/general-menus.json"]) {
   if (existsSync(join(root, retired))) {
     errors.push("禁止保留已退役的旧剧情资源: " + retired);
@@ -105,9 +104,9 @@ for (const retired of ["character story", "main and event story", "story-meta/st
 }
 
 const itemMaterialRecords = [];
-for (const directory of ["ui and others","stages","items","equipment","garden","archive","story-meta","flower-memory","skills","characters","voice-subtitles"]) {
+for (const directory of ["ui and others","stages","items","equipment","garden","archive","flower-memory","skills","characters","voice-subtitles"]) {
   const folder = join(root,directory);
-  const jsonFiles = directory === "story-meta" ? storyMetaFiles(folder) : readdirSync(folder).filter(name => name.endsWith(".json")).sort();
+  const jsonFiles = readdirSync(folder).filter(name => name.endsWith(".json")).sort();
   for (const file of jsonFiles) {
     const relative = directory + "/" + file;
     const bytes = readFileSync(join(root,relative),"utf8").replace(/^\uFEFF/u,"");

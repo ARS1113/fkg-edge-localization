@@ -30,7 +30,6 @@ function loadFolders() {
     equipment: readDirJson("equipment"),
     garden: readDirJson("garden"),
     archive: readDirJson("archive"),
-    "story-meta": readDirJson("story-meta"),
     "flower-memory": readDirJson("flower-memory"),
     skills: readDirJson("skills"),
     characters: readDirJson("characters"),

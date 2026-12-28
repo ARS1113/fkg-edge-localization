@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import vm from "node:vm";
-import { storyMetaFiles } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
@@ -19,16 +18,14 @@ const GAME_COLOR_PATTERN = /敵数|自身|([斬打突魔](?:属性)*)|([x0-9次.
 function loadFolders() {
   const folders = Object.fromEntries([
     ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
     ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
   ].map(([key, dir]) => [
     key,
     {
       json: Object.fromEntries(
-        (key === "story-meta"
-          ? storyMetaFiles(new URL(catalogRoot + dir + "/", root))
-          : readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
-        ).map((n) => [n, parse(catalogRoot + dir + "/" + n)])
+        readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
+          .map((n) => [n, parse(catalogRoot + dir + "/" + n)])
       ),
     },
   ]));

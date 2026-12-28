@@ -2,7 +2,7 @@ importScripts("src/shared/locale-schema.js");
 importScripts("src/shared/story-schema.js");
 const readerPage = "catalog-reader.html";
 const coreUiFiles = ["layout.json", "interface.json", "menus.json"];
-const dataFolders = ["stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory"];
+const dataFolders = ["stages", "items", "equipment", "garden", "archive", "flower-memory"];
 
 function entriesOf(value) {
   return Object.entries(value ?? {}).filter(([, text]) => typeof text === "string" && text.trim());
@@ -137,11 +137,8 @@ function buildCatalog(folders) {
   const stories = files["stage-story-titles.json"];
   // Only title sources and explicitly shared names may fill album templates.
   ui.storyTitleKeys = Object.entries(folders.stages?.json ?? {})
-    .filter(([name]) => /^stage-(?:album-|main-|event-and-limited\.|substory\.|whale\.)/u.test(name))
+    .filter(([name]) => /^stage-(?:album|main|event-and-limited|substory|whale)\./u.test(name))
     .flatMap(([, file]) => Object.keys(file.entries ?? {}));
-  for (const file of Object.values(folders["story-meta"]?.json ?? {})) {
-    ui.storyTitleKeys.push(...Object.keys(file.entries ?? {}));
-  }
   if (Array.isArray(stories?.storyTitleBases)) {
     ui.storyTitleKeys.push(...stories.storyTitleBases.filter(key => typeof key === "string" && key.trim()));
   }

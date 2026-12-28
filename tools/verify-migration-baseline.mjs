@@ -5,7 +5,6 @@ import { createRequire } from "node:module";
 import { performance } from "node:perf_hooks";
 import vm from "node:vm";
 import { pathToFileURL } from "node:url";
-import { storyMetaFiles } from "./story-speakers.mjs";
 
 const require = createRequire(import.meta.url);
 const localeSchema = require("../src/shared/locale-schema.js");
@@ -18,16 +17,14 @@ const catalogRoot = "locales/zh-CN/";
 function loadFolders() {
   const folders = Object.fromEntries([
     ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
     ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
   ].map(([key, dir]) => [
     key,
     {
       json: Object.fromEntries(
-        (key === "story-meta"
-          ? storyMetaFiles(new URL(catalogRoot + dir + "/", root))
-          : readdirSync(new URL(catalogRoot + dir + "/", root)).filter(name => name.endsWith(".json")).sort()
-        ).map(name => [name, parse(catalogRoot + dir + "/" + name)])
+        readdirSync(new URL(catalogRoot + dir + "/", root)).filter(name => name.endsWith(".json")).sort()
+          .map(name => [name, parse(catalogRoot + dir + "/" + name)])
       ),
     },
   ]));

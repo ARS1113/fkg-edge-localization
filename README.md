@@ -134,14 +134,13 @@
 
 | 目录 | 文件格式 |
 | --- | --- |
-| `ui and others/` | 基础界面、布局、模板、通用排序筛选菜单、各类弹窗与常驻玩法界面。新 JSON 用 `entries` 收录界面译文，用 `patterns` 收录动态文字。修改现有排序、筛选等专用字段时，编辑对应的菜单文件。 |
-| `stages/` | 主线、五国防卫、常驻、支线、鲸鱼艇、终局、回顾、活动限定关卡、敌人、地图与关卡提示（`stage-*.json`、`world-map.json`）。 |
-| `items/` | 通用／活动道具、素材库（`material-storage.json`）、素材简介（`book-materials.json`）、兑换券／封印石（`item-exchanges.json`）、礼包与皮肤券（`skin-and-packs.json`）、背景道具（`workroom-items.json`）与角色礼物（`character-gifts.json`）。 |
-| `equipment/` | 通用、EX、活动装备与附魔（`equipment-ordinary-ex.json`、`equipment-event-*.json`、`equipment-enchant.json`）。 |
+| `ui and others/` | 基础界面、布局、模板、统一排序筛选菜单（`menus.json`）、策略配置（`locale-policies.json`）、各类弹窗与常驻玩法界面。新 JSON 用 `entries` 收录界面译文，用 `patterns` 收录动态文字。修改排序、筛选等专用字段时，编辑 `menus.json`。 |
+| `stages/` | 主线（`stage-main.json`）、五国防卫、常驻、支线、鲸鱼艇、终局、回顾（`stage-album.json`）、活动限定关卡、敌人、地图与关卡提示（`stage-*.json`、`world-map.json`）。 |
+| `items/` | 通用／活动道具、素材库与素材简介（`materials.json`）、兑换券／封印石（`item-exchanges.json`）、礼包与皮肤券（`skin-and-packs.json`）、背景道具（`workroom-items.json`）与角色礼物（`character-gifts.json`）。 |
+| `equipment/` | 通用／EX／活动装备与四件套系列（`equipment-items.json`）及附魔（`equipment-enchant.json`）。 |
 | `garden/` | 庭园装扮／家具／背景（`garden-items.json`）与害虫图鉴（`garden-archive.json`）。 |
 | `archive/` | 执务室标题、梗概、用语集、调查报告与季节寄语卡（`archive-*.json`）。 |
 | `flower-memory/` | 花之记忆卡片名与档案（`flower-memory-cards.json`）及各解放阶段能力（`flower-memory-abilities.json`）；花之记忆界面与券类位于 `ui and others/flower-memory-ui.json`。 |
-| `story-meta/` | 剧情相关界面与活动标题译文（如 `collab-event-2026.json`、`story-frost-little-thorn.json`、`story-spirit-grimoire.json`）。 |
 | `stories/` | 双语剧情 JSON（`schemaVersion: 2`）与轻量启动索引 `story-index.json`：按角色存放在 `stories/character/<slug>.json`，主线/活动/支线/联动存放在 `stories/main-and-event/<slug>.json`。 |
 | `skills/` | 通用战斗技能描述、战斗状态与能力关键词。沿用 `entries` 和 `patterns` 格式，以 `battle-skill-templates.json` 为例。 |
 | `characters/` | 每名基础角色一个 v2 JSON（`schemaVersion: 2` + `samePersonId` + `variants[]`），按版本/皮肤数组收纳角色名、图鉴、角色任务、技能与专属装备。以 `juzudama.json` 为例。 |

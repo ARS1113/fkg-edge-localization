@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import vm from "node:vm";
-import { storyMetaFiles } from "./story-speakers.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8").replace(/^\uFEFF/u, "");
@@ -12,16 +11,14 @@ const catalogRoot = "locales/zh-CN/";
 function loadFolders() {
   const folders = Object.fromEntries([
     ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
     ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
   ].map(([key, dir]) => [
     key,
     {
       json: Object.fromEntries(
-        (key === "story-meta"
-          ? storyMetaFiles(new URL(catalogRoot + dir + "/", root))
-          : readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
-        ).map((n) => [n, parse(catalogRoot + dir + "/" + n)])
+        readdirSync(new URL(catalogRoot + dir + "/", root)).filter((n) => n.endsWith(".json")).sort()
+          .map((n) => [n, parse(catalogRoot + dir + "/" + n)])
       ),
     },
   ]));

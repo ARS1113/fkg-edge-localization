@@ -12,7 +12,7 @@ const parse = name => JSON.parse(read(name));
 const catalogRoot = "locales/zh-CN/";
 const folders = Object.fromEntries([
   ["ui","ui and others"],["stages","stages"],["items","items"],["equipment","equipment"],
-  ["garden","garden"],["archive","archive"],["story-meta","story-meta"],["flower-memory","flower-memory"],
+  ["garden","garden"],["archive","archive"],["flower-memory","flower-memory"],
   ["skills","skills"],["characters","characters"],["voice-subtitles","voice-subtitles"],
 ].map(([key,dir]) => [
   key,{json:Object.fromEntries(
@@ -4561,7 +4561,7 @@ assert.equal(place.text,mapSource);
 assert.equal(ns.getMeta(place).rendered.output,"断崖水都莲花航路");
 const unknownPlace = new MapLayer().addCenterAlignedText("未知の緯度");
 assert.equal(ns.getMeta(unknownPlace).scope,undefined);
-const spoiler = Object.keys(folders.ui.json["stage-confirmations.json"].htmlEntries)[0];
+const spoiler = Object.keys(folders.ui.json["interface.json"].htmlEntries)[0];
 const translatedSpoiler = ns.api.translateRichSource(spoiler);
 assert.match(translatedSpoiler,/千年前的威胁篇/u);
 assert.equal(ns.api.sameTags(spoiler,translatedSpoiler),true);

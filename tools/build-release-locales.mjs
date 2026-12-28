@@ -22,7 +22,6 @@ const COPY_JSON_FOLDERS = [
   "equipment",
   "garden",
   "archive",
-  "story-meta",
   "flower-memory",
   "skills",
 ];

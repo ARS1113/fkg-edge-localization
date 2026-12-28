@@ -843,7 +843,7 @@ assert.deepEqual(patchB.fp, fpB.short);
     const locRoot = join(tmpRepo, "locales/zh-CN");
     for (const dir of [
       "ui and others", "stages", "items", "equipment", "garden", "archive",
-      "story-meta", "flower-memory", "skills", "characters", "voice-subtitles",
+      "flower-memory", "skills", "characters", "voice-subtitles",
       "stories/character", "stories/main-and-event",
     ]) {
       mkdirSync(join(locRoot, dir), { recursive: true });

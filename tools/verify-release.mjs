@@ -35,7 +35,7 @@ const requiredSharedLocales = [
   "locales/zh-CN/skills/ability-shared.json",
   "locales/zh-CN/skills/ability-keywords.json",
   "locales/zh-CN/skills/battle-skill-templates.json",
-  "locales/zh-CN/equipment/equipment-ordinary-ex.json",
+  "locales/zh-CN/equipment/equipment-items.json",
   "locales/zh-CN/items/item-exchanges.json",
   "locales/zh-CN/stages/stage-whale.json",
 ];
@@ -103,8 +103,7 @@ for (const retiredRel of [
   "story-paths.js",
   "locales/zh-CN/character story",
   "locales/zh-CN/main and event story",
-  "locales/zh-CN/story-meta/story-paths.json",
-  "locales/zh-CN/story-meta/speakers",
+  "locales/zh-CN/story-meta",
 ]) {
   if (existsSync(join(repoRoot, retiredRel))) {
     errors.push("发现已退役的旧剧情文件或目录: " + retiredRel);
@@ -142,7 +141,7 @@ try {
   };
   const folders = Object.fromEntries([
     ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
     ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
   ].map(([key, dir]) => [
     key,
@@ -242,7 +241,7 @@ try {
   const bundledLocaleRoot = join(bundleOutDir, "zh-CN");
   const bundledFolders = Object.fromEntries([
     ["ui", "ui and others"], ["stages", "stages"], ["items", "items"], ["equipment", "equipment"],
-    ["garden", "garden"], ["archive", "archive"], ["story-meta", "story-meta"], ["flower-memory", "flower-memory"],
+    ["garden", "garden"], ["archive", "archive"], ["flower-memory", "flower-memory"],
     ["skills", "skills"], ["characters", "characters"], ["voice-subtitles", "voice-subtitles"],
   ].map(([key, dir]) => [
     key,

@@ -1,5 +1,5 @@
 const localeRoot = "locales/zh-CN";
-const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory", "skills", "characters", "voice-subtitles", "stories"];
+const folders = ["ui", "stages", "items", "equipment", "garden", "archive", "flower-memory", "skills", "characters", "voice-subtitles", "stories"];
 const maxReadConcurrency = 16;
 
 let activeReads = 0;
