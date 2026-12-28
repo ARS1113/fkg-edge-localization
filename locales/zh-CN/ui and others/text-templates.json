@@ -184,7 +184,28 @@
     "NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT": "荠菜扭蛋连续抽出{0}，\n特此送上「{1}」！\n使用{2}继续前进吧！",
     "BREED_GARDEN_ITEM_TEXT": "预计于{0}维护结束后发放。",
     "BOX_GACHA_REWARD_CAUTION_TEXT": "※关闭内容预览后，将设定为奖池{0}",
-    "TURN_ITEM_NUM_TEXT": "{0}个"
+    "TURN_ITEM_NUM_TEXT": "{0}个",
+    "ITEMPACK_BREAKDOWN_MESSAGE": "（付费 {0}个+免费 {1}个）",
+    "ITEMPACK_BREAKDOWN_DAILY_MESSAGE": "（付费 {0}个+免费最多 {1}个）",
+    "IOS_CHARGE_MONEY_AMOUNT": "华灵石持有量　华灵石（免费）{0} → {1}　华灵石（付费）{2} → {3}",
+    "GIGANTIC_PEST_FIRST_HALF_REWARD_GET_TIME_MESSAGE": "※道具将于 {0} 发放，活动将于 {1} 生效。",
+    "GIGANTIC_PEST_REWARD_TEXT": "※道具奖励将于 {0} 维护结束后发至礼物箱。\n※活动自 {1} 维护结束起生效，至 {2} 维护开始前结束。",
+    "GIGANTIC_PEST_REWARD_PARAMETER_KILL_NUM": "讨伐数量 {0} 只",
+    "GIGANTIC_PEST_MIZWORM_REWARD_PARAMETER_POINT_NUM": "全体通关积分：{0} 点",
+    "GIGANTIC_PEST_RANKING_RANK": "第{0}名",
+    "INSECT_COLLECTION_ITEM_HELP_TEXT": "◆关于「{0}」\n  使用后出击无需消耗体力。\n  获得未持有害虫的概率为 100%，\n  并且必定出现大号或小号个体。\n  若该采集点已没有未持有的害虫，\n  将从该采集点可能出现的害虫中随机获得。\n\n坚固的捕虫网可在下列关卡或奖励中获得。\n  ・每 1 天限 1 次的挑战副本\n  ・害虫图鉴完成度奖励\n  ・每 1 天限 7 次的坚固捕虫网关卡（活动后半程追加）",
+    "EXCHANGE_FORMAT_RESTRICTION": "兑换限制:{0}",
+    "BOOK_UNLOCKED_COUNT_TEXT": "已解锁 {0}/{1}",
+    "STAGE_LOG_CANNON": "炮击格击中了{0}名敌人！",
+    "DUNGEON_LIMIT_MAINTENANCE": "截至{0}维护前",
+    "BOX_GACHA_REMAINING_NUM": "{0}次",
+    "EVENT_LOGIN_BONUS_TEXT_EX": "{0}团长！\n{1}",
+    "MISSION_FINISH_MESSAGE": "「{0}」已完成\n恭喜！\n请到礼物箱领取奖励。\n部分道具已直接发放。",
+    "MISSION_FINISH_MESSAGE_DAILY": "「{0}」已完成\n恭喜！\n今日的每日任务积分\n已直接发放。",
+    "CHARACTER_QUEST_FINISH_MESSAGE": "「{0}」\n通关奖励\n{1} × <font color='#ff0000'>{2}</font>\n请到礼物箱领取。",
+    "WHALE_DEFENCE_SKILL_RATE": "Lv1 {0}% / Lv2 {1}% / Lv3 {2}%",
+    "WHALE_SKILL_RATE": "发动率{0}%",
+    "WHALE_CRUISER_SIDE_STATUS": "{0}({1}%)"
   },
   "sourceTemplates": {
     "{0} -> <font color='#ff0000'>{1}</font>": "{0} → <font color='#ff0000'>{1}</font>",
@@ -194,7 +215,17 @@
     "やり直し：{0} {1}": "重做：{0} {1}",
     "取り消し：{0} {1}": "撤销：{0} {1}",
     "操作：{0} {1}": "操作：{0} {1}",
-    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": "パディポン连续抽出{0}，\n特此送上「{1}」！\n使用{2}继续前进吧！"
+    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": "パディポン连续抽出{0}，\n特此送上「{1}」！\n使用{2}继续前进吧！",
+    "【{0}回】探索を行い、以下の報酬を獲得しました。": "已进行【{0}次】探索，获得以下奖励。",
+    "{0}を{1}個消費してレイドポイントを全回復しますか": "要消耗{0} {1} 个，恢复全部突袭点数吗？",
+    "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>": "<FONT SIZE=\"18\" COLOR=\"#{0}\" >装备{1}</FONT><FONT COLOR=\"#ffffff\">可让\n攻略更加顺利。</FONT>",
+    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">付费华灵石 {0} → {1}<br>免费华灵石 {2} → {3}</P></TEXTFORMAT>",
+    "あと{0}回引ける！": "还可抽取{0}次！",
+    "1位～{0}位": "第1名～第{0}名",
+    "獲得EXP:{0}\n同属性のキャラで強化合成するとより多くのEXPを獲得できる": "获得EXP:{0}\n以同属性角色进行强化合成，可获得更多EXP",
+    "※華霊石({0})から優先して消費されます": "※将优先消耗华灵石（{0}）",
+    "ゴールドを{0}消費して\nゴールドガチャを{1}回引きますか？\n\nゴールド所持数 {2} -> {3}": "要消耗 {0} 金币\n抽取 {1} 次金币扭蛋吗？\n\n金币持有量 {2} → {3}",
+    "テキストの設置数上限の{0}に達しました": "文本放置数量已达到上限（{0}）"
   },
   "placeholderEntries": {
     "テキストを入力": "输入文本",
@@ -357,6 +388,32 @@
     },
     "GIGANTIC_PEST_LOG_NUM_LINE_1": {
       "が": ""
+    },
+    "GIGANTIC_PEST_LOG_NUM_LINE_2": {
+      "template": "<FONT SIZE=\"12\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\">击败了 <FONT SIZE=\"12\" LETTERSPACING=\"0\" KERNING=\"0\" COLOR=\"#FFFF00\">{0}</FONT> 只！</P></TEXTFORMAT>"
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON": {
+      "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br><br></FONT></P></TEXTFORMAT>",
+      "remainingArgs": [1, 2]
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5": {
+      "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br><br></FONT></P></TEXTFORMAT>",
+      "remainingArgs": [1, 2]
+    },
+    "NUMBER_CHANGE_STAGE_OPEN_DIALOG": {
+      "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br>※<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >批量消耗「{0}」时，关卡内的<br>道具获得量也会按消耗倍率等比例增加 </FONT></P></TEXTFORMAT>",
+      "remainingArgs": [1, 2]
+    },
+    "WORLD_SCHEDULE_DUNGEON_SELECT": {
+      "消費して制限ステージを開放しますか？": "以开放限时关卡吗？",
+      "開放すると": "开放后可在",
+      "分間限定でプレイすることが出来ます": "分钟内限时游玩",
+      "残り制限回数": "剩余限制次数",
+      "制限回数は毎朝4時にリセットされます": "限制次数每日凌晨4点重置"
+    },
+    "WORLD_SCHEDULE_DUNGEON_RESULT": {
+      "消費して": "，",
+      "を開放しました": "已开放"
     }
   },
   "contextualTemplates": [
@@ -429,7 +486,42 @@
     "GIGANTIC_PEST_LOG_JOIN_LINE_1": ["literal"],
     "GIGANTIC_PEST_LOG_NUM_LINE_1": ["literal"],
     "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": ["literal"],
-    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": ["literal"]
+    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": ["literal"],
+    "ITEMPACK_BREAKDOWN_MESSAGE": ["count", "count"],
+    "ITEMPACK_BREAKDOWN_DAILY_MESSAGE": ["count", "count"],
+    "IOS_CHARGE_MONEY_AMOUNT": ["count", "count", "count", "count"],
+    "GIGANTIC_PEST_FIRST_HALF_REWARD_GET_TIME_MESSAGE": ["fixed", "fixed"],
+    "GIGANTIC_PEST_REWARD_TEXT": ["fixed", "fixed", "fixed"],
+    "GIGANTIC_PEST_REWARD_PARAMETER_KILL_NUM": ["count"],
+    "GIGANTIC_PEST_MIZWORM_REWARD_PARAMETER_POINT_NUM": ["count"],
+    "GIGANTIC_PEST_RANKING_RANK": ["count"],
+    "INSECT_COLLECTION_ITEM_HELP_TEXT": ["name:item"],
+    "EXCHANGE_FORMAT_RESTRICTION": ["fixed"],
+    "BOOK_UNLOCKED_COUNT_TEXT": ["count", "count"],
+    "STAGE_LOG_CANNON": ["count"],
+    "DUNGEON_LIMIT_MAINTENANCE": ["fixed"],
+    "BOX_GACHA_REMAINING_NUM": ["count"],
+    "EVENT_LOGIN_BONUS_TEXT_EX": ["literal", "literal"],
+    "MISSION_FINISH_MESSAGE": ["name:mission"],
+    "MISSION_FINISH_MESSAGE_DAILY": ["name:mission"],
+    "CHARACTER_QUEST_FINISH_MESSAGE": ["name:quest", "name:item", "count"],
+    "WHALE_DEFENCE_SKILL_RATE": ["count", "count", "count"],
+    "WHALE_SKILL_RATE": ["count"],
+    "WHALE_CRUISER_SIDE_STATUS": ["count", "count"],
+    "【{0}回】探索を行い、以下の報酬を獲得しました。": ["count"],
+    "{0}を{1}個消費してレイドポイントを全回復しますか": ["name:item", "count"],
+    "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>": ["literal", "fixed"],
+    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": ["count", "count", "count", "count"],
+    "あと{0}回引ける！": ["count"],
+    "1位～{0}位": ["count"],
+    "獲得EXP:{0}\n同属性のキャラで強化合成するとより多くのEXPを獲得できる": ["count"],
+    "※華霊石({0})から優先して消費されます": ["fixed"],
+    "ゴールドを{0}消費して\nゴールドガチャを{1}回引きますか？\n\nゴールド所持数 {2} -> {3}": ["count", "count", "count", "count"],
+    "テキストの設置数上限の{0}に達しました": ["count"],
+    "GIGANTIC_PEST_LOG_NUM_LINE_2": ["count"],
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON": ["name:item", "count", "count", "name:stage"],
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5": ["name:item", "count", "count", "name:stage"],
+    "NUMBER_CHANGE_STAGE_OPEN_DIALOG": ["name:item", "count", "count", "name:stage"]
   },
   "templateArgEntries": {
     "斬": "斩",
@@ -469,7 +561,15 @@
     "テーマセット": "主题套装",
     "ゴールド": "金币",
     "ガチャ種": "扭蛋种子",
-    "庭園メダル": "庭园勋章"
+    "庭園メダル": "庭园勋章",
+    "有償": "付费",
+    "無償": "免费",
+    "雪原の力": "雪原之力",
+    "常夏の力": "常夏之力",
+    "知徳の力": "知德之力",
+    "風谷の力": "风谷之力",
+    "深い森の力": "深森之力",
+    "湖畔の力": "湖畔之力"
   },
   "itemDialogTemplates": {
     "STORAGE_CHARA_MATERIAL_DIALOG_SELL_NUMBERCHANGE": "<FONT SIZE=\"20\"> <br /></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">确定出售{0}<font color='#ff0000'> {1} </font>个吗？<br><br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font><br>出售金币　 {5}</P></TEXTFORMAT>",

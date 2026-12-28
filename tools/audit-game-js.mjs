@@ -50,13 +50,17 @@ const color = new RegExp(escape(table) + "\\['CHARACTER_QUEST_CONFIRM_ALL_CLEAR'
   "(" + stringPattern + ")\\+" + escape(table) + "\\['HTMLCOLOR'\\]\\((" + stringPattern + "),(" + stringPattern + ")\\);").exec(js);
 if (color) literals.set("CHARACTER_QUEST_CONFIRM_ALL_CLEAR", decode(color[1]) +
   "<font color='" + decode(color[3]) + "'>" + decode(color[2]) + "</font>");
+const cqFinish = new RegExp(escape(table) + "\\['CHARACTER_QUEST_FINISH_MESSAGE'\\]=" +
+  "(" + stringPattern + ")\\+" + escape(table) + "\\['HTMLCOLOR'\\]\\((" + stringPattern + "),(" + stringPattern + ")\\)\\+(" + stringPattern + ");").exec(js);
+if (cqFinish) literals.set("CHARACTER_QUEST_FINISH_MESSAGE", decode(cqFinish[1]) +
+  "<font color='" + decode(cqFinish[3]) + "'>" + decode(cqFinish[2]) + "</font>" + decode(cqFinish[4]));
 const amount = /\['MAX_USE_ITEM_AMOUNT_TO_OPEN_SUMMON_DUNGEON'\]\s*=\s*(0x[\da-f]+|\d+)\b/iu.exec(js);
 const summon = new RegExp(escape(table) + "\\['NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_CAUTION_MESSAGE'\\]=" +
   "(" + stringPattern + ")\\+[^;]*?\\['MAX_USE_ITEM_AMOUNT_TO_OPEN_SUMMON_DUNGEON'\\]\\+(" + stringPattern + ");").exec(js);
 if (amount && summon) literals.set("NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_CAUTION_MESSAGE",
   decode(summon[1]) + Number(amount[1]) + decode(summon[2]));
 const KNOWN_ARG_TYPES = new Set([
-  "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission",
+  "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission", "name:quest", "name:stage",
   "literal",
   "fixed", "fixed:country", "fixed:duration", "fixed:deadline",
   "count",

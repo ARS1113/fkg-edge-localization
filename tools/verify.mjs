@@ -1513,6 +1513,13 @@ const templateFixture = {
   GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG: "{0}を使用して、永遠の誓い(祝福)を行いますか？\n{1}　所持数　{2}->　{3}",
   GIFT_LIMIT_OVER_DIALOG_MESSAGE: "{0}が解放されました",
   GIFT_MAX_BONUS_GET_MESSAGE: "ご褒美で華霊石を{0}個獲得！\n同一キャラ1人につき1回まで獲得できます",
+  EVENT_LOGIN_BONUS_TEXT_EX: "{0}団長様！\n{1}",
+  CHARACTER_QUEST_FINISH_MESSAGE: "『{0}』\nのクリア報酬として\n{1}を<font color='#ff0000'>{2}</font>個獲得しました\nプレゼントボックスよりお受け取りください",
+  WHALE_DEFENCE_SKILL_RATE: "Lv1発動率{0}%, Lv2発動率{1}%, Lv3発動率{2}%",
+  BOOK_UNLOCKED_COUNT_TEXT: "解放数 {0}/{1}",
+  STAGE_LOG_CANNON: "キャノンパネルで敵{0}体を砲撃！",
+  GIGANTIC_PEST_LOG_NUM_LINE_2: (num) => "<FONT SIZE=\"12\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><FONT SIZE=\"12\" LETTERSPACING=\"0\" KERNING=\"0\" COLOR=\"#FFFF00\">" + num + "匹</FONT>討伐!</P></TEXTFORMAT>",
+  NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5: (item, owned, cost, stage) => "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">「" + item + "」を「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + cost + "</FONT>」消費して<br>" + stage + "を召喚しますか？<br><br><br><br>「" + item + "」所持数 " + owned + " -> <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + (owned - cost) + "</FONT><br><br></FONT></P></TEXTFORMAT>",
 };
 
 const StringUtil = {
@@ -1963,6 +1970,22 @@ assert.equal(ns.api.transform("WINボーナス！"), "获胜奖励！");
 assert.equal(context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT(
   "華霊石を 15 獲得しました<br/>未知の道具を 1,200 獲得しました<br/>", "未知の形式<br/>"),
   "<font>获得「华灵石」 × 15<br/>获得「未知の道具」 × 1,200<br/></font><font>未知の形式<br/></font><br>请前往礼物箱查看。");
+
+// 2A: Newly wired static, inline source, and dynamic templates (with literal commander name & remainingArgs:[1,2]).
+assert.equal(StringUtil.substitute(templateFixture.EVENT_LOGIN_BONUS_TEXT_EX, "クコ", "本日ログイン特典"), "クコ团长！\n本日ログイン特典");
+assert.equal(StringUtil.substitute(templateFixture.CHARACTER_QUEST_FINISH_MESSAGE, "セルリアの二つの夢", "華霊石", "2"),
+  "「新娘花的两个梦想」\n通关奖励\n华灵石 × <font color='#ff0000'>2</font>\n请到礼物箱领取。");
+assert.equal(StringUtil.substitute(templateFixture.WHALE_DEFENCE_SKILL_RATE, "50", "30", "20"), "Lv1 50% / Lv2 30% / Lv3 20%");
+assert.equal(StringUtil.substitute(templateFixture.BOOK_UNLOCKED_COUNT_TEXT, "120", "300"), "已解锁 120/300");
+assert.equal(StringUtil.substitute(templateFixture.STAGE_LOG_CANNON, "3"), "炮击格击中了3名敌人！");
+assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "5"), "已进行【5次】探索，获得以下奖励。");
+assert.equal(StringUtil.substitute("※華霊石({0})から優先して消費されます", "有償"), "※将优先消耗华灵石（付费）");
+assert.equal(StringUtil.substitute("<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>", "ff8800", "常夏の力"),
+  "<FONT SIZE=\"18\" COLOR=\"#ff8800\" >装备常夏之力</FONT><FONT COLOR=\"#ffffff\">可让\n攻略更加顺利。</FONT>");
+assert.equal(context.root.TEXT.GIGANTIC_PEST_LOG_NUM_LINE_2("12"),
+  "<FONT SIZE=\"12\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\">击败了 <FONT SIZE=\"12\" LETTERSPACING=\"0\" KERNING=\"0\" COLOR=\"#FFFF00\">12</FONT> 只！</P></TEXTFORMAT>");
+const summonDungeonHtml = context.root.TEXT.NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5("強化精霊召喚キー", 20, 5, "世界花の力のダンジョン");
+assert.ok(summonDungeonHtml.includes("消耗「强化精灵召唤钥匙」") && summonDungeonHtml.includes("召唤世界花之力副本吗？") && summonDungeonHtml.includes("持有量 20 → ") && summonDungeonHtml.includes(">15</FONT>"), summonDungeonHtml);
 
 
 for (const [original, expected] of [

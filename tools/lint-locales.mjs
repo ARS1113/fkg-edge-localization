@@ -360,7 +360,7 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         }
       }
       const validArgTypes = new Set([
-        "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission",
+        "name", "name:item", "name:boss", "name:cruiser", "name:garden", "name:gardenTerm", "name:mission", "name:quest", "name:stage",
         "literal", "fixed", "fixed:country", "fixed:duration", "fixed:deadline", "count", "price", "rich", "rich:sugorokuList",
       ]);
       for (const [source, target] of Object.entries(data.sourceTemplates ?? {})) {

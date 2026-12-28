@@ -594,6 +594,23 @@
           return translateTemplateArg(value, gardenTerm);
         case "name:mission":
           return ns.api.getMissionEntry?.(value) ?? value;
+        case "name:quest": {
+          const key = normalize(value);
+          if (!key) return value;
+          const character = ns.state.catalog.character;
+          const target = Object.hasOwn(character.entries, key) ? character.entries[key] :
+            character.normalizedEntries.get(ns.api.compact(key.normalize("NFKC")));
+          return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
+            ? value.replace(key, () => target) : value;
+        }
+        case "name:stage": {
+          const key = normalize(value);
+          if (!key) return value;
+          const target = Object.hasOwn(ui.entries, key) ? ui.entries[key] :
+            ui.normalizedEntries?.get(ns.api.compact(key.normalize("NFKC")));
+          return typeof target === "string" && numbers(key) === numbers(target) && sameTags(key, target)
+            ? value.replace(key, () => target) : value;
+        }
         case "rich": {
           const exact = ui.htmlEntries?.[value];
           if (typeof exact === "string" && numbers(value) === numbers(exact) && sameTags(value, exact)) return exact;
@@ -689,10 +706,14 @@
           const source = original.apply(this, args);
           if (typeof source !== "string") return source;
           const values = args.map((arg, index) => resolveTemplateArg(arg, argTypes?.[index]));
-          if (spec.template.includes("{4}") && values.length === 4 &&
-              args[1] !== "" && args[2] !== "" && args[1] != null && args[2] != null &&
-              Number.isFinite(Number(args[1])) && Number.isFinite(Number(args[2]))) {
-            values.push(String(Number(args[2]) - Number(args[1])));
+          if (spec.template.includes("{4}") && values.length === 4) {
+            const [fromIdx, subIdx] = Array.isArray(spec.remainingArgs) ? spec.remainingArgs : [2, 1];
+            const fromVal = args[fromIdx];
+            const subVal = args[subIdx];
+            if (fromVal !== "" && subVal !== "" && fromVal != null && subVal != null &&
+                Number.isFinite(Number(fromVal)) && Number.isFinite(Number(subVal))) {
+              values.push(String(Number(fromVal) - Number(subVal)));
+            }
           }
           const output = spec.template.replace(/\{(\d+)\}/gu, (slot, index) =>
             Number(index) < values.length ? values[index] : slot);
