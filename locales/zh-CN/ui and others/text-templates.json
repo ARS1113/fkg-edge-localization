@@ -124,7 +124,7 @@
     "USER_RESTORE_PAYMENT_ITEM_BUY": "购买付费华灵石{0}个的处理未正常结束，\n已补发您购买的付费华灵石{1}个。",
     "USER_RESTORE_PAYMENT_ITEM_FREE": "购买免费华灵石{0}个的处理未正常结束，\n已补发您购买的免费华灵石{1}个。",
     "USER_RESTORE_PAYMENT_ITEM_BUY_AND_FREE": "购买付费华灵石{0}个和免费华灵石{1}个的处理未正常结束，\n已补发您购买的付费华灵石{2}个和免费华灵石{3}个。",
-    "MIZWOLUM_PARTY_CONFIRM_NOTES": "・水蠕虫战斗使用世界花的加护发起挑战。\n・世界花的加护相当于水蠕虫战斗中的HP槽。\n・世界花的加护分配给每一位花骑士。\n　花骑士受到伤害时，槽值会减少。\n・通关时受到的伤害会继承至下一次挑战的关卡。\n・世界花的加护槽降至0时，队伍全灭。\n・挑战关卡时若遇到网络错误、设备电量耗尽或切换应用等中断，\n　将从中断时正在挑战的关卡重新开始。",
+    "MIZWOLUM_PARTY_CONFIRM_NOTES": "・米兹沃尔姆战斗使用世界花的加护发起挑战。\n・世界花的加护相当于米兹沃尔姆战斗中的HP槽。\n・世界花的加护分配给每一位花骑士。\n　花骑士受到伤害时，槽值会减少。\n・通关时受到的伤害会继承至下一次挑战的关卡。\n・世界花的加护槽降至0时，队伍全灭。\n・挑战关卡时若遇到网络错误、设备电量耗尽或切换应用等中断，\n　将从中断时正在挑战的关卡重新开始。",
     "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
     "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
     "KNIGHT_EVOLUTION_ANNOUNCE_SOZAI_SELECT": "<TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"LEFT\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">{0}<br>可在常设任务的「进化·开花副本」中获得！",
