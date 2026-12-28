@@ -246,6 +246,39 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         }
       }
     }
+    for (const [groupField, targetField, regScope, staticMap] of [
+      ["entryGroups", "entries", scope + "entries", data.entries],
+      ["conditionGroups", "leaderCard.conditions", "scope.leaderCard.conditions", data.leaderCard?.conditions],
+    ]) {
+      const groups = groupField === "conditionGroups" ? data.leaderCard?.conditionGroups : data[groupField];
+      if (groups === undefined) continue;
+      if (!Array.isArray(groups) || !groups.length) {
+        errors.push(groupField + " 格式无效 " + relative);
+        continue;
+      }
+      for (const group of groups) {
+        if (typeof group?.ja !== "string" || !group.ja.trim() || typeof group?.zh !== "string" || !group.zh.trim() ||
+            !Array.isArray(group.values) || !group.values.length) {
+          errors.push(groupField + " 分组格式无效 " + relative);
+          continue;
+        }
+        for (const raw of group.values) {
+          const params = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { n: raw };
+          const fill = (tpl) => tpl.replace(/\{([A-Za-z0-9_]+)\}/gu, (m, name) =>
+            Object.hasOwn(params, name) ? String(params[name]) : m);
+          const source = fill(group.ja);
+          const target = fill(group.zh);
+          if (/\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(source) || /\{[A-Za-z_][A-Za-z0-9_]*\}/u.test(target)) {
+            errors.push(groupField + " 存在未替换命名占位符 " + relative + " " + JSON.stringify(source));
+            continue;
+          }
+          if (Object.hasOwn(staticMap ?? {}, source)) {
+            errors.push(relative + " " + groupField + " 与 " + targetField + " 重复定义 " + JSON.stringify(source));
+          }
+          register(regScope, source, target, relative);
+        }
+      }
+    }
     for (const [source,target] of data.richEntries ?? []) register(scope + "richEntries",source,target,relative);
     for (const row of data.keywordDescriptions ?? []) {
       if (!Array.isArray(row) || row.length !== 4 || typeof row[0] !== "string" || !row[0].trim() ||

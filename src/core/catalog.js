@@ -189,6 +189,13 @@
           ui.scopedEntries[scope] ??= Object.create(null);
           expandParameterizedEntries(groups, ui.scopedEntries[scope]);
         }
+        if (Array.isArray(ui.entryGroups) && ui.entryGroups.length) {
+          expandParameterizedEntries(ui.entryGroups, ui.entries);
+        }
+        if (Array.isArray(ui.leaderCard?.conditionGroups) && ui.leaderCard.conditionGroups.length) {
+          ui.leaderCard.conditions ??= Object.create(null);
+          expandParameterizedEntries(ui.leaderCard.conditionGroups, ui.leaderCard.conditions);
+        }
         const keywordDerivedCharEntries = Object.create(null);
         const keywordDerivedRich = [];
         for (const row of Array.isArray(ui.keywordDescriptions) ? ui.keywordDescriptions : []) {

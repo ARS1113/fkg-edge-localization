@@ -5904,6 +5904,14 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(ns.api.getItemTranslation("未収録シリーズの指輪"), undefined);
     assert.equal(ns.api.transform("未収録シリーズの指輪"), "未収録シリーズの指輪");
 
+    // 2C: Leader-card conditionGroups & unified archive entryGroups expansion.
+    assert.equal(firstCatalog.ui.leaderCard.conditions["ラブメーターランク500に達したキャラが選択対象"], "可选择爱之计量条等级达到 500 的角色");
+    assert.equal(firstCatalog.ui.leaderCard.conditions["カラクリ無限城 第200階層 難易度破級をクリア"], "通关机关无限城第 200 层的破级难度");
+    assert.equal(firstCatalog.ui.leaderCard.conditions["メインストーリー第1部49-5 の勲章三報酬獲得"], "领取主线剧情第 1 部 49-5 的三勋章奖励");
+    assert.equal(ns.api.transform("バレンタインカード16"), "情人节卡 16");
+    assert.equal(ns.api.transform("クリスマスカード14"), "圣诞卡 14");
+    assert.equal(ns.api.transform("謹賀新年 花騎士おみくじ劇場 2026"), "恭贺新禧·花骑士抽签剧场 2026");
+
     // Compound alternate skins with skinNames[variant] !== displayName parens keep explicit translations without clobbering.
     assert.equal(ns.api.transform("エルダーフラワー(別バージョン)"), "接骨木花(其他版本)");
     assert.equal(ns.api.transform("エルダーフラワー(クリスマス・別バージョン)"), "接骨木花(圣诞节·其他版本)");

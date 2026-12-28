@@ -36,7 +36,7 @@ function buildCatalog(folders) {
   const files = Object.assign(Object.create(null), folders.ui?.json, ...dataFolders.map((name) => folders[name]?.json));
   const [layout, common, characterMenu, equipmentMenu, additionalMenus, generalMenus] = coreUiFiles.map((name) => files[name] ?? {});
   const extraUi = Object.fromEntries(Object.entries(files).filter(([name]) => !coreUiFiles.includes(name)));
-  const ui = { ...common, entries: Object.create(null), patterns: [], itemPatterns: [], richEntries: [], itemRichPatterns: [],
+  const ui = { ...common, entries: Object.create(null), entryGroups: [], patterns: [], itemPatterns: [], richEntries: [], itemRichPatterns: [],
     systemTemplates: Object.create(null), textTemplates: Object.create(null), placeholderEntries: Object.create(null),
     htmlEntries: Object.create(null), htmlPatterns: [], scopedEntries: Object.create(null), scopedEntryGroups: Object.create(null),
     keywordDescriptions: [], keywordCharacterEntries: Object.create(null),
@@ -63,6 +63,9 @@ function buildCatalog(folders) {
       if (!Array.isArray(groups) || !groups.length) continue;
       ui.scopedEntryGroups[scope] ??= [];
       ui.scopedEntryGroups[scope].push(...groups);
+    }
+    if (Array.isArray(file.entryGroups) && file.entryGroups.length) {
+      ui.entryGroups.push(...file.entryGroups);
     }
     if (Array.isArray(file.keywordDescriptions)) {
       ui.keywordDescriptions.push(...file.keywordDescriptions.filter((row) =>
