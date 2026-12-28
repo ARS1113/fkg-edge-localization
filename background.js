@@ -1,7 +1,7 @@
 importScripts("src/shared/locale-schema.js");
 importScripts("src/shared/story-schema.js");
 const readerPage = "catalog-reader.html";
-const coreUiFiles = ["layout.json", "interface.json", "character-menu.json", "equipment-menu.json", "additional-menus.json", "general-menus.json"];
+const coreUiFiles = ["layout.json", "interface.json", "menus.json"];
 const dataFolders = ["stages", "items", "equipment", "garden", "archive", "story-meta", "flower-memory"];
 
 function entriesOf(value) {
@@ -34,7 +34,11 @@ function valuesByName(files) {
 
 function buildCatalog(folders) {
   const files = Object.assign(Object.create(null), folders.ui?.json, ...dataFolders.map((name) => folders[name]?.json));
-  const [layout, common, characterMenu, equipmentMenu, additionalMenus, generalMenus] = coreUiFiles.map((name) => files[name] ?? {});
+  const [layout, common, menus] = coreUiFiles.map((name) => files[name] ?? {});
+  const characterMenu = menus.character ?? {};
+  const equipmentMenu = menus.equipment ?? {};
+  const additionalMenus = menus.additional ?? {};
+  const generalMenus = menus.general ?? {};
   const extraUi = Object.fromEntries(Object.entries(files).filter(([name]) => !coreUiFiles.includes(name)));
   const ui = { ...common, entries: Object.create(null), entryGroups: [], patterns: [], itemPatterns: [], richEntries: [], itemRichPatterns: [],
     systemTemplates: Object.create(null), textTemplates: Object.create(null), placeholderEntries: Object.create(null),

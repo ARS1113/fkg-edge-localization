@@ -36,7 +36,7 @@ for (const name of fs.readdirSync(root, {recursive:true}).filter(x => x.endsWith
     }
   } else {
     for (const key of Object.keys(obj.entries ?? {})) {
-      if (/\/(item-dialogs|layout|general-menus)\.json$/.test(file) && key.includes('{0}')) {
+      if (/\/(item-dialogs|layout|menus)\.json$/.test(file) && key.includes('{0}')) {
         add(file,'entries',key,'literalSlot');
       }
     }

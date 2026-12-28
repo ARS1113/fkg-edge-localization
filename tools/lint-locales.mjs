@@ -13,7 +13,6 @@ const bundleVoiceTopKeys = new Set(["schemaVersion", "bundle", "voices"]);
 const bundleCharTopKeys = new Set(["schemaVersion", "bundle", "characters"]);
 
 const root = fileURLToPath(new URL("../locales/zh-CN/", import.meta.url));
-const standaloneMenus = new Set(["character-menu.json", "equipment-menu.json", "additional-menus.json"]);
 const errors = [];
 const warnings = [];
 const exact = new Map();
@@ -28,6 +27,9 @@ const normalizeAbilityRow = row => (Array.isArray(row) && row.length === 3 && ro
 const placeholders = value => (value.match(/\{\d+\}/gu) ?? []).sort().join(",");
 let files = 0;
 let blocklist = [];
+let menuInterfaceExceptions = null;
+let menusData = null;
+let interfaceEntries = null;
 
 function duplicateJsonKeys(raw, file) {
   const tokens = raw.match(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]:,]|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|true|false|null/gi) ?? [];
@@ -95,7 +97,8 @@ function pattern(row, field, file) {
   }
 }
 
-for (const retired of ["character story", "main and event story", "story-meta/story-paths.json", "story-meta/speakers"]) {
+for (const retired of ["character story", "main and event story", "story-meta/story-paths.json", "story-meta/speakers",
+  "ui and others/character-menu.json", "ui and others/equipment-menu.json", "ui and others/additional-menus.json", "ui and others/general-menus.json"]) {
   if (existsSync(join(root, retired))) {
     errors.push("禁止保留已退役的旧剧情资源: " + retired);
   }
@@ -172,7 +175,29 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
       continue;
     }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
-    const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
+    if (data.menuInterfaceExceptions) menuInterfaceExceptions = data.menuInterfaceExceptions;
+    if (relative === "ui and others/interface.json") interfaceEntries = data.entries ?? {};
+    if (relative === "ui and others/menus.json") {
+      menusData = data;
+      const expectedSections = ["character", "equipment", "additional", "general"];
+      const actualSections = Object.keys(data);
+      for (const sec of expectedSections) {
+        if (!data[sec] || typeof data[sec] !== "object" || Array.isArray(data[sec])) {
+          errors.push("ui and others/menus.json 缺少有效分区 " + sec);
+        }
+      }
+      for (const sec of actualSections) {
+        if (!expectedSections.includes(sec)) errors.push("ui and others/menus.json 包含未知顶层分区 " + sec);
+      }
+      const general = data.general ?? {};
+      for (const [source, target] of Object.entries(general.entries ?? {})) register("entries", source, target, relative);
+      for (const [area, terms] of Object.entries(general.scopedEntries ?? {})) {
+        for (const [source, target] of Object.entries(terms ?? {})) register("scope." + area, source, target, relative);
+      }
+      for (const row of general.patterns ?? []) pattern(row, "patterns", relative);
+      continue;
+    }
+    const scope = directory === "characters" ? relative + "." : "";
     for (const field of ["entries","materialEntries","equipmentLevelBases","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries","loginBonusEntries","skinNames"]) {
       for (const [source,target] of Object.entries(data[field] ?? {})) register(scope + field,source,target,relative);
     }
@@ -831,6 +856,26 @@ for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)
   errors.push("未裁定的归一化冲突 " + JSON.stringify(alias));
 }
 for (const key of blocked) if ((aliases.get(key)?.size ?? 0) <= 1) warnings.push("已无歧义的归一化条目 " + JSON.stringify(key));
+
+if (menusData && interfaceEntries) {
+  const exc = menuInterfaceExceptions ?? {};
+  const walkMenu = (obj, sec, pathParts) => {
+    for (const [k, v] of Object.entries(obj ?? {})) {
+      if (k === "entries" || k === "patterns" || k === "scopedEntries" || k === "sortTypes" || k === "filterTypes" || k === "partyPreparationNotices") continue;
+      if (typeof v === "string") {
+        if (Object.hasOwn(interfaceEntries, k) && interfaceEntries[k] !== v) {
+          const allowed = exc[k];
+          if (!Array.isArray(allowed) || !allowed.includes(v)) {
+            errors.push(`ui and others/menus.json.${sec}.${pathParts.join(".")} 菜单译文与 interface.json 不一致 ${JSON.stringify(k)} (menu=${JSON.stringify(v)}, interface=${JSON.stringify(interfaceEntries[k])})，如属窄按钮特例请登记到 locale-policies.json menuInterfaceExceptions`);
+          }
+        }
+      } else if (v && typeof v === "object" && !Array.isArray(v)) {
+        walkMenu(v, sec, [...pathParts, k]);
+      }
+    }
+  };
+  for (const [sec, secObj] of Object.entries(menusData)) walkMenu(secObj, sec, []);
+}
 
 console.log(JSON.stringify({ files, storiesJson: storiesJsonSummary, blockedAliases:blocked.size, errors:errors.length, warnings:warnings.length }));
 if (process.argv.includes("--warnings")) warnings.forEach(message => console.warn(message));
