@@ -27,8 +27,11 @@
       const width = field?.texture?.orig?.width;
       const height = field?.texture?.orig?.height;
       const source = character?.getLeaderSkillDescriptionData?.()?.description1;
-      const localized = ns.state.catalog && typeof source === "string" &&
-        source.split("\n").some((line) => ns.state.catalog.richEntries.has(ns.api.abilityKey(line)));
+      const sourceKey = typeof source === "string" ? ns.api.abilityKey(source) : "";
+      const localized = ns.state.catalog && sourceKey &&
+        (ns.state.catalog.richEntries.has(sourceKey) ||
+          (ns.state.entityReady && ns.api.characterAbilityKeys.has(sourceKey) &&
+            source.split("\n").some((line) => ns.state.catalog.richEntries.has(ns.api.abilityKey(line)))));
       if (!localized || !(width > 46) || !(height > 20)) return original.call(this, character, ...args);
       const previous = ns.state.detailWrapWidth;
       // The game places each text row 30 pixels from the panel's left edge.

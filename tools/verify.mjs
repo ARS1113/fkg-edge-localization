@@ -6118,6 +6118,41 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(markedParty, "[【2人】][首领战时]攻击力提升:【25%】");
   assert.equal(ns.api.renderAbilityMarkedText(statJa, markedParty), markedParty);
   assert.equal(ns.api.translateRichText(multiRendered, stylesBoth, false), multiRendered);
+
+  // 3A: Line-by-line multiline fallback is strictly gated on entityReady + characterAbilityKeys ownership.
+  {
+    const uncollectedCombo = "[5人]攻撃力上昇:15%\n[5人]スキル発動率:1.2倍";
+    const uncollectedTagged = "[<other>5人</other>]攻撃力上昇:<other>15%</other>\n[<other>5人</other>]スキル発動率:<other>1.2倍</other>";
+    const comboKey = ns.api.abilityKey(uncollectedCombo);
+    assert.equal(ns.state.catalog.richEntries.has(comboKey), false);
+    const prevReady = ns.state.entityReady;
+    const prevFont = ns.state.fontReady;
+    const hadKey = ns.api.characterAbilityKeys.has(comboKey);
+    try {
+      ns.state.entityReady = true;
+      ns.state.fontReady = true;
+      ns.api.characterAbilityKeys.delete(comboKey);
+      // Uncollected character carrying shared lines must stay 100% verbatim Japanese.
+      assert.equal(ns.api.translateRichText(uncollectedCombo, undefined, true), uncollectedCombo);
+      assert.equal(ns.api.translateRichText(uncollectedTagged, stylesBoth, false), uncollectedTagged);
+      assert.equal(ns.api.translatePartyAbilityText(uncollectedCombo), undefined);
+
+      // Once owned by a collected character, still blocked before entityReady, then translated line-by-line after entityReady.
+      ns.api.characterAbilityKeys.add(comboKey);
+      ns.state.entityReady = false;
+      assert.equal(ns.api.translateRichText(uncollectedCombo, undefined, true), uncollectedCombo);
+      ns.state.entityReady = true;
+      assert.equal(ns.api.translateRichText(uncollectedCombo, undefined, true), "[5人]攻击力提升:15%\n[5人]技能发动率:1.2倍");
+      const assembledTagged = ns.api.translateRichText(uncollectedTagged, stylesBoth, false);
+      assert.ok(assembledTagged.includes("攻击力提升") && assembledTagged.includes("技能发动率"), assembledTagged);
+      const assembledParty = ns.api.translatePartyAbilityText(uncollectedCombo);
+      assert.ok(assembledParty && assembledParty.includes("攻击力提升") && assembledParty.includes("技能发动率"), assembledParty);
+    } finally {
+      ns.state.entityReady = prevReady;
+      ns.state.fontReady = prevFont;
+      if (!hadKey) ns.api.characterAbilityKeys.delete(comboKey);
+    }
+  }
 }
 
 // Batch 1 (E1 + E2 + E4): single-source keyword descriptions, finite scopedEntryGroups expansion,

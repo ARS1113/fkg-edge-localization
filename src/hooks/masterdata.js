@@ -74,6 +74,7 @@
     ns.api.otherEntityText.clear();
     ns.api.battleSkillDescriptions.clear();
     ns.api.characterText.clear();
+    ns.api.characterAbilityKeys.clear();
     ns.api.characterNames.clear();
     const skillIds = (character) => [character.BattleSkillID, character.BattleSkillID2, character.BattleSkillID3];
     const relatedSkillIds = new Set([...related.keys()].flatMap((character) =>
@@ -130,11 +131,17 @@
       }
       const leader = character.getLeaderSkillDescriptionData?.();
       for (const [key, value] of Object.entries(leader ?? {})) {
-        if (/^description\d*$/i.test(key)) add(value);
+        if (/^description\d*$/i.test(key)) {
+          add(value);
+          if (typeof value === "string" && value.trim()) ns.api.characterAbilityKeys.add(ns.api.abilityKey(value));
+        }
       }
       for (const ability of character.GetAbilityList?.() ?? []) {
         for (const [key, value] of Object.entries(ability ?? {})) {
-          if (/description/i.test(key)) add(value);
+          if (/description/i.test(key)) {
+            add(value);
+            if (typeof value === "string" && value.trim()) ns.api.characterAbilityKeys.add(ns.api.abilityKey(value));
+          }
         }
       }
     }
@@ -238,7 +245,7 @@
           ns.state.masterSnapshot = undefined;
           ns.state.entityReady = false;
           ns.state.skinReady = false;
-          for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterNames, ns.api.localizedEquipmentNames,
+          for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterAbilityKeys, ns.api.characterNames, ns.api.localizedEquipmentNames,
             ns.api.battleSkillDescriptions, ns.api.untranslatedSkinIds, ns.api.untranslatedSkinText]) value.clear();
           characterProfiles = new WeakMap();
           ns.state.revision++;

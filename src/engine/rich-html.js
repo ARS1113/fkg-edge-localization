@@ -259,7 +259,7 @@
     }
     const translated = translateRichEntry(value, styles, keepHighlights);
     if (translated !== undefined) return translated;
-    if (value.includes("\n")) {
+    if (value.includes("\n") && ns.state.entityReady && ns.api.characterAbilityKeys.has(ns.api.abilityKey(value))) {
       const lines = value.split("\n");
       const translatedLines = lines.map((line) => line.trim() ? translateRichEntry(line, styles, keepHighlights) : line);
       if (translatedLines.every((line) => line !== undefined)) return translatedLines.join("\n");
