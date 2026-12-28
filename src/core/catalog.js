@@ -613,7 +613,7 @@
         case "name:gardenTerm":
           return translateTemplateArg(value, gardenTerm);
         case "name:mission":
-          return ns.api.getMissionEntry?.(value) ?? value;
+          return ns.api.translateMissionText?.(value) ?? ns.api.getMissionEntry?.(value) ?? value;
         case "name:quest": {
           const key = normalize(value);
           if (!key) return value;

@@ -1518,6 +1518,9 @@ const templateFixture = {
   WHALE_DEFENCE_SKILL_RATE: "Lv1発動率{0}%, Lv2発動率{1}%, Lv3発動率{2}%",
   BOOK_UNLOCKED_COUNT_TEXT: "解放数 {0}/{1}",
   STAGE_LOG_CANNON: "キャノンパネルで敵{0}体を砲撃！",
+  DUNGEON_LIMIT_MAINTENANCE: "{0}メンテナンスまで",
+  MISSION_FINISH_MESSAGE: "『{0}』の達成\nおめでとうございます\n報酬はプレゼントボックスよりお受け取りください\n一部アイテムは直接追加されました",
+  MISSION_FINISH_MESSAGE_DAILY: "『{0}』の達成\nおめでとうございます\n本日のデイリークエストポイントは\n直接追加されました",
   GIGANTIC_PEST_LOG_NUM_LINE_2: (num) => "<FONT SIZE=\"12\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><FONT SIZE=\"12\" LETTERSPACING=\"0\" KERNING=\"0\" COLOR=\"#FFFF00\">" + num + "匹</FONT>討伐!</P></TEXTFORMAT>",
   NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5: (item, owned, cost, stage) => "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">「" + item + "」を「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + cost + "</FONT>」消費して<br>" + stage + "を召喚しますか？<br><br><br><br>「" + item + "」所持数 " + owned + " -> <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >" + (owned - cost) + "</FONT><br><br></FONT></P></TEXTFORMAT>",
 };
@@ -1567,7 +1570,7 @@ context.root = {
   scenedata:{SceneWorkRoom:{ItemListElement:class {}},SceneExchange:{ExchangeListElement:class {}}},
   ui:{layout:{Layouter,BasicListParameter:{}}},
   util:{StringUtil,PixiTextUtil},
-  consts:{layouts:{header:"header",garden_insect_detail:"garden_insect_detail",garden_insect_popup:"garden_insect_popup",mini_game_kedama_game_select_character:"mini_game_kedama_game_select_character"},components:{header:{textPlayerName:"playerName"},garden_insect_detail:{type:"type"}}},
+  consts:{layouts:{header:"header",garden_insect_detail:"garden_insect_detail",garden_insect_popup:"garden_insect_popup",mini_game_kedama_game_select_character:"mini_game_kedama_game_select_character",mini_game_quest_list_item:"mini_game_quest_list_item"},components:{header:{textPlayerName:"playerName"},garden_insect_detail:{type:"type"}}},
   TEXT:Object.assign(templateFixture,{SUPPORT_BY_HELP_USER:"{0}の援護部隊",FRIEND_REQUEST_ERROR_REQUESTED: name=>"既に"+name+"さんへ戦友申請済みです！"}),
 };
 context.root.TEXT.SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT = (first, second) =>
@@ -1978,7 +1981,75 @@ assert.equal(StringUtil.substitute(templateFixture.CHARACTER_QUEST_FINISH_MESSAG
 assert.equal(StringUtil.substitute(templateFixture.WHALE_DEFENCE_SKILL_RATE, "50", "30", "20"), "Lv1 50% / Lv2 30% / Lv3 20%");
 assert.equal(StringUtil.substitute(templateFixture.BOOK_UNLOCKED_COUNT_TEXT, "120", "300"), "已解锁 120/300");
 assert.equal(StringUtil.substitute(templateFixture.STAGE_LOG_CANNON, "3"), "炮击格击中了3名敌人！");
-assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "5"), "已进行【5次】探索，获得以下奖励。");
+assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "5"), "【5次】完成探索，获得以下奖励。");
+assert.equal(StringUtil.substitute("【{0}回】探索を行い、以下の報酬を獲得しました。", "2"), "【2次】完成探索，获得以下奖励。");
+// PC live verification regressions (01 mission completion, 02 maintenance countdown, 03 exchange event currency, 07 minigame quests)
+assert.equal(StringUtil.substitute(templateFixture.MISSION_FINISH_MESSAGE_DAILY, "害虫討伐要請 1/4"),
+  "「害虫讨伐委托 1/4」已完成\n恭喜！\n今日的每日任务积分\n已直接发放。");
+assert.equal(StringUtil.substitute(templateFixture.MISSION_FINISH_MESSAGE, "害虫討伐要請 4/4"),
+  "「害虫讨伐委托 4/4」已完成\n恭喜！\n请到礼物箱领取奖励。\n部分道具已直接发放。");
+assert.equal(StringUtil.substitute(templateFixture.MISSION_FINISH_MESSAGE, "緊急共闘作戦　その1"),
+  "「紧急协同作战·第 1 项」已完成\n恭喜！\n请到礼物箱领取奖励。\n部分道具已直接发放。");
+assert.equal(StringUtil.substitute(templateFixture.MISSION_FINISH_MESSAGE, "未知の限定任務 2/3"),
+  "「未知の限定任務 2/3」已完成\n恭喜！\n请到礼物箱领取奖励。\n部分道具已直接发放。");
+assert.equal(ns.api.transform("あと " + StringUtil.substitute(templateFixture.DUNGEON_LIMIT_MAINTENANCE, "7日 1/5")), "剩7天（1/5维护前）");
+assert.equal(ns.api.transform("あと " + StringUtil.substitute(templateFixture.DUNGEON_LIMIT_MAINTENANCE, "2時間  5分 1/5")), "剩2小时5分（1/5维护前）");
+assert.equal(ns.api.transform("あと 3日 13/01 に勲章報酬リセット"), "剩3天（1/1重置勋章奖励）");
+assert.equal(ns.api.translateExchangeSource("緊急任務でバウンティマネーを入手しよう！"), "可在紧急任务获得赏金");
+assert.equal(ns.api.translateExchangeSource("緊急任務で未収録通貨を入手しよう！"), undefined);
+assert.equal(ns.api.transform("バウンティマネーと装備品を交換できます"), "可用赏金兑换装备");
+assert.equal(ns.api.transform("バウンティマネーと華霊石を交換できます"), "可用赏金兑换华灵石");
+assert.equal(ns.api.transform("バウンティマネーとキャラクターを交換できます"), "可用赏金兑换角色");
+assert.equal(ns.api.transform("未収録通貨と装備品を交換できます"), "未収録通貨と装備品を交換できます");
+assert.equal(ns.api.transform("ナズナスコアを達成しました！\nおめでとうございます！\n報酬はプレゼントボックスよりお受け取りください"),
+  "已达到荠菜分数目标！\n恭喜！\n请到礼物箱领取奖励。");
+{
+  const miniQuest = Object.assign(new Layouter(), { _layoutName: "mini_game_quest_list_item" });
+  const titleScope = ns.getMeta(miniQuest.getText("titleText")).scope;
+  const condScope = ns.getMeta(miniQuest.getText("conditionalText")).scope;
+  const miniGameCases = [
+    ["見習いのサンタさん", "见习圣诞老人", "SCORE 1,000を獲得しよう", "获得 1,000 分"],
+    ["駆け出しのサンタさん", "新手圣诞老人", "SCORE 2,500を獲得しよう", "获得 2,500 分"],
+    ["熟練のサンタさん", "熟练圣诞老人", "SCORE 5,000を獲得しよう", "获得 5,000 分"],
+    ["一流のサンタさん", "一流圣诞老人", "SCORE 10,000を獲得しよう", "获得 10,000 分"],
+    ["伝説のサンタさん", "传说圣诞老人", "SCORE 20,000を獲得しよう", "获得 20,000 分"],
+    ["聖夜のクリスマスシューターズ", "圣夜圣诞射手", "SCORE 30,000を獲得しよう", "获得 30,000 分"],
+    ["祝！初プレイ！", "祝！初次游玩！", "ナデシコ見参！！を1回タイムアップまで<br>プレイしよう", "游玩「石竹参上！」直至时间结束 1 次"],
+    ["ミニゲーマー団長", "小游戏达人团长", "ナデシコ見参！！を5回タイムアップまで\nプレイしよう", "游玩「石竹参上！」直至时间结束 5 次"],
+    ["見参の見習い", "参上见习生", "SCORE 50,000を獲得しよう", "获得 50,000 分"],
+    ["見参の駆け出し", "参上新手", "SCORE 70,000を獲得しよう", "获得 70,000 分"],
+    ["見参の玄人", "参上行家", "SCORE 100,000を獲得しよう", "获得 100,000 分"],
+    ["見参の名人", "参上名人", "SCORE 120,000を獲得しよう", "获得 120,000 分"],
+    ["見参の達人", "参上达人", "SCORE 125,000を獲得しよう", "获得 125,000 分"],
+    ["見参の天下無双への道", "参上天下无双之路", "SCORE 150,000を獲得しよう", "获得 150,000 分"],
+    ["ベビーラビット", "幼兔", "初級を1回クリアしよう", "通关初级 1 次"],
+    ["キッズラビット", "小兔", "中級を1回クリアしよう", "通关中级 1 次"],
+    ["ヤングラビット", "青年兔", "上級を1回クリアしよう", "通关上级 1 次"],
+    ["アダルトラビット", "成年兔", "最上級を1回クリアしよう", "通关最上级 1 次"],
+    ["スターラビット", "明星兔", "極限級1回クリアしよう", "通关极限级 1 次"],
+    ["ブロッサムヒル到達", "抵达茂盛之丘", "ブロッサムヒルまで走りぬこう", "一路奔跑抵达茂盛之丘"],
+    ["ロータスレイク到達", "抵达莲花湖", "ロータスレイクまで走りぬこう", "一路奔跑抵达莲花湖"],
+    ["バナナオーシャン到達", "抵达香蕉海洋", "バナナオーシャンまで走りぬこう", "一路奔跑抵达香蕉海洋"],
+    ["ベルガモットバレー到達", "抵达香柠檬谷", "ベルガモットバレーまで走りぬこう", "一路奔跑抵达香柠檬谷"],
+    ["ウィンターローズ到達", "抵达冬之蔷薇", "ウィンターローズまで走りぬこう", "一路奔跑抵达冬之蔷薇"],
+    ["全国家踏破", "走遍所有国家", "全ての国家を走り<br>リリィウッドに戻ってこよう", "跑遍所有国家，\n回到百合树吧"],
+    ["ごきげんなブロス", "兴致勃勃的布洛丝", "SCORE200を獲得しよう", "获得 200 分"],
+    ["まんざらでもないウィン", "暗自得意的 Win", "SCORE600を獲得しよう", "获得 600 分"],
+    ["ひざのうえのベル", "膝上的贝尔", "SCORE1200を獲得しよう", "获得 1200 分"],
+    ["ふえつづけるサン", "不断增多的 Sun", "SCORE1800を獲得しよう", "获得 1800 分"],
+    ["みをまかせるリリ", "随波逐流的莉莉", "SCORE2400を獲得しよう", "获得 2400 分"],
+    ["こんがらがるレン", "缠成一团的莲", "SCORE3000を獲得しよう", "获得 3000 分"],
+    ["うたうリトル・レン", "歌唱的小莲", "SCORE3600を獲得しよう", "获得 3600 分"],
+    ["でっかいアマル", "大大的阿玛尔", "SCORE4400を獲得しよう", "获得 4400 分"],
+    ["小さな庭の創造主", "小小庭园的创世主", "SCORE5000を獲得しよう", "获得 5000 分"],
+  ];
+  for (const [tJa, tZh, cJa, cZh] of miniGameCases) {
+    assert.equal(titleScope.translate(tJa), tZh);
+    assert.equal(condScope.translate(cJa), cZh);
+    assert.equal(condScope.translate(cJa.replace(/<br>/g, "\n")), cZh);
+  }
+  assert.equal(titleScope.translate("未知の地方到達"), "未知の地方到達");
+}
 assert.equal(StringUtil.substitute("※華霊石({0})から優先して消費されます", "有償"), "※将优先消耗华灵石（付费）");
 assert.equal(StringUtil.substitute("<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>", "ff8800", "常夏の力"),
   "<FONT SIZE=\"18\" COLOR=\"#ff8800\" >装备常夏之力</FONT><FONT COLOR=\"#ffffff\">可让\n攻略更加顺利。</FONT>");
@@ -3121,7 +3192,7 @@ const wrapGame={util:{PixiTextUtil:guardedWrap,StringUtil:{conversionString: tex
   SceneExchange:{ExchangeListElement:class{},ExchangeItemInfo,Exchange:{instance:exchangeSelection}},SceneKnight:{RightSpaceGachaCharaInfo:GachaSide},
   SceneEventPage:{SwanBoatRaceLayer:RaceLayer}},
   ui:{layout:{Layouter:GuardedLayout,BasicListParameter:{TEXT_SUB_A:"subA",TEXT_SUB_B:"subB"},NewsListParameter:NewsParam,PresentListParameter:PresentParam}},
-  consts:{components:{},layouts:Object.fromEntries([...Object.keys(guardedSlots),"exchange_right_item","knight_right_equipinfo","knight_right_equipsale","knight_right_equipsynthesis"].map(name=>[name,name]))}};
+  consts:{components:{},layouts:Object.fromEntries([...Object.keys(guardedSlots),"exchange_right_item","exchange_right_equipment","knight_right_equipinfo","knight_right_equipsale","knight_right_equipsynthesis","knight_right_equipstoragematerial"].map(name=>[name,name]))}};
 ns.api.installItemTextLayout(wrapGame);
 ns.api.installLayouter(wrapGame);
 ns.api.installWrapBounds(wrapGame);
@@ -3251,9 +3322,9 @@ assert.equal(unknownExchangeDetail.output, exchangeField.text);
 assert.equal(unknownExchangeDetail.local, false);
 assert.equal(showExchangeDetail("咲花のハート", sharedGiftDetail).output, "赠送给花骑士即可解锁好感度·咲。");
 assert.equal(ns.getMeta(exchangeField).scope.translate(sharedGiftDetail.replace("好感度", "好感\n度")), "赠送给花骑士即可解锁好感度·咲。");
-for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis"]) {
+for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis", "knight_right_equipstoragematerial", "exchange_right_equipment"]) {
   const experience = new GuardedLayout(layout).getText("NextLevelExp");
-  for (const [source, localized] of [["あと2","还差 2 经验"],["あと1,024","还差 1,024 经验"],["-----","-----"]]) {
+  for (const [source, localized] of [["あと0","还差 0 经验"],["あと2","还差 2 经验"],["あと1,024","还差 1,024 经验"],["-----","-----"]]) {
     experience.text = source;
     assert.equal(experience.updateText(), localized);
   }
@@ -5268,6 +5339,8 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.ok(friendFinish.includes("COLOR=\"#ff0000\" >战友人数上限已增加1个<br /></FONT>其他奖励请前往礼物箱领取"), friendFinish);
   const friendFinishEmpty = p5Text.MISSION_FINISH_MESSAGE_FRIEND("");
   assert.ok(friendFinishEmpty.includes("『』已完成<br>恭喜"), friendFinishEmpty);
+  const friendFinishNumbered = p5Text.MISSION_FINISH_MESSAGE_FRIEND("害虫討伐要請 1/4");
+  assert.ok(friendFinishNumbered.includes("『害虫讨伐委托 1/4』已完成<br>恭喜<br>"), friendFinishNumbered);
 
   const encounterConfirm = p5Text.EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE("華霊石", 2, 100, "レイドボス");
   assert.equal(encounterConfirm, "消耗华灵石 2\n要召唤突袭首领吗？\n华灵石　持有量 100 → 98");

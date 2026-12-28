@@ -368,10 +368,7 @@
     ns.patchProto(scenes?.SceneDialogSearchSkipResult, "modelComplete", "utility-screens:modelComplete", (original) => function (...args) {
       const result = original.apply(this, args);
       if (!this._layouter?.visible || !ns.state.fontReady || ns.state.gachaTextMode(this) === "original") return result;
-      const title = this._layouter.getText("titleText");
-      const times = /^【(\d+)回】探索を行い、以下の報酬を獲得しました。$/u.exec(title?.text ?? "");
-      if (times) title.text = ns.api.template("searchSkipRewards", times[1]);
-      ns.api.placeUtilityText(title, 201, 124, 736, 36);
+      ns.api.placeUtilityText(this._layouter.getText("titleText"), 201, 124, 736, 36);
       ns.api.placeUtilityText(this._layouter.getText("getItemText"), 680, 249, 200, 42);
       for (const name of ["stamina", "gold", "seed"]) {
         const panel = this._layouter.getChildByName(name);

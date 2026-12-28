@@ -390,6 +390,10 @@
     if (!labelName) return;
     const nativeText = new WeakMap();
     const bounds = [401, 29, true];
+    const sourceScope = {
+      translate: (text) => ns.api.translateExchangeSource(text) ?? ns.api.transform(text),
+      isLocalized: (text) => typeof ns.api.translateExchangeSource(text) === "string" || ns.api.transformDetailed(text).localized,
+    };
     ns.patchProto(scene, "updateExchangeItemSource", "exchange-source-text:updateExchangeItemSource", (original) => function (...args) {
       const layout = this._layouter;
       const label = layout?.children.find((field) => field.name === labelName && !field.textStyles);
@@ -399,12 +403,13 @@
         label.text = nativeText.get(label);
         nativeText.delete(label);
         ns.clearMeta(label, "bounds");
+        if (ns.getMeta(label).scope === sourceScope) ns.clearMeta(label, "scope");
       }
       let source = this.changeTextExchangeItem();
       if (typeof source === "string" && game.system?.Platform?.gamePlatform?.isFreeChargeMoneyPriorityUse) {
         source = source.replace("有償", "無償");
       }
-      const known = typeof source === "string" && ns.state.catalog.ui.entries[ns.api.normalize(source)];
+      const known = typeof source === "string" && ns.api.translateExchangeSource(source);
       const previous = new Set(layout.children);
       const result = original.apply(this, args);
       if (!known || /[<>\n]/u.test(known)) return result;
@@ -413,7 +418,9 @@
       layout.removeChild(rich);
       rich.destroy();
       nativeText.set(label, label.text);
-      ns.ensureMeta(label).bounds = bounds;
+      const meta = ns.ensureMeta(label);
+      meta.bounds = bounds;
+      meta.scope = sourceScope;
       label.text = source;
       label.dirty = true;
       return result;

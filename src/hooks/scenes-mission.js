@@ -396,5 +396,5 @@
     });
   }
 
-  Object.assign(ns.api, { getMissionEntry, installPlayLog, translateGameRewardNameDetailed, translateGameRewardName, translateRewardLineDetailed, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
+  Object.assign(ns.api, { getMissionEntry, translateMissionText, installPlayLog, translateGameRewardNameDetailed, translateGameRewardName, translateRewardLineDetailed, translateRewardLine, installClaimText, markScopedText, installMissionText, installItemGetAll });
 })();

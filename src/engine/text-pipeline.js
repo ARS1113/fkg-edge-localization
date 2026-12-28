@@ -771,18 +771,42 @@
     return ns.api.numbers(source) === ns.api.numbers(translated) ? translated : undefined;
   }
 
+  function resolveExchangeCurrency(name) {
+    const terms = ns.state.catalog?.ui.exchangeTerms;
+    if (terms?.currencies && Object.hasOwn(terms.currencies, name)) return terms.currencies[name];
+    const item = getItemTranslation(name);
+    return typeof item === "string" && item !== name &&
+      ns.api.numbers(name) === ns.api.numbers(item) && ns.api.sameTags(name, item) ? item : undefined;
+  }
+
+  function translateExchangeSource(source) {
+    if (!ns.state.catalog || typeof source !== "string") return undefined;
+    const key = ns.api.normalize(source);
+    const exact = ns.state.catalog.ui.entries[key];
+    if (typeof exact === "string") return exact;
+    const match = /^緊急任務で([^<>\n]+?)を入手しよう[！!]?$/u.exec(key);
+    if (!match) return undefined;
+    const currency = resolveExchangeCurrency(match[1]);
+    return currency ? `可在紧急任务获得${currency}` : undefined;
+  }
+
   function translateExchangeDescription(source) {
     if (!source.includes("交換できます")) return undefined;
     const terms = ns.state.catalog.ui.exchangeTerms;
     if (!terms?.currencies || !terms.rewards) return undefined;
     const match = /^(.+?)と(?:(.+?)を)?交換できます([。]?)$/u.exec(source);
-    if (!match || !Object.hasOwn(terms.currencies, match[1])) return undefined;
-    const currency = terms.currencies[match[1]];
+    if (!match) return undefined;
+    const currency = resolveExchangeCurrency(match[1]);
+    if (!currency) return undefined;
     const reward = match[2];
     if (reward === undefined) return ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + match[3];
     const quantity = /^(.*?)\s*([×xX]\s*[\d,]+)$/u.exec(reward);
     const name = quantity?.[1] ?? reward;
-    const translated = Object.hasOwn(terms.rewards, name) ? terms.rewards[name] : getItemTranslation(name);
+    const translated = Object.hasOwn(terms.rewards, name) ? terms.rewards[name] :
+      (() => {
+        const item = getItemTranslation(name);
+        return typeof item === "string" && item !== name ? item : undefined;
+      })();
     if (translated) return ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + translated + (quantity?.[2] ?? "") + match[3];
   }
 
@@ -1037,6 +1061,7 @@
     resolveBattleSkillName, resolveBattleSkillNameDetailed, resolveEntityName, resolveEntityNameDetailed,
     getItemTranslation, getFlowerMemoryText, translateGachaText, translatePattern,
     translatePresentSource, translatePresentDate, translateRaidBossName, translateStageEnemy, translateAlbumText,
+    translateExchangeSource,
     translateBattleSkillDescription, translateBattleSkillField, translateEquipmentDescription,
     translateEnchantAbility, translateDuration, statLine, transformDetailed, transform });
 })();

@@ -153,7 +153,8 @@
       const remaining = /^あと([0-9]+(?:,[0-9]{3})*)$/u.exec(source);
       return remaining ? ns.api.template("equipmentNextLevelExp", remaining[1]) ?? source : source;
     } };
-    for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis"]) {
+    for (const layout of ["knight_right_equipinfo", "knight_right_equipsale", "knight_right_equipsynthesis",
+      "knight_right_equipstoragematerial", "exchange_right_equipment"]) {
       register(layout, "NextLevelExp", { bounds: [100, 24, true], scope: equipmentNextLevel });
     }
     register("equip_evolution_item", "EquipText", { scope: {
@@ -245,6 +246,40 @@
           translate: (source) => ns.state.catalog?.ui.scopedEntries?.[key]?.[source] ?? ns.api.transform(source),
         } });
       }
+    }
+    const miniGameQuestNations = new Set([
+      "ブロッサムヒル", "ロータスレイク", "バナナオーシャン",
+      "ベルガモットバレー", "ウィンターローズ", "リリィウッド",
+    ]);
+    const translateMiniGameQuest = (source) => {
+      if (!ns.state.catalog || typeof source !== "string") return source;
+      const ui = ns.state.catalog.ui;
+      const scoped = ui.scopedEntries;
+      const key = ns.api.normalize(source.replace(/<br\s*\/?>/giu, "\n"));
+      const exact = scoped?.miniGameQuestTitles?.[key] ?? scoped?.miniGameQuestConditions?.[key];
+      if (typeof exact === "string") return exact;
+      const score = /^SCORE[ \u3000]*([0-9,]+)を獲得しよう$/u.exec(key);
+      if (score) return `获得 ${score[1]} 分`;
+      const nadeshiko = /^ナデシコ見参！！を([0-9,]+)回タイムアップまで\nプレイしよう$/u.exec(key);
+      if (nadeshiko) return `游玩「石竹参上！」直至时间结束 ${nadeshiko[1]} 次`;
+      const difficulty = /^(初級|中級|上級|最上級|極限級)を?([0-9,]+)回クリアしよう$/u.exec(key);
+      if (difficulty) {
+        const level = scoped?.miniGameDifficulty?.[difficulty[1]];
+        if (level) return `通关${level} ${difficulty[2]} 次`;
+      }
+      const nation = /^([^<>\r\n]+?)(到達|まで走りぬこう)$/u.exec(key);
+      if (nation && miniGameQuestNations.has(nation[1])) {
+        const place = ui.entries?.[nation[1]];
+        if (typeof place === "string") return (nation[2] === "到達" ? "抵达" : "一路奔跑抵达") + place;
+      }
+      return ns.api.transform(source);
+    };
+    const miniGameQuestScope = {
+      translate: translateMiniGameQuest,
+      isLocalized: (source) => translateMiniGameQuest(source) !== source,
+    };
+    for (const field of ["titleText", "conditionalText"]) {
+      register("mini_game_quest_list_item", field, { scope: miniGameQuestScope });
     }
     const glossaryTitle = {
       translate: (source) => {
