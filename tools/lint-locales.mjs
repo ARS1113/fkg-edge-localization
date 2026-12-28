@@ -101,6 +101,7 @@ for (const retired of ["character story", "main and event story", "story-meta/st
   }
 }
 
+const itemMaterialRecords = [];
 for (const directory of ["ui and others","stages","items","equipment","garden","archive","story-meta","flower-memory","skills","characters","voice-subtitles"]) {
   const folder = join(root,directory);
   const jsonFiles = directory === "story-meta" ? storyMetaFiles(folder) : readdirSync(folder).filter(name => name.endsWith(".json")).sort();
@@ -174,6 +175,11 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
     const scope = directory === "characters" || standaloneMenus.has(file) ? relative + "." : "";
     for (const field of ["entries","materialEntries","equipmentLevelBases","htmlEntries","bookProfileEntries","giftEntries","gardenItemEntries","bonusStageEntries","loginBonusEntries","skinNames"]) {
       for (const [source,target] of Object.entries(data[field] ?? {})) register(scope + field,source,target,relative);
+    }
+    if (directory === "items" && data.materialEntries && typeof data.materialEntries === "object") {
+      for (const [source, target] of Object.entries(data.materialEntries)) {
+        itemMaterialRecords.push([relative, source, target]);
+      }
     }
     if (data.equipmentLevelBases) {
       for (const base of Object.keys(data.equipmentLevelBases)) {
@@ -564,6 +570,27 @@ function parseCharacterDisplayName(profile) {
   return { baseZh, variantZh };
 }
 
+// Greedy regex matches full character name including inner "の" (e.g. "生命樹 赤金のナーエの技花").
+const derivedCharItemPattern = /^(.+)の(技花|装花|封印石|再封石)$/u;
+const derivedCharItemZhSuffix = { "技花": "的技花", "装花": "的装花", "封印石": "封印石", "再封石": "再封石" };
+const officialCharDisplayByJa = new Map();
+for (const [, profile] of characterProfiles) {
+  if (profile.skinNames || !Array.isArray(profile.masterCharacterIds) ||
+      !profile.masterCharacterIds.some((id) => Number.isInteger(id) && id >= 100000 && id < 10000000)) continue;
+  if (typeof profile.baseName !== "string" || !profile.baseName ||
+      typeof profile.displayName !== "string" || !profile.displayName) continue;
+  const canonicalJa = profile.variant ? `${profile.baseName}(${profile.variant})` : profile.baseName;
+  officialCharDisplayByJa.set(canonicalJa, profile.displayName);
+}
+for (const [relative, source, target] of itemMaterialRecords) {
+  const m = derivedCharItemPattern.exec(source);
+  if (!m) continue;
+  const displayName = officialCharDisplayByJa.get(m[1]);
+  if (displayName && target === displayName + derivedCharItemZhSuffix[m[2]]) {
+    errors.push(relative + " 重复收录可由正式角色档案自动派生的角色衍生道具 " + JSON.stringify(source));
+  }
+}
+
 for (const [file, profile] of characterProfiles) {
   const parsedName = parseCharacterDisplayName(profile);
   if (Object.hasOwn(profile, "rarity")) {
@@ -601,6 +628,13 @@ for (const [file, profile] of characterProfiles) {
     }
     if (battleSkillPatterns.some(re => re.test(source))) {
       errors.push(file + " 重复收录可由技能模板生成的标准技能说明 " + JSON.stringify(source) + "（由 skills/battle-skill-templates.json 统一覆盖）");
+    }
+    const derivedItemMatch = derivedCharItemPattern.exec(source);
+    if (derivedItemMatch) {
+      const displayName = officialCharDisplayByJa.get(derivedItemMatch[1]);
+      if (displayName && translation === displayName + derivedCharItemZhSuffix[derivedItemMatch[2]]) {
+        errors.push(file + " 重复收录可由正式角色档案自动派生的角色衍生道具 " + JSON.stringify(source));
+      }
     }
     const variants = characterTranslations.get(source) ?? new Map();
     const filesForTranslation = variants.get(translation) ?? [];

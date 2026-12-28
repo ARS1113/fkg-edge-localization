@@ -9,6 +9,41 @@
     ["［", "］", "［", "］"],
   ];
 
+  const characterDerivedItemSuffixes = [
+    ["の技花", "的技花"],
+    ["の装花", "的装花"],
+    ["の封印石", "封印石"],
+    ["の再封石", "再封石"],
+  ];
+
+  function isOfficialCharacterProfile(profile) {
+    if (!profile || profile.skinNames) return false;
+    const ids = profile.masterCharacterIds;
+    if (!Array.isArray(ids)) return false;
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      if (Number.isInteger(id) && id >= 100000 && id < 10000000) return true;
+    }
+    return false;
+  }
+
+  function expandCharacterDerivedItems(characters, materialEntries) {
+    for (let i = 0; i < characters.length; i++) {
+      const profile = characters[i];
+      if (!isOfficialCharacterProfile(profile)) continue;
+      const baseName = profile.baseName;
+      const displayName = profile.displayName;
+      if (typeof baseName !== "string" || !baseName || typeof displayName !== "string" || !displayName) continue;
+      const variant = typeof profile.variant === "string" ? profile.variant : "";
+      const canonicalJa = variant ? `${baseName}(${variant})` : baseName;
+      for (let j = 0; j < characterDerivedItemSuffixes.length; j++) {
+        const [sufJa, sufZh] = characterDerivedItemSuffixes[j];
+        const key = canonicalJa + sufJa;
+        if (!Object.hasOwn(materialEntries, key)) materialEntries[key] = displayName + sufZh;
+      }
+    }
+  }
+
   function parseProfileDisplayName(profile) {
     if (typeof profile?.baseName !== "string" || !profile.baseName ||
         typeof profile.displayName !== "string" || !profile.displayName) {
@@ -200,6 +235,7 @@
           if (!ui.normalizedEquipmentLevelBases.has(normalized)) ui.normalizedEquipmentLevelBases.set(normalized, value);
           else if (ui.normalizedEquipmentLevelBases.get(normalized) !== value) ui.normalizedEquipmentLevelBases.set(normalized, undefined);
         }
+        expandCharacterDerivedItems(characters, ui.materialEntries);
         ui.normalizedItemEntries = new Map();
         for (const [key, value] of Object.entries({ ...ui.materialEntries, ...ui.giftEntries })) {
           const normalized = ns.api.compact(key.normalize("NFKC"));

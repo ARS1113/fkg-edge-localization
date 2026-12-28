@@ -5858,6 +5858,18 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(cattleyaXmas.entries["クリスマス"], "圣诞节");
     assert.equal(ns.state.catalog.character.entries["クリスマス"], "圣诞节");
 
+    // 1C: Init-time character-derived item expansion (names containing "の", NFKC brackets, skin/uncollected isolation).
+    assert.equal(ns.api.getItemTranslation("生命樹 赤金のナーエの技花"), "生命树 赤金娜艾的技花");
+    assert.equal(ns.api.getItemTranslation("生命樹 赤金のナーエの再封石"), "生命树 赤金娜艾再封石");
+    assert.equal(ns.api.getItemTranslation("クコ（イースター）の技花"), "枸杞(复活节)的技花");
+    assert.equal(ns.api.isCuratedItemName("生命樹 赤金のナーエの装花"), true);
+    assert.equal(ns.api.getItemTranslation("クコ(未収録)の技花"), undefined);
+    assert.equal(ns.api.transform("クコ(未収録)の技花"), "クコ(未収録)の技花");
+    assert.equal(ns.api.getItemTranslation("アネモネ(霧の世界SS)の技花"), undefined);
+    assert.equal(ns.api.getItemTranslation("アマル(毛玉形態)の技花"), undefined);
+    assert.equal(ns.api.getItemTranslation("ヨルガオの再封石"), "月光花再封石");
+    assert.equal(ns.api.getItemTranslation("ステラ(憧れ)の技花"), "百可花(憧憬中的闪耀新星)的技花");
+
     // Compound alternate skins with skinNames[variant] !== displayName parens keep explicit translations without clobbering.
     assert.equal(ns.api.transform("エルダーフラワー(別バージョン)"), "接骨木花(其他版本)");
     assert.equal(ns.api.transform("エルダーフラワー(クリスマス・別バージョン)"), "接骨木花(圣诞节·其他版本)");
