@@ -549,13 +549,13 @@ function digest(obj) {
   return createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 12);
 }
 
-// Minimum corpus thresholds (updated in 3B after removing 1,923 verbatim-reconstructible multiline abilities).
+// Minimum corpus thresholds (updated after removing verbatim-reconstructible multiline abilities in 3B and content-unification pass).
 const sections = {
   charEntriesNotReady: [20108, "uniqueCharEntries"],
   charEntriesReady: [20108, "uniqueCharEntries"],
   charProfileReady: [20108, "uniqueCharEntries"],
-  abilitiesPlain: [3200, "uniqueCharAbilities"],
-  abilitiesRich: [3200, "uniqueCharAbilities"],
+  abilitiesPlain: [3100, "uniqueCharAbilities"],
+  abilitiesRich: [3100, "uniqueCharAbilities"],
   namesOut: [4243, "uniqueCharNames"],
   patternOutNotReady: [456, "patternSamplesCount"],
   patternOutReady: [456, "patternSamplesCount"],

@@ -51,7 +51,7 @@
       "source": "[5人]スキル発動率:自身のスキルLvに応じ(1.28～1.36)倍",
       "nativeTagged": "[<other>5人</other>]スキル発動率:<other>自身</other>のスキルLvに応じ(<other>1.28～1.36</other>)倍",
       "styles": { "default": {}, "other": { "fill": "#00FF00" } },
-      "expectedAutoHighlightTokensAfterD1": ["5人", "自身", "1.28～1.36倍"],
+      "expectedAutoHighlightTokensAfterD1": ["5人", "自身", "1.28～1.36"],
       "mustNotSplitTokens": ["1.28～1.36"]
     },
     {

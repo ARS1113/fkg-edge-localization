@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "uniqueAbilityKeys": 3200,
+  "uniqueAbilityKeys": 3124,
   "entries": {
     "------------▼10thAnniversary▼------------": {
       "width": null,
@@ -99,12 +99,12 @@
     },
     "[4人]攻撃力上昇:22%[自身]回避率上昇:80%、3ターン目以降50%": {
       "width": null,
-      "plainHash": "d2a3fdbaa3ec",
-      "partyHash": "8e68314b6bbc",
+      "plainHash": "4dc0109c1f75",
+      "partyHash": "c0af4718ab28",
       "keywords": [
         {
           "keyword": "回避",
-          "zh": "回避率",
+          "zh": "回避",
           "line": 1
         }
       ],
@@ -200,8 +200,8 @@
     },
     "[5人][ボス戦闘時]攻撃力上昇:20%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍": {
       "width": null,
-      "plainHash": "7a13a584e2ce",
-      "partyHash": "a67ca474b3f7",
+      "plainHash": "8102441c9cf2",
+      "partyHash": "c440a4335e09",
       "keywords": [],
       "otherCount": 4
     },
@@ -264,45 +264,6 @@
       ],
       "otherCount": 2
     },
-    "[5人]特殊回避:1回": {
-      "width": null,
-      "plainHash": "bb207d866de5",
-      "partyHash": "bfe64fca995b",
-      "keywords": [
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]特殊回避:2回": {
-      "width": null,
-      "plainHash": "36f4126f261c",
-      "partyHash": "df23500e77ac",
-      "keywords": [
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]特殊回避:3回": {
-      "width": null,
-      "plainHash": "498f77f9f2ba",
-      "partyHash": "4dea12b8c4f5",
-      "keywords": [
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[5人]吸収付与:20%(1回のスキル発動で最大HPの半分まで回復可能)": {
       "width": null,
       "plainHash": "d01d273d0114",
@@ -347,19 +308,6 @@
       ],
       "otherCount": 2
     },
-    "[5人]再行動率上昇:15%": {
-      "width": null,
-      "plainHash": "d1afee8338f6",
-      "partyHash": "1f616a8b4abc",
-      "keywords": [
-        {
-          "keyword": "再行動",
-          "zh": "再行动率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[5人]HP保護追加:200%": {
       "width": 474,
       "plainHash": "8b9ddf983828",
@@ -398,19 +346,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[5人]クリティカル率上昇:50%": {
-      "width": 474,
-      "plainHash": "ab825a2d2c95",
-      "partyHash": "b6476182b6ce",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
     },
     "[5人]クリティカルダメージ上昇:200%": {
       "width": 474,
@@ -555,11 +490,11 @@
     "[5人]攻撃力上昇:10%[5人]クリティカル率上昇:10%": {
       "width": null,
       "plainHash": "184ae34e8ae8",
-      "partyHash": "8d5c6f02601c",
+      "partyHash": "0498c77d5cd3",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 1
         }
       ],
@@ -568,11 +503,11 @@
     "[5人]攻撃力上昇:10%[5人]クリティカル率上昇:10%[5人]クリティカルダメージ上昇:12%": {
       "width": null,
       "plainHash": "bb1f1caaaa63",
-      "partyHash": "f98354260a58",
+      "partyHash": "6e9c68ed4a84",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 1
         },
         {
@@ -605,12 +540,12 @@
     },
     "[5人]攻撃力上昇:10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]クリティカル率上昇:10%": {
       "width": null,
-      "plainHash": "f4f80b575f40",
-      "partyHash": "65c82ca952b0",
+      "plainHash": "c189effd8212",
+      "partyHash": "61633bbe75d3",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 2
         }
       ],
@@ -618,8 +553,8 @@
     },
     "[5人]攻撃力上昇:10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:10%": {
       "width": null,
-      "plainHash": "6ce7d24e6973",
-      "partyHash": "46593bf17d8b",
+      "plainHash": "0539a807ebec",
+      "partyHash": "5953d092957b",
       "keywords": [
         {
           "keyword": "スキルダメージ",
@@ -631,15 +566,15 @@
     },
     "[5人]攻撃力上昇:10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[討伐開始時]ノーマルパネル2個~3個をチョコレート回復パネルに変化する": {
       "width": null,
-      "plainHash": "7fdb47352d02",
-      "partyHash": "d8ca97629fc8",
+      "plainHash": "f06383fa2555",
+      "partyHash": "a159a98e73cf",
       "keywords": [],
       "otherCount": 5
     },
     "[5人]攻撃力上昇:10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[自身]回避率上昇:65%、3ターン目以降40%": {
       "width": null,
-      "plainHash": "9a25750fb52c",
-      "partyHash": "c728b99156f1",
+      "plainHash": "d741f102e935",
+      "partyHash": "60ec94602655",
       "keywords": [
         {
           "keyword": "回避",
@@ -691,12 +626,12 @@
     },
     "[5人]攻撃力上昇:10%[自身]回避率上昇:65%、3ターン目以降40%": {
       "width": null,
-      "plainHash": "d377c733336c",
-      "partyHash": "89c27e7339da",
+      "plainHash": "c4b66b131672",
+      "partyHash": "92f523285267",
       "keywords": [
         {
           "keyword": "回避",
-          "zh": "回避率",
+          "zh": "回避",
           "line": 1
         }
       ],
@@ -813,19 +748,19 @@
     },
     "[5人]攻撃力上昇:15%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍": {
       "width": null,
-      "plainHash": "11d979653164",
-      "partyHash": "4ed0ece7e63c",
+      "plainHash": "df1386e874b5",
+      "partyHash": "9a9ea9cdff3d",
       "keywords": [],
       "otherCount": 4
     },
     "[5人]攻撃力上昇:15%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]クリティカル率上昇:10%": {
       "width": null,
-      "plainHash": "51139e1e943c",
-      "partyHash": "a41a9fa86a9d",
+      "plainHash": "d2cf9e1adc67",
+      "partyHash": "6ccaedbabced",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 2
         }
       ],
@@ -833,8 +768,8 @@
     },
     "[5人]攻撃力上昇:15%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]シャインクリスタルドロップ率上昇:10%": {
       "width": null,
-      "plainHash": "2df8fa2dfeea",
-      "partyHash": "2727321f1c67",
+      "plainHash": "9bfc2782039c",
+      "partyHash": "1ca13cf22d1f",
       "keywords": [
         {
           "keyword": "シャインクリスタルドロップ",
@@ -890,12 +825,12 @@
     },
     "[5人]攻撃力上昇:15%[自身]回避率上昇:80%、3ターン目以降50%": {
       "width": null,
-      "plainHash": "c19eafd647a5",
-      "partyHash": "5f5a55db9f37",
+      "plainHash": "dedde4f8d166",
+      "partyHash": "acb98145debe",
       "keywords": [
         {
           "keyword": "回避",
-          "zh": "回避率",
+          "zh": "回避",
           "line": 1
         }
       ],
@@ -937,22 +872,22 @@
     },
     "[5人]攻撃力上昇:22%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]クリティカル率上昇:20%[5人]クリティカルダメージ上昇:30%[自身]回避率上昇:80%、3ターン目以降50%": {
       "width": null,
-      "plainHash": "ca9456eb9459",
-      "partyHash": "4c8ceb4409b7",
+      "plainHash": "bb74434ad2d5",
+      "partyHash": "eeac345479e2",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 2
         },
         {
           "keyword": "クリティカル",
-          "zh": "暴击伤害",
+          "zh": "暴击",
           "line": 3
         },
         {
           "keyword": "回避",
-          "zh": "回避率",
+          "zh": "回避",
           "line": 4
         }
       ],
@@ -960,8 +895,8 @@
     },
     "[5人]攻撃力上昇:25%[5人][ボス戦闘時]攻撃力上昇:35%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:15%": {
       "width": null,
-      "plainHash": "cbd4b361a2ff",
-      "partyHash": "8d2ceed66b42",
+      "plainHash": "216690f5b686",
+      "partyHash": "5087d18d7ce3",
       "keywords": [
         {
           "keyword": "スキルダメージ",
@@ -1289,26 +1224,26 @@
     },
     "[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍": {
       "width": null,
-      "plainHash": "2e3a1d62d3f2",
-      "partyHash": "b0b77d32ca46",
+      "plainHash": "661ce135b6e0",
+      "partyHash": "e3d9817045d3",
       "keywords": [],
       "otherCount": 3
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍": {
       "width": null,
-      "plainHash": "6a122f2c17d2",
-      "partyHash": "3be9ab0c0097",
+      "plainHash": "bd9f57a24f76",
+      "partyHash": "331ee13f0c34",
       "keywords": [],
       "otherCount": 2
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]クリティカル率上昇:10%": {
       "width": null,
-      "plainHash": "57693cf91306",
-      "partyHash": "ecac240e2ad4",
+      "plainHash": "e532a90125b7",
+      "partyHash": "68ef231d268d",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 1
         }
       ],
@@ -1316,8 +1251,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:10%": {
       "width": null,
-      "plainHash": "568ea65384e9",
-      "partyHash": "428f4c979b92",
+      "plainHash": "ed156e77c544",
+      "partyHash": "f0d8369ca807",
       "keywords": [
         {
           "keyword": "スキルダメージ",
@@ -1329,8 +1264,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:8%[5人]ボスダメージ上昇:10%": {
       "width": null,
-      "plainHash": "e3e4ff813556",
-      "partyHash": "54a21d9a061b",
+      "plainHash": "40a9cdc75a06",
+      "partyHash": "9a790e7ee635",
       "keywords": [
         {
           "keyword": "スキルダメージ",
@@ -1347,8 +1282,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]ボスダメージ上昇:10%": {
       "width": null,
-      "plainHash": "06df7d6e06f2",
-      "partyHash": "0ed8619386c5",
+      "plainHash": "2edae81fc060",
+      "partyHash": "34bec3a03126",
       "keywords": [
         {
           "keyword": "ボスダメージ",
@@ -1360,8 +1295,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.28倍)": {
       "width": null,
-      "plainHash": "c5ed4ff6bfc5",
-      "partyHash": "3b06dd172f68",
+      "plainHash": "8e8bbcef3e30",
+      "partyHash": "a6dc26410ad8",
       "keywords": [],
       "otherCount": 4
     },
@@ -1374,8 +1309,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.6倍)": {
       "width": null,
-      "plainHash": "e68056f15689",
-      "partyHash": "4f59de3f7c26",
+      "plainHash": "03155afc79b0",
+      "partyHash": "375f06aacae8",
       "keywords": [],
       "otherCount": 4
     },
@@ -1388,8 +1323,8 @@
     },
     "[5人]それぞれの好感度に応じて攻撃力上昇:最大10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍": {
       "width": null,
-      "plainHash": "63dc8a9ea695",
-      "partyHash": "e3cdd25a54d8",
+      "plainHash": "7aa055197edb",
+      "partyHash": "fecfa50ad235",
       "keywords": [],
       "otherCount": 4
     },
@@ -1822,19 +1757,6 @@
       ],
       "otherCount": 2
     },
-    "[攻撃タイプ1人]クリティカルダメージ上昇:100%": {
-      "width": null,
-      "plainHash": "1453f9eff553",
-      "partyHash": "153a081ea283",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[攻撃タイプ1人]確定ガッツ:3回": {
       "width": null,
       "plainHash": "5d2517124649",
@@ -2203,19 +2125,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]特殊回避:3回": {
-      "width": null,
-      "plainHash": "3bf30beb7f92",
-      "partyHash": "5e3283b681fb",
-      "keywords": [
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[自身]挑発": {
       "width": 474,
       "plainHash": "8992fb46aa61",
@@ -2372,19 +2281,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]クリティカル率上昇:40%": {
-      "width": 474,
-      "plainHash": "1158edadb2b0",
-      "partyHash": "01dbe7c5a7a6",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[自身]クリティカルダメージ上昇:自身の「現在HP/最大HP」×150%": {
       "width": null,
       "plainHash": "eb1112381e9c",
@@ -2452,8 +2348,8 @@
     },
     "[自身]100%の確率で反撃4倍(超反撃時さらに2倍)": {
       "width": null,
-      "plainHash": "6f3231635ca3",
-      "partyHash": "73a4e6d8fbb7",
+      "plainHash": "10fde7745a9b",
+      "partyHash": "868b4d8ed740",
       "keywords": [
         {
           "keyword": "反撃",
@@ -2528,11 +2424,11 @@
     "[自身]攻撃力上昇:100%[自身]再行動率上昇:60%": {
       "width": null,
       "plainHash": "feb3a6d10c69",
-      "partyHash": "7fc21a6b1aa7",
+      "partyHash": "5b4361f112d6",
       "keywords": [
         {
           "keyword": "再行動",
-          "zh": "再行动率",
+          "zh": "再行动",
           "line": 1
         }
       ],
@@ -3011,12 +2907,12 @@
     },
     "[自身]最大HPの200%までHPを維持可能": {
       "width": 474,
-      "plainHash": "8cb874d1822b",
-      "partyHash": "2348905050a2",
+      "plainHash": "0d534817a1c6",
+      "partyHash": "710487d78382",
       "keywords": [
         {
           "keyword": "HPを維持可能",
-          "zh": "HP可维持",
+          "zh": "HP维持上限",
           "line": 0
         }
       ],
@@ -3149,11 +3045,11 @@
     "[自身のスキルLv(1~5)人]攻撃力上昇:18%[5人]クリティカル率上昇:10%": {
       "width": null,
       "plainHash": "ec454b673b70",
-      "partyHash": "e7d0411112ef",
+      "partyHash": "eafd59c8573f",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 1
         }
       ],
@@ -3162,11 +3058,11 @@
     "[自身のスキルLv(1~5)人]攻撃力上昇:18%[5人]クリティカル率上昇:10%[5人]クリティカルダメージ上昇:10%": {
       "width": null,
       "plainHash": "7c74bb0871ce",
-      "partyHash": "230787667d61",
+      "partyHash": "a594451f2d41",
       "keywords": [
         {
           "keyword": "クリティカル",
-          "zh": "暴击率",
+          "zh": "暴击",
           "line": 1
         },
         {
@@ -3326,8 +3222,8 @@
     },
     "自身のHPが0になった場合、討伐中に1度だけ敵のターン終了後、[5人]のHPを100%回復する(HPが0ではHP100%で復活)": {
       "width": null,
-      "plainHash": "ebdc2cd998dd",
-      "partyHash": "28be334f88dc",
+      "plainHash": "c4f4acc4f9c8",
+      "partyHash": "2859bf6148df",
       "keywords": [
         {
           "keyword": "復活",
@@ -3548,19 +3444,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]回避率上昇:60%、3ターン目以降30%": {
-      "width": null,
-      "plainHash": "9e66537bd5ee",
-      "partyHash": "d0fe7f981ec5",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 0
-        }
-      ],
-      "otherCount": 4
-    },
     "ソーラードライブの効果上昇:100%※PTに七草乙女団の何れかがいる場合、上昇量を:300%に変更": {
       "width": null,
       "plainHash": "05f6da29f7b4",
@@ -3613,19 +3496,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[自身]クリティカル率上昇:10%": {
-      "width": null,
-      "plainHash": "a034c4d3b65c",
-      "partyHash": "4bf4289dca08",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
     },
     "[5人]与ダメージ上昇:自身の「現在HP/最大HP」×100%": {
       "width": null,
@@ -3704,6 +3574,32 @@
       "plainHash": "2c385512411d",
       "partyHash": "6c60cca126f9",
       "keywords": [],
+      "otherCount": 2
+    },
+    "[5人]クリティカル率上昇:50%": {
+      "width": 474,
+      "plainHash": "ab825a2d2c95",
+      "partyHash": "b6476182b6ce",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカル率上昇:40%": {
+      "width": 474,
+      "plainHash": "1158edadb2b0",
+      "partyHash": "01dbe7c5a7a6",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
       "otherCount": 2
     },
     "[2人]攻撃力上昇:10%": {
@@ -4926,6 +4822,58 @@
       "width": null,
       "plainHash": "72f0b6626574",
       "partyHash": "cdd693c3d8a9",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカルダメージ上昇:20%": {
+      "width": null,
+      "plainHash": "12f4a9062fc3",
+      "partyHash": "cec08e8d6fec",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカルダメージ上昇:30%": {
+      "width": null,
+      "plainHash": "25ae32fd6278",
+      "partyHash": "6a8f95ed4879",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカルダメージ上昇:35%": {
+      "width": null,
+      "plainHash": "f106491beeeb",
+      "partyHash": "b8a0d88b98a1",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカルダメージ上昇:50%": {
+      "width": null,
+      "plainHash": "5a5a9d9607a6",
+      "partyHash": "f7e4141ee479",
       "keywords": [
         {
           "keyword": "クリティカル",
@@ -6395,6 +6343,45 @@
       ],
       "otherCount": 2
     },
+    "[5人]クリティカル率上昇:10%": {
+      "width": null,
+      "plainHash": "309c59bb2b91",
+      "partyHash": "e575f455d126",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカル率上昇:20%": {
+      "width": null,
+      "plainHash": "21403a83a30b",
+      "partyHash": "2cc6dbbe2f77",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]クリティカル率上昇:30%": {
+      "width": null,
+      "plainHash": "8ce044016499",
+      "partyHash": "f224319f6707",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
     "[自身]追撃10%": {
       "width": null,
       "plainHash": "78f1339a7de2",
@@ -7063,6 +7050,32 @@
       ],
       "otherCount": 2
     },
+    "[自身]再行動率上昇:50%": {
+      "width": null,
+      "plainHash": "ea520896366c",
+      "partyHash": "1f056c9ffdda",
+      "keywords": [
+        {
+          "keyword": "再行動",
+          "zh": "再行动",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]再行動率上昇:60%": {
+      "width": null,
+      "plainHash": "6bc82d97ae6d",
+      "partyHash": "90983d56cfc3",
+      "keywords": [
+        {
+          "keyword": "再行動",
+          "zh": "再行动",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
     "ソーラードライブの効果上昇:10%": {
       "width": null,
       "plainHash": "fe635fd5a642",
@@ -7588,6 +7601,58 @@
       "width": null,
       "plainHash": "451fc5448407",
       "partyHash": "e27c6db1fb30",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカルダメージ上昇:150%": {
+      "width": null,
+      "plainHash": "ec965788c632",
+      "partyHash": "e4c10a8af904",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカルダメージ上昇:200%": {
+      "width": null,
+      "plainHash": "dee286a4b0d4",
+      "partyHash": "e41dd808a5d4",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカルダメージ上昇:10%": {
+      "width": null,
+      "plainHash": "fdb912886c6e",
+      "partyHash": "3441202aa7ff",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカルダメージ上昇:50%": {
+      "width": null,
+      "plainHash": "894830d6ca75",
+      "partyHash": "bb411b4d7ba1",
       "keywords": [
         {
           "keyword": "クリティカル",
@@ -8300,6 +8365,19 @@
       ],
       "otherCount": 2
     },
+    "[5人]再行動率上昇:15%": {
+      "width": null,
+      "plainHash": "d1afee8338f6",
+      "partyHash": "74b67b0ace5c",
+      "keywords": [
+        {
+          "keyword": "再行動",
+          "zh": "再行动",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
     "[5人]攻撃力上昇:討伐中のソーラードライブ発動回数x10%(最大3回)": {
       "width": null,
       "plainHash": "e1ae39abf6bd",
@@ -8901,6 +8979,45 @@
       ],
       "otherCount": 2
     },
+    "[敵全体]攻撃力低下:20%": {
+      "width": null,
+      "plainHash": "d5324a99e8fb",
+      "partyHash": "3758421bf713",
+      "keywords": [
+        {
+          "keyword": "攻撃力低下",
+          "zh": "攻击力降低",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[敵全体]攻撃力低下:40%": {
+      "width": null,
+      "plainHash": "fa28cbccc470",
+      "partyHash": "6dc885552a47",
+      "keywords": [
+        {
+          "keyword": "攻撃力低下",
+          "zh": "攻击力降低",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[敵全体]攻撃力低下:50%": {
+      "width": null,
+      "plainHash": "3b492433ada4",
+      "partyHash": "bd206f977a2d",
+      "keywords": [
+        {
+          "keyword": "攻撃力低下",
+          "zh": "攻击力降低",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
     "[自身]回避率上昇:20%": {
       "width": null,
       "plainHash": "cb5c570c7885",
@@ -8957,6 +9074,32 @@
       "width": null,
       "plainHash": "65203ae7325e",
       "partyHash": "d343db041016",
+      "keywords": [
+        {
+          "keyword": "回避",
+          "zh": "回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]回避率上昇:50%": {
+      "width": null,
+      "plainHash": "c0300d3fc98f",
+      "partyHash": "8103a9dbb1c2",
+      "keywords": [
+        {
+          "keyword": "回避",
+          "zh": "回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]回避率上昇:70%": {
+      "width": null,
+      "plainHash": "97367976fed4",
+      "partyHash": "44dcc5753fc5",
       "keywords": [
         {
           "keyword": "回避",
@@ -9328,58 +9471,6 @@
       ],
       "otherCount": 2
     },
-    "[5人]クリティカルダメージ上昇:20%": {
-      "width": null,
-      "plainHash": "12f4a9062fc3",
-      "partyHash": "df2a89846624",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]クリティカルダメージ上昇:30%": {
-      "width": null,
-      "plainHash": "25ae32fd6278",
-      "partyHash": "f51ee8f1934e",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]クリティカルダメージ上昇:35%": {
-      "width": null,
-      "plainHash": "f106491beeeb",
-      "partyHash": "246b190e2105",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]クリティカルダメージ上昇:50%": {
-      "width": null,
-      "plainHash": "5a5a9d9607a6",
-      "partyHash": "d566468a82a7",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[5人]敵数に応じスキルダメージ上昇:(1体:100%、2体:80%、3体:50%)": {
       "width": null,
       "plainHash": "77df9da527f7",
@@ -9594,12 +9685,12 @@
     },
     "[5人]最大HPの150%までHPを維持可能": {
       "width": null,
-      "plainHash": "e9636bbadda9",
-      "partyHash": "01fec3018e91",
+      "plainHash": "5bfef1f4e33b",
+      "partyHash": "7b15a987f6e5",
       "keywords": [
         {
           "keyword": "HPを維持可能",
-          "zh": "维持",
+          "zh": "HP维持上限",
           "line": 0
         }
       ],
@@ -9607,12 +9698,12 @@
     },
     "[5人]最大HPの200%までHPを維持可能": {
       "width": null,
-      "plainHash": "c9674cef5b61",
-      "partyHash": "2adafa655b22",
+      "plainHash": "abe4198d9ebf",
+      "partyHash": "f6e4c6c2308c",
       "keywords": [
         {
           "keyword": "HPを維持可能",
-          "zh": "维持",
+          "zh": "HP维持上限",
           "line": 0
         }
       ],
@@ -9620,12 +9711,12 @@
     },
     "[5人]最大HPの300%までHPを維持可能": {
       "width": null,
-      "plainHash": "d159701b3d0d",
-      "partyHash": "1c3d73e2e39f",
+      "plainHash": "8005161cdb6a",
+      "partyHash": "09a15b2b4f4d",
       "keywords": [
         {
           "keyword": "HPを維持可能",
-          "zh": "维持",
+          "zh": "HP维持上限",
           "line": 0
         }
       ],
@@ -9633,12 +9724,12 @@
     },
     "[5人]最大HPの500%までHPを維持可能": {
       "width": null,
-      "plainHash": "5c2b9c25dcb3",
-      "partyHash": "0fd209de7698",
+      "plainHash": "64d747058272",
+      "partyHash": "fad420d8dc13",
       "keywords": [
         {
           "keyword": "HPを維持可能",
-          "zh": "维持",
+          "zh": "HP维持上限",
           "line": 0
         }
       ],
@@ -10016,6 +10107,45 @@
       ],
       "otherCount": 4
     },
+    "[自身]回避率上昇:65%、3ターン目以降40%": {
+      "width": null,
+      "plainHash": "4a3bd5b820ba",
+      "partyHash": "59257ce3b562",
+      "keywords": [
+        {
+          "keyword": "回避",
+          "zh": "回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 4
+    },
+    "[自身]回避率上昇:80%、3ターン目以降50%": {
+      "width": null,
+      "plainHash": "3c963c17acbf",
+      "partyHash": "08673d05444c",
+      "keywords": [
+        {
+          "keyword": "回避",
+          "zh": "回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 4
+    },
+    "[自身]回避率上昇:60%、3ターン目以降30%": {
+      "width": null,
+      "plainHash": "e3084f9a1dbe",
+      "partyHash": "de4bf7487877",
+      "keywords": [
+        {
+          "keyword": "回避",
+          "zh": "回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 4
+    },
     "[自身]迎撃ダメージ上昇:100%": {
       "width": null,
       "plainHash": "ef8ca0db3127",
@@ -10150,6 +10280,45 @@
       "width": null,
       "plainHash": "e6769d7a2e20",
       "partyHash": "433946148156",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカル率上昇:30%": {
+      "width": null,
+      "plainHash": "7c9a6c54e3cf",
+      "partyHash": "d9aaf941ce77",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカル率上昇:50%": {
+      "width": null,
+      "plainHash": "837ed1cc7dc0",
+      "partyHash": "1027ae227ce6",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]クリティカル率上昇:10%": {
+      "width": null,
+      "plainHash": "a034c4d3b65c",
+      "partyHash": "4bf4289dca08",
       "keywords": [
         {
           "keyword": "クリティカル",
@@ -10569,45 +10738,6 @@
       ],
       "otherCount": 2
     },
-    "[5人]クリティカル率上昇:10%": {
-      "width": null,
-      "plainHash": "309c59bb2b91",
-      "partyHash": "d090b752e6ee",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]クリティカル率上昇:20%": {
-      "width": null,
-      "plainHash": "21403a83a30b",
-      "partyHash": "22d89ef520f1",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[5人]クリティカル率上昇:30%": {
-      "width": null,
-      "plainHash": "8ce044016499",
-      "partyHash": "8d3e719bb656",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[5人]自身が被攻撃次ターン中、与ダメージ上昇:20%": {
       "width": null,
       "plainHash": "ec9428ff03b7",
@@ -10685,45 +10815,6 @@
         }
       ],
       "otherCount": 5
-    },
-    "[敵全体]攻撃力低下:20%": {
-      "width": null,
-      "plainHash": "763a553b0b76",
-      "partyHash": "9a52b89c53f0",
-      "keywords": [
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[敵全体]攻撃力低下:40%": {
-      "width": null,
-      "plainHash": "b04f8bc11241",
-      "partyHash": "21d3321a378c",
-      "keywords": [
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[敵全体]攻撃力低下:50%": {
-      "width": null,
-      "plainHash": "b394a9ffcdfc",
-      "partyHash": "d0752be9ecec",
-      "keywords": [
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
     },
     "[敵全体]被ダメージ上昇:10%": {
       "width": null,
@@ -10875,6 +10966,19 @@
       "width": null,
       "plainHash": "49370a3b0e82",
       "partyHash": "cafa032d6e0d",
+      "keywords": [
+        {
+          "keyword": "クリティカル",
+          "zh": "暴击",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[攻撃タイプ1人]クリティカルダメージ上昇:100%": {
+      "width": null,
+      "plainHash": "1453f9eff553",
+      "partyHash": "4c06156cd4c5",
       "keywords": [
         {
           "keyword": "クリティカル",
@@ -11136,6 +11240,19 @@
       "width": null,
       "plainHash": "8ef536d355f4",
       "partyHash": "d4ce11a86d60",
+      "keywords": [
+        {
+          "keyword": "特殊回避",
+          "zh": "特殊回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[自身]特殊回避:3回": {
+      "width": null,
+      "plainHash": "4f66798bae9f",
+      "partyHash": "0d413810c1a2",
       "keywords": [
         {
           "keyword": "特殊回避",
@@ -11925,58 +12042,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]回避率上昇:65%、3ターン目以降40%": {
-      "width": null,
-      "plainHash": "801d204ecb15",
-      "partyHash": "7a3bec34fc40",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 0
-        }
-      ],
-      "otherCount": 4
-    },
-    "[自身]回避率上昇:80%、3ターン目以降50%": {
-      "width": null,
-      "plainHash": "36bdcc462d38",
-      "partyHash": "b6be11fb7f24",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 0
-        }
-      ],
-      "otherCount": 4
-    },
-    "[自身]回避率上昇:50%": {
-      "width": null,
-      "plainHash": "c0300d3fc98f",
-      "partyHash": "561b1db9bf30",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]回避率上昇:70%": {
-      "width": null,
-      "plainHash": "97367976fed4",
-      "partyHash": "f50e01757a49",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
     "[自身]与ダメージ上昇:100%": {
       "width": 474,
       "plainHash": "3e9a6a19b643",
@@ -11998,110 +12063,6 @@
         {
           "keyword": "与ダメージ上昇",
           "zh": "造成的伤害提升",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]再行動率上昇:50%": {
-      "width": null,
-      "plainHash": "ea520896366c",
-      "partyHash": "804d444aea18",
-      "keywords": [
-        {
-          "keyword": "再行動",
-          "zh": "再行动率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]再行動率上昇:60%": {
-      "width": null,
-      "plainHash": "6bc82d97ae6d",
-      "partyHash": "3bd3fa22773f",
-      "keywords": [
-        {
-          "keyword": "再行動",
-          "zh": "再行动率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカル率上昇:30%": {
-      "width": null,
-      "plainHash": "7c9a6c54e3cf",
-      "partyHash": "22b1d6f56b97",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカル率上昇:50%": {
-      "width": null,
-      "plainHash": "837ed1cc7dc0",
-      "partyHash": "c1522a74865d",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカルダメージ上昇:150%": {
-      "width": 474,
-      "plainHash": "ec965788c632",
-      "partyHash": "e4c10a8af904",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカルダメージ上昇:200%": {
-      "width": 474,
-      "plainHash": "dee286a4b0d4",
-      "partyHash": "e41dd808a5d4",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカルダメージ上昇:10%": {
-      "width": null,
-      "plainHash": "fdb912886c6e",
-      "partyHash": "45c84bbc5d5c",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 0
-        }
-      ],
-      "otherCount": 2
-    },
-    "[自身]クリティカルダメージ上昇:50%": {
-      "width": null,
-      "plainHash": "894830d6ca75",
-      "partyHash": "7df9ae446034",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
           "line": 0
         }
       ],
@@ -12625,6 +12586,45 @@
       ],
       "otherCount": 2
     },
+    "[5人]特殊回避:1回": {
+      "width": null,
+      "plainHash": "bb207d866de5",
+      "partyHash": "bfe64fca995b",
+      "keywords": [
+        {
+          "keyword": "特殊回避",
+          "zh": "特殊回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]特殊回避:2回": {
+      "width": null,
+      "plainHash": "585fc804ccd7",
+      "partyHash": "02848b1c3e01",
+      "keywords": [
+        {
+          "keyword": "特殊回避",
+          "zh": "特殊回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
+    "[5人]特殊回避:3回": {
+      "width": null,
+      "plainHash": "98c8d1b3db02",
+      "partyHash": "aefbe152dff8",
+      "keywords": [
+        {
+          "keyword": "特殊回避",
+          "zh": "特殊回避",
+          "line": 0
+        }
+      ],
+      "otherCount": 2
+    },
     "[自身]自身がクリティカル攻撃を行った次ターン中、与ダメージ上昇:50%(ターン中3回)": {
       "width": null,
       "plainHash": "630642c0efe6",
@@ -13079,39 +13079,6 @@
       "keywords": [],
       "otherCount": 5
     },
-    "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[突属性5人]攻撃力上昇15%": {
-      "width": null,
-      "plainHash": "197c3f606907",
-      "partyHash": "2c39bea957ca",
-      "keywords": [],
-      "otherCount": 5
-    },
-    "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[2人]攻撃属性追加:斬[突属性5人]攻撃力上昇25%": {
-      "width": null,
-      "plainHash": "31153b9182d3",
-      "partyHash": "e726cc72bf01",
-      "keywords": [
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 1
-        }
-      ],
-      "otherCount": 7
-    },
-    "[5人]PTの属性数に応じ攻撃力上昇:(1属性:60%、2属性:40%、3属性以上:20%)[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍[3人]攻撃属性追加:斬[突属性5人]攻撃力上昇55%": {
-      "width": null,
-      "plainHash": "a5fc18b735d0",
-      "partyHash": "23e564fe55a2",
-      "keywords": [
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 2
-        }
-      ],
-      "otherCount": 12
-    },
     "[5人]PTの属性数に応じ攻撃力上昇:(1属性:60%、2属性:40%、3属性以上:20%)": {
       "width": null,
       "plainHash": "fc57235fcf5c",
@@ -13170,106 +13137,12 @@
       "keywords": [],
       "otherCount": 5
     },
-    "[5人]ターン経過に応じ、戦闘終了まで攻撃力上昇:20%(15ターンで最大)[5人]特殊回避:3回[5人]クリティカル率上昇:40%": {
-      "width": null,
-      "plainHash": "e7c89f3ab569",
-      "partyHash": "c988cdf1eb82",
-      "keywords": [
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 1
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 2
-        }
-      ],
-      "otherCount": 7
-    },
     "[5人]ターン経過に応じ、戦闘終了まで攻撃力上昇:20%(15ターンで最大)": {
       "width": null,
       "plainHash": "0c0e4cb964a4",
       "partyHash": "e3a7c726f53d",
       "keywords": [],
       "otherCount": 3
-    },
-    "[自身]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)[5人]ターン経過に応じ、戦闘終了まで攻撃力上昇:20%(15ターンで最大)[5人]特殊回避:3回[5人]クリティカル率上昇:40%[5人]クリティカルダメージ上昇:200%[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍": {
-      "width": null,
-      "plainHash": "b300095cd2fc",
-      "partyHash": "072fb2c9c1ff",
-      "keywords": [
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 0
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 4
-        }
-      ],
-      "otherCount": 15
-    },
-    "[自身]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)[5人]特殊回避:3回[5人]クリティカル率上昇:40%[5人]クリティカルダメージ上昇:200%[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍[5人]弱点属性ダメージ上昇:自身の「現在HP/最大HP」×100%[5人]ボスダメージ上昇:自身の「現在HP/最大HP」×100%[5人]ターン経過に応じ攻撃力上昇:20%(15ターンで最大)[敵全体]スキル発動率低下:40%------------儚い夢の小悪魔------------[5人]最大HPの500%までHPを維持可能[自身]毎ターン100%の確率で最大HPの30%回復する": {
-      "width": null,
-      "plainHash": "ac7c9f38f1f3",
-      "partyHash": "5316715e0333",
-      "keywords": [
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 0
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 1
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 6
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 8
-        },
-        {
-          "keyword": "儚い夢の小悪魔",
-          "zh": "幻梦小恶魔",
-          "line": 9
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 10
-        }
-      ],
-      "otherCount": 28
     },
     "[5人]弱点属性ダメージ上昇:自身の「現在HP/最大HP」×100%": {
       "width": null,
@@ -13317,54 +13190,6 @@
       ],
       "otherCount": 3
     },
-    "[5人]3回ダメージ無効化[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで攻撃力上昇:40%(戦闘中5回)[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで防御力上昇:40%(戦闘中5回)[5人]最大HPの200%までHPを維持可能[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで与ダメージ上昇:40%(戦闘中5回)[5人]味方がアビリティでオーバーヒールした直後、戦闘終了までクリティカル率上昇:16%(戦闘中5回)": {
-      "width": null,
-      "plainHash": "14672dc0c7ec",
-      "partyHash": "6fc1b9850efb",
-      "keywords": [
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 0
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 1
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 2
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 3
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 4
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 4
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 5
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 5
-        }
-      ],
-      "otherCount": 16
-    },
     "[5人]味方がアビリティでオーバーヒールした直後、戦闘終了までクリティカル率上昇:16%(戦闘中5回)": {
       "width": null,
       "plainHash": "d0ecd248d865",
@@ -13382,89 +13207,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[5人]自身がスキルを発動した次ターン中、再行動率上昇(上限解放):50%[5人][参戦]3ターンごとに、最大HPの40%回復する[5人]HP保護追加:200%[5人]3回ダメージ無効化[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで攻撃力上昇:40%(最大5回)[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで防御力上昇:40%(最大5回)[5人]最大HPの200%までHPを維持可能[5人]味方がアビリティでオーバーヒールした直後、戦闘終了まで与ダメージ上昇:40%(最大5回)[5人]味方がアビリティでオーバーヒールした直後、戦闘終了までクリティカル率上昇:16%(最大5回)自身のHPが0になった場合、討伐中に1度だけ敵のターン終了後、[5人]のHPを100%回復する(HPが0ではHP100%で復活)------------儚い夢のナース------------[5人]味方が攻撃を受ける直前、ターン終了までHP保護追加:200%(ターン中1回)[5人]味方が敵から攻撃を受けた直後、最大HPの10%回復する": {
-      "width": null,
-      "plainHash": "380adc1d4257",
-      "partyHash": "129916ebcb9e",
-      "keywords": [
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 0
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 0
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 1
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 2
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 3
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 4
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 5
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 6
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 7
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 7
-        },
-        {
-          "keyword": "オーバーヒール",
-          "zh": "超量治疗",
-          "line": 8
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 8
-        },
-        {
-          "keyword": "復活",
-          "zh": "复活",
-          "line": 9
-        },
-        {
-          "keyword": "儚い夢のナース",
-          "zh": "幻梦护士",
-          "line": 10
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 11
-        }
-      ],
-      "otherCount": 35
     },
     "[5人]自身がスキルを発動した次ターン中、再行動率上昇(上限解放):50%": {
       "width": null,
@@ -13559,118 +13301,6 @@
       ],
       "otherCount": 3
     },
-    "[5人]攻撃力上昇:35%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:20%[自身]再行動率上昇:50%[自身]追撃30%": {
-      "width": null,
-      "plainHash": "4994a4bb30f1",
-      "partyHash": "9730dca2b823",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 3
-        },
-        {
-          "keyword": "追撃",
-          "zh": "追击",
-          "line": 4
-        }
-      ],
-      "otherCount": 10
-    },
-    "[自身]挑発(小)[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.28倍)[5人]防御力上昇:30%": {
-      "width": null,
-      "plainHash": "b893b1c165a0",
-      "partyHash": "80f2cee73467",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        }
-      ],
-      "otherCount": 7
-    },
-    "[自身]防御力上昇:70%、防御時軽減率上昇:7.5%[自身]挑発(小)[自身]確率ガッツ:3回[5人]自身が被攻撃次ターン中、スキル発動率※:2倍[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.28倍)[5人]防御力上昇:30%": {
-      "width": null,
-      "plainHash": "962b4fe5debd",
-      "partyHash": "ea90a22cfbc8",
-      "keywords": [
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "スキル発動率※",
-          "zh": "技能发动率※",
-          "line": 3
-        }
-      ],
-      "otherCount": 16
-    },
-    "[自身]防御力上昇:70%、防御時軽減率上昇:7.5%[自身]挑発(小)[自身]確率ガッツ:3回[5人]自身が被攻撃次ターン中、与ダメージ上昇:50%(ターン中1回)[5人]自身が被攻撃次ターン中、スキル発動率※:2倍[5人]自身が被攻撃次ターン中、弱点属性ダメージ上昇:50%(ターン中1回)[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.28倍)[5人]防御力上昇:30%[5人][参戦]防壁30%[5人]2回ダメージ無効化[攻撃タイプ1人]自身が被攻撃次ターン中、攻撃力上昇:150%(ターン中1回)": {
-      "width": null,
-      "plainHash": "315520ebf536",
-      "partyHash": "ec84cb5e1748",
-      "keywords": [
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 3
-        },
-        {
-          "keyword": "スキル発動率※",
-          "zh": "技能发动率※",
-          "line": 4
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 8
-        },
-        {
-          "keyword": "防壁",
-          "zh": "屏障",
-          "line": 8
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 9
-        }
-      ],
-      "otherCount": 35
-    },
     "[5人]自身が被攻撃次ターン中、弱点属性ダメージ上昇:50%(ターン中1回)": {
       "width": null,
       "plainHash": "79f65bcc1b2e",
@@ -13698,54 +13328,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]100%の確率で反撃5倍(超反撃時さらに4倍)[自身]挑発(小)[自身]確定ガッツ:2回[自身]防御力上昇:150%[5人]自身が防御を発動した次ターン開始時、最大HPの20%回復する(ターン中1回)[5人]防御力上昇:50%、防御時軽減率上昇:6%[5人]反撃ダメージ上昇:自身の「現在HP/最大HP」×100%[5人]クリティカル率上昇:30%[5人]クリティカルダメージ上昇:100%[5人]最大HPの150%までHPを維持可能[5人]防御力上昇:自身の「現在HP/最大HP」×100%": {
-      "width": null,
-      "plainHash": "2e9041d4d5e6",
-      "partyHash": "3685a79ac608",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 5
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 6
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 7
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 8
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 9
-        }
-      ],
-      "otherCount": 29
-    },
     "[5人]自身が防御を発動した次ターン開始時、最大HPの20%回復する(ターン中1回)": {
       "width": null,
       "plainHash": "baeec008def4",
@@ -13753,58 +13335,12 @@
       "keywords": [],
       "otherCount": 5
     },
-    "[5人]攻撃力上昇:20%[自身]攻撃力上昇:100%[自身]与ダメージ上昇:自身の「現在HP/最大HP」×150%[自身]自身がスキルを発動したそのターン中、攻撃力上昇:150%[自身]再行動率上昇:60%": {
-      "width": null,
-      "plainHash": "e6af81383ad2",
-      "partyHash": "ee2fb77b8aa5",
-      "keywords": [
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 2
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 4
-        }
-      ],
-      "otherCount": 12
-    },
     "[自身]自身がスキルを発動したそのターン中、攻撃力上昇:150%": {
       "width": null,
       "plainHash": "cce17899a644",
       "partyHash": "6ec634d62c86",
       "keywords": [],
       "otherCount": 3
-    },
-    "[5人]攻撃力上昇:20%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[自身]攻撃力上昇:100%[自身]与ダメージ上昇:自身の「現在HP/最大HP」×150%[自身]自身がスキルを発動したそのターン中、攻撃力上昇:150%[自身]再行動率上昇:60%[自身]自身がスキルを発動したそのターン中、クリティカル率変更:100%[自身]毎ターン50%の確率で戦闘終了まで、スキルダメージ上昇:50%(戦闘中5回抽選)": {
-      "width": null,
-      "plainHash": "3bdf853701e5",
-      "partyHash": "72c0a5f56afb",
-      "keywords": [
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 3
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 5
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 6
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 7
-        }
-      ],
-      "otherCount": 21
     },
     "[自身]自身がスキルを発動したそのターン中、クリティカル率変更:100%": {
       "width": null,
@@ -13831,136 +13367,6 @@
         }
       ],
       "otherCount": 4
-    },
-    "[5人]攻撃力上昇:15%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[自身]スキルダメージ上昇:18%": {
-      "width": null,
-      "plainHash": "7ffc711443b1",
-      "partyHash": "ffb2189db84d",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        }
-      ],
-      "otherCount": 6
-    },
-    "[自身]攻撃力上昇:35%[5人]攻撃力上昇:30%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[自身]スキルダメージ上昇:50%[自身]与ダメージ上昇:自身の「現在HP/最大HP」x50%": {
-      "width": null,
-      "plainHash": "5c50501135fe",
-      "partyHash": "3e3769de8e2e",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 3
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 4
-        }
-      ],
-      "otherCount": 11
-    },
-    "[5人]攻撃力上昇:45%[5人]防御力上昇:35%、防御時軽減率上昇:6%[自身]確率ガッツ:3回[自身]100%の確率で反撃4.5倍(超反撃時さらに2倍)[5人]1回ダメージ無効化[敵全体]攻撃力低下:50%": {
-      "width": null,
-      "plainHash": "d374ee58c0d5",
-      "partyHash": "bba287a3f29c",
-      "keywords": [
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 3
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 4
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 5
-        }
-      ],
-      "otherCount": 15
-    },
-    "[5人]攻撃力上昇:25%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]ボスダメージ上昇:15%[自身]回避率上昇:80%、3ターン目以降50%": {
-      "width": null,
-      "plainHash": "a1f6ac537758",
-      "partyHash": "22889ebacbc0",
-      "keywords": [
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 2
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 3
-        }
-      ],
-      "otherCount": 10
-    },
-    "[5人]攻撃力上昇:30%[5人]クリティカル率上昇:30%[5人]クリティカルダメージ上昇:40%[自身]挑発(小)[5人][参戦]防壁30%[自身]防御力上昇:50%[5人]防御力上昇:30%、防御時軽減率上昇:6%[自身]確率ガッツ:3回[自身]100%の確率で反撃4倍(超反撃時さらに2倍)": {
-      "width": null,
-      "plainHash": "86b3c34fcda7",
-      "partyHash": "7073cb456304",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 1
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 3
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 4
-        },
-        {
-          "keyword": "防壁",
-          "zh": "屏障",
-          "line": 4
-        },
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 6
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 7
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 8
-        }
-      ],
-      "otherCount": 20
     },
     "[敵全体]自身が被攻撃次ターン中、攻撃力低下:20%": {
       "width": null,
@@ -14977,8 +14383,8 @@
     },
     "[自身]自身がクリティカル攻撃を行った直後、スキル発動率:2倍": {
       "width": null,
-      "plainHash": "0bbad55fa720",
-      "partyHash": "60078fb08485",
+      "plainHash": "93b2b831ea63",
+      "partyHash": "84ccc1bdb3b0",
       "keywords": [],
       "otherCount": 3
     },
@@ -15062,49 +14468,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]ターン開始時、自身のHPが最大なら、スキル発動率変更:100%(累積なし)[5人]防御力上昇:100%[5人]防壁30%[5人]確定ガッツ:2回[5人]自身がスキルを発動するたび、戦闘終了まで防御力上昇:20%(戦闘中10回)[5人]自身がスキルを発動するたび、戦闘終了まで防御発動率上昇:1%(戦闘中10回)[5人]防御時軽減率上昇:10%[守護タイプ1人]確定ガッツ:3回[守護タイプ1人]防御力上昇:100%[敵全体]スキル発動率低下:20%[敵全体]与ダメージ低下:20%": {
-      "width": null,
-      "plainHash": "f8e58940d7d5",
-      "partyHash": "12f3d19a80ec",
-      "keywords": [
-        {
-          "keyword": "HPが最大",
-          "zh": "HP达到上限",
-          "line": 0
-        },
-        {
-          "keyword": "防壁",
-          "zh": "屏障",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 6
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 7
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 9
-        },
-        {
-          "keyword": "与ダメージ低下",
-          "zh": "造成的伤害降低",
-          "line": 10
-        }
-      ],
-      "otherCount": 27
-    },
     "[5人]自身がスキルを発動するたび、戦闘終了まで防御力上昇:20%(戦闘中10回)": {
       "width": null,
       "plainHash": "587b7031cb10",
@@ -15118,29 +14481,6 @@
       "partyHash": "90ebed3431d2",
       "keywords": [],
       "otherCount": 4
-    },
-    "[5人]攻撃力上昇:30%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:15%[5人]ボスダメージ上昇:15%[敵全体]スキル発動率低下:20%": {
-      "width": null,
-      "plainHash": "d7269f10b555",
-      "partyHash": "de7e0e898ea3",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 3
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 4
-        }
-      ],
-      "otherCount": 10
     },
     "[自身]自身が被攻撃次ターン中、連撃20%(ターン中1回)": {
       "width": null,
@@ -15729,34 +15069,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[5人]攻撃力上昇:10%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]クリティカル率上昇:20%[5人]クリティカルダメージ上昇:30%[自身]回避率上昇:80%、3ターン目以降50%[敵全体]スキル発動率低下:20%": {
-      "width": null,
-      "plainHash": "c5d866ef0f34",
-      "partyHash": "a293a7baef17",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 3
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 4
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 5
-        }
-      ],
-      "otherCount": 14
     },
     "[5人]自身がスキルを発動した次ターン中、攻撃力上昇:50%": {
       "width": 474,
@@ -17399,8 +16711,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.3倍": {
       "width": null,
-      "plainHash": "09d1c6d4baee",
-      "partyHash": "63151250fa68",
+      "plainHash": "831e1eac8924",
+      "partyHash": "10a8467db1d7",
       "keywords": [],
       "otherCount": 2
     },
@@ -17496,105 +16808,6 @@
       "partyHash": "218ee646567e",
       "keywords": [],
       "otherCount": 4
-    },
-    "[自身]確定ガッツ:3回[自身]100%の確率で反撃20倍[自身]最大HPの200%までHPを維持可能": {
-      "width": null,
-      "plainHash": "92eefe7896c5",
-      "partyHash": "2bb6bb1a5235",
-      "keywords": [
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP可维持",
-          "line": 2
-        }
-      ],
-      "otherCount": 7
-    },
-    "[自身]確定ガッツ:3回[自身]100%の確率で反撃20倍[自身]最大HPの200%までHPを維持可能[自身]防御力上昇:100%[自身]挑発[5人]HP保護追加:200%": {
-      "width": null,
-      "plainHash": "07d7bf77651e",
-      "partyHash": "1aa7e65c5dce",
-      "keywords": [
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP可维持",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 4
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 5
-        }
-      ],
-      "otherCount": 12
-    },
-    "[5人]「[自身]防御力上昇:自身の「現在HP/最大HP」×100%」を付与[自身]パーティメンバーがスキルを発動するたび、ターン終了時まで防御力上昇:12%[自身]確定ガッツ:3回[自身]100%の確率で反撃20倍[自身]最大HPの200%までHPを維持可能[自身]防御力上昇:100%[自身]挑発[自身]反撃ダメージ上昇:100%[自身]パーティメンバーがスキルを発動するたび、ターン終了時まで反撃ダメージ上昇:12%[5人]HP保護追加:200%[5人]スキル発動率:1.35倍[5人]攻撃を受ける直前、戦闘終了までその味方に対して防御力上昇:100%(最大300%)[5人]自身の防御力の50%を攻撃力に追加[自身以外4人]毎ターン30%の確率で最大HPの50%回復する": {
-      "width": null,
-      "plainHash": "3935b56e8ae7",
-      "partyHash": "48e3accd34c3",
-      "keywords": [
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 3
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP可维持",
-          "line": 4
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 6
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 7
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 8
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 9
-        }
-      ],
-      "otherCount": 34
     },
     "[5人]「[自身]防御力上昇:自身の「現在HP/最大HP」×100%」を付与": {
       "width": null,
@@ -18183,49 +17396,6 @@
       ],
       "otherCount": 0
     },
-    "[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍[自身]クリティカル率上昇:40%[自身]与ダメージ上昇:50%[自身]双連撃15%--食む棘槍イラ変身中(再変身可)--[自身]攻撃属性追加:突--癒えぬ血斧ラス変身中(再変身可)--[自身]攻撃属性追加:打": {
-      "width": null,
-      "plainHash": "be2ccfcd90fe",
-      "partyHash": "26a826594be9",
-      "keywords": [
-        {
-          "keyword": "双連撃",
-          "zh": "双重连击",
-          "line": 3
-        },
-        {
-          "keyword": "食む棘槍イラ",
-          "zh": "噬棘之枪伊拉",
-          "line": 4
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 4
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 5
-        },
-        {
-          "keyword": "癒えぬ血斧ラス",
-          "zh": "不愈血斧拉斯",
-          "line": 6
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 6
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 7
-        }
-      ],
-      "otherCount": 14
-    },
     "--癒えぬ血斧ラス変身中(再変身可)--": {
       "width": null,
       "plainHash": "a31585057945",
@@ -18243,104 +17413,6 @@
         }
       ],
       "otherCount": 0
-    },
-    "[5人]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍[自身]クリティカル率上昇:40%[自身]与ダメージ上昇:50%[自身]双連撃15%[自身]再行動率上昇(上限解放):50%[自身][食む棘槍イラ変身時]次ターン開始時から戦闘終了まで再行動率上昇(上限解放):50%--食む棘槍イラ変身中(再変身可)--[自身]攻撃属性追加:突[敵全体]被ダメージ上昇:25%[敵全体]攻撃力低下:70%[敵全体]防御力低下(上限解放):100%[敵全体]クリティカル率低下:100%[敵全体]スキル発動率低下:20%--癒えぬ血斧ラス変身中(再変身可)--[自身]攻撃属性追加:打[自身]攻撃力上昇:500%[自身]クリティカルダメージ上昇:100%[自身]クリティカル率変更:100%[自身]スキル発動率変更:100%[自身]与ダメージ上昇:自身の「現在HP/最大HP」×100%": {
-      "width": null,
-      "plainHash": "eb4c5626f1ef",
-      "partyHash": "1ebda9c6dd65",
-      "keywords": [
-        {
-          "keyword": "双連撃",
-          "zh": "双重连击",
-          "line": 3
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 4
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 4
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 5
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 5
-        },
-        {
-          "keyword": "食む棘槍イラ",
-          "zh": "噬棘之枪伊拉",
-          "line": 6
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 6
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 7
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 9
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 10
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 10
-        },
-        {
-          "keyword": "クリティカル率低下",
-          "zh": "暴击率降低",
-          "line": 11
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 12
-        },
-        {
-          "keyword": "癒えぬ血斧ラス",
-          "zh": "不愈血斧拉斯",
-          "line": 13
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 13
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 14
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 16
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 17
-        }
-      ],
-      "otherCount": 41
     },
     "[自身][食む棘槍イラ変身時]次ターン開始時から戦闘終了まで再行動率上昇(上限解放):50%": {
       "width": null,
@@ -19770,8 +18842,8 @@
     },
     "[攻撃タイプ1人]スキル発動率:それぞれの好感度に応じて最大1.5倍": {
       "width": null,
-      "plainHash": "0cbf94087fe4",
-      "partyHash": "f7514af8ed49",
+      "plainHash": "23afd59ad1a8",
+      "partyHash": "cbf7023cabde",
       "keywords": [],
       "otherCount": 2
     },
@@ -19800,49 +18872,6 @@
         }
       ],
       "otherCount": 4
-    },
-    "[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[自身]挑発(小)[自身]防御力上昇:50%、防御時軽減率上昇:6%[5人]防御力上昇:40%[自身]確率ガッツ:3回[自身]100%の確率で反撃4.5倍(超反撃時さらに2倍)[自身]2回ダメージ無効化[敵1体]敵が1体の時、自身が攻撃を受ける直前、そのターン中攻撃力低下:50%[敵全体]スキル発動率低下:20%[自身]自身が被攻撃次ターン中、反撃ダメージ上昇:50%": {
-      "width": null,
-      "plainHash": "01bef169da90",
-      "partyHash": "06a531d3b3db",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 5
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 6
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 7
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 8
-        }
-      ],
-      "otherCount": 26
     },
     "[自身]自身が被攻撃次ターン中、反撃ダメージ上昇:50%": {
       "width": null,
@@ -20123,54 +19152,6 @@
       ],
       "otherCount": 0
     },
-    "[自身]挑発[自身]確定ガッツ:5回[被攻撃1人][参戦]最大HPの20%回復する[HP100%以上の自身]ターン開始時、ターン終了まで庇護(小)--絡繰変転:暁照ノ聖楼変身中(再変身可)----絡繰変転:陽牙ノ輝筍変身中(再変身可)--": {
-      "width": null,
-      "plainHash": "20e85aed4fef",
-      "partyHash": "237babf5dd92",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 1
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 2
-        },
-        {
-          "keyword": "庇護",
-          "zh": "庇护",
-          "line": 3
-        },
-        {
-          "keyword": "絡繰変転:暁照ノ聖楼",
-          "zh": "机关变转:晓照之圣楼",
-          "line": 4
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 4
-        },
-        {
-          "keyword": "絡繰変転:陽牙ノ輝筍",
-          "zh": "机关变转:阳牙之辉笋",
-          "line": 5
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 5
-        }
-      ],
-      "otherCount": 7
-    },
     "[HP100%以上の自身]ターン開始時、ターン終了まで庇護(小)": {
       "width": null,
       "plainHash": "bb4020af3e3a",
@@ -20183,129 +19164,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[自身]挑発[自身]100%の確率で反撃5倍(超反撃時さらに2倍)[自身]確定ガッツ:5回[被攻撃1人][参戦]最大HPの20%回復する[HP100%以上の自身]ターン開始時、ターン終了まで庇護(小)[自身]変身した次ターン中、庇護(中)[自身]自身が変身時、次ターン開始時から戦闘終了まで確定ガッツ1回(戦闘中20回)[自身]自身が変身時、次ターン開始時、最大HPの50%回復(戦闘中20回)[自身]自身が変身時、次ターン開始時から討伐終了まで最大HPの150%までHPを維持可能(最大1100%)[自身]自身が5回攻撃を受けた次ターン開始時、戦闘終了まで防御力上昇:300%(戦闘中1回)[自身]自身が15回攻撃を受けた次ターン開始時、戦闘終了まで被ダメージ低下:50%(戦闘中1回)[自身]自身が30回攻撃を受けた次ターン開始時、戦闘終了まで100%の確率で反撃30倍(戦闘中1回)[自身]自身が30回攻撃を受けた次ターン開始時、戦闘終了まで庇護(大)--絡繰変転:暁照ノ聖楼変身中(再変身可)--[自身]攻撃属性追加:魔[自身]クリティカル率変更:100%[敵全体]攻撃力低下:70%[敵全体]与ダメージ低下:20%[敵全体]スキル発動率低下:50%--絡繰変転:陽牙ノ輝筍変身中(再変身可)--[自身]攻撃属性追加:突[自身]クリティカル率変更:100%[自身]割合追撃(小)[自身]防御力上昇:500%[自身]防御発動率上昇:10%": {
-      "width": null,
-      "plainHash": "4067d4890098",
-      "partyHash": "8d5f4ea9bf3d",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 3
-        },
-        {
-          "keyword": "庇護",
-          "zh": "庇护",
-          "line": 4
-        },
-        {
-          "keyword": "庇護",
-          "zh": "庇护",
-          "line": 5
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 6
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 8
-        },
-        {
-          "keyword": "被ダメージ低下",
-          "zh": "受到的伤害降低",
-          "line": 10
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 11
-        },
-        {
-          "keyword": "庇護",
-          "zh": "庇护",
-          "line": 12
-        },
-        {
-          "keyword": "絡繰変転:暁照ノ聖楼",
-          "zh": "机关变转:晓照之圣楼",
-          "line": 13
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 13
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 14
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 15
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 16
-        },
-        {
-          "keyword": "与ダメージ低下",
-          "zh": "造成的伤害降低",
-          "line": 17
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 18
-        },
-        {
-          "keyword": "絡繰変転:陽牙ノ輝筍",
-          "zh": "机关变转:阳牙之辉笋",
-          "line": 19
-        },
-        {
-          "keyword": "再変身可",
-          "zh": "可再次变身",
-          "line": 19
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 20
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 21
-        },
-        {
-          "keyword": "割合追撃",
-          "zh": "比例追击",
-          "line": 22
-        }
-      ],
-      "otherCount": 70
     },
     "[自身]変身した次ターン中、庇護(中)": {
       "width": null,
@@ -21978,52 +20836,6 @@
       "keywords": [],
       "otherCount": 4
     },
-    "[自身]攻撃力上昇:100%[自身]クリティカルダメージ上昇:100%[5人]迎撃ダメージ上昇:100%": {
-      "width": null,
-      "plainHash": "5bb479101ff4",
-      "partyHash": "1c7dc7e11509",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 1
-        }
-      ],
-      "otherCount": 6
-    },
-    "[自身]攻撃力上昇:100%[自身]クリティカルダメージ上昇:100%[自身]回避するたび、クリティカルダメージ上昇:50%(最大4回)[自身]回避率上昇:70%[自身]特殊回避:3回[自身]100%の確率で迎撃3倍[5人]迎撃ダメージ上昇:100%": {
-      "width": null,
-      "plainHash": "01d0e0de6980",
-      "partyHash": "925363f970cd",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 1
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 2
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 3
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 4
-        },
-        {
-          "keyword": "迎撃",
-          "zh": "迎击",
-          "line": 5
-        }
-      ],
-      "otherCount": 16
-    },
     "[自身]回避するたび、クリティカルダメージ上昇:50%(最大4回)": {
       "width": null,
       "plainHash": "1e7ca8bf97bb",
@@ -22341,74 +21153,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[自身]自身の最大HPに対して自身のHPが低いほどボスダメージ上昇:最大300%[自身]自身がガッツを発動した次ターン中、ボスダメージ上昇:200%[自身]連撃10%[自身]挑発(小)[自身]被HP保護無効[自身]クリティカル率上昇:50%[自身]ボスダメージ上昇:100%[自身]確定ガッツ:5回[自身]自身が2回攻撃するたび、戦闘終了まで確定ガッツ:1回[HP10%未満の自身]連撃10%": {
-      "width": null,
-      "plainHash": "4ea181b7f564",
-      "partyHash": "1ea8fda5377b",
-      "keywords": [
-        {
-          "keyword": "最大HPに対して",
-          "zh": "相对于最大HP",
-          "line": 0
-        },
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 0
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 1
-        },
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 1
-        },
-        {
-          "keyword": "連撃",
-          "zh": "连击",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 3
-        },
-        {
-          "keyword": "被HP保護無効",
-          "zh": "无法获得他人的HP 保护",
-          "line": 4
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 5
-        },
-        {
-          "keyword": "ボスダメージ",
-          "zh": "对首领伤害",
-          "line": 6
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 7
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 8
-        },
-        {
-          "keyword": "連撃",
-          "zh": "连击",
-          "line": 9
-        }
-      ],
-      "otherCount": 24
     },
     "[自身]自身の最大HPに対して自身のHPが低いほどボスダメージ上昇:最大300%": {
       "width": null,
@@ -23268,82 +22012,6 @@
       ],
       "otherCount": 4
     },
-    "[自身]100%の確率で反撃10倍(超反撃時さらに2倍)[自身]挑発(小)[自身]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)[自身]防御力上昇:150%[自身]確定ガッツ:5回[自身]クリティカル率上昇:40%": {
-      "width": null,
-      "plainHash": "81da7fdb9fd4",
-      "partyHash": "d1c4ef57efa8",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 5
-        }
-      ],
-      "otherCount": 13
-    },
-    "[自身]ターン経過に応じ与ダメージ上昇:15%(10ターンで最大)[自身]ターン経過に応じ反撃ダメージ上昇:15%(10ターンで最大)[自身]100%の確率で反撃10倍(超反撃時さらに2倍)[自身]挑発(小)[自身]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)[自身]防御力上昇:150%[自身]確定ガッツ:5回[自身]クリティカル率上昇:40%": {
-      "width": null,
-      "plainHash": "cc1bc1a7e1df",
-      "partyHash": "f745222e2f95",
-      "keywords": [
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 3
-        },
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 4
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 6
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 7
-        }
-      ],
-      "otherCount": 19
-    },
     "[自身]ターン経過に応じ反撃ダメージ上昇:15%(10ターンで最大)": {
       "width": null,
       "plainHash": "6183be2a474b",
@@ -23356,54 +22024,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[自身]ターン経過に応じ与ダメージ上昇:30%(10ターンで最大)[自身]ターン経過に応じ反撃ダメージ上昇:30%(10ターンで最大)[自身]100%の確率で反撃10倍(超反撃時さらに2倍)[自身]挑発(小)[自身]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)[自身]防御力上昇:150%[自身]確定ガッツ:5回[自身]クリティカル率上昇:40%[5人]自身が被攻撃次ターン中、スキル発動率※:2倍": {
-      "width": null,
-      "plainHash": "6b49a833db0e",
-      "partyHash": "e7fc1be596fa",
-      "keywords": [
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 3
-        },
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 4
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 6
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 7
-        },
-        {
-          "keyword": "スキル発動率※",
-          "zh": "技能发动率※",
-          "line": 8
-        }
-      ],
-      "otherCount": 23
     },
     "[自身]ターン経過に応じ反撃ダメージ上昇:30%(10ターンで最大)": {
       "width": null,
@@ -23765,53 +22385,12 @@
       "keywords": [],
       "otherCount": 6
     },
-    "[自身]挑発[自身]確定ガッツ:5回[自身]被回復量上昇:100%": {
-      "width": null,
-      "plainHash": "254aa9e6bdc2",
-      "partyHash": "a9d0deb7de2f",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 1
-        }
-      ],
-      "otherCount": 5
-    },
     "[自身]被回復量上昇:100%": {
       "width": null,
       "plainHash": "5fbc419cfc1e",
       "partyHash": "770ac21a049a",
       "keywords": [],
       "otherCount": 2
-    },
-    "[自身]挑発[自身]確定ガッツ:5回[自身]被回復量上昇:100%[自身]自身が攻撃を受けるたび、攻撃力上昇:10%(最大10回)[自身]味方が敵を戦闘不能にするたび、討伐終了まで最大HPの150%までHPを維持可能(最大10回)": {
-      "width": null,
-      "plainHash": "261185d2e050",
-      "partyHash": "c0ddc23cf552",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 1
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 4
-        }
-      ],
-      "otherCount": 12
     },
     "[自身]自身が攻撃を受けるたび、攻撃力上昇:10%(最大10回)": {
       "width": null,
@@ -23832,54 +22411,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[自身]自身が被攻撃次ターン中、スキル発動率※:2倍[自身]挑発[自身]確定ガッツ:5回[自身]被回復量上昇:100%[自身]自身が攻撃を受けるたび、攻撃力上昇:10%(最大10回)[自身]味方が敵を戦闘不能にするたび、討伐終了まで最大HPの150%までHPを維持可能(最大10回)[自身]自身が攻撃を受けるたび、スキルダメージ上昇:10%(最大10回)[自身]自身が攻撃を受けるたび、与ダメージ上昇:10%(最大10回)[自身]自身が攻撃を受ける直前、ターン終了までHP保護追加:300%(ターン中1回)[自身]自身がスキルを発動するたび、最大HPの150%までHPを維持可能(最大10回)": {
-      "width": null,
-      "plainHash": "7c4e087f30a8",
-      "partyHash": "a7883faebcf7",
-      "keywords": [
-        {
-          "keyword": "スキル発動率※",
-          "zh": "技能发动率※",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 5
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 6
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 7
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 8
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "HP维持上限",
-          "line": 9
-        }
-      ],
-      "otherCount": 31
     },
     "[自身]自身が攻撃を受けるたび、スキルダメージ上昇:10%(最大10回)": {
       "width": null,
@@ -24507,19 +23038,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]100%の確率で反撃6倍(超反撃時さらに3倍)[自身]攻撃力上昇:150%[自身]反撃ダメージ上昇:100%": {
-      "width": null,
-      "plainHash": "d7590bdab286",
-      "partyHash": "2ec5486ecfc4",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        }
-      ],
-      "otherCount": 7
-    },
     "[自身]100%の確率で反撃6倍(超反撃時さらに3倍)": {
       "width": null,
       "plainHash": "8f26425be6cb",
@@ -24533,34 +23051,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]100%の確率で反撃6倍(超反撃時さらに3倍)[自身]攻撃力上昇:150%[自身]反撃ダメージ上昇:100%[自身]自身が攻撃を受ける直前、戦闘終了までクリティカルダメージ上昇:30%(戦闘中5回)[自身]確定ガッツ:3回[自身]与ダメージ上昇:100%": {
-      "width": null,
-      "plainHash": "f1a38868a583",
-      "partyHash": "dcf62f5a0de5",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 5
-        }
-      ],
-      "otherCount": 14
-    },
     "[自身]自身が攻撃を受ける直前、戦闘終了までクリティカルダメージ上昇:30%(戦闘中5回)": {
       "width": null,
       "plainHash": "8db7eaccd4bb",
@@ -24573,44 +23063,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[自身]100%の確率で反撃6倍(超反撃時さらに3倍)[自身]攻撃力上昇:150%[自身]反撃ダメージ上昇:100%[自身]自身が攻撃を受ける直前、戦闘終了までクリティカルダメージ上昇:30%(戦闘中5回)[自身]確定ガッツ:3回[自身]与ダメージ上昇:100%[自身]自身が攻撃を受ける直前、戦闘終了まで反撃ダメージ上昇:30%(戦闘中5回)[自身]挑発(小)[自身]HP保護追加:200%": {
-      "width": null,
-      "plainHash": "92756d6a1409",
-      "partyHash": "2ac0f63e2b0b",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 5
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 7
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 8
-        }
-      ],
-      "otherCount": 20
     },
     "[自身]自身が攻撃を受ける直前、戦闘終了まで反撃ダメージ上昇:30%(戦闘中5回)": {
       "width": null,
@@ -25068,29 +23520,6 @@
       "partyHash": "d8897f24469f",
       "keywords": [],
       "otherCount": 4
-    },
-    "[5人]攻撃力上昇:25%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]スキルダメージ上昇:15%[自身]確定ガッツ:3回[自身]回避率上昇:80%、3ターン目以降50%": {
-      "width": null,
-      "plainHash": "0071a4773bf4",
-      "partyHash": "b8479c86b25f",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 4
-        }
-      ],
-      "otherCount": 12
     },
     "[自身]ターン開始時、自身のHPが最大なら40%の確率で、挑発(累積なし)": {
       "width": null,
@@ -26326,8 +24755,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.28倍": {
       "width": null,
-      "plainHash": "e81bde823e8b",
-      "partyHash": "4f2261565ee2",
+      "plainHash": "5aef4ef26fb4",
+      "partyHash": "5d136dd2b121",
       "keywords": [],
       "otherCount": 2
     },
@@ -26414,115 +24843,6 @@
         }
       ],
       "otherCount": 4
-    },
-    "[5人]「[自身]スキルダメージ上昇:自身の「現在HP/最大HP」×50%」を付与[5人]1回ダメージ無効化[5人]最大HPの150%までHPを維持可能[5人]HP保護追加:80%": {
-      "width": null,
-      "plainHash": "6995ada9c2de",
-      "partyHash": "b6ebff9dfce6",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 0
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 1
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "维持",
-          "line": 2
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 3
-        }
-      ],
-      "otherCount": 10
-    },
-    "[5人]「[自身]自身が攻撃を3回受けるたび、HP保護:30%」を付与[5人]「[自身]スキルダメージ上昇:自身の「現在HP/最大HP」×50%」を付与[5人]1回ダメージ無効化[5人]最大HPの150%までHPを維持可能[5人]HP保護追加:80%[5人]吸収付与:20%(1回のスキル発動で最大HPの半分まで回復可能)": {
-      "width": null,
-      "plainHash": "d1ac4ac5f8f3",
-      "partyHash": "c10347fd063c",
-      "keywords": [
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 0
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 1
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 2
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "维持",
-          "line": 3
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 4
-        },
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 5
-        }
-      ],
-      "otherCount": 18
-    },
-    "[5人]「[自身]自身が攻撃を3回受けるたび、HP保護:30%」を付与[5人]「[自身]スキルダメージ上昇:自身の「現在HP/最大HP」×50%」を付与[5人]「[自身]与ダメージ上昇:自身の「現在HP/最大HP」×50%」を付与[5人]1回ダメージ無効化[5人]最大HPの200%までHPを維持可能[5人]HP保護追加:100%[5人]吸収付与:25%(1回のスキル発動で最大HPの半分まで回復可能)": {
-      "width": null,
-      "plainHash": "1574b1bf989d",
-      "partyHash": "c42016cef821",
-      "keywords": [
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 0
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 1
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 2
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 3
-        },
-        {
-          "keyword": "HPを維持可能",
-          "zh": "维持",
-          "line": 4
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 5
-        },
-        {
-          "keyword": "吸収付与",
-          "zh": "赋予吸收",
-          "line": 6
-        }
-      ],
-      "otherCount": 22
     },
     "[5人]「[自身]与ダメージ上昇:自身の「現在HP/最大HP」×50%」を付与": {
       "width": null,
@@ -26898,9 +25218,9 @@
     "[5人]「[自身]スキルダメージ上昇:自身の「現在HP/最大HP」×50%」を付与": {
       "width": null,
       "plainHash": "8b9297c1661d",
-      "partyHash": "482b14700a77",
+      "partyHash": "0dddae1cb4a4",
       "keywords": [],
-      "otherCount": 4
+      "otherCount": 5
     },
     "[5人]自身が被攻撃次ターン中、スキル発動率:2倍": {
       "width": null,
@@ -28412,9 +26732,9 @@
     "[5人]「[自身]自身が攻撃を3回受けるたび、HP保護:30%」を付与": {
       "width": null,
       "plainHash": "4b7b97b57da8",
-      "partyHash": "0fd946ef8fbd",
+      "partyHash": "4aaada0eec09",
       "keywords": [],
-      "otherCount": 5
+      "otherCount": 6
     },
     "--太陽の七賢人ネムノキ変身中--(再変身不可)": {
       "width": null,
@@ -28920,29 +27240,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[5人]攻撃力上昇:25%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[敵全体]攻撃力低下:20%[敵全体]命中率低下:12%[敵全体]スキル発動率低下:20%": {
-      "width": null,
-      "plainHash": "ddb15726fc27",
-      "partyHash": "d88b2a5a239d",
-      "keywords": [
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 2
-        },
-        {
-          "keyword": "命中率低下",
-          "zh": "命中率降低",
-          "line": 3
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 4
-        }
-      ],
-      "otherCount": 10
     },
     "[自身と所属国家が同じ5人]与ダメージ上昇:45%": {
       "width": null,
@@ -30643,52 +28940,6 @@
       ],
       "otherCount": 3
     },
-    "[自身]挑発(小)[自身]確定ガッツ:5回[5人]防御力上昇:100%": {
-      "width": null,
-      "plainHash": "a1a49234f161",
-      "partyHash": "7abb28aeec19",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 1
-        }
-      ],
-      "otherCount": 5
-    },
-    "[自身]100%の確率で反撃15倍(超反撃時さらに2倍)[自身]挑発(小)[自身]確定ガッツ:5回[自身]被ダメージ低下:60%[5人]防御力上昇:100%PT移動力上昇:150": {
-      "width": null,
-      "plainHash": "97250755abef",
-      "partyHash": "5cdb2a2323e9",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "被ダメージ低下",
-          "zh": "受到的伤害降低",
-          "line": 3
-        }
-      ],
-      "otherCount": 11
-    },
     "[自身]被ダメージ低下:60%": {
       "width": null,
       "plainHash": "a41426d80e57",
@@ -30701,44 +28952,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[自身]100%の確率で反撃15倍(超反撃時さらに2倍)[自身]挑発(小)[5人]防御力上昇:100%[自身]確定ガッツ:5回[自身]被ダメージ低下:60%[自身]自身が防御を発動した次ターン中、防御力上昇:50%[5人]自身が防御を発動した次ターン中、攻撃力上昇:50%[5人]自身が防御を発動した次ターン中、スキルダメージ上昇:50%[5人]自身が被攻撃次ターン中、スキル発動率※:2倍PT移動力上昇:150": {
-      "width": null,
-      "plainHash": "fb779ed99185",
-      "partyHash": "0a8f1b9ac0a1",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "被ダメージ低下",
-          "zh": "受到的伤害降低",
-          "line": 4
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 7
-        },
-        {
-          "keyword": "スキル発動率※",
-          "zh": "技能发动率※",
-          "line": 8
-        }
-      ],
-      "otherCount": 27
     },
     "[自身]自身が防御を発動した次ターン中、防御力上昇:50%": {
       "width": null,
@@ -30795,8 +29008,8 @@
     },
     "[自身と品種が同じ5人]スキル発動率:それぞれの好感度に応じて最大1.2倍": {
       "width": null,
-      "plainHash": "1bf3b6a77a30",
-      "partyHash": "039d9b033fdd",
+      "plainHash": "7a57d2d8f33b",
+      "partyHash": "48b22487167d",
       "keywords": [],
       "otherCount": 3
     },
@@ -31385,110 +29598,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]自身がスキルを発動した直後、それが戦闘中1回目ならスキルダメージ上昇:40%[自身]自身がスキルを発動した直後、それが戦闘中2回目なら攻撃力上昇:100%[自身]自身がスキルを発動した直後、それが戦闘中3回目ならスキルダメージ上昇:80%[自身]自身がスキルを発動した直後、それが戦闘中4回目なら攻撃力上昇:200%[自身]自身がスキルを発動した直後、それが戦闘中5回目ならスキルダメージ上昇:120%": {
-      "width": null,
-      "plainHash": "40e801d631e1",
-      "partyHash": "c0ed98527d9b",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 0
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 4
-        }
-      ],
-      "otherCount": 20
-    },
-    "[自身]自身がスキルを発動した直後、それが戦闘中1回目ならスキルダメージ上昇:40%[自身]自身がスキルを発動した直後、それが戦闘中2回目なら攻撃力上昇:100%[自身]自身がスキルを発動した直後、それが戦闘中3回目ならスキルダメージ上昇:80%[自身]自身がスキルを発動した直後、それが戦闘中4回目なら攻撃力上昇:200%[自身]自身がスキルを発動した直後、それが戦闘中5回目ならスキルダメージ上昇:120%[自身]攻撃属性追加:斬[自身]攻撃属性追加:打[自身]攻撃属性追加:突": {
-      "width": null,
-      "plainHash": "99dc2a650240",
-      "partyHash": "6fb441bb5382",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 0
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 4
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 5
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 6
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 7
-        }
-      ],
-      "otherCount": 26
-    },
-    "[自身]自身がスキルを発動した次ターンから7ターンの間、「清淑の陽装」に変身する[自身]自身がスキルを発動した直後、それが戦闘中1回目ならスキルダメージ上昇:50%[自身]自身がスキルを発動した直後、それが戦闘中2回目なら攻撃力上昇:150%[自身]自身がスキルを発動した直後、それが戦闘中3回目ならスキルダメージ上昇:100%[自身]自身がスキルを発動した直後、それが戦闘中4回目なら攻撃力上昇:300%[自身]自身がスキルを発動した直後、それが戦闘中5回目ならスキルダメージ上昇:150%[自身]攻撃属性追加:斬[自身]攻撃属性追加:打[自身]攻撃属性追加:突": {
-      "width": null,
-      "plainHash": "ac3403d03c11",
-      "partyHash": "922d95ae3803",
-      "keywords": [
-        {
-          "keyword": "変身",
-          "zh": "变身",
-          "line": 0
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 1
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 3
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 5
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 6
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 7
-        },
-        {
-          "keyword": "攻撃属性追加",
-          "zh": "追加攻击属性",
-          "line": 8
-        }
-      ],
-      "otherCount": 31
-    },
     "[自身]自身がスキルを発動した次ターンから7ターンの間、「清淑の陽装」に変身する": {
       "width": null,
       "plainHash": "a42bdc5cde15",
@@ -31583,8 +29692,8 @@
     },
     "[自身]スキル発動率:自身のスキルLvに応じ(1.28~1.36)倍": {
       "width": null,
-      "plainHash": "d9753b64ec1b",
-      "partyHash": "302655cbe43e",
+      "plainHash": "4d8c008f09d6",
+      "partyHash": "7ab78e395ad8",
       "keywords": [],
       "otherCount": 3
     },
@@ -31845,34 +29954,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]回避率上昇:70%[5人]パーティメンバーが回避した次ターン中、スキル発動率:1.5倍(ターン中1回)[5人]HP保護追加:100%[5人]確率ガッツ:3回[5人]迎撃ダメージ上昇:100%[自身以外4人]自身が回避した次ターン中、回避率上昇:30%(ターン中1回)": {
-      "width": null,
-      "plainHash": "c7d614abf2c0",
-      "partyHash": "5f8f48eb9e3b",
-      "keywords": [
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 0
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 5
-        }
-      ],
-      "otherCount": 18
-    },
     "[5人]パーティメンバーが回避した次ターン中、スキル発動率:1.5倍(ターン中1回)": {
       "width": null,
       "plainHash": "9c23ab10f720",
@@ -31892,39 +29973,6 @@
         }
       ],
       "otherCount": 6
-    },
-    "[5人]パーティメンバーが回避するたび、戦闘終了まで「[自身]100%の確率で迎撃5倍」を付与(最大3回)[自身]回避率上昇:70%[5人]パーティメンバーが回避した次ターン中、スキル発動率:1.5倍(ターン中1回)[5人]HP保護追加:100%[5人]確率ガッツ:3回[5人]迎撃ダメージ上昇:100%[5人]攻撃力上昇:20%[5人]パーティメンバーが回避するたび、戦闘終了まで迎撃ダメージ上昇:10%(最大5回)[自身以外4人]自身が回避した次ターン中、回避率上昇:30%(ターン中1回)": {
-      "width": null,
-      "plainHash": "2a22a14bc106",
-      "partyHash": "269469052477",
-      "keywords": [
-        {
-          "keyword": "迎撃",
-          "zh": "迎击",
-          "line": 0
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 1
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 3
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 8
-        }
-      ],
-      "otherCount": 28
     },
     "[5人]パーティメンバーが回避するたび、戦闘終了まで「[自身]100%の確率で迎撃5倍」を付与(最大3回)": {
       "width": null,
@@ -31946,49 +29994,6 @@
       "keywords": [],
       "otherCount": 3
     },
-    "[自身]挑発[自身]特殊回避:3回[自身]敵が通常攻撃した直後、ターン終了まで回避率上昇:10%[敵全体]スキル発動率低下:20%[敵全体]防御力低下(上限解放):20%": {
-      "width": null,
-      "plainHash": "0cffc0f95867",
-      "partyHash": "6e8bcda9395d",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 1
-        },
-        {
-          "keyword": "通常攻撃",
-          "zh": "普通攻击",
-          "line": 2
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 2
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 3
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 4
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 4
-        }
-      ],
-      "otherCount": 9
-    },
     "[自身]敵が通常攻撃した直後、ターン終了まで回避率上昇:10%": {
       "width": null,
       "plainHash": "c12f1bc179a0",
@@ -32006,84 +30011,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[自身]挑発[自身]特殊回避:3回[自身]敵が通常攻撃した直後、ターン終了まで回避率上昇:10%[自身]自身が攻撃を受ける直前、25%の確率で戦闘終了まで特殊回避:1回[自身]自身のスキルLvに応じ回避率上昇:30%~60%[敵全体]スキル発動率低下:20%[敵全体]防御力低下(上限解放):20%[敵全体]敵が通常攻撃を行うたび、その攻撃者の被ダメージ上昇:10%[敵1体]自身が回避した直後、戦闘終了までスキル発動率低下:10%[敵1体]自身が回避した直後、戦闘終了まで防御力低下:10%": {
-      "width": null,
-      "plainHash": "fcfd28176150",
-      "partyHash": "09504a78cc7e",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 1
-        },
-        {
-          "keyword": "通常攻撃",
-          "zh": "普通攻击",
-          "line": 2
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 2
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 3
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 4
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 5
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 6
-        },
-        {
-          "keyword": "上限解放",
-          "zh": "上限解放",
-          "line": 6
-        },
-        {
-          "keyword": "通常攻撃",
-          "zh": "普通攻击",
-          "line": 7
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 8
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 8
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 9
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 9
-        }
-      ],
-      "otherCount": 24
     },
     "[自身]自身が攻撃を受ける直前、25%の確率で戦闘終了まで特殊回避:1回": {
       "width": null,
@@ -32447,97 +30374,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]確定ガッツ:3回[自身]回避率上昇:70%、3ターン目以降40%[自身]100%の確率で迎撃2倍": {
-      "width": null,
-      "plainHash": "1f528311efb3",
-      "partyHash": "b4aab1a06163",
-      "keywords": [
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 0
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 1
-        },
-        {
-          "keyword": "迎撃",
-          "zh": "迎击",
-          "line": 2
-        }
-      ],
-      "otherCount": 9
-    },
-    "[5人]クリティカル率上昇:30%[5人]クリティカルダメージ上昇:50%[5人][参戦]自身のHPが低いほど与ダメージ上昇:最大40%[自身]挑発(小)[5人][参戦]防壁30%[自身]確定ガッツ:5回[自身]回避率上昇:70%[自身]特殊回避:3回[自身]100%の確率で迎撃2倍": {
-      "width": null,
-      "plainHash": "75f910568d87",
-      "partyHash": "691217196edf",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击伤害",
-          "line": 1
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 2
-        },
-        {
-          "keyword": "HPが低いほど",
-          "zh": "HP越低",
-          "line": 2
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 2
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 3
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 4
-        },
-        {
-          "keyword": "防壁",
-          "zh": "屏障",
-          "line": 4
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 5
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避率",
-          "line": 6
-        },
-        {
-          "keyword": "特殊回避",
-          "zh": "特殊回避",
-          "line": 7
-        },
-        {
-          "keyword": "迎撃",
-          "zh": "迎击",
-          "line": 8
-        }
-      ],
-      "otherCount": 19
-    },
     "[5人][参戦]自身のHPが低いほど与ダメージ上昇:最大40%": {
       "width": null,
       "plainHash": "bb402d03a20a",
@@ -32752,97 +30588,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[自身]攻撃力上昇:200%[自身]与ダメージ上昇:200%[自身]スキルダメージ上昇:300%[自身]再行動率上昇:80%[自身]確定ガッツ:5回": {
-      "width": null,
-      "plainHash": "e5b03a688637",
-      "partyHash": "abf760d4aee1",
-      "keywords": [
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 1
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 2
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 3
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 4
-        }
-      ],
-      "otherCount": 10
-    },
-    "[自身]自身がスキルを発動した次ターン中、全体追撃2000%(ターン中1回)[自身]自身がスキルを発動した次ターン中、クリティカルダメージ上昇:300%(ターン中1回)[自身]自身がスキルを発動した次ターン中、クリティカル率変更:100%(ターン中1回)[自身]自身がスキルを発動した直後、ターン終了まで100%の確率で反撃30倍(超反撃時さらに2倍)(ターン中1回)[自身]攻撃力上昇:200%[自身]与ダメージ上昇:200%[自身]スキルダメージ上昇:300%[自身]再行動率上昇:80%[自身]確定ガッツ:5回[自身]自身がスキルを発動した直後、戦闘終了まで攻撃力上昇:70%(ターン中1回)[自身]自身がスキルを発動した直後、戦闘終了まで防御力上昇:70%(ターン中1回)[自身]自身がスキルを発動した直後、最大HPの20%回復する(ターン中1回)[自身]自身がスキルを発動した直後、ターン終了まで確定ガッツ:1回(ターン中1回)[自身]自身がスキルを発動した直後、ターン終了までHP保護追加:300%(ターン中1回)[自身]自身がガッツ発動した直後、最大HPの100%回復する(戦闘中1回)[敵全体]自身がスキルを発動した次ターン中、被ダメージ上昇:50%": {
-      "width": null,
-      "plainHash": "94d8bca40c38",
-      "partyHash": "cb0be8e8ddf7",
-      "keywords": [
-        {
-          "keyword": "追撃",
-          "zh": "追击",
-          "line": 0
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 1
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 2
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 3
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 5
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 6
-        },
-        {
-          "keyword": "再行動",
-          "zh": "再行动",
-          "line": 7
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 8
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 12
-        },
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 13
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 14
-        }
-      ],
-      "otherCount": 59
     },
     "[自身]自身がスキルを発動した次ターン中、全体追撃2000%(ターン中1回)": {
       "width": null,
@@ -33465,102 +31210,6 @@
       ],
       "otherCount": 5
     },
-    "[自身]クリティカル率変更:100%[自身]挑発[自身]100%の確率で反撃20倍[自身]防御力上昇:100%[自身]反撃ダメージ上昇:100%[自身]確定ガッツ:3回": {
-      "width": null,
-      "plainHash": "74cb07cc7897",
-      "partyHash": "9a8cd8a710a4",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 2
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 4
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 5
-        }
-      ],
-      "otherCount": 12
-    },
-    "[自身]クリティカル率変更:100%[自身]挑発[自身]100%の確率で反撃20倍[自身]防御力上昇:100%[自身]反撃ダメージ上昇:100%[自身]確定ガッツ:3回[自身]自身が3回攻撃を受けるたび、戦闘終了まで2回ダメージ無効化[自身]被ダメージ低下:50%------------あなたを支える水着------------[自身]自身が攻撃を受けるたび、戦闘終了まで防御力上昇:40%(最大5回)[自身]自身が攻撃を受けるたび、戦闘終了までクリティカルダメージ上昇:40%(最大5回)[自身]自身が攻撃を受けるたび、戦闘終了まで反撃ダメージ上昇:40%(最大5回)[自身]3回ダメージ無効化": {
-      "width": null,
-      "plainHash": "b9a0ca452bd4",
-      "partyHash": "92283dde7c13",
-      "keywords": [
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 2
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 4
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 5
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 6
-        },
-        {
-          "keyword": "被ダメージ低下",
-          "zh": "受到的伤害降低",
-          "line": 7
-        },
-        {
-          "keyword": "あなたを支える水着",
-          "zh": "支持你的泳装",
-          "line": 8
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 10
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 11
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 12
-        }
-      ],
-      "otherCount": 32
-    },
     "[自身]自身が3回攻撃を受けるたび、戦闘終了まで2回ダメージ無効化": {
       "width": null,
       "plainHash": "137751654479",
@@ -34086,124 +31735,6 @@
       ],
       "otherCount": 2
     },
-    "[自身]自身がスキルを2回発動した次ターンから3ターンの間、光水晶を召喚する(再召喚可)召喚直後の光水晶に《光水晶の楔》を実行させる[敵1体]召喚中敵が2体以上の時、封印[5人]召喚中スキル発動率:1.5倍[敵全体]召喚中攻撃力低下:30%[敵全体]召喚中防御力低下:30%[敵全体]召喚中スキル発動率低下:50%[敵全体]召喚中クリティカル率低下:50%[敵全体]召喚中命中率低下:70%[敵全体]攻撃力低下:40%[敵全体]防御力低下:40%[敵全体]スキル発動率低下:20%[敵全体]クリティカル率低下:50%": {
-      "width": null,
-      "plainHash": "2ebbdefaff33",
-      "partyHash": "e7d4a6c02033",
-      "keywords": [
-        {
-          "keyword": "召喚",
-          "zh": "召唤",
-          "line": 0
-        },
-        {
-          "keyword": "光水晶",
-          "zh": "光水晶",
-          "line": 0
-        },
-        {
-          "keyword": "召喚",
-          "zh": "召唤",
-          "line": 1
-        },
-        {
-          "keyword": "光水晶",
-          "zh": "光水晶",
-          "line": 1
-        },
-        {
-          "keyword": "光水晶の楔",
-          "zh": "光水晶之楔",
-          "line": 1
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 2
-        },
-        {
-          "keyword": "封印",
-          "zh": "封印",
-          "line": 2
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 3
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 4
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 4
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 5
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 5
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 6
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 6
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 7
-        },
-        {
-          "keyword": "クリティカル率低下",
-          "zh": "暴击率降低",
-          "line": 7
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 8
-        },
-        {
-          "keyword": "命中率低下",
-          "zh": "命中率降低",
-          "line": 8
-        },
-        {
-          "keyword": "攻撃力低下",
-          "zh": "攻击力降低",
-          "line": 9
-        },
-        {
-          "keyword": "防御力低下",
-          "zh": "防御力降低",
-          "line": 10
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 11
-        },
-        {
-          "keyword": "クリティカル率低下",
-          "zh": "暴击率降低",
-          "line": 12
-        }
-      ],
-      "otherCount": 27
-    },
     "[敵1体]召喚中敵が2体以上の時、封印": {
       "width": null,
       "plainHash": "6c048c60316a",
@@ -34265,135 +31796,6 @@
         }
       ],
       "otherCount": 2
-    },
-    "[自身]挑発[自身]100%の確率で反撃25倍[自身]確定ガッツ:5回": {
-      "width": null,
-      "plainHash": "89ad122bd712",
-      "partyHash": "4610b2d2fe77",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        }
-      ],
-      "otherCount": 6
-    },
-    "[自身]挑発[自身]100%の確率で反撃25倍[自身]確定ガッツ:5回[自身]防御力上昇:150%[5人]3回ダメージ無効化[5人]クリティカル率上昇:40%": {
-      "width": null,
-      "plainHash": "064090d821af",
-      "partyHash": "719db9855cf7",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 4
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 5
-        }
-      ],
-      "otherCount": 12
-    },
-    "[自身]挑発[自身]100%の確率で反撃25倍[自身]確定ガッツ:5回[自身]防御力上昇:150%[5人]パーティメンバーがダメージを無効化した次ターン中、攻撃力上昇:150%(ターン中2回)[5人]パーティメンバーがダメージを無効化した次ターン中、スキルダメージ上昇:150%(ターン中2回)[5人]パーティメンバーがダメージを無効化した次ターン中、クリティカルダメージ上昇:150%(ターン中2回)[5人]パーティメンバーがダメージを無効化した次ターン中、与ダメージ上昇:150%(ターン中2回)[5人]3回ダメージ無効化[5人]クリティカル率上昇:40%[5人]攻撃を受ける直前、その味方に対して40%の確率で、ターン終了まで1回ダメージ無効化": {
-      "width": null,
-      "plainHash": "2ef12b82438c",
-      "partyHash": "a4b976596efa",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 4
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 5
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 5
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 6
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 6
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 7
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 7
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 8
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 9
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 10
-        }
-      ],
-      "otherCount": 31
     },
     "[5人]パーティメンバーがダメージを無効化した次ターン中、攻撃力上昇:150%(ターン中2回)": {
       "width": null,
@@ -34461,112 +31863,6 @@
         }
       ],
       "otherCount": 4
-    },
-    "[自身]挑発[自身]100%の確率で反撃25倍[自身]確定ガッツ:3回[自身]クリティカルダメージ上昇:200%[5人]3回ダメージ無効化[5人]クリティカル率上昇:30%": {
-      "width": null,
-      "plainHash": "a93857fa60ea",
-      "partyHash": "51a07660aaed",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 4
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 5
-        }
-      ],
-      "otherCount": 12
-    },
-    "[自身]挑発[自身]100%の確率で反撃25倍[自身]確定ガッツ:3回[自身]クリティカルダメージ上昇:200%[5人]パーティメンバーがダメージを無効化した次ターン中、クリティカルダメージ上昇:200%(ターン中1回)[5人]3回ダメージ無効化[5人]クリティカル率上昇:30%[5人]攻撃を受ける直前、その味方に対して40%の確率で、ターン終了まで1回ダメージ無効化[5人]パーティメンバーが召喚中、クリティカルダメージ上昇:150%[自身と品種が同じ2人][1ターン目のみ]クリティカル率変更:100%[自身と品種が同じ2人]パーティメンバーが敵からのダメージを無効化した次ターン中、スキル発動率変更:100%[自身と品種が同じ2人]連撃10%": {
-      "width": null,
-      "plainHash": "931a6e9fe97e",
-      "partyHash": "ad5fe8a9607a",
-      "keywords": [
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 4
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 5
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 6
-        },
-        {
-          "keyword": "無効化",
-          "zh": "无效化",
-          "line": 7
-        },
-        {
-          "keyword": "召喚中",
-          "zh": "召唤期间",
-          "line": 8
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 8
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 9
-        },
-        {
-          "keyword": "連撃",
-          "zh": "连击",
-          "line": 11
-        }
-      ],
-      "otherCount": 32
     },
     "[5人]パーティメンバーがダメージを無効化した次ターン中、クリティカルダメージ上昇:200%(ターン中1回)": {
       "width": null,
@@ -35084,29 +32380,6 @@
         }
       ],
       "otherCount": 3
-    },
-    "[5人]攻撃力上昇:30%[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍[5人]防御力上昇:25%、防御時軽減率上昇:4.5%[自身]確率ガッツ:3回ソーラードライブの効果上昇:70%[敵全体]スキル発動率低下:20%": {
-      "width": null,
-      "plainHash": "f2ce9cdeb2f9",
-      "partyHash": "b7243f2a89f5",
-      "keywords": [
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "スキル発動率低下",
-          "zh": "技能发动率降低",
-          "line": 5
-        }
-      ],
-      "otherCount": 12
     },
     "[5人]「自身がクリティカル攻撃を行った直後、光GAUGE増加:20%」を付与": {
       "width": null,
@@ -36700,54 +33973,6 @@
       "keywords": [],
       "otherCount": 3
     },
-    "[自身]防御力上昇:300%、防御時軽減率上昇:20%[自身]被ダメージ低下:50%[自身]挑発[自身]クリティカルダメージ上昇:150%[自身]自身が攻撃を受ける直前、ターン終了までクリティカル率変更:100%(ターン中1回)[自身]反撃ダメージ上昇:100%[自身]100%の確率で反撃5倍(超反撃時さらに10倍)[5人]100%の確率で反撃5倍(超反撃時さらに2倍)[5人]攻撃を受ける直前、戦闘終了までその花騎士に対して防御力上昇:100%(最大300%)[5人]確定ガッツ:2回": {
-      "width": null,
-      "plainHash": "21bd8eccc930",
-      "partyHash": "cf89b925a7ac",
-      "keywords": [
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 0
-        },
-        {
-          "keyword": "被ダメージ低下",
-          "zh": "受到的伤害降低",
-          "line": 1
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 2
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 3
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 4
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 6
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 7
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 9
-        }
-      ],
-      "otherCount": 27
-    },
     "[自身]自身が攻撃を受ける直前、ターン終了までクリティカル率変更:100%(ターン中1回)": {
       "width": null,
       "plainHash": "f64fa896ae61",
@@ -37196,144 +34421,12 @@
       ],
       "otherCount": 4
     },
-    "[自身][討伐終了まで]自身が被攻撃次ターン開始時、攻撃力上昇:50%(最大4回)[自身][討伐終了まで]自身が被攻撃次ターン開始時、スキルダメージ上昇:50%(最大4回)[自身]自身が被攻撃次ターン中、与ダメージ上昇:50%[自身]自身が被攻撃次ターン中、スキルダメージ上昇:50%(ターン中1回)[自身]防御力上昇:200%、防御時軽減率上昇:6%(2ターンで消失)[自身]挑発(小)[自身]確定ガッツ:3回[5人]スキル発動率:それぞれの好感度に応じて最大1.2倍(誓い100%以上の時のみ1.28倍)[敵全体][1ターン目のみ]行動回数減少:1回[被攻撃1人][参戦]最大HPの30%回復する": {
-      "width": null,
-      "plainHash": "98cf3fed7ef3",
-      "partyHash": "4463c7f15dc1",
-      "keywords": [
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 1
-        },
-        {
-          "keyword": "与ダメージ上昇",
-          "zh": "造成的伤害提升",
-          "line": 2
-        },
-        {
-          "keyword": "スキルダメージ",
-          "zh": "技能伤害",
-          "line": 3
-        },
-        {
-          "keyword": "防御時軽減率",
-          "zh": "防御减伤率",
-          "line": 4
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 5
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 6
-        },
-        {
-          "keyword": "参戦",
-          "zh": "参战",
-          "line": 9
-        }
-      ],
-      "otherCount": 37
-    },
     "ダメージギミックパネルの通過回数に応じ攻撃上昇:3%(最大4回)": {
       "width": null,
       "plainHash": "624055f281a0",
       "partyHash": "473e50cd399b",
       "keywords": [],
       "otherCount": 2
-    },
-    "[自身]100%の確率で反撃15倍[自身]挑発(小)[自身]確定ガッツ:3回": {
-      "width": null,
-      "plainHash": "ec74efa31191",
-      "partyHash": "21030c35c1b9",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        }
-      ],
-      "otherCount": 6
-    },
-    "[自身]100%の確率で反撃15倍[自身]挑発(小)[自身]確定ガッツ:3回[自身]防御力上昇:150%[自身]反撃ダメージ上昇:150%": {
-      "width": null,
-      "plainHash": "f366009bbfc7",
-      "partyHash": "913ac99332c3",
-      "keywords": [
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 0
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 1
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 2
-        }
-      ],
-      "otherCount": 10
-    },
-    "[自身]ターン開始時、HP保護追加:50%[自身]100%の確率で反撃15倍[自身]挑発(小)[自身]確定ガッツ:3回[自身]防御力上昇:150%[自身]反撃ダメージ上昇:150%[自身]クリティカル率変更:100%[自身]自身が攻撃を受ける直前、ターン終了まで回避率上昇:20%(ターン中1回)[自身]自身が攻撃を受ける直前、ターン終了まで防御力上昇:100%(ターン中1回)[自身]自身が攻撃を受ける直前、ターン終了までクリティカルダメージ上昇:100%(ターン中1回)": {
-      "width": null,
-      "plainHash": "c3b6c6caaed8",
-      "partyHash": "584f41f1a33b",
-      "keywords": [
-        {
-          "keyword": "HP保護",
-          "zh": "HP 保护",
-          "line": 0
-        },
-        {
-          "keyword": "反撃",
-          "zh": "反击",
-          "line": 1
-        },
-        {
-          "keyword": "挑発",
-          "zh": "挑衅",
-          "line": 2
-        },
-        {
-          "keyword": "ガッツ",
-          "zh": "毅力",
-          "line": 3
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击率",
-          "line": 6
-        },
-        {
-          "keyword": "回避",
-          "zh": "回避",
-          "line": 7
-        },
-        {
-          "keyword": "クリティカル",
-          "zh": "暴击",
-          "line": 9
-        }
-      ],
-      "otherCount": 26
     },
     "[自身]ターン開始時、HP保護追加:50%": {
       "width": null,
@@ -39404,8 +36497,8 @@
     },
     "[5人]スキル発動率:それぞれの好感度に応じて最大1.5倍": {
       "width": null,
-      "plainHash": "d758fbb7b215",
-      "partyHash": "d8a60c29d753",
+      "plainHash": "d0946664b565",
+      "partyHash": "3e4e2260c95d",
       "keywords": [],
       "otherCount": 2
     },
