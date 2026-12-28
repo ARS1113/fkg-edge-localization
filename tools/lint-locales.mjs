@@ -194,6 +194,30 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
         }
       }
     }
+    if (data.equipmentSeriesBases) {
+      const seriesParts = [["指輪", "戒指"], ["腕輪", "手镯"], ["首飾り", "项链"], ["耳飾り", "耳饰"]];
+      const validPartNames = new Set(seriesParts.map(([p]) => p));
+      for (const [baseJa, spec] of Object.entries(data.equipmentSeriesBases)) {
+        const isStr = typeof spec === "string" && spec.trim().length > 0;
+        const isTuple = Array.isArray(spec) && spec.length === 2 && typeof spec[0] === "string" && spec[0].trim().length > 0 &&
+          Array.isArray(spec[1]) && spec[1].length > 0 && spec[1].every(p => validPartNames.has(p)) && new Set(spec[1]).size === spec[1].length;
+        if (!baseJa.trim() || (!isStr && !isTuple)) {
+          errors.push(relative + " equipmentSeriesBases 格式无效 " + JSON.stringify(baseJa));
+          continue;
+        }
+        const baseZh = isStr ? spec : spec[0];
+        const allowed = isTuple ? new Set(spec[1]) : null;
+        for (const [partJa, partZh] of seriesParts) {
+          if (allowed && !allowed.has(partJa)) continue;
+          const fullJa = baseJa + partJa;
+          const fullZh = baseZh + partZh;
+          if (Object.hasOwn(data.materialEntries ?? {}, fullJa)) {
+            errors.push(relative + " equipmentSeriesBases 与 materialEntries 重复定义系列装备 " + JSON.stringify(fullJa));
+          }
+          register(scope + "materialEntries", fullJa, fullZh, relative);
+        }
+      }
+    }
     for (const [area,terms] of Object.entries(data.scopedEntries ?? {})) {
       for (const [source,target] of Object.entries(terms)) register("scope." + area,source,target,relative);
     }

@@ -16,6 +16,29 @@
     ["の再封石", "再封石"],
   ];
 
+  const equipmentSeriesParts = [
+    ["指輪", "戒指"],
+    ["腕輪", "手镯"],
+    ["首飾り", "项链"],
+    ["耳飾り", "耳饰"],
+  ];
+
+  function expandEquipmentSeriesBases(seriesBases, materialEntries) {
+    if (!seriesBases || typeof seriesBases !== "object") return;
+    for (const [baseJa, spec] of Object.entries(seriesBases)) {
+      if (!baseJa) continue;
+      const baseZh = typeof spec === "string" ? spec : Array.isArray(spec) && typeof spec[0] === "string" ? spec[0] : "";
+      if (!baseZh.trim()) continue;
+      const allowed = Array.isArray(spec) && Array.isArray(spec[1]) ? new Set(spec[1]) : null;
+      for (let i = 0; i < equipmentSeriesParts.length; i++) {
+        const [partJa, partZh] = equipmentSeriesParts[i];
+        if (allowed && !allowed.has(partJa)) continue;
+        const key = baseJa + partJa;
+        if (!Object.hasOwn(materialEntries, key)) materialEntries[key] = baseZh + partZh;
+      }
+    }
+  }
+
   function isOfficialCharacterProfile(profile) {
     if (!profile || profile.skinNames) return false;
     const ids = profile.masterCharacterIds;
@@ -235,6 +258,7 @@
           if (!ui.normalizedEquipmentLevelBases.has(normalized)) ui.normalizedEquipmentLevelBases.set(normalized, value);
           else if (ui.normalizedEquipmentLevelBases.get(normalized) !== value) ui.normalizedEquipmentLevelBases.set(normalized, undefined);
         }
+        expandEquipmentSeriesBases(ui.equipmentSeriesBases, ui.materialEntries);
         expandCharacterDerivedItems(characters, ui.materialEntries);
         ui.normalizedItemEntries = new Map();
         for (const [key, value] of Object.entries({ ...ui.materialEntries, ...ui.giftEntries })) {

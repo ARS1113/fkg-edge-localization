@@ -5893,6 +5893,17 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
     assert.equal(ns.api.getItemTranslation("ヨルガオの再封石"), "月光花再封石");
     assert.equal(ns.api.getItemTranslation("ステラ(憧れ)の技花"), "百可花(憧憬中的闪耀新星)的技花");
 
+    // 2B: 4-piece equipment series finite expansion + uncollected equipment isolation.
+    assert.equal(ns.api.getItemTranslation("おばけカボチャの指輪"), "幽灵南瓜戒指");
+    assert.equal(ns.api.getItemTranslation("おばけカボチャの腕輪"), "幽灵南瓜手镯");
+    assert.equal(ns.api.getItemTranslation("おばけカボチャの首飾り"), "幽灵南瓜项链");
+    assert.equal(ns.api.getItemTranslation("おばけカボチャの耳飾り"), "幽灵南瓜耳饰");
+    assert.equal(ns.api.getItemTranslation("福来る指輪"), "招福戒指");
+    assert.equal(ns.api.getItemTranslation("福来る耳飾り"), "招福耳饰");
+    assert.equal(ns.api.isCuratedItemName("おばけカボチャの指輪"), true);
+    assert.equal(ns.api.getItemTranslation("未収録シリーズの指輪"), undefined);
+    assert.equal(ns.api.transform("未収録シリーズの指輪"), "未収録シリーズの指輪");
+
     // Compound alternate skins with skinNames[variant] !== displayName parens keep explicit translations without clobbering.
     assert.equal(ns.api.transform("エルダーフラワー(別バージョン)"), "接骨木花(其他版本)");
     assert.equal(ns.api.transform("エルダーフラワー(クリスマス・別バージョン)"), "接骨木花(圣诞节·其他版本)");

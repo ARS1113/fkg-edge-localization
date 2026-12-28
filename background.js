@@ -41,12 +41,18 @@ function buildCatalog(folders) {
     htmlEntries: Object.create(null), htmlPatterns: [], scopedEntries: Object.create(null), scopedEntryGroups: Object.create(null),
     keywordDescriptions: [], keywordCharacterEntries: Object.create(null),
     bookProfileEntries: Object.create(null), graphicPreview: Object.create(null),
-    materialEntries: Object.create(null), equipmentLevelBases: Object.create(null), giftEntries: Object.create(null), gardenItemEntries: Object.create(null) };
+    materialEntries: Object.create(null), equipmentLevelBases: Object.create(null), equipmentSeriesBases: Object.create(null), giftEntries: Object.create(null), gardenItemEntries: Object.create(null) };
   const flowerMemory = { names: Object.create(null), text: Object.create(null), abilities: Object.create(null), abilityGroups: [] };
   // Send each table once. The page indexes its files after extension messaging.
   for (const file of [layout, common, ...valuesByName(folders.skills.json), generalMenus, ...valuesByName(extraUi)]) {
     for (const field of ["entries", "systemTemplates", "textTemplates", "placeholderEntries", "htmlEntries", "bookProfileEntries", "graphicPreview", "materialEntries", "equipmentLevelBases", "giftEntries", "gardenItemEntries"]) {
       mergeEntries(ui[field], file[field]);
+    }
+    for (const [source, spec] of Object.entries(file.equipmentSeriesBases ?? {})) {
+      if (typeof spec === "string" && spec.trim()) ui.equipmentSeriesBases[source] = spec;
+      else if (Array.isArray(spec) && typeof spec[0] === "string" && spec[0].trim() && Array.isArray(spec[1]) && spec[1].length) {
+        ui.equipmentSeriesBases[source] = spec;
+      }
     }
     for (const field of ["patterns", "itemPatterns", "richEntries", "itemRichPatterns", "htmlPatterns"]) ui[field].push(...rowsOf(file[field], field));
     for (const [scope, entries] of Object.entries(file.scopedEntries ?? {})) {
