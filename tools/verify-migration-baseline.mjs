@@ -640,13 +640,13 @@ function digest(obj) {
   return createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 12);
 }
 
-// Phase 0 is the minimum corpus. Later snapshots can add keys.
+// Minimum corpus thresholds (updated in 3B after removing 1,923 verbatim-reconstructible multiline abilities).
 const sections = {
   charEntriesNotReady: [20108, "uniqueCharEntries"],
   charEntriesReady: [20108, "uniqueCharEntries"],
   charProfileReady: [20108, "uniqueCharEntries"],
-  abilitiesPlain: [4507, "uniqueCharAbilities"],
-  abilitiesRich: [4507, "uniqueCharAbilities"],
+  abilitiesPlain: [3200, "uniqueCharAbilities"],
+  abilitiesRich: [3200, "uniqueCharAbilities"],
   namesOut: [4243, "uniqueCharNames"],
   patternOutNotReady: [456, "patternSamplesCount"],
   patternOutReady: [456, "patternSamplesCount"],

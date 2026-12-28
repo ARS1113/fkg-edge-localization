@@ -1,8 +1,8 @@
 {
   "metrics": {
-    "buildMs": 16.47,
-    "indexMs": 75.18,
-    "payloadBytes": 9780856
+    "buildMs": 32.03,
+    "indexMs": 75.74,
+    "payloadBytes": 7899346
   },
   "counts": {
     "keywordUiEntries": 87,
@@ -13,7 +13,7 @@
     "enchantSamples": 55,
     "battleTotal": 64,
     "flowerMemoryText": 1074,
-    "richEntriesTotal": 5187,
+    "richEntriesTotal": 3266,
     "crossDomainOverlaps": 71,
     "crossDomainDrifts": 0
   },
