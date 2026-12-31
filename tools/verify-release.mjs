@@ -51,9 +51,17 @@ const requiredRepoTools = [
   "tools/lint-stories.mjs",
   "tools/build-release-locales.mjs",
   "tools/verify-migration-baseline.mjs",
+  "tools/verify.mjs",
   "tools/verify-release.mjs",
   "tools/fixtures/standard-battle-skills.json",
 ];
+
+// Exercise runtime hooks (including battle icon spacing) before validating the package.
+try {
+  execFileSync(process.execPath, ["tools/verify.mjs"], { cwd: repoRoot, stdio: "pipe" });
+} catch (error) {
+  errors.push("运行时回归失败，请检查 node tools/verify.mjs\n" + (error.stderr?.toString() || error.message));
+}
 
 // 1. Validate manifest.json references and background.js imports
 const manifest = JSON.parse(readFileSync(join(repoRoot, "manifest.json"), "utf8"));

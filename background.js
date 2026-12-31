@@ -135,6 +135,7 @@ function buildCatalog(folders) {
   const templates = files["text-templates.json"];
   for (const field of ["itemDialogTemplates", "sourceTemplates", "dynamicTemplates", "templateArguments", "contextualTemplates", "templateArgEntries"]) ui[field] = templates?.[field];
   const stories = files["stage-story-titles.json"];
+  ui.albumReuse = stories?.albumReuse;
   // Only title sources and explicitly shared names may fill album templates.
   ui.storyTitleKeys = Object.entries(folders.stages?.json ?? {})
     .filter(([name]) => /^stage-(?:album|main|event-and-limited|substory|whale)\./u.test(name))

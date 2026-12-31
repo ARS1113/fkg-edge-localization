@@ -24,7 +24,7 @@
           ],
           "audioResource": "c/190001/fkg_loginbonus.mp3",
           "association": "client-resolved-audio",
-          "status": "音频转录，待核对游戏气泡",
+          "status": "原音复核确认，待核对游戏气泡",
           "uncertainty": "「のかい／のかえ」及「たもえ／たもへ」的气泡写法待核。"
         }
       ]
@@ -50,7 +50,7 @@
           ],
           "audioResource": "c/190001/fkg_loginbonus.mp3",
           "association": "client-resolved-audio",
-          "status": "音频转录，待核对游戏气泡",
+          "status": "原音复核确认，待核对游戏气泡",
           "uncertainty": "「のかい／のかえ」及「たもえ／たもへ」的气泡写法待核。"
         }
       ]
@@ -81,7 +81,7 @@
           ],
           "audioResource": "c/190001001/fkg_loginbonus.mp3",
           "association": "direct-audio",
-          "status": "音频转录，待核对游戏气泡",
+          "status": "原音复核确认，待核对游戏气泡",
           "uncertainty": "开头感叹「おぉー／うぉー」的气泡写法待核。"
         }
       ],
@@ -116,7 +116,7 @@
           ],
           "audioResource": "c/190001/fkg_loginbonus.mp3",
           "association": "direct-audio",
-          "status": "音频转录，待核对游戏气泡",
+          "status": "原音复核确认，待核对游戏气泡",
           "uncertainty": "「のかい／のかえ」及「たもえ／たもへ」的气泡写法待核。"
         }
       ],

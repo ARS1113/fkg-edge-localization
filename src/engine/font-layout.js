@@ -6,6 +6,15 @@
 
   let activeFontMetrics;
 
+  function cloneTextStyle(style) {
+    const TextStyle = window.PIXI?.TextStyle;
+    if (TextStyle && style instanceof TextStyle) return style.clone();
+    if (TextStyle && style && (Object.hasOwn(style, "_fontSize") || Object.hasOwn(style, "_fontFamily"))) {
+      return new TextStyle(style);
+    }
+    return typeof style?.clone === "function" ? style.clone() : { ...style };
+  }
+
   function useChineseFont(style, scene = false) {
     const family = (Array.isArray(style.fontFamily) ? style.fontFamily.join(",") : style.fontFamily) ?? "";
     // The game's font-face named migmix1M is already the Bold file.
@@ -82,5 +91,5 @@
       if (fits()) break;
     }
   }
-  Object.assign(ns.api, { useChineseFont, installFontMetrics, withOriginalFontMetrics, restoreMenuWrap, fitTextInBounds });
+  Object.assign(ns.api, { cloneTextStyle, useChineseFont, installFontMetrics, withOriginalFontMetrics, restoreMenuWrap, fitTextInBounds });
 })();

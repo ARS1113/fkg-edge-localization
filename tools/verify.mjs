@@ -137,7 +137,13 @@ const corbettProfiles = ancientKnightProfiles.filter(p => p.baseName === "コル
 assert.deepEqual(Array.from(corbettProfiles, p => p.displayName).sort(), ["珂尔贝特", "珂尔贝特(泳装)", "珂尔贝特(万圣节)", "珂尔贝特(平行弥赛亚)"].sort());
 assert.equal(corbettProfiles.find(p => !p.variant).entries["拘束解除・黄金剣コルベット"], "解除拘束·黄金剑珂尔贝特");
 for (const [ja, zh] of [["槍", "枪"], ["斧", "斧"]]) {
-  assert.equal(catalog.ui.entries["拘束解除・想装アクレギア-" + ja], "解除拘束·想装阿奎莱吉亚-" + zh);
+  assert.equal(corbettProfiles.find(p => !p.variant).entries["拘束解除・想装アクレギア-" + ja], "解除拘束·想装阿奎莱吉亚-" + zh);
+  assert.equal(catalog.ui.entries["拘束解除・想装アクレギア-" + ja], undefined);
+}
+assert.equal(corbettProfiles.find(p => !p.variant).entries["食む棘槍イラ"], "噬棘之枪伊拉");
+assert.equal(corbettProfiles.find(p => !p.variant).entries["癒えぬ血斧ラス"], "不愈血斧拉斯");
+for (const removed of ["食む棘槍イラ", "癒えぬ血斧ラス", "アイテル・ドレス", "エクスキュート・ワルツ", "ディヴォーテッド・ワルツ", "炎幻術・茶花炎流弾", "幻影水流弾", "清淑の陽装", "スカラベの益虫", "仏の観石の鉢", "蓬莱の玉の枝", "火鼠の衣", "龍の首の珠", "燕の子安貝"]) {
+  assert.equal(catalog.ui.entries[removed], undefined);
 }
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => !skinNames).length, 17);
 assert.equal(ancientKnightProfiles.filter(({ skinNames }) => skinNames).length, 2);
@@ -631,6 +637,9 @@ for (const [name, personId, versions] of [
 // Verified against GetVerSkin: no skin text table and no designated version.
 // Only these skins inherit the wearer's door line. Identical wording alone is insufficient.
 const sharedDoorSkinIds = new Set([
+  141303001, 150801001, 150803001, 151801001, 152401001, 152501001,
+  122303001, 122305001, 130801001, 132401001, 132501001, 132801001, 140803001,
+  111101001, 120101001, 120201001, 120401001, 120701001, 121601001, 122301001,
   112809001, 124601001,
   140201001, 152713001,
   140843001, 140849001, 141711001,
@@ -786,7 +795,55 @@ const newYearProfiles = [
 // Manryou and Plumeria are already included in the first two tiers.
 const additionalNewYearProfiles = newYearProfiles.filter(p => !firstTierProfiles.includes(p) && !secondTierProfiles.includes(p));
 assert.equal(additionalNewYearProfiles.length, 4);
-assert.equal(catalog.characters.length,105 + additionalNewYearProfiles.length + additionalFourPanelCount + firstTierProfiles.length + secondTierProfiles.length + thirdTierProfiles.length);
+const fourthTierProfiles = [];
+for (const [name, person, ids, skinId, blessing, christmasIds] of [
+  ["サザンカ",29,[141303,141304,441303,441304],141303001,false],
+  ["タンポポ",41,[150801,150802,450801,450802],150801001,false],
+  ["ヤグルマギク",42,[150803,150804,450803,450804],150803001,false],
+  ["カーネーション",33,[151801,151802,451801,451802],151801001,false],
+  ["スイートピー",44,[152401,152402,452401,452402],152401001,false],
+  ["ライラック",49,[152501,152502,452501,452502],152501001,false],
+  ["タチバナ",75,[123101,123102,423101,423102],null,true],
+  ["ガーベラ",80,[140805,140806,440805,440806],null,false],
+  ["ストロベリーキャンドル",82,[142403,142404,442403,442404],null,true],
+  ["ヨルガオ",53,[122303,122304,422303,422304],122303001,false],
+  ["アサガオ",24,[122305,122306,422305,422306],122305001,true,[122309,122310,422309,422310]],
+  ["マーガレット",6,[130801,130802,430801,430802],130801001,false],
+  ["レンゲソウ",25,[132401,132402,432401,432402],132401001,false],
+  ["ハクモクレン",39,[132501,132502,432501,432502],132501001,false],
+  ["コチョウラン",26,[132801,132802,432801,432802],132801001,true],
+  ["マリーゴールド",27,[140803,140804,440803,440804],140803001,false],
+  ["サルビア",1,[111101,111102,411101,411102],111101001,false],
+  ["ハイビスカス",37,[120101,120102,420101,420102],120101001,true],
+  ["クレナイ",18,[120201,120202,420201,420202],120201001,false],
+  ["グラジオラス",20,[120401,120402,420401,420402],120401001,false],
+  ["キキョウ",21,[120701,120702,420701,420702],120701001,false],
+  ["イブキトラノオ",5,[121601,121602,421601,421602],121601001,true],
+  ["ヒルガオ",23,[122301,122302,422301,422302],122301001,false],
+]) {
+  const group = catalog.characters.filter(p => p.baseName === name);
+  const base = group.find(p => !p.variant);
+  const skin = group.find(p => p.variant === "4コマ劇場");
+  assert.equal(group.length, 1 + Number(!!skinId) + Number(!!christmasIds), name);
+  if (christmasIds) {
+    const christmas = group.find(p => p.variant === "クリスマス");
+    assert.deepEqual(Array.from(christmas.masterCharacterIds), christmasIds);
+    assert.deepEqual(Object.keys(christmas.loginBonusVoiceEntries), ["c/122309/fkg_loginbonus"]);
+    assert.ok(christmas.bonusStageEntries["この道、どこに繋がってるんだろう……？気になる時は、行ってみるのが一番だよね！"]);
+    assert.ok(base.bonusStageEntries["面白そうな所みつけたよ！"]);
+  }
+  assert.deepEqual(Array.from(base.masterCharacterIds), ids);
+  if (skinId) {
+    assert.deepEqual(Array.from(skin.masterCharacterIds), [skinId]);
+    assert.equal(skin.skinNames["4コマ劇場"], "4格剧场");
+    assert.ok(!skin.loginBonusVoiceEntries && !skin.loginBonusVoiceRef);
+  }
+  assert.equal(Object.keys(base.bonusStageEntries).length, 1);
+  assert.ok(base.loginBonusVoiceEntries["c/" + ids[0] + "/fkg_loginbonus"]);
+  assert.equal(!!base.loginBonusVoiceEntries["f/" + person + "/fkg_" + String(person).padStart(6,"0") + "_loginbonus_forever"], blessing);
+  fourthTierProfiles.push(...group);
+}
+assert.equal(catalog.characters.length,105 + additionalNewYearProfiles.length + additionalFourPanelCount + firstTierProfiles.length + secondTierProfiles.length + thirdTierProfiles.length + fourthTierProfiles.length);
 const outerKnightNames = new Set(["ナイドホグル", "ミズウォルム", "フラスベルグ"]);
 const outerKnightProfiles = catalog.characters.filter(({ baseName }) => outerKnightNames.has(baseName));
 assert.equal(outerKnightProfiles.length, 9);
@@ -829,7 +886,7 @@ for (const chapter of ["序章", ...Array.from({length: 10}, (_, index) => `第$
   assert.equal(catalog.ui.missions.rewards[source], target);
   assert.equal(catalog.ui.materialEntries[source], target);
 }
-assert.equal(catalog.ui.normalizedBlocklist.length,24);
+assert.equal(catalog.ui.normalizedBlocklist.length,25);
 const host = "https://dugrqaqinbtcq.cloudfront.net/product/ynnFQcGDLfaUcGhp/";
 const quartetPersonalTitles = [
   ["kuko.json","良薬口に苦し","良药苦口"],
@@ -896,7 +953,7 @@ for (const [file,ja,zh] of quartetPersonalTitles) {
   const matched = charEntriesBySlug(file).find(p => Object.hasOwn(p.entries ?? {}, ja))?.entries?.[ja] ?? commonCharEntries?.[ja];
   assert.equal(matched, zh, file + ": " + ja);
 }
-const quartetUi = folders.ui.json["interface.json"].entries;
+const quartetUi = folders.ui.json["knight-ui.json"].entries;
 assert.equal(quartetUi["好感度100%"],"好感度 100%");
 assert.equal(quartetUi["好感度・咲100%"],"好感度·咲 100%");
 
@@ -1029,9 +1086,9 @@ assert.equal(ns.api.getItemTranslation("ゼラニウム(4コマ劇場)"), "天�
 assert.equal(ns.api.getItemTranslation("ブプレウルム　4コマ劇場スキン"), "圆叶柴胡　4格剧场皮肤");
 assert.equal(ns.api.getItemTranslation("チコレ(4コマ劇場)"), "栽培菊苣(4格剧场)");
 assert.equal(ns.api.getItemTranslation("チシャ(水着　セクシー)"), "莴苣(泳装　性感)");
-assert.equal(ns.api.getItemTranslation("セントポーリア(4コマ劇場)"), "非洲紫罗兰(4格剧场)");
+assert.equal(ns.api.getItemTranslation("セントポーリア(4コマ劇場)"), "圣波莉亚(4格剧场)");
 assert.equal(ns.api.getItemTranslation("チコレ　4コマ劇場スキン"), "栽培菊苣　4格剧场皮肤");
-assert.equal(ns.api.getItemTranslation("セントポーリア　4コマ劇場スキン"), "非洲紫罗兰　4格剧场皮肤");
+assert.equal(ns.api.getItemTranslation("セントポーリア　4コマ劇場スキン"), "圣波莉亚　4格剧场皮肤");
 assert.equal(ns.api.getItemTranslation("チシャ「水着　セクシー」<br/>スキンパック"), "莴苣「泳装　性感」<br/>皮肤礼包");
 assert.equal(ns.api.getItemTranslation("復刻チシャ「水着　セクシー」<br/>スキンパック"), "复刻莴苣「泳装　性感」<br/>皮肤礼包");
 assert.equal(ns.api.getItemTranslation("チシャ「水着　セクシー」\nスキンパック"), "莴苣「泳装　性感」\n皮肤礼包");
@@ -1282,7 +1339,7 @@ for (const id of [162909000,462909000]) {
 }
 for (const suffix of ["技花", "装花"]) {
   assert.equal(ns.api.getItemTranslation("アキレア(監獄島)の" + suffix), "蓍草(监狱岛)的" + suffix);
-  assert.equal(ns.api.getItemTranslation("セントポーリア(きぐるみ)の" + suffix), "非洲紫罗兰(玩偶服)的" + suffix);
+  assert.equal(ns.api.getItemTranslation("セントポーリア(きぐるみ)の" + suffix), "圣波莉亚(玩偶服)的" + suffix);
   assert.equal(ns.api.getItemTranslation("ゼラニウムの" + suffix), "天竺葵的" + suffix);
   assert.equal(ns.api.getItemTranslation("デュランタの" + suffix), "假连翘的" + suffix);
   assert.equal(ns.api.getItemTranslation("デンドロビウム(バレンタイン)の" + suffix), "石斛兰(情人节)的" + suffix);
@@ -1298,7 +1355,7 @@ for (const suffix of ["技花", "装花"]) {
   assert.equal(ns.api.getItemTranslation("ラベンダーの" + suffix), "薰衣草的" + suffix);
   assert.equal(ns.api.getItemTranslation("セルリア(きぐるみ)の" + suffix), "新娘花(玩偶服)的" + suffix);
 }
-for (const { abilities = [], skinNames = {}, baseName } of [...new Set([...additionalNewYearProfiles, ...worldFlowerProfiles]), ...outerKnightProfiles, ...firstTierProfiles, ...secondTierProfiles, ...thirdTierProfiles]) {
+for (const { abilities = [], skinNames = {}, baseName } of [...new Set([...additionalNewYearProfiles, ...worldFlowerProfiles]), ...outerKnightProfiles, ...firstTierProfiles, ...secondTierProfiles, ...thirdTierProfiles, ...fourthTierProfiles]) {
   for (const [source, translation] of abilities) {
     assert.equal(ns.api.translateRichText(source, undefined, true),translation,source);
     assert.equal(ns.api.numbers(source),ns.api.numbers(translation),source);
@@ -1458,6 +1515,9 @@ class MultiStyleText extends PixiText {
   updateText() {
     this.drawnFont=this.getFontString(this.textStyles.default);
     this.drawnTagFont=this.getFontString(this.textStyles.style_0 ?? this.textStyles.default);
+    // MultiStyleText merges tag styles before resolving each run's Canvas font.
+    this.drawnIndentFont=this.textStyles.battleIndent &&
+      this.getFontString({...this.textStyles.default,...this.textStyles.battleIndent});
     const size = context.PIXI.TextMetrics?.measureText(ns.api.stripTags(this._text),this._style);
     if (size) this.texture.orig={width:size.maxLineWidth,height:size.height};
     return this._text;
@@ -1887,7 +1947,17 @@ assert.equal(substitute("GARDEN_SHOP_SEED_SHORTAGE_ERROR", "ゴールド"), "金
 assert.equal(substitute("GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR", gardener), "巧匠园丁委托书不足。\n要前往商店购买吗？");
 assert.equal(substitute("GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE", "庭園メダル", 100, 40), "\n庭园勋章 持有量 100 → 40");
 for (const key of ["スノーガーデンツリー", "ノーマル鉢植え"]) ns.api.otherEntityText.add(key);
-assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", "スノーガーデンツリー"), "要购买雪园树吗？");
+assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", "スノーガーデンツリー"), "要购买雪景庭园树吗？");
+for (const [ja, zh] of [
+  ["不滅のくまさん", "不灭的小熊"],
+  ["くまさんコラボBGM①", "熊组联动BGM①"],
+  ["みゅー様ぬいぐるみ", "咪呜大人毛绒玩偶"],
+  ["前線基地の足", "前线基地害虫断足"],
+  ["前線基地の脚", "前线基地害虫断足"],
+  ["ラエヴァの像", "拉埃瓦雕像"],
+]) {
+  assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", ja), `要购买${zh}吗？`);
+}
 assert.equal(substitute("GARDEN_SHOP_COMPLETE_MESSAGE", "ノーマル鉢植え"), "已购买" + catalog.ui.gardenItemEntries["ノーマル鉢植え"]);
 assert.equal(substitute("GARDEN_SHOP_CONFIRM_MESSAGE", "未収録の庭園家具"), "要购买未収録の庭園家具吗？");
 for (const key of ["スノーガーデンツリー", "ノーマル鉢植え"]) ns.api.otherEntityText.delete(key);
@@ -2004,7 +2074,23 @@ assert.equal(ns.api.translateExchangeSource("緊急任務で未収録通貨を�
 assert.equal(ns.api.transform("バウンティマネーと装備品を交換できます"), "可用赏金兑换装备");
 assert.equal(ns.api.transform("バウンティマネーと華霊石を交換できます"), "可用赏金兑换华灵石");
 assert.equal(ns.api.transform("バウンティマネーとキャラクターを交換できます"), "可用赏金兑换角色");
+assert.equal(ns.api.transform("お日様勲章とフラワーメモリーを交換できます"), "可用太阳勋章兑换花之记忆");
+assert.equal(ns.api.transform("虹色メダルとフラワーメモリーを交換できます"), "可用虹色勋章兑换花之记忆");
+assert.equal(ns.api.transform("刻の輝石とフラワーメモリーを交換できます"), "可用时之辉石兑换花之记忆");
+assert.equal(ns.api.transform("絡繰りの勲章とフラワーメモリーを交換できます"), "可用机关勋章兑换花之记忆");
+assert.equal(ns.api.transform("期間限定で刻の輝石とキャラクターを交換できます"), "限时可用时之辉石兑换角色");
+assert.equal(ns.api.transform("期間限定で刻の輝石と装備品を交換できます"), "限时可用时之辉石兑换装备");
+assert.equal(ns.api.transform("再封石とキャラクターを交換できます"), "可用再封石兑换角色");
+assert.equal(ns.api.transform("再封石と素材アイテムを交換できます"), "可用再封石兑换素材道具");
+assert.equal(ns.api.transform("再封石と素材アイテムを交換できます。"), "可用再封石兑换素材道具。");
+assert.equal(ns.api.transform("再封石と装備品を交換できます"), "可用再封石兑换装备");
+assert.equal(ns.api.transform("団長メダルと団長補佐ナズナを交換できます"), "可用团长勋章兑换团长辅佐荠菜");
+assert.equal(ns.api.transform("期間限定で未収録通貨と装備品を交換できます"), "期間限定で未収録通貨と装備品を交換できます");
 assert.equal(ns.api.transform("未収録通貨と装備品を交換できます"), "未収録通貨と装備品を交換できます");
+assert.equal(ns.api.transform("更新日：あと2日"), "更新日：剩2天");
+assert.equal(ns.api.transform("終了日：あと5日"), "结束日：剩5天");
+assert.equal(ns.api.transform("2026/12/31まで"), "2026/12/31截止");
+assert.equal(ns.api.transform("12/31 23:59まで"), "12/31 23:59截止");
 assert.equal(ns.api.transform("ナズナスコアを達成しました！\nおめでとうございます！\n報酬はプレゼントボックスよりお受け取りください"),
   "已达到荠菜分数目标！\n恭喜！\n请到礼物箱领取奖励。");
 {
@@ -2889,7 +2975,7 @@ const directReward="----以下はプレゼントボックスに含まれませ�
 const batchDialog=new ClaimAllDialog([directReward,rawReward+" × 1000","未収録の交換品 × 1"]);
 batchDialog.initialList();
 const [firstParameter,longParameter,unlistedParameter]=batchDialog.list.rows;
-assert.equal(firstParameter.text,"以下奖励直接发放");
+assert.equal(firstParameter.text,"----以下奖励直接发放----");
 assert.equal(firstParameter.create(true).label.textStyles.default.fontFamily,ns.api.chineseFont);
 const longLabel=longParameter.create().onLoadCompleteLayout();
 assert.equal(longLabel.text,longReward+" × 1000");
@@ -3499,7 +3585,7 @@ for (const get of [
     assert.equal(translate(draw.fields.pay_item), "华灵石(付费)");
     assert.equal(translate(draw.fields.free_item), "华灵石(免费)");
     assert.equal(translate(draw.fields.warning_message),
-      "※优先消耗免费华灵石\n※确认扭蛋结果后，将消耗华灵石");
+      "※优先消耗华灵石（免费）\n※确认扭蛋结果后，将消耗华灵石");
     assert.deepEqual(Array.from(ns.getMeta(draw.fields.sum_item).scope.bounds), [175, 26, true]);
     assert.equal(ns.state.gachaTextMode(draw.fields.sum_stone_after), "original");
     assert.equal(draw.fields.sum_stone_after.text, "500");
@@ -3851,7 +3937,27 @@ ns.state.gachaTextMode=gachaMode;
   assert.equal(record.styles.default.fontFamily,ns.api.chineseFont);
   assert(record.text.startsWith("<battleIndent>   </battleIndent>"));
   assert.equal(record.styles.battleIndent.fontFamily,"migmix1M");
+  const battleLabel=new MultiStyleText(record.text,record.styles);
+  for (const dirtyOnly of [false,true,false]) {
+    assert.equal(battleLabel.updateText(dirtyOnly),record.text);
+    assert.equal(battleLabel.drawnIndentFont,"migmix1M","Battle icon inset must retain the native font during drawing");
+    assert.equal(battleLabel.drawnFont,ns.api.chineseFont);
+    assert.equal(battleLabel.drawnTagFont,ns.api.chineseFont);
+    assert.equal(ns.getMeta(battleLabel).localizedRich,undefined);
+  }
   assert.equal(record.styles.style_0.fill,"#00B0F0");
+  const previousMode=ns.state.gachaTextMode;
+  try {
+    ns.state.gachaTextMode=()=>"original";
+    const native=new BattleStatRow().addAbilityText({},1,true,2,"攻撃力","+","%",null,"");
+    assert.match(native.text,/^<default>   <\/default>.*攻撃力/u);
+    assert.equal(native.styles.battleIndent,undefined);
+    const originalLabel=new MultiStyleText(native.text,native.styles);
+    originalLabel.updateText(false);
+    assert.equal(originalLabel.drawnFont,battleLabel.drawnIndentFont);
+  } finally {
+    ns.state.gachaTextMode=previousMode;
+  }
   const unmatched=new BattleStatRow().addAbilityText({},1,true,2,"未知のボス特性", "", "",null,"");
   assert.match(unmatched.text,/未知のボス特性/u);
   const scene=new StageAbilityList();
@@ -4127,7 +4233,7 @@ const stageCases = [
   ["三話　ひつような、かくご【前編】", "第三话　必要的觉悟【前篇】"],
   ["三話　ひつような、かくご【後編】", "第三话　必要的觉悟【后篇】"],
   ["特殊任務　水影の騎士", "特殊任务　水影骑士"],
-  ["最上級　エピローグ", "最上级　结语"],
+  ["最上級　エピローグ", "最上级　尾声"],
   ["ある日のパトロール日誌　序章【前編】", "某日巡逻日志　序章【前篇】"],
   ["特殊任務　巻き込まれた少女の日記", "特殊任务　卷入风波的少女日记"],
   ["ある日のパトロール日誌　序章【後編】", "某日巡逻日志　序章【后篇】"],
@@ -4159,13 +4265,13 @@ const stageCases = [
   ["第4話 エムオン島の茹で蟹【後編】", "第4话　埃姆翁岛的水煮蟹【后篇】"],
   ["第5話 深き森のフルーツタルト【前編】", "第5话　深林的水果挞【前篇】"],
   ["第5話 深き森のフルーツタルト【後編】", "第5话　深林的水果挞【后篇】"],
-  ["エピローグ【前編】", "结语【前篇】"],
-  ["エピローグ【後編】", "结语【后篇】"],
+  ["エピローグ【前編】", "尾声【前篇】"],
+  ["エピローグ【後編】", "尾声【后篇】"],
   ["水鏡方陣", "水镜方阵"],
   ["賢人の後悔", "贤者的悔恨"],
   ["すれ違う少女の手紙　第2章【前編】", "擦肩而过的少女来信　第2章【前篇】"],
   ["すれ違う少女の手紙　第2章【後編】", "擦肩而过的少女来信　第2章【后篇】"],
-  ["最上級　エピローグ　", "最上级　结语　"],
+  ["最上級　エピローグ　", "最上级　尾声　"],
   ["すれ違う少女の手紙　第3章【前編】", "擦肩而过的少女来信　第3章【前篇】"],
   ["すれ違う少女の手紙　第3章【後編】", "擦肩而过的少女来信　第3章【后篇】"],
   ["すれ違う少女の手紙　第4章【前編】", "擦肩而过的少女来信　第4章【前篇】"],
@@ -4282,6 +4388,38 @@ for (const [source,expected] of stageCases) assert.equal(ns.api.transform(source
   } finally {
     delete entries[composed];
   }
+}
+{
+  const { albumReuse, albumTitles } = ns.state.catalog.ui;
+  const expected = [...albumReuse.characters, ...albumReuse.titles]
+    .reduce((sum, block) => sum + block.forms.length * block.sources.length, 0);
+  assert.equal(albumTitles.size, expected, "Missing or duplicate album reference");
+  for (const [raw, zh] of albumTitles) {
+    assert.equal(ns.api.transform(raw), zh, raw);
+    assert.equal(ns.api.transform(raw, undefined, false, false, "original"), raw);
+  }
+  for (const [raw, zh] of [
+    ["[後半]最上級　エピローグ", "[后半]最上级　尾声"],
+    ["[後半]最上級　クジラが空を泳いだ日", "[后半]最上级　鲸鱼游上天空的那一天"],
+    ["最上級　聖夜に響く友情のベル", "最上级　响彻圣夜的友情之铃"],
+    ["最上級　不思議の世界でお茶会を", "最上级　在不可思议的世界开茶会"],
+    ["最上級　春待つ卵を探して", "最上级　寻找盼春的蛋"],
+    ["最上級　武に舞う華の乙女たち", "最上级　以武起舞的花之少女们"],
+    ["八話　花の世界の向こうから", "第八话　来自花界彼方"],
+    ["八話　花の世界の向こうから～リターンズ～", "第八话　来自花界彼方～再临～"],
+    ["復刻任務　滅びの都市ブレーメン", "复刻任务　毁灭之城不来梅"],
+    ["緊急任務　クリススマス・フェスタ", "紧急任务　圣诞庆典"],
+    ["緊急任務　笑う花には福来たる", "紧急任务　笑花迎福"],
+    ["緊急任務　海と花嫁の伝説のブーケ(前半)", "紧急任务　大海、新娘与传说捧花（前半）"],
+    ["緊急任務　クリスマス・パーティ(前半)", "紧急任务　圣诞派对（前半）"],
+    ["緊急任務　湯けむり温泉七草事件(前半)", "紧急任务　温泉氤氲七草事件（前半）"],
+    ["緊急任務　緊急任務　花嫁の原石を探して((後半)", "紧急任务　寻找新娘的璞玉（后半）"],
+    ["緊急任務　癒やしと波乱の温泉街(前半)", "紧急任务　疗愈与波折的温泉街（前半）"],
+    ["ヒャクニチソウ＆ギョリュウバイ①", "百日菊＆松红梅①"],
+    ["ときめきフラワースクール 七話　ときめきフラワースクール　の読了", "已读心动花之学园 第七话　心动花之学园"],
+  ]) assert.equal(ns.api.transform(raw), zh, raw);
+  const unknown = "緊急任務　緊急任務　笑う花には福来たる((後半)";
+  assert.equal(ns.api.transform(unknown), unknown);
 }
 // Optional check against a fresh MasterAlbumDungeonList export. Keep each entrance
 // even if it shares a script, and flag unchanged kanji-only titles for review.
@@ -4455,7 +4593,8 @@ assert.equal(catalog.ui.scopedEntries.navigationCharacterSelect["愛のギフト
 assert.equal(ns.api.transform("ハシリドコロ"), "东莨菪");
 assert.equal(catalog.ui.entries["ハシリドコロ"], undefined);
 assert.equal(ns.api.transform("7日継続ログインボーナスですわ。"), "这是连续登录7天的奖励哦。");
-assert.equal(ns.api.getItemTranslation("聖夜のマグカップ2026"), "圣夜马克杯2026");
+assert.equal(ns.api.getItemTranslation("聖夜のマグカップ2026"), "圣夜马克杯 2026");
+assert.equal(ns.api.transform("やさしい時間を運ぶ冬にぴったりのマグカップ"), "带来温馨时光、最适合冬日的马克杯");
 assert.equal(ns.api.getItemTranslation(" 4コマ劇場スキンパック<br/>第45弾"), " 4格剧场皮肤礼包<br/>第45弹");
 assert.equal(ns.api.getItemTranslation("4コマ劇場スキンパック第45弾"), "4格剧场皮肤礼包第45弹");
 // Phase 4.1: 2027 New Year holdable tickets & vouchers (4148, 4149, 4169, 4178, 4183) + live ticket pool 6650.
@@ -5302,6 +5441,8 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_NEED_ITEM, "100"), "所需数量:100");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "無期限"), "兑换期限:无期限");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "2026/12/31 23:59:59まで"), "兑换期限:2026/12/31 23:59:59截止");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "12/31 23:59まで"), "兑换期限:12/31 23:59截止");
+  assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "12/31まで"), "兑换期限:12/31截止");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, "12/31メンテナンスまで"), "兑换期限:截至12/31维护前");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_TIME_LIMIT, ""), "兑换期限:");
   assert.equal(p5Util.substitute(p5Text.EXCHANGE_FORMAT_POSSESSION_POINT, "生命の結晶", "1234"), "持有 生命结晶:1234");
@@ -5324,13 +5465,13 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
   assert.equal(p5Util.substitute(p5Text.USER_RETRY_ITEMPACK_PAYMENT_ITEM, ""), "购买的处理未正常结束，\n已补发您购买的。");
 
   // Newly covered live static templates.
-  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_BUY, "30", "30"), "购买付费华灵石30个的处理未正常结束，\n已补发您购买的付费华灵石30个。");
-  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_FREE, "10", "10"), "购买免费华灵石10个的处理未正常结束，\n已补发您购买的免费华灵石10个。");
+  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_BUY, "30", "30"), "购买华灵石（付费）30个的处理未正常结束，\n已补发您购买的华灵石（付费）30个。");
+  assert.equal(p5Util.substitute(p5Text.USER_RESTORE_PAYMENT_ITEM_FREE, "10", "10"), "购买华灵石（免费）10个的处理未正常结束，\n已补发您购买的华灵石（免费）10个。");
   const monthlyCount = p5Util.substitute(p5Text.MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT, "3", "100", "80");
   assert.equal(monthlyCount, "本月剩余3次\n\n\n\n\n\n华灵石持有量<font color='#ff0000'> 100 </font> → <font color='#ff0000'> 80 </font>");
   assert.ok(ns.api.sameTags(monthlyCount, p5Text.MONTHLY_LOGIN_BONUS_REPLENISHMENT_COUNT));
   const monthlyCombined = ns.api.translateRichSource("補充する累積日数を選択してください\r\n" + monthlyCount);
-  assert.ok(monthlyCombined.startsWith("请选择要补签的累计天数\n本月剩余3次"), monthlyCombined);
+  assert.ok(monthlyCombined.startsWith("请选择要补签的天数\n本月剩余3次"), monthlyCombined);
   assert.ok(monthlyCombined.includes("<font color='#ff0000'> 100 </font> → <font color='#ff0000'> 80 </font>"), monthlyCombined);
 
   const countryStage = p5Util.substitute(p5Text.RESTRICTIONS_COUNTRY_STAGE_TEXT, "ff6699", "ブロッサムヒル");
@@ -6089,7 +6230,14 @@ assert.equal(archiveText.drawnStyle.fontFamily, "migmix1M");
         MasterItemList: { DataList: [], Get: () => undefined },
       };
       ns.state.masterSnapshot = undefined;
-      ns.api.refreshMasterData({ masterdata: { MasterData: { Instance: mockMaster } } });
+      ns.api.refreshMasterData({
+        consts: { ConstBattle: { TEMP_MASTERCHARACTER_ID: 165613 } },
+        masterdata: { MasterData: { Instance: mockMaster } }
+      });
+      const clonedMaster = { ...collectedChar };
+      assert.ok(ns.api.getCharacterProfile(clonedMaster));
+      assert.equal(ns.api.getCharacterProfile(clonedMaster), ns.api.getCharacterProfile(collectedChar));
+      assert.equal(ns.api.getCharacterProfile({ ...clonedMaster, MasterCharacterBookID: 1 }), undefined);
       assert.equal(ns.state.entityReady, true);
 
       // Visible node was invalidated by invalidateVisibleText(); hidden node stayed clean until shown.

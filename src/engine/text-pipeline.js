@@ -2,13 +2,18 @@
   "use strict";
   const ns = window.__FKG_L10N__;
 
+  const own = (obj, key) => (obj && Object.hasOwn(obj, key) ? obj[key] : undefined);
+  const uiTerm = (key) => own(ns.state.catalog?.ui?.entries, key) ?? own(ns.state.catalog?.ui?.materialEntries, key);
+
   function translateCapacityText(source) {
-    if (!ns.api.template('characterCapacity')) return source;
+    if (!ns.api.template("spendFlowerGems")) return source;
     if (!source.includes("所持枠") && !source.includes("華霊石")) return source;
     const text = ns.api.stripTags(source);
     if (!/(?:キャラクター所持枠|装備所持枠|所持枠\s*[0-9０-９])/u.test(text) &&
         !/華霊石(?:所持数|\s*[（(](?:有償|無償)[）)])\s*[0-9０-９]/u.test(text)) return source;
-    const capacity = (label) => label === "キャラクター所持枠" ? ns.api.template("characterCapacity") : ns.api.template("equipmentCapacity");
+    const charCap = uiTerm("キャラクター所持枠") ?? "キャラクター所持枠";
+    const equipCap = uiTerm("装備所持枠") ?? "装備所持枠";
+    const capacity = (label) => label === "キャラクター所持枠" ? charCap : equipCap;
     return source
       .replace(/華霊石を(.*?)消費して/gsu, ns.api.template("spendFlowerGems"))
       .replace(/(キャラクター所持枠|装備所持枠)を\s*(.*?)\s*増加しますか？/gsu,
@@ -20,16 +25,15 @@
       .replace(/(キャラクター所持枠|装備所持枠)が最大です。/gu,
         (_, label) => ns.api.template("capacityMaximum", capacity(label)))
       .replace(/これ以上(?:キャラクター所持枠|装備所持枠)を増やす事[はが]出来ません。/gu, ns.api.template("capacityCannotExpand"))
-      .replace(/キャラクター所持枠/gu, ns.api.template("characterCapacity"))
-      .replace(/装備所持枠/gu, ns.api.template("equipmentCapacity"))
-      .replace(/所持枠/gu, ns.api.template("capacity"))
-      .replace(/華霊石\s*[（(]有償[）)]/gu, ns.api.template("paidFlowerGems"))
-      .replace(/華霊石\s*[（(]無償[）)]/gu, ns.api.template("freeFlowerGems"))
-      .replace(/華霊石/gu, ns.api.template("flowerGems"))
-      .replace(/所持数/gu, ns.api.template("ownedQuantity"));
+      .replace(/キャラクター所持枠/gu, charCap)
+      .replace(/装備所持枠/gu, equipCap)
+      .replace(/所持枠/gu, uiTerm("所持枠") ?? "所持枠")
+      .replace(/華霊石\s*[（(]有償[）)]/gu, uiTerm("華霊石(有償)") ?? "華霊石(有償)")
+      .replace(/華霊石\s*[（(]無償[）)]/gu, uiTerm("華霊石(無償)") ?? "華霊石(無償)")
+      .replace(/華霊石/gu, uiTerm("華霊石") ?? "華霊石")
+      .replace(/所持数/gu, uiTerm("所持数") ?? "所持数");
   }
 
-  const own = (obj, key) => (obj && Object.hasOwn(obj, key) ? obj[key] : undefined);
   const notMatched = Object.freeze({ text: undefined, kind: undefined, source: undefined, matched: false });
   const BLOCKED = Symbol("blocked");
 
@@ -688,6 +692,8 @@
   // the general UI pipeline. Three layers cover part + group + chapter.
   function translateStoryTitle(source, depth = 0) {
     const ui = ns.state.catalog.ui;
+    const composed = ui.albumTitles.get(source);
+    if (composed) return composed;
     const key = ns.api.compact(source.normalize("NFKC"));
     if (ui.storyTitleKeys.has(key)) {
       const title = own(ui.entries, source) ?? ui.normalizedEntries.get(key) ?? getItemTranslation(source);
@@ -708,15 +714,21 @@
   function translateAlbumText(source) {
     if (source.length > 256 || /[\r\n<>]/u.test(source)) return undefined;
     if (!source.endsWith("　の読了")) {
+      const composed = ns.state.catalog.ui.albumTitles.get(source);
+      if (composed) return composed;
       if (!/(?:【[前中後]編】$|年末年始[)）]$|[章話]$|^特殊任務|^サイドストーリー『|^【お試しCQ|^メインストーリー第)/u.test(source)) return undefined;
       return translateStoryTitle(source);
     }
     // The game joins two fields with a space, which can also occur inside either field.
     const pair = source.slice(0, -"　の読了".length);
     for (let i = pair.indexOf(" "); i !== -1; i = pair.indexOf(" ", i + 1)) {
-      const group = translateStoryTitle(pair.slice(0, i).trim());
-      if (!group) continue;
+      const heading = pair.slice(0, i).trim();
       const body = pair.slice(i + 1).trim();
+      // Some episodes repeat a flower memory's exact name as their group.
+      const group = translateStoryTitle(heading) ??
+        (ns.state.catalog.ui.albumTitles.has(body) && body.endsWith("　" + heading)
+          ? own(ns.state.catalog.flowerMemory.names, heading) : undefined);
+      if (!group) continue;
       const title = translateStoryTitle(body) ?? resolveCharacterName(body, { mode: "exactLabel" });
       if (title) return ns.api.template("storyReadCondition", group, title);
     }
@@ -794,12 +806,13 @@
     if (!source.includes("交換できます")) return undefined;
     const terms = ns.state.catalog.ui.exchangeTerms;
     if (!terms?.currencies || !terms.rewards) return undefined;
-    const match = /^(.+?)と(?:(.+?)を)?交換できます([。]?)$/u.exec(source);
+    const match = /^(期間限定で)?(.+?)と(?:(.+?)を)?交換できます([。]?)$/u.exec(source);
     if (!match) return undefined;
-    const currency = resolveExchangeCurrency(match[1]);
+    const limited = match[1] ? (ns.api.template("exchangeLimitedPrefix") ?? "") : "";
+    const currency = resolveExchangeCurrency(match[2]);
     if (!currency) return undefined;
-    const reward = match[2];
-    if (reward === undefined) return ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + match[3];
+    const reward = match[3];
+    if (reward === undefined) return limited + ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + match[4];
     const quantity = /^(.*?)\s*([×xX]\s*[\d,]+)$/u.exec(reward);
     const name = quantity?.[1] ?? reward;
     const translated = Object.hasOwn(terms.rewards, name) ? terms.rewards[name] :
@@ -807,7 +820,7 @@
         const item = getItemTranslation(name);
         return typeof item === "string" && item !== name ? item : undefined;
       })();
-    if (translated) return ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + translated + (quantity?.[2] ?? "") + match[3];
+    if (translated) return limited + ns.api.template("exchangeCanUse") + currency + ns.api.template("exchangeAction") + translated + (quantity?.[2] ?? "") + match[4];
   }
 
   function translateWorldSearchPoint(source) {
@@ -954,7 +967,7 @@
           (_, name) => ns.api.template("rewardLimitRaise", getItemTranslation(name) ?? name))
         .replace(/ 増加しますか？/gu, ns.api.template("confirmQuestion"))
         .replace(/([^<>\n]+)の報酬獲得上限/gu, (_, name) => ns.api.template("rewardLimitLabel", getItemTranslation(name) ?? name))
-        .replace(/華霊石所持数/gu, ns.api.template("flowerGemsCount"));
+        .replace(/華霊石所持数/gu, uiTerm("華霊石所持数") ?? "華霊石所持数");
       if (ns.api.sameTags(source, limit) && ns.api.numbers(source) === ns.api.numbers(limit)) return matched(replaceBody(limit));
     }
     const capacity = translateCapacityText(source);
@@ -993,12 +1006,13 @@
     const flower = source.startsWith("花言葉") ? /^花言葉\s*[:：]\s*(.*)$/su.exec(source) : null;
     if (flower) {
       const body = flower[1];
+      const flowerPrefix = uiTerm("花言葉：") ?? "花言葉：";
       const local = getKnown(body);
       if (typeof local === "string" && ns.api.numbers(body) === ns.api.numbers(local) && ns.api.sameTags(body, local)) {
-        return matched(replaceBody(ns.api.template("flowerLanguagePrefix") + local));
+        return matched(replaceBody(flowerPrefix + local));
       }
 
-      return matched(replaceBody(ns.api.template("flowerLanguagePrefix") + body));
+      return matched(replaceBody(flowerPrefix + body));
     }
 
     // These labels share a single text field. The trailing notes may be player text.

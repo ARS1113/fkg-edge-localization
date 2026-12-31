@@ -19,8 +19,8 @@
     "DIALOG_BULK_SELL_FM_MESSAGE_PICKUP": "确定出售★{0}及以下的花之记忆吗？",
     "SHOP_EXPAND_CHARACTER_RESULT_MESSAGE": "已扩充角色容量\n\n容量 {0} → {1}",
     "SHOP_EXPAND_EQUIPMENT_RESULT_MESSAGE": "已扩充装备容量\n\n容量 {0} → {1}",
-    "DIALOG_GAHCA_CHARA_OVER_MESSAGE": "角色持有数量超过{0}\n无法继续获得角色，请通过合成或出售减少数量。",
-    "DIALOG_GAHCA_FLOWERMEMORY_OVER_MESSAGE": "花之记忆持有数量超过{0}\n无法继续获得花之记忆，请通过出售减少数量。",
+    "DIALOG_GAHCA_CHARA_OVER_MESSAGE": "角色持有量超过{0}\n无法继续获得角色，请通过合成或出售减少数量。",
+    "DIALOG_GAHCA_FLOWERMEMORY_OVER_MESSAGE": "花之记忆持有量超过{0}\n无法继续获得花之记忆，请通过出售减少数量。",
     "DAILY_LOGIN_BONUS_CONFIRM": "已获得登录{0}奖励！\n请前往礼物箱查看。",
     "LOMITATION_LOGIN_BONUS": "{0}正在举行！请收下这{1}个奖励♪",
     "LOMITATION_LOGIN_BONUS_NEXT": "\n明天也能领取{0}个哟♪",
@@ -121,9 +121,9 @@
     "LOVEMETER_ITEM_MOUSEOVER_TEXT": "爱之计量条EXP提升\n{0}",
     "CHARGE_MONEY_AMOUNT": "华灵石持有量　华灵石（付费）{0} → {1}　华灵石（免费）{2} → {3}",
     "EXCHANGE_MESSAGE_EXCHANGE_BATCH_COMPLETE": "已兑换{0} {1}个",
-    "USER_RESTORE_PAYMENT_ITEM_BUY": "购买付费华灵石{0}个的处理未正常结束，\n已补发您购买的付费华灵石{1}个。",
-    "USER_RESTORE_PAYMENT_ITEM_FREE": "购买免费华灵石{0}个的处理未正常结束，\n已补发您购买的免费华灵石{1}个。",
-    "USER_RESTORE_PAYMENT_ITEM_BUY_AND_FREE": "购买付费华灵石{0}个和免费华灵石{1}个的处理未正常结束，\n已补发您购买的付费华灵石{2}个和免费华灵石{3}个。",
+    "USER_RESTORE_PAYMENT_ITEM_BUY": "购买华灵石（付费）{0}个的处理未正常结束，\n已补发您购买的华灵石（付费）{1}个。",
+    "USER_RESTORE_PAYMENT_ITEM_FREE": "购买华灵石（免费）{0}个的处理未正常结束，\n已补发您购买的华灵石（免费）{1}个。",
+    "USER_RESTORE_PAYMENT_ITEM_BUY_AND_FREE": "购买华灵石（付费）{0}个和华灵石（免费）{1}个的处理未正常结束，\n已补发您购买的华灵石（付费）{2}个和华灵石（免费）{3}个。",
     "MIZWOLUM_PARTY_CONFIRM_NOTES": "・米兹沃尔姆战斗使用世界花的加护发起挑战。\n・世界花的加护相当于米兹沃尔姆战斗中的HP槽。\n・世界花的加护分配给每一位花骑士。\n　花骑士受到伤害时，槽值会减少。\n・通关时受到的伤害会继承至下一次挑战的关卡。\n・世界花的加护槽降至0时，队伍全灭。\n・挑战关卡时若遇到网络错误、设备电量耗尽或切换应用等中断，\n　将从中断时正在挑战的关卡重新开始。",
     "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
     "STORAGE_CHARA_STRENGTH_DIALOG_NUMBERCHANGE_HTML5": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">要使用{0}<font color='#ff0000'> {1} </font>个进行合成吗？<br><br><br><br><br> {2} 持有量　{3} → <font color='#ff0000'>{4}</font></P></TEXTFORMAT>",
@@ -217,8 +217,9 @@
     "【{0}回】探索を行い、以下の報酬を獲得しました。": "【{0}次】完成探索，获得以下奖励。",
     "{0}を{1}個消費してレイドポイントを全回復しますか": "消耗 {1} 个{0}，完全恢复突袭点数吗？",
     "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>": "<FONT SIZE=\"18\" COLOR=\"#{0}\" >装备{1}</FONT><FONT COLOR=\"#ffffff\">可让\n攻略更加顺利。</FONT>",
-    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">付费华灵石 {0} → {1}<br>免费华灵石 {2} → {3}</P></TEXTFORMAT>",
+    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">华灵石（付费） {0} → {1}<br>华灵石（免费） {2} → {3}</P></TEXTFORMAT>",
     "あと{0}回引ける！": "还可抽取{0}次！",
+    "あと{0}回 利用可能!": "还可购买 {0} 次！",
     "1位～{0}位": "第1名～第{0}名",
     "獲得EXP:{0}\n同属性のキャラで強化合成するとより多くのEXPを獲得できる": "获得EXP:{0}\n以同属性角色进行强化合成，可获得更多EXP",
     "※華霊石({0})から優先して消費されます": "※将优先消耗华灵石（{0}）",
@@ -392,15 +393,24 @@
     },
     "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON": {
       "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br><br></FONT></P></TEXTFORMAT>",
-      "remainingArgs": [1, 2]
+      "remainingArgs": [
+        1,
+        2
+      ]
     },
     "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5": {
       "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br><br></FONT></P></TEXTFORMAT>",
-      "remainingArgs": [1, 2]
+      "remainingArgs": [
+        1,
+        2
+      ]
     },
     "NUMBER_CHANGE_STAGE_OPEN_DIALOG": {
       "template": "<FONT SIZE=\"20\"></FONT><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">消耗「{0}」「<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{2}</FONT>」<br>召唤{3}吗？<br><br><br>「{0}」持有量 {1} → <FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >{4}</FONT><br>※<FONT SIZE=\"20\" LETTERSPACING=\"0\" KERNING=\"0\"  COLOR=\"#ff0000\" >批量消耗「{0}」时，关卡内的<br>道具获得量也会按消耗倍率等比例增加 </FONT></P></TEXTFORMAT>",
-      "remainingArgs": [1, 2]
+      "remainingArgs": [
+        1,
+        2
+      ]
     },
     "WORLD_SCHEDULE_DUNGEON_SELECT": {
       "消費して制限ステージを開放しますか？": "以开放限时关卡吗？",
@@ -419,106 +429,408 @@
     "BREED_NEXT_LEVEL_REWARD_COUNT"
   ],
   "templateArguments": {
-    "FRIEND_REQUEST_ERROR_TARGET_MAX": ["literal"],
-    "FRIEND_REQUEST_ERROR_FRIEND": ["literal"],
-    "FRIEND_REQUEST_ERROR_REQUESTED": ["literal"],
-    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
-    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
-    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": ["literal", "count", "count"],
-    "LOGIN_BONUS_CONTINUE": ["literal", "count"],
-    "NEXT_LOGIN_BONUS_CONTINUE": ["literal"],
-    "LOGIN_BONUS_CONTINUE_SCOOP": ["literal", "count"],
-    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": ["literal"],
-    "LOGIN_BONUS_CONTINUE_TENRAI": ["literal", "count"],
-    "SUPPORT_BY_HELP_USER": ["literal"],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": ["literal"],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": ["fixed", "literal", "price", "name", "count", "count"],
-    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": ["literal", "price", "fixed"],
-    "RESTRICTIONS_COUNTRY_STAGE_TEXT": ["literal", "fixed:country"],
-    "RAID_WITHDRAWAL_MESSAGE": ["count", "name:boss"],
-    "RAID_WITHDRAWAL_SUCCESS_MESSAGE": ["count", "name:boss"],
-    "WHALE_CRUISER_DEVELOP_DIALOG": ["name:cruiser", "name:item", "count", "count"],
-    "WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG": ["name:cruiser"],
-    "GIFT_LIMIT_OVER_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
-    "GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
-    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
-    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": ["name:item", "name:item", "count", "count"],
-    "GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION": ["name:item", "count"],
-    "GARDEN_SHOP_LAYER_INFORMATION": ["name:gardenTerm"],
-    "GARDEN_SHOP_CONFIRM_MESSAGE": ["name:garden"],
-    "GARDEN_SHOP_COMPLETE_MESSAGE": ["name:garden"],
-    "GARDEN_SHOP_SEED_SHORTAGE_ERROR": ["name:gardenTerm"],
-    "GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR": ["name:gardenTerm"],
-    "GARDEN_SHOP_REQUIRE_POINT": ["name:gardenTerm", "price"],
-    "GARDEN_SHOP_POSSESSION_POINT": ["name:gardenTerm", "count"],
-    "GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE": ["name:gardenTerm", "count", "count"],
-    "GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE": ["name:gardenTerm", "count", "count", "name:gardenTerm", "count", "count"],
-    "EXCHANGE_MESSAGE_LACK_OF_MATERIAL": ["name:gardenTerm"],
-    "USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY": ["count", "count"],
-    "USE_STAMINA_RECOVER_ITEM_HALF_ITEM": ["count", "count"],
-    "SHOP_BREAKDOWN_MESSAGE": ["count", "count"],
-    "EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION": ["name:item", "count"],
-    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100": ["fixed"],
-    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20": ["fixed"],
-    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5": ["fixed"],
-    "EXCHANGE_FORMAT_NEED_ITEM": ["price"],
-    "EXCHANGE_FORMAT_COUNT": ["count"],
-    "EXCHANGE_FORMAT_TIME_LIMIT": ["fixed:deadline"],
-    "EXCHANGE_FORMAT_POSSESSION_POINT": ["name:item", "count"],
-    "BREED_NEXT_LEVEL_REWARD_COUNT": ["count"],
-    "ITEM_AMOUNT": ["count"],
-    "SUGOROKU_ITEM_COST": ["count"],
-    "NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT": ["count", "name:item", "name:item"],
-    "BREED_GARDEN_ITEM_TEXT": ["fixed"],
-    "BOX_GACHA_REWARD_CAUTION_TEXT": ["count"],
-    "TURN_ITEM_NUM_TEXT": ["count"],
-    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": ["count", "name:item", "name:item"],
-    "ENCOUNT_RAID_BOSS": ["count", "name:boss", "count", "count", "fixed:duration"],
-    "EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE": ["name:item", "count", "count", "name:boss"],
-    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": ["name:item", "count", "count", "name:boss"],
-    "EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE": ["name:item", "count", "count", "name:boss"],
-    "MISSION_FINISH_MESSAGE_FRIEND": ["name:mission"],
-    "WIN_SUMMON_BOSS_GIVING_ITEM": ["name:boss", "count", "count"],
-    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": ["rich:sugorokuList", "rich:sugorokuList"],
-    "BOX_GACHA_NOTICE_MESSAGE_75": ["name"],
-    "GIGANTIC_PEST_LOG_JOIN_LINE_1": ["literal"],
-    "GIGANTIC_PEST_LOG_NUM_LINE_1": ["literal"],
-    "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": ["literal"],
-    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": ["literal"],
-    "ITEMPACK_BREAKDOWN_MESSAGE": ["count", "count"],
-    "ITEMPACK_BREAKDOWN_DAILY_MESSAGE": ["count", "count"],
-    "IOS_CHARGE_MONEY_AMOUNT": ["count", "count", "count", "count"],
-    "GIGANTIC_PEST_FIRST_HALF_REWARD_GET_TIME_MESSAGE": ["fixed", "fixed"],
-    "GIGANTIC_PEST_REWARD_TEXT": ["fixed", "fixed", "fixed"],
-    "GIGANTIC_PEST_REWARD_PARAMETER_KILL_NUM": ["count"],
-    "GIGANTIC_PEST_MIZWORM_REWARD_PARAMETER_POINT_NUM": ["count"],
-    "GIGANTIC_PEST_RANKING_RANK": ["count"],
-    "INSECT_COLLECTION_ITEM_HELP_TEXT": ["name:item"],
-    "BOOK_UNLOCKED_COUNT_TEXT": ["count", "count"],
-    "STAGE_LOG_CANNON": ["count"],
-    "BOX_GACHA_REMAINING_NUM": ["count"],
-    "EVENT_LOGIN_BONUS_TEXT_EX": ["literal", "literal"],
-    "MISSION_FINISH_MESSAGE": ["name:mission"],
-    "MISSION_FINISH_MESSAGE_DAILY": ["name:mission"],
-    "CHARACTER_QUEST_FINISH_MESSAGE": ["name:quest", "name:item", "count"],
-    "WHALE_DEFENCE_SKILL_RATE": ["count", "count", "count"],
-    "WHALE_SKILL_RATE": ["count"],
-    "WHALE_CRUISER_SIDE_STATUS": ["count", "count"],
-    "【{0}回】探索を行い、以下の報酬を獲得しました。": ["count"],
-    "{0}を{1}個消費してレイドポイントを全回復しますか": ["name:item", "count"],
-    "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>": ["literal", "fixed"],
-    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": ["count", "count", "count", "count"],
-    "あと{0}回引ける！": ["count"],
-    "1位～{0}位": ["count"],
-    "獲得EXP:{0}\n同属性のキャラで強化合成するとより多くのEXPを獲得できる": ["count"],
-    "※華霊石({0})から優先して消費されます": ["fixed"],
-    "ゴールドを{0}消費して\nゴールドガチャを{1}回引きますか？\n\nゴールド所持数 {2} -> {3}": ["count", "count", "count", "count"],
-    "テキストの設置数上限の{0}に達しました": ["count"],
-    "GIGANTIC_PEST_LOG_NUM_LINE_2": ["count"],
-    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON": ["name:item", "count", "count", "name:stage"],
-    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5": ["name:item", "count", "count", "name:stage"],
-    "NUMBER_CHANGE_STAGE_OPEN_DIALOG": ["name:item", "count", "count", "name:stage"],
-    "LOGIN_RETURN_ITEM": ["name:item", "count"]
+    "FRIEND_REQUEST_ERROR_TARGET_MAX": [
+      "literal"
+    ],
+    "FRIEND_REQUEST_ERROR_FRIEND": [
+      "literal"
+    ],
+    "FRIEND_REQUEST_ERROR_REQUESTED": [
+      "literal"
+    ],
+    "KNIGHT_PARTY_AUTO_EDIT_MESSAGE": [
+      "literal",
+      "count",
+      "count"
+    ],
+    "WHALE_CHARA_PARTY_AUTO_EDIT_MESSAGE": [
+      "literal",
+      "count",
+      "count"
+    ],
+    "WHALE_CRUISER_PARTY_AUTO_EDIT_MESSAGE": [
+      "literal",
+      "count",
+      "count"
+    ],
+    "LOGIN_BONUS_CONTINUE": [
+      "literal",
+      "count"
+    ],
+    "NEXT_LOGIN_BONUS_CONTINUE": [
+      "literal"
+    ],
+    "LOGIN_BONUS_CONTINUE_SCOOP": [
+      "literal",
+      "count"
+    ],
+    "NEXT_LOGIN_BONUS_CONTINUE_SCOOP": [
+      "literal"
+    ],
+    "LOGIN_BONUS_CONTINUE_TENRAI": [
+      "literal",
+      "count"
+    ],
+    "SUPPORT_BY_HELP_USER": [
+      "literal"
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_PLAY_CONFIRM_DIALOG": [
+      "literal"
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_MESSAGE": [
+      "fixed",
+      "literal",
+      "price",
+      "name",
+      "count",
+      "count"
+    ],
+    "EVENT_PAGE_CONFIRM_SWAN_BOAT_RACE_BET_COMPLETE": [
+      "literal",
+      "price",
+      "fixed"
+    ],
+    "RESTRICTIONS_COUNTRY_STAGE_TEXT": [
+      "literal",
+      "fixed:country"
+    ],
+    "RAID_WITHDRAWAL_MESSAGE": [
+      "count",
+      "name:boss"
+    ],
+    "RAID_WITHDRAWAL_SUCCESS_MESSAGE": [
+      "count",
+      "name:boss"
+    ],
+    "WHALE_CRUISER_DEVELOP_DIALOG": [
+      "name:cruiser",
+      "name:item",
+      "count",
+      "count"
+    ],
+    "WHALE_CRUISER_DEVELOP_COMPLETE_DIALOG": [
+      "name:cruiser"
+    ],
+    "GIFT_LIMIT_OVER_CONFIRMATION_DIALOG": [
+      "name:item",
+      "name:item",
+      "count",
+      "count"
+    ],
+    "GIFT_LIMIT_OVER_TIKAI_CONFIRMATION_DIALOG": [
+      "name:item",
+      "name:item",
+      "count",
+      "count"
+    ],
+    "GIFT_MARRIAGE_CONFIRMATION_DIALOG": [
+      "name:item",
+      "name:item",
+      "count",
+      "count"
+    ],
+    "GIFT_MARRIAGE_BLESSING_CONFIRMATION_DIALOG": [
+      "name:item",
+      "name:item",
+      "count",
+      "count"
+    ],
+    "GIFT_REFINE_SIDE_MATERIAL_DESCRIPTION": [
+      "name:item",
+      "count"
+    ],
+    "GARDEN_SHOP_LAYER_INFORMATION": [
+      "name:gardenTerm"
+    ],
+    "GARDEN_SHOP_CONFIRM_MESSAGE": [
+      "name:garden"
+    ],
+    "GARDEN_SHOP_COMPLETE_MESSAGE": [
+      "name:garden"
+    ],
+    "GARDEN_SHOP_SEED_SHORTAGE_ERROR": [
+      "name:gardenTerm"
+    ],
+    "GARDEN_SHOP_NAZUNA_SHORTAGE_ERROR": [
+      "name:gardenTerm"
+    ],
+    "GARDEN_SHOP_REQUIRE_POINT": [
+      "name:gardenTerm",
+      "price"
+    ],
+    "GARDEN_SHOP_POSSESSION_POINT": [
+      "name:gardenTerm",
+      "count"
+    ],
+    "GARDEN_SHOP_CONFIRM_REQUIRE_MESSAGE": [
+      "name:gardenTerm",
+      "count",
+      "count"
+    ],
+    "GARDEN_SHOP_CONFIRM_REQUIRE_SUGOUDE": [
+      "name:gardenTerm",
+      "count",
+      "count",
+      "name:gardenTerm",
+      "count",
+      "count"
+    ],
+    "EXCHANGE_MESSAGE_LACK_OF_MATERIAL": [
+      "name:gardenTerm"
+    ],
+    "USE_STAMINA_RECOVER_ITEM_CHARGE_MONEY": [
+      "count",
+      "count"
+    ],
+    "USE_STAMINA_RECOVER_ITEM_HALF_ITEM": [
+      "count",
+      "count"
+    ],
+    "SHOP_BREAKDOWN_MESSAGE": [
+      "count",
+      "count"
+    ],
+    "EQUIPMENT_REFINE_SIDE_MATERIAL_DESCRIPTION": [
+      "name:item",
+      "count"
+    ],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_100": [
+      "fixed"
+    ],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_20": [
+      "fixed"
+    ],
+    "CHARACTER_REFINE_ITEM_DESCRIPTION_EVOLUTION_5": [
+      "fixed"
+    ],
+    "EXCHANGE_FORMAT_NEED_ITEM": [
+      "price"
+    ],
+    "EXCHANGE_FORMAT_COUNT": [
+      "count"
+    ],
+    "EXCHANGE_FORMAT_TIME_LIMIT": [
+      "fixed:deadline"
+    ],
+    "EXCHANGE_FORMAT_POSSESSION_POINT": [
+      "name:item",
+      "count"
+    ],
+    "BREED_NEXT_LEVEL_REWARD_COUNT": [
+      "count"
+    ],
+    "ITEM_AMOUNT": [
+      "count"
+    ],
+    "SUGOROKU_ITEM_COST": [
+      "count"
+    ],
+    "NAZUPON_DICE_CONTINUE_PRESENT_ITEM_TEXT": [
+      "count",
+      "name:item",
+      "name:item"
+    ],
+    "BREED_GARDEN_ITEM_TEXT": [
+      "fixed"
+    ],
+    "BOX_GACHA_REWARD_CAUTION_TEXT": [
+      "count"
+    ],
+    "TURN_ITEM_NUM_TEXT": [
+      "count"
+    ],
+    "パディポンから{0}が連続で排出されたので、\n「{1}」をお送りいたします！\n{2}を使ってマスを進めましょう！": [
+      "count",
+      "name:item",
+      "name:item"
+    ],
+    "ENCOUNT_RAID_BOSS": [
+      "count",
+      "name:boss",
+      "count",
+      "count",
+      "fixed:duration"
+    ],
+    "EVENT_PAGE_CONFIRM_SUMMON_RAID_MESSAGE": [
+      "name:item",
+      "count",
+      "count",
+      "name:boss"
+    ],
+    "EVENT_PAGE_CONFIRM_SUMMON_HIGH_RANK_RAID_MESSAGE": [
+      "name:item",
+      "count",
+      "count",
+      "name:boss"
+    ],
+    "EVENT_PAGE_CONFIRM_OPEN_ENCOUNTER_STAGE_MESSAGE": [
+      "name:item",
+      "count",
+      "count",
+      "name:boss"
+    ],
+    "MISSION_FINISH_MESSAGE_FRIEND": [
+      "name:mission"
+    ],
+    "WIN_SUMMON_BOSS_GIVING_ITEM": [
+      "name:boss",
+      "count",
+      "count"
+    ],
+    "SUGOROKU_REWARD_ITEM_LIST_POPUP_TEXT": [
+      "rich:sugorokuList",
+      "rich:sugorokuList"
+    ],
+    "BOX_GACHA_NOTICE_MESSAGE_75": [
+      "name"
+    ],
+    "GIGANTIC_PEST_LOG_JOIN_LINE_1": [
+      "literal"
+    ],
+    "GIGANTIC_PEST_LOG_NUM_LINE_1": [
+      "literal"
+    ],
+    "NUMBER_CHANGE_STAGE_OPEN_MANYU_DIALOG_ADD_TEXT": [
+      "literal"
+    ],
+    "NUMBER_CHANGE_STAGE_OPEN_OKT_DIALOG_ADD_TEXT": [
+      "literal"
+    ],
+    "ITEMPACK_BREAKDOWN_MESSAGE": [
+      "count",
+      "count"
+    ],
+    "ITEMPACK_BREAKDOWN_DAILY_MESSAGE": [
+      "count",
+      "count"
+    ],
+    "IOS_CHARGE_MONEY_AMOUNT": [
+      "count",
+      "count",
+      "count",
+      "count"
+    ],
+    "GIGANTIC_PEST_FIRST_HALF_REWARD_GET_TIME_MESSAGE": [
+      "fixed",
+      "fixed"
+    ],
+    "GIGANTIC_PEST_REWARD_TEXT": [
+      "fixed",
+      "fixed",
+      "fixed"
+    ],
+    "GIGANTIC_PEST_REWARD_PARAMETER_KILL_NUM": [
+      "count"
+    ],
+    "GIGANTIC_PEST_MIZWORM_REWARD_PARAMETER_POINT_NUM": [
+      "count"
+    ],
+    "GIGANTIC_PEST_RANKING_RANK": [
+      "count"
+    ],
+    "INSECT_COLLECTION_ITEM_HELP_TEXT": [
+      "name:item"
+    ],
+    "BOOK_UNLOCKED_COUNT_TEXT": [
+      "count",
+      "count"
+    ],
+    "STAGE_LOG_CANNON": [
+      "count"
+    ],
+    "BOX_GACHA_REMAINING_NUM": [
+      "count"
+    ],
+    "EVENT_LOGIN_BONUS_TEXT_EX": [
+      "literal",
+      "literal"
+    ],
+    "MISSION_FINISH_MESSAGE": [
+      "name:mission"
+    ],
+    "MISSION_FINISH_MESSAGE_DAILY": [
+      "name:mission"
+    ],
+    "CHARACTER_QUEST_FINISH_MESSAGE": [
+      "name:quest",
+      "name:item",
+      "count"
+    ],
+    "WHALE_DEFENCE_SKILL_RATE": [
+      "count",
+      "count",
+      "count"
+    ],
+    "WHALE_SKILL_RATE": [
+      "count"
+    ],
+    "WHALE_CRUISER_SIDE_STATUS": [
+      "count",
+      "count"
+    ],
+    "【{0}回】探索を行い、以下の報酬を獲得しました。": [
+      "count"
+    ],
+    "{0}を{1}個消費してレイドポイントを全回復しますか": [
+      "name:item",
+      "count"
+    ],
+    "<FONT SIZE=\"18\" COLOR=\"#{0}\" >{1}</FONT><FONT COLOR=\"#ffffff\">を装備することで\n攻略が有利に進められます。</FONT>": [
+      "literal",
+      "fixed"
+    ],
+    "<FONT SIZE=\"14\"><TEXTFORMAT LEFTMARGIN=\"5\" RIGHTMARGIN=\"5\" LEADING=\"-2\" EMBEDFONTS=\"0\"><P ALIGN=\"CENTER\"><FONT SIZE=\"14\" LETTERSPACING=\"0\" KERNING=\"0\" EMBEDFONTS=\"0\">華霊石(有償) {0} -> {1}<br>華霊石(無償) {2} -> {3}</P></TEXTFORMAT>": [
+      "count",
+      "count",
+      "count",
+      "count"
+    ],
+    "あと{0}回引ける！": [
+      "count"
+    ],
+    "1位～{0}位": [
+      "count"
+    ],
+    "獲得EXP:{0}\n同属性のキャラで強化合成するとより多くのEXPを獲得できる": [
+      "count"
+    ],
+    "※華霊石({0})から優先して消費されます": [
+      "fixed"
+    ],
+    "ゴールドを{0}消費して\nゴールドガチャを{1}回引きますか？\n\nゴールド所持数 {2} -> {3}": [
+      "count",
+      "count",
+      "count",
+      "count"
+    ],
+    "テキストの設置数上限の{0}に達しました": [
+      "count"
+    ],
+    "GIGANTIC_PEST_LOG_NUM_LINE_2": [
+      "count"
+    ],
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON": [
+      "name:item",
+      "count",
+      "count",
+      "name:stage"
+    ],
+    "NUMBER_CHANGE_STAGE_OPEN_SUMMMON_DUNGEON_HTML5": [
+      "name:item",
+      "count",
+      "count",
+      "name:stage"
+    ],
+    "NUMBER_CHANGE_STAGE_OPEN_DIALOG": [
+      "name:item",
+      "count",
+      "count",
+      "name:stage"
+    ],
+    "LOGIN_RETURN_ITEM": [
+      "name:item",
+      "count"
+    ]
   },
   "templateArgEntries": {
     "斬": "斩",
@@ -650,7 +962,7 @@
     ],
     [
       "^補充する累積日数を選択してください\\n(本月剩余[\\d,]+次\\n+华灵石持有量<font color='#ff0000'> -?[\\d,]+ </font> → <font color='#ff0000'> -?[\\d,]+ </font>)$",
-      "请选择要补签的累计天数\n$1",
+      "请选择要补签的天数\n$1",
       [
         1
       ]

@@ -28,7 +28,7 @@
           ],
           "audioResource": "c/110033/fkg_loginbonus.mp3",
           "association": "direct-audio",
-          "status": "音频转录，待核对游戏气泡"
+          "status": "原音复核确认，待核对游戏气泡"
         }
       ],
       "entries": {
@@ -105,7 +105,7 @@
           ],
           "audioResource": "c/180007/fkg_loginbonus.mp3",
           "association": "direct-audio",
-          "status": "音频转录，待核对游戏气泡"
+          "status": "原音复核确认，待核对游戏气泡"
         }
       ],
       "entries": {
@@ -181,7 +181,7 @@
           ],
           "audioResource": "c/180001/fkg_loginbonus.mp3",
           "association": "direct-audio",
-          "status": "音频转录，待核对游戏气泡"
+          "status": "原音复核确认，待核对游戏气泡"
         }
       ],
       "entries": {

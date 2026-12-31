@@ -23,6 +23,43 @@
     ["耳飾り", "耳饰"],
   ];
 
+  // Only expand observed album labels. Never expose borrowed titles or role
+  // fallbacks as general UI or character entries.
+  function buildAlbumTitles(ui, character, memory, addUnambiguous) {
+    const spec = ui.albumReuse;
+    const titles = new Map();
+    if (!spec) return titles;
+    function expand(forms, ja, zh) {
+      if (!zh) return;
+      for (const form of forms) {
+        const output = spec.forms[form]?.replace("{0}", () => zh);
+        const source = form.replace("{0}", () => ja);
+        if (output && ns.api.numbers(source) === ns.api.numbers(output) && ns.api.sameTags(source, output)) {
+          addUnambiguous(titles, source, output);
+        }
+      }
+    }
+    for (const { forms, sources } of spec.characters) {
+      for (const name of sources) {
+        const parts = name.split("＆").map(part => character.nameLabels.get(part) ?? spec.characterFallbacks[part]);
+        if (parts.every(Boolean)) expand(forms, name, parts.join("＆"));
+      }
+    }
+    const prefixes = Object.entries(spec.prefixes);
+    for (const { forms, sources } of spec.titles) {
+      for (const ref of sources) {
+        const [key, alias] = Array.isArray(ref) ? ref : [ref];
+        const value = ui.entries[key] ?? ui.materialEntries[key] ?? memory.names[key] ??
+          character.entries[key] ?? ui.scopedEntries?.insectBookName?.[key] ?? ui.leaderCard?.titles?.[key];
+        if (typeof value !== "string") continue;
+        const [ja, zh] = prefixes.find(([prefix]) => key.startsWith(prefix)) ?? ["", ""];
+        if (!value.startsWith(zh)) continue;
+        expand(forms, alias ?? key.slice(ja.length).trim(), value.slice(zh.length).trim());
+      }
+    }
+    return titles;
+  }
+
   function expandEquipmentSeriesBases(seriesBases, materialEntries) {
     if (!seriesBases || typeof seriesBases !== "object") return;
     for (const [baseJa, spec] of Object.entries(seriesBases)) {
@@ -427,6 +464,7 @@
           }
         }
         for (const [key, value] of exact) if (value !== undefined) character.entries[key] = value;
+        ui.albumTitles = buildAlbumTitles(ui, character, flowerMemory, addUnambiguous);
         const richEntries = new Map([...(ui.richEntries ?? []), ...keywordDerivedRich].map(([key, value, width]) => [ns.api.abilityKey(key), [value, width]]));
         for (const [key, row] of abilities) if (row) richEntries.set(key, row);
         const voiceWasPending = ns.state.voiceSubtitles === undefined;
@@ -566,7 +604,7 @@
       if (key === "無期限") return "无期限";
       const maint = /^((?:\d{4}\/)?\d{1,2}\/\d{1,2})\s*メンテナンスまで$/u.exec(key);
       if (maint) return "截至" + maint[1] + "维护前";
-      const until = /^(\d{4}\/\d{1,2}\/\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\s*まで$/u.exec(key);
+      const until = /^((?:\d{4}\/)?\d{1,2}\/\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\s*まで$/u.exec(key);
       if (until) return until[1] + "截止";
       return ui.templateArgEntries?.[key] ?? value;
     };

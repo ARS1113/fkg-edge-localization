@@ -1,4 +1,6 @@
-# FLOWER KNIGHT GIRL 文本汉化 0.7.1
+# FLOWER KNIGHT GIRL 文本汉化 0.7.2
+
+[按游戏系统查找和维护中文词库](LOCALE-GUIDE.md)
 
 安装或更新插件时，默认请前往 [GitHub Releases](https://github.com/ARS1113/fkg-edge-localization/releases) 下载最新**发布版 ZIP**并解压使用（发布版已预打包紧凑词库与分包清单，体积更小、加载更快）。**仅当有开发、修改词库或参与维护需求时**，才从 [`main` 下载维护版 ZIP](https://github.com/ARS1113/fkg-edge-localization/archive/refs/heads/main.zip) 或克隆仓库。界面、剧情与语音字幕的源码统一在 `main` 维护，历史验收版本也可在 [GitHub 标签](https://github.com/ARS1113/fkg-edge-localization/tags) 查阅。
 
@@ -9,6 +11,12 @@
 ## 语音文字框开关
 
 编辑插件根目录的 `config.js`。把 `voiceSubtitles` 改为 `false` 可关闭首页和图鉴语音鉴赏的文字框，改为 `true` 可重新开启。保存后重新加载 Edge 扩展，再刷新游戏页面生效。
+
+## 0.7.2 更新日志
+
+- 修复战斗状态页效果图标遮挡首字的问题。图标占位保留原版字体宽度，正文和数值沿用中文字体。发布检查会自动验证绘制结果。
+- 补充 9 名角色的剧情和语音字幕，更新角色、图鉴、装备、关卡及界面等词库。
+- 新增[词库维护索引](LOCALE-GUIDE.md)，可按游戏系统查找词库与对应字段。
 
 ## 0.7.1 更新日志
 

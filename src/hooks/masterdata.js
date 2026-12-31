@@ -9,9 +9,17 @@
     return item.strName + "\n" + (item.Description || item.ItemCategoryID?.description || "");
   }
   let characterProfiles = new WeakMap();
+  let temporaryMaster;
 
   function getCharacterProfile(master) {
-    return master && typeof master === "object" ? characterProfiles.get(master) : undefined;
+    if (!master || typeof master !== "object") return undefined;
+    const profile = characterProfiles.get(master);
+    if (profile || !temporaryMaster) return profile;
+    // MasterCharacterList.Get clones TEMP_MASTERCHARACTER_ID (Salvia) on each call.
+    if (master.MasterCharacterID?.value === temporaryMaster.MasterCharacterID.value &&
+        master.samePersonId === temporaryMaster.samePersonId &&
+        master.MasterCharacterBookID === temporaryMaster.MasterCharacterBookID &&
+        master.Fullname === temporaryMaster.Fullname) return characterProfiles.get(temporaryMaster);
   }
 
   // The PC master parser maps a blank owner field to [NaN]. Only positive
@@ -61,6 +69,9 @@
       }
     }
     characterProfiles = new WeakMap();
+    const tempId = game.consts?.ConstBattle?.TEMP_MASTERCHARACTER_ID;
+    temporaryMaster = Number.isSafeInteger(tempId)
+      ? characters.find(row => row.MasterCharacterID?.value === tempId) : undefined;
     for (const [character, profile] of related) characterProfiles.set(character, profile);
     const add = (value) => {
       if (typeof value !== "string" || !value.trim()) return;
@@ -248,6 +259,7 @@
           for (const value of [ns.api.otherEntityText, ns.api.characterText, ns.api.characterAbilityKeys, ns.api.characterNames, ns.api.localizedEquipmentNames,
             ns.api.battleSkillDescriptions, ns.api.untranslatedSkinIds, ns.api.untranslatedSkinText]) value.clear();
           characterProfiles = new WeakMap();
+          temporaryMaster = undefined;
           ns.state.revision++;
         }
         try { return original.apply(this, args); }

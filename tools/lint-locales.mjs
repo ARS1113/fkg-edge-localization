@@ -29,7 +29,7 @@ let files = 0;
 let blocklist = [];
 let menuInterfaceExceptions = null;
 let menusData = null;
-let interfaceEntries = null;
+const interfaceEntries = Object.create(null);
 
 function duplicateJsonKeys(raw, file) {
   const tokens = raw.match(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]:,]|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|true|false|null/gi) ?? [];
@@ -176,7 +176,8 @@ for (const directory of ["ui and others","stages","items","equipment","garden","
     }
     if (data.normalizedBlocklist) blocklist = data.normalizedBlocklist;
     if (data.menuInterfaceExceptions) menuInterfaceExceptions = data.menuInterfaceExceptions;
-    if (relative === "ui and others/interface.json") interfaceEntries = data.entries ?? {};
+    // System-specific files share the global entries table with interface.json.
+    if (data.entries) Object.assign(interfaceEntries, data.entries);
     if (relative === "ui and others/menus.json") {
       menusData = data;
       const expectedSections = ["character", "equipment", "additional", "general"];
@@ -857,7 +858,7 @@ for (const [alias,values] of aliases) if (values.size > 1 && !blocked.has(alias)
 }
 for (const key of blocked) if ((aliases.get(key)?.size ?? 0) <= 1) warnings.push("已无歧义的归一化条目 " + JSON.stringify(key));
 
-if (menusData && interfaceEntries) {
+if (menusData) {
   const exc = menuInterfaceExceptions ?? {};
   const walkMenu = (obj, sec, pathParts) => {
     for (const [k, v] of Object.entries(obj ?? {})) {
@@ -866,7 +867,7 @@ if (menusData && interfaceEntries) {
         if (Object.hasOwn(interfaceEntries, k) && interfaceEntries[k] !== v) {
           const allowed = exc[k];
           if (!Array.isArray(allowed) || !allowed.includes(v)) {
-            errors.push(`ui and others/menus.json.${sec}.${pathParts.join(".")} 菜单译文与 interface.json 不一致 ${JSON.stringify(k)} (menu=${JSON.stringify(v)}, interface=${JSON.stringify(interfaceEntries[k])})，如属窄按钮特例请登记到 locale-policies.json menuInterfaceExceptions`);
+            errors.push(`ui and others/menus.json.${sec}.${pathParts.join(".")} 菜单译文与全局 entries 不一致 ${JSON.stringify(k)} (menu=${JSON.stringify(v)}, interface=${JSON.stringify(interfaceEntries[k])})，如属窄按钮特例请登记到 locale-policies.json menuInterfaceExceptions`);
           }
         }
       } else if (v && typeof v === "object" && !Array.isArray(v)) {

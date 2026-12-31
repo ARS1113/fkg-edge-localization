@@ -110,7 +110,7 @@
       if (!label || !value || typeof source !== "string" || typeof detail !== "string") return result;
       const login = /^ログイン日数\s*[（(]団長就任日\s*[:：]([\s\S]*)[）)]$/u.exec(source);
       const heading = login ? ns.api.template("leaderLoginDays", login[1]) : translations.history[source] ?? source;
-      let output = detail === "未獲得" ? ns.api.template("leaderNotEarned") :
+      let output = detail === "未獲得" ? (ns.state.catalog.ui.entries["未獲得"] ?? detail) :
         detail.replace(/^([0-9０-９,，]+)\s*[（(]前回比\s*([+＋−－\-]?[0-9０-９,，]+)[）)]$/u, ns.api.template("leaderPrevious"));
       if (this.mCharacterID != null) {
         const character = game.masterdata?.MasterData?.Instance?.MasterCharacterList?.Get(this.mCharacterID);

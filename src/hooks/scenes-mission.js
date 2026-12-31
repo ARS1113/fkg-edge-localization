@@ -76,14 +76,15 @@
   }
 
   function translateRewardLineDetailed(source, nameOfDetailed) {
+    const uiEntries = ns.state.catalog.ui.entries;
     const line = ns.api.normalize(source);
-    if (line === "----以下はプレゼントボックスに含まれません----") return { output: ns.api.template("rewardDirect"), localized: true };
+    if (line === "----以下はプレゼントボックスに含まれません----") return { output: uiEntries[line] ?? line, localized: true };
     const points = /^本日のデイリークエストポイント\s*[:：]\s*([\d,]+)$/u.exec(line);
     if (points) return { output: ns.api.template("dailyQuestPoints", points[1]), localized: true };
     const reward = /^(.+?)\s+([x×XｘＸ]|[:：])\s*([\d,]+)$/u.exec(line);
     if (!reward) return { output: source, localized: false };
     const [, name, separator, amount] = reward;
-    const named = name === "戦友数上限増加" ? { output: ns.api.template("friendSlot"), localized: true } : nameOfDetailed(name);
+    const named = name === "戦友数上限増加" ? { output: uiEntries[name] ?? name, localized: true } : nameOfDetailed(name);
     const output = named.output + (/[:：]/u.test(separator) ? "：" : " × ") + amount;
     return { output, localized: output !== source || named.localized };
   }
@@ -133,8 +134,9 @@
     const labels = { ゴールド: ns.api.template("headerGold"), 団長経験値: ns.api.template("headerExp"), ラブメーターEXP: ns.api.template("headerLove") };
     const boost = /^獲得(ゴールド|団長経験値|ラブメーターEXP)\s*(\d+(?:\.\d+)?)\s*倍$/u.exec(ns.api.normalize(source).normalize("NFKC"));
     if (boost) return `${labels[boost[1]]}${boost[2]}倍`;
-    if (source === "強化獲得EXPアップ") return ns.api.template("headerUpgradeExp");
-    if (source === "強化大成功確率アップ") return ns.api.template("headerUpgradeSuccess");
+    if (source === "強化獲得EXPアップ" || source === "強化大成功確率アップ") {
+      return ns.state.catalog.ui.entries[source] ?? source;
+    }
     return source;
   }
 
@@ -249,7 +251,7 @@
         ns.api.rewardPopupTranslations.set(popup, (source) => {
           const label = /^報酬アイテム:([\s\S]+)\n報酬個数:([\d,]+)$/u.exec(source);
           if (!label) return source;
-          const name = hasFriendSlot && index === -1 ? ns.api.template("friendSlot") :
+          const name = hasFriendSlot && index === -1 ? (ns.state.catalog.ui.entries["戦友数上限増加"] ?? "戦友数上限増加") :
             translateMissionRewardName(label[1], rewardNeedsExplicitName(game, item, reward));
           return ns.api.template("missionRewardTooltip", name, label[2]);
         });
@@ -281,7 +283,7 @@
         const reward = this._rewardItemDataList?.[index - Number(hasFriendSlot)];
         const item = reward && items()?.Get?.(reward.itemId);
         const itemEntriesOnly = rewardNeedsExplicitName(game, item, reward);
-        const translate = hasFriendSlot && index === 0 ? () => ns.api.template("friendSlot") :
+        const translate = hasFriendSlot && index === 0 ? () => (ns.state.catalog.ui.entries["戦友数上限増加"] ?? "戦友数上限増加") :
           (source) => translateMissionRewardName(source, itemEntriesOnly);
         const isLocalized = hasFriendSlot && index === 0 ? () => true :
           (source) => translateMissionRewardNameDetailed(source, itemEntriesOnly).localized;

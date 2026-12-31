@@ -22,7 +22,7 @@
         if (price) return ns.api.template("gardenPrice", name(price[1]), price[2]);
         const balance = /^(.+?)(?:\((有償|無償)\))?所持数 ([\d,]+) -> (-?[\d,]+)$/u.exec(line);
         if (balance) {
-          const type = { 有償: ns.api.template("paid"), 無償: ns.api.template("free") }[balance[2]] ?? "";
+          const type = balance[2] ? (ns.state.catalog.ui.entries[balance[2]] ?? "") : "";
           return ns.api.template("gardenBalance", type, name(balance[1]), balance[3], balance[4]);
         }
         return ns.state.catalog.ui.entries[line] ?? line;
@@ -257,7 +257,7 @@
             const button = ns.api.confirmationButtonBounds(this._Down1Button, layer, this.NUM_CHANGE_BTN_W, this.NUM_CHANGE_BTN_W);
             const top = Math.min(input.y, button?.y ?? input.y);
             const bottom = Math.max(input.bottom, button?.bottom ?? input.bottom);
-            const headline = new pixi.Text(ns.api.template("monthlyLoginSelect"), this._baseTextStyle.clone());
+            const headline = new pixi.Text(ns.state.catalog.ui.entries["補充する累積日数を選択してください"] ?? "補充する累積日数を選択してください", this._baseTextStyle.clone());
             const count = new pixi.Text("", this._baseTextStyle.clone());
             const balance = new RichText("", {});
             const charge = this.chargeMonyeText;
@@ -323,7 +323,6 @@
       if (this._breakdown) this._breakdown.visible = data.Amount > 0 && data.Amount2 > 0;
       const deadline = /^購入期限[：:]\s*(\d{4}\/\d{1,2}\/\d{1,2})\s+メンテナンスまで$/u.exec(this._deadLineText?.text ?? "");
       if (deadline) this._deadLineText.text = ns.api.template("dmmDeadline", deadline[1]);
-      else if (/^購入期限[：:]\s*無期限$/u.test(this._deadLineText?.text ?? "")) this._deadLineText.text = ns.api.template("dmmUnlimited");
       const count = /^あと(\d+)回$/u.exec(this._deadCountText?.text ?? "");
       if (count) this._deadCountText.text = ns.api.template("dmmRemaining", count[1]);
       ns.api.placeUtilityText(this._count, 62, 118, 180, 30);
@@ -340,10 +339,7 @@
       if (typeof complete === "function") {
         prototype.onLayouterCompleteAndImageComplete = function (...args) {
           const result = complete.apply(this, args);
-          const expiration = this._expiration;
-          const days = /^華霊石\(有償\)の利用期限は\s*購入から(\d+)日です$/u.exec(expiration?.text ?? "");
-          if (days) expiration.text = ns.api.template("dmmExpiration", days[1]);
-          ns.api.placeUtilityText(expiration, 371, 41, 201, 39, "left");
+          ns.api.placeUtilityText(this._expiration, 371, 41, 201, 39, "left");
           return result;
         };
       }
@@ -403,12 +399,20 @@
         ns.api.placeUtilityText(layout.getText(`${key}_stone_before`), 535, top, 120, 35, "right");
         ns.api.placeUtilityText(layout.getText(`${key}_stone_after`), 700, top, 200, 35, "left");
       }
-      const labels = new Map([
-        ["華霊石所持数", [ns.api.template("flowerGemsBalance"), 360, 226, 167, 35, "left"]],
-        ["華霊石(有償)", [ns.api.template("paidFlowerGemsLabel"), 378, 266, 149, 35, "left"]],
-        ["華霊石(無償)", [ns.api.template("freeFlowerGemsLabel"), 378, 296, 149, 35, "left"]],
-        ["回復するにはチェックボックスにチェックを入れてください", [ns.api.template("raidRecoveryCheckbox"), 416, 353, 278, 28]],
-      ]);
+      const ui = ns.state.catalog.ui;
+      const labels = new Map();
+      for (const [key, bounds] of [
+        ["華霊石所持数", [360, 226, 167, 35, "left"]],
+        ["華霊石(有償)", [378, 266, 149, 35, "left"]],
+        ["華霊石(無償)", [378, 296, 149, 35, "left"]],
+        ["回復するにはチェックボックスにチェックを入れてください", [416, 353, 278, 28]],
+      ]) {
+        const translation = ui.entries[key] ?? ui.materialEntries[key];
+        if (translation) {
+          labels.set(key, [translation, ...bounds]);
+          labels.set(translation, [translation, ...bounds]);
+        }
+      }
       for (const field of layout.children) {
         if (!(field instanceof pixi.Text)) continue;
         const label = labels.get(field.text);

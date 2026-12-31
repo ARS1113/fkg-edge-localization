@@ -526,7 +526,7 @@
       if (mode !== 'original' && localized && rich?.styles && ns.state.fontReady !== false) {
         const originalStyle = rich.styles.default;
         for (const [key, tagStyle] of Object.entries(rich.styles)) {
-          if (tagStyle) rich.styles[key] = ns.api.useChineseFont(tagStyle.clone?.() ?? { ...tagStyle });
+          if (tagStyle) rich.styles[key] = ns.api.useChineseFont(ns.api.cloneTextStyle(tagStyle));
         }
         if (battle !== undefined && battleScope.preserveLeadingSpace && originalStyle) {
           // The native battle cell places its icon over the initial default-style spaces.

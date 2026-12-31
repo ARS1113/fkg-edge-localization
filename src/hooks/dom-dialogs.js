@@ -43,7 +43,7 @@
         const result = original.apply(this, args);
         const button = this._okButton;
         if (button?.type === "button" && button.value === "OK") {
-          button.value = ns.api.template("domFormConfirm") ?? button.value;
+          button.value = ns.state.catalog?.ui?.entries?.["確定"] ?? button.value;
           if (button.value !== "OK") setFont(button);
         }
         return result;

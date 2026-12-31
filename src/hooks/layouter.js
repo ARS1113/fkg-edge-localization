@@ -177,7 +177,7 @@
         if (!material) return source;
         const japanese = "★" + material[2];
         const name = ns.api.getItemTranslation(japanese) ?? ns.api.transform(japanese);
-        const quantity = ns.api.template("ownedQuantity");
+        const quantity = ns.state.catalog?.ui?.entries?.["所持数"];
         return name !== japanese && quantity ? material[1] + name.slice(1) + quantity : source;
       },
     } });

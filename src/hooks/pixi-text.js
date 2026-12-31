@@ -210,7 +210,7 @@
         if (!(ns.getMeta(this).localizedRich !== undefined)) return getFontString.call(this, style);
         const bold = /migmix1M|TekitouPoem/i.test(this._style.fontFamily) ||
           Number(this._style.fontWeight) >= 600;
-        return getFontString.call(this, ns.api.useChineseFont(style.clone?.() ?? { ...style }, bold));
+        return getFontString.call(this, ns.api.useChineseFont(ns.api.cloneTextStyle(style), bold));
       };
       ns.api.installAbilityWrapping(prototype);
     }
@@ -325,10 +325,12 @@
         this.scale.y = meta.titleScale[1];
         delete meta.titleScale;
       }
-      if (!local || !style?.clone || ns.state.fontReady === false) {
+      // convertHtml already localized the body. The native icon overlaps the first
+      // three spaces, so measure and draw these runs before enabling localizedRich.
+      const indentStyle = rich && this.textStyles?.battleIndent;
+      if (indentStyle || !local || !style?.clone || ns.state.fontReady === false) {
         delete meta.padding;
         setLeadingSpaceOffset(this, meta);
-        const indentStyle = rich && this.textStyles?.battleIndent;
         if (indentStyle && window.PIXI?.TextStyle) {
           // The battle converter already localized the spans. Keep the native baseline when drawing them.
           return ns.api.withOriginalFontMetrics(new window.PIXI.TextStyle(indentStyle), style, () => original.apply(this, args));
